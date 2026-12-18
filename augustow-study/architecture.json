@@ -356,6 +356,182 @@
   ]
  },
  {
+  "target": "osm-node-846078373-memorial-0",
+  "recipe": "stacked_shapes",
+  "name": "Kolumna króla Zygmunta II Augusta",
+  "params": {
+   "parts": [
+    {
+     "shape": "box",
+     "size_m": [
+      7.6,
+      7.6
+     ],
+     "from_m": 0.0,
+     "to_m": 0.45,
+     "color": "#9d9c98"
+    },
+    {
+     "shape": "box",
+     "size_m": [
+      5.4,
+      5.4
+     ],
+     "from_m": 0.45,
+     "to_m": 0.85,
+     "color": "#adaca8"
+    },
+    {
+     "shape": "cylinder",
+     "sides": 4,
+     "turn_deg": 45,
+     "radius_m": 3.3,
+     "top_radius_m": 1.0,
+     "from_m": 0.85,
+     "to_m": 1.55,
+     "color": "#adaca8"
+    },
+    {
+     "shape": "cylinder",
+     "sides": 4,
+     "turn_deg": 45,
+     "radius_m": 0.95,
+     "top_radius_m": 0.6,
+     "from_m": 1.55,
+     "to_m": 2.4,
+     "color": "#bdbcb7"
+    },
+    {
+     "shape": "cylinder",
+     "sides": 4,
+     "turn_deg": 45,
+     "radius_m": 0.6,
+     "top_radius_m": 0.52,
+     "from_m": 2.4,
+     "to_m": 6.5,
+     "color": "#bdbcb7"
+    },
+    {
+     "shape": "cylinder",
+     "sides": 4,
+     "turn_deg": 45,
+     "radius_m": 0.52,
+     "top_radius_m": 0.85,
+     "from_m": 6.5,
+     "to_m": 7.15,
+     "color": "#bdbcb7"
+    },
+    {
+     "shape": "box",
+     "size_m": [
+      1.25,
+      1.25
+     ],
+     "from_m": 7.15,
+     "to_m": 7.3,
+     "color": "#adaca8"
+    },
+    {
+     "shape": "cylinder",
+     "radius_m": 0.5,
+     "top_radius_m": 0.36,
+     "from_m": 7.3,
+     "to_m": 9.1,
+     "color": "#3f3a33"
+    },
+    {
+     "shape": "sphere",
+     "size_m": [
+      0.95,
+      0.6
+     ],
+     "from_m": 8.75,
+     "to_m": 9.4,
+     "color": "#3f3a33"
+    },
+    {
+     "shape": "sphere",
+     "size_m": [
+      0.38,
+      0.38
+     ],
+     "from_m": 9.35,
+     "to_m": 9.8,
+     "color": "#3f3a33"
+    },
+    {
+     "shape": "cylinder",
+     "radius_m": 0.2,
+     "top_radius_m": 0.23,
+     "from_m": 9.75,
+     "to_m": 9.95,
+     "color": "#3f3a33"
+    },
+    {
+     "shape": "box",
+     "size_m": [
+      0.06,
+      0.06
+     ],
+     "at_m": [
+      0.42,
+      0.2
+     ],
+     "from_m": 8.4,
+     "to_m": 9.9,
+     "color": "#3f3a33"
+    }
+   ]
+  },
+  "evidence": "Position from the OpenStreetMap node. Proportions read off two photographs: a stepped granite base, a square granite shaft widening at its foot and head, and a bronze figure of the king with a crown and sceptre. All dimensions are estimates (total about 10 m); the figure is a simplified silhouette, the eagle boulder and inscriptions are not modelled.",
+  "sources": [
+   {
+    "name": "Wikimedia Commons, Augustów, pomnik Zygmunta II Augusta.jpg (see file page)",
+    "url": "https://commons.wikimedia.org/wiki/File:Augustów,_pomnik_Zygmunta_II_Augusta.jpg",
+    "license": "CC BY-SA 4.0",
+    "date": "2014-09-03",
+    "status": "Observed"
+   },
+   {
+    "name": "Wikimedia Commons, Augustow 03Park.jpg (see file page)",
+    "url": "https://commons.wikimedia.org/wiki/File:Augustow_03Park.jpg",
+    "license": "CC BY-SA 3.0 pl",
+    "date": "2014-09-19",
+    "status": "Observed"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/node/846078373",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "osm-way-245181985-memorial-0",
+  "recipe": "grave_field",
+  "name": "Cmentarz katolicki (nagrobki)",
+  "params": {
+   "row_gap_m": 3.6,
+   "spacing_m": 2.7,
+   "margin_m": 3.0,
+   "fill": 0.62,
+   "aisle_every": 6,
+   "crosses": 0.15
+  },
+  "evidence": "Illustrative: the mapped cemetery outline is filled with a regular pattern of slabs, headstones and crosses. Individual graves, sections and the real walks were not surveyed.",
+  "sources": [
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245181985",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
   "target": "building-osm-way-244873563",
   "recipe": "town_house",
   "name": "Kamienica, Rynek Zygmunta Augusta 28",
@@ -122265,7 +122441,8 @@
      "color": "#354d47",
      "top": "#354d47"
     }
-   ]
+   ],
+   "walls": "brick"
   },
   "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 32.5 × 41 m envelope on the nave axes. Aisle eaves about 4.6 m, rising to 6.6-7.3 m at the upper walls. Nave eaves about 12.8 m, falling to 10 m at the broad end, ridge 16.3 m, raised south ridge 17.2 m with a 19.8 m peak. West tower centred near (5.9, 27.7) m, eaves about 19 m, highest return 28 m. Read off the photograph(s) and estimated: Buff brick, dark green sheet roofs, round-headed lower windows, segmental upper lights, stepped porches, arched tower entrance, four levels of windows below the belfry, gablets and two crosses. The spire-to-cross junction at 25.5 m and the small cross above the open ridge bell-cote are estimates. The upper walls and porch hoods are stepped and the sheet seams shown only on the long slopes. South openings are uncertain behind scaffolding and the former timber chapel. The outline is the OpenStreetMap footprint.",
   "sources": [
@@ -127191,7 +127368,8 @@
      "color": "#423c3b",
      "top": "#423c3b"
     }
-   ]
+   ],
+   "walls": "brick"
   },
   "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): The nave crosses the boundary with way 244227221. Across both ways the aisles span about 20.5 m, 25.7 m at the porches. Eaves about 6.1 and 14.3 m, front gable about 15.9 m, side porches 11.2 m, nave ridge 18.2 m. Tower centred at (3.6, 7.2) m, roof skirts about 21.7 and 30.6 m, peak 37.9 m. Read off the photograph(s) and estimated: Red brick over pale stone, dark red sheet roofs, six octagonal clerestory lights on each side, projecting side entrances, ribbed front with a pale cross and metal hood, two stages of louvres and a pointed cap. The cross starts at an estimated 36 m. The octagons and pointed openings are stepped, the porch cheeks simplified. Sheet seams are shown on the long slopes. Banners and freestanding crosses are omitted. The outline is the OpenStreetMap footprint.",
   "sources": [
@@ -129082,7 +129260,8 @@
      "color": "#483c36",
      "top": "#483c36"
     }
-   ]
+   ],
+   "walls": "brick"
   },
   "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): The other part of the continuous church footprint. Left side porch about 11 m high. Rear range about 25.4 × 9.6 m, with a central projection of 2.3 m, eaves about 6 m, transverse ridge 10.2 m and the central return rising to about 13.4 m. The adjoining nave roof is drawn with way 1414649447. Read off the photograph(s) and estimated: The same red brick, stone basement, dark sheet roofs, left entrance and the gabled end rooms with gridded windows. Estimated proportions, repeated far-side details, basement lights and the central rear projection, which is only partly visible in the photographs. The outline is the OpenStreetMap footprint.",
   "sources": [
@@ -148289,182 +148468,6 @@
    {
     "name": "OpenStreetMap contributors",
     "url": "https://www.openstreetmap.org/way/430333953",
-    "license": "ODbL 1.0",
-    "date": "2026-12-18",
-    "status": "Observed"
-   }
-  ]
- },
- {
-  "target": "osm-node-846078373-memorial-0",
-  "recipe": "stacked_shapes",
-  "name": "Kolumna króla Zygmunta II Augusta",
-  "params": {
-   "parts": [
-    {
-     "shape": "box",
-     "size_m": [
-      7.6,
-      7.6
-     ],
-     "from_m": 0.0,
-     "to_m": 0.45,
-     "color": "#9d9c98"
-    },
-    {
-     "shape": "box",
-     "size_m": [
-      5.4,
-      5.4
-     ],
-     "from_m": 0.45,
-     "to_m": 0.85,
-     "color": "#adaca8"
-    },
-    {
-     "shape": "cylinder",
-     "sides": 4,
-     "turn_deg": 45,
-     "radius_m": 3.3,
-     "top_radius_m": 1.0,
-     "from_m": 0.85,
-     "to_m": 1.55,
-     "color": "#adaca8"
-    },
-    {
-     "shape": "cylinder",
-     "sides": 4,
-     "turn_deg": 45,
-     "radius_m": 0.95,
-     "top_radius_m": 0.6,
-     "from_m": 1.55,
-     "to_m": 2.4,
-     "color": "#bdbcb7"
-    },
-    {
-     "shape": "cylinder",
-     "sides": 4,
-     "turn_deg": 45,
-     "radius_m": 0.6,
-     "top_radius_m": 0.52,
-     "from_m": 2.4,
-     "to_m": 6.5,
-     "color": "#bdbcb7"
-    },
-    {
-     "shape": "cylinder",
-     "sides": 4,
-     "turn_deg": 45,
-     "radius_m": 0.52,
-     "top_radius_m": 0.85,
-     "from_m": 6.5,
-     "to_m": 7.15,
-     "color": "#bdbcb7"
-    },
-    {
-     "shape": "box",
-     "size_m": [
-      1.25,
-      1.25
-     ],
-     "from_m": 7.15,
-     "to_m": 7.3,
-     "color": "#adaca8"
-    },
-    {
-     "shape": "cylinder",
-     "radius_m": 0.5,
-     "top_radius_m": 0.36,
-     "from_m": 7.3,
-     "to_m": 9.1,
-     "color": "#3f3a33"
-    },
-    {
-     "shape": "sphere",
-     "size_m": [
-      0.95,
-      0.6
-     ],
-     "from_m": 8.75,
-     "to_m": 9.4,
-     "color": "#3f3a33"
-    },
-    {
-     "shape": "sphere",
-     "size_m": [
-      0.38,
-      0.38
-     ],
-     "from_m": 9.35,
-     "to_m": 9.8,
-     "color": "#3f3a33"
-    },
-    {
-     "shape": "cylinder",
-     "radius_m": 0.2,
-     "top_radius_m": 0.23,
-     "from_m": 9.75,
-     "to_m": 9.95,
-     "color": "#3f3a33"
-    },
-    {
-     "shape": "box",
-     "size_m": [
-      0.06,
-      0.06
-     ],
-     "at_m": [
-      0.42,
-      0.2
-     ],
-     "from_m": 8.4,
-     "to_m": 9.9,
-     "color": "#3f3a33"
-    }
-   ]
-  },
-  "evidence": "Position from the OpenStreetMap node. Proportions read off two photographs: a stepped granite base, a square granite shaft widening at its foot and head, and a bronze figure of the king with a crown and sceptre. All dimensions are estimates (total about 10 m); the figure is a simplified silhouette, the eagle boulder and inscriptions are not modelled.",
-  "sources": [
-   {
-    "name": "Wikimedia Commons, Augustów, pomnik Zygmunta II Augusta.jpg (see file page)",
-    "url": "https://commons.wikimedia.org/wiki/File:Augustów,_pomnik_Zygmunta_II_Augusta.jpg",
-    "license": "CC BY-SA 4.0",
-    "date": "2014-09-03",
-    "status": "Observed"
-   },
-   {
-    "name": "Wikimedia Commons, Augustow 03Park.jpg (see file page)",
-    "url": "https://commons.wikimedia.org/wiki/File:Augustow_03Park.jpg",
-    "license": "CC BY-SA 3.0 pl",
-    "date": "2014-09-19",
-    "status": "Observed"
-   },
-   {
-    "name": "OpenStreetMap contributors",
-    "url": "https://www.openstreetmap.org/node/846078373",
-    "license": "ODbL 1.0",
-    "date": "2026-12-18",
-    "status": "Observed"
-   }
-  ]
- },
- {
-  "target": "osm-way-245181985-memorial-0",
-  "recipe": "grave_field",
-  "name": "Cmentarz katolicki (nagrobki)",
-  "params": {
-   "row_gap_m": 3.6,
-   "spacing_m": 2.7,
-   "margin_m": 3.0,
-   "fill": 0.62,
-   "aisle_every": 6,
-   "crosses": 0.15
-  },
-  "evidence": "Illustrative: the mapped cemetery outline is filled with a regular pattern of slabs, headstones and crosses. Individual graves, sections and the real walks were not surveyed.",
-  "sources": [
-   {
-    "name": "OpenStreetMap contributors",
-    "url": "https://www.openstreetmap.org/way/245181985",
     "license": "ODbL 1.0",
     "date": "2026-12-18",
     "status": "Observed"

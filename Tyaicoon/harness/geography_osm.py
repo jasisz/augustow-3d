@@ -359,6 +359,28 @@ def build_vectors(context):
             name=context.config.get("water_names", {}).get(osm_id, tags.get("name:en") or tags.get("name")),
         )
 
+    # Large piers are often mapped as multipolygons (a deck around a basin, or several joined platforms).
+    for osm_id, relation in sorted(relations.items()):
+        tags = _tags(relation)
+        if tags.get("type") != "multipolygon" or tags.get("man_made") != "pier":
+            continue
+        members = [m.get("ref") for m in relation.findall("member") if m.get("type") == "way"]
+        if not members or any(ref not in ways for ref in members):
+            continue
+        try:
+            deck = _area_from_relation(relation, ways, nodes)
+        except ValueError:
+            continue
+        append(
+            "relation",
+            relation,
+            "pier",
+            deck,
+            {"Polygon"},
+            name=tags.get("name:en") or tags.get("name"),
+            **_pier_properties(tags, False),
+        )
+
     for osm_id, way in sorted(ways.items()):
         tags = _tags(way)
         highway = tags.get("highway")

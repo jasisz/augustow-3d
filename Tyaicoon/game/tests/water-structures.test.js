@@ -46,7 +46,7 @@ test('piers share lit timber batches with distinct picks, freeboard, piles and s
   const features = [
     line('short', p, [0, 0], [12, 0]),
     line('long', {...p, floating: true}, [0, 10], [30, 10]),
-    line('wide', {...p, width: 3}, [0, 20], [12, 20]),
+    line('wide', {...p, width: 3.5}, [0, 20], [12, 20]),
     polygon('platform', {kind: 'pier', water_level_m: 101}, rect(0, 30, 12, 6), rect(3, 32, 2, 2)),
   ];
   for (const tiled of [false, true]) {
@@ -72,7 +72,8 @@ test('piers share lit timber batches with distinct picks, freeboard, piles and s
     const short = part(piles, 0);
     assert.ok(short.some(([x, y]) => x > 3 && x < 9 && y < 1));
     assert.ok(range(short, 1)[1] <= 1.52);
-    for (const i of [1, 2, 3]) assert.ok(range(part(piles, i), 1)[1] > 2.2);
+    assert.ok(range(part(piles, 1), 1)[1] <= 1.52, 'a long narrow jetty stays bare');
+    for (const i of [2, 3]) assert.ok(range(part(piles, i), 1)[1] > 2.2);
   }
 });
 

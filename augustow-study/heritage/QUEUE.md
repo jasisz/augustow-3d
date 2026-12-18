@@ -186,3 +186,9 @@ czterospadowy, ceglane kominy: nr 1, 3, 13) i „koszary ceglane" (żółtoszara
 nr 1 ma ceglane ryzality ze schodkową attyką i wielkim oknem łukowym — do ręcznego wpisu. Szkoła nr 19, sklep 1A, 7A, 17
 w pierwszym przejściu. Street View wewnątrz osiedla jest z 2012 r. Nieobejrzane: 245272549 (2), 245272770 (3), 245272690 (6),
 245272668 (8), 245272644 (14) — osiedle Polanica/Turystyczna obok.
+
+## 2026-12-18 (późny wieczór) — stan
+- Zrobione i wdrożone: mola (128 z OSM, silnik `water_structures`), most na Mostowej (jeden pokład, barierki, podpory), kościoły Św. Rodziny i św. Jana Chrzciciela (+ plebania 244227221), koszary nr 1 ręcznie (front do dziedzińca, 3 ceglane ryzality), wykusze boczne Mostowej 6, mocniejsze deski w shaderze, `pattern` na pojedynczym bloku.
+- Typy budynków: `heritage/types.json` + klucz `type` w `street_obs.json` (obserwacja nadpisuje typ, pomiar zostaje indywidualny). 5 koszar już na typach; przepinać resztę ulic i dodać typy bloków osiedlowych.
+- Do poprawki: most — chodniki wyszły ciemne jak asfalt, jasny klocek przy południowym przyczółku; molo — jasny pasek ścieżki na pokładzie; kościoły bez rysunku cegły (dodać `walls="brick"`); wielkie okno koszar nr 1 powinno być łukowe; koszary 3 i 13 sprawdzić pod kątem ryzalitów; 52 mola z OSM nie weszły do sceny (128 z ~180) — sprawdzić dlaczego.
+- Dalej z listy właściciela: cerkiew 737421707, Studzieniczna 243385804/243385803, szkoły, Kino Iskra, sanatorium MOR, Willa Zasztowta, Pałac na Wodzie (ręcznie).

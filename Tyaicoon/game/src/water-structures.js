@@ -110,7 +110,8 @@ export function addPier(feature, batches, {project, elevation, datum, dropBelow,
         if (join && dist(row, join[1]) < 1.25) continue;
         for (const side of [-1, 1]) pile(move(row, side * width * .39));
       }
-      if (width > 2.5 || line.end > 25) for (const edge of edges) railing(timber, edge, .86);
+      // Boat jetties are bare planks; only a promenade pier is fenced.
+      if (width > 3) for (const edge of edges) railing(timber, edge, .86);
     }
     const [, , nx, nz] = line.at(0);
     boards(nz, -nx);
@@ -142,7 +143,7 @@ export function addPier(feature, batches, {project, elevation, datum, dropBelow,
     return Math.max(...values) - Math.min(...values);
   };
   const extents = [extent(dx, dz), extent(-dz, dx)];
-  const rail = Math.min(...extents) > 2.5 || Math.max(...extents) > 25;
+  const rail = Math.min(...extents) > 4;
   for (const boundary of rings) {
     let railRun = [];
     function finishRail() {

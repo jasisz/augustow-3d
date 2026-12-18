@@ -3330,6 +3330,11 @@ if os.path.exists("heritage/street_auto.json"):
     have = {e["target"] for e in E}
     E += [e for e in json.load(open("heritage/street_auto.json")) if e["target"] not in have]
 
+# Brick churches read off the photographs: the coursing is drawn over their wall colour.
+for _e in E:
+    if _e["target"].rsplit("-", 1)[-1] in {"245960751", "1414649447", "244227221"}:
+        _e["params"].setdefault("walls", "brick")
+
 path = "architecture.json"
 old = json.load(open(path))
 keep = [e for e in old if e["recipe"] != "town_house"]
