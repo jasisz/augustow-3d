@@ -66,10 +66,20 @@ braki: ciemny parter tylko od ulicy, szczyciki attyk od Młyńskiej, okna szacun
 trzeba dać z zapasem poza obrys, inaczej zostają cienkie ściany na pełną wysokość.
 Typy v1.1: palety wg zdjęć z `references/types/` (widok z komina MPEC: bloki kremowe/żółte/seledynowe/łososiowe,
 dachy domów czerwone, brązowe, grafitowe; nowsze apartamentowce z brązowymi dachami).
+UWAGA użytkownika 2026-12-18: Urząd Miejski (dawna SP1, Młyńska 35) jest teraz BIAŁY – zmienione; kolor parteru po
+przemalowaniu nieznany (zostawiony ciemnoszary), brak aktualnego zdjęcia.
 DO ZROBIENIA w zasięgu: śluza Augustów (komora),
 cmentarze na Zarzeczu, pomniki.
 
-## Nadal poza wycinkiem (następne powiększenie na NE)
+## Wycinek powiększony 2. raz 2026-12-18: bbox 22.966,53.8375 – 23.034,53.866 (4832 budynki, 4767 z pomiarem)
+Kopia poprzedniego: `backup-centrum/`. `tools/grow.sh` robi teraz też typy zabudowy. Zrzuty `views/big2-*.png`.
+W zasięgu doszły (na razie bryły z pomiaru + typ): cerkiew garnizonowa / kościół MB Częstochowskiej, Oficerski
+Yacht Club (budynek, portiernia), Dom Turysty (Hetman), willa prezydenta (YKP), dworzec kolejowy, wieża ciśnień,
+Dom Drzewiarza, przystanek Augustów Port, cmentarz żydowski. NASTĘPNE: te obiekty po kolei (zdjęcia z Commons wg
+kategorii z list.json), zaczynając od cerkwi garnizonowej i Yacht Clubu.
+Poza zasięgiem zostają: Studzieniczna (kościół, kaplica, dzwonnica, cmentarze), śluzy Przewięź i Swoboda, obwodnica.
+
+## Nadal poza wycinkiem
 Yacht Club, dworzec, cerkiew garnizonowa,
 Dom Turysty, kościół MB Częstochowskiej, dworzec, kaplica Truszkowskich, Studzieniczna, Dom Drzewiarza i reszta listy.
 

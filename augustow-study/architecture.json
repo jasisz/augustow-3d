@@ -5000,13 +5000,13 @@
    "plinth_m": 0.4,
    "ground_m": 4.2,
    "colors": {
-    "wall": "#b9b48a",
-    "side": "#b9b48a",
-    "trim": "#f1efe8",
+    "wall": "#f1efe9",
+    "side": "#f1efe9",
+    "trim": "#d9d6cd",
     "plinth": "#5d5a57",
     "ground": "#5d5a57",
     "roof": "#8c3d33",
-    "gable": "#b9b48a",
+    "gable": "#f1efe9",
     "glass": "#5b6670",
     "door": "#4a4f55",
     "frame": "#f6f4ee",
@@ -5092,7 +5092,7 @@
       45.7
      ],
      "height_m": 5.8,
-     "color": "#b9b48a"
+     "color": "#f1efe9"
     }
    ],
    "blocks": [
@@ -5141,7 +5141,7 @@
      ],
      "from_m": 3.9,
      "to_m": 5.0,
-     "color": "#b9b48a",
+     "color": "#f1efe9",
      "top": "#8c3d33"
     },
     {
@@ -5153,8 +5153,8 @@
      ],
      "from_m": 0.0,
      "to_m": 3.3,
-     "color": "#b9b48a",
-     "top": "#b9b48a"
+     "color": "#f1efe9",
+     "top": "#f1efe9"
     },
     {
      "rect_m": [
@@ -5165,8 +5165,8 @@
      ],
      "from_m": 0.0,
      "to_m": 3.3,
-     "color": "#b9b48a",
-     "top": "#b9b48a"
+     "color": "#f1efe9",
+     "top": "#f1efe9"
     },
     {
      "rect_m": [
@@ -5388,7 +5388,7 @@
     ]
    }
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): main wing 44.5 x 14.2 m with two returns to the courtyard, eave about 15.9 m, low hipped roof to about 17.7 m; a single-storey wing 11.7 x 27 m, eave about 5.8 m, ridge about 8 m. Read off the photograph(s) and estimated: olive render above a dark grey ground floor, white cornice and string courses, a low red hipped roof, the glazed lift shaft and the entrance porch with the town arms in the courtyard, the low red-roofed wing; window positions are estimates, and the small gabled attics on the street front are not modelled. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): main wing 44.5 x 14.2 m with two returns to the courtyard, eave about 15.9 m, low hipped roof to about 17.7 m; a single-storey wing 11.7 x 27 m, eave about 5.8 m, ridge about 8 m. Read off the photograph(s) and estimated: white render (olive in the 2021 photos; repainted since, as reported locally) above a dark grey ground floor, pale grey cornice and string courses, a low red hipped roof, the glazed lift shaft and the entrance porch with the town arms in the courtyard, the low red-roofed wing; window positions are estimates, and the small gabled attics on the street front are not modelled. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",

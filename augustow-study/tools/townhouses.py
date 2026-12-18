@@ -387,11 +387,11 @@ E.append(entry(245882909, "Dom obsługi śluzy Augustów, ul. 29 Listopada 3", [
     "white plaster, a dark tile half-hipped roof, a small porch with an arched opening and its own roof on the long side, a red brick chimney; which long side carries the porch is inferred from the sunlight in the photo.",
     [photo("Staff house of Augustow lock 01.JPG", "Witia", "CC BY-SA 3.0", "2012-08-11")]))
 
-# Town office, Młyńska 35: a four-storey olive rendered block on a dark ground floor with a low red-roofed wing.
-UM_WALL, UM_DARK, UM_RED = "#b9b48a", "#5d5a57", "#8c3d33"
+# Town office, Młyńska 35 (the former primary school no. 1): a four-storey rendered block on a dark ground floor with a low red-roofed wing.
+UM_WALL, UM_DARK, UM_RED = "#f1efe9", "#5d5a57", "#8c3d33"   # white since a repaint after the 2021 photos (reported by the user, 2026-12-18)
 E.append(entry(228291564, "Urząd Miejski w Augustowie, ul. Młyńska 35", [22.9865126, 53.8425965], dict(
     eave_m=15.9, plinth_m=0.4, ground_m=4.2,
-    colors=dict(wall=UM_WALL, side=UM_WALL, trim="#f1efe8", plinth=UM_DARK, ground=UM_DARK, roof=UM_RED, gable=UM_WALL, glass="#5b6670",
+    colors=dict(wall=UM_WALL, side=UM_WALL, trim="#d9d6cd", plinth=UM_DARK, ground=UM_DARK, roof=UM_RED, gable=UM_WALL, glass="#5b6670",
                 door="#4a4f55", frame="#f6f4ee", stone="#bdb9ae"),
     cornice=dict(height_m=0.7), string_courses_m=[4.3, 8.3],
     storeys=[dict(sill_m=1.1, height_m=1.7, width_m=1.2, surround=False), dict(sill_m=5.2, height_m=2.0, width_m=1.2, surround=True),
@@ -425,7 +425,7 @@ E.append(entry(228291564, "Urząd Miejski w Augustowie, ul. Młyńska 35", [22.9
         dict(rect_m=[30.2, 44.5, 0, 20.0], kind="hip", ridge="perpendicular", ridge_m=17.6),
         dict(rect_m=[0, 11.7, 18.3, 45.2], kind="hip", ridge="perpendicular", eave_m=5.8, ridge_m=8.0)])),
     "main wing 44.5 x 14.2 m with two returns to the courtyard, eave about 15.9 m, low hipped roof to about 17.7 m; a single-storey wing 11.7 x 27 m, eave about 5.8 m, ridge about 8 m.",
-    "olive render above a dark grey ground floor, white cornice and string courses, a low red hipped roof, the glazed lift shaft and the entrance porch with the town arms in the courtyard, the low red-roofed wing; window positions are estimates, and the small gabled attics on the street front are not modelled.",
+    "white render (olive in the 2021 photos; repainted since, as reported locally) above a dark grey ground floor, pale grey cornice and string courses, a low red hipped roof, the glazed lift shaft and the entrance porch with the town arms in the courtyard, the low red-roofed wing; window positions are estimates, and the small gabled attics on the street front are not modelled.",
     [photo("7605 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-30"),
      photo("20211031 133858 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-31"),
      photo("7738 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-31")]))

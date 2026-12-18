@@ -6,7 +6,7 @@ Dom Turka po przebudowie, restauracja Albatros i kolejne).
 
 **Zobacz:** https://jasisz.github.io/augustow-3d/
 
-Projekt jest w budowie. Obecny zasięg to śródmieście, port i Zarzecze (ok. 3,9 km², 3620 budynków); docelowo całe miasto.
+Projekt jest w budowie. Obecny zasięg to śródmieście, port, Zarzecze, Lipowiec i Borki z dworcem (ok. 14 km², 4832 budynki); docelowo całe miasto.
 
 ## Co jest w repozytorium
 
