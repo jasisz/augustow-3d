@@ -1601,7 +1601,7 @@ async function loadViewer(data, baseUrl) {
   // ?hud=0 leaves the interface out (comparisons and budgets): the city alone, as the HUD finds it.
   if (!surveyMode && params.get('hud') !== '0') {
     hud = createHud({data, params, element, controls, camera, canvas: renderer.domElement, model, streaming, clock, graphics, motion,
-      goTo: goToPlace, sceneUrl, requestRender: () => render(), reducedMotion: reducedMotion || perfFlags.shots || perfFlags.bench});
+      goTo: goToPlace, sceneUrl, frame: () => { drawGame(); return renderer.domElement; }, requestRender: () => render(), reducedMotion: reducedMotion || perfFlags.shots || perfFlags.bench});
   }
   if (hud && streaming.sceneFrame?.tileSize && citySettings.visitEffect) {
     firstPlayable.then(() => {

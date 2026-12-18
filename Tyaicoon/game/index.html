@@ -27,6 +27,24 @@
       <main class="workspace">
         <section class="map" id="map" aria-label="Interactive three-dimensional city map">
           <div class="viewport" id="viewport"></div>
+          <script>
+            // Arriving from another version of the city (src/hud/versions.js): its last frame stands here from the first paint
+            // until this version is drawn, then dissolves into it.
+            (function () {
+              try {
+                var last = JSON.parse(sessionStorage.getItem('version-fade') || 'null');
+                sessionStorage.removeItem('version-fade');
+                if (!last || Date.now() - last.at > 15000) return;
+                var veil = document.createElement('div'), picture = new Image(), label = document.createElement('span');
+                veil.id = 'version-fade';
+                picture.decoding = 'sync'; picture.alt = ''; picture.src = last.image;
+                label.textContent = last.label;
+                veil.append(picture, label);
+                document.getElementById('map').append(veil);
+                setTimeout(function () { veil.remove(); }, 25000);
+              } catch (error) {}
+            })();
+          </script>
           <div class="hud" id="hud" aria-label="City controls">
             <div class="hud-search" id="place-search">
               <form class="place-field" id="place-form" role="search" autocomplete="off">

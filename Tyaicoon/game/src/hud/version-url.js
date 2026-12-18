@@ -2,8 +2,11 @@
 export const folderOf = url => new URL(url, 'http://x/').pathname.split('/').at(-2);
 
 // The address of `view` for the view at `href`. The camera stays unless it looks outside the other scene.
-export function versionUrl(href, sceneUrl, defaultScene, view) {
-  const url = new URL(href);
+// `camera` (share.js) places it to the centimetre, finer than a shared link, so that the two pictures lie on each other.
+export function versionUrl(href, sceneUrl, defaultScene, view, camera) {
+  const url = new URL(href), degrees = angle => angle * 180 / Math.PI;
+  if (camera) url.searchParams.set('cam', [camera.lon.toFixed(7), camera.lat.toFixed(7), camera.distance.toFixed(2),
+    (((degrees(-camera.azimuth) % 360) + 360) % 360).toFixed(3), Math.min(89, degrees(camera.polar)).toFixed(3)].join(','));
   const scene = sceneUrl.replace(/[^/]+(?=\/scene\.json)/, view.scene);
   if (folderOf(defaultScene) === view.scene) url.searchParams.delete('scene');
   else url.searchParams.set('scene', scene);

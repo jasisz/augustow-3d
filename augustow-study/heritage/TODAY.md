@@ -25,3 +25,18 @@ Findings to act on:
 
 Left out: 2 (blurred in Street View), the post-war and recent houses 3, 7, 10, 11, 15, 17A, 24 (villa), 30a, 34, 38, 40, 42, the school (21),
 the fire station (27), and 32, an old-looking house with a green roof that trees hide almost entirely.
+
+## ul. Chreptowicza 5-13
+
+Done: 5 (way 244143004), 7 (244143002), 9 (244143007), 11 (244143006), 13 (244143005), all as `estate_block`, class `_Flats` in tools/today.py.
+
+Two plans, four storeys and 13.2 m high, with a separate accent colour for each block (5 maroon, 7 coral, 9 orange, 11 green, 13 lime):
+- long block (5, 9, 13), 29 m deep with its end to the street: two staircases on the west, a single and a double balcony stack on the
+  east, one stack at the street end, no windows in the north gable or in the pieces of wall around the street corners;
+- short block (7, 11), 16.5 x 10 m along the street: one staircase on the north, a double balcony stack to the street, blank ends.
+
+Sources that show the blocks free of trees: Google Street View of September 2024 at 53.83743 N 22.97509 E and 53.83753 N 22.97370 E, and
+user panoramas of July 2019 at 53.83722 N 22.97571 E and 53.83698 N 22.97661 E (no. 13 was then still bare concrete panels).
+
+Not seen: both ends of 7, the east end of 11, the north gable of 13, the east side of 13 since its plastering, the upper west side of 9.
+No. 13 stands about 0.6 m south and 0.4 m east of its mapped outline in the survey; the model keeps the outline and moves the openings.

@@ -689,5 +689,215 @@ def _tartaczna(h):
     return E
 
 
+class _Flats:
+    """A four-storey large-panel block of ul. Chreptowicza after insulation. Windows are `estate_block` stacks; balcony
+    towers, porches and roof vents are loose blocks. A side wall may run slightly askew: `line` gives its place per side."""
+    SILLS = [2.05, 4.75, 7.45, 10.15]
+    FLOORS = [1.2, 3.9, 6.6, 9.3]
+    WALL, GREY, RIM = "#d4d2ce", "#a5a3a2", "#4b4d50"
+
+    def __init__(self, h, accent, rail, line):
+        self.j = h["_Joinery"]()
+        self.stacks, self.paint, self.signs, self.accent, self.rail, self.line = [], [], [], accent, rail, line
+
+    def box(self, side, a, b, out0, out1, low, high, color, top=None):
+        """A box standing from out0 to out1 before the wall."""
+        wall = self.line(side, (a + b) / 2)
+        sign = -1 if side in ("front", "left") else 1
+        c, d = sorted((wall + sign * out0, wall + sign * out1))
+        self.j.block(*((a, b, c, d) if side in ("front", "back") else (c, d, a, b)), low, high, color, top)
+
+    def windows(self, side, *bays, sills=None, height=1.35):
+        for at, width in bays:
+            self.stacks.append(dict(side=side, kind="window", at_m=round(at, 2), width_m=width, height_m=height, sills_m=sills or self.SILLS))
+
+    def field(self, side, a, b, low, high, color):
+        n = max(1, int((b - a) / 1.5 + 0.5))                    # short pieces follow a wall that is not square to the frame
+        for k in range(n):
+            self.paint.append(dict(side=side, from_m=round(a + (b - a) * k / n - 0.02 * (k > 0), 3), to_m=round(a + (b - a) * (k + 1) / n + 0.02 * (k < n - 1), 3),
+                                   low_m=low, high_m=high, color=color, offset_m=0.02))
+
+    def squares(self, side, a, b):
+        for low in (9.1, 6.35, 3.6):
+            self.field(side, a, b, low, low + 0.88, self.accent)
+
+    def sign(self, side, at, text, base, high=0.5):
+        self.signs.append(dict(side=side, at_m=at, base_m=base, height_m=high, text=text, color="#5a5c60"))
+
+    def stairs(self, side, a, window):
+        """Three painted squares on the landings with a little window in the lower corner on the viewer's right."""
+        for low in (3.8, 6.5, 9.2):
+            self.field(side, a, a + 1.7, low, low + 1.8, self.accent)
+        self.windows(side, (window, 0.72), sills=[3.83, 6.53, 9.23], height=0.68)
+
+    def porch(self, side, a, b, deep, door):
+        """A closed porch: door on the viewer's left, letter boxes on the right, a post and a flat roof with a dark edge."""
+        self.box(side, a + 0.3, b - 0.15, 0, deep - 0.55, -0.5, 2.5, "#c9c7c3")
+        self.box(side, a, b, 0, deep, 2.5, 2.8, self.RIM, "#77787a")
+        self.box(side, a + 0.1, b - 0.1, 0, deep - 0.05, -0.5, 0.2, "#a19e98")
+        other = a + b - door
+        self.box(side, door - 0.6, door + 0.6, deep - 0.55, deep - 0.5, 0.2, 2.35, "#34373a")
+        self.box(side, door - 0.1, door - 0.04, deep - 0.5, deep - 0.46, 0.2, 2.35, "#8d9092")
+        self.box(side, other - 0.3, other + 0.3, deep - 0.55, deep - 0.5, 0.95, 1.85, "#e4e3e0")
+        for t in (a + 0.2, b - 0.2):
+            self.box(side, t - 0.05, t + 0.05, deep - 0.25, deep - 0.15, 0.2, 2.5, "#3b3d40")
+
+    def tower(self, side, a, b, deep, pier, parts, bars=True):
+        """Balconies one above another from a to b. `pier` is the end with the painted upright, `parts` the flats on a
+        floor: (from, to, window centre, window width, door centre). A board fills the railing, bars its pier end."""
+        sign = 1 if pier > a else -1
+        self.box(side, *sorted((pier, pier + sign * 0.36)), 0, deep + 0.08, 0.55, 12.4, self.accent)
+        self.box(side, a, b, 0, deep, 12.2, 12.4, self.GREY, "#77787a")
+        rim = a if sign > 0 else b - 0.12
+        self.box(side, rim, rim + 0.12, deep - 0.12, deep, 1.0, 12.2, self.accent)
+        for low in self.FLOORS:
+            self.box(side, a, b, 0, deep, low - 0.2, low, "#bdbbb7")
+        for c, d, window, width, door in parts:
+            if c > a + 0.1:
+                self.box(side, c - 0.06, c + 0.06, 0, deep - 0.1, 1.0, 12.2, self.WALL)
+                self.box(side, c - 0.06, c + 0.06, deep - 0.1, deep + 0.02, 1.0, 12.2, self.accent)
+            split = (d - (d - c) * 0.28 if sign > 0 else c + (d - c) * 0.28) if bars else (d if sign > 0 else c)
+            board, grid = ((c, split), (split, d)) if sign > 0 else ((split, d), (c, split))
+            for low in self.FLOORS:
+                self.box(side, *board, deep - 0.05, deep, low + 0.08, low + 0.95, self.rail)
+                self.box(side, c, d, deep - 0.06, deep + 0.01, low + 0.99, low + 1.04, "#3b3d40")
+                if bars:
+                    self.box(side, *grid, deep - 0.04, deep - 0.01, low + 0.08, low + 0.12, "#3b3d40")
+                    n = int((grid[1] - grid[0]) / 0.16)
+                    for k in range(1, n + 1):
+                        t = grid[0] + (grid[1] - grid[0]) * k / (n + 1)
+                        self.box(side, t - 0.012, t + 0.012, deep - 0.04, deep - 0.01, low + 0.1, low + 1.0, "#3b3d40")
+            self.windows(side, (window, width))
+            self.windows(side, (door, 0.8), sills=[v + 0.1 for v in self.FLOORS], height=2.15)
+
+    def holes(self, side, a, b, level=12.35, step=1.35):
+        """The row of small vents under the roof."""
+        n = int((b - a) / step)
+        for k in range(n + 1):
+            t = a + (b - a) * k / n
+            self.box(side, t - 0.09, t + 0.09, 0, 0.05, level, level + 0.18, "#3f4144")
+
+    def cellar(self, side, *places):
+        for t in places:
+            self.box(side, t - 0.45, t + 0.45, 0, 0.09, 0.22, 0.66, "#e6e5e1")
+            self.box(side, t - 0.37, t + 0.37, 0, 0.11, 0.29, 0.59, "#33383c")
+
+    def entry(self, h, way, name, anchor, rect, vents, measured, seen):
+        for t, d in vents:
+            self.j.block(t - 0.4, t + 0.4, d - 0.55, d + 0.55, 12.9, 13.6, "#8d8a86", "#6c6e70")
+            for k in (-0.25, 0.25):
+                self.j.block(t - 0.17, t + 0.17, d + k - 0.17, d + k + 0.17, 13.6, 13.9, "#9a4a3b")
+        e = h["entry"](way, name, anchor, dict(
+            base_m=0.3, sills_m=self.SILLS, lettering=self.signs,
+            colors=dict(wall=self.WALL, trim="#f1f1ee", roof="#6a6b6c", glass="#5d6f7a", sheet="#55575a", plinth="#5b5957", base=self.GREY,
+                        frame="#f3f3f1", accent=self.accent, rail=self.rail),
+            bodies=[dict(rect_m=rect, height_m=13.2, plinth_m=0.75)], stacks=self.stacks, paint=self.paint, blocks=self.j.blocks), measured, seen, [])
+        e["recipe"] = "estate_block"
+        e["evidence"] = e["evidence"].replace("Read off the photograph(s) and estimated:", "Seen in street-level panoramas, or estimated where said so:")
+        e["sources"][1:1] = [
+            dict(_street_view("ul. Chreptowicza and the car parks behind it", "2024-09"),
+                 name="Google Street View, ul. Chreptowicza and the car parks behind it, 2024-2026 (looked at in a browser; visual reference only, not copied)"),
+            dict(_street_view("", "2019-07"), name="User panoramas of July 2019 in Google Maps, courtyards of nos. 9-13 (looked at in a browser; visual reference only, not copied)",
+                 license="(c) the photographer; consulted as reference")]
+        return e
+
+
+def _chreptowicza(h):
+    """Nos. 5-13 of 1980s large panels: three long blocks (5, 9, 13) with two staircases and their end to the street, two
+    short ones (7, 11) with one. Each colour scheme is its own; the plan of a type is the same."""
+    E = []
+
+    def long(way, number, anchor, accent, rail, shift, left, right, west, two_lines, signs, vents, seen):
+        def line(side, at):
+            if side in ("front", "back"):
+                return 0 if side == "front" else 29.3
+            near, (a, b) = west if side == "left" else 11.15, left if side == "left" else right
+            return near if at < 5 + min(shift, 0) else a + (b - a) * (at - 5) / 24.3
+        o = _Flats(h, accent, rail, line)
+        s, n = shift, 29.2 + min(shift, 0) / 2
+        # Entrance side (west), read off no. 5 where it stands free.
+        o.windows("left", (27.7 + s, 1.3), (25.1 + s, 1.0), (19.8 + s, 1.0), (17.1 + s, 1.3), (14.2 + s, 1.3), (11.45 + s, 1.0), (6.15 + s, 1.05))
+        for a in (7.9, 21.6):
+            o.stairs("left", a + s, a + s + 0.37)
+            o.porch("left", a + s - 0.45, a + s + 2.75, 3.0, a + s + 1.75)
+            for k in (0.6, 1.15):
+                o.box("left", a + s + k - 0.08, a + s + k + 0.08, 0, 0.05, 11.3, 11.46, "#3f4144")
+        o.field("left", 5.5, n, 11.65, 12.95, o.GREY)
+        o.field("left", n - 0.9, n, 1.7, 11.65, o.GREY)
+        o.field("left", 5.5, n, 0.78, 1.7, o.GREY)
+        o.holes("left", 6.0, n - 1.2)
+        o.cellar("left", 27.6 + s, 25.1 + s, 19.6 + s, 14.2 + s)
+        # Garden side (east): one single and one double balcony tower, each with its upright on the north.
+        o.windows("right", (6.4 + s / 2, 0.9), (14.1 + s, 0.9), (27.85 + s, 1.2))
+        o.tower("right", 7.75 + s, 13.15 + s, 1.25, 13.15 + s, [(7.75 + s, 13.15 + s, 9.85 + s, 1.45, 11.1 + s)])
+        o.tower("right", 15.8 + s, 26.7 + s, 1.25, 26.7 + s, [(15.8 + s, 21.1 + s, 17.7 + s, 2.1, 19.35 + s), (21.1 + s, 26.7 + s, 23.3 + s, 2.6, 25.25 + s)])
+        o.holes("right", 27.4 + s, 28.6 + s, step=0.9)
+        o.cellar("right", 10.5 + s, 18.5 + s, 24.0 + s, 27.9 + s)
+        # Street end and the two blank walls beside it, blank north gable.
+        o.windows("front", (1.35, 1.3), (4.05, 1.05))
+        o.tower("front", 5.3, 10.75, 1.0, 10.75, [(5.3, 10.75, 7.4, 2.4, 9.15)], bars=False)
+        o.holes("front", 0.9, 10.2)
+        o.cellar("front", 1.7, 4.1, 8.2)
+        o.squares("right", 0.25, 1.95)
+        o.field("back", 0.9 + left[1] - 1.0, right[1] - 0.05, 0.78, 1.0, o.GREY)
+        if two_lines:
+            o.sign("right", 2.2, "CHREPTOWICZA", 10.75, 0.42)
+            o.sign("right", 3.9, str(number), 10.1, 0.42)
+        else:
+            o.sign("right", 2.6, f"CHREPTOWICZA {number}", 10.75, 0.38)
+        if "west" in signs:
+            o.sign("left", 2.35, f"CHREPTOWICZA {number}", 10.8, 0.38)
+        if "north" in signs:
+            o.sign("back", 3.7, f"CHREPTOWICZA {number}", 8.3, 0.42)
+            o.squares("back", 1.35, 3.1)
+        if "door" in signs:
+            o.sign("left", 27.2, "CHREPTOWICZA", 3.8, 0.24)
+            o.sign("left", 26.4, str(number), 3.15, 0.42)
+        E.append(o.entry(h, way, f"Blok, ul. Chreptowicza {number}", anchor, [-1, 12, -1, 31], vents,
+            "walls 13.2 m high, balcony towers 12.4 m, 1.0-1.3 m deep; porches 2.8 m high and about 3 m deep.", seen))
+
+    def short(way, number, anchor, accent, rail, west_end, seen):
+        o = _Flats(h, accent, rail, lambda side, at: dict(front=0, back=9.95, left=0, right=16.55)[side])
+        o.windows("back", (1.65, 1.45), (4.45, 1.05), (9.6, 1.0), (12.3, 1.25), (14.95, 1.25))
+        o.stairs("back", 6.14, 6.51)
+        o.porch("back", 5.5, 8.7, 2.4, 7.75)
+        for t in (6.7, 7.25):
+            o.box("back", t - 0.08, t + 0.08, 0, 0.05, 11.3, 11.46, "#3f4144")
+        o.field("back", 0.05, 16.5, 11.65, 12.95, o.GREY)
+        o.field("back", 0.05, 0.9, 1.7, 11.65, o.GREY)
+        o.field("back", 0.05, 16.5, 0.78, 1.7, o.GREY)
+        o.holes("back", 0.9, 15.8)
+        o.cellar("back", 1.5, 3.0, 4.6, 12.3)
+        o.windows("front", (1.65, 1.2), (14.85, 1.2))
+        o.tower("front", 2.95, 13.3, 1.0, 13.3, [(2.95, 8.1, 5.8, 1.5, 7.2), (8.1, 13.3, 10.9, 1.5, 12.3)])
+        o.holes("front", 0.9, 15.7)
+        o.cellar("front", 1.6, 5.6, 10.8, 14.9)
+        if west_end:
+            o.sign("left", 5.6, f"CHREPTOWICZA {number}", 8.3)
+            o.squares("left", 0.35, 2.05)
+        E.append(o.entry(h, way, f"Blok, ul. Chreptowicza {number}", anchor, [-1, 18, -1, 11], [(5.2, 6.9), (8.6, 6.9)],
+            "16.5 x 10 m, walls 13.2 m high, a balcony tower 10.6 m wide and 1 m deep on the street side, porch 2.8 m high.", seen))
+
+    common = ("Four storeys on a half-sunk cellar. West side: two porches, landings marked by painted squares with a small window, seven windows a floor. East side: a single and a double stack of balconies, each "
+              "closed on the north by a painted upright. The street end has two windows and a balcony stack with its upright on the right; the wall pieces around the corner and the north gable have no windows. ")
+    long(244143004, 5, [22.9742605, 53.8367852], "#8e3848", "#f1f0ec", 0, (1.1, 1.0), (10.7, 10.6), 0.0, True, ("west", "north", "door"), [(3.9, 7.4), (3.9, 11.0), (3.9, 15.7), (3.9, 21.2), (3.9, 24.4), (3.9, 28.9)],
+         common + "Light and middle grey plaster, maroon accents, white railing boards. Seen: the whole west side, the east side and the north gable. The street end is mostly behind trees; its window widths are estimates.")
+    short(244143002, 7, [22.9747707, 53.8367445], "#d9634e", "#d9dcdd", False,
+         "four storeys, one staircase. North side: a porch, three coral squares on the landings, two windows a floor to the viewer's right of them and three to the left (the outermost one mostly behind a birch). "
+         "Street side: a double balcony stack with a coral upright on the right and a window at each end, glimpsed between trees; the western window and the glazing behind the balconies are estimates. The two end walls were not "
+         "seen; they are left blank and unsigned by analogy with no. 11.")
+    long(244143007, 9, [22.9751297, 53.8367159], "#dd5a35", "#a9b4ba", -0.15, (0.8, 1.4), (10.3, 10.9), 0.0, False, ("north",), [(3.9, 7.4), (3.9, 10.9), (3.9, 15.8), (3.9, 21.2), (3.9, 24.3), (3.9, 29.0 - 0.3)],
+         common + "Grey plaster, orange accents, blue-grey railing boards. Seen: the east side, the street end and the squares and sign on the north gable; the west side stands behind trees, its porches and ground-floor windows show, "
+         "the rest follows no. 5. The west wall piece by the street was not seen and has no sign here.")
+    short(244143006, 11, [22.9757129, 53.8366704], "#93ab35", "#e6e7e5", True,
+         "four storeys, one staircase. North side: a porch, three green squares on the landings, two windows a floor to the viewer's right and three to the left. West end: blank, with the address and three green squares. "
+         "Street side: a double balcony stack with light boards and a pale green upright on the right, a window beyond it. Trees hide most of the street side: its western window and the glazing behind the balconies are estimates. The east end was "
+         "not seen and is left blank.")
+    long(244143005, 13, [22.9760682, 53.8366434], "#a7bd48", "#d5d9da", -0.6, (0.45, 0.4), (9.9, 9.9), 0.1, True, (), [(3.9, 6.7), (3.9, 10.3), (3.9, 15.2), (3.7, 20.4), (3.9, 23.5), (3.9, 28.3)],
+         common + "The survey puts the walls about 0.6 m south and 0.4 m east of the mapped outline. In 2019 the panels were still bare; by September 2024 the block was plastered light grey with lime squares (west side seen). The east side was only "
+         "seen in 2019, half behind spruces: the balconies follow it, the present accent on the uprights, the railing boards and the two-line sign there are estimates. The north gable was not seen and is left blank.")
+    return E
+
+
 def entries(h):
-    return _tartaczna(h)
+    return _tartaczna(h) + _chreptowicza(h)

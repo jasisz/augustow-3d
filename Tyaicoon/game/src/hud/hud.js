@@ -18,7 +18,7 @@ const SHARE_DEBOUNCE_MS = 450;
 const SHARE_MAX_WAIT_MS = 2000;
 
 export function createHud({data, params, element, controls, camera, canvas, model, streaming, clock, goTo, sceneUrl,
-  graphics, motion, requestRender = () => {}, reducedMotion = false}) {
+  graphics, motion, requestRender = () => {}, frame = () => canvas, reducedMotion = false}) {
   let namesOn = false;
   const places = buildPlaces(data);
   const byId = new Map(places.map(place => [place.id, place]));
@@ -48,7 +48,7 @@ export function createHud({data, params, element, controls, camera, canvas, mode
   let time = null;
   if (graphics) installGraphics(element('hud'), graphics, motion, currentUrl);
   installVersions(element('hud'), {views: data.experience?.views, sceneUrl, defaultScene: import.meta.env?.VITE_DEFAULT_SCENE || citySettings.scene,
-    currentUrl});
+    currentUrl, currentCamera, frame});
   const search = createPlaceSearch({
     addresses, root: element('place-search'), form: element('place-form'), input: element('place-input'), openButton: element('place-open'),
     panel: element('place-panel'), list: element('place-list'), clear: element('place-clear'), places, onChoose: place => { time?.close(); goTo(place); },

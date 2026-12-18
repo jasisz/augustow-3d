@@ -21,3 +21,9 @@ test('the way back to the default scene needs no scene parameter', () => {
   assert.equal(url.searchParams.has('scene'), false);
   assert.equal(url.searchParams.has('cam'), true);
 });
+
+test('a switch carries the exact camera', () => {
+  const url = versionUrl('https://x.test/?cam=10.5,50.5,90,0,50', today, today, old,
+    {lon: 10.1234567, lat: 50.7654321, distance: 88.126, azimuth: -Math.PI / 4, polar: Math.PI / 3});
+  assert.equal(url.searchParams.get('cam'), '10.1234567,50.7654321,88.13,45.000,60.000');
+});

@@ -55,3 +55,9 @@ Ustalenia:
 - Wymiary i kolory wszystkich pięciu są szacunkiem.
 Do zrobienia: kościół ewangelicki (róg Kilińskiego i Sienkiewicza), dawna cerkiew garnizonowa, więcej dat domów, więcej dawnych nazw ulic
 (są trzy: Wilcza, Szewska, Ruska), płynne przenikanie zamiast przeładowania.
+
+## Tartak na Lipowcu (do widoku „Dawniej", po rozszerzeniu go o Lipowiec)
+- Komin: ceglany, okrągły, zwężany, 50 m, z ciemnymi obręczami i galeryjką w niespełna połowie wysokości; wysadzony 26.06.2024
+  (radio.bialystok.pl/wiadomosci/suwalki/id/240270, augustow.org 2024). Miejsce: do ustalenia, widać go na osi ulicy w Lipowcu.
+- Hala: jasny tynk, wysoki łukowy dach, półkolisty szczyt, niższe skrzydło z pasmem okien; rozebrana wiosną 2021 (augustow.org 2021).
+- Początek tartaku: 1937 według Radia Białystok; wynik wyszukiwania mówił o 1916 (Niemcy, z elektrownią), źródło do sprawdzenia.

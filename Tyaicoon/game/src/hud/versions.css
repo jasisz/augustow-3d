@@ -14,3 +14,15 @@
   .game-view .hud .hud-versions { left: 8px; top: 62px; transform: none; }
   .game-view .hud:has(.hud-versions) .entry-hint { top: 22px; }
 }
+
+#version-fade { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 1; transition: opacity 1.8s ease-in-out; }
+#version-fade.leaving { opacity: 0; }
+#version-fade img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#version-fade span {
+  position: absolute; left: 50%; top: 12px; transform: translateX(-50%); padding: 14px 22px; border-radius: 999px; background: #f4efe2;
+  color: #15212b; font: 600 16px/1 var(--ui-font); animation: version-wait 1.4s ease-in-out infinite alternate;
+}
+#version-fade.leaving span { display: none; }
+.map:has(#version-fade) .status { visibility: hidden; }
+@keyframes version-wait { from { opacity: 1; } to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { #version-fade { transition-duration: .3s; } #version-fade span { animation: none; } }
