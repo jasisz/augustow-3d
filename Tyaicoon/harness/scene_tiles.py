@@ -73,6 +73,12 @@ RENDER_ALLOWLIST = {
     "geography": (
         "kind",
         "hydroSurface",
+        "floating",
+        "water_level_m",
+        "shore_join",
+        "water_spans",
+        "deck_sides_m",
+        "deck_side",
         "structure",
         "tunnel",
         "tunnel_type",

@@ -44,6 +44,7 @@ FACT_FIELDS = {
 
 # Closed, city-independent vocabulary (docs/MUNICIPAL.md). Reserved keys are accepted in curated files.
 KEYS = {
+    "pier": {"name", "surface", "floating", "width_m"},
     "building": {
         "name",
         "address",
@@ -269,6 +270,24 @@ def fact(value, status, source, date, method=None, **extra):
     return record
 
 
+def pier_facts(props, status, source, stamp):
+    record = {
+        k: fact(props[k], status, source, stamp)
+        for k in ("name", "surface", "floating")
+        if props.get(k) is not None
+    }
+    if "width" in props:
+        estimated = props.get("widthStatus") == "estimated"
+        record["width_m"] = fact(
+            props["width"],
+            "Estimated" if estimated else status,
+            source,
+            stamp,
+            "Typical timber walkway width" if estimated else None,
+        )
+    return record
+
+
 def canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
@@ -446,6 +465,7 @@ class Scene:
         self.frame = Frame(self.origin, self.tile_size)
         self.bbox = manifest.get("bbox")
         self.buildings, self.platforms, self.monuments, self.roads = [], [], [], defaultdict(dict)
+        self.piers = []
         if self.version == 3:
             for entry in manifest["tiles"]:
                 render = json.loads((path.parent / entry["file"]).read_text())
@@ -464,6 +484,7 @@ class Scene:
         self.ids = {b["id"]: tuple(b["tile"]) for b in self.buildings}
         self.ids.update({p["id"]: tuple(p["tile"]) for p in self.platforms})
         self.ids.update({m["id"]: tuple(m["tile"]) for m in self.monuments})
+        self.ids.update({p["id"]: tuple(p["tile"]) for p in self.piers})
 
     def _cell(self, tile, geometry):
         if tile is not None:
@@ -491,7 +512,11 @@ class Scene:
             if feature.get("context"):
                 continue
             kind = properties.get("kind")
-            if kind == "platform" or properties.get("platformVersion") or kind in MONUMENT_KINDS:
+            if kind == "pier":
+                self.piers.append(
+                    dict(id=feature["id"], tile=self._cell(tile, feature["geometry"]), properties=properties)
+                )
+            elif kind == "platform" or properties.get("platformVersion") or kind in MONUMENT_KINDS:
                 coordinates = feature["geometry"]["coordinates"]
                 if feature["geometry"]["type"] != "Point":
                     from shapely.geometry import shape
@@ -1815,6 +1840,11 @@ def build_facts(config, scene, sources, cache, work, *, log=print, allow_network
                 "footprint centroid: " + district_method,
             )
         things[tuple(b["tile"])][b["id"]] = record
+    for pier in scene.piers:
+        props = pier["properties"]
+        things[tuple(pier["tile"])][pier["id"]] = pier_facts(
+            props, "Observed", "osm", (props.get("sourceTimestamp") or osm_date)[:10]
+        )
     for p in scene.platforms:
         if p["id"] in stop_facts:
             things[tuple(p["tile"])][p["id"]] = stop_facts[p["id"]]
@@ -2252,6 +2282,8 @@ def thing_kind(thing_id, record):
         return record["kind"]
     if thing_id.startswith("building-"):
         return "building"
+    if re.search(r"-pier-\d+$", thing_id):
+        return "pier"
     if re.search(r"-(memorial|artwork|monument)-\d+$", thing_id):
         return "monument"
     return "stop"

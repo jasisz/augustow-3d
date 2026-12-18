@@ -2,6 +2,7 @@
 """Convert bounded OSM API data into clipped EPSG:4326 features."""
 
 import math
+import re
 import xml.etree.ElementTree as ET
 from collections import Counter
 
@@ -68,6 +69,20 @@ def _placement(tags):
 
 def public_art_candidate(tags):
     return tags.get("historic") in {"monument", "memorial"} or tags.get("tourism") == "artwork"
+
+
+def _pier_properties(tags, linear):
+    props = {}
+    if tags.get("surface"):
+        props["surface"] = tags["surface"]
+    if tags.get("floating") in {"yes", "no"}:
+        props["floating"] = tags["floating"] == "yes"
+    measured = re.fullmatch(r"(\d+(?:\.\d+)?)\s*m?", tags.get("width", "").strip())
+    if measured and 0 < float(measured[1]) <= 100:
+        props.update(width=float(measured[1]), widthStatus="observed")
+    elif linear:
+        props.update(width=1.8, widthStatus="estimated")
+    return props
 
 
 def read_extract(path):
@@ -166,7 +181,7 @@ def build_vectors(context):
     crossings = {i: {} for i, (_, t) in points.items() if t.get("highway") == "crossing"}
     for osm_id, way in ways.items():
         tags = _tags(way)
-        if tags.get("highway") in PATHS and tags.get("area") != "yes":
+        if tags.get("highway") in PATHS and tags.get("area") != "yes" and tags.get("man_made") != "pier":
             index.add_path(_coordinates(way, nodes), tags, osm_id)
     features = []
     bridge_names = {}
@@ -348,6 +363,24 @@ def build_vectors(context):
         tags = _tags(way)
         highway = tags.get("highway")
         name = bridge_names.get(osm_id, tags.get("name:en"))
+        if tags.get("man_made") == "pier":
+            coordinates = _coordinates(way, nodes)
+            if len(coordinates) >= 2:
+                closed = (
+                    len(coordinates) >= 4 and coordinates[0] == coordinates[-1] and tags.get("area") != "no"
+                )
+                deck = Polygon(coordinates) if closed else LineString(coordinates)
+                append(
+                    "way",
+                    way,
+                    "pier",
+                    deck,
+                    {deck.geom_type},
+                    name=name or tags.get("name"),
+                    **_pier_properties(tags, not closed),
+                )
+            # A footway on the same way is the deck itself.
+            continue
         if osm_id in context.config.get("memorial_ways", []):
             ring = _coordinates(way, nodes)
             if len(ring) < 4 or ring[0] != ring[-1]:

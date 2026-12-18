@@ -5,6 +5,7 @@ Reads STUDY/heritage/street_obs.json (what was seen on each house: storeys, colo
 dormers) and measures the rest from the GUGiK surface model: front width, depth, eave, ridge and ridge direction.
 Writes STUDY/heritage/street_auto.json, a list of architecture entries that tools/townhouses.py appends.
 """
+import os
 import json, sys, warnings
 from math import hypot
 from pathlib import Path
@@ -105,7 +106,21 @@ def roof_of(h):
     return low, ridge, "gable", "parallel" if spread_d >= spread_t else "perpendicular"
 
 
+TYPES = json.load(open("heritage/types.json")) if os.path.exists("heritage/types.json") else {}
+
+
+def typed(o):
+    """An observation may name a building type (heritage/types.json): the type gives the defaults, the observation
+    overrides them, and the measurement of the building itself still sets its size and roof."""
+    if not o.get("type"):
+        return o
+    if o["type"] not in TYPES:
+        raise SystemExit(f"{o.get('name')}: unknown building type {o['type']!r}")
+    return {**TYPES[o["type"]], **o}
+
+
 def build(o):
+    o = typed(o)
     road, anchor, W, D, h, frame = measure(o["way"], o.get("street", ""))
     rects = roof_rects(frame, W, D); m0, m1, n0, n1 = rects[0]
     eave, ridge, kind, along = roof_of(h)

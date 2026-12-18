@@ -23,8 +23,8 @@ The bounding box uses west, south, east, north. GeoJSON positions use longitude,
 
 - `buildings.features` contains footprints, stable feature IDs and height evidence. A fabric record describes an ordinary building's family and roof.
 - `architecture` contains optional models. Join each `target` to a feature ID. Translate the model's local parts using its geographic `origin`.
-- `geography.features` includes roads, paths, crossings, platforms and water. Select by `properties.kind`.
-- Optional `hydrography.features` stores surfaces, channels, routes and piers in WGS84. A district or tiled scene can be inspected with `./city water`. See the [water guide](WATER.md) for evidence, geometry and seasonal behaviour.
+- `geography.features` includes roads, paths, crossings, platforms, bridges, piers and water. Select by `properties.kind`.
+- Optional `hydrography.features` stores surfaces, channels, routes and service piers in WGS84. A district or tiled scene can be inspected with `./city water`. See the [water guide](WATER.md) for evidence, geometry and seasonal behaviour.
 - `vegetation` and `land_cover` separate individual trees from surface polygons.
 - `terrain` stores a row-major elevation grid. `experience` records a suggested starting view and limits. `clock` is optional.
 
@@ -68,6 +68,12 @@ For a lossless join of the supported feature collections, use `harness.scene_til
 The collection check covers `buildings`, `geography`, `vegetation`, `land_cover`, `street_lighting`, `outdoor_advertising` and `business_signs`. Check other layers such as fountains separately in your application.
 
 `./city verify harbor-tiles` checks referenced tile and sidecar hashes. Adding `--against harbor` also compares the reconstructed feature collections and architecture with the original scene. This check covers the feature split. It does not certify external measurements, legal rights, rendering quality or byte equality of the two scene formats.
+
+### Piers and road bridges
+
+The district builder imports OSM `man_made=pier` ways as geography of kind `pier`. A LineString has a `width` in metres (estimated at 1.8 when absent) and `widthStatus`. A closed way uses its Polygon footprint unless marked `area=no`. Optional `surface` and boolean `floating` retain mapped values. A short `shore_join` runs from the deck to the bank in WGS84. The viewer estimates freeboard, piles and rails. A scheduled landing remains a separate `hydrography` point with `role=pier`.
+
+An unambiguous road crossing carries `water_spans`, pairs of start and end fractions along the axis over open water. The deck owner is the road centreline or its mapped outline. In the latter case `deck_axis` and `deck_outline_id` link the road and parallel footways, `deck_side` identifies each walkway and `deck_sides_m` gives left and right distances from the road axis to the deck edges. Approaches use `start_deck_join` or `end_deck_join`. These references keep the crossing together in tiles. The viewer estimates abutments and support spacing. Piers and bridges can carry `water_level_m`, sampled from the fitted water plane in the terrain datum. Rebuild existing districts to derive these fields.
 
 ### Profiled rivers and short road seams
 

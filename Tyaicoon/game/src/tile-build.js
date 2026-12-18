@@ -6,6 +6,7 @@ import {landCoverMaterial, landCoverGrain, terrainParcels, parcelRaster} from '.
 import {paintPlaza} from './plaza-material.js';
 import {batchMesh, featureOutlineGeometries} from './building-fabric.js';
 import {pointInRings} from './hydrography.js';
+import {streetTexture} from './terrain-palette.js';
 import {entryIndexAt} from './feature-ranges.js';
 import {addWindowAttributes, nightLook, noteHousing} from './building-light.js';
 import {fabricLayers} from './fabric-materials.js';
@@ -96,7 +97,8 @@ export function tileInfo(manifest = {}, {parcels = 'scene'} = {}) {
 function geographyMaterial(kind, color) {
   return kind === 'water'
     ? new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, toneMapped: false })
-    : new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide });
+    : new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide,
+        map: kind === 'pier' ? streetTexture('timber') : null });
 }
 
 // Materials, textures and instanced geometries shared by every tile of a manifest. Created lazily by key

@@ -17229,147 +17229,6 @@
   ]
  },
  {
-  "target": "building-osm-way-245272682",
-  "recipe": "town_house",
-  "name": "Dawne koszary (drewniane), ul. 1 Pułku Ułanów Krechowieckich 1",
-  "anchors": {
-   "front": [
-    23.0050698,
-    53.85824
-   ]
-  },
-  "params": {
-   "front_at": "front",
-   "eave_m": 8.4,
-   "plinth_m": 0.5,
-   "colors": {
-    "wall": "#d9a842",
-    "side": "#d9a842",
-    "trim": "#8a4a34",
-    "plinth": "#8f8b84",
-    "roof": "#5f5d5a",
-    "gable": "#a5553c",
-    "glass": "#5c676c",
-    "door": "#4d3a30",
-    "frame": "#f1efe8",
-    "rail": "#34302e",
-    "chimney": "#9a4a3a",
-    "stone": "#8f8b84"
-   },
-   "cornice": {
-    "height_m": 0.25,
-    "dentils": false
-   },
-   "storeys": [
-    {
-     "sill_m": 1.45,
-     "height_m": 1.75,
-     "width_m": 0.71,
-     "bays_t_m": [
-      0.6,
-      1.81,
-      3.02,
-      4.23,
-      5.44,
-      7.85,
-      9.06,
-      10.27,
-      11.48,
-      12.69
-     ]
-    },
-    {
-     "sill_m": 5.28,
-     "height_m": 1.75,
-     "width_m": 1.15,
-     "surround": true
-    }
-   ],
-   "front": {
-    "bays_t_m": [
-     0.6,
-     1.81,
-     3.02,
-     4.23,
-     5.44,
-     6.64,
-     7.85,
-     9.06,
-     10.27,
-     11.48,
-     12.69
-    ],
-    "doors": [
-     {
-      "t_m": 6.64,
-      "width_m": 1.05,
-      "height_m": 2.3,
-      "steps": 2
-     }
-    ],
-    "gables": [
-     {
-      "t0_m": 5.58,
-      "t1_m": 7.71,
-      "eave_m": 8.4,
-      "peak_m": 9.36,
-      "kind": "stepped",
-      "steps": 2
-     }
-    ]
-   },
-   "roof": {
-    "overhang_m": 0.4,
-    "parts": [
-     {
-      "kind": "hip",
-      "ridge": "parallel",
-      "ridge_m": 11.27
-     }
-    ]
-   },
-   "walls": "timber",
-   "string_courses_m": [
-    4.17
-   ],
-   "chimneys": [
-    {
-     "t_m": 4.65,
-     "d_m": 17.45,
-     "top_m": 12.17,
-     "size_m": [
-      0.7,
-      0.6
-     ]
-    }
-   ]
-  },
-  "evidence": "Measured from the GUGiK surface model: front 13.3 m to I Pułku Ułanów Krechowieckich, depth 34.9 m, eave about 8.4 m, top 11.3 m, roof hip (parallel ridge). Seen and estimated: the long timber barracks: two storeys of yellow-ochre boards between red brick bays; the middle brick bay has a tall round-headed window under a stepped brick parapet, a second brick bay stands at the end; brown trim, brick chimneys. Outlier: the second brick bay and the big arched window need a hand-made entry. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
-  "sources": [
-   {
-    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
-    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
-    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
-    "date": "2025-05-13",
-    "status": "Derived"
-   },
-   {
-    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
-    "url": "https://www.google.com/maps",
-    "license": "(c) Google; consulted as reference",
-    "date": "2024-09",
-    "status": "Estimated"
-   },
-   {
-    "name": "OpenStreetMap contributors",
-    "url": "https://www.openstreetmap.org/way/245272682",
-    "license": "ODbL 1.0",
-    "date": "2026-12-18",
-    "status": "Observed"
-   }
-  ]
- },
- {
   "target": "building-osm-way-245272661",
   "recipe": "town_house",
   "name": "Dawne koszary (drewniane), ul. 1 Pułku Ułanów Krechowieckich 3",
@@ -17384,12 +17243,12 @@
    "eave_m": 8.4,
    "plinth_m": 0.5,
    "colors": {
-    "wall": "#d9a842",
-    "side": "#d9a842",
-    "trim": "#8a4a34",
+    "wall": "#cba24a",
+    "side": "#cba24a",
+    "trim": "#7a4632",
     "plinth": "#8f8b84",
     "roof": "#5f5d5a",
-    "gable": "#d9a842",
+    "gable": "#cba24a",
     "glass": "#5c676c",
     "door": "#4d3a30",
     "frame": "#f1efe8",
@@ -17477,7 +17336,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 12.5 m to I Pułku Ułanów Krechowieckich, depth 48.3 m, eave about 8.4 m, top 11.2 m, roof hip (parallel ridge). Seen and estimated: a two-storey former barracks house of yellow-ochre horizontal boards with brown trim, white window frames, a low hipped roof and several brick chimneys (estate type 'timber barracks'). Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 12.5 m to I Pułku Ułanów Krechowieckich, depth 48.3 m, eave about 8.4 m, top 11.2 m, roof hip (parallel ridge). Seen and estimated: a two-storey former barracks house of yellow-ochre horizontal boards with brown trim, white window frames, a low hipped roof and brick chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -17517,12 +17376,12 @@
    "eave_m": 8.19,
    "plinth_m": 0.5,
    "colors": {
-    "wall": "#d9a842",
-    "side": "#d9a842",
-    "trim": "#8a4a34",
+    "wall": "#cba24a",
+    "side": "#cba24a",
+    "trim": "#7a4632",
     "plinth": "#8f8b84",
     "roof": "#5f5d5a",
-    "gable": "#d9a842",
+    "gable": "#cba24a",
     "glass": "#5c676c",
     "door": "#4d3a30",
     "frame": "#f1efe8",
@@ -17610,7 +17469,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 14.2 m to I Pułku Ułanów Krechowieckich, depth 48.4 m, eave about 8.2 m, top 11.3 m, roof hip (perpendicular ridge). Seen and estimated: a two-storey former barracks house of yellow-ochre horizontal boards with brown trim, white window frames, a low hipped roof and several brick chimneys (estate type 'timber barracks'). Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 14.2 m to I Pułku Ułanów Krechowieckich, depth 48.4 m, eave about 8.2 m, top 11.3 m, roof hip (perpendicular ridge). Seen and estimated: a two-storey former barracks house of yellow-ochre horizontal boards with brown trim, white window frames, a low hipped roof and brick chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -17737,7 +17596,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 28.0 m to Aleja Kardynała Stefana Wyszyńskiego, depth 14.5 m, eave about 7.7 m, top 10.5 m, roof gable (parallel ridge). Seen and estimated: a long two-storey former barracks block of yellow-grey brick with a red brick string course, plain windows, a small porch and a low roof with brick chimneys (estate type 'brick barracks'). Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 28.0 m to Aleja Kardynała Stefana Wyszyńskiego, depth 14.5 m, eave about 7.7 m, top 10.5 m, roof gable (parallel ridge). Seen and estimated: a long two-storey former barracks block of yellow-grey brick with a red brick string course, plain windows, a small porch and a low roof with brick chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -17866,7 +17725,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 14.0 m to Turystyczna, depth 32.5 m, eave about 7.8 m, top 10.4 m, roof gable (parallel ridge). Seen and estimated: a long two-storey former barracks block of yellow-grey brick with a red brick string course, plain windows, a small porch and a low roof with brick chimneys (estate type 'brick barracks'). Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 14.0 m to Turystyczna, depth 32.5 m, eave about 7.8 m, top 10.4 m, roof gable (parallel ridge). Seen and estimated: a long two-storey former barracks block of yellow-grey brick with a red brick string course, plain windows, a small porch and a low roof with brick chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",

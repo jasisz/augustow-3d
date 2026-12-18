@@ -12,6 +12,50 @@ from .architecture import SURFACE_PATTERNS
 from .scene_tiles import FEATURE_SECTIONS, reassemble
 
 
+def _validate_water_structure(feature):
+    p = feature["properties"]
+    kind = p.get("kind")
+    if kind not in {"pier", "bridge"}:
+        return
+
+    def number(x):
+        return type(x) in (float, int) and math.isfinite(x)
+
+    def pair(values):
+        return isinstance(values, (tuple, list)) and len(values) == 2 and all(map(number, values))
+
+    fid = feature["id"]
+    if "water_level_m" in p and not number(p["water_level_m"]):
+        raise ValueError(f"Invalid water level for {fid}")
+    if kind == "pier":
+        geom = feature["geometry"]["type"]
+        width = p.get("width")
+        if geom not in {"LineString", "Polygon"} or (
+            ("width" in p or geom == "LineString") and not (number(width) and width > 0)
+        ):
+            raise ValueError(f"Invalid pier geometry or width for {fid}")
+        if "floating" in p and not isinstance(p["floating"], bool):
+            raise ValueError(f"Invalid floating status for {fid}")
+        if "surface" in p and not isinstance(p["surface"], str):
+            raise ValueError(f"Invalid pier surface for {fid}")
+        if "shore_join" in p:
+            join = p["shore_join"]
+            if not isinstance(join, list) or len(join) != 2 or not all(map(pair, join)):
+                raise ValueError(f"Invalid shore connection for {fid}")
+    if "water_spans" in p:
+        spans = p["water_spans"]
+        if (
+            not isinstance(spans, list)
+            or not spans
+            or not all(pair(s) and 0 <= s[0] < s[1] <= 1 for s in spans)
+        ):
+            raise ValueError(f"Invalid water spans for {fid}")
+    if "deck_sides_m" in p and not (pair(p["deck_sides_m"]) and min(p["deck_sides_m"]) > 0):
+        raise ValueError(f"Invalid bridge sides for {fid}")
+    if "deck_side" in p and p["deck_side"] not in ("left", "right"):
+        raise ValueError(f"Invalid bridge walkway for {fid}")
+
+
 def _validate_patterns(scene):
     for spec in scene.get("architecture", []):
         for part in spec.get("parts", []):
@@ -32,6 +76,8 @@ def validate_scene(scene):
             geom = shape(f["geometry"])
             if geom.is_empty or not geom.is_valid or any(not math.isfinite(x) for x in geom.bounds):
                 raise ValueError(f"Invalid geometry for {f['id']}")
+            if section == "geography":
+                _validate_water_structure(f)
             if section == "buildings":
                 p = f["properties"]
                 if geom.geom_type not in {"Polygon", "MultiPolygon"} or not 0 < p["height_m"] < math.inf:
@@ -88,7 +134,10 @@ def verify_manifest(directory, data, original=None, *, check_facts=True):
         if cell in cells:
             raise ValueError(f"Duplicate tile {cell}")
         cells.add(cell)
-        _validate_patterns(checked_file(directory, tile["file"]))
+        render = checked_file(directory, tile["file"])
+        _validate_patterns(render)
+        for feature in render.get("geography", []):
+            _validate_water_structure(feature)
         checked_file(directory, tile["props"])
     if data.get("unplaced"):
         checked_file(directory, data["unplaced"]["file"])

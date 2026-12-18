@@ -48,7 +48,7 @@ def terrain(context, slots, args):
     slots["terrain"] = grid
 
 
-@stage("geography", version=1, writes=("geography", "_geo_metrics"))
+@stage("geography", version=2, writes=("geography", "_geo_metrics"))
 def geography(context, slots, args):
     from .geography_osm import build_vectors
 
@@ -107,15 +107,17 @@ def surfaces(context, slots, args):
     transit_sweep(context, slots, args)
 
 
-@stage("water", version=1, reads=("terrain", "geography"), writes=("geography", "hydrography"))
+@stage("water", version=2, reads=("terrain", "geography"), writes=("geography", "hydrography"))
 def water_stage(context, slots, args):
     from .hydrography import check_water, surface_levels, water_layer
+    from .water_structures import attach_water_structures
 
     features = slots["geography"]["features"]
     water = water_layer(features)
     check_water(water, context.config.get("water_checks", []))
     if water["features"]:
         surface_levels(water, slots["terrain"])
+        attach_water_structures(features, water, context.bbox)
         for f in features:
             if f["properties"]["kind"] == "water":
                 f["properties"]["hydroSurface"] = True

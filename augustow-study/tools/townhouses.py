@@ -2907,7 +2907,13 @@ E.append(entry(245166446, "Dom drewniany ze sklepem, ul. Mostowa 6", [22.9813231
     cornice=dict(height_m=0.15),
     storeys=[dict(sill_m=0.8, height_m=1.9, width_m=1.9, bays_t_m=[1.8, 4.9, 10.8])],
     front=dict(doors=[dict(t_m=6.5, width_m=1.0, height_m=2.2, steps=2), dict(t_m=7.9, width_m=0.9, height_m=2.2, steps=2)]),
-    blocks=[dict(rect_m=[4.1, 8.5, 0.8, 5.4], from_m=3.4, to_m=6.3, color=_M6_TIMBER, top=_M6_TIMBER),
+    walls="timber",
+    blocks=[dict(rect_m=[4.1, 8.5, 0.8, 5.4], from_m=3.4, to_m=6.3, color=_M6_TIMBER, top=_M6_TIMBER, pattern="timber"),
+            # timber dormers standing out of both end slopes of the main roof, each with a window to the side
+            dict(rect_m=[0.5, 3.0, 4.6, 8.6], from_m=3.4, to_m=6.0, color=_M6_TIMBER, top=_M6_TIMBER, pattern="timber"),
+            dict(rect_m=[9.5, 12.0, 4.6, 8.6], from_m=3.4, to_m=6.0, color=_M6_TIMBER, top=_M6_TIMBER, pattern="timber"),
+            dict(rect_m=[0.44, 0.5, 5.9, 7.3], from_m=4.3, to_m=5.5, color=_M6_GLASS, top=_M6_GLASS),
+            dict(rect_m=[12.0, 12.06, 5.9, 7.3], from_m=4.3, to_m=5.5, color=_M6_GLASS, top=_M6_GLASS),
             dict(rect_m=[4.9, 5.7, 0.74, 0.8], from_m=4.3, to_m=5.7, color=_M6_GLASS, top=_M6_GLASS),
             dict(rect_m=[6.9, 7.7, 0.74, 0.8], from_m=4.3, to_m=5.7, color=_M6_GLASS, top=_M6_GLASS),
             dict(rect_m=[3.8, 8.8, 0.04, 0.1], from_m=3.7, to_m=4.6, color="#3a3a3c", top="#3a3a3c"),
@@ -2915,13 +2921,16 @@ E.append(entry(245166446, "Dom drewniany ze sklepem, ul. Mostowa 6", [22.9813231
     roof=dict(overhang_m=0.45, parts=[
         dict(rect_m=[0, 12.5, 1.7, 10.2], kind="hip", ridge_m=8.0),
         dict(rect_m=[3.6, 9.0, 0, 3.2], kind="hip", ridge="perpendicular", ridge_m=4.5),
-        dict(rect_m=[3.9, 8.7, 0.6, 5.6], kind="hip", ridge="perpendicular", eave_m=6.3, ridge_m=7.8)]),
+        dict(rect_m=[3.9, 8.7, 0.6, 5.6], kind="hip", ridge="perpendicular", eave_m=6.3, ridge_m=7.8),
+        dict(rect_m=[0.3, 3.2, 4.4, 8.8], kind="hip", ridge="parallel", eave_m=6.0, ridge_m=7.2),
+        dict(rect_m=[9.3, 12.2, 4.4, 8.8], kind="hip", ridge="parallel", eave_m=6.0, ridge_m=7.2)]),
     chimneys=[dict(t_m=3.2, d_m=6.2, top_m=9.0)]),
     "12.5 m front, 10.2 m deep, the middle 5.4 m stepping 1.7 m forward; main ridge about 8.0 m parallel to the street, eaves about "
     "3.4-4 m, and a raised part about 6.3-7.8 m high over the middle front.",
     "white boarded ground floor with large shop windows and two doors on a step, a low grey sheet roof skirt, an upper storey of "
     "orange-brown boards over the middle with two windows, a balcony with a dark rail and a shop sign, hipped grey sheet roofs and a "
-    "brick chimney. Board cladding is drawn as plain colour; window and door positions are estimates.",
+    "brick chimney; timber dormers stand out of both end slopes (pointed out by the project author; their size is an estimate). "
+    "Window and door positions are estimates.",
     [{"name": "Google Street View, Mostowa / Mlynska corner, September 2024 (looked at in a browser; visual reference only, not copied)",
       "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": "2024-09", "status": "Estimated"}]))
 
@@ -2984,7 +2993,7 @@ def _holy_family():
             face("front", d, 16.52-r, 0.46, 8.29, head, glass, 0.06, 0.09)
     nave(6.23, 26.37, 23.85, 29.55, 9.91, 16.3)
     # Return the two shoulders into the narrower, hipped end over the ambulatory.
-    block(9.95, 22.65, 29.55, 36.87, 4.6, 11.78, buff, sheet)
+    block(9.95, 22.65, 29.55, 36.87, 4.6, 12.23, buff, sheet)
     for k, ridge in enumerate((14.78, 14.28, 13.62, 12.62)):
         r, d = 9.88-0.93*k, 29.55+1.04*k
         eave = min(11.62, round(16.3-0.635*r, 2))
@@ -2993,7 +3002,7 @@ def _holy_family():
         parts.append(dict(kind="gable", ridge="perpendicular", rect_m=[16.3-r, 16.3+r, d, d+1.04],
                           eave_m=eave, ridge_m=ridge, overhang_m=0.18))
     parts.extend([
-        dict(kind="hip", ridge="perpendicular", rect_m=[9.95, 22.65, 23.24, 36.87], eave_m=11.78, ridge_m=16.27),
+        dict(kind="hip", ridge="perpendicular", rect_m=[9.95, 22.65, 23.24, 36.87], eave_m=12.23, ridge_m=16.31),
         # Low roof wrapping the aisles and the two oblique porches. The back corner planes cut the hip.
         dict(kind="hip", rect_m=[3.78, 29.72, 19.6, 41], eave_m=4.62, ridge_m=11.15),
         dict(kind="gable", ridge="perpendicular", rect_m=[6.36, 25.82, 6, 25], ridge_m=10.58),
@@ -3110,7 +3119,7 @@ def _st_john():
     # the tower. The upper roof turns into a hip just above the presbytery.
     parts = [
         dict(kind="hip", ridge="perpendicular", rect_m=[-0.58, 7.88, 6.7, 29.05], eave_m=14.32, ridge_m=18.2),
-        dict(kind="gable", ridge="perpendicular", rect_m=[-6.64, 13.82, 3.75, 28.64], eave_m=6.08, ridge_m=15.48),
+        dict(kind="gable", ridge="perpendicular", rect_m=[-6.64, 13.82, 3.75, 27.42], eave_m=6.08, ridge_m=15.48),
         dict(kind="gable", ridge="perpendicular", rect_m=[-6.61, 13.81, 3.75, 10.77], eave_m=8.7, ridge_m=18.31),
         dict(kind="gable", ridge="perpendicular", rect_m=[-6.65, 13.85, 0.08, 4.65], eave_m=6.07, ridge_m=15.92)]
     block(-0.58, 7.88, 7.3, 28.88, 6.03, 14.32, brick, tile)
@@ -3212,7 +3221,10 @@ def _st_john():
             p.window(side, line, d, 1.12, 3.08, 4.85, bar, glass, panes=3, out=0.15)
         a, b = sorted((line, line-3.1*sign))
         p.block(a, b, 27.03, 32.87, 6.06, 7.95, brick, tile)
-        rear.append(dict(kind="gable", rect_m=[a, b, 27.03, 32.87], eave_m=7.95, ridge_m=10.39))
+        rear.append(dict(kind="gable", rect_m=[a, b, 27.03, 32.87], eave_m=7.95, ridge_m=9.55))
+        for s in (-1, 1):
+            for k in range(6):
+                p.face(side, line, 29.95+s*(2.65-0.4*k), 0.41, 7.8, 8.19+0.44*k, brick, 0.27, 0.32)
         p.window(side, line, 29.95, 1.02, 7.06, 8.45, bar, glass)
         for k, w in enumerate((0.85, 0.51, 0.17)):
             p.face(side, line, 29.95, w, 8.45+0.16*k, 8.61+0.16*k, glass, 0.14, 0.16)
@@ -3257,10 +3269,60 @@ E.append(entry(244227221, "Plebania i lewa nawa kościoła św. Jana Chrzciciela
     "The same red brick, stone basement, dark sheet roofs, left entrance and the gabled end rooms with gridded "
     "windows. Estimated proportions, repeated far-side details, basement lights and the central rear projection, "
     "which is only partly visible in the photographs.",
-    [_JAN_VIEWS[i-1] for i in (1, 2, 3, 4, 5)]))
+    _JAN_VIEWS[:5]))
 for _part in E[-2:]:
     _part["sources"][0] = _ne_sheet("N-34-82-B-d-4-3", 1696251)
     _part["ground_anchor"] = dict(location=[22.9634138, 53.8526975], offset_m=0)
+
+# Former barracks no. 1 (os. Bema): long timber block between three red brick bays, front to the estate yard (east).
+def _barracks_1():
+    board, brick, brown, glass, white = "#cba24a", "#a5553c", "#7a4632", "#4d595e", "#f1efe8"
+    B = []
+    def blk(t0, t1, d0, d1, low, high, color, pattern=None, top=None):
+        b = dict(rect_m=[round(v, 2) for v in (t0, t1, d0, d1)], from_m=low, to_m=high, color=color, top=top or color)
+        if pattern: b["pattern"] = pattern
+        B.append(b)
+    def bay(c, half, top, steps):               # a brick bay standing 0.5 m proud of the boards, with a stepped parapet
+        blk(c - half, c + half, -0.5, 1.0, 0.0, top, brick, "brick")
+        for k in range(1, steps + 1):
+            blk(c - half + 0.7 * k, c + half - 0.7 * k, -0.5, 0.6, top, top + 0.45 * k, brick, "brick")
+        for x in (c - half, c + half):          # corner piers
+            blk(x - 0.25, x + 0.25, -0.62, -0.5, 0.0, top + 0.25, brick, "brick")
+        blk(c - half - 0.1, c + half + 0.1, -0.6, -0.5, 4.3, 4.55, "#8c4632")
+    bay(17.45, 2.9, 11.4, 2)
+    blk(16.3, 18.6, -0.56, -0.5, 4.9, 9.9, white); blk(16.5, 18.4, -0.6, -0.56, 5.1, 9.7, glass)       # tall window
+    blk(16.75, 18.15, -0.56, -0.5, 0.2, 3.3, white); blk(16.9, 18.0, -0.6, -0.56, 0.2, 3.1, "#5a3324")  # door
+    for c in (5.2, 29.7):
+        bay(c, 2.1, 10.2, 1)
+        for low in (1.4, 5.3):
+            blk(c - 0.75, c + 0.75, -0.56, -0.5, low - 0.15, low + 2.05, white)
+            blk(c - 0.6, c + 0.6, -0.6, -0.56, low, low + 1.9, glass)
+    for t in (0.12, 3.0, 7.4, 9.9, 12.2, 14.4, 20.5, 22.7, 25.0, 27.5, 31.9, 34.78):                    # upright trim boards
+        blk(t - 0.09, t + 0.09, -0.07, 0.0, 0.6, 8.2, brown)
+    for low in (0.5, 4.25, 8.05):                                                                       # horizontal rails
+        for a, b in ((0.0, 3.1), (7.3, 14.55), (20.35, 27.6), (31.8, 34.9)):
+            blk(a, b, -0.08, 0.0, low, low + 0.16, brown)
+    windows = [1.55, 8.65, 11.05, 13.3, 21.6, 23.85, 26.25, 33.35]
+    return dict(
+        eave_m=8.3, plinth_m=0.5, walls="timber",
+        colors=dict(wall=board, trim=brown, plinth="#8f5a48", roof="#6b6866", gable=board, glass=glass, door="#5a3324", frame=white,
+                    chimney="#9a4a3a", stone="#8f8b84"),
+        cornice=dict(height_m=0.25),
+        storeys=[dict(sill_m=1.4, height_m=1.9, width_m=1.1, surround=True, bays_t_m=windows),
+                 dict(sill_m=5.3, height_m=1.9, width_m=1.1, surround=True, bays_t_m=windows)],
+        facades=dict(back=dict(bays_m=[2.0, 5.0, 8.0, 11.0, 14.0, 17.5, 21.0, 24.0, 27.0, 30.0, 33.0]),
+                     left=dict(bays_m=[3.3, 6.7, 10.0]), right=dict(bays_m=[3.3, 6.7, 10.0])),
+        blocks=B, roof=dict(overhang_m=0.5, parts=[dict(kind="hip", ridge_m=11.0)]),
+        chimneys=[dict(t_m=t, d_m=6.6, top_m=12.3) for t in (3.5, 10.5, 24.5, 31.5)])
+
+E.append(entry(245272682, "Dawne koszary (drewniano-ceglane), ul. 1 Pułku Ułanów Krechowieckich 1", [23.00556, 53.85863], _barracks_1(),
+    "34.9 m long, 13.3 m deep; roof edge about 8.7-9.3 m and ridge about 10.8-11 m along the building; three raised parts on the "
+    "long axis at about 5, 17.5 and 30 m reaching 12-13 m.",
+    "yellow-ochre horizontal boards with brown upright and horizontal trim between three red brick bays: the middle one with a tall "
+    "round-headed window (drawn square-headed) and a stepped parapet, the two outer ones lower; white window frames, brick chimneys, "
+    "a low hipped roof. The view is from 2012; window counts, the bay widths and the back and end walls are estimates.",
+    [{"name": "Google Street View inside the former barracks estate, 2012 (looked at in a browser; visual reference only, not copied)",
+      "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": "2012", "status": "Estimated"}]))
 
 # Whole streets recorded house by house (tools/street_auto.py); a hand-made entry above always wins.
 import os

@@ -31,10 +31,12 @@ float wallLine(float cell, float pixel, float radius) {
 ` + shader.fragmentShader.replace('#include <emissivemap_fragment>', `
 if (vMasonry > .5 && abs(vWallNormal.y) < .25) {
   bool brick = vMasonry < 1.5;
-  float row = vWallPosition.y / (brick ? .27 : .20);
+  float row = vWallPosition.y / (brick ? .27 : .24);
   float pixel = fwidth(row);
-  float fade = 1. - smoothstep(.16, .45, pixel);
-  float shade = .10 * wallLine(row - .10, pixel, .05) - .26 * wallLine(row, pixel, .055);
+  float fade = 1. - smoothstep(.22, .6, pixel);
+  // Boards read by the shadow under each lap, so their gap is drawn wider and darker than a mortar bed.
+  float shade = brick ? .10 * wallLine(row - .10, pixel, .05) - .26 * wallLine(row, pixel, .055)
+    : .13 * wallLine(row - .14, pixel, .07) - .44 * wallLine(row, pixel, .075);
   if (brick) {
     vec2 along = normalize(vec2(vWallNormal.z, -vWallNormal.x));
     float column = dot(vWallPosition.xz, along) / .65;
@@ -54,7 +56,7 @@ function installLandmarkSurface(material, lift) {
     toneAtNight(shader, lift);
     wallPatterns(shader);
   };
-  material.customProgramCacheKey = () => lift ? 'landmark-tone-2' : 'landmark-finish-tone-2';
+  material.customProgramCacheKey = () => lift ? 'landmark-tone-3' : 'landmark-finish-tone-3';
 }
 
 // Every landmark uses the same parameters, so they share one material instance.

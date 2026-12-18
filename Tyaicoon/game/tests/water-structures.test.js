@@ -1,0 +1,149 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {computeTile} from '../src/geometry.js';
+import {createSharedResources, tileInfo, wrapV1} from '../src/tile-build.js';
+import {describe, selectableType} from '../src/hud/selectable.js';
+import {buildDetails} from '../src/hud/details-kinds.js';
+
+// Local x/z in metres. The first terrain height is the datum for the wrapped scene.
+const at = (x, z) => [x / 111320, -z / 111132];
+const bbox = [...at(-120, 120), ...at(120, -120)];
+const line = (id, properties, ...coords) => ({id, properties, geometry: {type: 'LineString', coordinates: coords.map(p => at(...p))}});
+const rect = (x, z, w, h) => [at(x, z), at(x+w, z), at(x+w, z+h), at(x, z+h), at(x, z)];
+const polygon = (id, properties, ...rings) => ({id, properties, geometry: {type: 'Polygon', coordinates: rings}});
+function fixture(features, tiled = false) {
+  const terrain = {bbox, columns: 3, rows: 3, elevations: Array(9).fill(100)};
+  const tile = wrapV1({version: 1, bbox, geography: {features}, terrain});
+  if (tiled) {
+    tile.v1 = false;
+    tile.manifest = {origin: [0, 0], bbox, tile_size_m: 125, terrain: {datum_m: 100}};
+  }
+  return {tile, info: tileInfo(tile.manifest)};
+}
+function points(mesh) {
+  const a = mesh.geometry.attributes.position.array;
+  assert.ok(a.length > 0 && a.every(Number.isFinite));
+  return Array.from({length: a.length / 3}, (_, i) => [...a.slice(i * 3, i * 3 + 3)]);
+}
+const batch = (out, kind) => out.items.find(i => i.material === 'geo:' + kind);
+const close = (x, y) => Math.abs(x - y) < 1e-4;
+function range(points, index) {
+  const values = points.map(p => p[index]);
+  return [Math.min(...values), Math.max(...values)].map(n => Math.round(n * 1000) / 1000);
+}
+function area(vertices) {
+  let total = 0;
+  for (let i = 0; i < vertices.length; i += 3) {
+    const [a, b, c] = vertices.slice(i, i + 3);
+    total += Math.abs((b[0]-a[0])*(c[2]-a[2]) - (c[0]-a[0])*(b[2]-a[2])) / 2;
+  }
+  return total;
+}
+
+test('piers share lit timber batches with distinct picks, freeboard, piles and size-dependent rails', () => {
+  const p = {kind: 'pier', width: 1.8, water_level_m: 101};
+  const features = [
+    line('short', p, [0, 0], [12, 0]),
+    line('long', {...p, floating: true}, [0, 10], [30, 10]),
+    line('wide', {...p, width: 3}, [0, 20], [12, 20]),
+    polygon('platform', {kind: 'pier', water_level_m: 101}, rect(0, 30, 12, 6), rect(3, 32, 2, 2)),
+  ];
+  for (const tiled of [false, true]) {
+    const {tile, info} = fixture(features, tiled);
+    tile.context.push({...features[0], context: true});
+    const out = computeTile(tile, info);
+    const deck = batch(out, 'pier'), piles = batch(out, 'pile');
+    assert.equal(out.items.filter(i => ['geo:pier', 'geo:pile'].includes(i.material)).length, 2);
+    assert.equal(deck.span.refs.length, 4);
+    assert.equal(deck.user.lightingReceiver, 'ground');
+    assert.ok(deck.receiveShadow && deck.castShadow && !deck.user.waterColor);
+    const shared = createSharedResources(tile.manifest);
+    const timber = shared.material('geo:pier', out.params['geo:pier']);
+    assert.ok(timber.isMeshStandardMaterial && timber.map.generateMipmaps);
+    shared.dispose();
+    const vertices = points(deck);
+    assert.equal(deck.geometry.attributes.uv.array.length, vertices.length * 2);
+    const part = (mesh, i) => points(mesh).slice(i ? mesh.span.ends[i - 1] * 3 : 0, mesh.span.ends[i] * 3);
+    assert.deepEqual(range(part(deck, 0), 2), [-.9, .9]);
+    assert.deepEqual(range(part(deck, 1), 1), [1.42, 1.42]);
+    assert.deepEqual(range(part(deck, 2), 1), [1.52, 1.52]);
+    assert.ok(close(area(part(deck, 3)), 68), 'the platform respects the mapped hole');
+    const short = part(piles, 0);
+    assert.ok(short.some(([x, y]) => x > 3 && x < 9 && y < 1));
+    assert.ok(range(short, 1)[1] <= 1.52);
+    for (const i of [1, 2, 3]) assert.ok(range(part(piles, i), 1)[1] > 2.2);
+  }
+});
+
+test('landing overlaps dry ground and the fallback clears draped water', () => {
+  const pier = line('landing', {kind: 'pier', width: 1.8, shore_join: [at(0, 0), at(-3.25, 0)]}, [0, 0], [15, 0]);
+  const {tile, info} = fixture([pier, polygon('wet', {kind: 'water'}, rect(-2, -10, 30, 20))]);
+  const out = computeTile(tile, info);
+  const pts = points(batch(out, 'pier'));
+  assert.ok(pts.some(([x, y]) => x < -3 && close(y, .12)));
+  assert.ok(pts.filter(([x]) => x >= -2).every(([, y]) => y > 1.55));
+  assert.equal(selectableType(pier), 'pier');
+  assert.equal(describe('pier', pier).title, 'Pier');
+  const record = {...pier, properties: {...pier.properties, floating: false, surface: 'wood'}};
+  const card = buildDetails({type: 'pier', record});
+  assert.ok(card.lines.some(l => l.text === 'Wood'));
+  assert.ok(card.lines.some(l => l.text === 'No'));
+});
+
+const bridge = {kind: 'bridge', structure: 'centerline', layer: '1', bridge: true};
+const road = {highway: 'tertiary', surface: 'sett', width: 6};
+test('one continuous carriageway and two separate side finishes above a 90 m wet span', () => {
+  const leader = {kind: 'bridge', structure: 'deck-outline', deck_axis: [at(-50, 0), at(50, 0)],
+    deck_sides_m: [5, 7], water_spans: [[.05, .95]], water_level_m: 100.22};
+  const walk = {...bridge, highway: 'footway', deck_outline_id: 'deck', width: 2};
+  const features = [
+    polygon('deck', leader, rect(-50, -5, 100, 12)),
+    line('road', {...bridge, ...road, deck_outline_id: 'deck'}, [-50, 0], [50, 0]),
+    line('walk-a', {...walk, deck_side: 'left', surface: 'asphalt'}, [50, -4], [-50, -4]),
+    line('walk-b', {...walk, deck_side: 'right', surface: 'paving_stones'}, [-50, 6], [50, 6]),
+    line('approach', {kind: 'road', ...road, width: 7, end_deck_join: {target: 'deck', edge: [at(-50, -3), at(-50, 3)]}},
+      [-90, 2], [-50, 0]),
+    line('path', {kind: 'path', highway: 'footway', width: 2, start_deck_join: {
+      target: 'deck', edge: [at(50, 3), at(50, 7)], rise_m: .12}}, [50, 6], [80, 8]),
+  ];
+  for (const tiled of [false, true]) {
+    const {tile, info} = fixture(features, tiled);
+    // Opposite cross slopes at either end formerly let independently triangulated slabs poke through.
+    tile.terrain.elevations = [100, 100, 115, 104, 100, 106, 115, 100, 100];
+    const out = computeTile(tile, info);
+    const {roadDecks, elevation} = computeTile(tile, info, {decksOnly: true});
+    const profile = roadDecks.get('deck');
+    const ramp = roadDecks.get('approach');
+    assert.ok(close(ramp(-50, 0), profile(-50, 0)) && close(ramp(-90, 2), elevation(-90, 2)));
+    assert.ok(close(ramp(-60, .5), profile(-60, .5) +
+      (elevation(-60, .5) - profile(-60, .5)) * Math.hypot(10, .5) / 20));
+    assert.deepEqual(out.decks.map(d => d.id), ['deck']);
+    const surfaces = out.decks[0].street.surfaces;
+    for (const [kind, lo, hi, rise] of [['roadSetts', -3, 3, .62], ['asphalt', -5, -3, .74], ['pavement', 3, 7, .74]]) {
+      const strip = points(surfaces.find(s => s.kind === kind));
+      assert.deepEqual(range(strip, 2), [lo, hi]);
+      assert.ok(Math.abs(area(strip) - 100 * (hi - lo)) < .001);
+      assert.ok(strip.every(([x, y, z]) => close(y, profile(x, z) + rise)));
+    }
+    const slab = points(batch(out, 'bridge'));
+    assert.ok(slab.every(([x, y, z]) => z <= -5 || z >= 7 || y < profile(x, z)), 'no competing top under the finishes');
+    for (const bank of [-45, 45]) assert.ok(slab.some(([x, y]) => Math.abs(x - bank) < 1 && y < 0));
+    for (const x0 of [-22.5, 0, 22.5]) assert.ok(slab.some(([x, y]) => Math.abs(x - x0) < 1 && y < 0));
+    const rail = points(batch(out, 'railing'));
+    for (const side of [-5, 7]) assert.ok(rail.some(([x, y, z]) => Math.abs(z - side) < .3 && y > profile(x, z) + 1.75));
+    for (const [kind, x, zs, rise] of [['roadSetts', -50, [-3, 3], .62], ['pavement', 50, [3, 7], .74]]) {
+      const approach = points(out.street.surfaces.find(s => s.kind === kind));
+      for (const z of zs) assert.ok(approach.some(([u, y, v]) => close(u, x) && close(v, z) && close(y, profile(x, z) + rise)));
+    }
+  }
+});
+
+test('a water crossing without an outline keeps its own id, sidewalk tags and clear centre span', () => {
+  const {tile, info} = fixture([line('bridge', {...bridge, ...road, water_spans: [[.25, .75]],
+    sidewalk: {right: 'yes', left: 'no'}, sidewalkSurface: {right: 'asphalt'}}, [-20, 0], [20, 0])]);
+  const out = computeTile(tile, info);
+  assert.deepEqual(out.decks.map(d => d.id), ['bridge']);
+  assert.deepEqual(range(points(out.decks[0].street.surfaces.find(s => s.kind === 'asphalt')), 2), [3, 5.5]);
+  assert.ok(!points(batch(out, 'bridge')).some(([x, y]) => Math.abs(x) < 8 && y < .2));
+});

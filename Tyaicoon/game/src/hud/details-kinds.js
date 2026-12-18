@@ -251,13 +251,22 @@ function bridgeLines(c) {
   const axis = c.props.deck_axis, m = Array.isArray(axis) && axis.length > 1 ? lengthMetres(axis) : 0;
   return {thing: m > 20 ? [line(c, 'length', 'Length', m >= 1000 ? km(m) : `${Math.round(m / 10) * 10} m`, sceneFact('Derived', 'osm', null), {measures: ['street']})] : [], place: []};
 }
+function pierLines(c) {
+  const t = c.thing ?? {}, p = c.props, thing = [];
+  const mapped = sceneFact('Observed', 'osm', p.sourceTimestamp);
+  if (p.surface) thing.push(line(c, 'surface', 'Surface', readable(p.surface), t.surface ?? mapped));
+  if (typeof p.floating === 'boolean') thing.push(line(c, 'floating', 'Floating', p.floating ? 'Yes' : 'No', t.floating ?? mapped));
+  if (p.width && (t.width_m || p.widthStatus === 'observed'))
+    thing.push(line(c, 'width', 'Width', p.width + ' m', t.width_m ?? mapped));
+  return {thing, place: []};
+}
 function waterLines(c) {
   const nav = c.props.navigation;
   return {thing: present(nav) ? [line(c, 'navigation', 'Boats', String(nav).replace(/^Contains a /, '').replace(/^./, ch => ch.toUpperCase()), sceneFact('Observed', 'osm', null))] : [], place: []};
 }
 
 const READERS = {building: buildingLines, landmark: buildingLines, education: buildingLines, fuel: buildingLines, stop: stopLines, vehicle: vehicleLines,
-  street: streetLines, bridge: bridgeLines, monument: monumentLines, water: waterLines, fountain: () => ({thing: [], place: []})};
+  street: streetLines, bridge: bridgeLines, pier: pierLines, monument: monumentLines, water: waterLines, fountain: () => ({thing: [], place: []})};
 export const DETAIL_KINDS = Object.fromEntries(Object.keys(READERS).map(k => [k, {read: READERS[k]}]));
 
 // --- The short form at the thing ----------------------------------------------------------------------------------------------
@@ -273,6 +282,7 @@ export const SHORT_LINES = {
   street: ['length', 'rides', 'named', 'surface'],
   monument: ['artist', 'subject', 'unveiled', 'form'],
   bridge: ['length'],
+  pier: ['surface', 'floating', 'width'],
   water: ['navigation'],
   fountain: [],
 };

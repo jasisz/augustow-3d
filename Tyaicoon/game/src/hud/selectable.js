@@ -1,6 +1,6 @@
 // What a click can select in the game view, and what it is called (game/README.md, section 4, "Selecting").
 //
-// A whitelist, decided from a feature's own record: buildings, streets that have a name, bridges, stops, transit
+// A whitelist, decided from a feature's own record: buildings, streets that have a name, bridges, piers, stops, transit
 // vehicles, monuments, fountains and water that has a name. Ground, grass, plazas, unnamed water, street surface
 // without a street name, lamps, trees, signs, signals, crossings and cars are not selectable: the game view treats
 // them as empty space. The words "Object" and "Selected object" never reach the screen: a thing without a name shows
@@ -49,6 +49,7 @@ export function selectableType(feature, architecture = null, moving = null) {
   if (props.kind === 'fountain') return 'fountain';
   if (props.kind === 'memorial' || props.kind === 'monument') return 'monument';
   if (props.kind === 'platform') return 'stop';
+  if (props.kind === 'pier') return 'pier';
   if (props.kind === 'bridge') return 'bridge';
   if (props.kind === 'road' || props.kind === 'path') return text(props.name) ? 'street' : null;
   if (props.kind) return null;                      // trees, lamps, signs, signals, crossings, plazas, advertising, rail ...
@@ -87,6 +88,7 @@ export function describe(type, feature, architecture = null, moving = null) {
       return name ? {...named(name, kind, family, address), official} : named(kind, '', family, address);
     }
     case 'street': return named(text(props.name), '');
+    case 'pier': return text(props.name) ? named(text(props.name), 'Pier') : named('Pier', '');
     case 'bridge': return text(props.name) ? named(text(props.name), 'Bridge') : named('Bridge', ROADS[props.highway] ? `Carries a ${ROADS[props.highway].toLowerCase()}` : '');
     case 'stop': return text(props.name) ? named(text(props.name), STOPS[props.mode] ?? 'Stop') : named(STOPS[props.mode] ?? 'Stop', '');
     case 'vehicle': {

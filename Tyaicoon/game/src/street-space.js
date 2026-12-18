@@ -25,7 +25,9 @@ const colors = {
   stopSeat: '#8a6346', stopBin: '#515953', stopPaper: '#e1e3d8',
   shelterRoof: '#515d60',
 };
-const base = 0.62;
+export const streetOffset = 0.62;
+const base = streetOffset;
+export const approachBlend = (distance, length, ends) => Math.max(0, 1 - distance / Math.min(20, length / ends));
 const key = (point, layer) => `${point[0].toFixed(2)},${point[1].toFixed(2)},${layer ?? 0}`;
 const length = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const normal = (a, b) => {
@@ -34,7 +36,7 @@ const normal = (a, b) => {
 }; // right of way direction in X/Z
 const lerp = THREE.MathUtils.lerp;
 const belowGround = (p) => p.tunnel || p.indoor || p.location === 'underground';
-function widthOf(p) {
+export function widthOf(p) {
   return (
     p.width ||
     p.width_m ||
@@ -51,7 +53,7 @@ function surfaceMaterial(surface, fallback, cycling = false) {
   if (kind === 'asphalt' && cycling) return 'cycle';
   return kind ?? fallback;
 }
-function profile(points) {
+export function streetProfile(points) {
   const distances = [0];
   const normals = points.slice(1).map((b, i) => normal(points[i], b));
   const rows = points.map((p, i) => {
@@ -165,7 +167,7 @@ export function buildStreetSpace(features, project, elevation, roadDecks = new M
 // `uvOrigin` ([x, z] of the frame origin in the scene frame) keeps world-anchored texture phase per tile.
 // `dropBelow` (metres, HLOD parents, docs/MUNICIPAL.md): thin elements narrower than this are left out;
 // the level that uses it is only shown where they would be under one pixel wide.
-export function computeStreetSpace(features, project, elevation, roadDecks = new Map(), {uvOrigin = [0, 0], dropBelow = 0} = {}) {
+export function computeStreetSpace(features, project, elevation, roadDecks = new Map(), {uvOrigin = [0, 0], dropBelow = 0, deckSides} = {}) {
   const stats = {};
   const batches = new Map(),
     instances = new Map(),
@@ -216,7 +218,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
     const raw = f.geometry.coordinates.map(project),
       pts = raw.filter((v, i) => !i || length(v, raw[i - 1]) > 0.001);
     if (pts.length < 2) continue;
-    const line = profile(pts);
+    const line = streetProfile(pts);
     lines.push({f, p, pts, line});
     if (p.kind === 'road')
       pts.forEach((v, i) => {
@@ -301,8 +303,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
         let xx = x + v * nx, zz = z + v * nz;
         let y = elevation(xx, zz) + height;
         for (const end of joins) {
-          const reach = Math.min(20, line.end / joins.length);
-          const blend = Math.max(0, 1 - Math.abs(distance - end.at) / reach);
+          const blend = approachBlend(Math.abs(distance - end.at), line.end, joins.length);
           if (!blend) continue;
           if (end.mouth) {
             const [a, b] = end.mouth, t = v / width + 0.5;
@@ -349,7 +350,8 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
           textured ? [u, s, v, s, u, t, v, s, v, t, u, t] : null,
         );
         // A raised landing has a visible retaining face where the bank drops away.
-        if (joins.length && (kind === 'asphalt' || kind === 'pavement' || kind === 'roadPavers' || kind === 'cyclePavers'))
+        if (joins.length && (kind === roadMaterial(f.properties.surface) ||
+            ['asphalt', 'pavement', 'roadPavers', 'cyclePavers'].includes(kind)))
           for (const side of [0, 1]) {
             const topA = a[side], topB = b[side];
             const low = ([x, y, z]) => [x, Math.min(y, elevation(x, z) + base - 0.10), z];
@@ -486,7 +488,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
               row[1] + (middle + u) * row[3] - v * row[2],
             ];
             const stroke = (u, v, h, k) =>
-              strip(profile([symbol(u, v), symbol(h, k)]), f, 'marking', -0.045, 0.045, base + 0.04);
+              strip(streetProfile([symbol(u, v), symbol(h, k)]), f, 'marking', -0.045, 0.045, base + 0.04);
             for (const hub of [-0.5, 0.5])
               for (let j = 0; j < 12; j++) {
                 const t = (j * Math.PI) / 6,
@@ -505,6 +507,20 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
             stroke(-0.24, 0.39, 0, 0.5);
             stroke(-0.24, 0.39, -0.33, 0.54);
           }
+        }
+        // A mapped bridge footway occupies the band between the kerb and the fascia.
+        // Use the road's exact alignment and keep the footway's finish and picking identity.
+        if (deckSides) {
+          const {outer, walk, sidewalk} = deckSides[side];
+          if (outer <= half) continue;
+          const finish = walk?.properties.footSurface ?? walk?.properties.surface ?? p.sidewalkSurface?.[side];
+          strip(line, walk ?? f, sidewalk ? surfaceMaterial(finish, 'pavement') : material,
+            sign < 0 ? -outer : half, sign < 0 ? -half : outer, base + (sidewalk ? .12 : 0), a, b);
+          if (sidewalk) {
+            const k = (half + .09) * sign;
+            strip(line, f, 'kerb', k - .09, k + .09, base + .135, a, b);
+          }
+          continue;
         }
         if (!['yes', 'both', 'sidewalk'].includes(p.sidewalk?.[side])) continue;
         const offset = (half + 1.25) * sign;
@@ -575,7 +591,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       const onRoad = ([x, z]) => nearby(segments, x, z).some(({a, b, p: road}) => road.kind === 'road' && distanceTo(a, b, x, z) < widthOf(road) / 2 - 0.3);
       const open = ring.map(point => !onRoad(point));
       let run = [];
-      const flush = () => { if (run.length > 1) strip(profile(run), f, 'kerb', -0.09, 0.09, base + 0.135); run = []; };
+      const flush = () => { if (run.length > 1) strip(streetProfile(run), f, 'kerb', -0.09, 0.09, base + 0.135); run = []; };
       for (let i = 0; i <= ring.length; i++) {
         const j = i % ring.length;
         if (open[j] && i < ring.length) run.push(ring[j]); else flush();
@@ -720,7 +736,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       const theta = (p.roadBearing * Math.PI) / 180,
         dx = Math.sin(theta),
         dz = -Math.cos(theta);
-      const line = profile([
+      const line = streetProfile([
         [x - dx * 1.65, z - dz * 1.65],
         [x + dx * 1.65, z + dz * 1.65],
       ]);

@@ -12,7 +12,7 @@ from shapely.geometry import shape
 
 from . import city_facts
 from .context import digest
-from .scene_tiles import Frame
+from .scene_tiles import Frame, street_cell
 
 
 def check_files(directory, manifest, *, source_folder=None):
@@ -60,12 +60,16 @@ def compile_facts(bundle, scene, config):
         for feature in scene[section]["features"]:
             p = feature["properties"]
             key = feature["id"]
-            if section != "buildings" and key not in stories:
+            pier = p.get("kind") == "pier"
+            if section != "buildings" and key not in stories and not pier:
                 continue
             x, y, r, t = shape(feature["geometry"]).bounds
             cell = frame.cell((x + r) / 2, (y + t) / 2)
             fields = {}
-            if p.get("name"):
+            if pier:
+                cell = street_cell(frame, feature)
+                fields = city_facts.pier_facts(p, status, "map", stamp)
+            elif p.get("name"):
                 fields["name"] = city_facts.fact(p["name"], status, "map", stamp)
             if p.get("floors"):
                 fields["floors"] = city_facts.fact(dict(floors=p["floors"]), status, "map", stamp)

@@ -75,7 +75,13 @@ export function surfaceGrain(kind, size = 192) {
       const noise = seed / 4294967296;
       let value = 249 + (noise - 0.5) * 11;
       let warmth = 0;
-      if (blocks) {
+      if (kind === 'timber') {
+        // Eight transverse boards in each repeat. A dark joint and grain along each board.
+        const row = Math.floor(y * 8 / size);
+        const grain = Math.sin(2 * Math.PI * (y * 41 / size + .22 * Math.sin(x * 2 * Math.PI / size + row)));
+        value = 232 + Math.sin(row * 7.5) * 11 + grain * 6 + (noise - .5) * 14;
+        if ((y * 8) % size < 8) value -= 78;
+      } else if (blocks) {
         const [row, col, joint] = roadBlock(kind, (x + 0.5) / size, (y + 0.5) / size);
         const n = Math.sin((col + 7) * 83.3 + row * 17.7) * 421.9;
         const shade = n - Math.floor(n) - 0.5;

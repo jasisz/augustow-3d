@@ -46,8 +46,9 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                   "bays_m"?: [...], "storeys"?: [...], "doors"?: [...], "balconies"?: [...],   # a cut corner's own face,
                   "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
      "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
-     "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?,
-                 "shape"?: "box" | "column" | "sphere"}],  # box by default, top colour applies only to boxes
+     "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?, "pattern"?: "brick" | "timber",
+                 "shape"?: "box" | "column" | "sphere"}],  # box by default, top colour applies only to boxes; a block
+                                                           # of the wall colour takes `walls`, `pattern` sets its own
      "chimneys": [{"t_m", "d_m", "top_m", "size_m"?: [0.9, 0.6]}]}
 
 Without `roof.parts` one part covers the whole oriented rectangle. Walls follow the mapped outline; a roof part covers
@@ -750,7 +751,9 @@ def _extras(st):
         t0, t1, d0, d1 = block["rect_m"]
         low, high = float(block["from_m"]), float(block["to_m"])
         color, shape = block.get("color", st.wall), block.get("shape", "box")
-        pattern = st.matching_pattern(color)
+        pattern = block.get("pattern", st.matching_pattern(color))
+        if pattern is not None and pattern not in SURFACE_PATTERNS:
+            raise ValueError(f"{st.where}: unknown block pattern {pattern!r}")
         if shape == "box":
             ring = [st.xz(t0, d0), st.xz(t1, d0), st.xz(t1, d1), st.xz(t0, d1)]
             st.surfaces.prism(ring, low, high, color, block.get("top", st.roof), pattern=pattern)

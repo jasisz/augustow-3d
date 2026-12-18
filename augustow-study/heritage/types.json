@@ -1,0 +1,106 @@
+{
+ "_about": "Named building types of Augustów. An observation in street_obs.json says \"type\": NAME and overrides any key (colour, bays, storeys, door...). Size, eaves, ridge and roof wings always come from the GUGiK measurement of the building itself.",
+ "koszary-drewniane": {
+  "storeys": 2,
+  "wall": "#cba24a",
+  "walls": "timber",
+  "trim": "#7a4632",
+  "frame": "#f1efe8",
+  "roof": "#5f5d5a",
+  "roof_kind": "hip",
+  "door": "middle",
+  "steps": 2,
+  "string_course": true,
+  "surround": true,
+  "chimney": "#9a4a3a",
+  "seen": "a two-storey former barracks house of yellow-ochre horizontal boards with brown trim, white window frames, a low hipped roof and brick chimneys."
+ },
+ "koszary-ceglane": {
+  "storeys": 2,
+  "wall": "#b8ab8a",
+  "walls": "brick",
+  "trim": "#a5553c",
+  "frame": "#f1efe8",
+  "roof": "#6a6a6c",
+  "door": "middle",
+  "steps": 1,
+  "string_course": true,
+  "chimney": "#9a4a3a",
+  "seen": "a long two-storey former barracks block of yellow-grey brick with a red brick string course, plain windows, a small porch and a low roof with brick chimneys."
+ },
+ "kostka": {
+  "storeys": 2,
+  "wall": "#d9cdb4",
+  "roof": "#5f5d5a",
+  "roof_kind": "flat",
+  "bays": 3,
+  "door": "middle",
+  "steps": 4,
+  "balcony": true,
+  "plinth_m": 0.9,
+  "seen": "a two-storey cube house of the 1960s-80s with a flat roof, a balcony over the door and outside steps."
+ },
+ "dom-szczytem": {
+  "storeys": 1,
+  "wall": "#f2f1ec",
+  "roof": "#7a4a34",
+  "ridge": "perpendicular",
+  "bays": 2,
+  "door": "right",
+  "balcony": true,
+  "eave_m": 3.2,
+  "seen": "a single-storey house with its gable to the street and an attic balcony."
+ },
+ "dom-z-lukarna": {
+  "storeys": 1,
+  "wall": "#d9d9d6",
+  "roof": "#5f5d5a",
+  "bays": 4,
+  "door": "middle",
+  "steps": 3,
+  "balcony": true,
+  "gable": {
+   "from": 0.25,
+   "to": 0.75,
+   "kind": "gable",
+   "windows": 2
+  },
+  "seen": "a single-storey house, ridge along the street, with a wide gabled dormer and balcony over the door."
+ },
+ "dom-drewniany": {
+  "storeys": 1,
+  "wall": "#7a4a34",
+  "walls": "timber",
+  "trim": "#e9e2cf",
+  "frame": "#f1efe8",
+  "roof": "#6f7376",
+  "bays": 4,
+  "door": "middle",
+  "plinth_m": 0.3,
+  "seen": "an old single-storey timber house of horizontal boards with white window frames and a sheet roof."
+ },
+ "dom-ceglany": {
+  "storeys": 1,
+  "wall": "#a8533c",
+  "walls": "brick",
+  "trim": "#c98a6a",
+  "roof": "#8f2f2c",
+  "bays": 4,
+  "door": "middle",
+  "steps": 1,
+  "dentils": true,
+  "surround": true,
+  "seen": "an old single-storey red brick house with brick lintels and cornice."
+ },
+ "kamienica-pietrowa": {
+  "storeys": 2,
+  "wall": "#e2d5ae",
+  "roof": "#6a5a50",
+  "bays": 5,
+  "door": "middle",
+  "steps": 1,
+  "string_course": true,
+  "surround": true,
+  "seen": "a two-storey plastered town house with a string course and window surrounds."
+ }
+}

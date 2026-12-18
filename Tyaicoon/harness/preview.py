@@ -85,13 +85,24 @@ def draw(scene):
             if part.geom_type == "Polygon":
                 layers.append(surface(part, cover.get(feature["properties"]["cover"], "#cfdbab")))
 
-    roads = []
+    roads, decks = [], []
     for feature in scene["geography"]["features"]:
         props = feature["properties"]
         kind = props["kind"]
         if kind == "water" and props.get("underground"):
             continue
         for part in pieces(shape(feature["geometry"])):
+            if kind in {"pier", "bridge"}:
+                color = "#b88d61" if kind == "pier" else "#b7bab8"
+                if part.geom_type == "Polygon":
+                    decks.append(surface(part, color))
+                elif part.geom_type == "LineString":
+                    path = [frame.project(*p) for p in part.coords]
+                    width = scale * float(props.get("width") or 2)
+                    if kind == "bridge" and not props.get("deck_side"):
+                        roads.append((path, width))
+                    else:
+                        decks.append(stroke(path, color, max(1, width)))
             if kind == "water" and part.geom_type == "Polygon":
                 layers.append(surface(part, cover["water"]))
                 # Broken glints clipped to the water polygon.
@@ -115,6 +126,7 @@ def draw(scene):
                     )
                 else:
                     roads.append((path, scale * float(props.get("width") or 6)))
+    layers.extend(decks)
     for path, width in roads:
         layers.append(stroke(path, "#fff4de", width + 2.7 * scale))
     for path, width in roads:

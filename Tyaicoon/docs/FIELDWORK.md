@@ -69,6 +69,8 @@ If the cloud is missing or unsuitable, use a dated [terrain grid](BUILD.md#terra
 
 Follow the [water guide](WATER.md) before placing buildings and bridges. Check both banks, open and buried channels, flow direction, shoreline holes and seasonal transport. For a riverfront, record an interior point in the river body so an unrelated pond cannot pass the check. Carry the expected surface through the build and tile review. Update the `water` task separately from terrain and fountains.
 
+Which mapped piers reach the bank, and which float offshore? Check line widths, platform outlines, entrances and the water height at each landing. For road bridges, compare the deck outline with the carriageway, parallel footways and approaches. Review the [derived supports](SCENES.md#piers-and-road-bridges) against any navigation channel and paths along the banks.
+
 ## 3. Decide what makes the place recognisable
 
 ```sh

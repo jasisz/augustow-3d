@@ -363,7 +363,7 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
   }
   const properties = feature.properties;
   const heading = document.createElement('h3');
-  const streetKinds = {rail:'Railway', memorial:'Memorial', bridge:'Bridge', court:'Sports court', plaza:'Public square', water: properties.waterType || 'Water', street_lighting:'Street light', road: 'Road', path: 'Path', platform: 'Boarding platform', crossing: 'Crossing', tree: 'Tree', signal: 'Traffic signal', sign: 'Road sign', regulated: 'Signal-controlled location'};
+  const streetKinds = {rail:'Railway', memorial:'Memorial', bridge:'Bridge', pier:'Pier', court:'Sports court', plaza:'Public square', water: properties.waterType || 'Water', street_lighting:'Street light', road: 'Road', path: 'Path', platform: 'Boarding platform', crossing: 'Crossing', tree: 'Tree', signal: 'Traffic signal', sign: 'Road sign', regulated: 'Signal-controlled location'};
   const building = Boolean(properties.activity || String(feature.id).startsWith('building-'));
   heading.textContent = building ? buildingTitle(properties,architecture) : architecture?.name || properties.name ||
     outdoorAdNames[properties.kind] || streetKinds[properties.kind] || readable(properties.kind || properties.cover || properties.role) || 'City object';
@@ -510,8 +510,9 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
     row('Structure', readable(properties.structure));
     row('Source date', properties.sourceTimestamp);
     row('Surface', properties.surface?.replaceAll('_', ' '));
+    if (typeof properties.floating === 'boolean') row('Floating', properties.floating ? 'Yes' : 'No');
     if (Number.isFinite(properties.width)) {
-      const basis = {observed: 'map width tag', derived: 'from lane count', estimated: 'road or path class'};
+      const basis = {observed: 'map width tag', derived: 'from lane count', estimated: properties.kind === 'pier' ? 'typical pier width' : 'road or path class'};
       row('Width', `${formatNumber.format(properties.width)} m · ${basis[properties.widthStatus] ?? 'modeled'}`);
     }
     row('Mapped lanes', properties.lanes?.toString());

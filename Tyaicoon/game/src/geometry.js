@@ -2,7 +2,8 @@ import {footprintShape} from './footprint-shape.js';
 import {frontageFinish, addRoofRuns} from './roof-plans.js';
 import * as THREE from 'three';
 import { modeledRoof, subdivideTriangle } from './roofs.js';
-import { computeStreetSpace } from './street-space.js';
+import { approachBlend, computeStreetSpace, streetOffset } from './street-space.js';
+import { addPier, addWaterBridge, waterBridge } from './water-structures.js';
 import { adDimensions } from './outdoor-advertising.js';
 import { computeVegetation, packVegetation } from './vegetation.js';
 import { surface } from './terrain-palette.js';
@@ -289,7 +290,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
   const terrain = tile.terrain;
   const localHeightDetail = tile.terrain_detail_height ?? tile.terrainMosaic?.find(w => w.terrain_detail_height)?.terrain_detail_height;
   const datumM = frame.v1 ? null : info.datum_m ?? terrain?.datum_m;
-  const {elevation, hasTerrain} = tile.terrainMosaic
+  const {elevation, hasTerrain, datum = datumM ?? 0} = tile.terrainMosaic
     ? mosaicSampler(tile.terrainMosaic, unproject, datumM, frame.offset, info.leafSize ?? 500)
     : terrainSampler(terrain, unproject, datumM, localHeightDetail);
   // HLOD parents (docs/MUNICIPAL.md): elements narrower than dropBelow metres are left out.
@@ -537,7 +538,10 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     stadium: { color: '#596c58', width: 1, offset: 0.4 },
     plaza: { color: surface.plaza, width: 1, offset: 0.46 },
     water: { color: surface.water, width: 3.2, offset: 1.15 },
-    road: { color: surface.asphalt, width: 4.5, offset: 0.62 },
+    pier: { color: '#b88d61' },
+    pile: { color: '#70513a' },
+    railing: { color: '#40565a' },
+    road: { color: surface.asphalt, width: 4.5, offset: streetOffset },
     rail: { color: surface.rail, width: 3.2, offset: 0.25 },
     railHead: { color: surface.railHead, width: 0.115, offset: 0.34 },
     path: { color: surface.paving, width: 1.5, offset: 0.95 },
@@ -545,7 +549,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     // the deck meets its approaches and vehicles placed on the profile sit on it as on any street
     // (docs/FIELDWORK.md). It was 2.8 m: every generic, standalone and named deck stood 2.2 m above its
     // approaches, and vehicles on the ground under it.
-    bridge: { color: surface.bridge, width: 6, offset: 0.62 },
+    bridge: { color: surface.bridge, width: 6, offset: streetOffset },
     tunnel: { color: '#141719', width: 1, offset: 0 },
   };
   // Created eagerly before the ground, as geometryFor always did (see tile-build.js geographyMaterial).
@@ -555,8 +559,9 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     geometry.computeVertexNormals();
     const user = {};
     if (kind === 'water') user.waterColor = true;
-    if (['path','road','plaza'].includes(kind)) user.lightingReceiver = 'ground';
-    out.mesh(geometry, material, {receiveShadow: kind !== 'water', castShadow: kind === 'bridge', user, ...picking});
+    if (['path','road','plaza','pier','pile'].includes(kind)) user.lightingReceiver = 'ground';
+    const castShadow = ['bridge', 'railing', 'pier', 'pile'].includes(kind);
+    out.mesh(geometry, material, {receiveShadow: kind !== 'water', castShadow, user, ...picking});
   }
   function addCourt(feature) {
     for (const rings of polygons(feature.geometry)) {
@@ -679,10 +684,14 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     return {f, points, x0: Math.min(...points.map(q => q[0])), x1: Math.max(...points.map(q => q[0])),
       z0: Math.min(...points.map(q => q[1])), z1: Math.max(...points.map(q => q[1]))};
   });
-  function withClearance(points, profile) {
-    if (points.length < 2) return profile;
+  function distancesAlong(points) {
     const lengths = [0];
     for (let i = 1; i < points.length; i++) lengths.push(lengths[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+    return lengths;
+  }
+  function withClearance(points, profile) {
+    if (points.length < 2) return profile;
+    const lengths = distancesAlong(points);
     const total = lengths.at(-1);
     if (!total) return profile;
     const x0 = Math.min(...points.map(q => q[0])), x1 = Math.max(...points.map(q => q[0]));
@@ -715,28 +724,58 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
       }
     }
     if (!raises.length) return profile;
-    const alongAt = (x, z) => {
-      let best = Infinity, at = 0;
-      for (let i = 1; i < points.length; i++) {
-        const [ax, az] = points[i - 1], [bx, bz] = points[i], dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz;
-        const t = l2 ? THREE.MathUtils.clamp(((x - ax) * dx + (z - az) * dz) / l2, 0, 1) : 0;
-        const d = (ax + t * dx - x) ** 2 + (az + t * dz - z) ** 2;
-        if (d < best) { best = d; at = lengths[i - 1] + t * (lengths[i] - lengths[i - 1]); }
-      }
-      return at;
-    };
     return (x, z) => {
-      const s = alongAt(x, z);
+      const s = alongAt(points, lengths, x, z);
       let bump = 0;
       for (const {along, raise} of raises) bump = Math.max(bump, raise * THREE.MathUtils.clamp(Math.min(s / along, (total - s) / (total - along)), 0, 1));
       return profile(x, z) + bump;
     };
+  }
+  function alongAt(points, lengths, x, z) {
+    let best = Infinity, at = 0;
+    for (let i = 1; i < points.length; i++) {
+      const [ax, az] = points[i - 1], [bx, bz] = points[i], dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz;
+      const t = l2 ? THREE.MathUtils.clamp(((x - ax) * dx + (z - az) * dz) / l2, 0, 1) : 0;
+      const d = (ax + t * dx - x) ** 2 + (az + t * dz - z) ** 2;
+      if (d < best) { best = d; at = lengths[i - 1] + t * (lengths[i] - lengths[i - 1]); }
+    }
+    return at;
+  }
+  const waterBridges = new Map();
+  for (const f of geography) {
+    if (!f.properties.water_spans || architecture.has(f.id)) continue;
+    const members = f.properties.deck_axis ? geography.filter(m => m.properties.deck_outline_id === f.id) : [f];
+    const deck = waterBridge(f, members, project, elevation, datum, withClearance);
+    if (!deck) continue;
+    waterBridges.set(f.id, deck);
+    roadDecks.set(f.id, deck.height);
+    if (f.properties.deck_axis) monumentDecks.set(f.id, (x, z) => deck.height(x, z) + streetOffset);
+  }
+  // The flow on an ordinary approach uses its way id. Carry its vehicles up the
+  // same ramp as the street strips when a flat bank needs additional clearance.
+  if (waterBridges.size) for (const {f, points} of crossers) {
+    const p = f.properties;
+    if (f.context || p.kind !== 'road') continue;
+    const start = waterBridges.get(p.start_deck_join?.target);
+    const end = waterBridges.get(p.end_deck_join?.target);
+    if (!start && !end) continue;
+    const lengths = distancesAlong(points), total = lengths.at(-1);
+    if (!total) continue;
+    const count = start && end ? 2 : 1;
+    roadDecks.set(f.id, (x, z) => {
+      const s = alongAt(points, lengths, x, z);
+      let h = elevation(x, z);
+      if (start) h = THREE.MathUtils.lerp(h, start.height(x, z), approachBlend(s, total, count));
+      if (end) h = THREE.MathUtils.lerp(h, end.height(x, z), approachBlend(total - s, total, count));
+      return h;
+    });
   }
   {
     const features = geography;
     const bridgeOutlines = new Set(features.filter(feature => feature.properties.structure === 'deck-outline').map(feature => feature.properties.name).filter(Boolean));
     for (const feature of features) {
       const { kind, name, structure } = feature.properties;
+      if (waterBridges.has(feature.id)) continue;
       if (feature.properties.deck_axis) {
         roadDecks.set(feature.id, bridgeElevation(feature.properties.deck_axis.map(project), feature.properties.deck_lift_m, feature.properties.bank_samples?.map(project)));
         continue;
@@ -906,6 +945,9 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
   const paved = feature => feature.properties.kind === 'bridge' && outlineStreets.has(feature.id);
   function addGeography(features) {
     const positionsByKind = Object.fromEntries(Object.keys(landStyles).map(kind => [kind, []]));
+    const waterOffset = features.some(f => f.properties.kind === 'water' && !f.properties.hydroSurface)
+      ? landStyles.water.offset : .22;
+    const pierOptions = {project, elevation, datum, dropBelow, waterOffset, uv: []};
     const spans = Object.fromEntries(Object.keys(positionsByKind).map(kind => [kind,{ends:[],refs:[]}]));
     function finishFeature(feature) {
       if (!feature) return;
@@ -931,6 +973,14 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
         continue;
       }
       if (feature.properties.indoor || feature.properties.location === 'underground' || tunnel) continue;
+      if (kind === 'pier' && !architecture.has(feature.id)) {
+        addPier(feature, positionsByKind, pierOptions);
+        continue;
+      }
+      if (waterBridges.has(feature.id)) {
+        addWaterBridge(waterBridges.get(feature.id), positionsByKind, dropBelow);
+        continue;
+      }
       const modeledStair = roadDecks.has(feature.properties.deck_stair?.target);
       if (['path', 'road'].includes(kind) && lines(feature.geometry).length && !modeledStair) continue;
       if (kind === 'court' && !architecture.has(feature.id)) {
@@ -1168,6 +1218,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
       if (!output.length) continue;
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.Float32BufferAttribute(output, 3));
+      if (kind === 'pier') geometry.setAttribute('uv', new THREE.Float32BufferAttribute(pierOptions.uv, 2));
       surfaceMesh(geometry, kind, undefined, {span:spans[kind]});
     }
   }
@@ -1468,13 +1519,15 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     const feature = ownDecks.get(id);
     if (!feature || (architecture.has(id) && feature.properties.bank_samples)) continue;
     const originals = new Map();
-    const members = feature.properties.standalone_deck || streetDecks.has(id) ? [feature] : ownGeography.filter(f => f.properties.deck_outline_id === id);
+    const crossing = waterBridges.get(id);
+    const members = crossing ? [crossing.road] : feature.properties.standalone_deck || streetDecks.has(id)
+      ? [feature] : ownGeography.filter(f => f.properties.deck_outline_id === id);
     const ways = members.map(f => {
       const copy = deckWay(f);
       originals.set(copy, f);
       return copy;
     });
-    const deckStreet = computeStreetSpace(ways, project, deckHeight, new Map(), {uvOrigin, dropBelow});
+    const deckStreet = computeStreetSpace(ways, project, deckHeight, new Map(), {uvOrigin, dropBelow, deckSides: crossing?.sides});
     // Reference the originals here; tile-build.js hands picking the same deckWay copies as before.
     for (const batch of [...deckStreet.surfaces, ...deckStreet.furniture]) {
       batch.features = batch.features.map(copy => originals.get(copy) ?? copy);

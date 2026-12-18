@@ -1,0 +1,263 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Geometry in tile metres. All parts append to the tile's material batches, including the small fittings.
+import * as THREE from 'three';
+import {streetProfile, streetOffset, widthOf} from './street-space.js';
+import {subdivideTriangle} from './roofs.js';
+
+const quad = (out, a, b, c, d) => out.push(...a, ...b, ...c, ...b, ...d, ...c);
+const up = ([x, y, z], h) => [x, y + h, z];
+const move = ([x, z, nx, nz], offset) => [x + nx * offset, z + nz * offset];
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+function alignment(coords, project) {
+  const raw = coords.map(project);
+  const pts = raw.filter((v, i) => !i || dist(v, raw[i - 1]) > .001);
+  return pts.length > 1 ? streetProfile(pts) : null;
+}
+
+// Keep mapped corners, with regular intermediate stations for rail posts and for changes in grade.
+function stations(line, spacing) {
+  const result = [0];
+  for (let i = 1; i < line.distances.length; i++) {
+    const a = line.distances[i - 1], b = line.distances[i], n = Math.ceil((b - a) / spacing);
+    for (let j = 1; j <= n; j++) result.push(THREE.MathUtils.lerp(a, b, j / n));
+  }
+  return result;
+}
+
+// A solid horizontal or sloping rectangular beam. The two endpoints are on its top centre.
+function beam(out, a, b, width, depth) {
+  const dx = b[0] - a[0], dz = b[2] - a[2], length = Math.hypot(dx, dz);
+  if (length < .001) return;
+  const scale = width / (2 * length);
+  const side = ([x, y, z], sign) => [x - dz * scale * sign, y, z + dx * scale * sign];
+  const al = side(a, -1), ar = side(a, 1), bl = side(b, -1), br = side(b, 1);
+  quad(out, al, ar, bl, br);
+  quad(out, ...[ar, al, br, bl].map(p => up(p, -depth)));
+  for (const [p, q] of [[al, bl], [bl, br], [br, ar], [ar, al]]) quad(out, p, q, up(p, -depth), up(q, -depth));
+}
+
+function post(out, [x, y, z], base, width) {
+  beam(out, [x - width / 2, y, z], [x + width / 2, y, z], width, y - base);
+}
+
+function railing(out, edge, height) {
+  for (const [i, p] of edge.entries()) {
+    post(out, up(p, height - .04), p[1] - .04, .09);
+    if (!i) continue;
+    for (const h of [height * .52, height]) beam(out, up(edge[i - 1], h), up(p, h), .085, .075);
+  }
+}
+
+export function addPier(feature, batches, {project, elevation, datum, dropBelow, waterOffset, uv}) {
+  const {properties: p, geometry} = feature;
+  const level = Number.isFinite(p.water_level_m) ? p.water_level_m - datum : null;
+  const freeboard = p.floating ? .42 : .52;
+  const water = (x, z) => level ?? elevation(x, z) + waterOffset;
+  const top = ([x, z]) => [x, Math.max(water(x, z) + freeboard, elevation(x, z) + .22), z];
+  const deck = ['concrete', 'metal', 'steel'].includes(p.surface) ? batches.bridge : batches.pier;
+  const timber = batches.pile;
+  const detail = dropBelow < .2;
+  const join = p.shore_join?.map(project);
+  const landing = ([x, z]) => [x, elevation(x, z) + .12, z];
+  const start = deck.length;
+  function boards(dx, dz) {
+    if (deck !== batches.pier) return;
+    for (let i = start; i < deck.length; i += 3) {
+      const x = deck[i] - deck[start], z = deck[i + 2] - deck[start + 2];
+      uv.push((x * dz - z * dx) / 1.5, (x * dx + z * dz) / 1.5);
+    }
+  }
+  const pile = point => {
+    const [x, y, z] = top(point);
+    post(timber, [x, y - .08, z], Math.min(water(x, z), elevation(x, z)) - 1, .19);
+  };
+  const wall = (a, b) => quad(timber, a, b, up(a, -.21), up(b, -.21));
+  if (geometry.type === 'LineString') {
+    const coords = geometry.coordinates.slice();
+    if (join) {
+      if (dist(project(coords[0]), join[0]) < .01) coords.unshift(p.shore_join[1]);
+      else coords.push(p.shore_join[1]);
+    }
+    const line = alignment(coords, project);
+    if (!line) return;
+    const width = p.width || 1.8;
+    const samples = stations(line, 2), rows = samples.map(s => line.at(s));
+    const landFirst = join && dist(rows[0], join[1]) < .01;
+    const edges = [-1, 1].map(side => rows.map((row, i) => {
+      const point = move(row, side * width / 2);
+      if (!join) return top(point);
+      const fromLand = landFirst ? samples[i] : line.end - samples[i];
+      const blend = Math.max(0, 1 - fromLand / 1.25);
+      const [x, y, z] = top(point);
+      return [x, THREE.MathUtils.lerp(y, landing(point)[1], blend), z];
+    }));
+    for (let i = 1; i < rows.length; i++) {
+      quad(deck, edges[0][i - 1], edges[1][i - 1], edges[0][i], edges[1][i]);
+      if (detail) quad(timber, ...[edges[1][i - 1], edges[0][i - 1], edges[1][i], edges[0][i]].map(p => up(p, -.21)));
+      for (const edge of edges) wall(edge[i - 1], edge[i]);
+    }
+    for (const i of [0, -1]) {
+      const a = edges[0].at(i), b = edges[1].at(i);
+      // A landing continues down to the bank even when the final pile stands on land.
+      const foot = ([x, y, z]) => [x, Math.min(y - .21, elevation(x, z) - .08), z];
+      quad(timber, a, b, foot(a), foot(b));
+    }
+    if (detail) {
+      const n = Math.ceil(line.end / 4), margin = Math.min(.25, line.end / 3);
+      for (let i = 0; i <= n; i++) {
+        const row = line.at(THREE.MathUtils.lerp(margin, line.end - margin, i / n));
+        if (join && dist(row, join[1]) < 1.25) continue;
+        for (const side of [-1, 1]) pile(move(row, side * width * .39));
+      }
+      if (width > 2.5 || line.end > 25) for (const edge of edges) railing(timber, edge, .86);
+    }
+    const [, , nx, nz] = line.at(0);
+    boards(nz, -nx);
+    return;
+  }
+  if (geometry.type !== 'Polygon') return;
+  const rings = geometry.coordinates.map(ring => ring.slice(0, -1).map(project));
+  const contour = rings.map(ring => ring.map(([x, z]) => new THREE.Vector2(x, -z)));
+  const triangles = THREE.ShapeUtils.triangulateShape(contour[0], contour.slice(1));
+  const vertices = contour.flat();
+  for (const tri of triangles) {
+    subdivideTriangle(...tri.map(i => vertices[i]), 4, (...corners) => {
+      const points = corners.map(v => top([v.x, -v.y]));
+      for (const point of points) deck.push(...point);
+      if (detail) for (const point of points.reverse()) timber.push(...up(point, -.21));
+    });
+  }
+  const ring = rings[0];
+  const path = alignment(geometry.coordinates[0], project);
+  if (!path) return;
+  // Measure both axes in the platform's own frame, so a diagonal narrow platform stays unrailed.
+  const longest = ring.reduce((best, a, i) => {
+    const b = ring[(i + 1) % ring.length], length = dist(a, b);
+    return length > best.length ? {a, b, length} : best;
+  }, {length: 0});
+  const dx = (longest.b[0] - longest.a[0]) / longest.length, dz = (longest.b[1] - longest.a[1]) / longest.length;
+  const extent = (u, v) => {
+    const values = ring.map(([x, z]) => x * u + z * v);
+    return Math.max(...values) - Math.min(...values);
+  };
+  const extents = [extent(dx, dz), extent(-dz, dx)];
+  const rail = Math.min(...extents) > 2.5 || Math.max(...extents) > 25;
+  for (const boundary of rings) {
+    let railRun = [];
+    function finishRail() {
+      if (railRun.length > 1) railing(timber, railRun, .86);
+      railRun = [];
+    }
+    for (const [i, a] of boundary.entries()) {
+      const b = boundary[(i + 1) % boundary.length];
+      const n = Math.ceil(dist(a, b) / 2);
+      let prev = top(a);
+      for (let k = 1; k <= n; k++) {
+        const next = top(a.map((v, j) => THREE.MathUtils.lerp(v, b[j], k / n)));
+        wall(prev, next);
+        if (detail && rail && boundary === ring) {
+          const mid = [(prev[0] + next[0]) / 2, (prev[2] + next[2]) / 2];
+          if ((!join || dist(mid, join[0]) > 1.5) && (level == null || elevation(...mid) < level + .1)) {
+            if (!railRun.length) railRun.push(prev);
+            railRun.push(next);
+          } else finishRail();
+        }
+        prev = next;
+      }
+    }
+    finishRail();
+  }
+  if (detail) {
+    const count = Math.max(3, Math.ceil(path.end / 4));
+    for (let i = 0; i < count; i++) pile(path.at(i * path.end / count));
+  }
+  if (join) {
+    const [a, b] = join, length = dist(a, b);
+    if (length > .01) {
+      const lip = b.map((v, i) => THREE.MathUtils.lerp(v, a[i], Math.min(1, 1.25 / length)));
+      beam(deck, up(top(a), .025), up(top(lip), .025), 1.5, .2);
+      beam(deck, up(top(lip), .025), landing(b), 1.5, .2);
+    }
+  }
+  boards(dx, dz);
+}
+
+// A road and any separately mapped footways share one longitudinal grade and one cross section.
+// Keep the road surface in street-space.js so materials, lane markings, picking and night lighting agree.
+export function waterBridge(leader, members, project, elevation, datum, withClearance) {
+  const p = leader.properties;
+  const road = members.find(f => !f.properties.deck_side);
+  if (!road) return;
+  const coords = road.geometry.coordinates;
+  const line = alignment(coords, project);
+  if (!line) return;
+  const half = widthOf(road.properties) / 2;
+  const sides = {};
+  for (const [i, side] of ['left', 'right'].entries()) {
+    const walk = members.find(f => f.properties.deck_side === side);
+    const tag = road.properties.sidewalk?.[side];
+    const mapped = ['yes', 'both', 'sidewalk'].includes(tag);
+    const outer = p.deck_sides_m?.[i] ?? half + (mapped ? 2.5 : 0);
+    const sidewalk = Boolean(walk || mapped || (tag == null && outer - half >= 1.2));
+    sides[side] = {outer, walk, sidewalk};
+  }
+  const water = Number.isFinite(p.water_level_m) ? p.water_level_m - datum
+    : Math.max(...p.water_spans.map(([a, b]) => elevation(...line.at(line.end * (a + b) / 2)) + .2));
+  // On flat terrain leave room for the slab and an opening underneath it. Bank heights
+  // are shared across the full width, including any independently surveyed walkways.
+  const ends = [0, line.end].map(d => {
+    const row = line.at(d);
+    const ground = Math.max(...[-sides.left.outer, 0, sides.right.outer].map(v => elevation(...move(row, v))));
+    return Math.max(ground, water + .72 + Math.min(1.7, line.end * .05));
+  });
+  const [x0, z0] = line.at(0), [x1, z1] = line.at(line.end);
+  const dx = x1 - x0, dz = z1 - z0, length2 = dx * dx + dz * dz || 1;
+  const grade = (x, z) => THREE.MathUtils.lerp(...ends, THREE.MathUtils.clamp(((x - x0) * dx + (z - z0) * dz) / length2, 0, 1));
+  const height = withClearance(coords.map(project), grade);
+  return {road, sides, line, height, water, spans: p.water_spans};
+}
+
+export function addWaterBridge({line, height, sides, spans, water}, batches, dropBelow) {
+  const slab = batches.bridge;
+  const rows = stations(line, 2.5).map(s => line.at(s));
+  const point = (row, v, h) => {
+    const [x, z] = move(row, v);
+    return [x, height(x, z) + h, z];
+  };
+  const left = -sides.left.outer, right = sides.right.outer;
+  const underside = row => [point(row, left - .22, -.72), point(row, right + .22, -.72)];
+  for (let i = 1; i < rows.length; i++) quad(slab, ...underside(rows[i]), ...underside(rows[i - 1]));
+  for (const row of [rows[0], rows.at(-1)]) {
+    quad(slab, ...underside(row), point(row, left - .22, streetOffset), point(row, right + .22, streetOffset));
+  }
+  for (const [v, sign, side] of [[left, -1, sides.left], [right, 1, sides.right]]) {
+    const top = streetOffset + (side.sidewalk ? .12 : 0);
+    const edges = rows.map(row => [
+      point(row, v, top), point(row, v, top + .16), point(row, v + sign * .22, top + .16),
+      point(row, v + sign * .22, -.72),
+    ]);
+    for (let i = 1; i < edges.length; i++) {
+      const a = edges[i - 1], b = edges[i];
+      for (let j = 1; j < a.length; j++) quad(slab, a[j - 1], a[j], b[j - 1], b[j]);
+    }
+    if (dropBelow < .5) railing(batches.railing, rows.map(row => point(row, v + sign * .11, top + .16)), .98);
+  }
+  // Bank walls and in-water bents follow each wet interval independently, leaving islands clear.
+  for (const [a, b] of spans) {
+    const start = a * line.end, end = b * line.end;
+    const support = (s, inset, thickness) => {
+      const row = line.at(s);
+      const u = point(row, left + inset, -.65), v = point(row, right - inset, -.65);
+      beam(slab, u, v, thickness, Math.max(u[1], v[1]) - water + 1.5);
+    };
+    for (const s of [start, end]) support(s, .1, Math.min(1.4, (end - start) * .2));
+    const bays = Math.ceil((end - start) / 28);
+    for (let i = 1; i < bays; i++) {
+      const s = THREE.MathUtils.lerp(start, end, i / bays);
+      support(s, (right - left) * .22, 1.35);
+      const row = line.at(s);
+      beam(slab, point(row, left + .45, -.67), point(row, right - .45, -.67), 1.7, .52);
+    }
+  }
+}
