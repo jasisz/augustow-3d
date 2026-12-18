@@ -14,6 +14,17 @@ Zdjęcia poglądowe lokalnie w `references/duchy/` (poza repo).
 | Kościół ewangelicki | 1841 – II wojna światowa [2] | do ustalenia | brak | brak zdjęcia |
 | Jatke Klojz | 1925 [2] – ? | Street of the Butchers [3] | — | budynek mógł przetrwać wojnę, sprawdzić |
 
+## Stoją do dziś, ale wyglądały inaczej
+Drugi rodzaj ducha: dawny kształt nałożony na dzisiejszy budynek (zdjęcia z Commons, domena publiczna).
+
+| Budynek | Dawniej | Dziś | Zdjęcie |
+|---|---|---|---|
+| Kościół MB Częstochowskiej w koszarach (cerkiew garnizonowa św. Mikołaja, między 1896 a 1909 [1]) | duży bęben z arkadowymi oknami nad nawą i osobna wieża-dzwonnica; szczyty obu ucięte kadrem | dach bez bębna, nowoczesna iglica nad wejściem | msza polowa 1922 (118739908) |
+| Oficerski Yacht Club | taras z wieżyczką, przystań przed budynkiem | do porównania | 67507351 |
+| Państwowy Zarząd Wodny | wieża z przeszkloną nadbudową | do porównania | 40775384 |
+| Seminarium Nauczycielskie | gmach z wysokim dachem i lukarnami, 1929 | ustalić, który to dziś budynek | Seminarium Nauczycielskie (1929) |
+| Willa Zasztowta | 1937, piętro nad tarasem | do porównania | Zasztowt's villa in 1937 |
+
 Do widoku z epoki: rynek przed 1914 i ok. 1915 (z wieży kościoła), ul. Długa 1899–1918, plan miasta „Stand 1929" (wyd. 1941).
 W 1939 nie było już cerkwi na rynku. Cegłę z niej według różnych relacji użyto do szkoły im. Piłsudskiego albo gimnazjum [1].
 
