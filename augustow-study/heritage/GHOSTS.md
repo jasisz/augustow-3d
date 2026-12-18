@@ -61,3 +61,9 @@ Do zrobienia: kościół ewangelicki (róg Kilińskiego i Sienkiewicza), dawna c
   (radio.bialystok.pl/wiadomosci/suwalki/id/240270, augustow.org 2024). Miejsce: odczytane z ortofotomap GUGiK 2012, 2019 i 2020 (WMS StandardResolutionTime, parametr TIME), na wschód od hali; dokładność ok. 1 m.
 - Hala: jasny tynk, wysoki łukowy dach, półkolisty szczyt, niższe skrzydło z pasmem okien; rozebrana wiosną 2021 (augustow.org 2021).
 - Początek tartaku: 1937 według Radia Białystok; wynik wyszukiwania mówił o 1916 (Niemcy, z elektrownią), źródło do sprawdzenia.
+
+## Trzy poziomy pewności (życzenie właściciela, 18.12.2026)
+- w kolorze: budynki z rejestru lub spisu datowane przed 1940 i odtworzone, których już nie ma;
+- na biało: dzisiejsze budynki bez znanej daty;
+- nie ma ich wcale: na pewno powojenne (`surely_later()` i lista `LATER` w tools/dawny.py): 4 i więcej kondygnacji, szerokie płaskie dachy,
+  garaże, markety, pawilony, „kostki", daty od 1940. To reguły z formy, nie źródła: gdy coś zniknęło niesłusznie, dopisać je do `old`.

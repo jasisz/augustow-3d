@@ -39,6 +39,24 @@ OLD_NAMES = {"Polna": "Wilcza (dziś Polna)", "Jana Kilińskiego": "Szewska (dzi
 COMMONS = "https://commons.wikimedia.org/wiki/Category:Augustów"
 
 
+# Modelled by hand and plainly of after the war by their form: pavilions, cube houses, offices, blocks, garages, Atol.
+LATER = set("""244913029 1085184707 217424476 228291562 244870505 244948049 244873559 245163301 244869342 244869487 244949309 245475204
+440039779 245475775 250102561 439609924 439609953 439609919 439610482 439609681 439610499""".split())
+NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kindergarten", "service", "electricity", "greenhouse"}
+
+
+def surely_later(way, t, plan, record, modelled):
+    """Not in Augustow before 1940 beyond reasonable doubt; whatever is merely undated stays, in white.
+    The rules are estimates from form: no house of the old town had four full storeys or a wide flat roof."""
+    if way in LATER or t.get("building") in NEW_KINDS or re.match(r"19[4-9]\d|20\d\d", t.get("start_date", "")):
+        return True
+    if modelled:
+        return False
+    height, flat = record.get("height_m", 0), record.get("roof_shape") == "flat"
+    storeys = int(t["building:levels"]) if t.get("building:levels", "").isdigit() else 0
+    return storeys >= 4 or height >= 14 or flat and (height >= 6 or plan.area >= 400)
+
+
 def S(side, kind, *at, **more):
     if kind == "window":
         more.setdefault("levels", [0])
@@ -330,9 +348,18 @@ def main():
         plan = Polygon(metres(g["ring"])).buffer(1)
         gone |= {ways[i][0].get("id") for i in tree.query(plan) if ways[i][2].intersects(plan)}
     print("replaced by lost buildings:", sorted(gone))
-    for way, _, _ in ways:
-        if way.get("id") in gone:
-            root.remove(way)
+    modelled = {m["target"][17:] for m in json.loads((HERE / "architecture.json").read_text())}
+    later = {w.get("id") for w, t, plan in ways if w.get("id") not in old and surely_later(
+        w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), w.get("id") in modelled)}
+    print(len(later), "buildings of after the war left out")
+    gone |= later
+    # Shops, offices and other places of today say nothing about the old town; house numbers and streets stay.
+    for node in root.iter("node"):
+        if any(k in ("shop", "amenity", "office", "craft", "tourism", "healthcare", "leisure", "emergency") for k in tags(node)):
+            for tag in node.findall("tag"):
+                if not tag.get("k").startswith("addr:"):
+                    node.remove(tag)
+    root[:] = [e for e in root if not (e.tag == "way" and e.get("id") in gone)]
     present = {e.get("id") for e in root if e.tag == "way"}
     inside = {w[0].get("id") for w in ways if w[0].get("id") in present and w[2].intersects(Polygon(metres([(bbox[0], bbox[1]), (bbox[2], bbox[1]), (bbox[2], bbox[3]), (bbox[0], bbox[3])])))} - gone
     first = next(root.iter("way"))
