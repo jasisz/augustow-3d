@@ -20,8 +20,8 @@ class _Surfaces:
     def __init__(self):
         self.batches = defaultdict(lambda: ([], []))
 
-    def face(self, color, points):
-        vertices, triangles = self.batches[color]
+    def face(self, color, points, *, pattern=None):
+        vertices, triangles = self.batches[color, pattern]
         first = len(vertices)
         vertices.extend(points)
         triangles.extend((first, first + i, first + i + 1) for i in range(1, len(points) - 1))
@@ -42,19 +42,20 @@ class _Surfaces:
             points = list(orient(triangle, sign=-1).exterior.coords)[:-1]
             self.face(color, [(x, level, z) for x, z in points])
 
-    def prism(self, ring, low, high, walls, roof):
+    def prism(self, ring, low, high, walls, roof, *, pattern=None):
         for side in _sides(ring):
-            self.wall(side, 0, 1, low, high, walls)
+            self.wall(side, 0, 1, low, high, walls, pattern=pattern)
         self.roof(ring, high, roof)
 
-    def wall(self, side, start, end, low, high, color, offset=0):
+    def wall(self, side, start, end, low, high, color, offset=0, *, pattern=None):
         a = side.at(start, offset)
         b = side.at(end, offset)
-        self.face(color, [(a[0], low, a[1]), (b[0], low, b[1]), (b[0], high, b[1]), (a[0], high, a[1])])
+        points = [(a[0], low, a[1]), (b[0], low, b[1]), (b[0], high, b[1]), (a[0], high, a[1])]
+        self.face(color, points, pattern=pattern)
 
     def finish(self, model):
-        for color, (vertices, triangles) in self.batches.items():
-            model.mesh(vertices, triangles, color)
+        for (color, pattern), (vertices, triangles) in self.batches.items():
+            model.mesh(vertices, triangles, color, pattern=pattern)
 
 
 class _Side:

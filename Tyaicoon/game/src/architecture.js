@@ -7,14 +7,63 @@ import {entryIndexAt, entryTriangles} from './feature-ranges.js';
 // Selection tint. Must stay equal to the emissive colour the viewer used before materials were shared.
 export const LANDMARK_HIGHLIGHT_EMISSIVE = 0x1a2924;
 
+// Project in world metres so the same courses continue across parts and tile origins.
+// The flat normal keeps the joint direction constant across each triangle.
+function wallPatterns(shader) {
+  const varyings = `
+varying vec3 vWallPosition;
+flat varying vec3 vWallNormal;
+flat varying float vMasonry;
+`;
+  shader.vertexShader = 'attribute float masonry;\n' + varyings +
+    shader.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+vMasonry = masonry;
+vWallPosition = (modelMatrix * vec4(transformed, 1.)).xyz;
+vWallNormal = mat3(modelMatrix) * normal;`);
+  shader.fragmentShader = varyings + `
+// Widen subpixel lines to a pixel and reduce their contrast to preserve coverage.
+float wallLine(float cell, float pixel, float radius) {
+  float aa = max(.5 * pixel, .001);
+  float width = max(radius, aa);
+  float dist = abs(fract(cell + .5) - .5);
+  return (1. - smoothstep(width - aa, width + aa, dist)) * radius / width;
+}
+` + shader.fragmentShader.replace('#include <emissivemap_fragment>', `
+if (vMasonry > .5 && abs(vWallNormal.y) < .25) {
+  bool brick = vMasonry < 1.5;
+  float row = vWallPosition.y / (brick ? .27 : .20);
+  float pixel = fwidth(row);
+  float fade = 1. - smoothstep(.16, .45, pixel);
+  float shade = .10 * wallLine(row - .10, pixel, .05) - .26 * wallLine(row, pixel, .055);
+  if (brick) {
+    vec2 along = normalize(vec2(vWallNormal.z, -vWallNormal.x));
+    float column = dot(vWallPosition.xz, along) / .65;
+    // Measure the pixel before staggering alternate courses.
+    float across = fwidth(column);
+    float mortar = wallLine(column + .5 * mod(floor(row), 2.), across, .025);
+    shade += .24 * mortar * (1. - smoothstep(.12, .4, across));
+  }
+  diffuseColor.rgb *= 1. + fade * shade;
+}
+#include <emissivemap_fragment>`);
+}
+
+function installLandmarkSurface(material, lift) {
+  material.userData.landmarkSurface = true;
+  material.onBeforeCompile = shader => {
+    toneAtNight(shader, lift);
+    wallPatterns(shader);
+  };
+  material.customProgramCacheKey = () => lift ? 'landmark-tone-2' : 'landmark-finish-tone-2';
+}
+
 // Every landmark uses the same parameters, so they share one material instance.
 let sharedLandmarkMaterial = null;
 export function landmarkMaterial() {
   if (!sharedLandmarkMaterial) {
     sharedLandmarkMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.78, side: THREE.DoubleSide });
     // The ?night=2 tone and dark-finish lift; a no-op (nightTone 0) in the default look.
-    sharedLandmarkMaterial.onBeforeCompile = shader => toneAtNight(shader, true);
-    sharedLandmarkMaterial.customProgramCacheKey = () => 'landmark-tone-1';
+    installLandmarkSurface(sharedLandmarkMaterial, true);
   }
   return sharedLandmarkMaterial;
 }
@@ -29,8 +78,7 @@ function finishMaterial(name) {
     });
     material.shadowSide = THREE.BackSide;
     // The ?night=2 tone only: a textured finish (deck asphalt, paving) stays as dark as the streets around it.
-    material.onBeforeCompile = shader => toneAtNight(shader);
-    material.customProgramCacheKey = () => 'landmark-finish-tone-1';
+    installLandmarkSurface(material, false);
     finishes.set(name, material);
   }
   return finishes.get(name);
@@ -105,12 +153,32 @@ function geometryForPart(part) {
   return geometry;
 }
 
+// A hand-authored mesh may reuse a vertex across a corner or roof edge. Averaging the
+// normals there would skew the joint spacing or make the wall fail the vertical test.
+// The recipe surface batches already use distinct vertices per face and stay indexed.
+function sharesCrease(points, index) {
+  const normals = [];
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let i = 0; i < index.count; i += 3) {
+    a.fromBufferAttribute(points, index.getX(i));
+    b.fromBufferAttribute(points, index.getX(i + 1));
+    c.fromBufferAttribute(points, index.getX(i + 2));
+    const normal = THREE.Triangle.getNormal(a, b, c, new THREE.Vector3());
+    for (let j = i; j < i + 3; j++) {
+      const v = index.getX(j);
+      if (normals[v] && normals[v].dot(normal) < .99999) return true;
+      normals[v] = normal;
+    }
+  }
+  return false;
+}
+
 // Compute part (worker-safe): the geometry and the finish of each material group, in order (null is the
 // shared landmark material). Make part: assembleLandmark, or tile-build.js with landmarkMaterials.
 // `dropBelow` (metres, HLOD parents): parts whose largest dimension is below it are left out.
 export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {dropBelow = 0} = {}) {
   const [originX, originZ] = project(spec.origin);
-  const positions = [], colors = [], byFinish = new Map();
+  const positions = [], colors = [], masonry = [], byFinish = new Map();
   const textured = spec.parts.some(p => p.street_finish);
   const uvs = [];
   const illumination = spec.parts.some(p => p.illumination) ? [] : null;
@@ -131,11 +199,16 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
     if (!byFinish.has(finish)) byFinish.set(finish, []);
     const indices = byFinish.get(finish);
     const color = new THREE.Color(surface[finish] ?? part.color);
-    const points = piece.getAttribute('position');
-    for (let i = 0; i < points.count; i++) {
+    const pattern = part.pattern === 'brick' ? 1 : part.pattern === 'timber' ? 2 : 0;
+    const points = piece.getAttribute('position'), index = piece.getIndex();
+    const expand = pattern !== 0 && part.kind === 'mesh' && sharesCrease(points, index);
+    const count = expand ? index.count : points.count;
+    for (let vertex = 0; vertex < count; vertex++) {
+      const i = expand ? index.getX(vertex) : vertex;
       const x = points.getX(i) + originX, z = points.getZ(i) + originZ;
       positions.push(x, points.getY(i) + baseAt(x, z), z);
       colors.push(color.r, color.g, color.b);
+      masonry.push(pattern);
       if (illumination) {
         // `samples` (one per vertex of a mesh part) keeps each pane of a merged glass mesh lit or dark as a whole.
         const sample = part.center || (part.samples?.length === points.count ? part.samples[i] : null) || [points.getX(i),points.getY(i),points.getZ(i)];
@@ -143,15 +216,16 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
       }
       if (textured) uvs.push((x + uvOrigin[0]) / 1.5, (z + uvOrigin[1]) / 1.5);
     }
-    const index = piece.getIndex();
     for (let i = 0; i < (index?.count ?? points.count); i++) {
-      indices.push(offset + (index ? index.getX(i) : i));
+      indices.push(offset + (index && !expand ? index.getX(i) : i));
     }
     piece.dispose();
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  // Keep the vertex layout identical so plain and patterned landmarks batch together.
+  geometry.setAttribute('masonry', new THREE.Uint8BufferAttribute(masonry, 1));
   if (illumination) geometry.setAttribute('nightSurface',new THREE.Float32BufferAttribute(illumination,4));
   if (textured) geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   let offset = 0;
@@ -242,8 +316,10 @@ if (role > 9.5) {
 }
 totalEmissiveRadiance += windowNight*glow;`);
     toneAtNight(shader, !base.map);
+    // Overlay shells also use architectural lighting, but have no landmark attributes.
+    if (base.userData.landmarkSurface) wallPatterns(shader);
   };
-  mat.customProgramCacheKey = () => 'authored-building-light-6';
+  mat.customProgramCacheKey = () => base.customProgramCacheKey() + '|authored-building-light-7';
   nightMaterials.set(base,mat);
   return mat;
 }

@@ -168,3 +168,21 @@ Otwarte:
 - Świecące okna: town_house gotowe (samples na szybę). Brakuje w landmark_church, Atolu, pomnikach; szyldy/witryny do zrobienia.
 - Typy osiedlowe (bloki) — zrobić przy pierwszym osiedlu.
 - Stróżówka przy Atolu: strona wejścia nadal nieustalona — zajrzeć w Street View.
+
+## 2026-12-18 (noc) — priorytety od właściciela
+„kościoły pozostałe, szkoły, kino, wszystko po kolei, sanatoria, mola, Willa Zasztowta do poprawki, pałac na wodzie, most".
+Dodatkowo: Mostowa 6 przepisana ręcznie (była źle przypisana); cegła/deski na ręcznych budynkach — parametr `walls`
+(Codex/Astra w silniku, pole części `pattern`); wiszące dachy — street_auto dzieli dach na skrzydła (roof_rects).
+Stan priorytetów (2026-12-18 noc): kościoły Św. Rodziny (way 245960751) i św. Jana Chrzciciela (1414649447) — u Codexa
+(zdjęcia `references/city/rodz-*.jpg`, `jan-*.jpg`); zostają: cerkiew (737421707), Studzieniczna (243385804, 243385803).
+Pałac na Wodzie (244868321) — pierwsze przejście w street_obs, do ręcznego wpisu (rotunda od jeziora, wieże klatek).
+Willa Zasztowta (439594803): za wysoki ślepy cokół na skarpie, brak sosen wokół, lewe skrzydło ma być kamienne — do poprawki.
+Most na Mostowej (way 41336330): pomost ma trójkątne artefakty, brak barier i podpór — zadanie silnikowe (mosty).
+Mola: silnik nie rysuje `man_made=pier` z OSM (ok. 180 w zasięgu) — zadanie silnikowe (pomosty na palach).
+Szkoły: SP3 (228291569), SP4 (228291567), SP6 (228291568), I LO (245952068), II LO (245956073), ACE (245956074), ZSZ2 (291358448).
+Kino Iskra (3 Maja 38, way 245150840) — pierwsze przejście zrobione, do ręcznego dopracowania. Sanatorium MOR (623099566).
+Koszary (os. Bema, ul. 1 Pułku Ułanów Krechowieckich) — typy: „koszary drewniane" (żółte deski, brązowe listwy, dach
+czterospadowy, ceglane kominy: nr 1, 3, 13) i „koszary ceglane" (żółtoszara cegła, czerwony gzyms: nr 5, 15, 11-szac.);
+nr 1 ma ceglane ryzality ze schodkową attyką i wielkim oknem łukowym — do ręcznego wpisu. Szkoła nr 19, sklep 1A, 7A, 17
+w pierwszym przejściu. Street View wewnątrz osiedla jest z 2012 r. Nieobejrzane: 245272549 (2), 245272770 (3), 245272690 (6),
+245272668 (8), 245272644 (14) — osiedle Polanica/Turystyczna obok.

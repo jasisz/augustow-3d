@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Generic town house: plastered or brick walls on the mapped footprint, a street front composed bay by bay and one or
-more pitched roof parts, with the small things that make a historic street house readable: front gables and risalits,
+"""Generic town house with plastered, brick or timber walls on the mapped footprint, a street front composed bay by bay
+and one or more pitched roof parts. Details include front gables and risalits,
 dormers, balconies, door steps, cornices with dentils, pilasters, window surrounds, parapets with urns and chimneys.
 
 Everything is measured in the street frame of the footprint's oriented rectangle: `t` runs along the street front from
@@ -10,8 +10,9 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
     {"front_at": "front", "eave_m": 7.2, "blank": ["left"],              # sides without openings (party walls)
      "frame_turn_deg"?: 0,                                               # frame turned from the oriented rectangle
      "lit"?: true,                                  # glass parts glow at night
+     "walls"?: "brick" | "timber",                  # optional pattern over the wall colours, plain if omitted
      "colors": {"wall", "roof", "trim"?, "plinth"?, "glass"?, "door"?, "ground"?, "surround"?, "chimney"?, "rail"?,
-                "gable"?, "stone"?, "side"?, "frame"?},              # side: plain walls away from the street
+                "gable"?, "stone"?, "side"?, "frame"?},              # side: wall colour away from the street
      "rustication": {"to_m": 4.2, "step_m"?: 0.45, "color"?}?,          # banded joints on the dressed sides
      "back": {"gables": [...]}?,                                         # cross gables on the back wall, as front.gables
      "plinth_m"?: 0.7, "ground_m"?: 0,                                    # a ground floor painted colors.ground
@@ -60,6 +61,7 @@ from math import atan2, cos, hypot, pi, sin
 from shapely.affinity import rotate
 from shapely.geometry import Point, Polygon
 
+from .architecture import SURFACE_PATTERNS
 from .landmark_generic import SINK_M, _declare_body, _require
 from .landmark_next import _Side, _Surfaces
 
@@ -96,6 +98,9 @@ class _Street:
         self.width, self.depth = hypot(b[0] - a[0], b[1] - a[1]), 2 * length
         self.yaw = atan2(-self.tz, self.tx)
         self.surfaces = _Surfaces()
+        self.pattern = params.get("walls")
+        if "walls" in params and self.pattern not in SURFACE_PATTERNS:
+            raise ValueError(f"{where}: unknown walls pattern {self.pattern!r}")
         colors = _require(params, "colors", where)
         self.wall, self.roof = _require(colors, "wall", where), _require(colors, "roof", where)
         self.trim, self.plinth = colors.get("trim", self.wall), colors.get("plinth", self.wall)
@@ -157,17 +162,21 @@ class _Street:
         """A side on the front line facing the street. It starts at t1: a point at t lies `t1 - t` metres along it."""
         return _Side(self.xz(t1, d), self.xz(t0, d))
 
-    def box(self, t, d, y0, y1, size_t, size_d, color):
-        x, z = self.xz(t, d)
-        self.model.box((x, (y0 + y1) / 2, z), (size_t, y1 - y0, size_d), color, yaw=self.yaw)
+    def matching_pattern(self, color):
+        """Optional blocks and dormers can have a finish of their own."""
+        return self.pattern if color.lower() == self.wall.lower() else None
 
-    def arch(self, side, along, level, radius, color, offset):
+    def box(self, t, d, y0, y1, size_t, size_d, color, *, pattern=None):
+        x, z = self.xz(t, d)
+        self.model.box((x, (y0 + y1) / 2, z), (size_t, y1 - y0, size_d), color, yaw=self.yaw, pattern=pattern)
+
+    def arch(self, side, along, level, radius, color, offset, *, pattern=None):
         cx, cz = side.at(along / side.length, offset)
         ux, uz = side.dx / side.length, side.dz / side.length
         self.surfaces.face(color, [
             (cx + ux * radius * cos(pi * k / 10), level + radius * sin(pi * k / 10), cz + uz * radius * cos(pi * k / 10))
             for k in range(11)
-        ])
+        ], pattern=pattern)
 
     def opening(self, side, along, width, sill, height, spec=None, color=None, frame=0.14, offset=0.0):
         """A window or door on a side, centred `along` metres from its start, with its frame and optional dressing."""
@@ -248,11 +257,11 @@ def _walls(st):
     for piece, annex in st.annexes:
         for part in _pieces(piece):
             surfaces.prism(list(part.exterior.coords)[:-1], -SINK_M, float(annex["height_m"]), annex.get("color", st.wall),
-                           annex.get("top", st.roof))
+                           annex.get("top", st.roof), pattern=st.pattern)
     edges = []
     for part in _pieces(st.body):
         ring = list(part.exterior.coords)
-        surfaces.prism(ring[:-1], -SINK_M, eave, st.wall, st.roof)
+        surfaces.prism(ring[:-1], -SINK_M, eave, st.wall, st.roof, pattern=st.pattern)
         edges += [(a, b, part) for a, b in zip(ring, ring[1:])]
     facades = params.get("facades") or {}
     for a, b, part in edges:
@@ -267,13 +276,13 @@ def _walls(st):
             _corner_face(st, side, corner, storeys, plinth, ground, cornice)
             continue
         if st.side and kind != "front" and kind not in facades:
-            surfaces.wall(side, 0, 1, -SINK_M, eave, st.side, 0.02)
+            surfaces.wall(side, 0, 1, -SINK_M, eave, st.side, 0.02, pattern=st.pattern)
         elif kind in facades and facades[kind].get("color"):
-            surfaces.wall(side, 0, 1, -SINK_M, eave, facades[kind]["color"], 0.02)
+            surfaces.wall(side, 0, 1, -SINK_M, eave, facades[kind]["color"], 0.02, pattern=st.pattern)
         if kind == "front" or kind in facades:
             _rustication(st, side)
         if ground and st.ground and (kind == "front" or kind in facades or not st.side):
-            surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03)
+            surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03, pattern=st.pattern)
         surfaces.wall(side, 0, 1, -SINK_M, plinth, st.plinth, 0.06)
         band = float(cornice.get("height_m", 0.4))
         surfaces.wall(side, 0, 1, eave - band, eave, st.trim, 0.13)
@@ -325,7 +334,8 @@ def _walls(st):
                     continue
                 high, color = float(parapet["height_m"]), parapet.get("color", st.wall)
                 x, z = side.at((m0 + m1) / 2 / side.length, -0.15)
-                st.model.box((x, eave + high / 2, z), (abs(m1 - m0), high, 0.35), color, yaw=side.yaw)
+                st.model.box((x, eave + high / 2, z), (abs(m1 - m0), high, 0.35), color, yaw=side.yaw,
+                             pattern=st.matching_pattern(color))
                 st.model.box((x, eave + high + 0.06, z), (abs(m1 - m0) + 0.2, 0.12, 0.5), st.trim, yaw=side.yaw)
                 for m in (min(m0, m1) + 0.3, max(m0, m1) - 0.3) if parapet.get("urns", True) else ():
                     x, z = side.at(m / side.length, -0.15)
@@ -369,7 +379,7 @@ def _corner_face(st, side, corner, storeys, plinth, ground, cornice):
     surfaces, eave = st.surfaces, st.eave
     left = lambda m: m if side.dx * side.nz - side.dz * side.nx > 0 else side.length - m  # noqa: E731
     if ground and st.ground:
-        surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03)
+        surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03, pattern=st.pattern)
     surfaces.wall(side, 0, 1, -SINK_M, plinth, st.plinth, 0.06)
     band = float(cornice.get("height_m", 0.4))
     surfaces.wall(side, 0, 1, eave - band, eave, st.trim, 0.13)
@@ -390,11 +400,11 @@ def _corner_face(st, side, corner, storeys, plinth, ground, cornice):
         m0, m1 = attic.get("m0_m", 0.3), attic.get("m1_m", side.length - 0.3)
         high, mid, half = float(attic["height_m"]), left((m0 + m1) / 2), abs(m1 - m0) / 2
         x, z = side.at(mid / side.length, -0.2)
-        st.model.box((x, eave + high / 2, z), (2 * half, high, 0.4), st.wall, yaw=side.yaw)
+        st.model.box((x, eave + high / 2, z), (2 * half, high, 0.4), st.wall, yaw=side.yaw, pattern=st.pattern)
         st.model.box((x, eave + high + 0.06, z), (2 * half + 0.2, 0.12, 0.55), st.trim, yaw=side.yaw)
         if attic.get("kind") == "arched":
-            for offset, radius, color in ((0.0, half * 0.62, st.wall), (0.03, half * 0.62 - 0.25, st.trim)):
-                st.arch(side, mid, eave + high, radius, color, offset)
+            st.arch(side, mid, eave + high, half * 0.62, st.wall, 0.0, pattern=st.pattern)
+            st.arch(side, mid, eave + high, half * 0.62 - 0.25, st.trim, 0.03)
         for m in (min(left(m0), left(m1)) + 0.25, max(left(m0), left(m1)) - 0.25) if attic.get("balls", True) else ():
             x, z = side.at(m / side.length, -0.2)
             st.model.sphere((x, eave + high + 0.42, z), (0.5, 0.5, 0.5), st.trim, sides=8)
@@ -477,7 +487,7 @@ def _roof_part(st, part, index):
             face(color, [at(l0 - verge, sign * edge, low), at(l1 + verge, sign * edge, low), at(l1 + verge, 0, ridge),
                          at(l0 - verge, 0, ridge)])
         for along in (l0, l1):
-            face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, 0, ridge)])
+            face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, 0, ridge)], pattern=st.pattern)
     elif kind == "hip":
         inset = min(half, (l1 - l0) / 2)
         for sign in (-1, 1):
@@ -494,7 +504,8 @@ def _roof_part(st, part, index):
                          at(l1 - inset, 0, ridge), at(l0 + inset, 0, ridge), at(l0 - verge, sign * narrow, level)])
         for along, tip, out in ((l0, l0 + inset, l0 - verge), (l1, l1 - inset, l1 + verge)):
             face(color, [at(out, -narrow, level), at(out, narrow, level), at(tip, 0, ridge)])
-            face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, narrow, level), at(along, -narrow, level)])
+            face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, narrow, level),
+                            at(along, -narrow, level)], pattern=st.pattern)
     else:
         raise ValueError(f"{st.where}: unknown roof kind '{kind}'")
     face.close()
@@ -525,7 +536,7 @@ def _corner_clipped(st, face, slope, low, over, color):
             nx, nz = -nx, -nz
         planes.append((a, nx, nz, []))
 
-    def clipped(tint, points):
+    def clipped(tint, points, *, pattern=None):
         for a, nx, nz, cut in planes:
             # Positive inside: the height the hip plane has above this point.
             side = [low + slope * ((x - a[0]) * nx + (z - a[1]) * nz + over) - y for x, y, z in points]
@@ -543,7 +554,7 @@ def _corner_clipped(st, face, slope, low, over, color):
             points = kept
             if len(points) < 3:
                 return
-        face(tint, points)
+        face(tint, points, pattern=pattern)
 
     def close():
         for _, _, _, cut in planes:
@@ -574,7 +585,8 @@ def _dormers(st, parts):
         d = lambda depth: line + sign * depth  # noqa: E731
         color, roof_color = dormer.get("color", st.wall), dormer.get("roof_color", part["color"])
         reach = height / part["slope"]
-        st.box(t, d(run + reach / 2), base - 0.3, base + height, width, reach, color)
+        pattern = st.matching_pattern(color)
+        st.box(t, d(run + reach / 2), base - 0.3, base + height, width, reach, color, pattern=pattern)
         front = st.facing(st.xz(t - width / 2, d(run)), st.xz(t + width / 2, d(run)), st.xz(t, d(run + 1)))  # symmetric
         st.opening(front, width / 2, width * 0.56, base + 0.25, height - 0.4, dict(no_sill=True), frame=0.1)
         if dormer.get("kind", "gable") == "shed":
@@ -588,7 +600,7 @@ def _dormers(st, parts):
         top = base + height + rise
         deep = (height + rise) / part["slope"]
         st.surfaces.face(color, [st.p(t - width / 2, d(run), base + height), st.p(t + width / 2, d(run), base + height),
-                                 st.p(t, d(run), top)])
+                                 st.p(t, d(run), top)], pattern=pattern)
         for side in (-1, 1):
             st.surfaces.face(roof_color, [st.p(t + side * (width / 2 + 0.18), d(run - 0.2), base + height - 0.07),
                                           st.p(t + side * (width / 2 + 0.18), d(run + reach), base + height - 0.07),
@@ -610,7 +622,7 @@ def _gable(st, part, gable, back):
     meet = lambda y: max(0.3, (y - base) / slope)  # noqa: E731  depth where a level meets the main roof
     reach = min(meet(eave) + 0.3, part["half"])
     ring = [st.xz(t0, D(-out)), st.xz(t1, D(-out)), st.xz(t1, D(reach)), st.xz(t0, D(reach))]
-    st.surfaces.prism(ring, -SINK_M if out else base - 0.4, eave, st.wall, st.wall)
+    st.surfaces.prism(ring, -SINK_M if out else base - 0.4, eave, st.wall, st.wall, pattern=st.pattern)
     if back:
         face = _Side(st.xz(t0, D(-out)), st.xz(t1, D(-out)))
         along = lambda t: t - t0  # noqa: E731
@@ -620,7 +632,7 @@ def _gable(st, part, gable, back):
     if out:
         st.surfaces.wall(face, 0, 1, -SINK_M, float(st.params.get("plinth_m", 0.6)), st.plinth, 0.06)
         if st.params.get("ground_m") and st.ground:
-            st.surfaces.wall(face, 0, 1, 0, float(st.params["ground_m"]), st.ground, 0.03)
+            st.surfaces.wall(face, 0, 1, 0, float(st.params["ground_m"]), st.ground, 0.03, pattern=st.pattern)
         _rustication(st, face)
         for level in st.params.get("string_courses_m") or []:
             st.surfaces.wall(face, 0, 1, level - 0.12, level + 0.12, st.trim, 0.1)
@@ -642,7 +654,7 @@ def _gable(st, part, gable, back):
         # A segmental head: a fan of facets up to the peak and a shallow curved roof behind it.
         steps = 8
         crown = [(mid + half * cos(pi * k / steps), eave + (peak - eave) * sin(pi * k / steps)) for k in range(steps + 1)]
-        st.surfaces.face(st.wall, [P(t, -out, y) for t, y in crown])
+        st.surfaces.face(st.wall, [P(t, -out, y) for t, y in crown], pattern=st.pattern)
         for (ta, ya), (tb, yb) in zip(crown, crown[1:]):
             st.surfaces.face(color, [P(ta, -out - 0.2, ya + 0.05), P(tb, -out - 0.2, yb + 0.05),
                                      P(tb, meet(yb), yb + 0.05), P(ta, meet(ya), ya + 0.05)])
@@ -651,7 +663,7 @@ def _gable(st, part, gable, back):
         steps = int(gable.get("steps", 3))
         for k in range(steps):
             width, top = 2 * half * (steps - k) / steps, eave + (k + 1) * (peak - eave) / steps
-            st.box(mid, D(-out + 0.2), eave - 0.3, top, width, 0.4, st.wall)
+            st.box(mid, D(-out + 0.2), eave - 0.3, top, width, 0.4, st.wall, pattern=st.pattern)
             st.box(mid, D(-out + 0.2), top, top + 0.12, width + 0.2, 0.55, st.trim)
             if gable.get("balls") and k < steps - 1:
                 for side in (-1, 1):
@@ -662,7 +674,7 @@ def _gable(st, part, gable, back):
             st.surfaces.face(color, [P(mid + side * half, -out + 0.4, eave - 0.1), P(mid + side * half, meet(eave), eave - 0.1),
                                      P(mid, meet(low), low), P(mid, -out + 0.4, low)])
     else:
-        st.surfaces.face(st.wall, [P(t0, -out, eave), P(t1, -out, eave), P(mid, -out, peak)])
+        st.surfaces.face(st.wall, [P(t0, -out, eave), P(t1, -out, eave), P(mid, -out, peak)], pattern=st.pattern)
         for side in (-1, 1):
             st.surfaces.face(color, [P(mid + side * (half + 0.25), -out - 0.25, eave - 0.1),
                                      P(mid + side * (half + 0.25), meet(eave), eave - 0.1),
@@ -721,7 +733,7 @@ def _front_gables(st, parts):
     for parapet in front.get("parapets") or []:
         t0, t1, high = parapet["t0_m"], parapet["t1_m"], float(parapet["height_m"])
         color = parapet.get("color", st.wall)
-        st.box((t0 + t1) / 2, 0.15, st.eave, st.eave + high, t1 - t0, 0.35, color)
+        st.box((t0 + t1) / 2, 0.15, st.eave, st.eave + high, t1 - t0, 0.35, color, pattern=st.matching_pattern(color))
         st.box((t0 + t1) / 2, 0.15, st.eave + high, st.eave + high + 0.12, t1 - t0 + 0.2, 0.5, st.trim)
         if parapet.get("urns", True):
             for t in (t0 + 0.3, t1 - 0.3):
@@ -738,9 +750,10 @@ def _extras(st):
         t0, t1, d0, d1 = block["rect_m"]
         low, high = float(block["from_m"]), float(block["to_m"])
         color, shape = block.get("color", st.wall), block.get("shape", "box")
+        pattern = st.matching_pattern(color)
         if shape == "box":
             ring = [st.xz(t0, d0), st.xz(t1, d0), st.xz(t1, d1), st.xz(t0, d1)]
-            st.surfaces.prism(ring, low, high, color, block.get("top", st.roof))
+            st.surfaces.prism(ring, low, high, color, block.get("top", st.roof), pattern=pattern)
         elif shape in ("column", "sphere"):
             width, depth, height = t1 - t0, d1 - d0, high - low
             if min(width, depth, height) <= 0 or (shape == "sphere" and abs(width - depth) > 1e-6):
@@ -748,9 +761,9 @@ def _extras(st):
             center = st.p((t0 + t1) / 2, (d0 + d1) / 2, (low + high) / 2)
             if shape == "column":
                 radius = min(width, depth) / 2
-                st.model.cylinder(center, radius, radius, height, color, sides=16)
+                st.model.cylinder(center, radius, radius, height, color, sides=16, pattern=pattern)
             else:
-                st.model.sphere(center, (width, height, depth), color, sides=12)
+                st.model.sphere(center, (width, height, depth), color, sides=12, pattern=pattern)
         else:
             raise ValueError(f"{st.where}: unknown block shape '{shape}'")
     for chimney in st.params.get("chimneys") or []:
@@ -803,7 +816,7 @@ def town_house(model, frame):
     # Glass lights up at night like the windows of ordinary buildings; `lit: false` keeps a house dark.
     if params.get("lit", True):
         for part in model.parts:
-            if part.get("color", "").lower() == st.glass.lower():
+            if "pattern" not in part and part.get("color", "").lower() == st.glass.lower():
                 part["illumination"] = "window"
                 if part.get("kind") == "mesh":
                     part["samples"] = _pane_samples(part)

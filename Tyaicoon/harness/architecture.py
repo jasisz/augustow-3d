@@ -9,6 +9,8 @@ from shapely.geometry import Point, Polygon, shape
 
 from .geography_osm import _coordinates, _tags, area_document
 
+SURFACE_PATTERNS = ("brick", "timber")
+
 
 def _number(value):
     value = float(value)
@@ -35,15 +37,19 @@ class Model:
         # Mapped paths are cut back to their edge; never written to the scene.
         self.ground_cover = []
 
-    def _add(self, kind, color, **fields):
+    def _add(self, kind, color, *, pattern=None, **fields):
         if not re.fullmatch(r"#[a-fA-F0-9]{6}", color):
             raise ValueError(f"Expected a six-digit material color, got {color!r}.")
+        if pattern is not None:
+            if pattern not in SURFACE_PATTERNS:
+                raise ValueError(f"Unknown landmark surface pattern {pattern!r}.")
+            fields["pattern"] = pattern
         self.parts.append(dict(kind=kind, color=color, **fields))
 
-    def box(self, center, size, color, yaw=0):
-        self._add("box", color, center=_point(center), size=_point(size), yaw=_number(yaw))
+    def box(self, center, size, color, yaw=0, *, pattern=None):
+        self._add("box", color, center=_point(center), size=_point(size), yaw=_number(yaw), pattern=pattern)
 
-    def cylinder(self, center, radius_top, radius_bottom, height, color, sides=24, yaw=0):
+    def cylinder(self, center, radius_top, radius_bottom, height, color, sides=24, yaw=0, *, pattern=None):
         self._add(
             "cylinder",
             color,
@@ -53,24 +59,26 @@ class Model:
             height=_number(height),
             sides=int(sides),
             yaw=_number(yaw),
+            pattern=pattern,
         )
 
-    def beam(self, start, end, radius, color, sides=8):
+    def beam(self, start, end, radius, color, sides=8, *, pattern=None):
         self._add(
-            "beam", color, start=_point(start), end=_point(end), radius=_number(radius), sides=int(sides)
+            "beam", color, start=_point(start), end=_point(end), radius=_number(radius), sides=int(sides),
+            pattern=pattern,
         )
 
-    def sphere(self, center, size, color, sides=16):
-        self._add("sphere", color, center=_point(center), size=_point(size), sides=int(sides))
+    def sphere(self, center, size, color, sides=16, *, pattern=None):
+        self._add("sphere", color, center=_point(center), size=_point(size), sides=int(sides), pattern=pattern)
 
-    def mesh(self, vertices, faces, color):
+    def mesh(self, vertices, faces, color, *, pattern=None):
         vertices = [_point(vertex) for vertex in vertices]
         triangles = [[int(index) for index in face] for face in faces]
         if not triangles or any(
             len(face) != 3 or min(face) < 0 or max(face) >= len(vertices) for face in triangles
         ):
             raise ValueError("A mesh must reference valid triangles.")
-        self._add("mesh", color, vertices=vertices, faces=triangles)
+        self._add("mesh", color, vertices=vertices, faces=triangles, pattern=pattern)
 
 
 def _clear_paths(apron, geography):

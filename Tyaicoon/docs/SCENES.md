@@ -30,6 +30,12 @@ The bounding box uses west, south, east, north. GeoJSON positions use longitude,
 
 Read the status together with the method and source. **Observed** means a source recorded the attribute. **Derived** means it was calculated from evidence. **Estimated** marks an inference or uncertain measurement. **Synthetic** marks an invented input or fallback. A synthetic example uses OSM-style identifiers to exercise the parser. Its IDs do not refer to real mapped objects.
 
+### Landmark wall patterns
+
+Any part in `architecture[].parts`, including a merged `mesh`, can set `"pattern": "brick"` or `"pattern": "timber"`. Omit the field for a plain finish. The pattern shades the part's existing colour on near-vertical faces. Brick courses are 0.27 m high with staggered joints every 0.65 m. Timber boards are 0.20 m high. Both fade at a distance.
+
+The `town_house` recipe accepts `"walls": "brick"` or `"walls": "timber"` in `params`. Other recipes can pass `pattern="brick"` or `pattern="timber"` to a model primitive or a surface helper. On a prism, the pattern applies only to the walls. Render tiles retain the full parts array.
+
 ### Road surfaces
 
 Road features carry the OSM `surface` tag. A crossing's optional `roadSurface` comes from the same road as its width and bearing. The viewer omits lane paint and zebra stripes on loose surfaces. Stone patterns and colours are estimates. Generic `paved` uses the asphalt finish. Missing or unknown tags retain the original asphalt mesh and class-based map colour.

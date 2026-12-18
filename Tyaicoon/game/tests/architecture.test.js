@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import {setNightLook} from '../src/building-light.js';
-import {installArchitecturalLight, assembleLandmark, landmarkMaterial, setLandmarkHighlight, LANDMARK_HIGHLIGHT_EMISSIVE} from '../src/architecture.js';
+import {installArchitecturalLight, assembleLandmark, landmarkMaterial, setLandmarkHighlight,
+  highlightLandmarks, clearLandmarkHighlight, LANDMARK_HIGHLIGHT_EMISSIVE} from '../src/architecture.js';
+import {computeTile, transferables} from '../src/geometry.js';
+import {parentInfo} from '../src/hlod.js';
+import {parentOutput, encodeBaked, decodeBaked} from '../src/hlod-bake.js';
+import {fadePartner} from '../src/hlod-fade.js';
+import {createSharedResources, makeParent, makeTile} from '../src/tile-build.js';
 
 // The shell material builds a canvas texture; Node has no DOM, so provide a minimal canvas.
 globalThis.document ??= {
@@ -15,6 +21,97 @@ const spec = (target, origin) => ({target, origin, parts: [
   {kind: 'box', size: [4, 6, 4], center: [0, 3, 0], color: '#a05040'},
   {kind: 'cylinder', top: 1, bottom: 1.5, height: 3, sides: 8, center: [0, 7.5, 0], color: '#406080'},
 ]});
+
+const facade = {
+  kind: 'mesh', color: '#a05040', pattern: 'brick',
+  vertices: [[0,0,0], [3,0,4], [3,6,4], [0,6,0], [0,6,0], [3,6,4], [1.5,8,2]],
+  faces: [[0,1,2], [0,2,3], [4,5,6]],
+};
+const boards = {kind: 'box', color: '#a05040', center: [0,3,-2], size: [3,6,4], pattern: 'timber'};
+const pane = {kind: 'box', color: '#406080', center: [0,3,.1], size: [1,2,.1], illumination: 'window'};
+
+function shaderFor(material) {
+  const shader = {...THREE.ShaderLib.standard, uniforms: {}};
+  material.onBeforeCompile(shader);
+  return shader;
+}
+
+test('one material shades brick meshes and timber boxes without changing plain parts or night roles', () => {
+  const mesh = assembleLandmark({origin: [10, 5], parts: [facade, boards, pane]}, project, () => 2);
+  const {masonry, nightSurface, position} = mesh.geometry.attributes;
+  assert.equal(mesh.material, landmarkMaterial());
+  assert.equal(mesh.geometry.groups.length, 0);
+  assert.equal(masonry.count, position.count);
+  assert.equal(masonry.normalized, false);
+  assert.deepEqual([...masonry.array], [...Array(7).fill(1), ...Array(24).fill(2), ...Array(24).fill(0)]);
+  for (let i = 0; i < position.count; i++) assert.equal(nightSurface.getX(i), i < 31 ? 0 : 1);
+  const base = mesh.material;
+  installArchitecturalLight(mesh, {id: 'house', properties: {}});
+  const lit = mesh.material;
+  assert.notEqual(base.customProgramCacheKey(), lit.customProgramCacheKey());
+  setLandmarkHighlight(mesh, true);
+  assert.equal(mesh.material.customProgramCacheKey(), lit.customProgramCacheKey());
+  for (const material of [base, lit, mesh.material, fadePartner(lit)]) {
+    const {vertexShader, fragmentShader, uniforms} = shaderFor(material);
+    assert.match(vertexShader, /vMasonry = masonry/);
+    assert.match(vertexShader, /vWallPosition = .*modelMatrix/);
+    assert.match(fragmentShader, /abs\(vWallNormal.y\)/);
+    assert.match(fragmentShader, /fwidth\(row\)/);
+    assert.equal(fragmentShader.match(/float wallLine\(/g).length, 1);
+    assert.ok(uniforms.nightTone);
+    if (material !== base) assert.match(fragmentShader, /windowNight\*glow/);
+  }
+  setLandmarkHighlight(mesh, false);
+});
+
+test('a patterned wall sharing its top edge with a roof keeps separate face normals and light samples', () => {
+  const vertices = [[0,0,0], [4,0,0], [0,4,0], [4,4,0], [0,4,-4], [4,4,-4]];
+  const faces = [[0,1,2], [2,1,3], [2,3,4], [4,3,5]];
+  const part = {...facade, vertices, faces, illumination: 'warm wash', samples: vertices};
+  const {geometry} = assembleLandmark({origin: [10,5], parts: [part]}, project, () => 2);
+  const {normal, nightSurface, masonry} = geometry.attributes;
+  faces.flat().forEach((source, i) => {
+    const v = geometry.index.getX(i);
+    assert.equal(normal.getY(v), i < 6 ? 0 : 1);
+    assert.equal(masonry.getX(v), 1);
+    assert.deepEqual([...nightSurface.array.slice(4*v, 4*v + 4)], [3, ...vertices[source]]);
+  });
+});
+
+test('worker transfer, batched highlights and baked parents retain the same wall patterns', async t => {
+  const tile = {
+    version: 3, column: 0, row: 0, bbox: [0,-.001,.001,0], geography: [],
+    buildings: ['plain', 'mixed'].map(id => ({id, properties: {height_m: 6, height_status: 'Synthetic'}})),
+    architecture: [
+      {target: 'plain', origin: [.0001,-.0002], parts: [pane]},
+      {target: 'mixed', origin: [.0002,-.0003], parts: [facade, boards, pane]},
+    ],
+  };
+  const shared = createSharedResources({origin: [0,0], tile_size_m: 125, bbox: tile.bbox});
+  const computed = computeTile(tile, shared.info);
+  const received = structuredClone(computed, {transfer: [...transferables(computed)]});
+  const leaf = makeTile(received, tile, shared);
+  t.after(() => { leaf.dispose(); shared.dispose(); });
+  assert.equal(leaf.buildingBatches.length, 1);
+  const [batch] = leaf.buildingBatches;
+  const selected = highlightLandmarks([batch], entry => entry.feature.id === 'mixed');
+  const {masonry, buildingKey} = selected[0].geometry.attributes;
+  assert.equal(buildingKey.count, masonry.count);
+  assert.deepEqual([...masonry.array], [...Array(7).fill(1), ...Array(24).fill(2), ...Array(24).fill(0)]);
+  assert.equal(selected[0].material.customProgramCacheKey(), batch.material.customProgramCacheKey());
+  clearLandmarkHighlight(selected);
+
+  const node = {level: 1, column: 0, row: 0, leaves: [tile]};
+  const info = parentInfo(shared.info, node);
+  const output = parentOutput([tile], node, info);
+  const {value} = await decodeBaked(encodeBaked(output, {codecs: []}));
+  const parent = makeParent(value.result, value.slim, shared, info);
+  t.after(() => parent.dispose());
+  const merged = parent.group.children.find(child => child.userData.mergedBuilding);
+  assert.equal(merged.material, landmarkMaterial());
+  const expected = Array.from(batch.geometry.index.array, i => batch.geometry.attributes.masonry.getX(i));
+  assert.deepEqual([...merged.geometry.attributes.masonry.array], expected);
+});
 
 test('two landmarks share one material with unchanged parameters', () => {
   const a = assembleLandmark(spec('a', [0, 0]), project, () => 0);

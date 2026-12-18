@@ -607,6 +607,7 @@
     ],
     "dormers": []
    },
+   "walls": "timber",
    "chimneys": [
     {
      "t_m": 3.73,
@@ -638,127 +639,6 @@
    {
     "name": "OpenStreetMap contributors",
     "url": "https://www.openstreetmap.org/way/245166337",
-    "license": "ODbL 1.0",
-    "date": "2026-12-18",
-    "status": "Observed"
-   }
-  ]
- },
- {
-  "target": "building-osm-way-245166446",
-  "recipe": "town_house",
-  "name": "Dom handlowy, ul. Mostowa 6",
-  "anchors": {
-   "front": [
-    22.9813231,
-    53.8447316
-   ]
-  },
-  "params": {
-   "front_at": "front",
-   "eave_m": 6.58,
-   "plinth_m": 0.5,
-   "colors": {
-    "wall": "#a9a8a4",
-    "side": "#a9a8a4",
-    "trim": "#bdbcb7",
-    "plinth": "#8f8b84",
-    "roof": "#55585c",
-    "gable": "#a9a8a4",
-    "glass": "#5c676c",
-    "door": "#4d3a30",
-    "frame": "#f1efe8",
-    "rail": "#34302e",
-    "chimney": "#8a4a3c",
-    "stone": "#8f8b84"
-   },
-   "cornice": {
-    "height_m": 0.25,
-    "dentils": false
-   },
-   "storeys": [
-    {
-     "sill_m": 0.95,
-     "height_m": 2.06,
-     "width_m": 1.95,
-     "bays_t_m": [
-      1.25,
-      3.75,
-      8.76,
-      11.26
-     ]
-    },
-    {
-     "sill_m": 4.36,
-     "height_m": 1.56,
-     "width_m": 1.15,
-     "surround": false
-    }
-   ],
-   "front": {
-    "bays_t_m": [
-     1.25,
-     3.75,
-     6.26,
-     8.76,
-     11.26
-    ],
-    "doors": [
-     {
-      "t_m": 6.26,
-      "width_m": 1.6,
-      "height_m": 2.3,
-      "steps": 4
-     }
-    ],
-    "gables": [
-     {
-      "t0_m": 4.51,
-      "t1_m": 8.26,
-      "eave_m": 6.58,
-      "peak_m": 11.4,
-      "kind": "arched",
-      "window": {
-       "width_m": 0.9,
-       "height_m": 1.1,
-       "sill_m": 7.08,
-       "count": 2,
-       "spacing_m": 1.5,
-       "arched": false
-      }
-     }
-    ]
-   },
-   "roof": {
-    "overhang_m": 0.4,
-    "parts": [
-     {
-      "kind": "flat",
-      "ridge": "parallel",
-      "ridge_m": 6.58
-     }
-    ]
-   }
-  },
-  "evidence": "Measured from the GUGiK surface model: front 12.5 m to Mostowa, depth 10.2 m, eave about 6.6 m, top 6.6 m, roof flat (parallel ridge). Seen and estimated: a grey commercial block with a taller middle bay under a segmental top, a gateway on the left, shops behind wide steps and a roof railing. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
-  "sources": [
-   {
-    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
-    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
-    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
-    "date": "2025-05-13",
-    "status": "Derived"
-   },
-   {
-    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
-    "url": "https://www.google.com/maps",
-    "license": "(c) Google; consulted as reference",
-    "date": "2024-09",
-    "status": "Estimated"
-   },
-   {
-    "name": "OpenStreetMap contributors",
-    "url": "https://www.openstreetmap.org/way/245166446",
     "license": "ODbL 1.0",
     "date": "2026-12-18",
     "status": "Observed"
@@ -836,6 +716,7 @@
      }
     ]
    },
+   "walls": "timber",
    "chimneys": [
     {
      "t_m": 6.34,
@@ -1000,6 +881,7 @@
     "dormers": []
    },
    "ground_m": 3.82,
+   "walls": "timber",
    "chimneys": [
     {
      "t_m": 5.32,
@@ -1380,7 +1262,8 @@
       "ridge_m": 7.89
      }
     ]
-   }
+   },
+   "walls": "brick"
   },
   "evidence": "Measured from the GUGiK surface model: front 9.6 m to Mostowa, depth 11.2 m, eave about 7.9 m, top 7.9 m, roof flat (parallel ridge). Seen and estimated: a pale two-storey flat-roofed house on a high basement with red brick steps and a small middle balcony. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
@@ -2045,6 +1928,7 @@
      }
     ]
    },
+   "walls": "timber",
    "chimneys": [
     {
      "t_m": 3.43,
@@ -3094,6 +2978,7 @@
      }
     ]
    },
+   "walls": "timber",
    "chimneys": [
     {
      "t_m": 4.44,
@@ -3433,6 +3318,7 @@
      }
     ]
    },
+   "walls": "timber",
    "chimneys": [
     {
      "t_m": 7.13,
@@ -3698,7 +3584,8 @@
      }
     ]
    },
-   "ground_m": 5.01
+   "ground_m": 5.01,
+   "walls": "timber"
   },
   "evidence": "Measured from the GUGiK surface model: front 14.2 m to Rynek Zygmunta Augusta, depth 22.1 m, eave about 10.2 m, top 10.2 m, roof flat (parallel ridge). Seen and estimated: a pebble-dashed two-storey house with a gateway on the left, a shop, a balcony over the door and a timber-railed roof terrace. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
@@ -4285,6 +4172,7 @@
      }
     ]
    },
+   "walls": "brick",
    "chimneys": [
     {
      "t_m": 4.71,
@@ -5168,6 +5056,7 @@
      }
     ]
    },
+   "walls": "brick",
    "chimneys": [
     {
      "t_m": 5.49,
@@ -5386,6 +5275,7 @@
      }
     ]
    },
+   "walls": "brick",
    "chimneys": [
     {
      "t_m": 3.77,
@@ -5724,6 +5614,7 @@
      }
     ]
    },
+   "walls": "brick",
    "chimneys": [
     {
      "t_m": 4.31,
@@ -7151,6 +7042,7 @@
     "dormers": []
    },
    "ground_m": 2.98,
+   "walls": "brick",
    "chimneys": [
     {
      "t_m": 5.05,
@@ -8621,6 +8513,7 @@
      }
     ]
    },
+   "walls": "brick",
    "chimneys": [
     {
      "t_m": 5.51,
@@ -9891,6 +9784,7 @@
      }
     ]
    },
+   "walls": "brick",
    "chimneys": [
     {
      "t_m": 4.23,
@@ -11305,6 +11199,7 @@
      }
     ]
    },
+   "walls": "brick",
    "chimneys": [
     {
      "t_m": 5.0,
@@ -11933,6 +11828,7 @@
      }
     ]
    },
+   "walls": "brick",
    "string_courses_m": [
     4.17
    ],
@@ -12188,6 +12084,7 @@
      }
     ]
    },
+   "walls": "timber",
    "chimneys": [
     {
      "t_m": 6.52,
@@ -12461,7 +12358,8 @@
       "ridge_m": 8.15
      }
     ]
-   }
+   },
+   "walls": "brick"
   },
   "evidence": "Measured from the GUGiK surface model: front 29.4 m to 3 Maja, depth 13.7 m, eave about 8.2 m, top 8.2 m, roof flat (perpendicular ridge). Seen and estimated: a red brick two-storey public building set back behind lime trees, with bands of windows and a flat roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
@@ -13724,7 +13622,8 @@
       "ridge_m": 7.93
      }
     ]
-   }
+   },
+   "walls": "brick"
   },
   "evidence": "Measured from the GUGiK surface model: front 11.4 m to Wojska Polskiego, depth 13.5 m, eave about 7.9 m, top 7.9 m, roof flat (parallel ridge). Seen and estimated: a plain red brick two-storey house with shops below and a passage at the left. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
@@ -14393,6 +14292,4208 @@
    {
     "name": "OpenStreetMap contributors",
     "url": "https://www.openstreetmap.org/way/245272772",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244868315",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 2",
+  "anchors": {
+   "front": [
+    22.9783057,
+    53.8427339
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.2,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f0ede4",
+    "side": "#f0ede4",
+    "trim": "#f0ede4",
+    "plinth": "#8f8b84",
+    "roof": "#6f7376",
+    "gable": "#f0ede4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.06,
+     "bays_t_m": [
+      0.78,
+      2.34,
+      3.91,
+      7.03,
+      8.6,
+      10.16
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     0.78,
+     2.34,
+     3.91,
+     5.47,
+     7.03,
+     8.6,
+     10.16
+    ],
+    "doors": [
+     {
+      "t_m": 6.02,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 0.22,
+      "t1_m": 3.94,
+      "eave_m": 4.2,
+      "peak_m": 9.2,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 4.7,
+       "count": 2,
+       "spacing_m": 1.5,
+       "arched": true
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.28
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.83,
+     "d_m": 13.97,
+     "top_m": 10.18,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.9 m to Wojska Polskiego, depth 27.9 m, eave about 4.2 m, top 9.3 m, roof gable (perpendicular ridge). Seen and estimated: a white house in two parts: a two-storey end with arched windows, a balcony and a pediment, and a long low wing with doors on steps and two gabled dormers. Outlier of the street: needs a hand-made entry. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244868315",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245870195",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 2A",
+  "anchors": {
+   "front": [
+    22.9781503,
+    53.8426101
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 11.44,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#ecebe6",
+    "side": "#ecebe6",
+    "trim": "#6f7073",
+    "plinth": "#8f8b84",
+    "roof": "#3f3f42",
+    "gable": "#ecebe6",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.53,
+     "bays_t_m": [
+      7.69,
+      12.81
+     ]
+    },
+    {
+     "sill_m": 5.01,
+     "height_m": 1.75,
+     "width_m": 0.9,
+     "surround": false
+    },
+    {
+     "sill_m": 8.58,
+     "height_m": 1.75,
+     "width_m": 0.9,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.56,
+     7.69,
+     12.81
+    ],
+    "doors": [
+     {
+      "t_m": 2.56,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "perpendicular",
+      "ridge_m": 11.44
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 15.4 m to Wojska Polskiego, depth 12.0 m, eave about 11.4 m, top 11.4 m, roof flat (perpendicular ridge). Seen and estimated: a modern white three-storey pharmacy with tall strip windows in grey frames and a dark attic storey. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245870195",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245869499",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 4",
+  "anchors": {
+   "front": [
+    22.9778779,
+    53.8423868
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.37,
+   "plinth_m": 0.8,
+   "colors": {
+    "wall": "#a9a8a6",
+    "side": "#a9a8a6",
+    "trim": "#a9a8a6",
+    "plinth": "#9a4a3a",
+    "roof": "#5f5d5a",
+    "gable": "#a9a8a6",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.75,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.67,
+      5.02
+     ]
+    },
+    {
+     "sill_m": 5.41,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.67,
+     5.02,
+     8.36
+    ],
+    "doors": [
+     {
+      "t_m": 8.36,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 8.03,
+      "width_m": 3.2,
+      "level_m": 4.36,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 5.02,
+      "t1_m": 9.53,
+      "eave_m": 8.37,
+      "peak_m": 10.4,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 8.87,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 11.11,
+      "rect_m": [
+       0.0,
+       8.56,
+       0.0,
+       9.11
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       2.99,
+       6.7,
+       9.11,
+       14.2
+      ],
+      "ridge_m": 9.56
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.51,
+     "d_m": 7.1,
+     "top_m": 12.01,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.0 m to Wojska Polskiego, depth 14.2 m, eave about 8.4 m, top 11.1 m, roof gable (perpendicular ridge). Seen and estimated: a grey two-storey corner house on a brick plinth with wide windows, a balcony and an attic gable. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245869499",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245869497",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 6",
+  "anchors": {
+   "front": [
+    22.977782,
+    53.8423056
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 9.71,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#6f7a4f",
+    "side": "#6f7a4f",
+    "trim": "#b98a4a",
+    "plinth": "#8f8b84",
+    "roof": "#5a4a44",
+    "gable": "#6f7a4f",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#5f6a44"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.14,
+     "width_m": 1.95,
+     "bays_t_m": [
+      9.45
+     ]
+    },
+    {
+     "sill_m": 4.44,
+     "height_m": 1.64,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 7.42,
+     "height_m": 1.64,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     3.15,
+     9.45
+    ],
+    "doors": [
+     {
+      "t_m": 3.15,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 14.63
+     }
+    ]
+   },
+   "ground_m": 3.29,
+   "chimneys": [
+    {
+     "t_m": 4.41,
+     "d_m": 6.22,
+     "top_m": 15.53,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.6 m to Wojska Polskiego, depth 12.4 m, eave about 9.7 m, top 14.6 m, roof gable (parallel ridge). Seen and estimated: a narrow olive-green three-storey house with brick pilasters, an arched shop window and shop signs. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245869497",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245868880",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 12",
+  "anchors": {
+   "front": [
+    22.9773836,
+    53.8419778
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.86,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9c9a4",
+    "side": "#d9c9a4",
+    "trim": "#d9c9a4",
+    "plinth": "#9a4a3a",
+    "roof": "#5f5d5a",
+    "gable": "#d9c9a4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.84,
+      9.22
+     ]
+    },
+    {
+     "sill_m": 5.51,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.84,
+     5.53,
+     9.22
+    ],
+    "doors": [
+     {
+      "t_m": 5.53,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.86
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.1 m to Wojska Polskiego, depth 10.0 m, eave about 8.9 m, top 8.9 m, roof flat (parallel ridge). Seen and estimated: a beige two-storey corner house half covered in creeper, with a shop door on red steps. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245868880",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245868093",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 16",
+  "anchors": {
+   "front": [
+    22.9771105,
+    53.8417479
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.28,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9cdb4",
+    "side": "#d9cdb4",
+    "trim": "#d9cdb4",
+    "plinth": "#8f8b84",
+    "roof": "#6a3f30",
+    "gable": "#d9cdb4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.41,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.4,
+      6.99
+     ]
+    },
+    {
+     "sill_m": 4.21,
+     "height_m": 1.41,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.4,
+     4.19,
+     6.99
+    ],
+    "doors": [
+     {
+      "t_m": 4.19,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 4.19,
+      "width_m": 3.2,
+      "level_m": 3.16,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "perpendicular",
+      "ridge_m": 9.0,
+      "rect_m": [
+       0.0,
+       8.39,
+       0.0,
+       10.11
+      ]
+     },
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "rect_m": [
+       0.0,
+       5.18,
+       10.11,
+       14.46
+      ],
+      "ridge_m": 7.69
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.94,
+     "d_m": 7.23,
+     "top_m": 9.9,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.4 m to Wojska Polskiego, depth 14.5 m, eave about 6.3 m, top 9.0 m, roof hip (perpendicular ridge). Seen and estimated: a two-storey house set back behind a hedge, with a long balcony and a brown hipped roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245868093",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245867641",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 24",
+  "anchors": {
+   "front": [
+    22.9767039,
+    53.8413939
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.5,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a8533c",
+    "side": "#a8533c",
+    "trim": "#c98a6a",
+    "plinth": "#8f8b84",
+    "roof": "#8f2f2c",
+    "gable": "#a8533c",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": true
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.25,
+      6.26,
+      8.77,
+      11.27
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.25,
+     3.76,
+     6.26,
+     8.77,
+     11.27
+    ],
+    "doors": [
+     {
+      "t_m": 3.76,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.84
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 3.13,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#8f2f2c"
+     },
+     {
+      "t_m": 9.39,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#8f2f2c"
+     }
+    ]
+   },
+   "walls": "brick",
+   "chimneys": [
+    {
+     "t_m": 4.38,
+     "d_m": 6.07,
+     "top_m": 8.74,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.5 m to Wojska Polskiego, depth 12.1 m, eave about 4.5 m, top 7.8 m, roof gable (parallel ridge). Seen and estimated: an old single-storey red brick house with decorative brick lintels and cornice, a red sheet roof and two red gabled dormers. Outlier worth a hand-made entry. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245867641",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245867642",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 26",
+  "anchors": {
+   "front": [
+    22.9766156,
+    53.8413143
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.5,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a8553f",
+    "side": "#a8553f",
+    "trim": "#a8553f",
+    "plinth": "#8f8b84",
+    "roof": "#6a2f2c",
+    "gable": "#7a4a34",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.56,
+      4.68
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.56,
+     4.68,
+     7.79
+    ],
+    "doors": [
+     {
+      "t_m": 7.79,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 1.87,
+      "t1_m": 6.55,
+      "eave_m": 4.5,
+      "peak_m": 6.6,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 5.0,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 6.94,
+      "rect_m": [
+       0.0,
+       9.35,
+       0.0,
+       10.75
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       5.3,
+       9.35,
+       10.75,
+       14.2
+      ],
+      "ridge_m": 5.4
+     }
+    ]
+   },
+   "walls": "timber",
+   "chimneys": [
+    {
+     "t_m": 3.27,
+     "d_m": 7.1,
+     "top_m": 7.84,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Wojska Polskiego, depth 14.2 m, eave about 4.5 m, top 6.9 m, roof gable (perpendicular ridge). Seen and estimated: a single-storey red brick house with a brown timber dormer gable and a dark red roof, behind an iron fence. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245867642",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245865945",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 30",
+  "anchors": {
+   "front": [
+    22.976204,
+    53.8409373
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 9.45,
+   "plinth_m": 1.2,
+   "colors": {
+    "wall": "#b9c48a",
+    "side": "#b9c48a",
+    "trim": "#b9c48a",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#b9c48a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 2.15,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.38
+     ]
+    },
+    {
+     "sill_m": 6.15,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.38,
+     7.13
+    ],
+    "doors": [
+     {
+      "t_m": 7.13,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 6
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 3.33,
+      "width_m": 3.2,
+      "level_m": 5.1,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "perpendicular",
+      "ridge_m": 9.45
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.5 m to Wojska Polskiego, depth 12.6 m, eave about 9.4 m, top 9.4 m, roof flat (perpendicular ridge). Seen and estimated: a green two-storey cube raised on a high plinth, with a long outside stair and a balcony. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245865945",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-326756802",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 32A",
+  "anchors": {
+   "front": [
+    22.9759081,
+    53.8406616
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.39,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e2c9a0",
+    "side": "#e2c9a0",
+    "trim": "#3f6fb0",
+    "plinth": "#8f8b84",
+    "roof": "#7a4a40",
+    "gable": "#e2c9a0",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.31,
+      3.93,
+      6.56,
+      11.8,
+      14.42
+     ]
+    },
+    {
+     "sill_m": 5.27,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.31,
+     3.93,
+     6.56,
+     9.18,
+     11.8,
+     14.42
+    ],
+    "doors": [
+     {
+      "t_m": 9.18,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 5.51,
+      "t1_m": 10.23,
+      "eave_m": 8.39,
+      "peak_m": 10.51,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 8.89,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 14.12,
+      "rect_m": [
+       0.0,
+       15.73,
+       3.48,
+       16.19
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       6.94,
+       15.73,
+       16.19,
+       19.37
+      ],
+      "ridge_m": 9.82
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       0.0,
+       6.94,
+       0.0,
+       3.48
+      ],
+      "ridge_m": 9.96
+     }
+    ],
+    "dormers": []
+   },
+   "chimneys": [
+    {
+     "t_m": 5.51,
+     "d_m": 9.68,
+     "top_m": 15.02,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 15.7 m to Wojska Polskiego, depth 19.4 m, eave about 8.4 m, top 14.1 m, roof gable (parallel ridge). Seen and estimated: a large modern shop house in beige with blue glazed panels, several gabled dormers and a brown-red roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/326756802",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245864589",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 34",
+  "anchors": {
+   "front": [
+    22.9756254,
+    53.8404029
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 9.02,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#eef0f2",
+    "side": "#eef0f2",
+    "trim": "#eef0f2",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#eef0f2",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.78,
+      8.91
+     ]
+    },
+    {
+     "sill_m": 5.58,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.78,
+     5.35,
+     8.91
+    ],
+    "doors": [
+     {
+      "t_m": 5.35,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 5.35,
+      "width_m": 3.2,
+      "level_m": 4.53,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 9.02
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.7 m to Wojska Polskiego, depth 12.3 m, eave about 9.0 m, top 9.0 m, roof flat (parallel ridge). Seen and estimated: a white two-storey villa with a balcony over a columned porch, behind a brick-posted fence. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wojska Polskiego, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245864589",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244877279",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 4",
+  "anchors": {
+   "front": [
+    22.9808012,
+    53.8433747
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f0efea",
+    "side": "#f0efea",
+    "trim": "#f0efea",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#f0efea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.67,
+     "width_m": 1.95,
+     "bays_t_m": [
+      3.02
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     3.02,
+     9.06
+    ],
+    "doors": [
+     {
+      "t_m": 9.06,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 12.03
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.23,
+     "d_m": 6.38,
+     "top_m": 12.93,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.1 m to Kościelna, depth 12.8 m, eave about 8.3 m, top 12.0 m, roof gable (perpendicular ridge). Seen and estimated: a narrow white three-storey house with its gable to the street, a shop with a blue fascia and two doors on steps. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244877279",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244877275",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 4A",
+  "anchors": {
+   "front": [
+    22.9806662,
+    53.8432647
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.38,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a8523a",
+    "side": "#a8523a",
+    "trim": "#a8523a",
+    "plinth": "#8f8b84",
+    "roof": "#3f3d40",
+    "gable": "#a8523a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.87,
+      9.36
+     ]
+    },
+    {
+     "sill_m": 5.27,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.87,
+     5.61,
+     9.36
+    ],
+    "doors": [
+     {
+      "t_m": 5.61,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.67
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 2.81,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#a8523a"
+     },
+     {
+      "t_m": 8.42,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#a8523a"
+     }
+    ]
+   },
+   "walls": "brick",
+   "chimneys": [
+    {
+     "t_m": 3.93,
+     "d_m": 7.84,
+     "top_m": 12.57,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.2 m to Kościelna, depth 15.7 m, eave about 8.4 m, top 11.7 m, roof gable (parallel ridge). Seen and estimated: a red brick two-storey house with shop windows, a recessed door on steps and two brick gabled dormers in a dark roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244877275",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244829136",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 6",
+  "anchors": {
+   "front": [
+    22.9804022,
+    53.8430496
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e9e9ec",
+    "side": "#e9e9ec",
+    "trim": "#e9e9ec",
+    "plinth": "#8f8b84",
+    "roof": "#55585c",
+    "gable": "#e9e9ec",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.86,
+      5.59,
+      9.32,
+      13.05,
+      16.78,
+      20.51
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.86,
+     5.59,
+     9.32,
+     13.05,
+     16.78,
+     20.51
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 12.71
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 5.59,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e9ec"
+     },
+     {
+      "t_m": 16.78,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e9ec"
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 7.83,
+     "d_m": 6.32,
+     "top_m": 13.61,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 22.4 m to Kościelna, depth 12.6 m, eave about 8.4 m, top 12.7 m, roof gable (parallel ridge). Seen and estimated: a long pale two-storey house with plain windows and dormers, seen through chestnut trees. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244829136",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-1085184676",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 10",
+  "anchors": {
+   "front": [
+    22.9794405,
+    53.8422448
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 9.94,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#eeeeea",
+    "side": "#eeeeea",
+    "trim": "#8f8f8c",
+    "plinth": "#8f8b84",
+    "roof": "#55565a",
+    "gable": "#eeeeea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.71,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.48,
+      7.45,
+      17.37
+     ]
+    },
+    {
+     "sill_m": 4.51,
+     "height_m": 1.71,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 7.58,
+     "height_m": 1.71,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.48,
+     7.45,
+     12.41,
+     17.37
+    ],
+    "doors": [
+     {
+      "t_m": 12.41,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 6.95,
+      "width_m": 3.2,
+      "level_m": 3.46,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.9,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 10.74,
+      "rect_m": [
+       0.97,
+       18.32,
+       22.74,
+       32.22
+      ]
+     },
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "rect_m": [
+       0.97,
+       16.37,
+       1.2,
+       9.49
+      ],
+      "ridge_m": 10.64
+     },
+     {
+      "kind": "hip",
+      "ridge": "perpendicular",
+      "rect_m": [
+       0.0,
+       2.74,
+       13.42,
+       22.74
+      ],
+      "ridge_m": 10.54
+     },
+     {
+      "kind": "hip",
+      "ridge": "perpendicular",
+      "rect_m": [
+       16.37,
+       18.32,
+       3.84,
+       10.38
+      ],
+      "ridge_m": 10.54
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 6.95,
+     "d_m": 16.11,
+     "top_m": 11.64,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 19.9 m to Kościelna, depth 32.2 m, eave about 9.9 m, top 10.7 m, roof hip (parallel ridge). Seen and estimated: a modern white three-storey apartment house with grey balcony fronts and a low roof with deep eaves. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/1085184676",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244877272",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 12",
+  "anchors": {
+   "front": [
+    22.9791639,
+    53.8420053
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b5553c",
+    "side": "#b5553c",
+    "trim": "#b5553c",
+    "plinth": "#8f8b84",
+    "roof": "#a03a2c",
+    "gable": "#b5553c",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.34,
+      11.68
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.34,
+     7.01,
+     11.68
+    ],
+    "doors": [
+     {
+      "t_m": 7.01,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 4.21,
+      "t1_m": 9.81,
+      "eave_m": 8.4,
+      "peak_m": 10.92,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 8.9,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 13.4
+     }
+    ]
+   },
+   "walls": "brick",
+   "chimneys": [
+    {
+     "t_m": 4.91,
+     "d_m": 7.0,
+     "top_m": 14.3,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.0 m to Kościelna, depth 14.0 m, eave about 8.4 m, top 13.4 m, roof hip (parallel ridge). Seen and estimated: a red brick villa behind tall thujas, with a gabled middle bay and a red tile roof with several chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244877272",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244877278",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 18",
+  "anchors": {
+   "front": [
+    22.9785359,
+    53.8414621
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 10.54,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#eeeeea",
+    "side": "#eeeeea",
+    "trim": "#9a9a98",
+    "plinth": "#8f8b84",
+    "roof": "#55565a",
+    "gable": "#eeeeea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      6.8,
+      11.33
+     ]
+    },
+    {
+     "sill_m": 4.71,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 7.98,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.27,
+     6.8,
+     11.33
+    ],
+    "doors": [
+     {
+      "t_m": 2.27,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "perpendicular",
+      "ridge_m": 10.54
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.6 m to Kościelna, depth 26.4 m, eave about 10.5 m, top 10.5 m, roof flat (perpendicular ridge). Seen and estimated: a modern white three-storey cube with grey panels between the windows and garage openings below. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244877278",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244877273",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 20",
+  "anchors": {
+   "front": [
+    22.978433,
+    53.8413733
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.2,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#8a4a34",
+    "side": "#8a4a34",
+    "trim": "#8a4a34",
+    "plinth": "#8f8b84",
+    "roof": "#6a3a2c",
+    "gable": "#8a4a34",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      6.83
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.28,
+     6.83
+    ],
+    "doors": [
+     {
+      "t_m": 2.28,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 7.57,
+      "rect_m": [
+       0.0,
+       9.11,
+       1.47,
+       9.86
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       4.57,
+       9.11,
+       9.86,
+       12.9
+      ],
+      "ridge_m": 4.65
+     }
+    ]
+   },
+   "walls": "brick",
+   "chimneys": [
+    {
+     "t_m": 3.19,
+     "d_m": 6.45,
+     "top_m": 8.47,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.1 m to Kościelna, depth 12.9 m, eave about 3.2 m, top 7.6 m, roof gable (perpendicular ridge). Seen and estimated: a dark brown brick house with its gable to the street, an attic balcony and a brown tile roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244877273",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244877264",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 24",
+  "anchors": {
+   "front": [
+    22.9781697,
+    53.8411445
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.2,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f2f1ec",
+    "side": "#f2f1ec",
+    "trim": "#f2f1ec",
+    "plinth": "#8f8b84",
+    "roof": "#7a4a34",
+    "gable": "#f2f1ec",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.18
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.18,
+     6.53
+    ],
+    "doors": [
+     {
+      "t_m": 6.53,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 8.09
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.05,
+     "d_m": 6.88,
+     "top_m": 8.99,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.7 m to Kościelna, depth 13.8 m, eave about 3.2 m, top 8.1 m, roof gable (perpendicular ridge). Seen and estimated: a white house with its gable to the street, a balcony at attic level and a brown roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244877264",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244877269",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 26",
+  "anchors": {
+   "front": [
+    22.9780315,
+    53.8410222
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.25,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#c99a84",
+    "side": "#c99a84",
+    "trim": "#c99a84",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#c99a84",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.4,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.51,
+      7.54
+     ]
+    },
+    {
+     "sill_m": 4.2,
+     "height_m": 1.4,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.51,
+     7.54
+    ],
+    "balconies": [
+     {
+      "t_m": 6.03,
+      "width_m": 3.2,
+      "level_m": 3.15,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 6.25
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.0 m to Kościelna, depth 8.1 m, eave about 6.2 m, top 6.2 m, roof flat (parallel ridge). Seen and estimated: a pink-brown two-storey cube with a balcony on the first floor. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244877269",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244877274",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 28",
+  "anchors": {
+   "front": [
+    22.977947,
+    53.8409474
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.35,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9a898",
+    "side": "#d9a898",
+    "trim": "#d9a898",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#d9a898",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.12,
+      6.36
+     ]
+    },
+    {
+     "sill_m": 5.25,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.12,
+     6.36
+    ],
+    "balconies": [
+     {
+      "t_m": 5.09,
+      "width_m": 3.2,
+      "level_m": 4.2,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.35
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.5 m to Kościelna, depth 8.8 m, eave about 8.4 m, top 8.4 m, roof flat (parallel ridge). Seen and estimated: a pink two-storey cube with a balcony and a satellite dish, next to a low house with a red sheet roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244877274",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244877280",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 32",
+  "anchors": {
+   "front": [
+    22.9777638,
+    53.8407854
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.2,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f2f1ec",
+    "side": "#f2f1ec",
+    "trim": "#7a4a34",
+    "plinth": "#8f8b84",
+    "roof": "#6a4a3c",
+    "gable": "#f2f1ec",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#7a4a34",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.77
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.77,
+     5.3
+    ],
+    "doors": [
+     {
+      "t_m": 5.3,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 5.19
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.47,
+     "d_m": 2.73,
+     "top_m": 6.09,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 7.1 m to Kościelna, depth 5.5 m, eave about 3.2 m, top 5.2 m, roof gable (perpendicular ridge). Seen and estimated: a white house with its gable to the street, brown window frames and a small gabled porch. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244877280",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-1223695313",
+  "recipe": "town_house",
+  "name": "Dom, ul. Kościelna 32 (drewniany)",
+  "anchors": {
+   "front": [
+    22.9776818,
+    53.8407128
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.5,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#6a4a3a",
+    "side": "#6a4a3a",
+    "trim": "#6a4a3a",
+    "plinth": "#8f8b84",
+    "roof": "#8a6a55",
+    "gable": "#6a4a3a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#e9e6dc",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.05,
+      6.14
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.05,
+     6.14
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 7.57
+     }
+    ]
+   },
+   "walls": "timber",
+   "chimneys": [
+    {
+     "t_m": 2.87,
+     "d_m": 5.09,
+     "top_m": 8.47,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.2 m to Kościelna, depth 10.2 m, eave about 4.5 m, top 7.6 m, roof gable (perpendicular ridge). Seen and estimated: a small old timber house of dark boards with a rusty sheet roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Kościelna, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/1223695313",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244868321",
+  "recipe": "town_house",
+  "name": "Pałac na Wodzie (sanatorium), ul. Zarzecze 17B",
+  "anchors": {
+   "front": [
+    22.9827212,
+    53.8522041
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 10.68,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e9caa6",
+    "side": "#e9caa6",
+    "trim": "#f4efe4",
+    "plinth": "#8f8b84",
+    "roof": "#4a4a4e",
+    "gable": "#e9caa6",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#f2f0ea"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.13,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.8,
+      5.41,
+      9.02,
+      12.62,
+      16.23,
+      23.44,
+      27.05,
+      30.66,
+      34.26,
+      37.87,
+      41.48,
+      45.08,
+      48.69,
+      52.29,
+      55.9,
+      59.51,
+      63.11
+     ]
+    },
+    {
+     "sill_m": 3.93,
+     "height_m": 1.13,
+     "width_m": 1.15,
+     "surround": true
+    },
+    {
+     "sill_m": 6.42,
+     "height_m": 1.13,
+     "width_m": 1.15,
+     "surround": true
+    },
+    {
+     "sill_m": 8.9,
+     "height_m": 1.13,
+     "width_m": 1.15,
+     "surround": true
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.8,
+     5.41,
+     9.02,
+     12.62,
+     16.23,
+     19.84,
+     23.44,
+     27.05,
+     30.66,
+     34.26,
+     37.87,
+     41.48,
+     45.08,
+     48.69,
+     52.29,
+     55.9,
+     59.51,
+     63.11
+    ],
+    "doors": [
+     {
+      "t_m": 19.48,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 10.68
+     }
+    ]
+   },
+   "ground_m": 2.78,
+   "string_courses_m": [
+    2.83
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 64.9 m to Zarzecze, depth 33.8 m, eave about 10.7 m, top 10.7 m, roof flat (parallel ridge). Seen and estimated: a large sanatorium on the lake shore: peach plaster with pale pilasters over a white ground floor, a cornice, a recessed dark attic storey and iron balconies. First pass from one street picture (2012); the rounded lakeside part and the stair towers need a hand-made entry. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Zarzecze, lakeside promenade, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244868321",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245272682",
+  "recipe": "town_house",
+  "name": "Dawne koszary (drewniane), ul. 1 Pułku Ułanów Krechowieckich 1",
+  "anchors": {
+   "front": [
+    23.0050698,
+    53.85824
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9a842",
+    "side": "#d9a842",
+    "trim": "#8a4a34",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#a5553c",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#9a4a3a",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 0.71,
+     "bays_t_m": [
+      0.6,
+      1.81,
+      3.02,
+      4.23,
+      5.44,
+      7.85,
+      9.06,
+      10.27,
+      11.48,
+      12.69
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": true
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     0.6,
+     1.81,
+     3.02,
+     4.23,
+     5.44,
+     6.64,
+     7.85,
+     9.06,
+     10.27,
+     11.48,
+     12.69
+    ],
+    "doors": [
+     {
+      "t_m": 6.64,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 5.58,
+      "t1_m": 7.71,
+      "eave_m": 8.4,
+      "peak_m": 9.36,
+      "kind": "stepped",
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 11.27
+     }
+    ]
+   },
+   "walls": "timber",
+   "string_courses_m": [
+    4.17
+   ],
+   "chimneys": [
+    {
+     "t_m": 4.65,
+     "d_m": 17.45,
+     "top_m": 12.17,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.3 m to I Pułku Ułanów Krechowieckich, depth 34.9 m, eave about 8.4 m, top 11.3 m, roof hip (parallel ridge). Seen and estimated: the long timber barracks: two storeys of yellow-ochre boards between red brick bays; the middle brick bay has a tall round-headed window under a stepped brick parapet, a second brick bay stands at the end; brown trim, brick chimneys. Outlier: the second brick bay and the big arched window need a hand-made entry. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245272682",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245272661",
+  "recipe": "town_house",
+  "name": "Dawne koszary (drewniane), ul. 1 Pułku Ułanów Krechowieckich 3",
+  "anchors": {
+   "front": [
+    23.0057451,
+    53.8581211
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9a842",
+    "side": "#d9a842",
+    "trim": "#8a4a34",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#d9a842",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#9a4a3a",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 0.55,
+     "bays_t_m": [
+      0.52,
+      1.57,
+      2.61,
+      3.66,
+      4.7,
+      5.75,
+      7.84,
+      8.89,
+      9.93,
+      10.98,
+      12.02
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": true
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     0.52,
+     1.57,
+     2.61,
+     3.66,
+     4.7,
+     5.75,
+     6.79,
+     7.84,
+     8.89,
+     9.93,
+     10.98,
+     12.02
+    ],
+    "doors": [
+     {
+      "t_m": 6.79,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 11.21
+     }
+    ]
+   },
+   "walls": "timber",
+   "string_courses_m": [
+    4.17
+   ],
+   "chimneys": [
+    {
+     "t_m": 4.39,
+     "d_m": 24.17,
+     "top_m": 12.11,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.5 m to I Pułku Ułanów Krechowieckich, depth 48.3 m, eave about 8.4 m, top 11.2 m, roof hip (parallel ridge). Seen and estimated: a two-storey former barracks house of yellow-ochre horizontal boards with brown trim, white window frames, a low hipped roof and several brick chimneys (estate type 'timber barracks'). Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245272661",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245272596",
+  "recipe": "town_house",
+  "name": "Dawne koszary (drewniane), ul. 1 Pułku Ułanów Krechowieckich 13",
+  "anchors": {
+   "front": [
+    23.0074066,
+    53.8578291
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.19,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9a842",
+    "side": "#d9a842",
+    "trim": "#8a4a34",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#d9a842",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#9a4a3a",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 0.68,
+     "bays_t_m": [
+      0.59,
+      1.77,
+      2.96,
+      4.14,
+      5.32,
+      6.51,
+      8.87,
+      10.06,
+      11.24,
+      12.42,
+      13.61
+     ]
+    },
+    {
+     "sill_m": 5.17,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": true
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     0.59,
+     1.77,
+     2.96,
+     4.14,
+     5.32,
+     6.51,
+     7.69,
+     8.87,
+     10.06,
+     11.24,
+     12.42,
+     13.61
+    ],
+    "doors": [
+     {
+      "t_m": 7.69,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "perpendicular",
+      "ridge_m": 11.28
+     }
+    ]
+   },
+   "walls": "timber",
+   "string_courses_m": [
+    4.07
+   ],
+   "chimneys": [
+    {
+     "t_m": 4.97,
+     "d_m": 24.22,
+     "top_m": 12.18,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.2 m to I Pułku Ułanów Krechowieckich, depth 48.4 m, eave about 8.2 m, top 11.3 m, roof hip (perpendicular ridge). Seen and estimated: a two-storey former barracks house of yellow-ochre horizontal boards with brown trim, white window frames, a low hipped roof and several brick chimneys (estate type 'timber barracks'). Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245272596",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245272621",
+  "recipe": "town_house",
+  "name": "Dawne koszary (ceglane), ul. 1 Pułku Ułanów Krechowieckich 5",
+  "anchors": {
+   "front": [
+    23.004957,
+    53.8592107
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.73,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b8ab8a",
+    "side": "#b8ab8a",
+    "trim": "#a5553c",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6c",
+    "gable": "#b8ab8a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#9a4a3a",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.55,
+      4.66,
+      7.77,
+      10.88,
+      17.1,
+      20.2,
+      23.31,
+      26.42
+     ]
+    },
+    {
+     "sill_m": 4.94,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.55,
+     4.66,
+     7.77,
+     10.88,
+     13.99,
+     17.1,
+     20.2,
+     23.31,
+     26.42
+    ],
+    "doors": [
+     {
+      "t_m": 13.99,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.46
+     }
+    ]
+   },
+   "walls": "brick",
+   "string_courses_m": [
+    3.84
+   ],
+   "chimneys": [
+    {
+     "t_m": 9.79,
+     "d_m": 7.27,
+     "top_m": 11.36,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 28.0 m to Aleja Kardynała Stefana Wyszyńskiego, depth 14.5 m, eave about 7.7 m, top 10.5 m, roof gable (parallel ridge). Seen and estimated: a long two-storey former barracks block of yellow-grey brick with a red brick string course, plain windows, a small porch and a low roof with brick chimneys (estate type 'brick barracks'). Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245272621",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245272655",
+  "recipe": "town_house",
+  "name": "Dawne koszary (ceglane), ul. 1 Pułku Ułanów Krechowieckich 15",
+  "anchors": {
+   "front": [
+    23.0083469,
+    53.8591118
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.8,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b8ab8a",
+    "side": "#b8ab8a",
+    "trim": "#a5553c",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6c",
+    "gable": "#b8ab8a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#9a4a3a",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 0.9,
+     "bays_t_m": [
+      0.7,
+      2.1,
+      3.5,
+      4.89,
+      6.29,
+      9.09,
+      10.49,
+      11.88,
+      13.28
+     ]
+    },
+    {
+     "sill_m": 4.98,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     0.7,
+     2.1,
+     3.5,
+     4.89,
+     6.29,
+     7.69,
+     9.09,
+     10.49,
+     11.88,
+     13.28
+    ],
+    "doors": [
+     {
+      "t_m": 7.69,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.4
+     }
+    ]
+   },
+   "walls": "brick",
+   "string_courses_m": [
+    3.88
+   ],
+   "chimneys": [
+    {
+     "t_m": 4.89,
+     "d_m": 16.26,
+     "top_m": 11.3,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.0 m to Turystyczna, depth 32.5 m, eave about 7.8 m, top 10.4 m, roof gable (parallel ridge). Seen and estimated: a long two-storey former barracks block of yellow-grey brick with a red brick string course, plain windows, a small porch and a low roof with brick chimneys (estate type 'brick barracks'). Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245272655",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245272575",
+  "recipe": "town_house",
+  "name": "Dawne koszary (ceglane), ul. 1 Pułku Ułanów Krechowieckich 11",
+  "anchors": {
+   "front": [
+    23.0078068,
+    53.8593575
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.78,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b8ab8a",
+    "side": "#b8ab8a",
+    "trim": "#a5553c",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6c",
+    "gable": "#b8ab8a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#9a4a3a",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      0.86,
+      2.59,
+      4.31,
+      6.04,
+      9.49,
+      11.22,
+      12.94
+     ]
+    },
+    {
+     "sill_m": 4.97,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     0.86,
+     2.59,
+     4.31,
+     6.04,
+     7.76,
+     9.49,
+     11.22,
+     12.94
+    ],
+    "doors": [
+     {
+      "t_m": 7.76,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.24
+     }
+    ]
+   },
+   "walls": "brick",
+   "string_courses_m": [
+    3.87
+   ],
+   "chimneys": [
+    {
+     "t_m": 4.83,
+     "d_m": 14.03,
+     "top_m": 11.14,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.8 m to Turystyczna, depth 28.1 m, eave about 7.8 m, top 10.2 m, roof gable (perpendicular ridge). Seen and estimated: a two-storey block inside the estate, not seen clearly from any street picture; drawn as the estate's brick barracks type by its size and height (estimate). Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245272575",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245272741",
+  "recipe": "town_house",
+  "name": "Szkoła w dawnych koszarach, ul. 1 Pułku Ułanów Krechowieckich 19",
+  "anchors": {
+   "front": [
+    23.0087252,
+    53.8575973
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.2,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e9dcb8",
+    "side": "#e9dcb8",
+    "trim": "#d9c9a0",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6c",
+    "gable": "#e9dcb8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.02,
+      6.06,
+      10.1,
+      14.14,
+      18.18,
+      22.22,
+      26.27,
+      30.31,
+      38.39,
+      42.43,
+      46.47,
+      50.51,
+      54.55,
+      58.59,
+      62.63
+     ]
+    },
+    {
+     "sill_m": 5.17,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": true
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.02,
+     6.06,
+     10.1,
+     14.14,
+     18.18,
+     22.22,
+     26.27,
+     30.31,
+     34.35,
+     38.39,
+     42.43,
+     46.47,
+     50.51,
+     54.55,
+     58.59,
+     62.63
+    ],
+    "doors": [
+     {
+      "t_m": 34.35,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 11.79,
+      "rect_m": [
+       46.7,
+       61.29,
+       0.0,
+       48.48
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       0.0,
+       15.19,
+       0.86,
+       42.41
+      ],
+      "ridge_m": 11.94
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       15.19,
+       46.7,
+       33.59,
+       44.15
+      ],
+      "ridge_m": 10.8
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       61.29,
+       64.65,
+       19.58,
+       22.86
+      ],
+      "ridge_m": 9.0
+     }
+    ]
+   },
+   "string_courses_m": [
+    4.07
+   ],
+   "chimneys": [
+    {
+     "t_m": 22.63,
+     "d_m": 24.24,
+     "top_m": 12.69,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 64.7 m to I Pułku Ułanów Krechowieckich, depth 48.5 m, eave about 8.2 m, top 11.8 m, roof gable (perpendicular ridge). Seen and estimated: the former barracks used as a school: cream two-storey wings with tall windows around a forecourt and a newer white entrance block with red bands in the middle, behind an iron fence with brick posts. First pass; the U-shaped plan gets one roof per wing. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245272741",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245272631",
+  "recipe": "town_house",
+  "name": "Sklep, ul. 1 Pułku Ułanów Krechowieckich 1A",
+  "anchors": {
+   "front": [
+    23.0047885,
+    53.8582899
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.58,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a9a9ab",
+    "side": "#a9a9ab",
+    "trim": "#a9a9ab",
+    "plinth": "#8f8b84",
+    "roof": "#a3352c",
+    "gable": "#a9a9ab",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#a8553f"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.98,
+     "width_m": 1.95,
+     "bays_t_m": [
+      4.07,
+      6.78
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.36,
+     4.07,
+     6.78
+    ],
+    "doors": [
+     {
+      "t_m": 1.36,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 0.16,
+      "t1_m": 3.42,
+      "eave_m": 3.58,
+      "peak_m": 5.05,
+      "kind": "gable"
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 3.58
+     }
+    ]
+   },
+   "ground_m": 3.13
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.1 m to I Pułku Ułanów Krechowieckich, depth 10.7 m, eave about 3.6 m, top 3.6 m, roof flat (parallel ridge). Seen and estimated: a low shop house in grey plaster and brick with a red tile roof, a broad gable with a timber balcony at the left and a small dormer. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245272631",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245272569",
+  "recipe": "town_house",
+  "name": "Dom, ul. 1 Pułku Ułanów Krechowieckich 7A",
+  "anchors": {
+   "front": [
+    23.0070166,
+    53.8578976
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.43,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e6d9a0",
+    "side": "#e6d9a0",
+    "trim": "#e6d9a0",
+    "plinth": "#8f8b84",
+    "roof": "#5a4a44",
+    "gable": "#e6d9a0",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.64,
+      7.92,
+      13.2,
+      18.48
+     ]
+    },
+    {
+     "sill_m": 5.29,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.64,
+     7.92,
+     13.2,
+     18.48
+    ],
+    "balconies": [
+     {
+      "t_m": 10.56,
+      "width_m": 3.2,
+      "level_m": 4.24,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "perpendicular",
+      "ridge_m": 8.43
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 21.1 m to I Pułku Ułanów Krechowieckich, depth 11.6 m, eave about 8.4 m, top 8.4 m, roof flat (perpendicular ridge). Seen and estimated: a yellow two-storey house almost hidden under creeper, with a balcony and a flat roof with a brick chimney. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245272569",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-430333953",
+  "recipe": "town_house",
+  "name": "Budynek, ul. 1 Pułku Ułanów Krechowieckich 17",
+  "anchors": {
+   "front": [
+    23.0105812,
+    53.8572711
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.81,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9a98a",
+    "side": "#d9a98a",
+    "trim": "#d9a98a",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6c",
+    "gable": "#d9a98a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 0.9,
+     "bays_t_m": [
+      1.6,
+      4.8,
+      8.0,
+      11.2,
+      14.4,
+      17.6,
+      20.8,
+      24.0
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.6,
+     4.8,
+     8.0,
+     11.2,
+     14.4,
+     17.6,
+     20.8,
+     24.0
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 5.81
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 25.6 m to I Pułku Ułanów Krechowieckich, depth 11.8 m, eave about 5.8 m, top 5.8 m, roof flat (parallel ridge). Seen and estimated: a long orange-pink plastered building with buttress-like piers and a row of small high windows, with a taller two-storey end. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Koszary, ul. 1 Pułku Ułanów Krechowieckich, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/430333953",
     "license": "ODbL 1.0",
     "date": "2026-12-18",
     "status": "Observed"

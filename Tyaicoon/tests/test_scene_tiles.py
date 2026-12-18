@@ -9,6 +9,7 @@ from shapely.geometry import Point, shape
 
 from harness import scene_tiles as tiles
 from harness.context import ROOT
+from harness.validation import validate_scene, verify
 
 ORIGIN = [5.0, 53.0]
 FRAME = tiles.Frame(ORIGIN)
@@ -166,7 +167,11 @@ def synthetic():
         {
             "target": "b-arch",
             "origin": at(950, 700),
-            "parts": [{"kind": "box", "center": [0, 1, 0], "size": [1, 2, 1], "color": "#fff"}],
+            "parts": [
+                dict(kind="box", center=[0, 1, 0], size=[1, 2, 1], color="#ffffff", pattern="timber"),
+                dict(kind="mesh", vertices=[[0, 0, 0], [1, 0, 0], [0, 2, 0]], faces=[[0, 1, 2]],
+                     color="#bb7755", pattern="brick"),
+            ],
             "name": "Remote spec",
             "sources": ["s"],
             "evidence": "e",
@@ -473,6 +478,18 @@ class Synthetic(unittest.TestCase):
 
     def test_round_trip(self):
         assert_round_trip(self, self.scene, self.temp.name)
+
+    def test_landmark_patterns_are_render_data(self):
+        verify(self.temp.name, self.scene)
+        parts = [part for _, render, _ in self.loaded for spec in render["architecture"]
+                 if spec["target"] == "b-arch" for part in spec["parts"]]
+        self.assertEqual([part["pattern"] for part in parts], ["timber", "brick"])
+
+    def test_invalid_landmark_pattern(self):
+        scene = synthetic()
+        scene["architecture"][0]["parts"][0]["pattern"] = "unknown"
+        with self.assertRaisesRegex(ValueError, "pattern.*b-arch"):
+            validate_scene(scene)
 
     def test_deterministic(self):
         with tempfile.TemporaryDirectory() as other:

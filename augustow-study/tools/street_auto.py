@@ -176,6 +176,7 @@ def build(o):
                   storeys=storeys, front=front, roof=roof_d)
     if o.get("ground"): params["ground_m"] = round(plinth + floor - 0.2, 2)
     if o.get("blank"): params["blank"] = o["blank"]
+    if o.get("walls"): params["walls"] = o["walls"]   # brick or timber cladding, drawn as a pattern
     if n > 1 and o.get("string_course"): params["string_courses_m"] = [round(plinth + floor - 0.15, 2)]
     if o.get("chimney", True) and kind != "flat":
         params["chimneys"] = [dict(t_m=round(W * 0.35, 2), d_m=round(D * 0.5, 2), top_m=round(ridge + 0.9, 2), size_m=[0.7, 0.6])]

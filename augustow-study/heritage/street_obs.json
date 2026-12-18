@@ -110,30 +110,8 @@
    "kind": "gable",
    "windows": 2
   },
-  "seen": "a low house clad in white siding with a middle door on steps, a wide roof dormer with a balcony and a pale grey sheet roof."
- },
- {
-  "way": 245166446,
-  "street": "Mostowa",
-  "name": "Dom handlowy, ul. Mostowa 6",
-  "where": "Mostowa",
-  "storeys": 2,
-  "wall": "#a9a8a4",
-  "trim": "#bdbcb7",
-  "roof": "#55585c",
-  "bays": 5,
-  "door": "middle",
-  "shop": true,
-  "steps": 4,
-  "roof_kind": "flat",
-  "gable": {
-   "from": 0.36,
-   "to": 0.66,
-   "kind": "arched",
-   "peak_m": 11.4,
-   "windows": 2
-  },
-  "seen": "a grey commercial block with a taller middle bay under a segmental top, a gateway on the left, shops behind wide steps and a roof railing."
+  "seen": "a low house clad in white siding with a middle door on steps, a wide roof dormer with a balcony and a pale grey sheet roof.",
+  "walls": "timber"
  },
  {
   "way": 245166447,
@@ -149,7 +127,8 @@
   "dormers": 1,
   "dormer_color": "#c9853b",
   "seen": "an orange boarded timber house with white window frames and a grey sheet roof, seen at an angle from the street.",
-  "ridge_m": 7.6
+  "ridge_m": 7.6,
+  "walls": "timber"
  },
  {
   "way": 245471697,
@@ -174,7 +153,8 @@
    "windows": 1
   },
   "plinth_m": 1.0,
-  "seen": "cream plaster with brick-red panels over a brick ground floor of shops, timber-railed balconies in the middle, two gabled roof bays and a red tile roof."
+  "seen": "cream plaster with brick-red panels over a brick ground floor of shops, timber-railed balconies in the middle, two gabled roof bays and a red tile roof.",
+  "walls": "timber"
  },
  {
   "way": 245471693,
@@ -231,7 +211,8 @@
   "balcony": true,
   "roof_kind": "flat",
   "plinth_m": 1.2,
-  "seen": "a pale two-storey flat-roofed house on a high basement with red brick steps and a small middle balcony."
+  "seen": "a pale two-storey flat-roofed house on a high basement with red brick steps and a small middle balcony.",
+  "walls": "brick"
  },
  {
   "way": 245166448,
@@ -332,7 +313,8 @@
   "steps": 4,
   "plinth_m": 1.0,
   "plinth": "#8d8d8d",
-  "seen": "a red-painted timber house on a grey plinth with white window frames, a door on side steps and a grey sheet roof with the ridge along the street."
+  "seen": "a red-painted timber house on a grey plinth with white window frames, a door on side steps and a grey sheet roof with the ridge along the street.",
+  "walls": "timber"
  },
  {
   "way": 245475772,
@@ -485,7 +467,8 @@
   "roof": "#7d4a3c",
   "bays": 3,
   "door": "right",
-  "seen": "a low timber house with plank walls and pale window frames, largely hidden behind maples."
+  "seen": "a low timber house with plank walls and pale window frames, largely hidden behind maples.",
+  "walls": "timber"
  },
  {
   "way": 245475207,
@@ -529,7 +512,8 @@
    "to": 0.2,
    "kind": "arched"
   },
-  "seen": "a long white house with french balconies on the first floor, two gabled dormers and a round-topped end bay in a red tile roof, behind a white timber pergola."
+  "seen": "a long white house with french balconies on the first floor, two gabled dormers and a round-topped end bay in a red tile roof, behind a white timber pergola.",
+  "walls": "timber"
  },
  {
   "way": 244872038,
@@ -563,7 +547,8 @@
   "steps": 1,
   "balcony": true,
   "roof_kind": "flat",
-  "seen": "a pebble-dashed two-storey house with a gateway on the left, a shop, a balcony over the door and a timber-railed roof terrace."
+  "seen": "a pebble-dashed two-storey house with a gateway on the left, a shop, a balcony over the door and a timber-railed roof terrace.",
+  "walls": "timber"
  },
  {
   "way": 244872034,
@@ -659,7 +644,8 @@
   "door": "middle",
   "steps": 5,
   "plinth_m": 1.1,
-  "seen": "a plain white two-storey house on a red brick plinth with a middle door on steps and red drainpipes."
+  "seen": "a plain white two-storey house on a red brick plinth with a middle door on steps and red drainpipes.",
+  "walls": "brick"
  },
  {
   "way": 244830641,
@@ -779,7 +765,8 @@
   "shop": true,
   "steps": 1,
   "chimney": "#8a4a3a",
-  "seen": "a red brick two-storey house with shops on the ground floor, a low-pitched roof and two brick chimneys."
+  "seen": "a red brick two-storey house with shops on the ground floor, a low-pitched roof and two brick chimneys.",
+  "walls": "brick"
  },
  {
   "way": 244872934,
@@ -805,7 +792,8 @@
   "door": "middle",
   "shop": true,
   "steps": 2,
-  "seen": "a brick two-storey house with shops, largely hidden by a tree and a passing van; details estimated."
+  "seen": "a brick two-storey house with shops, largely hidden by a tree and a passing van; details estimated.",
+  "walls": "brick"
  },
  {
   "way": 244873559,
@@ -853,7 +841,8 @@
   "door": "middle",
   "steps": 5,
   "plinth_m": 1.0,
-  "seen": "a yellow two-storey house with a middle door on red brick steps, behind lime trees."
+  "seen": "a yellow two-storey house with a middle door on red brick steps, behind lime trees.",
+  "walls": "brick"
  },
  {
   "way": 244870154,
@@ -1054,7 +1043,8 @@
    "kind": "gable",
    "windows": 2
   },
-  "seen": "red brick with white panels in three storeys, glazed bays at both ends, a restaurant below and gabled roof bays."
+  "seen": "red brick with white panels in three storeys, glazed bays at both ends, a restaurant below and gabled roof bays.",
+  "walls": "brick"
  },
  {
   "way": 244949320,
@@ -1269,7 +1259,8 @@
    "kind": "gable",
    "windows": 2
   },
-  "seen": "a two-storey house of unplastered grey-brown brick with a gabled middle bay, two iron balconies, a shop awning at the left and a tile roof with several chimneys."
+  "seen": "a two-storey house of unplastered grey-brown brick with a gabled middle bay, two iron balconies, a shop awning at the left and a tile roof with several chimneys.",
+  "walls": "brick"
  },
  {
   "way": 245162688,
@@ -1466,7 +1457,8 @@
   "shop": true,
   "steps": 1,
   "roof_kind": "hip",
-  "seen": "a two-storey house faced in beige-brown brick with a shop awning over the ground floor and a low hipped tile roof."
+  "seen": "a two-storey house faced in beige-brown brick with a shop awning over the ground floor and a low hipped tile roof.",
+  "walls": "brick"
  },
  {
   "way": 217424465,
@@ -1647,7 +1639,8 @@
    "kind": "gable",
    "windows": 1
   },
-  "seen": "a red brick two-storey house with white window frames, a gabled bay with a bay window and an arched gateway at the left."
+  "seen": "a red brick two-storey house with white window frames, a gabled bay with a bay window and an arched gateway at the left.",
+  "walls": "brick"
  },
  {
   "way": 245877217,
@@ -1726,7 +1719,8 @@
   "surround": true,
   "string_course": true,
   "dentils": true,
-  "seen": "a long two-storey house of pale brick with eleven window bays, an arched brown gateway, a small iron balcony and a mansard-like grey roof carrying a row of ten white dormers."
+  "seen": "a long two-storey house of pale brick with eleven window bays, an arched brown gateway, a small iron balcony and a mansard-like grey roof carrying a row of ten white dormers.",
+  "walls": "brick"
  },
  {
   "way": 245163301,
@@ -1764,7 +1758,8 @@
   "plinth_m": 0.3,
   "dormers": 1,
   "dormer_kind": "shed",
-  "seen": "an old timber house of dark brown boards right on the pavement, with white window frames, shutters, a panelled door and a low grey sheet roof with brick chimneys."
+  "seen": "an old timber house of dark brown boards right on the pavement, with white window frames, shutters, a panelled door and a low grey sheet roof with brick chimneys.",
+  "walls": "timber"
  },
  {
   "way": 245877214,
@@ -1801,7 +1796,8 @@
   "steps": 3,
   "roof_kind": "flat",
   "window_m": 1.5,
-  "seen": "a red brick two-storey public building set back behind lime trees, with bands of windows and a flat roof."
+  "seen": "a red brick two-storey public building set back behind lime trees, with bands of windows and a flat roof.",
+  "walls": "brick"
  },
  {
   "way": 245877213,
@@ -1979,7 +1975,8 @@
   "shop": true,
   "steps": 2,
   "roof_kind": "flat",
-  "seen": "a plain red brick two-storey house with shops below and a passage at the left."
+  "seen": "a plain red brick two-storey house with shops below and a passage at the left.",
+  "walls": "brick"
  },
  {
   "way": 245868353,
@@ -2195,7 +2192,8 @@
   "dormer_color": "#8f2f2c",
   "dentils": true,
   "surround": true,
-  "seen": "an old single-storey red brick house with decorative brick lintels and cornice, a red sheet roof and two red gabled dormers. Outlier worth a hand-made entry."
+  "seen": "an old single-storey red brick house with decorative brick lintels and cornice, a red sheet roof and two red gabled dormers. Outlier worth a hand-made entry.",
+  "walls": "brick"
  },
  {
   "way": 245867642,
@@ -2215,7 +2213,8 @@
    "windows": 1
   },
   "gable_color": "#7a4a34",
-  "seen": "a single-storey red brick house with a brown timber dormer gable and a dark red roof, behind an iron fence."
+  "seen": "a single-storey red brick house with a brown timber dormer gable and a dark red roof, behind an iron fence.",
+  "walls": "timber"
  },
  {
   "way": 245865945,
@@ -2269,5 +2268,396 @@
   "balcony": true,
   "roof_kind": "flat",
   "seen": "a white two-storey villa with a balcony over a columned porch, behind a brick-posted fence."
+ },
+ {
+  "way": 244877279,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 4",
+  "where": "Kościelna",
+  "storeys": 3,
+  "wall": "#f0efea",
+  "roof": "#5f5d5a",
+  "bays": 2,
+  "door": "middle",
+  "shop": true,
+  "steps": 3,
+  "ridge": "perpendicular",
+  "seen": "a narrow white three-storey house with its gable to the street, a shop with a blue fascia and two doors on steps."
+ },
+ {
+  "way": 244877275,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 4A",
+  "where": "Kościelna",
+  "storeys": 2,
+  "wall": "#a8523a",
+  "walls": "brick",
+  "roof": "#3f3d40",
+  "bays": 3,
+  "door": "middle",
+  "shop": true,
+  "steps": 4,
+  "dormers": 2,
+  "dormer_color": "#a8523a",
+  "seen": "a red brick two-storey house with shop windows, a recessed door on steps and two brick gabled dormers in a dark roof."
+ },
+ {
+  "way": 244829136,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 6",
+  "where": "Kościelna",
+  "storeys": 2,
+  "wall": "#e9e9ec",
+  "roof": "#55585c",
+  "bays": 6,
+  "door": "none",
+  "dormers": 2,
+  "seen": "a long pale two-storey house with plain windows and dormers, seen through chestnut trees."
+ },
+ {
+  "way": 1085184676,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 10",
+  "where": "Kościelna",
+  "storeys": 3,
+  "wall": "#eeeeea",
+  "trim": "#8f8f8c",
+  "roof": "#55565a",
+  "bays": 4,
+  "door": "middle",
+  "balcony": 0.35,
+  "roof_kind": "hip",
+  "overhang_m": 0.9,
+  "seen": "a modern white three-storey apartment house with grey balcony fronts and a low roof with deep eaves."
+ },
+ {
+  "way": 244877272,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 12",
+  "where": "Kościelna",
+  "storeys": 2,
+  "wall": "#b5553c",
+  "walls": "brick",
+  "roof": "#a03a2c",
+  "bays": 3,
+  "door": "middle",
+  "roof_kind": "hip",
+  "gable": {
+   "from": 0.3,
+   "to": 0.7,
+   "kind": "gable",
+   "windows": 1
+  },
+  "seen": "a red brick villa behind tall thujas, with a gabled middle bay and a red tile roof with several chimneys."
+ },
+ {
+  "way": 244877278,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 18",
+  "where": "Kościelna",
+  "storeys": 3,
+  "wall": "#eeeeea",
+  "trim": "#9a9a98",
+  "roof": "#55565a",
+  "bays": 3,
+  "door": "left",
+  "roof_kind": "flat",
+  "seen": "a modern white three-storey cube with grey panels between the windows and garage openings below."
+ },
+ {
+  "way": 244877273,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 20",
+  "where": "Kościelna",
+  "storeys": 1,
+  "wall": "#8a4a34",
+  "walls": "brick",
+  "roof": "#6a3a2c",
+  "bays": 2,
+  "door": "left",
+  "balcony": true,
+  "ridge": "perpendicular",
+  "eave_m": 3.2,
+  "seen": "a dark brown brick house with its gable to the street, an attic balcony and a brown tile roof."
+ },
+ {
+  "way": 244877264,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 24",
+  "where": "Kościelna",
+  "storeys": 1,
+  "wall": "#f2f1ec",
+  "roof": "#7a4a34",
+  "bays": 2,
+  "door": "right",
+  "balcony": true,
+  "ridge": "perpendicular",
+  "eave_m": 3.2,
+  "seen": "a white house with its gable to the street, a balcony at attic level and a brown roof."
+ },
+ {
+  "way": 244877269,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 26",
+  "where": "Kościelna",
+  "storeys": 2,
+  "wall": "#c99a84",
+  "roof": "#5f5d5a",
+  "bays": 2,
+  "door": "none",
+  "balcony": 0.6,
+  "roof_kind": "flat",
+  "seen": "a pink-brown two-storey cube with a balcony on the first floor."
+ },
+ {
+  "way": 244877274,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 28",
+  "where": "Kościelna",
+  "storeys": 2,
+  "wall": "#d9a898",
+  "roof": "#5f5d5a",
+  "bays": 2,
+  "door": "none",
+  "balcony": 0.6,
+  "roof_kind": "flat",
+  "seen": "a pink two-storey cube with a balcony and a satellite dish, next to a low house with a red sheet roof."
+ },
+ {
+  "way": 244877280,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 32",
+  "where": "Kościelna",
+  "storeys": 1,
+  "wall": "#f2f1ec",
+  "trim": "#7a4a34",
+  "roof": "#6a4a3c",
+  "bays": 2,
+  "door": "middle",
+  "ridge": "perpendicular",
+  "eave_m": 3.2,
+  "frame": "#7a4a34",
+  "seen": "a white house with its gable to the street, brown window frames and a small gabled porch."
+ },
+ {
+  "way": 1223695313,
+  "street": "Kościelna",
+  "name": "Dom, ul. Kościelna 32 (drewniany)",
+  "where": "Kościelna",
+  "storeys": 1,
+  "wall": "#6a4a3a",
+  "walls": "timber",
+  "roof": "#8a6a55",
+  "bays": 2,
+  "door": "none",
+  "frame": "#e9e6dc",
+  "seen": "a small old timber house of dark boards with a rusty sheet roof."
+ },
+ {
+  "way": 244868321,
+  "street": "Zarzecze",
+  "name": "Pałac na Wodzie (sanatorium), ul. Zarzecze 17B",
+  "where": "Zarzecze, lakeside promenade",
+  "storeys": 4,
+  "wall": "#e9caa6",
+  "ground": "#f2f0ea",
+  "trim": "#f4efe4",
+  "roof": "#4a4a4e",
+  "bays": 18,
+  "door": 0.3,
+  "steps": 2,
+  "roof_kind": "flat",
+  "string_course": true,
+  "surround": true,
+  "seen": "a large sanatorium on the lake shore: peach plaster with pale pilasters over a white ground floor, a cornice, a recessed dark attic storey and iron balconies. First pass from one street picture (2012); the rounded lakeside part and the stair towers need a hand-made entry."
+ },
+ {
+  "way": 245272682,
+  "street": "",
+  "name": "Dawne koszary (drewniane), ul. 1 Pułku Ułanów Krechowieckich 1",
+  "where": "Koszary, ul. 1 Pułku Ułanów Krechowieckich",
+  "storeys": 2,
+  "wall": "#d9a842",
+  "walls": "timber",
+  "trim": "#8a4a34",
+  "frame": "#f1efe8",
+  "roof": "#5f5d5a",
+  "roof_kind": "hip",
+  "bays": 11,
+  "door": "middle",
+  "steps": 2,
+  "string_course": true,
+  "surround": true,
+  "chimney": "#9a4a3a",
+  "seen": "the long timber barracks: two storeys of yellow-ochre boards between red brick bays; the middle brick bay has a tall round-headed window under a stepped brick parapet, a second brick bay stands at the end; brown trim, brick chimneys. Outlier: the second brick bay and the big arched window need a hand-made entry.",
+  "gable": {
+   "from": 0.42,
+   "to": 0.58,
+   "kind": "stepped",
+   "steps": 2,
+   "windows": 1,
+   "arched": true
+  },
+  "gable_color": "#a5553c"
+ },
+ {
+  "way": 245272661,
+  "street": "",
+  "name": "Dawne koszary (drewniane), ul. 1 Pułku Ułanów Krechowieckich 3",
+  "where": "Koszary, ul. 1 Pułku Ułanów Krechowieckich",
+  "storeys": 2,
+  "wall": "#d9a842",
+  "walls": "timber",
+  "trim": "#8a4a34",
+  "frame": "#f1efe8",
+  "roof": "#5f5d5a",
+  "roof_kind": "hip",
+  "bays": 12,
+  "door": "middle",
+  "steps": 2,
+  "string_course": true,
+  "surround": true,
+  "chimney": "#9a4a3a",
+  "seen": "a two-storey former barracks house of yellow-ochre horizontal boards with brown trim, white window frames, a low hipped roof and several brick chimneys (estate type 'timber barracks')."
+ },
+ {
+  "way": 245272596,
+  "street": "",
+  "name": "Dawne koszary (drewniane), ul. 1 Pułku Ułanów Krechowieckich 13",
+  "where": "Koszary, ul. 1 Pułku Ułanów Krechowieckich",
+  "storeys": 2,
+  "wall": "#d9a842",
+  "walls": "timber",
+  "trim": "#8a4a34",
+  "frame": "#f1efe8",
+  "roof": "#5f5d5a",
+  "roof_kind": "hip",
+  "bays": 12,
+  "door": "middle",
+  "steps": 2,
+  "string_course": true,
+  "surround": true,
+  "chimney": "#9a4a3a",
+  "seen": "a two-storey former barracks house of yellow-ochre horizontal boards with brown trim, white window frames, a low hipped roof and several brick chimneys (estate type 'timber barracks')."
+ },
+ {
+  "way": 245272621,
+  "street": "",
+  "name": "Dawne koszary (ceglane), ul. 1 Pułku Ułanów Krechowieckich 5",
+  "where": "Koszary, ul. 1 Pułku Ułanów Krechowieckich",
+  "storeys": 2,
+  "wall": "#b8ab8a",
+  "walls": "brick",
+  "trim": "#a5553c",
+  "frame": "#f1efe8",
+  "roof": "#6a6a6c",
+  "bays": 9,
+  "door": "middle",
+  "steps": 1,
+  "string_course": true,
+  "chimney": "#9a4a3a",
+  "seen": "a long two-storey former barracks block of yellow-grey brick with a red brick string course, plain windows, a small porch and a low roof with brick chimneys (estate type 'brick barracks')."
+ },
+ {
+  "way": 245272655,
+  "street": "",
+  "name": "Dawne koszary (ceglane), ul. 1 Pułku Ułanów Krechowieckich 15",
+  "where": "Koszary, ul. 1 Pułku Ułanów Krechowieckich",
+  "storeys": 2,
+  "wall": "#b8ab8a",
+  "walls": "brick",
+  "trim": "#a5553c",
+  "frame": "#f1efe8",
+  "roof": "#6a6a6c",
+  "bays": 10,
+  "door": "middle",
+  "steps": 1,
+  "string_course": true,
+  "chimney": "#9a4a3a",
+  "seen": "a long two-storey former barracks block of yellow-grey brick with a red brick string course, plain windows, a small porch and a low roof with brick chimneys (estate type 'brick barracks')."
+ },
+ {
+  "way": 245272575,
+  "street": "",
+  "name": "Dawne koszary (ceglane), ul. 1 Pułku Ułanów Krechowieckich 11",
+  "where": "Koszary, ul. 1 Pułku Ułanów Krechowieckich",
+  "storeys": 2,
+  "wall": "#b8ab8a",
+  "walls": "brick",
+  "trim": "#a5553c",
+  "frame": "#f1efe8",
+  "roof": "#6a6a6c",
+  "bays": 8,
+  "door": "middle",
+  "steps": 1,
+  "string_course": true,
+  "chimney": "#9a4a3a",
+  "seen": "a two-storey block inside the estate, not seen clearly from any street picture; drawn as the estate's brick barracks type by its size and height (estimate)."
+ },
+ {
+  "way": 245272741,
+  "street": "Ułanów Krechowieckich",
+  "name": "Szkoła w dawnych koszarach, ul. 1 Pułku Ułanów Krechowieckich 19",
+  "where": "Koszary, ul. 1 Pułku Ułanów Krechowieckich",
+  "storeys": 2,
+  "wall": "#e9dcb8",
+  "trim": "#d9c9a0",
+  "roof": "#6a6a6c",
+  "bays": 16,
+  "door": "middle",
+  "steps": 3,
+  "string_course": true,
+  "surround": true,
+  "eave_m": 8.2,
+  "seen": "the former barracks used as a school: cream two-storey wings with tall windows around a forecourt and a newer white entrance block with red bands in the middle, behind an iron fence with brick posts. First pass; the U-shaped plan gets one roof per wing."
+ },
+ {
+  "way": 245272631,
+  "street": "Ułanów Krechowieckich",
+  "name": "Sklep, ul. 1 Pułku Ułanów Krechowieckich 1A",
+  "where": "Koszary, ul. 1 Pułku Ułanów Krechowieckich",
+  "storeys": 1,
+  "wall": "#a9a9ab",
+  "ground": "#a8553f",
+  "roof": "#a3352c",
+  "bays": 3,
+  "door": "left",
+  "shop": true,
+  "gable": {
+   "from": 0.02,
+   "to": 0.42,
+   "kind": "gable",
+   "windows": 1
+  },
+  "dormers": 1,
+  "seen": "a low shop house in grey plaster and brick with a red tile roof, a broad gable with a timber balcony at the left and a small dormer."
+ },
+ {
+  "way": 245272569,
+  "street": "Ułanów Krechowieckich",
+  "name": "Dom, ul. 1 Pułku Ułanów Krechowieckich 7A",
+  "where": "Koszary, ul. 1 Pułku Ułanów Krechowieckich",
+  "storeys": 2,
+  "wall": "#e6d9a0",
+  "roof": "#5a4a44",
+  "bays": 4,
+  "door": "none",
+  "roof_kind": "flat",
+  "balcony": 0.5,
+  "seen": "a yellow two-storey house almost hidden under creeper, with a balcony and a flat roof with a brick chimney."
+ },
+ {
+  "way": 430333953,
+  "street": "Ułanów Krechowieckich",
+  "name": "Budynek, ul. 1 Pułku Ułanów Krechowieckich 17",
+  "where": "Koszary, ul. 1 Pułku Ułanów Krechowieckich",
+  "storeys": 1,
+  "wall": "#d9a98a",
+  "roof": "#6a6a6c",
+  "bays": 8,
+  "door": "none",
+  "roof_kind": "flat",
+  "window_m": 0.9,
+  "seen": "a long orange-pink plastered building with buttress-like piers and a row of small high windows, with a taller two-storey end."
  }
 ]

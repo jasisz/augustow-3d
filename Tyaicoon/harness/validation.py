@@ -8,7 +8,15 @@ from pathlib import Path
 
 from shapely.geometry import shape
 
+from .architecture import SURFACE_PATTERNS
 from .scene_tiles import FEATURE_SECTIONS, reassemble
+
+
+def _validate_patterns(scene):
+    for spec in scene.get("architecture", []):
+        for part in spec.get("parts", []):
+            if "pattern" in part and part["pattern"] not in SURFACE_PATTERNS:
+                raise ValueError(f"Unknown landmark surface pattern {part['pattern']!r} for {spec.get('target')}")
 
 
 def validate_scene(scene):
@@ -33,6 +41,7 @@ def validate_scene(scene):
                     or not p["height_method"]
                 ):
                     raise ValueError(f"Missing height evidence for {f['id']}")
+    _validate_patterns(scene)
     json.dumps(scene, allow_nan=False)
 
 
@@ -79,8 +88,8 @@ def verify_manifest(directory, data, original=None, *, check_facts=True):
         if cell in cells:
             raise ValueError(f"Duplicate tile {cell}")
         cells.add(cell)
-        for key in ("file", "props"):
-            checked_file(directory, tile[key])
+        _validate_patterns(checked_file(directory, tile["file"]))
+        checked_file(directory, tile["props"])
     if data.get("unplaced"):
         checked_file(directory, data["unplaced"]["file"])
     if original is not None:

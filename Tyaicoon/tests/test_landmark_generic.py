@@ -2,7 +2,7 @@
 import unittest
 
 from harness.architecture import Model
-from harness.landmark_generic import domed_drum, model_vertices, part_vertices, tiered_tower
+from harness.landmark_generic import domed_drum, model_vertices, part_vertices, tiered_tower, town_house
 
 
 def frame(params, anchors=None):
@@ -57,6 +57,52 @@ def build(recipe, params, anchors=None):
     model = Model()
     recipe(model, frame(params, anchors))
     return model.parts
+
+
+class TownHouseTest(unittest.TestCase):
+    def house(self, **params):
+        return build(town_house, dict(
+            front_at="street", eave_m=6, ground_m=3,
+            colors=dict(wall="#ba7351", side="#a46342", ground="#985a43", gable="#ae795e", roof="#553333",
+                        glass="#334455", door="#694428", frame="#ffffff", chimney="#773322"),
+            storeys=[dict(sill_m=1, height_m=1.8, width_m=1.2)],
+            front=dict(bays=8, doors=[dict(t_m=4, height_m=2.2, width_m=1.4)],
+                       gables=[dict(t0_m=15, t1_m=21, eave_m=7, peak_m=9, projection_m=0.5)]),
+            roof=dict(parts=[dict(kind="gable", ridge_m=10)],
+                      dormers=[dict(t_m=8, width_m=2, height_m=2),
+                               dict(t_m=12, width_m=2, height_m=2, color="#555555")]),
+            annexes=[dict(rect_m=[30, 40, 10, 16], height_m=3, color="#aa7744")],
+            blocks=[dict(rect_m=[12, 14, 1, 3], from_m=6, to_m=8),
+                    dict(rect_m=[22, 24, 1, 3], from_m=6, to_m=8, color="#666666")],
+            chimneys=[dict(t_m=10, d_m=5, top_m=11)], **params,
+        ), {"street": [0, 10]})
+
+    def test_patterns_follow_wall_faces_even_when_trim_and_plinth_share_the_wall_colour(self):
+        for pattern in ("brick", "timber"):
+            with self.subTest(pattern=pattern):
+                parts = self.house(walls=pattern)
+                patterned = [p for p in parts if "pattern" in p]
+                self.assertEqual({p["pattern"] for p in patterned}, {pattern})
+                self.assertEqual({p["color"] for p in patterned},
+                                 {"#ba7351", "#a46342", "#985a43", "#ae795e", "#aa7744"})
+                self.assertEqual([p["kind"] for p in patterned if p["kind"] != "mesh"], ["box"])
+                wall = next(p for p in patterned if p["kind"] == "mesh" and p["color"] == "#ba7351")
+                self.assertIn([-2, 9, 8.5], wall["vertices"])  # front gable peak
+                self.assertIn([-8, 8, 7], wall["vertices"])  # wall-coloured block
+                plain = [p for p in parts if "pattern" not in p]
+                trim = next(p for p in plain if p["kind"] == "mesh" and p["color"] == "#ba7351")
+                self.assertIn([-20, 0.6, 8.06], trim["vertices"])  # plinth
+                self.assertIn([-20, 6, 8.13], trim["vertices"])  # cornice
+                expected_plain = {"#553333", "#694428", "#ffffff", "#773322", "#555555", "#666666"}
+                self.assertTrue(expected_plain <= {p["color"] for p in plain})
+                glass = next(p for p in plain if p["color"] == "#334455")
+                self.assertEqual(glass["illumination"], "window")
+                self.assertEqual(len(glass["samples"]), len(glass["vertices"]))
+
+    def test_plain_by_default_and_unknown_pattern_rejected(self):
+        self.assertTrue(all("pattern" not in p for p in self.house()))
+        with self.assertRaisesRegex(ValueError, "walls"):
+            self.house(walls="unknown")
 
 
 class GenericRecipeTest(unittest.TestCase):
