@@ -3,7 +3,7 @@ Usage: python typology.py STUDY SCENE.json   (run after gugik_heights.py; rewrit
 
 Derived: the roof form (flat or pitched) from the spread of GUGiK surface heights inside each footprint, the size and
 the height class. Estimated: the type each class maps to and every colour (typical local finishes, not surveyed per
-building). Reviewed landmarks in architecture.json are left to their own models."""
+building). The palettes follow the Commons photos listed in references/types/meta.json. Reviewed landmarks in architecture.json are left to their own models."""
 import hashlib
 import json
 import sys
@@ -13,12 +13,12 @@ from shapely.geometry import shape
 
 # name: (family, roof, wall colours, roof colours, roof material)
 TYPES = {
-    "blok": ("panel", "flat", ["#e9dfc6", "#efe4b9", "#e6cdae", "#dfe4d3", "#ead7bd"], [None], None),
-    "kamienica": ("plaster", "gabled", ["#e3d8be", "#d9c7a6", "#e8e2d2", "#d7cdb9"], ["#5a5d60", "#7a4a3e", "#6f7476"], "metal"),
-    "dom": ("plaster", "gabled", ["#efe9da", "#f1e6c8", "#e6dfcd", "#e9d9b8", "#dcd6c6"],
+    "blok": ("panel", "flat", ["#ece6d6", "#efe3b0", "#dfe6bd", "#ead2b8", "#e9e9e2", "#e2ddb0"], [None], None),
+    "kamienica": ("plaster", "gabled", ["#e3d8be", "#d9c7a6", "#e8e2d2", "#d7cdb9"], ["#5a5d60", "#5e4638", "#7a4a3e", "#6f7476"], "metal"),
+    "dom": ("plaster", "gabled", ["#f2f0e8", "#efe9da", "#f1e6c8", "#e6dfcd", "#e9d9b8"],
             ["#8a4a3c", "#4d4f52", "#6a4a3a", "#9a5540", "#5e6468"], "metal"),
     "kostka": ("plaster", "flat", ["#d9d4c6", "#e4dccb", "#cfcabb"], [None], None),
-    "drewniany": ("timber", "gabled", ["#6f8466", "#8a6b4a", "#c2a25e", "#9a9488", "#a7784f"], ["#7c7f80", "#8f918d", "#6e5a4c"], "metal"),
+    "drewniany": ("timber", "gabled", ["#6f8466", "#8a6b4a", "#c2a25e", "#9a9488", "#a2503a"], ["#7c7f80", "#8f918d", "#6e5a4c"], "metal"),
     "hala": ("hall", "flat", [None], [None], None),
 }
 METHOD = ("Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; "

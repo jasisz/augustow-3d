@@ -387,6 +387,49 @@ E.append(entry(245882909, "Dom obsługi śluzy Augustów, ul. 29 Listopada 3", [
     "white plaster, a dark tile half-hipped roof, a small porch with an arched opening and its own roof on the long side, a red brick chimney; which long side carries the porch is inferred from the sunlight in the photo.",
     [photo("Staff house of Augustow lock 01.JPG", "Witia", "CC BY-SA 3.0", "2012-08-11")]))
 
+# Town office, Młyńska 35: a four-storey olive rendered block on a dark ground floor with a low red-roofed wing.
+UM_WALL, UM_DARK, UM_RED = "#b9b48a", "#5d5a57", "#8c3d33"
+E.append(entry(228291564, "Urząd Miejski w Augustowie, ul. Młyńska 35", [22.9865126, 53.8425965], dict(
+    eave_m=15.9, plinth_m=0.4, ground_m=4.2,
+    colors=dict(wall=UM_WALL, side=UM_WALL, trim="#f1efe8", plinth=UM_DARK, ground=UM_DARK, roof=UM_RED, gable=UM_WALL, glass="#5b6670",
+                door="#4a4f55", frame="#f6f4ee", stone="#bdb9ae"),
+    cornice=dict(height_m=0.7), string_courses_m=[4.3, 8.3],
+    storeys=[dict(sill_m=1.1, height_m=1.7, width_m=1.2, surround=False), dict(sill_m=5.2, height_m=2.0, width_m=1.2, surround=True),
+             dict(sill_m=9.0, height_m=2.0, width_m=1.2, surround=True), dict(sill_m=12.5, height_m=1.9, width_m=1.2, surround=True)],
+    front=dict(bays_t_m=[2.0, 4.6, 7.2, 10.6, 13.2, 15.8, 18.4, 21.0, 23.6, 26.2, 28.8, 31.4, 34.0, 37.3, 39.9, 42.5]),
+    facades=dict(left=dict(bays_m=[29.6, 33.4, 41.2, 43.6]), right=dict(bays_m=[3.0, 7.0, 11.0, 16.0])),
+    annexes=[dict(rect_m=[-0.5, 12.2, 18.3, 45.7], height_m=5.8, color=UM_WALL)],
+    blocks=[dict(rect_m=[-0.06, 0.0, 6.4, 9.0], from_m=4.4, to_m=15.2, color="#d9d8d2", top="#d9d8d2"),
+            dict(rect_m=[11.9, 14.6, 14.2, 17.0], from_m=0.0, to_m=16.6, color="#6f7f86", top="#565d62"),
+            dict(rect_m=[15.4, 20.6, 14.2, 17.4], from_m=3.3, to_m=3.9, color="#f1efe8", top=UM_RED),
+            dict(rect_m=[16.4, 19.6, 14.2, 15.2], from_m=3.9, to_m=5.0, color=UM_WALL, top=UM_RED),
+            dict(rect_m=[15.5, 16.4, 16.5, 17.3], from_m=0.0, to_m=3.3, color=UM_WALL, top=UM_WALL),
+            dict(rect_m=[19.6, 20.5, 16.5, 17.3], from_m=0.0, to_m=3.3, color=UM_WALL, top=UM_WALL),
+            dict(rect_m=[16.8, 19.2, 14.2, 14.3], from_m=0.1, to_m=2.8, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[17.7, 18.3, 15.2, 15.26], from_m=4.1, to_m=4.8, color="#b3202a", top="#b3202a"),
+            dict(rect_m=[11.7, 11.76, 21.0, 22.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[-0.06, 0.0, 21.0, 22.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[11.7, 11.76, 25.0, 26.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[-0.06, 0.0, 25.0, 26.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[11.7, 11.76, 29.0, 30.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[-0.06, 0.0, 29.0, 30.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[11.7, 11.76, 33.0, 34.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[-0.06, 0.0, 33.0, 34.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[11.7, 11.76, 37.0, 38.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[-0.06, 0.0, 37.0, 38.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[11.7, 11.76, 41.0, 42.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670"),
+            dict(rect_m=[-0.06, 0.0, 41.0, 42.2], from_m=1.3, to_m=3.5, color="#5b6670", top="#5b6670")],
+    roof=dict(overhang_m=0.5, color=UM_RED, parts=[
+        dict(rect_m=[0, 44.5, 0, 14.2], kind="hip", ridge_m=17.7),
+        dict(rect_m=[0, 11.7, 0, 18.3], kind="hip", ridge="perpendicular", ridge_m=17.6),
+        dict(rect_m=[30.2, 44.5, 0, 20.0], kind="hip", ridge="perpendicular", ridge_m=17.6),
+        dict(rect_m=[0, 11.7, 18.3, 45.2], kind="hip", ridge="perpendicular", eave_m=5.8, ridge_m=8.0)])),
+    "main wing 44.5 x 14.2 m with two returns to the courtyard, eave about 15.9 m, low hipped roof to about 17.7 m; a single-storey wing 11.7 x 27 m, eave about 5.8 m, ridge about 8 m.",
+    "olive render above a dark grey ground floor, white cornice and string courses, a low red hipped roof, the glazed lift shaft and the entrance porch with the town arms in the courtyard, the low red-roofed wing; window positions are estimates, and the small gabled attics on the street front are not modelled.",
+    [photo("7605 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-30"),
+     photo("20211031 133858 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-31"),
+     photo("7738 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-31")]))
+
 RAKOON = [photo("7589 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-30")]
 E.append(entry(241440042, "Kamienica, Rynek Zygmunta Augusta 25", [22.9770452, 53.8444308], dict(
     eave_m=7.4, plinth_m=0.4, blank=["left", "right"],

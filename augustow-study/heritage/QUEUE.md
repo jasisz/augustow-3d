@@ -61,7 +61,12 @@ hala 10, bez zmian 858. Zrzuty `views/t-*.png`. Kolory i podział typów są SZA
 Do poprawy w v2: strefy (centrum = kamieniczki), udział domów drewnianych wg ulic, dachy kopertowe, kolory bloków
 wg osiedli, garaże/budynki gospodarcze.
 UWAGA DYSK: 2026-12-18 build padł na braku miejsca (48 GB zajmuje tmp innego projektu użytkownika – nie ruszać).
-DO ZROBIENIA w zasięgu: Urząd Miejski (zdjęcia `ratusz-*`, znaleźć budynek w OSM), śluza Augustów (komora),
+ZROBIONE (3. partia 2026-12-18): Urząd Miejski, Młyńska 35 (way 228291564; `views/c-urzad-a.png`, `c-urzad-b.png`;
+braki: ciemny parter tylko od ulicy, szczyciki attyk od Młyńskiej, okna szacunkowe). UWAGA: prostokąt `annexes`
+trzeba dać z zapasem poza obrys, inaczej zostają cienkie ściany na pełną wysokość.
+Typy v1.1: palety wg zdjęć z `references/types/` (widok z komina MPEC: bloki kremowe/żółte/seledynowe/łososiowe,
+dachy domów czerwone, brązowe, grafitowe; nowsze apartamentowce z brązowymi dachami).
+DO ZROBIENIA w zasięgu: śluza Augustów (komora),
 cmentarze na Zarzeczu, pomniki.
 
 ## Nadal poza wycinkiem (następne powiększenie na NE)
