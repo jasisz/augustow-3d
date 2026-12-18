@@ -207,3 +207,7 @@ Elewacje od Norwida według Street View (loggie, klatki, mansardy, napisy). Brak
 Chreptowicza 3 są szacowane. Chreptowicza 5–13 to zwykłe czterokondygnacyjne płyty (następny kandydat na typ, z numerami
 i pomarańczowymi polami przy klatkach).
 - 2026-12-18 (poprawka): bloki WP 47/51/53 - rozstaw osi od ulicy policzony ze Street View (47 na wprost), balkony z dwoma otworami i belką, pionowe pasy, wnęki, piętro wysunięte nad balkony od Norwida. Szacowane: które otwory to drzwi, prawa część 53.
+
+## Najpierw: duchy (od 2026-12-18)
+Lista i źródła w `GHOSTS.md`. Kolejność: 1) ustalić położenie cerkwi na rynku i ratusza (zdjęcia rynku + plan 1929), 2) modele:
+synagoga, cerkiew na rynku, cerkiew nad Nettą, ratusz, 3) warstwa „Czego już nie ma" w przeglądarce. Potem szkoły i kino.

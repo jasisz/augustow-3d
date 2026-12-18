@@ -1,0 +1,23 @@
+# Duchy: czego już nie ma
+
+Plan: przełącznik „Czego już nie ma" z półprzezroczystymi modelami w dawnych miejscach, każdy z datami od–do, źródłami i
+oznaczeniem, co jest pewne, a co odtworzone. Dopiero z nich ewentualnie pełny widok z roku (najlepszy kandydat: lato 1939).
+Zdjęcia poglądowe lokalnie w `references/duchy/` (poza repo).
+
+| Budynek | Lata | Miejsce | Zdjęcia (Commons, domena publiczna) | Stan wiedzy |
+|---|---|---|---|---|
+| Cerkiew śś. Piotra i Pawła | 1881–1884, rozebrana wiosną 1926 | rynek, część płd.-zach. [1] | Saints Peter and Paul orthodox church in Augustow before 1914; G. Avgustov (110358552) | dwa ujęcia, z dwóch stron; dokładne miejsce do ustalenia |
+| Cerkiew Kazańskiej Ikony Matki Bożej (dawniej unicka, drewniana) | XVIII w. [1] (Wikipedia: XVI w.) – jeszcze stała w 1935 | róg Koziej i Ruskiej, nad Nettą; na północ od działki na rogu Hożej i Młyńskiej [1] | Church of Our Lady of Kazan in Augustow01; H. Poddębski 1935 (NAC); widoki od Hożej i Mostowej | bardzo dobre ujęcie z 1935; data zniknięcia nieznana |
+| Wielka Synagoga | 1840 – II wojna światowa | 53.843667 N, 22.975556 E [2] | Synagogue in Augustow02 (widok z góry); ruiny 1945 w księdze pamięci [3] (prawa niejasne, tylko do wglądu) | bryła czytelna z góry |
+| Ratusz | 1847 [2] lub 1836 (opis zdjęcia) – 1944 | rynek, do ustalenia | Town Hall in Augustow 01; ratusza 1901–14 | jedna strona, ostre zdjęcie |
+| Kościół św. Bartłomieja | 1845–1905 | do ustalenia | Saint Bartholomew church in Augustow before 1905 | tylko zza drzewa, słabo |
+| Kościół ewangelicki | 1841 – II wojna światowa [2] | do ustalenia | brak | brak zdjęcia |
+| Jatke Klojz | 1925 [2] – ? | Street of the Butchers [3] | — | budynek mógł przetrwać wojnę, sprawdzić |
+
+Do widoku z epoki: rynek przed 1914 i ok. 1915 (z wieży kościoła), ul. Długa 1899–1918, plan miasta „Stand 1929" (wyd. 1941).
+W 1939 nie było już cerkwi na rynku. Cegłę z niej według różnych relacji użyto do szkoły im. Piłsudskiego albo gimnazjum [1].
+
+Źródła:
+1. P. Zubowski, Władze wojskowe, cywilne i kościelne a problem cerkwi prawosławnych w II Rzeczypospolitej, „Dzieje Najnowsze" 2017, nr 4, https://www.dn-ihpan.edu.pl/images/DN2017-49-4/08_Zubowski.pdf
+2. Wikipedia (pl): hasła „Augustów" i „Synagoga w Augustowie"
+3. Księga pamięci Augustowa, JewishGen, https://www.jewishgen.org/yizkor/Augustow/aug343.html
