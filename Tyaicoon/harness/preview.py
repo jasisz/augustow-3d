@@ -15,6 +15,9 @@ from shapely.geometry.polygon import orient
 from .scene_tiles import Frame
 
 
+MAX_TREES = 20_000
+
+
 def draw(scene):
     west, south, east, north = scene["bbox"]
     frame = Frame(((west + east) / 2, (south + north) / 2))
@@ -213,7 +216,9 @@ def draw(scene):
                 parts.append(polygon(rim, "#778783", 'stroke="#f7e6cb" stroke-width="1.7"'))
                 parts.append(ellipse(cx, cy, height, 1.3, 0.86, "#d1d8ca"))
             objects.append((project((cx, cy))[1], "".join(parts)))
-    for f in scene.get("vegetation", {}).get("features", []):
+    trees = scene.get("vegetation", {}).get("features", [])
+    # A surveyed city has hundreds of thousands of trees; an even share of them reads the same in this small drawing.
+    for f in trees[:: max(1, -(-len(trees) // MAX_TREES))]:
         x, y = frame.project(*f["geometry"]["coordinates"])
         z = f["properties"]["height_m"]
         r = f["properties"]["crown_diameter_m"] * 0.56

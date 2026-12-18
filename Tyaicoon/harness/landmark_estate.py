@@ -10,8 +10,9 @@ params = {
   "colors": {"wall", "roof", "trim"?, "glass"?, "recess"?, "accent"?, "sheet"?, "rail"?, "plinth"?, "base"?, "door"?},
   "base_m": 4.1,                                  # height of the whole outline outside the bodies (shops, porches)
   "canopy"?: [[side, from, to], ...],             # sloping sheet along the top of the base
-  "bodies": [{"rect_m": [t0, t1, d0, d1], "height_m", "mansard_m"?: 3.2, "mansard_in_m"?: 1.5,
-              "mansard_sides"?: ["front", "back"]}],   # the top floor leans back by mansard_in_m under a steep sheet roof
+  "bodies": [{"rect_m": [t0, t1, d0, d1], "height_m", "mansard_m"?: 3.2, "mansard_in_m"?: 1.5, "mansard_out_m"?: 0.75,
+              "mansard_sides"?: ["front", "back"]}],   # the top floor leans back by mansard_in_m under a steep sheet roof;
+                                                  # the sheet runs on at the same pitch to mansard_out_m, e.g. over balconies
   "base_cuts"?: [{"rect_m", "height_m"}],         # parts of the base that are lower, e.g. under a loggia
   "sills_m": [2.9, 5.75, 8.6, 11.4],              # window sills, storey by storey
   "stacks": [{"side": "front" | "back" | "left" | "right", "at_m", "kind"?: "window" | "balcony" | "stair" | "door" |
@@ -135,7 +136,7 @@ def _massing(st):
                 if not st.solid(height + 0.1).covers(Point(x, z)):
                     st.surfaces.wall(side, 0, 1, height - 0.22, height + 0.04, st.sheet, 0.05)  # sheet coping
                 if index < st.bases:
-                    st.surfaces.wall(side, 0, 1, -SINK_M, 0.7, st.plinth, 0.05)
+                    st.surfaces.wall(side, 0, 1, -SINK_M, min(0.7, height), st.plinth, 0.05)
 
 
 def _mansards(st):
@@ -148,7 +149,9 @@ def _mansards(st):
             ends = (t0, t1) if side in ("front", "back") else (d0, d1)
             wall = dict(front=d0, back=d1, left=t0, right=t1)[side]
             lean = float(body.get("mansard_in_m", 1.5))
-            lower = [st.point(side, at, wall, 0.75, low) for at in ends]
+            out = float(body.get("mansard_out_m", 0.75))
+            edge = low - max(0.0, out - 0.75) * rise / (lean + 0.75)
+            lower = [st.point(side, at, wall, out, edge) for at in ends]
             upper = [st.point(side, at, wall, -lean + 0.1, top + 0.05) for at in ends]
             back = [st.point(side, at, wall, 0.0, low) for at in ends]
             head = [st.point(side, at, wall, -lean, low) for at in ends]
