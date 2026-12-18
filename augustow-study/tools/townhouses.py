@@ -1150,10 +1150,11 @@ def _atol_gatehouse():
         for t in (x, 4.47 - x):
             block(t - 0.022, t + 0.022, 0.17, 7.02, y - 0.04, y + 0.03, "#a95140")
     return dict(
-        eave_m=3.83, plinth_m=0.45, cornice=dict(height_m=0.24), blank=["front", "back", "left"],
+        eave_m=3.83, plinth_m=0.45, cornice=dict(height_m=0.24), blank=["back", "right"],
         colors=dict(wall=render, trim=brick, roof=tile, glass="#53626a", door="#513834", plinth="#88756a"),
         storeys=[dict(sill_m=1.28, height_m=1.39, width_m=0.94)],
-        facades=dict(right=dict(bays_m=[1.35, 5.88], doors=[dict(t_m=3.6, width_m=1.26, height_m=2.49)])),
+        front=dict(bays_t_m=[], doors=[dict(t_m=2.24, width_m=1.2, height_m=2.4, steps=1)]),
+        facades=dict(left=dict(bays_m=[2.2, 5.0])),
         roof=dict(overhang_m=0.14, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=5.72,
                                                rect_m=[0, 4.47, 0.31, 6.88])]), blocks=blocks)
 
@@ -1162,7 +1163,8 @@ E.append(entry(244913031, "Gatehouse by Atol, Rynek Zygmunta Augusta", [22.97966
     "A separate 4.5 x 7.2 m footprint. The roof falls on either side of a NE-SW ridge at about 5.6 m. "
     "The SW end reaches about 5.9 m and the lower slopes are around 4.1-4.5 m.",
     "The SW gable faces Atol across the paving. Pale infill with brick steps and red tile, about 3.8 m to the "
-    "eaves. Step sizes, the matching NE gable, side openings towards the SE and finishes are estimates. "
+    "eaves. The door is in the NE end, towards the north side of the market square (told by the project author); "
+    "two windows in the SE side are seen from the street. Step sizes, the matching NE gable and finishes are estimates. "
     "Trees obscure the NW side.",
     []))
 

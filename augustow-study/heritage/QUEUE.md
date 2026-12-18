@@ -158,3 +158,13 @@ Otwarte:
 
 - Street View w Chrome działa (2026-12-18): tools/street_views.py STUDY "ulica" daje po jednym widoku na budynek, obserwacje wpisuję do heritage/street_obs.json, tools/street_auto.py mierzy resztę i pisze heritage/street_auto.json (townhouses.py dołącza). Właściciel: "tak zrobimy całe miasto", Rynek koniecznie.
 - Nawierzchnie ulic (prośba właściciela): Mostowa i Rynek mają kostkę z wachlarzowym wzorem, reszta asfalt — sprawdzić, co silnik robi z tagiem surface.
+
+## 2026-12-18 (noc) — stan pętli
+- Strona: https://augustow-3d.jasisz.workers.dev/ (Cloudflare, `npx wrangler deploy` z katalogu głównego po `city package … --out site`, baza `/`). `docs/` usunięte z repo i historii, GitHub Pages wyłączone.
+- Obszar: bbox 22.910–23.121 / 53.817–53.871 (8626 obiektów). Poza nim brak arkuszy NMT/NMPT (północ > 53.875, skraje W/E) — dociągnąć arkusze, potem poszerzyć.
+- Zasada właściciela: typy + adjust dla zwykłych budynków; każdy dom odstający od swojej ulicy dostaje ręczny wpis; zabytki pełna jakość.
+- Ulice pierwszego przejścia (street_obs.json → street_auto.py): Mostowa cała, Rynek 4 pierzeje, 3 Maja nr 1–23 + 14. Dalej: 3 Maja od 18/25 w górę (lista: tools/street_views.py . "3 Maja"), potem Wojska Polskiego, Kościelna, Żabia, Młyńska, Kopernika, Hoża, Nowomiejska.
+- Drugie przejście ręczne (odstające): Mostowa 12B niebieski, 22 czerwony drewniak, 18 wąska ceglana, 17 Żabka z kamienną wieżą, 6 dom handlowy z łukiem; Rynek 22 z attyką, 33, 27 biurowiec.
+- Świecące okna: town_house gotowe (samples na szybę). Brakuje w landmark_church, Atolu, pomnikach; szyldy/witryny do zrobienia.
+- Typy osiedlowe (bloki) — zrobić przy pierwszym osiedlu.
+- Stróżówka przy Atolu: strona wejścia nadal nieustalona — zajrzeć w Street View.

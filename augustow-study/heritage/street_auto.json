@@ -7955,5 +7955,4300 @@
     "status": "Observed"
    }
   ]
+ },
+ {
+  "target": "building-osm-way-245162693",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 18",
+  "anchors": {
+   "front": [
+    22.9836203,
+    53.8427833
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.5,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9c98f",
+    "side": "#d9c98f",
+    "trim": "#d9c98f",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#d9c98f",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      4.89,
+      8.15,
+      11.4
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.63,
+     4.89,
+     8.15,
+     11.4
+    ],
+    "doors": [
+     {
+      "t_m": 1.63,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 4.3,
+      "t1_m": 8.73,
+      "eave_m": 4.5,
+      "peak_m": 6.49,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 5.0,
+       "count": 2,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.09
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.56,
+     "d_m": 5.46,
+     "top_m": 7.99,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.0 m to 3 Maja, depth 10.9 m, eave about 4.5 m, top 7.1 m, roof gable (parallel ridge). Seen and estimated: a low ochre house with a taller middle bay of two windows under a pediment and a gateway at the left. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245162693",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949310",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 25",
+  "anchors": {
+   "front": [
+    22.9835727,
+    53.8428017
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a89a82",
+    "side": "#a89a82",
+    "trim": "#a89a82",
+    "plinth": "#8f8b84",
+    "roof": "#6a5a50",
+    "gable": "#a89a82",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      3.91,
+      11.74
+     ]
+    },
+    {
+     "sill_m": 4.88,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     3.91,
+     11.74,
+     19.57
+    ],
+    "doors": [
+     {
+      "t_m": 19.57,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 12.28
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 8.22,
+     "d_m": 6.17,
+     "top_m": 13.18,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 23.5 m to 3 Maja, depth 12.3 m, eave about 7.6 m, top 12.3 m, roof gable (parallel ridge). Seen and estimated: a two-storey house of rough grey-brown masonry; the street picture here is blurred, so the details are estimated. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949310",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245162692",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 22",
+  "anchors": {
+   "front": [
+    22.9839692,
+    53.8426482
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 10.05,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#ead9b4",
+    "side": "#ead9b4",
+    "trim": "#ead9b4",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#ead9b4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      5.31
+     ]
+    },
+    {
+     "sill_m": 6.1,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.77,
+     5.31
+    ],
+    "doors": [
+     {
+      "t_m": 1.77,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 10.05
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 7.1 m to 3 Maja, depth 13.5 m, eave about 10.1 m, top 10.1 m, roof flat (parallel ridge). Seen and estimated: a narrow cream two-storey house with two upper windows and a glazed door at the left. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245162692",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949321",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 27",
+  "anchors": {
+   "front": [
+    22.9838588,
+    53.8426909
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.92,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#9a8a72",
+    "side": "#9a8a72",
+    "trim": "#9a8a72",
+    "plinth": "#8f8b84",
+    "roof": "#7a4a3c",
+    "gable": "#9a8a72",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a5a48",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.73,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.58,
+      4.73,
+      11.03,
+      14.18
+     ]
+    },
+    {
+     "sill_m": 4.53,
+     "height_m": 1.73,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.58,
+     4.73,
+     7.88,
+     11.03,
+     14.18
+    ],
+    "doors": [
+     {
+      "t_m": 7.88,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 3.94,
+      "width_m": 3.2,
+      "level_m": 3.48,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 5.51,
+      "t1_m": 10.24,
+      "eave_m": 6.92,
+      "peak_m": 9.04,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 7.42,
+       "count": 2,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.84
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 5.51,
+     "d_m": 6.49,
+     "top_m": 12.74,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 15.8 m to 3 Maja, depth 13.0 m, eave about 6.9 m, top 11.8 m, roof gable (parallel ridge). Seen and estimated: a two-storey house of unplastered grey-brown brick with a gabled middle bay, two iron balconies, a shop awning at the left and a tile roof with several chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949321",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245162688",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 26",
+  "anchors": {
+   "front": [
+    22.9842464,
+    53.8425408
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 9.42,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b9b4a8",
+    "side": "#b9b4a8",
+    "trim": "#8f8a80",
+    "plinth": "#8f8b84",
+    "roof": "#4f4d4c",
+    "gable": "#b9b4a8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.83,
+     "bays_t_m": [
+      1.16,
+      3.49,
+      8.15
+     ]
+    },
+    {
+     "sill_m": 5.79,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.16,
+     3.49,
+     5.82,
+     8.15
+    ],
+    "doors": [
+     {
+      "t_m": 5.82,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.7,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 9.42
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.3 m to 3 Maja, depth 11.4 m, eave about 9.4 m, top 9.4 m, roof flat (parallel ridge). Seen and estimated: a grey-beige two-storey office with four windows between pilasters, two doors on a wide stair and a deep flat eave. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245162688",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245162695",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 28",
+  "anchors": {
+   "front": [
+    22.9844266,
+    53.842471
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e6dccb",
+    "side": "#e6dccb",
+    "trim": "#a8553f",
+    "plinth": "#8f8b84",
+    "roof": "#8a3f33",
+    "gable": "#e6dccb",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#a8553f"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.6,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.4,
+      6.99
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.4,
+     4.19,
+     6.99
+    ],
+    "doors": [
+     {
+      "t_m": 4.19,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 4.19,
+      "width_m": 3.2,
+      "level_m": 2.83,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 2.52,
+      "t1_m": 5.87,
+      "eave_m": 5.6,
+      "peak_m": 7.11,
+      "kind": "gable"
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 9.96
+     }
+    ]
+   },
+   "ground_m": 2.73,
+   "chimneys": [
+    {
+     "t_m": 2.94,
+     "d_m": 5.75,
+     "top_m": 10.86,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.4 m to 3 Maja, depth 11.5 m, eave about 5.6 m, top 10.0 m, roof hip (parallel ridge). Seen and estimated: a small house banded in brick and cream with a bay window over a curved balcony and a red tile roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245162695",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949311",
+  "recipe": "town_house",
+  "name": "Urząd, ul. 3 Maja 29",
+  "anchors": {
+   "front": [
+    22.9842349,
+    53.8425453
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 12.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#eeeeea",
+    "side": "#eeeeea",
+    "trim": "#d9d9d2",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#eeeeea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.66,
+      4.98,
+      8.3,
+      14.93,
+      18.25
+     ]
+    },
+    {
+     "sill_m": 5.3,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 9.15,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.66,
+     4.98,
+     8.3,
+     11.61,
+     14.93,
+     18.25
+    ],
+    "doors": [
+     {
+      "t_m": 11.61,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 7.96,
+      "t1_m": 11.95,
+      "eave_m": 12.3,
+      "peak_m": 14.09,
+      "kind": "arched"
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "perpendicular",
+      "ridge_m": 19.01
+     }
+    ]
+   },
+   "string_courses_m": [
+    4.2
+   ],
+   "chimneys": [
+    {
+     "t_m": 6.97,
+     "d_m": 7.53,
+     "top_m": 19.91,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 19.9 m to 3 Maja, depth 15.1 m, eave about 12.3 m, top 19.0 m, roof hip (perpendicular ridge). Seen and estimated: a white three-storey public building set back behind trees, with a middle entrance, flags and a round-topped attic over the middle bay. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949311",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245162830",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 32",
+  "anchors": {
+   "front": [
+    22.984794,
+    53.8423287
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.38,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a9abb0",
+    "side": "#a9abb0",
+    "trim": "#a9abb0",
+    "plinth": "#8f8b84",
+    "roof": "#55575a",
+    "gable": "#a9abb0",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.9
+     ]
+    },
+    {
+     "sill_m": 5.27,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.9,
+     8.71
+    ],
+    "doors": [
+     {
+      "t_m": 8.71,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 3.48,
+      "width_m": 3.2,
+      "level_m": 4.22,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.38
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.6 m to 3 Maja, depth 10.0 m, eave about 8.4 m, top 8.4 m, roof flat (parallel ridge). Seen and estimated: a grey two-storey cube with a balcony, a white door on steps and a flat roof with chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245162830",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949319",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 31",
+  "anchors": {
+   "front": [
+    22.9845972,
+    53.8424049
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.5,
+   "plinth_m": 0.9,
+   "colors": {
+    "wall": "#f0eee6",
+    "side": "#f0eee6",
+    "trim": "#f0eee6",
+    "plinth": "#a8453a",
+    "roof": "#8a4038",
+    "gable": "#f0eee6",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.85,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.27,
+      6.34,
+      8.87,
+      11.41
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.27,
+     3.8,
+     6.34,
+     8.87,
+     11.41
+    ],
+    "doors": [
+     {
+      "t_m": 4.44,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 5.07,
+      "t1_m": 7.6,
+      "eave_m": 4.5,
+      "peak_m": 5.64,
+      "kind": "gable"
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.57
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.44,
+     "d_m": 7.2,
+     "top_m": 8.47,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.7 m to 3 Maja, depth 14.4 m, eave about 4.5 m, top 7.6 m, roof gable (parallel ridge). Seen and estimated: a white single-storey house on a red plinth with two doors on steps, a small pediment in the middle and a red-brown roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949319",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245162829",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 34",
+  "anchors": {
+   "front": [
+    22.9849459,
+    53.8422699
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.32,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9c97a",
+    "side": "#d9c97a",
+    "trim": "#d9c97a",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#d9c97a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.11,
+      10.57
+     ]
+    },
+    {
+     "sill_m": 4.73,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.11,
+     6.34,
+     10.57
+    ],
+    "doors": [
+     {
+      "t_m": 6.34,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.04
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.44,
+     "d_m": 6.54,
+     "top_m": 11.94,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.7 m to 3 Maja, depth 13.1 m, eave about 7.3 m, top 11.0 m, roof gable (parallel ridge). Seen and estimated: a yellow two-storey house with wide three-light windows and a recessed door. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245162829",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949315",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 33",
+  "anchors": {
+   "front": [
+    22.9847857,
+    53.8423319
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.5,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#bdb49c",
+    "side": "#bdb49c",
+    "trim": "#bdb49c",
+    "plinth": "#8f8b84",
+    "roof": "#7a4a40",
+    "gable": "#bdb49c",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.39,
+      4.17,
+      9.74
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.39,
+     4.17,
+     6.96,
+     9.74
+    ],
+    "doors": [
+     {
+      "t_m": 6.96,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 8.68
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 5.57,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#bdb49c"
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.9,
+     "d_m": 6.17,
+     "top_m": 9.58,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.1 m to 3 Maja, depth 12.3 m, eave about 4.5 m, top 8.7 m, roof gable (parallel ridge). Seen and estimated: a low beige house with a door in the middle, a brown tile roof and one small dormer. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949315",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245162828",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 36",
+  "anchors": {
+   "front": [
+    22.9851379,
+    53.8421955
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 11.23,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e2c9b4",
+    "side": "#e2c9b4",
+    "trim": "#f0ece4",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#e2c9b4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#e2c9b4"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 2.89,
+     "bays_t_m": [
+      2.04,
+      10.19
+     ]
+    },
+    {
+     "sill_m": 6.69,
+     "height_m": 1.75,
+     "width_m": 1.7,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.04,
+     6.11,
+     10.19
+    ],
+    "doors": [
+     {
+      "t_m": 6.11,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 4.65,
+      "t1_m": 7.58,
+      "eave_m": 11.23,
+      "peak_m": 12.55,
+      "kind": "arched"
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 11.23
+     }
+    ]
+   },
+   "ground_m": 5.54
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.2 m to 3 Maja, depth 20.4 m, eave about 11.2 m, top 11.2 m, roof flat (parallel ridge). Seen and estimated: a peach and white office house with wide windows, shops below and a taller flat-topped middle bay. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245162828",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949313",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 35",
+  "anchors": {
+   "front": [
+    22.9851546,
+    53.842189
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.89,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e6d28a",
+    "side": "#e6d28a",
+    "trim": "#e6d28a",
+    "plinth": "#8f8b84",
+    "roof": "#6f7376",
+    "gable": "#e6d28a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.59,
+      4.76,
+      7.94,
+      11.11
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.59,
+     4.76,
+     7.94,
+     11.11
+    ],
+    "doors": [
+     {
+      "t_m": 3.81,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 8.19
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 6.35,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e6d28a"
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.44,
+     "d_m": 5.7,
+     "top_m": 9.09,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.7 m to 3 Maja, depth 11.4 m, eave about 3.9 m, top 8.2 m, roof gable (parallel ridge). Seen and estimated: a yellow single-storey corner house with a shop and a steep grey roof with a dormer. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949313",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245150840",
+  "recipe": "town_house",
+  "name": "Kino Iskra, ul. 3 Maja 38",
+  "anchors": {
+   "front": [
+    22.9854944,
+    53.8420573
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 9.16,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e2cdb6",
+    "side": "#e2cdb6",
+    "trim": "#c9342c",
+    "plinth": "#8f8b84",
+    "roof": "#6a6462",
+    "gable": "#e2cdb6",
+    "glass": "#6a5a48",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#8a5a44"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      6.22,
+      10.37,
+      14.52,
+      18.67
+     ]
+    },
+    {
+     "sill_m": 5.66,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.07,
+     6.22,
+     10.37,
+     14.52,
+     18.67
+    ],
+    "doors": [
+     {
+      "t_m": 2.07,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "perpendicular",
+      "ridge_m": 9.16
+     }
+    ]
+   },
+   "ground_m": 4.51,
+   "string_courses_m": [
+    4.56
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 20.7 m to 3 Maja, depth 37.6 m, eave about 9.2 m, top 9.2 m, roof flat (perpendicular ridge). Seen and estimated: the cinema: a pale two-storey block divided into panels, small upper windows, a red letter band over a glazed ground floor with poster cases, and a canopy along the front. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245150840",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245150838",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 40",
+  "anchors": {
+   "front": [
+    22.9858179,
+    53.8419315
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.54,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b98f6a",
+    "side": "#b98f6a",
+    "trim": "#b98f6a",
+    "plinth": "#8f8b84",
+    "roof": "#6a4a40",
+    "gable": "#b98f6a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.04,
+     "width_m": 1.95,
+     "bays_t_m": [
+      4.53,
+      7.55,
+      10.57
+     ]
+    },
+    {
+     "sill_m": 4.34,
+     "height_m": 1.54,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.51,
+     4.53,
+     7.55,
+     10.57
+    ],
+    "doors": [
+     {
+      "t_m": 1.51,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 9.6
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.23,
+     "d_m": 5.82,
+     "top_m": 10.5,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.1 m to 3 Maja, depth 11.6 m, eave about 6.5 m, top 9.6 m, roof hip (parallel ridge). Seen and estimated: a two-storey house faced in beige-brown brick with a shop awning over the ground floor and a low hipped tile roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245150838",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-217424465",
+  "recipe": "town_house",
+  "name": "Gmach, ul. 3 Maja 37",
+  "anchors": {
+   "front": [
+    22.9856338,
+    53.8420031
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 1.0,
+   "colors": {
+    "wall": "#f2f1ee",
+    "side": "#f2f1ee",
+    "trim": "#f2f1ee",
+    "plinth": "#a8a39a",
+    "roof": "#b9452f",
+    "gable": "#f2f1ee",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.95,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.25,
+      11.25,
+      15.75,
+      20.25,
+      24.74,
+      29.24,
+      33.74,
+      38.24
+     ]
+    },
+    {
+     "sill_m": 5.53,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.25,
+     6.75,
+     11.25,
+     15.75,
+     20.25,
+     24.74,
+     29.24,
+     33.74,
+     38.24
+    ],
+    "doors": [
+     {
+      "t_m": 7.29,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 5
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 17.38
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 14.17,
+     "d_m": 10.22,
+     "top_m": 18.28,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 40.5 m to 3 Maja, depth 20.4 m, eave about 8.4 m, top 17.4 m, roof hip (parallel ridge). Seen and estimated: a long white two-storey public building on a stone-walled terrace, with regular windows, an entrance on steps near the left end and a red hipped roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/217424465",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245150841",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 42",
+  "anchors": {
+   "front": [
+    22.9861306,
+    53.8418099
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.73,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e2bfb0",
+    "side": "#e2bfb0",
+    "trim": "#e2bfb0",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#e2bfb0",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.66,
+      4.98,
+      11.61,
+      14.93
+     ]
+    },
+    {
+     "sill_m": 5.44,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.66,
+     4.98,
+     8.29,
+     11.61,
+     14.93
+    ],
+    "doors": [
+     {
+      "t_m": 8.29,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 8.29,
+      "width_m": 3.2,
+      "level_m": 4.39,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.73
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 16.6 m to 3 Maja, depth 11.2 m, eave about 8.7 m, top 8.7 m, roof flat (parallel ridge). Seen and estimated: a pink two-storey house with a balcony over the middle door and a flat roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245150841",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245150839",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 46",
+  "anchors": {
+   "front": [
+    22.9865506,
+    53.8416466
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b9b9b9",
+    "side": "#b9b9b9",
+    "trim": "#6a4a44",
+    "plinth": "#8f8b84",
+    "roof": "#3f3a3c",
+    "gable": "#b9b9b9",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.92
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.92,
+     8.75
+    ],
+    "doors": [
+     {
+      "t_m": 8.75,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 10.57
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.08,
+     "d_m": 5.63,
+     "top_m": 11.47,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.7 m to 3 Maja, depth 11.3 m, eave about 5.6 m, top 10.6 m, roof hip (parallel ridge). Seen and estimated: a small grey house with dark horizontal bands, attic windows under a dark hipped roof and a brick chimney. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245150839",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-217424476",
+  "recipe": "town_house",
+  "name": "Blok, ul. 3 Maja 39",
+  "anchors": {
+   "front": [
+    22.9864373,
+    53.8416906
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.7,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#eed9c4",
+    "side": "#eed9c4",
+    "trim": "#eed9c4",
+    "plinth": "#8f8b84",
+    "roof": "#5a4a44",
+    "gable": "#eed9c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#6a3a30",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.3,
+     "width_m": 1.3,
+     "bays_t_m": [
+      1.7,
+      5.11,
+      8.52,
+      11.93,
+      15.34,
+      18.75,
+      22.16,
+      25.57,
+      28.97,
+      32.38,
+      35.79,
+      39.2,
+      42.61,
+      46.02
+     ]
+    },
+    {
+     "sill_m": 4.1,
+     "height_m": 1.3,
+     "width_m": 1.3,
+     "surround": false
+    },
+    {
+     "sill_m": 6.75,
+     "height_m": 1.3,
+     "width_m": 1.3,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.7,
+     5.11,
+     8.52,
+     11.93,
+     15.34,
+     18.75,
+     22.16,
+     25.57,
+     28.97,
+     32.38,
+     35.79,
+     39.2,
+     42.61,
+     46.02
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 15.44
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 16.7,
+     "d_m": 5.62,
+     "top_m": 16.34,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 47.7 m to 3 Maja, depth 11.2 m, eave about 8.7 m, top 15.4 m, roof hip (parallel ridge). Seen and estimated: a long three-storey block of flats in pale peach plaster with four stacks of small balconies and a low roof with brick chimneys; the entrances are on the yard side. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/217424476",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949359",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 41",
+  "anchors": {
+   "front": [
+    22.9869601,
+    53.8414884
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f0e3b8",
+    "side": "#f0e3b8",
+    "trim": "#f0e3b8",
+    "plinth": "#8f8b84",
+    "roof": "#7a5a48",
+    "gable": "#f0e3b8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.67,
+     "width_m": 1.95,
+     "bays_t_m": [
+      7.57,
+      12.62
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.52,
+     7.57,
+     12.62
+    ],
+    "doors": [
+     {
+      "t_m": 2.52,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 9.08,
+      "width_m": 3.2,
+      "level_m": 2.92,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 11.13
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 5.3,
+     "d_m": 5.04,
+     "top_m": 12.03,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 15.1 m to 3 Maja, depth 10.1 m, eave about 8.3 m, top 11.1 m, roof hip (parallel ridge). Seen and estimated: a cream three-storey house with an office below, dark-railed balconies on the upper floors and a low hipped roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949359",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245163300",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 48",
+  "anchors": {
+   "front": [
+    22.9876465,
+    53.8412328
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.17,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#c9b9a2",
+    "side": "#c9b9a2",
+    "trim": "#c9b9a2",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#c9b9a2",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.66,
+      4.98,
+      8.3
+     ]
+    },
+    {
+     "sill_m": 5.16,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.66,
+     4.98,
+     8.3
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.17
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.0 m to 3 Maja, depth 10.2 m, eave about 8.2 m, top 8.2 m, roof flat (parallel ridge). Seen and estimated: a beige two-storey cube with three windows per floor behind a low fence. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245163300",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245877675",
+  "recipe": "town_house",
+  "name": "Gmach, ul. 3 Maja 43",
+  "anchors": {
+   "front": [
+    22.9873444,
+    53.8413424
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.06,
+   "plinth_m": 1.0,
+   "colors": {
+    "wall": "#f3f2ee",
+    "side": "#f3f2ee",
+    "trim": "#f3f2ee",
+    "plinth": "#b9553f",
+    "roof": "#9a3f33",
+    "gable": "#f3f2ee",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.95,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.01,
+      6.03,
+      10.04,
+      14.06,
+      18.08,
+      22.09,
+      26.11,
+      30.13
+     ]
+    },
+    {
+     "sill_m": 4.36,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.01,
+     6.03,
+     10.04,
+     14.06,
+     18.08,
+     22.09,
+     26.11,
+     30.13,
+     34.14
+    ],
+    "doors": [
+     {
+      "t_m": 34.14,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 5
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 14.91
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 4.52,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#b9553f"
+     },
+     {
+      "t_m": 13.56,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#b9553f"
+     },
+     {
+      "t_m": 22.6,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#b9553f"
+     },
+     {
+      "t_m": 31.63,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#b9553f"
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 12.65,
+     "d_m": 17.21,
+     "top_m": 15.81,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 36.2 m to 3 Maja, depth 34.4 m, eave about 6.1 m, top 14.9 m, roof gable (parallel ridge). Seen and estimated: a long white two-storey public building on a red plinth, with four red gabled dormers at the left and a canopied entrance on steps at the right. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245877675",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-917404126",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 50",
+  "anchors": {
+   "front": [
+    22.9878739,
+    53.8411527
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.65,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#6f6a66",
+    "side": "#6f6a66",
+    "trim": "#5fb04a",
+    "plinth": "#8f8b84",
+    "roof": "#3f3f42",
+    "gable": "#6f6a66",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#5a5653"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.78,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.28
+     ]
+    },
+    {
+     "sill_m": 4.08,
+     "height_m": 1.28,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.71,
+     "height_m": 1.28,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.28,
+     6.84
+    ],
+    "doors": [
+     {
+      "t_m": 6.84,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 0.46,
+      "t1_m": 8.67,
+      "eave_m": 8.65,
+      "peak_m": 12.34,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 9.15,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 12.28
+     }
+    ]
+   },
+   "ground_m": 2.93,
+   "chimneys": [
+    {
+     "t_m": 3.19,
+     "d_m": 8.72,
+     "top_m": 13.18,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.1 m to 3 Maja, depth 17.4 m, eave about 8.6 m, top 12.3 m, roof gable (parallel ridge). Seen and estimated: a narrow dark grey three-storey house with a green shop fascia and a glazed gable. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/917404126",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245877674",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 45",
+  "anchors": {
+   "front": [
+    22.9876608,
+    53.8412278
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.65,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b9a384",
+    "side": "#b9a384",
+    "trim": "#b9a384",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#b9a384",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.31
+     ]
+    },
+    {
+     "sill_m": 4.9,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.31,
+     6.94
+    ],
+    "doors": [
+     {
+      "t_m": 6.94,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 6.94,
+      "width_m": 3.2,
+      "level_m": 3.85,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 7.65
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.3 m to 3 Maja, depth 12.8 m, eave about 7.7 m, top 7.7 m, roof flat (parallel ridge). Seen and estimated: a beige-brown two-storey cube with a balcony over a door on brick steps. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245877674",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245877676",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 47",
+  "anchors": {
+   "front": [
+    22.9878645,
+    53.841156
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.76,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9b09a",
+    "side": "#d9b09a",
+    "trim": "#d9b09a",
+    "plinth": "#8f8b84",
+    "roof": "#5a4a44",
+    "gable": "#d9b09a",
+    "glass": "#5c676c",
+    "door": "#7a3f2c",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.65,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.44,
+      4.31,
+      10.05
+     ]
+    },
+    {
+     "sill_m": 4.45,
+     "height_m": 1.65,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.44,
+     4.31,
+     7.18,
+     10.05
+    ],
+    "doors": [
+     {
+      "t_m": 7.18,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 6.89,
+      "width_m": 3.2,
+      "level_m": 3.4,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.01
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.02,
+     "d_m": 5.93,
+     "top_m": 11.91,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.5 m to 3 Maja, depth 11.9 m, eave about 6.8 m, top 11.0 m, roof gable (parallel ridge). Seen and estimated: a pink-beige two-storey house with a brown middle door, a small red-railed balcony and a low roof with two chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245877676",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245877218",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 49",
+  "anchors": {
+   "front": [
+    22.9880613,
+    53.8410866
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b5523c",
+    "side": "#b5523c",
+    "trim": "#f0ece4",
+    "plinth": "#8f8b84",
+    "roof": "#3f3d40",
+    "gable": "#b5523c",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f4f2ec",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      5.36,
+      8.93,
+      12.5
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.79,
+     5.36,
+     8.93,
+     12.5
+    ],
+    "doors": [
+     {
+      "t_m": 1.79,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 4.28,
+      "t1_m": 10.71,
+      "eave_m": 5.6,
+      "peak_m": 8.49,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 6.1,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.36
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 5.0,
+     "d_m": 15.19,
+     "top_m": 11.26,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.3 m to 3 Maja, depth 30.4 m, eave about 5.6 m, top 10.4 m, roof gable (parallel ridge). Seen and estimated: a red brick two-storey house with white window frames, a gabled bay with a bay window and an arched gateway at the left. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245877218",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245877217",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 51",
+  "anchors": {
+   "front": [
+    22.9882493,
+    53.8410204
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.94,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f2f0ea",
+    "side": "#f2f0ea",
+    "trim": "#7a4a38",
+    "plinth": "#8f8b84",
+    "roof": "#5a4a44",
+    "gable": "#f2f0ea",
+    "glass": "#5c676c",
+    "door": "#7a4a38",
+    "frame": "#7a4a38",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.25,
+     "width_m": 1.15,
+     "bays_t_m": [
+      4.66,
+      7.77,
+      10.88
+     ]
+    },
+    {
+     "sill_m": 4.05,
+     "height_m": 1.25,
+     "width_m": 1.15,
+     "surround": true
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.55,
+     4.66,
+     7.77,
+     10.88
+    ],
+    "doors": [
+     {
+      "t_m": 1.87,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 1.87,
+      "width_m": 3.2,
+      "level_m": 3.0,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 11.18
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.35,
+     "d_m": 6.06,
+     "top_m": 12.08,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.4 m to 3 Maja, depth 12.1 m, eave about 5.9 m, top 11.2 m, roof hip (parallel ridge). Seen and estimated: a white two-storey house with brown window frames and cornice, an iron balcony in the middle and canopied doors at both ends. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245877217",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245877216",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 53",
+  "anchors": {
+   "front": [
+    22.988446,
+    53.8409511
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f3f2ee",
+    "side": "#f3f2ee",
+    "trim": "#9ac08a",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#f3f2ee",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.6,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.53,
+      4.59,
+      10.71
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.53,
+     4.59,
+     7.65,
+     10.71
+    ],
+    "doors": [
+     {
+      "t_m": 7.65,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 4.9,
+      "width_m": 3.2,
+      "level_m": 2.83,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 7.72
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.28,
+     "d_m": 7.84,
+     "top_m": 8.62,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.2 m to 3 Maja, depth 15.7 m, eave about 5.6 m, top 7.7 m, roof gable (perpendicular ridge). Seen and estimated: a white two-storey house with its gable to the street, a balcony on the first floor and shops below. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245877216",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245877212",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 55",
+  "anchors": {
+   "front": [
+    22.9886452,
+    53.8408808
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 1.2,
+   "colors": {
+    "wall": "#f2f1ed",
+    "side": "#f2f1ed",
+    "trim": "#f2f1ed",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#f2f1ed",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#a8503a"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.65,
+     "height_m": 1.6,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.38
+     ]
+    },
+    {
+     "sill_m": 4.43,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.72,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.38,
+     7.15
+    ],
+    "doors": [
+     {
+      "t_m": 7.15,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 5
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 2.38,
+      "t1_m": 7.15,
+      "eave_m": 8.3,
+      "peak_m": 10.45,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 8.8,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.82
+     }
+    ]
+   },
+   "ground_m": 3.28,
+   "chimneys": [
+    {
+     "t_m": 3.34,
+     "d_m": 7.04,
+     "top_m": 10.72,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.5 m to 3 Maja, depth 14.1 m, eave about 8.3 m, top 9.8 m, roof gable (parallel ridge). Seen and estimated: a tall narrow white house on a brick base with wide windows, an entrance on a double stair and a gabled attic bay. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245877212",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245877215",
+  "recipe": "town_house",
+  "name": "Kamienica, ul. 3 Maja 57",
+  "anchors": {
+   "front": [
+    22.9889784,
+    53.8407634
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#c9b99a",
+    "side": "#c9b99a",
+    "trim": "#b9a888",
+    "plinth": "#8f8b84",
+    "roof": "#6f7173",
+    "gable": "#c9b99a",
+    "glass": "#5c676c",
+    "door": "#8a4a2c",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": true
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.35,
+      4.06,
+      6.77,
+      9.47,
+      12.18,
+      14.89,
+      17.6,
+      20.3,
+      23.01,
+      25.72,
+      28.42
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": true
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.35,
+     4.06,
+     6.77,
+     9.47,
+     12.18,
+     14.89,
+     17.6,
+     20.3,
+     23.01,
+     25.72,
+     28.42
+    ],
+    "doors": [
+     {
+      "t_m": 13.4,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 21.44,
+      "width_m": 3.2,
+      "level_m": 4.23,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 13.27
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 1.49,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e6dc"
+     },
+     {
+      "t_m": 4.47,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e6dc"
+     },
+     {
+      "t_m": 7.44,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e6dc"
+     },
+     {
+      "t_m": 10.42,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e6dc"
+     },
+     {
+      "t_m": 13.4,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e6dc"
+     },
+     {
+      "t_m": 16.38,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e6dc"
+     },
+     {
+      "t_m": 19.36,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e6dc"
+     },
+     {
+      "t_m": 22.33,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e6dc"
+     },
+     {
+      "t_m": 25.31,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e6dc"
+     },
+     {
+      "t_m": 28.29,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e9e6dc"
+     }
+    ]
+   },
+   "string_courses_m": [
+    4.17
+   ],
+   "chimneys": [
+    {
+     "t_m": 10.42,
+     "d_m": 8.26,
+     "top_m": 14.17,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 29.8 m to 3 Maja, depth 16.5 m, eave about 8.4 m, top 13.3 m, roof gable (parallel ridge). Seen and estimated: a long two-storey house of pale brick with eleven window bays, an arched brown gateway, a small iron balcony and a mansard-like grey roof carrying a row of ten white dormers. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245877215",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245163301",
+  "recipe": "town_house",
+  "name": "Biurowiec, ul. 3 Maja 54A",
+  "anchors": {
+   "front": [
+    22.9889943,
+    53.8407578
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 9.54,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b9b4a4",
+    "side": "#b9b4a4",
+    "trim": "#8f8f94",
+    "plinth": "#8f8b84",
+    "roof": "#5a5c60",
+    "gable": "#b9b4a4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.08,
+     "width_m": 1.47,
+     "bays_t_m": [
+      0.99,
+      2.96,
+      4.94,
+      8.88,
+      10.86
+     ]
+    },
+    {
+     "sill_m": 4.38,
+     "height_m": 1.58,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 7.31,
+     "height_m": 1.58,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     0.99,
+     2.96,
+     4.94,
+     6.91,
+     8.88,
+     10.86
+    ],
+    "doors": [
+     {
+      "t_m": 6.91,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 6.51,
+      "t1_m": 10.66,
+      "eave_m": 9.54,
+      "peak_m": 11.4,
+      "kind": "gable"
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 12.46
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.15,
+     "d_m": 4.2,
+     "top_m": 13.36,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.8 m to 3 Maja, depth 8.4 m, eave about 9.5 m, top 12.5 m, roof gable (parallel ridge). Seen and estimated: a modern three-storey office set back behind a car park, in beige and grey with a glazed gabled bay. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245163301",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245163298",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 58",
+  "anchors": {
+   "front": [
+    22.9894192,
+    53.840608
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.14,
+   "plinth_m": 0.3,
+   "colors": {
+    "wall": "#7a4a34",
+    "side": "#7a4a34",
+    "trim": "#e9e2cf",
+    "plinth": "#8f8b84",
+    "roof": "#55565a",
+    "gable": "#7a4a34",
+    "glass": "#5c676c",
+    "door": "#5a3324",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.25,
+     "height_m": 1.24,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.86,
+      5.59,
+      9.31,
+      13.03,
+      16.76
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.86,
+     5.59,
+     9.31,
+     13.03,
+     16.76
+    ],
+    "doors": [
+     {
+      "t_m": 10.24,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.95
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 9.31,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "shed",
+      "color": "#7a4a34"
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 6.52,
+     "d_m": 7.49,
+     "top_m": 8.85,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 18.6 m to 3 Maja, depth 15.0 m, eave about 3.1 m, top 7.9 m, roof gable (parallel ridge). Seen and estimated: an old timber house of dark brown boards right on the pavement, with white window frames, shutters, a panelled door and a low grey sheet roof with brick chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245163298",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245877214",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 61",
+  "anchors": {
+   "front": [
+    22.9895808,
+    53.8405511
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f3f2ee",
+    "side": "#f3f2ee",
+    "trim": "#f3f2ee",
+    "plinth": "#8f8b84",
+    "roof": "#a3352c",
+    "gable": "#f3f2ee",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.6,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.89,
+      9.47
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.89,
+     5.68,
+     9.47
+    ],
+    "doors": [
+     {
+      "t_m": 5.68,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 6.82,
+      "width_m": 3.2,
+      "level_m": 2.83,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 0.57,
+      "t1_m": 5.11,
+      "eave_m": 5.6,
+      "peak_m": 7.65,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 6.1,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.08
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.98,
+     "d_m": 8.66,
+     "top_m": 10.98,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.4 m to 3 Maja, depth 17.3 m, eave about 5.6 m, top 10.1 m, roof gable (parallel ridge). Seen and estimated: a white two-storey house with a shop, a glazed bay with a balcony and a red tile roof with a gabled front bay. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245877214",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-217424448",
+  "recipe": "town_house",
+  "name": "Gmach, ul. 3 Maja 60",
+  "anchors": {
+   "front": [
+    22.9900911,
+    53.8403612
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.15,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a8483a",
+    "side": "#a8483a",
+    "trim": "#e9e6dc",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6d",
+    "gable": "#a8483a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.5,
+     "bays_t_m": [
+      1.83,
+      5.5,
+      9.17,
+      12.84,
+      20.18,
+      23.85,
+      27.52
+     ]
+    },
+    {
+     "sill_m": 5.15,
+     "height_m": 1.75,
+     "width_m": 1.5,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.83,
+     5.5,
+     9.17,
+     12.84,
+     16.51,
+     20.18,
+     23.85,
+     27.52
+    ],
+    "doors": [
+     {
+      "t_m": 16.51,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "perpendicular",
+      "ridge_m": 8.15
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 29.4 m to 3 Maja, depth 13.7 m, eave about 8.2 m, top 8.2 m, roof flat (perpendicular ridge). Seen and estimated: a red brick two-storey public building set back behind lime trees, with bands of windows and a flat roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/217424448",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245877213",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 63",
+  "anchors": {
+   "front": [
+    22.9898254,
+    53.8404687
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f3f2ee",
+    "side": "#f3f2ee",
+    "trim": "#f3f2ee",
+    "plinth": "#8f8b84",
+    "roof": "#a3352c",
+    "gable": "#f3f2ee",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.6,
+     "width_m": 1.95,
+     "bays_t_m": [
+      5.28,
+      8.8,
+      12.32
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.76,
+     5.28,
+     8.8,
+     12.32
+    ],
+    "doors": [
+     {
+      "t_m": 1.76,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 5.63,
+      "width_m": 3.2,
+      "level_m": 2.83,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 11.33
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.93,
+     "d_m": 16.82,
+     "top_m": 12.23,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.1 m to 3 Maja, depth 33.6 m, eave about 5.6 m, top 11.3 m, roof gable (perpendicular ridge). Seen and estimated: a white two-storey house with a shop and a red tile roof, next to a garden of old trees. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245877213",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
  }
 ]
