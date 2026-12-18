@@ -141,3 +141,17 @@ Otwarte:
 - Fontanna na Rynku: znaleźć zdjęcie. Ścieżka wchodzi na cokół kolumny. Nawierzchnia placu (mozaiki) niezrobiona.
 - Cmentarze: żydowski (1314692349) i żołnierzy radzieckich (1314900512) bez nagrobków; nagrobki stoją też na alejkach.
 - Iglica cerkwi: prawdziwa jest wklęsła; schody boczne Miłosierdzia Bożego do wygładzenia.
+
+## 2026-12-18 (wieczór)
+Zrobione:
+- Kolory dachów z ortofotomapy GUGiK (tools/roof_colors.py, w grow.sh po typologii): 4695 dachów, szaro-niebieskie odczyty sprowadzone do szarości.
+- Atol i stróżówka od nowa (Codex/Astra, wg zdjęcia z drona); wejście stróżówki przeniesione na przeciwną długą ścianę po uwadze właściciela — strona do potwierdzenia.
+- Z własnych zdjęć właściciela i zrzutów Street View (lokalnie w references/moje, bez współrzędnych): 3 Maja 20, Wojska Polskiego 29, 29A, 39, Skorupki 9 (Weritas), Rynek 1, Mostowa 12A, Mostowa 12B (niebieski dom ze Słodziakiem).
+Lekcje:
+- W zrzutach `cam` heading to kierunek patrzenia kamery (fasada na NW → heading ok. 140); po każdym buildzie trzeba zrestartować serve.sh.
+- Zdjęcia z komunikatora nie mają GPS: dopasowanie po szyldach i numerach.
+Otwarte:
+- 3 Maja 12 (Halickiego) przerabia Codex/Astra wg dwóch zrzutów — sprawdzić i wypchnąć.
+- Niedopasowane zdjęcia: Greek Zorbas (adres niepewny, Kościelna 4?), Prestige House, Chreptowicza 11, dom nr 16, nr 18A, nr 5/5A, fryzjer Marek, nowe domy — zapytać o adresy.
+- Rynek 1: ścięty narożnik bez własnych okien; 3 Maja 20: obejrzeć front od ulicy; WP 29A: okna wieżyczki i podcień to płaskie panele; Mostowa 12A: szczyt mało schodkowy.
+- Bazylika: porównać bok z u10.jpg; kościół Miłosierdzia: iglica wg u12.jpg; kolumna Zygmunta wg u03.jpg.

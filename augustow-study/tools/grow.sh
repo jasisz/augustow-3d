@@ -12,5 +12,6 @@ a=json.load(open('area.json')); a['terrain_file']='terrain.json'; a['building_ov
 json.dump(a,open('area.json','w'),ensure_ascii=False,indent=1)"
 ../Tyaicoon/.venv/bin/python -I tools/slender.py . ../Tyaicoon/generated/augustow-rynek/scene.json
 ../Tyaicoon/.venv/bin/python -I tools/typology.py . ../Tyaicoon/generated/augustow-rynek/scene.json
+../Tyaicoon/.venv/bin/python -I tools/roof_colors.py . ../Tyaicoon/generated/augustow-rynek/scene.json
 cd ../Tyaicoon && ./city build ../augustow-study/area.json --tiles 2>&1 | tail -3
 date +%H:%M:%S

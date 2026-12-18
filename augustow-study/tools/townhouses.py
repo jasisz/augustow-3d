@@ -592,41 +592,378 @@ E.append(entry(229427625, "Kościół pw. Miłosierdzia Bożego, ul. Waryńskieg
      photo("Augustów, kościół pw. Miłosierdzia Bożego 2.JPG", "Platanacero", "Public domain", "2009-10-04"),
      photo("Augustów, kościół pw. Miłosierdzia Bożego 3.JPG", "Platanacero", "Public domain", "2009-10-04")]))
 
-# "Atol" (2003): the pavilion on the market square, former tourist information. One low-resolution aerial photograph
-# on the city's website was the only view: it is a local reference and is not redistributed.
-E.append(entry(244913029, "Atol, Rynek Zygmunta Augusta", [22.9797238, 53.8438454], dict(
-    eave_m=3.6, plinth_m=0.3,
-    colors=dict(wall="#e6e2d8", side="#e6e2d8", trim="#f1efe9", plinth="#8d8983", roof="#8f8f8c", glass="#3f78a8", door="#2f4a63", frame="#d9dde0"),
-    cornice=dict(height_m=0.25),
-    storeys=[dict(sill_m=0.9, height_m=1.9, width_m=1.4, surround=False)],
-    front=dict(bays_t_m=[3.8, 9.5, 11.8]),
-    blocks=[dict(rect_m=[1.6, 13.4, 0.2, 11.6], from_m=0.0, to_m=7.1, color="#e6e2d8", top="#8f8f8c"),
-            dict(rect_m=[1.3, 6.4, 0.1, 4.6], from_m=0.0, to_m=9.0, color="#e6e2d8", top="#9a4a3a"),
-            dict(rect_m=[13.4, 13.5, 0.4, 6.4], from_m=3.7, to_m=6.8, color="#3f78a8", top="#3f78a8"),
-            dict(rect_m=[6.6, 13.2, 0.1, 0.2], from_m=0.9, to_m=6.6, color="#3f78a8", top="#3f78a8"),
-            dict(rect_m=[8.2, 10.6, 5.0, 7.4], from_m=7.1, to_m=7.25, color="#4f93c4", top="#4f93c4"),
-            dict(rect_m=[1.6, 13.4, 0.2, 0.35], from_m=7.1, to_m=8.0, color="#e6e2d8", top="#e6e2d8"),
-            dict(rect_m=[1.6, 13.4, 11.45, 11.6], from_m=7.1, to_m=8.0, color="#e6e2d8", top="#e6e2d8"),
-            dict(rect_m=[18.07, 18.67, 0.28, 0.88], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[18.01, 18.61, 0.84, 1.44], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[17.95, 18.55, 1.40, 2.00], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[17.89, 18.49, 1.96, 2.56], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[17.83, 18.43, 2.52, 3.12], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[17.67, 18.27, 3.07, 3.67], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[17.40, 18.00, 3.60, 4.20], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[17.13, 17.73, 4.13, 4.73], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[16.82, 17.42, 4.60, 5.20], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[16.45, 17.05, 5.00, 5.60], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[16.08, 16.68, 5.40, 6.00], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[15.68, 16.28, 5.73, 6.33], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[15.25, 15.85, 6.00, 6.60], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[14.82, 15.42, 6.27, 6.87], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[14.27, 14.88, 6.48, 7.08], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
-            dict(rect_m=[13.62, 14.23, 6.62, 7.22], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c")],
-    roof=dict(color="#8f8f8c", parts=[dict(kind="flat"),
-        dict(rect_m=[1.3, 6.4, 0.1, 4.6], kind="gable", ridge="perpendicular", eave_m=9.0, ridge_m=10.9, color="#9a4a3a")])),
-    "18.4 x 16.3 m; the main block about 7.1 m, a corner turret about 10.9 m, low wings about 3.6 m.",
-    "pale rendered terraced block with flat roofs, a small gabled turret with a red roof, blue glazing on the curved low wing and the upper floor, and a small pool on the roof terrace; which side each feature faces is inferred from the roof heights, and all openings are estimates.",
+# Atol. The drone looks along +t (NE), with +d (NW) to its left. The nearer road is on the SE side.
+# The three local references show the same elevation. Keep both models' source lists to the survey and OSM.
+def _atol():
+    from math import cos, pi, sin, sqrt
+
+    blocks = []
+    plaster, coping, paving, joint = "#f3f1e9", "#a3afb4", "#dccfbd", "#b3a998"
+    steel, silver, dark = "#51606b", "#afbec4", "#263942"
+    blue, edge, bar = "#19517b", "#509aca", "#6798b6"
+    smoke, mirror, rail = "#52646c", "#8d9da2", "#98afb8"
+
+    def box(t0, t1, d0, d1, low, high, color, top=None):
+        blocks.append(dict(rect_m=[round(x, 3) for x in (t0, t1, d0, d1)], from_m=round(low, 3),
+                           to_m=round(high, 3), color=color, top=top or color))
+
+    def roundel(t, d, radius, low, high, color, shape="column"):
+        box(t - radius, t + radius, d - radius, d + radius, low, high, color)
+        blocks[-1]["shape"] = shape
+
+    # Face strips on both axes. Swap t and d on the two end elevations.
+    def strip(along_t, a, b, line, thickness, low, high, color):
+        span = (line - thickness / 2, line + thickness / 2)
+        rect = (a, b, *span) if along_t else (*span, a, b)
+        box(*rect, low, high, color)
+
+    def glazing(along_t, a, b, line, low, high, count, panes, frame, levels, sign):
+        for i in range(count):
+            x = a + (b - a) * i / count
+            strip(along_t, x, x + (b - a) / count, line, 0.11, low, high, panes[i % len(panes)])
+        for i in range(count + 1):
+            x = a + (b - a) * i / count
+            strip(along_t, x - 0.034, x + 0.034, line + sign * 0.06, 0.12, low, high, frame)
+        for y in levels:
+            strip(along_t, a, b, line + sign * 0.11, 0.054, y - 0.031, y + 0.031, frame)
+
+    def balustrade(along_t, a, b, line, level, count):
+        # The renderer uses opaque colours. Leave light between the tinted infill, deck and handrail.
+        for i in range(count + 1):
+            x = a + (b - a) * i / count
+            strip(along_t, x - 0.028, x + 0.028, line, 0.078, level, level + 1.05, steel)
+            if i < count:
+                strip(along_t, x + 0.045, x + (b - a) / count - 0.045, line, 0.04, level + 0.2, level + 0.87, rail)
+        strip(along_t, a, b, line, 0.09, level + 1.02, level + 1.08, silver)
+
+    # The SW glass screen bows out from the recessed entrance. Its bottom edge sweeps up at the SE
+    # tip and breaks around a round opening. Keep that opening clear down to the entrance walk.
+    def crown(d):
+        return 10.9 - 0.075 * d ** 2 - 0.004 * d ** 3
+
+    def bow(d):
+        return 1.04 - 0.065 * d - 0.009 * d ** 2
+
+    def sill(d):
+        return 1.03 + 2.67 * max(0, 1 - d / 4.65) ** 2
+
+    def portal(d):
+        return sqrt(max(0, 1.61 ** 2 - (d - 3.46) ** 2))
+
+    # Slice the curved edge more finely than the seven glass bays. Behind it the roof falls away
+    # along t as well as across d, down to the curved rail separating it from the walking surface.
+    blues = ("#1e537c", "#184975", "#255e85", "#1a5079", "#235780", "#19446b", "#20537b")
+    for i in range(70):
+        a, b = 0.04 + i * 0.102, 0.04 + (i + 1) * 0.102
+        d = (a + b) / 2
+        t, h, r = bow(d), crown(d), portal(d)
+        base = sill(d)
+        if not 1.84 < d < 3.55:
+            box(t + 0.035, 2.45, a, b, -0.4, base, plaster)
+        low = 3.54 + r if r else base
+        box(t, 1.24, a, b, low, h - 0.1, blues[i // 10])
+        box(t - 0.026, 1.24, a, b, h - 0.11, h, edge)
+        if r:
+            box(t - 0.06, t + 0.26, a, b, low - 0.045, low + 0.04, silver)
+            if d >= 3.55:
+                box(t, t + 0.25, a, b, base, 3.54 - r, blue)
+                box(t - 0.06, t + 0.26, a, b, 3.5 - r, 3.59 - r, silver)
+        box(1.23, 2.48, a, b, low, min(h - 0.09, 7.04), blue)
+        if r and d >= 3.55:
+            box(t + 0.24, 2.44, a, b, base, 3.54 - r, blue)
+    for i in range(8):
+        d = 0.04 + 1.02 * i
+        t = bow(d)
+        r = portal(d)
+        box(t - 0.066, t + 0.195, d - 0.029, d + 0.029, 3.54 + r if r else sill(d), crown(d), bar)
+        if r and d > 3.55:
+            box(t - 0.066, t + 0.15, d - 0.029, d + 0.029, sill(d), 3.54 - r, bar)
+    for y in (1.72, 2.76, 3.8, 4.84, 5.88, 6.92, 7.96, 9.0, 10.04):
+        for i in range(14):
+            a, b = 0.04 + i * 0.51, 0.04 + (i + 1) * 0.51
+            if y > crown(a):
+                break
+            if y > crown(b):
+                b = a + 0.51 * (crown(a) - y) / (crown(a) - crown(b))
+            d = (a + b) / 2
+            r = portal(d)
+            if y < sill(d) or (r and y < 3.54 + r and (d < 3.55 or y > 3.54 - r)):
+                continue
+            box(bow(b) - 0.045, bow(a) + 0.04, a, b, y - 0.029, y + 0.029, bar)
+
+    glazing(False, 1.84, 5.14, 2.27, 0.08, 5.14, 4, (dark, dark, smoke, smoke), silver, (2.43, 3.57), -1)
+    for d in (2.58, 2.73):
+        box(2.07, 2.17, d - 0.022, d + 0.022, 0.93, 1.52, silver)
+    box(1.29, 2.48, 1.85, 5.04, 2.93, 3.1, plaster, steel)
+    roundel(1.66, 3.44, 1.14, 2.92, 3.1, plaster)
+    roundel(1.66, 3.44, 1.09, 3.1, 3.13, smoke)
+    for d in (1.8, 3.61):
+        box(0.16, 2.32, d - 0.07, d + 0.07, -0.12, 0.86, plaster, coping)
+    box(0.1, 2.32, 1.87, 3.54, 0.075, 0.13, joint)
+    box(1.03, 2.43, -0.13, 0.12, -0.36, 0.67, plaster)
+    box(2.42, 8.43, -0.13, 0.12, -0.36, 0.67, coping)
+
+    # SE return and the compound slope. Sample the glass roof in shallow courses between its
+    # measured sections, tapering the final course into the upper terrace.
+    profiles = [(1.24, 10.9, 0.098), (3, 10.45, 0.078), (5, 9.32, 0.05), (7, 8.15, 0.022), (8.5, 7.48, 0.014)]
+
+    def section(t):
+        for (u, h0, k0), (v, h1, k1) in zip(profiles, profiles[1:]):
+            if t <= v:
+                f = max(0, (t - u) / (v - u))
+                return h0 + f * (h1 - h0), k0 + f * (k1 - k0)
+
+    for i in range(37):
+        a, b = 1.04 + i * 0.2, 1.24 + i * 0.2
+        t = (a + b) / 2
+        h, k = section(t)
+        box(a, b, -0.14, 0.12, 0.65, h - 0.075, blues[i // 6])
+        box(a, b, -0.16, 0.16, h - 0.085, h, edge)
+        if i == 0:
+            continue
+        for j in range(23):
+            d = 0.12 + j * 0.28
+            z = h - k * (d + 0.14) ** 2
+            if z < 7.08 or d > 6.95 - 0.092 * (t - 1.2) ** 2:
+                break
+            tint = "#357aa0" if (i // 5 + j // 4) % 2 else "#4089ae"
+            box(a, b, d, d + 0.28, 7.01, z - 0.035, tint)
+    for i in range(8):
+        t = 1.04 + i * 1.05
+        box(t - 0.032, t + 0.032, -0.21, -0.07, 0.6, section(t)[0] - 0.06, bar)
+    for i in range(10):
+        y = 0.68 + i * 1.04
+        end = 8.42
+        for (u, h0, _), (v, h1, _) in zip(profiles, profiles[1:]):
+            if h0 >= y >= h1:
+                end = u + (v - u) * (h0 - y) / (h0 - h1)
+        box(1.04, end, -0.205, -0.09, y - 0.03, y + 0.03, bar)
+
+    # A grey curtain wall continues to the park. The rising white skirt and occasional red
+    # opening lights run across the change of level beneath the outdoor stair.
+    panes = (mirror, smoke, "#748993", "#607886")
+    glazing(False, 7.16, 11.55, 1.43, 0.39, 3.52, 4, panes, steel, (1.4, 2.45, 3.5), -1)
+    glazing(False, 8.31, 11.55, 2.49, 3.52, 6.96, 3, panes, steel, (4.55, 5.6, 6.65), -1)
+    glazing(False, 11.55, 16.25, 1.47, 0.39, 3.55, 5, panes, steel, (1.4, 2.45, 3.5), -1)
+    for i in range(46):
+        d = 7.14 + i * 0.2
+        h = 0.54 + 0.023 * (d - 7.14) ** 2
+        box(1.285, 1.63, d, d + 0.2, -0.27, h, plaster, coping)
+    for d, y in ((7.73, 1.93), (10.84, 1.93), (7.73, 4.03)):
+        box(1.21, 1.32, d - 0.49, d + 0.49, y - 0.49, y + 0.49, "#9d3e51")
+        box(1.19, 1.23, d - 0.406, d + 0.406, y - 0.41, y + 0.41, mirror)
+    for d, h in ((7.22, 5.86), (8.3, 5.9), (9.38, 5.32), (10.46, 4.65), (11.54, 4.11)):
+        box(1.31, 1.42, d - 0.03, d + 0.03, 3.48, h, steel)
+    box(1.3, 1.39, 7.19, 10.36, 4.53, 4.59, steel)
+    box(1.3, 1.39, 7.19, 8.86, 5.58, 5.64, steel)
+    glazing(True, 1.5, 6.62, 16.25, 0.59, 3.51, 5, panes, steel, (1.41, 2.45, 3.46), 1)
+    glazing(False, 12.98, 16.19, 6.75, 0.55, 3.49, 3, panes, steel, (1.41, 2.45, 3.44), 1)
+    glazing(True, 2.55, 7.76, 11.58, 3.53, 6.92, 5, panes, steel, (4.72, 5.76), 1)
+    for t in (2.65, 3.68, 4.71, 5.74):
+        box(t, t + 0.019, 11.65, 16.18, 3.51, 3.532, joint)
+    for d in (12.52, 13.42, 14.32, 15.22):
+        box(1.61, 6.56, d, d + 0.019, 3.51, 3.533, joint)
+    balustrade(True, 1.56, 6.55, 16.13, 3.52, 5)
+    balustrade(False, 13.42, 16.13, 1.58, 3.52, 3)
+    balustrade(False, 13.06, 16.13, 6.57, 3.52, 3)
+    balustrade(True, 6.58, 7.59, 13.07, 3.52, 1)
+    balustrade(False, 11.51, 13.07, 7.59, 3.52, 2)
+
+    # Rise from the park terrace, cross the SW glass and turn NE onto the upper deck.
+    # The two landings and return flight are inferred where the glass hides the treads.
+    def stair(d0, d1, count, start, end):
+        for i in range(count):
+            a = d1 - (i + 1) * (d1 - d0) / count
+            b = d1 - i * (d1 - d0) / count
+            y = start + (end - start) * (i + 1) / count
+            if a < 11.6:
+                box(1.37, 2.53, a, b, 3.51, y - 0.3, panes[i // 3])
+            box(1.24, 2.56, a, b, y - 0.31, y, coping, paving)
+            box(1.25, 1.31, a, b, y + 0.12, y + 0.94, rail)
+            box(1.22, 1.34, a, b, y + 0.94, y + 1.02, silver)
+            if i % 3 == 0:
+                box(1.23, 1.32, b - 0.07, b, y, y + 1, steel)
+
+    stair(11.98, 13.42, 5, 3.52, 4.39)
+    box(1.37, 2.53, 11.55, 11.98, 3.51, 4.1, smoke)
+    box(1.24, 2.56, 11.55, 11.98, 4.08, 4.39, steel, paving)
+    balustrade(False, 11.55, 11.98, 1.28, 4.39, 1)
+    stair(8.31, 11.55, 11, 4.39, 6.23)
+    box(1.37, 2.53, 7.16, 8.31, 3.51, 5.97, mirror)
+    box(1.24, 2.56, 7.16, 8.31, 5.96, 6.23, steel, paving)
+    balustrade(False, 7.19, 8.31, 1.28, 6.23, 1)
+    for i in range(5):
+        t, y = 2.55 + i * 0.3, 6.23 + (i + 1) * 0.162
+        box(t, t + 0.3, 7.2, 8.31, 6.12, y, coping, paving)
+        box(t, t + 0.3, 8.23, 8.29, y, y + 0.93, rail, silver)
+
+    # The low NE landing wraps the rounded end of the footprint. Its higher corner returns
+    # in the scan are confined to the perimeter, leaving the middle of the deck open.
+    glazing(True, 8.41, 12.2, 0.24, 0.38, 6.98, 4, panes, steel, (1.44, 2.48, 3.52, 4.56, 5.6, 6.64), -1)
+    glazing(True, 12.2, 18.21, 0.29, 0.38, 3.67, 6, panes, steel, (1.44, 2.48, 3.52), -1)
+    glazing(False, 0.34, 4.18, 12.24, 3.68, 6.98, 4, panes, silver, (6.14,), 1)
+    balustrade(True, 12.28, 17.93, 0.44, 3.68, 5)
+    balustrade(False, 0.49, 3.15, 17.98, 3.68, 3)
+    # Follow the angled walls with mullions on their mapped edges. The NW and NE returns
+    # are hidden in the photograph, so continue the visible module around the garden.
+    for t0, d0, t1, d1, count, h in (
+        (18.34, 0.32, 18.05, 3.11, 3, 3.68), (18.05, 3.11, 17.28, 4.71, 2, 3.68),
+        (17.28, 4.71, 16.12, 5.93, 2, 3.68), (16.12, 5.93, 14.85, 6.72, 2, 3.68),
+        (14.38, 8.65, 13.7, 11.51, 3, 7.04), (12.78, 12.07, 7.81, 11.31, 5, 7.04)):
+        for i in range(count + 1):
+            t, d = t0 + (t1 - t0) * i / count, d0 + (d1 - d0) * i / count
+            box(t - 0.063, t + 0.063, d - 0.063, d + 0.063, 0.29, h, silver)
+    glazing(False, 4.15, 8.65, 14.47, 0.44, 6.9, 4, panes, steel, (2.47, 3.51, 5.6), 1)
+    glazing(True, 12.21, 14.4, 4.1, 3.68, 6.99, 2, panes, steel, (4.71, 5.77), -1)
+    for i in range(21):
+        a = 0.16 + i * 0.061
+        t, d = 13.3 + 4.58 * cos(a), 2.34 + 4.23 * sin(a)
+        box(t - 0.17, t + 0.17, d - 0.15, d + 0.15, 3.64, 4.62, rail, silver)
+        if i % 4 == 0:
+            roundel(t, d, 0.045, 3.66, 4.69, steel)
+    for t in (16.88, 17.94):
+        roundel(t, 0.58, 0.1, 3.66, 7.12, steel)
+    box(16.76, 18.1, 0.48, 0.68, 6.97, 7.16, silver)
+    for t in (13.22, 14.27, 15.32, 16.37, 17.42):
+        box(t, t + 0.019, 0.47, 3.96, 3.67, 3.692, joint)
+    for d in (1.43, 2.4, 3.37):
+        box(12.29, 17.8, d, d + 0.019, 3.67, 3.693, joint)
+
+    # Paving, outer rails and the terrace edge that follows the back of the sail.
+    for i in range(13):
+        t = 2.6 + i * 0.76
+        box(t, t + 0.022, 8.32 if t < 4.1 else 0.45, 11.29, 7.038, 7.058, joint)
+    for i in range(14):
+        d = 0.75 + i * 0.76
+        box(4.1 if d < 8.32 else 2.57, 12.16, d, d + 0.022, 7.038, 7.059, joint)
+    balustrade(True, 8.24, 12.09, 0.52, 7.04, 4)
+    balustrade(False, 0.52, 4.26, 12.09, 7.04, 4)
+    balustrade(True, 2.59, 6.52, 11.29, 7.04, 4)
+    balustrade(False, 8.35, 11.29, 2.59, 7.04, 3)
+    for i in range(36):
+        a = i * pi / 70
+        t, d = 3.09 + 5.55 * sin(a), 0.43 + 6.41 * cos(a)
+        box(t - 0.145, t + 0.145, d - 0.16, d + 0.16, 7.04, 7.68, "#79939e", silver)
+        box(t - 0.15, t + 0.15, d - 0.16, d + 0.16, 7.89, 7.94, steel)
+        if i % 5 == 0:
+            roundel(t, d, 0.041, 7.04, 7.91, steel)
+    # Three hooked stainless stacks beside the stairwell.
+    for d in (8.53, 9.81, 11.09):
+        roundel(2.78, d, 0.108, 7.04, 9.24, silver)
+        for i in range(6):
+            a = i * pi / 5
+            z = 9.24 + 0.26 * sin(a)
+            roundel(3.04 - 0.26 * cos(a), d, 0.12, z - 0.13, z + 0.13, silver, "sphere")
+        roundel(3.3, d, 0.116, 9.03, 9.26, steel)
+
+    # A curved raised garden encloses two circular roof lights. Its inside edge turns back towards
+    # the small triangular basin, with an open paved area between the garden and the sail.
+    for i in range(36):
+        d = 4.1 + i * 0.21
+        inside = 11.84 - 0.043 * (d - 4.28) ** 2 - 0.00094 * (d - 4.28) ** 4
+        outside = min(14.25, 14.43 - 0.21 * (d - 6.5))
+        box(inside, outside, d, d + 0.21, 7.02, 7.47, plaster, "#9a9b79")
+        box(inside - 0.1, inside + 0.19, d, d + 0.21, 7.04, 7.73, plaster, coping)
+        box(outside - 0.21, outside + 0.05, d, d + 0.21, 7.04, 8.19, plaster, coping)
+    box(11.73, 14.26, 4.02, 4.26, 7.01, 7.82, plaster, coping)
+    box(6.39, 13.42, 11.36, 11.65, 7.01, 7.83, plaster, coping)
+    for i in range(19):
+        angle = pi * (i / 18 - 0.5)
+        t, d = 7.12 - 1.19 * cos(angle), 10.45 + 1.01 * sin(angle)
+        box(t - 0.16, t + 0.16, d - 0.15, d + 0.15, 7.04, 7.74, plaster, coping)
+    for d in (6.34, 8.5):
+        roundel(12.37, d, 0.67, 7.45, 7.63, coping)
+        roundel(12.37, d, 0.54, 7.62, 7.78, "#dce6e7")
+    for t, d in ((13.42, 6.49), (13.01, 9.79)):
+        box(t - 0.33, t + 0.33, d - 0.6, d + 0.6, 7.44, 8.55, silver, steel)
+        for k in range(5):
+            box(t - 0.36, t - 0.31, d - 0.5 + 0.22 * k, d - 0.41 + 0.22 * k, 7.81, 8.44, steel)
+    for i, (t, d) in enumerate(((12.83, 4.9), (13.26, 7.37), (11.57, 7.72), (10.41, 9.24),
+                                (12.36, 10.77), (11.03, 10.47), (9.67, 10.83), (8.25, 10.61),
+                                (7.02, 10.34), (5.86, 6.69), (7.77, 5.19), (9.08, 2.25))):
+        roundel(t, d, 0.49, 7.04, 7.58, plaster)
+        for j, tint in enumerate(("#657734", "#879942", "#a0ae4f", "#536e3c", "#8c9d4c")):
+            a = 2 * pi * j / 5 + i
+            h = 8.03 + 0.13 * ((i + j) % 4)
+            roundel(t + 0.34 * cos(a), d + 0.32 * sin(a), 0.37, 7.53, h, tint, "sphere")
+    for i in range(24):
+        t = 6.63 + i * 0.135
+        d = 7.04 + 2.09 * abs((i - 11.5) / 11.5)
+        box(t, t + 0.135, d, 9.52, 7.04, 7.57, plaster, "#c34a67")
+        if 1 < i < 22:
+            box(t, t + 0.135, d + 0.29, 9.23, 7.56, 7.59, "#2473a8")
+    for t in (6.96, 7.47):
+        roundel(t, 9.32, 0.061, 7.58, 8.61, silver)
+    box(6.81, 7.59, 9.16, 9.53, 8.56, 8.65, steel)
+
+    return dict(
+        eave_m=7.04, plinth_m=0.36, cornice=dict(height_m=0.22), string_courses_m=[3.51],
+        colors=dict(wall=smoke, roof=paving, trim=plaster, plinth=coping),
+        annexes=[dict(rect_m=[-1, 2.4, -1, 7.2], height_m=0.08, color=plaster),
+                 dict(rect_m=[-1, 2.55, 7.2, 11.52], height_m=3.52, color=smoke),
+                 dict(rect_m=[2.55, 4.05, 7.2, 8.31], height_m=6.21, color=smoke),
+                 dict(rect_m=[-1, 7.82, 11.52, 17], height_m=3.52, color=smoke),
+                 dict(rect_m=[12.18, 19, -1, 4.15], height_m=3.68, color=smoke),
+                 dict(rect_m=[14.38, 19, 4.15, 8.65], height_m=3.68, color=smoke)],
+        roof=dict(parts=[dict(kind="flat")]), blocks=blocks)
+
+
+E.append(entry(244913029, "Atol, Rynek Zygmunta Augusta", [22.9797238, 53.8438454], _atol(),
+    "Within the 18.4 x 16.3 m bounding rectangle the SW sail peaks at 10.9 m near t=1.7, d=0.8, "
+    "falling to 8.1 m near t=7.5 and about 7 m towards the NW. The central deck is 7.0-7.1 m, "
+    "with raised areas at 7.5-8.6 m. The NW and NE terraces are 3.5 and 3.7 m respectively.",
+    "The view along the NE axis places the blue screen and circular entrance at the SW end, the high tip "
+    "towards the SE, the glazed stair wing towards the park on the NW and the garden and basin behind the stairs. "
+    "The stepped curves, mullions, entrance recess, stairs, railings, vents, roof lights, planting, basin and colours are estimates. "
+    "Glazing is opaque and the unseen elevations are inferred from the outline and roof levels.",
+    []))
+
+
+# The detached gatehouse is its own footprint. Its road anchor selects the NE end, so the gable
+# seen above Atol's roof garden is at d=7.2. Both stepped verges stand proud of the tiled slopes.
+def _atol_gatehouse():
+    render, brick, tile, cap = "#eee9dc", "#a9604b", "#954438", "#753b34"
+    blocks = []
+
+    def block(t0, t1, d0, d1, low, high, color):
+        blocks.append(dict(rect_m=[round(v, 3) for v in (t0, t1, d0, d1)], from_m=round(low, 3),
+                           to_m=round(high, 3), color=color, top=color))
+
+    for d in (0, 7.19):
+        block(-0.15, 4.62, d - 0.23, d + 0.23, 3.47, 3.81, brick)
+        for i in range(5):
+            lo, hi = 3.81 + 0.433 * i, 4.243 + 0.433 * i
+            a, b = 0.455 * i - 0.08, 4.55 - 0.455 * i
+            block(a, b, d - 0.2, d + 0.2, lo, hi, render)
+            for x in (a, b - 0.14):
+                block(x, x + 0.14, d - 0.213, d + 0.213, lo, hi, brick)
+            for x in (a, b - 0.455):
+                block(x - 0.036, x + 0.491, d - 0.235, d + 0.235, hi, hi + 0.077, cap)
+        for x in (0.09, 4.38):
+            block(x - 0.14, x + 0.14, d - 0.115, d + 0.115, 0.38, 3.52, brick)
+    block(2.15, 2.32, -0.07, 7.26, 5.64, 5.8, tile)
+    for x in (-0.08, 4.55):
+        block(x - 0.09, x + 0.09, 0.01, 7.18, 3.55, 3.71, cap)
+    for i in range(1, 10):
+        x = i * 0.235
+        y = 3.83 + x * (5.72 - 3.83) / 2.235
+        for t in (x, 4.47 - x):
+            block(t - 0.022, t + 0.022, 0.17, 7.02, y - 0.04, y + 0.03, "#a95140")
+    return dict(
+        eave_m=3.83, plinth_m=0.45, cornice=dict(height_m=0.24), blank=["front", "back", "left"],
+        colors=dict(wall=render, trim=brick, roof=tile, glass="#53626a", door="#513834", plinth="#88756a"),
+        storeys=[dict(sill_m=1.28, height_m=1.39, width_m=0.94)],
+        facades=dict(right=dict(bays_m=[1.35, 5.88], doors=[dict(t_m=3.6, width_m=1.26, height_m=2.49)])),
+        roof=dict(overhang_m=0.14, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=5.72,
+                                               rect_m=[0, 4.47, 0.31, 6.88])]), blocks=blocks)
+
+
+E.append(entry(244913031, "Gatehouse by Atol, Rynek Zygmunta Augusta", [22.9796674, 53.8443435], _atol_gatehouse(),
+    "A separate 4.5 x 7.2 m footprint. The roof falls on either side of a NE-SW ridge at about 5.6 m. "
+    "The SW end reaches about 5.9 m and the lower slopes are around 4.1-4.5 m.",
+    "The SW gable faces Atol across the paving. Pale infill with brick steps and red tile, about 3.8 m to the "
+    "eaves. Step sizes, the matching NE gable, side openings towards the SE and finishes are estimates. "
+    "Trees obscure the NW side.",
     []))
 
 # Mostowa 21: a boarded timber house with a gabled porch, one of the last wooden houses of the street.
@@ -2171,6 +2508,191 @@ def _albatros():
         "roof projections, annex divisions and obscured details are estimates. Unseen yard walls are left plain.",
         [photo("Albatros Augustów.jpg", "Lesnydzban", "CC BY 4.0", "2024-09-07")])
 
+
+# Buildings read off the project author's own photographs (kept locally as reference, not published).
+def own(what):
+    return {"name": f"Photograph by the project author: {what} (visual reference only, not published)",
+            "url": "https://github.com/jasisz/augustow-3d", "license": "All rights reserved; consulted as reference",
+            "date": "2026-12-18", "status": "Estimated"}
+
+
+_Y, _R = "#d2b983", "#8c3b30"
+E.append(entry(245162696, "Dom ceglany, ul. 3 Maja 20", [22.9838466, 53.8426956], dict(
+    eave_m=7.4, plinth_m=0.5, blank=["left", "right"],
+    colors=dict(wall=_R, side=_R, trim=_Y, plinth="#74322a", roof="#7f868a", gable=_R, glass="#5f6c73", door="#e8e6df",
+                frame="#f1efe8", rail="#2f2a28", chimney="#8a4034", stone="#74322a"),
+    cornice=dict(height_m=0.4, dentils=True), string_courses_m=[3.95],
+    storeys=[dict(sill_m=1.0, height_m=2.3, width_m=1.25, arched=True, bays_t_m=[1.3, 5.0]),
+             dict(sill_m=4.6, height_m=1.6, width_m=0.95, bays_t_m=[1.3, 3.15, 5.0])],
+    front=dict(bays_t_m=[1.3, 3.15, 5.0], doors=[dict(t_m=3.15, width_m=1.0, height_m=2.4, steps=4)],
+               balconies=[dict(t_m=4.0, width_m=3.0, level_m=4.3, depth_m=0.9)]),
+    blocks=[dict(rect_m=[0.0, 6.3, -0.04, 0.0], from_m=6.5, to_m=7.0, color=_Y, top=_Y)] +
+           [dict(rect_m=[t0, t1, 0.0, 13.4], from_m=h, to_m=h + 0.22, color=_Y, top=_Y)
+            for t0, t1 in ((-0.04, 0.0), (6.3, 6.34)) for h in (4.5, 5.1, 5.7, 6.3, 6.9)],
+    chimneys=[dict(t_m=4.7, d_m=6.2, top_m=12.0, size_m=[0.8, 0.6])],
+    roof=dict(overhang_m=0.35, parts=[dict(kind="gable", ridge="parallel", ridge_m=11.0)])),
+    "6.3 x 13.4 m, eave about 7.4 m, ridge 11.0 m parallel to the street.",
+    "red brick with yellow brick bands and frieze, two arched shop windows beside a middle door on steps, three upper "
+    "windows with an iron balcony, a grey sheet roof; the band spacing, the right side and the back are estimates.",
+    [own("3 Maja 20 from the street")]))
+
+_W39, _B39, _T39 = "#d8b596", "#e6dccb", "#6a4a37"
+E.append(entry(245272660, "Dom z lukarnami, ul. Wojska Polskiego 39", [22.9756168, 53.8403950], dict(
+    eave_m=7.8, plinth_m=1.1,
+    colors=dict(wall=_W39, side=_W39, trim=_W39, plinth="#9a5f48", roof=_T39, gable=_W39, glass="#59646a", door="#5a3a2a",
+                frame="#8a5230", rail="#3a2f2a", chimney="#8a4636", stone="#9a5f48"),
+    cornice=dict(height_m=0.25),
+    storeys=[dict(sill_m=2.0, height_m=1.7, width_m=2.2, bays_t_m=[2.5, 11.6]),
+             dict(sill_m=4.9, height_m=1.5, width_m=1.9, bays_t_m=[2.5, 11.6])],
+    front=dict(bays_t_m=[2.5, 11.6]),
+    blocks=[dict(rect_m=[5.1, 9.0, 0.0, 1.25], from_m=3.6, to_m=7.0, color=_B39, top=_B39),
+            dict(rect_m=[6.0, 8.1, -0.04, 0.0], from_m=4.9, to_m=6.3, color="#59646a", top="#59646a"),
+            dict(rect_m=[5.2, 5.6, 0.0, 0.4], from_m=1.1, to_m=3.6, color="#9a6a50", shape="column"),
+            dict(rect_m=[8.5, 8.9, 0.0, 0.4], from_m=1.1, to_m=3.6, color="#9a6a50", shape="column"),
+            dict(rect_m=[4.9, 9.2, -2.0, 1.2], from_m=0.0, to_m=0.55, color="#a9694d", top="#a9694d"),
+            dict(rect_m=[5.1, 9.0, -1.2, 1.2], from_m=0.55, to_m=1.1, color="#a9694d", top="#a9694d"),
+            dict(rect_m=[6.5, 7.6, 1.15, 1.2], from_m=1.1, to_m=3.3, color="#4a3226", top="#4a3226"),
+            dict(rect_m=[5.1, 9.0, 0.0, 0.06], from_m=7.0, to_m=7.9, color="#3a2f2a", top="#3a2f2a")],
+    chimneys=[dict(t_m=7.6, d_m=5.4, top_m=14.8, size_m=[0.8, 0.8])],
+    roof=dict(overhang_m=0.6, parts=[
+        dict(rect_m=[0.0, 14.1, 0.0, 12.0], kind="hip", ridge="parallel", ridge_m=13.8),
+        dict(rect_m=[3.3, 10.4, 12.0, 16.5], kind="gable", ridge="perpendicular", ridge_m=12.0)],
+        dormers=[dict(t_m=2.6, width_m=1.7, height_m=1.5, up=0.2, kind="gable", color=_W39),
+                 dict(t_m=11.5, width_m=1.7, height_m=1.5, up=0.2, kind="gable", color=_W39),
+                 dict(t_m=7.05, width_m=3.6, height_m=2.4, up=0.02, kind="gable", color=_W39)])),
+    "14.1 x 12.0 m with a 7 x 4.5 m rear wing; roof top 13.8 m; the eave (7.8 m) is an estimate, the surface model "
+    "reads higher at the front edge.",
+    "salmon plaster with brown frames, a raised ground floor with two shops, a middle entrance behind two posts on brick "
+    "steps, a paler bay above it with a balcony under its own roof, two gabled dormers and a brown tile hip roof; "
+    "sides and back were not photographed.",
+    [own("Wojska Polskiego 39, two views from the street")]))
+
+_G29 = "#bcc4a2"
+E.append(entry(245867440, "Dom, ul. Wojska Polskiego 29", [22.9765506, 53.8412558], dict(
+    eave_m=6.4, plinth_m=0.5, ground_m=3.2, blank=["right"],
+    colors=dict(wall=_G29, side=_G29, trim=_G29, ground="#9fae93", plinth="#8e9a86", roof="#8a4a38", gable=_G29, glass="#5f6a6e",
+                door="#4a4744", frame="#f1efe8", rail="#3a3432", chimney="#a8463a", stone="#9a9a94"),
+    cornice=dict(height_m=0.2),
+    storeys=[dict(sill_m=1.4, height_m=1.5, width_m=1.5, bays_t_m=[2.2, 8.7]),
+             dict(sill_m=4.0, height_m=1.5, width_m=0.9, bays_t_m=[2.0, 3.6, 5.2, 8.7])],
+    front=dict(bays_t_m=[2.0, 3.6, 5.2, 8.7],
+               doors=[dict(t_m=4.5, width_m=0.95, height_m=2.2, steps=4), dict(t_m=6.1, width_m=0.95, height_m=2.2, steps=4)],
+               balconies=[dict(t_m=3.6, width_m=4.6, level_m=3.7, depth_m=0.9)]),
+    chimneys=[dict(t_m=8.0, d_m=5.6, top_m=11.0, size_m=[0.8, 0.6])],
+    roof=dict(overhang_m=0.4, parts=[dict(kind="gable", ridge="parallel", ridge_m=10.0)])),
+    "11.0 x 10.6 m, eave about 6.4 m, ridge 10.0 m parallel to the street.",
+    "pale green plaster over a green tiled ground floor, two doors on a stair landing, an upper balcony under three "
+    "narrow windows, a red-brown sheet roof with a red brick chimney; the left side and back are estimates.",
+    [own("Wojska Polskiego 29 and 29A from the street")]))
+
+_W29, _T29, _R29 = "#ece7db", "#a9a093", "#5b5149"
+E.append(entry(245867436, "Dom z wieżyczką, ul. Wojska Polskiego 29A", [22.9764654, 53.8411790], dict(
+    eave_m=6.0, plinth_m=0.9, blank=["left"],
+    colors=dict(wall=_W29, side=_W29, trim=_W29, plinth="#8f8c86", roof=_R29, gable=_W29, glass="#6a7174", door="#4a4744",
+                frame="#f1efe8", chimney=_R29, stone="#8f8c86"),
+    cornice=dict(height_m=0.2),
+    storeys=[dict(sill_m=1.5, height_m=1.9, width_m=1.6, bays_t_m=[1.4, 8.4]),
+             dict(sill_m=4.3, height_m=1.3, width_m=1.3, bays_t_m=[1.4, 8.4])],
+    front=dict(bays_t_m=[1.4, 8.4]),
+    blocks=[dict(rect_m=[2.78, 7.32, -0.02, 2.3], from_m=3.3, to_m=8.2, color=_T29, top=_T29),
+            dict(rect_m=[4.3, 5.8, -0.06, -0.02], from_m=4.4, to_m=5.7, color="#d9d6cb", top="#d9d6cb"),
+            dict(rect_m=[4.3, 5.8, -0.06, -0.02], from_m=6.6, to_m=7.7, color="#d9d6cb", top="#d9d6cb"),
+            dict(rect_m=[3.7, 6.4, -0.04, 0.0], from_m=0.9, to_m=3.0, color="#55514c", top="#55514c"),
+            dict(rect_m=[3.2, 6.9, -1.6, 0.0], from_m=0.0, to_m=0.45, color="#b9907e", top="#b9907e"),
+            dict(rect_m=[3.5, 6.6, -0.9, 0.0], from_m=0.45, to_m=0.9, color="#b9907e", top="#b9907e")],
+    chimneys=[dict(t_m=6.2, d_m=8.3, top_m=11.2, size_m=[1.0, 0.9])],
+    roof=dict(overhang_m=0.4, parts=[
+        dict(rect_m=[0.0, 9.5, 2.3, 12.8], kind="gable", ridge="parallel", ridge_m=9.9),
+        dict(rect_m=[2.8, 7.3, 0.0, 7.5], kind="gable", ridge="perpendicular", eave_m=8.2, ridge_m=10.0)])),
+    "9.5 x 10.5 m with a 4.5 x 2.3 m front tower bay; main eave about 6.0 m and ridge 9.9 m, tower ridge 10.0 m.",
+    "white plaster, a grey-beige three-storey middle bay with its own gable over an arched entrance on steps, a large "
+    "shop window to the right, a dark sheet roof; window sizes, the right side and the back are estimates.",
+    [own("Wojska Polskiego 29 and 29A from the street")]))
+
+E.append(entry(244878099, "Dom ze sklepami (księgarnia Weritas), ul. Księdza Skorupki 9", [22.9813738, 53.8419417], dict(
+    eave_m=3.2, plinth_m=0.45,
+    colors=dict(wall="#b6b8ba", side="#b6b8ba", trim="#f1f1ee", plinth="#8a4c3c", roof="#4d5054", gable="#b6b8ba", glass="#6a6a5e",
+                door="#e9e9e4", frame="#f1f1ee", rail="#26282a", chimney="#3f4245", stone="#8a4c3c"),
+    cornice=dict(height_m=0.18),
+    storeys=[dict(sill_m=0.9, height_m=1.9, width_m=2.5, surround=True, bays_t_m=[5.6, 9.9])],
+    front=dict(bays_t_m=[5.6, 9.9], doors=[dict(t_m=2.3, width_m=0.95, height_m=2.3, steps=3)],
+               balconies=[dict(t_m=8.6, width_m=2.8, level_m=3.35, depth_m=0.9)],
+               gables=[dict(t0_m=5.2, t1_m=10.4, eave_m=5.0, peak_m=6.5,
+                            window=dict(width_m=0.8, height_m=1.3, sill_m=3.6, count=3, spacing_m=1.45))]),
+    chimneys=[dict(t_m=2.6, d_m=4.4, top_m=7.0, size_m=[0.6, 0.6]), dict(t_m=6.4, d_m=4.4, top_m=7.0, size_m=[0.6, 0.6])],
+    roof=dict(overhang_m=0.4, parts=[dict(kind="gable", ridge="parallel", ridge_m=6.0)])),
+    "11.9 x 7.8 m, eave about 3.2 m, ridge 6.0 m parallel to Skorupki street (the survey predates the present front gable).",
+    "grey plaster with white surrounds on a brick-red plinth, a door under a small canopy on the left, two shop windows, "
+    "a front gable with three windows and a balcony, a dark standing-seam roof with two chimneys; the gable size and "
+    "the other sides are estimates.",
+    [own("Skorupki 9 from across the street")]))
+
+def street_view(where, date):
+    return {"name": f"Google Street View, {where} (screenshot supplied by the project author; visual reference only, not redistributed)",
+            "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": date, "status": "Estimated"}
+
+
+_P1, _F1 = "#7b7571", "#cfc8ba"
+E.append(entry(244870505, "Dom handlowy, Rynek Zygmunta Augusta 1", [22.9800293, 53.8440691], dict(
+    eave_m=11.8, plinth_m=0.3, ground_m=3.9, blank=["right"],
+    colors=dict(wall=_P1, side=_P1, trim=_F1, ground="#2f2f32", plinth="#2f2f32", roof="#5d5f62", gable=_P1, glass="#4d6c96",
+                door="#1f2022", frame="#3a3a3c", stone="#2f2f32"),
+    cornice=dict(height_m=0.5), string_courses_m=[3.9, 7.9],
+    storeys=[dict(sill_m=0.35, height_m=3.1, width_m=2.2), dict(sill_m=4.5, height_m=3.0, width_m=2.3),
+             dict(sill_m=8.5, height_m=2.6, width_m=1.9)],
+    front=dict(bays_t_m=[4.4, 7.1], doors=[dict(t_m=5.75, width_m=1.1, height_m=2.6)]),
+    facades=dict(left=dict(bays_m=[2.2, 5.0, 7.8, 10.6, 13.4, 16.0])),
+    blocks=[dict(rect_m=[0.35, 0.5, 3.4, 3.55], from_m=0.0, to_m=11.8, color=_P1, top=_P1),
+            dict(rect_m=[2.8, 2.95, 0.05, 0.2], from_m=0.0, to_m=11.8, color=_P1, top=_P1)],
+    roof=dict(overhang_m=0.3, parts=[dict(kind="flat", ridge_m=11.8)])),
+    "8.6 x 19.7 m with a cut corner towards the square, flat roof at 11.8 m.",
+    "a three-storey commercial block with grey-brown piers and beige panels, a dark glazed ground floor, large blue-tinted "
+    "windows above and a flat projecting cornice; bay positions are estimates and the cut corner's own glazing is not modelled.",
+    [street_view("Rynek Zygmunta Augusta at 3 Maja", "2024")]))
+
+_G12, _B12 = "#b8b5b2", "#8c4838"
+E.append(entry(245471696, "Dom ze schodkowym szczytem, ul. Mostowa 12A", [22.9820450, 53.8452781], dict(
+    eave_m=7.6, plinth_m=1.2, ground_m=3.8,
+    colors=dict(wall=_G12, side=_G12, trim=_G12, ground=_B12, plinth="#7c3f32", roof="#93402f", gable=_G12, glass="#56606a",
+                door="#2e2a28", frame="#5a3526", rail="#2e2a28", chimney="#8c4838", stone="#a9a59c"),
+    cornice=dict(height_m=0.25),
+    storeys=[dict(sill_m=1.9, height_m=1.6, width_m=1.3, arched=True, bays_t_m=[1.6, 3.2, 9.0, 10.6]),
+             dict(sill_m=4.7, height_m=1.5, width_m=1.3, bays_t_m=[1.9, 3.5, 9.0, 10.6])],
+    front=dict(bays_t_m=[1.9, 3.5, 9.0, 10.6], doors=[dict(t_m=6.1, width_m=2.0, height_m=2.5, steps=7)],
+               balconies=[dict(t_m=6.1, width_m=4.0, level_m=4.5, depth_m=1.1)],
+               gables=[dict(t0_m=3.0, t1_m=9.2, eave_m=7.6, peak_m=12.2, kind="stepped", steps=2, plain=True,
+                            openings=[dict(width_m=2.6, height_m=1.5, sill_m=4.7)],
+                            window=dict(width_m=1.3, height_m=1.0, sill_m=8.3, count=2, spacing_m=2.6))]),
+    roof=dict(overhang_m=0.5, parts=[dict(kind="gable", ridge="parallel", ridge_m=11.2)],
+              dormers=[dict(t_m=1.6, width_m=1.9, height_m=1.5, up=0.25, kind="gable", color=_G12),
+                       dict(t_m=10.5, width_m=1.9, height_m=1.5, up=0.25, kind="gable", color=_G12)])),
+    "12.1 x 11.4 m; front edge of the roof reads about 10-11 m, the middle gable about 12 m; eaves (7.6 m) estimated.",
+    "grey plaster over a red brick ground floor with arched windows on a high plinth, wide steps to a middle door, a "
+    "balcony above it and a tall stepped middle gable with two attic windows, red tile roofs with two dormers; the "
+    "sides and back are estimates.",
+    [street_view("Mostowa near no. 9", "2024-09")]))
+
+_BL, _BD = "#a5c8ea", "#4f9fe0"
+E.append(entry(245474237, "Niebieski dom (Cafe Słodziak), ul. Mostowa 12B", [22.9821952, 53.8453977], dict(
+    eave_m=7.0, plinth_m=0.9, ground_m=3.6,
+    colors=dict(wall=_BL, side=_BL, trim="#f4f4f0", ground=_BD, plinth="#8f9296", roof="#565a5f", gable=_BL, glass="#6c7c86",
+                door="#e9ebec", frame="#f4f4f0", rail="#d9c98c", chimney="#c9c6bd", stone="#8f9296"),
+    cornice=dict(height_m=0.25),
+    storeys=[dict(sill_m=1.5, height_m=1.8, width_m=1.7, bays_t_m=[1.9, 8.6, 10.3]),
+             dict(sill_m=4.3, height_m=1.5, width_m=1.0, surround=True, bays_t_m=[1.3, 2.5, 8.7, 10.0])],
+    front=dict(bays_t_m=[1.3, 2.5, 8.7, 10.0], doors=[dict(t_m=5.6, width_m=1.7, height_m=2.4, steps=5)],
+               balconies=[dict(t_m=5.6, width_m=3.4, level_m=4.0, depth_m=1.4)],
+               gables=[dict(t0_m=3.4, t1_m=10.2, eave_m=7.0, peak_m=12.4, kind="stepped", steps=1, plain=True,
+                            openings=[dict(width_m=2.4, height_m=1.7, sill_m=4.3, offset_m=-1.2)],
+                            window=dict(width_m=1.2, height_m=1.3, sill_m=7.6, count=2, spacing_m=3.0, arched=True))]),
+    blocks=[dict(rect_m=[2.6, 8.6, -2.4, 0.0], from_m=0.0, to_m=0.9, color="#7d8187", top="#8f9296")],
+    roof=dict(overhang_m=0.4, parts=[dict(kind="gable", ridge="parallel", ridge_m=12.6)],
+              dormers=[dict(t_m=1.9, width_m=2.1, height_m=1.9, up=0.1, kind="gable", color=_BL)])),
+    "11.8 x 13.7 m; middle gable about 12.4 m, ridge about 12.6-13 m; eaves (7.0 m) estimated.",
+    "sky-blue plaster with a brighter blue ground floor and white surrounds, a middle door on steps with yellow rails, "
+    "a round balcony above it, a tall gable with a small stepped top and an arched window, a rounded dormer on the "
+    "left and a dark sheet roof; the dormer is drawn gabled, the sides and back are estimates.",
+    [own("the blue house on Mostowa from the street"), street_view("Mostowa near no. 9", "2024-09")]))
 
 E.append(_albatros())
 
