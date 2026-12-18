@@ -25,6 +25,13 @@ Drugi rodzaj ducha: dawny kształt nałożony na dzisiejszy budynek (zdjęcia z 
 | Seminarium Nauczycielskie | gmach z wysokim dachem i lukarnami, 1929 | ustalić, który to dziś budynek | Seminarium Nauczycielskie (1929) |
 | Willa Zasztowta | 1937, piętro nad tarasem | do porównania | Zasztowt's villa in 1937 |
 
+## Dawne nazwy ulic
+W starym widoku podpisy ulic z epoki, po przybliżeniu także dzisiejsza nazwa. Na razie pewne tylko, że nazwa była używana;
+dopasowanie do dzisiejszych ulic trzeba potwierdzić planem z epoki albo monografią (Szlaszyński, Makowski, Augustów 2007).
+
+- Długa (pocztówka 1899-1918, Lange-Gasse w [3]), Mostowa (Brik-Gasse), Młyńska (Mill Street), Hoża, Kozia, Ruska [1].
+- Nazwy zwyczajowe żydowskich mieszkańców [3]: Szul-Gasse (przy Wielkiej Synagodze), Jatke-Gasse (Rzeźnicka), Szeroka (Broad Street).
+
 Do widoku z epoki: rynek przed 1914 i ok. 1915 (z wieży kościoła), ul. Długa 1899–1918, plan miasta „Stand 1929" (wyd. 1941).
 W 1939 nie było już cerkwi na rynku. Cegłę z niej według różnych relacji użyto do szkoły im. Piłsudskiego albo gimnazjum [1].
 
