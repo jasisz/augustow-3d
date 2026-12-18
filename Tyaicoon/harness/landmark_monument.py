@@ -16,12 +16,11 @@ A grave field is illustrative: it fills the outline with a regular pattern and d
 """
 
 from hashlib import sha1
-from math import cos, pi, sin
+from math import atan2, cos, pi, sin
 
 from shapely.geometry import Point, Polygon
 
 from .landmark_generic import _orientation, _require
-from .model_surfaces import _Surfaces
 
 
 def stacked_shapes(model, frame):
@@ -65,12 +64,13 @@ def grave_field(model, frame):
     stone_w, stone_t, stone_h = params.get("stone_m", (0.8, 0.16, 0.9))
     colors = params.get("colors") or ["#8d8f90", "#5c5f62", "#2f3133", "#a59a8c", "#7b5a4e", "#b8b5ac"]
     crosses, cross_color = float(params.get("crosses", 0.25)), params.get("cross_color", "#3a3c3d")
-    surfaces = _Surfaces()
+    yaw = atan2(-uz, ux)
 
     def block(u, v, half_u, v0, v1, low, high, color):
-        ring = [(u * ux + w * vx + a * ux, u * uz + w * vz + a * uz)
-                for a, w in ((-half_u, v + v0), (half_u, v + v0), (half_u, v + v1), (-half_u, v + v1))]
-        surfaces.prism(ring, low, high, color, color)
+        # Plain boxes keep a large field light: one short record each instead of a triangle mesh.
+        w = v + (v0 + v1) / 2
+        model.box((round(u * ux + w * vx, 2), round((low + high) / 2, 2), round(u * uz + w * vz, 2)),
+                  (round(2 * half_u, 2), round(high - low, 2), round(v1 - v0, 2)), color, round(yaw, 3))
 
     along = [x * ux + z * uz for x, z in outline.exterior.coords]
     across = [x * vx + z * vz for x, z in outline.exterior.coords]
@@ -93,7 +93,6 @@ def grave_field(model, frame):
                 block(u, v, 0.3, slab_l, slab_l + 0.12, top, top + 0.12, cross_color)
             else:
                 block(u, v, stone_w * scale / 2, slab_l, slab_l + stone_t, slab_h, top, color)
-    surfaces.finish(model)
 
 
 MONUMENTS = {"stacked_shapes": stacked_shapes, "grave_field": grave_field}

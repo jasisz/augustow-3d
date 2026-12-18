@@ -115,3 +115,29 @@ Artykuły podają adres 3 Maja 49, rejestr/Wikipedia/OSM – 16 (niewyjaśnione)
 - Kamienice: tylne połacie Rynku 3 i 14 (wyższy okap od podwórza), faktura dachów, szyldy.
 - Uwaga: `rtk grep` dopisuje numery linii — nie podawać jego wyniku jako ścieżek do `shot.mjs`.
 - Restart serwera (`tools/serve.sh`) i zrzuty robić osobno, nie równolegle.
+
+## 2026-12-18 (popołudnie) — kościoły, Rynek, nagrobki, „ołówki"
+
+Zrobione i obejrzane na zrzutach:
+- Kościół MB Częstochowskiej (dawna cerkiew garnizonowa, way 245272553): town_house + bloki wieży i iglicy; iglica szacowana (ok. 36 m).
+- Kościół Miłosierdzia Bożego (way 229427625): nowy parametr `frame_turn_deg` (plan obrócony o 45° w działce); ściany boczne schodkowo.
+- Sześć obiektów NE od Codexa/Astry (OYC 303728338, Dom Turysty 245170407, wieża ciśnień 289951617, Dom Drzewiarza 440039663, willa YKP 245272671 — NIE 245272584, dworzec 70993213 przy Kolejowej 13). Podglądy w views/heritage-ne/.
+- Rynek: kolumna Zygmunta Augusta (`stacked_shapes`, cel osm-node-846078373-memorial-0, area.json `memorial_nodes`), 81 drzew w parku (`planted_covers`), fontanna (fountains.json; wygląd SZACOWANY, brak zdjęcia), start mapy na Rynku (`experience.home`).
+- Nagrobki: `grave_field` na obrysie cmentarza katolickiego (`memorial_ways` 245181985), wzór ilustracyjny, jako proste boksy (siatka trójkątów dawała kafel 12,8 MB).
+- Mostowa 21 (drewniany dom z gankiem, way 245475206).
+- tools/slender.py: 110 małych budynków z wysokością korony drzewa dostało domyślną wysokość (w grow.sh przed typology.py).
+- Typologia v1.1: domy ceglane, więcej drewnianych, szersze palety.
+
+Lekcje:
+- Identyfikatory OSM w area.json (memorial_nodes/ways itp.) muszą być TEKSTEM.
+- Wpisy pomników i nagrobków pisze tools/monuments.py (townhouses.py ich nie rusza).
+- street_frame.py czyta mozaikę arkuszy; `WAY:ulica@45` obraca ramę.
+- Nie zapisywać stron WWW w references/ (*.html jest teraz ignorowany); zdjęcia prasowe tylko lokalnie, bez wpisu w sources.
+- Sprawdzać „largest render tile" w wyniku buildu (limit 1,57 MB).
+
+Otwarte:
+- Atol (way 244913029): moja wersja odrzucona przez użytkownika; przerabia Codex/Astra ze zdjęcia z drona (references/atol/a1.jpg), podglądy mają trafić do views/atol/.
+- Mostowa: 44 budynki, zrobione tylko nr 3 (Albatros) i 21. Commons nie ma więcej zdjęć — potrzebne zdjęcia uliczne (Mapillary/KartaView) albo wskazówki użytkownika.
+- Fontanna na Rynku: znaleźć zdjęcie. Ścieżka wchodzi na cokół kolumny. Nawierzchnia placu (mozaiki) niezrobiona.
+- Cmentarze: żydowski (1314692349) i żołnierzy radzieckich (1314900512) bez nagrobków; nagrobki stoją też na alejkach.
+- Iglica cerkwi: prawdziwa jest wklęsła; schody boczne Miłosierdzia Bożego do wygładzenia.

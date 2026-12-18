@@ -629,6 +629,29 @@ E.append(entry(244913029, "Atol, Rynek Zygmunta Augusta", [22.9797238, 53.843845
     "pale rendered terraced block with flat roofs, a small gabled turret with a red roof, blue glazing on the curved low wing and the upper floor, and a small pool on the roof terrace; which side each feature faces is inferred from the roof heights, and all openings are estimates.",
     []))
 
+# Mostowa 21: a boarded timber house with a gabled porch, one of the last wooden houses of the street.
+E.append(entry(245475206, "Dom drewniany, ul. Mostowa 21", [22.9829384, 53.8459679], dict(
+    eave_m=3.5, plinth_m=0.5,
+    colors=dict(wall="#b9853f", side="#a87838", trim="#6a3b2a", plinth="#8f8b84", roof="#4a2a26", gable="#a87838",
+                glass="#8a9aa3", door="#5a3524", frame="#6a3b2a", chimney="#c9b27a"),
+    cornice=dict(height_m=0.2),
+    storeys=[dict(sill_m=1.1, height_m=1.6, width_m=1.15, surround=True)],
+    front=dict(bays_t_m=[1.9, 4.2, 8.9, 11.1], doors=[dict(t_m=6.5, width_m=1.2, height_m=2.2, steps=2)]),
+    blocks=[dict(rect_m=[5.4, 5.55, -1.45, -1.3], from_m=0.5, to_m=2.75, color="#6a3b2a", top="#6a3b2a"),
+            dict(rect_m=[7.45, 7.6, -1.45, -1.3], from_m=0.5, to_m=2.75, color="#6a3b2a", top="#6a3b2a"),
+            dict(rect_m=[5.3, 7.7, -1.5, 0.0], from_m=0.0, to_m=0.5, color="#8f8b84", top="#8f8b84"),
+            dict(rect_m=[5.4, 7.6, -1.45, -1.38], from_m=0.5, to_m=1.4, color="#c9953f", top="#c9953f"),
+            dict(rect_m=[5.1, 7.9, -1.6, 0.0], from_m=2.75, to_m=2.95, color="#6a3b2a", top="#4a2a26"),
+            dict(rect_m=[5.6, 7.4, -1.6, 0.0], from_m=2.95, to_m=3.2, color="#b9853f", top="#4a2a26"),
+            dict(rect_m=[6.1, 6.9, -1.6, 0.0], from_m=3.2, to_m=3.42, color="#b9853f", top="#4a2a26")],
+    chimneys=[dict(t_m=4.6, d_m=5.0, top_m=8.9, size_m=[0.9, 0.7], color="#c9b27a")],
+    roof=dict(overhang_m=0.5, color="#4a2a26", parts=[
+        dict(rect_m=[0.0, 12.6, 0.0, 10.1], kind="gable", ridge="parallel", ridge_m=8.0),
+        dict(rect_m=[5.3, 8.7, 10.1, 12.0], kind="gable", ridge="perpendicular", eave_m=3.5, ridge_m=6.2)])),
+    "12.6 x 12.0 m with a rear extension; eave about 3.5 m, ridge 8.0 m parallel to the street.",
+    "honey-coloured horizontal boarding with dark brown frames, four windows and a central gabled porch on posts, a dark brown tile roof and a yellow brick chimney; the sides and back were not photographed.",
+    [photo("21 Mostowa Street in Augustow 01.jpg", "Witia", "CC BY-SA 4.0", "2012-04-10")]))
+
 RAKOON = [photo("7589 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-30")]
 E.append(entry(241440042, "Kamienica, Rynek Zygmunta Augusta 25", [22.9770452, 53.8444308], dict(
     eave_m=7.4, plinth_m=0.4, blank=["left", "right"],
