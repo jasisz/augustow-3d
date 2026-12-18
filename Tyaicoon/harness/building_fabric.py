@@ -8,6 +8,7 @@ from collections import Counter
 from shapely import affinity
 from shapely.geometry import LineString, shape
 
+FAMILIES = {"plaster", "brick", "timber", "panel", "office", "hall", "service"}
 RESIDENTIAL = {"apartments", "residential", "dormitory", "house", "detached", "terrace", "semidetached_house"}
 
 
@@ -40,6 +41,10 @@ def fabric_decision(district, props):
         family = {"wood": "timber", "glass": "office", "plaster": "plaster", "brick": "brick"}.get(
             wall, family
         )
+    # A surveyed typology names the family directly (building_overrides: finish.family).
+    hinted = props.get("finish", {}).get("family")
+    if hinted in FAMILIES and family not in {"canopy"}:
+        family = hinted
     roof = props.get("roof_shape")
     if not roof:
         roof = {"timber": "gabled", "brick": "gabled", "plaster": "hipped", "service": "shed"}.get(

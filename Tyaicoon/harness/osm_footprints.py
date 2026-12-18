@@ -136,6 +136,11 @@ def build_osm_footprints(context, surface=None, *, project=None, lidar_source=No
                     url=record["url"],
                     license="Dimension reference. See the height method for estimates.",
                 )
+            # A surveyed roof form or finish replaces the mapped one (a typology pass over measured roofs).
+            if "roof_shape" in record:
+                props.update(roof_shape=record["roof_shape"], roof_source=record["url"])
+            if "finish" in record:
+                props["finish"] = dict(props.get("finish") or {}, **record["finish"], source=record["url"])
             if (
                 "top_height_m" in record
             ):  # the highest point (cross, finial) when height_m is the body's roof top

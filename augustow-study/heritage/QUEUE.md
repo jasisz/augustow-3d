@@ -53,6 +53,13 @@ jednorodzinne – „to też lekko schematy"), zamiast ogólnych ceglanych brył
 i domów (Commons „Streets in Augustów" itd.), pogrupować budynki z OSM (building=apartments/house, kondygnacje,
 obrys, wysokość z pomiaru) w kilka typów i podpiąć typy w profilu miasta (sprawdzić w silniku mechanizm stylów
 zwykłych budynków: `harness/buildings.py`, `docs/BUILD.md`).
+TYPY ZABUDOWY v1 ZROBIONE 2026-12-18: `tools/typology.py` (po gugik_heights; dopisuje do building_overrides
+`roof_shape` i `finish{family,type,wall_color,roof_color}`); silnik: osm_footprints.py przyjmuje je z overrides,
+building_fabric.py honoruje `finish.family`. Wynik: dom 1864, kostka 453, drewniany 156, blok 132, kamienica 106,
+hala 10, bez zmian 858. Zrzuty `views/t-*.png`. Kolory i podział typów są SZACUNKOWE – do weryfikacji na zdjęciach
+(Commons geosearch dostał limit zapytań; ponowić pojedynczymi zapytaniami, zdjęcia do `references/types/`).
+Do poprawy w v2: strefy (centrum = kamieniczki), udział domów drewnianych wg ulic, dachy kopertowe, kolory bloków
+wg osiedli, garaże/budynki gospodarcze.
 UWAGA DYSK: 2026-12-18 build padł na braku miejsca (48 GB zajmuje tmp innego projektu użytkownika – nie ruszać).
 DO ZROBIENIA w zasięgu: Urząd Miejski (zdjęcia `ratusz-*`, znaleźć budynek w OSM), śluza Augustów (komora),
 cmentarze na Zarzeczu, pomniki.

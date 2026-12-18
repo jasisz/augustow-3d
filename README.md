@@ -21,6 +21,7 @@ Zmiany względem oryginalnego silnika (wszystkie w `Tyaicoon/harness/`):
 - `landmark_townhouse.py` — nowy przepis `town_house` (kamienice: elewacje, szczyty, balkony, ścięte i zaokrąglone narożniki),
 - `landmark_generic.py` — rejestracja obu przepisów,
 - `architecture.py` — ścieżki z mapy kończą się przy schodach modelu,
+- `osm_footprints.py`, `building_fabric.py` — typ zabudowy (rodzina, dach, kolory) z pomiarów przez `building_overrides`,
 - `engine.py` — opcjonalny prefiks adresu strony (`TYAICOON_BASE`) dla hostingu w podkatalogu.
 
 ## Jak zbudować lokalnie
