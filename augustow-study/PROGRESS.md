@@ -1,6 +1,6 @@
 # Rynek Zygmunta Augusta, Augustów, Poland · Work log
 
-**2/17 planned tasks complete** · 6 active · 1 blocked · 0 skipped · 1 in backlog
+**3/17 planned tasks complete** · 5 active · 1 blocked · 0 skipped · 1 in backlog
 
 Task counts exclude skipped work and backlog. They do not measure geographic coverage.
 
@@ -12,7 +12,6 @@ Task counts exclude skipped work and backlog. They do not measure geographic cov
 - **transit** · blocked · Ask the operator or find a licensed feed
 - **stories** · active · Open each card in the game and test its link
 - **intro** · active · Check framing with ?intro=3 on desktop and phone
-- **heritage-four** · active · Compile the four town houses and compare views against the dated photographs
 
 ## Work by stage
 
@@ -34,7 +33,7 @@ Task counts exclude skipped work and backlog. They do not measure geographic cov
 | build | Cold build, cache, tile verification and second area | todo |  |  |  |  |
 | review | Desktop, phone, day, night and comparison views | todo |  |  |  |  |
 | release | Package, credits and publication decision | todo |  |  |  |  |
-| heritage-four | Water Authority, canal museum, Zasztowt villa and chapel | active | 0/4 | Matched entrances and elevations to local OSM and 2025 lidar. Canopy obscures the museum, the villa view is inferred and the chapel is on sheet N-34-82-B-d-4-3. | Compile the four town houses and compare views against the dated photographs | ../augustow-study/references/city |
+| heritage-four | Water Authority, canal museum, Zasztowt villa and chapel | done | 4/4 | Four town_house entries compiled from local OSM, the 2025 lidar sheets and 16 Commons references. Compared the port, museum, villa and chapel from three angles each. Museum canopy and villa orientation are the main uncertainties. 288 tiles verified, 3621 facts and 8 stories, 287 tests passed. The separate tools/landmark_townhouse.patch tested in a writable engine copy rounds the chapel shafts and balls. Stock engine retains square profiles. Offline views, no live server changes. |  | views/heritage-four |
 
 ## Backlog
 
@@ -44,6 +43,7 @@ Task counts exclude skipped work and backlog. They do not measure geographic cov
 
 ## History
 
+- 2026-12-18T13:26:10+00:00 · heritage-four · done · progress — 4/4 · note — Four town_house entries compiled from local OSM, the 2025 lidar sheets and 16 Commons references. Compared the port, museum, villa and chapel from three angles each. Museum canopy and villa orientation are the main uncertainties. 288 tiles verified, 3621 facts and 8 stories, 287 tests passed. The separate tools/landmark_townhouse.patch tested in a writable engine copy rounds the chapel shafts and balls. Stock engine retains square profiles. Offline views, no live server changes. · evidence — views/heritage-four
 - 2026-12-18T13:13:44+00:00 · heritage-four · active · progress — 0/4 · note — Matched entrances and elevations to local OSM and 2025 lidar. Canopy obscures the museum, the villa view is inferred and the chapel is on sheet N-34-82-B-d-4-3. · next step — Compile the four town houses and compare views against the dated photographs · evidence — ../augustow-study/references/city
 - 2026-12-18T10:46:47+00:00 · buildings · active · progress — 2/3 · note — 967 of 978 heights derived from NMPT minus NMT (7 canopy fallbacks to the median, 11 too small). Basilica rebuilt with the new cross_church recipe from measured sections and Commons photos; compared in views/v4-*.png. · next step — Review tier-2 tower gables, aisle arcade band and colours against photos; sample ordinary roofs · evidence — views/v4-front.png
 - 2026-12-18T10:46:47+00:00 · terrain · done · note — terrain.json: 185 x 157 samples at 5 m from GUGiK NMT 1 m (2025-05-13), 122.2-128.8 m PL-EVRF2007-NH. · evidence — gugik/coverage.json

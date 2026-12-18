@@ -43,11 +43,14 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                   "bays_m"?: [...], "storeys"?: [...], "doors"?: [...], "balconies"?: [...],   # a cut corner's own face,
                   "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
      "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
-     "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?}],  # extra volumes, e.g. a raised hall
+     "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?,
+                 "shape"?: "box" | "column" | "sphere"}],  # box by default, top colour applies only to boxes
      "chimneys": [{"t_m", "d_m", "top_m", "size_m"?: [0.9, 0.6]}]}
 
 Without `roof.parts` one part covers the whole oriented rectangle. Walls follow the mapped outline; a roof part covers
-its rectangle. The model declares its body for the far city.
+its rectangle. A column is a round vertical shaft inscribed in the block's rectangle. A sphere needs a square plan
+and stretches vertically to fill the given height. For example a 3 m column on a square base can be added with
+{"rect_m": [0, 0.4, 0, 0.4], "from_m": 0.6, "to_m": 3.6, "shape": "column"}. The model declares its body for the far city.
 """
 
 from math import atan2, cos, hypot, pi, sin
@@ -722,9 +725,23 @@ def _front_gables(st, parts):
 def _extras(st):
     for block in st.params.get("blocks") or []:
         t0, t1, d0, d1 = block["rect_m"]
-        ring = [st.xz(t0, d0), st.xz(t1, d0), st.xz(t1, d1), st.xz(t0, d1)]
-        st.surfaces.prism(ring, float(block["from_m"]), float(block["to_m"]), block.get("color", st.wall),
-                          block.get("top", st.roof))
+        low, high = float(block["from_m"]), float(block["to_m"])
+        color, shape = block.get("color", st.wall), block.get("shape", "box")
+        if shape == "box":
+            ring = [st.xz(t0, d0), st.xz(t1, d0), st.xz(t1, d1), st.xz(t0, d1)]
+            st.surfaces.prism(ring, low, high, color, block.get("top", st.roof))
+        elif shape in ("column", "sphere"):
+            width, depth, height = t1 - t0, d1 - d0, high - low
+            if min(width, depth, height) <= 0 or (shape == "sphere" and abs(width - depth) > 1e-6):
+                raise ValueError(f"{st.where}: {shape} needs positive extents and spheres require a square plan")
+            center = st.p((t0 + t1) / 2, (d0 + d1) / 2, (low + high) / 2)
+            if shape == "column":
+                radius = min(width, depth) / 2
+                st.model.cylinder(center, radius, radius, height, color, sides=16)
+            else:
+                st.model.sphere(center, (width, height, depth), color, sides=12)
+        else:
+            raise ValueError(f"{st.where}: unknown block shape '{shape}'")
     for chimney in st.params.get("chimneys") or []:
         size = chimney.get("size_m", (0.9, 0.6))
         top = float(chimney["top_m"])

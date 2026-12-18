@@ -98,11 +98,10 @@
     },
     "heritage-four": {
       "label": "Water Authority, canal museum, Zasztowt villa and chapel",
-      "status": "active",
-      "progress": "0/4",
-      "note": "Matched entrances and elevations to local OSM and 2025 lidar. Canopy obscures the museum, the villa view is inferred and the chapel is on sheet N-34-82-B-d-4-3.",
-      "next_step": "Compile the four town houses and compare views against the dated photographs",
-      "evidence": "../augustow-study/references/city"
+      "status": "done",
+      "progress": "4/4",
+      "note": "Four town_house entries compiled from local OSM, the 2025 lidar sheets and 16 Commons references. Compared the port, museum, villa and chapel from three angles each. Museum canopy and villa orientation are the main uncertainties. 288 tiles verified, 3621 facts and 8 stories, 287 tests passed. The separate tools/landmark_townhouse.patch tested in a writable engine copy rounds the chapel shafts and balls. Stock engine retains square profiles. Offline views, no live server changes.",
+      "evidence": "views/heritage-four"
     }
   },
   "history": [
@@ -208,6 +207,14 @@
       "note": "Matched entrances and elevations to local OSM and 2025 lidar. Canopy obscures the museum, the villa view is inferred and the chapel is on sheet N-34-82-B-d-4-3.",
       "next_step": "Compile the four town houses and compare views against the dated photographs",
       "evidence": "../augustow-study/references/city"
+    },
+    {
+      "at": "2026-12-18T13:26:10+00:00",
+      "task": "heritage-four",
+      "status": "done",
+      "progress": "4/4",
+      "note": "Four town_house entries compiled from local OSM, the 2025 lidar sheets and 16 Commons references. Compared the port, museum, villa and chapel from three angles each. Museum canopy and villa orientation are the main uncertainties. 288 tiles verified, 3621 facts and 8 stories, 287 tests passed. The separate tools/landmark_townhouse.patch tested in a writable engine copy rounds the chapel shafts and balls. Stock engine retains square profiles. Offline views, no live server changes.",
+      "evidence": "views/heritage-four"
     }
   ]
 }

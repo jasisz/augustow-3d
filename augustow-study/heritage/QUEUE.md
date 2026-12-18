@@ -30,8 +30,32 @@ ZROBIONE: Stara Poczta – 3 budynki (ways 246273171, 246273175, 246273166; zrzu
 wschodnia ściana budynku głównego wyższa w pomiarze niż w modelu).
 U CODEXA (Astra, zlecone 2026-12-18): Zarząd Wodny (247400029), Dworek Zarządu Portu (247400028), Willa Zasztowta
 (439594803), kaplica Klęczącego Pana Jezusa (250105676); zdjęcia w `references/city/`. Po powrocie: build, testy, zrzuty.
-DO ZROBIENIA w zasięgu: śluza Augustów, kaplica Truszkowskich (brak budynku w OSM przy podanych współrzędnych) i
-cmentarze na Zarzeczu, MZA (biblioteka), pomniki.
+ZROBIONE: kaplica Truszkowskich (way 1551117490, 53.84906/22.98925; zrzut `views/c-kaplica-truszkowskich.png`;
+uproszczenia: dach czterospadowy zamiast wielobocznego, wieżyczka jako pełny klocek zamiast ażurowej dzwonniczki).
+OPUBLIKOWANE 2026-12-18: repo jasisz/augustow-3d, strona https://jasisz.github.io/augustow-3d/ (Pages z `docs/`);
+po każdej partii: build → `TYAICOON_BASE=/augustow-3d/ ./Tyaicoon/city package augustow-rynek-tiles --engine --out "$PWD/docs"`
+(najpierw `rm -rf docs`, potem `touch docs/.nojekyll`) → commit → push.
+ZROBIONE: Biblioteka i Muzeum Ziemi Augustowskiej, Hoża 7 (way 245772040; zrzut `views/c-mza-a.png`, kamera
+22.98205,53.83948,48,290,62). Braki: loggia to ciemny panel, nie wnęka; cegła bez faktury i zbyt nasycona; boczne
+elewacje zgadywane (brak zdjęć); strona wejścia przyjęta od trawnika przy Hożej.
+Zdjęcia pobrane, do zrobienia: domek obsługi śluzy (`references/city/sluza-7,8,9.jpg`), Urząd Miejski/ratusz
+(`ratusz-0,2,4,6.jpg`, kategoria „City Hall in Augustów").
+ZROBIONE 2026-12-18 (2. partia): dom obsługi śluzy (way 245882909, `views/c-sluza-dom.png`; strona z gankiem
+przyjęta wg nasłonecznienia na zdjęciu); kaplica Truszkowskich PRZEROBIONA po uwadze użytkownika („źle zorientowana"):
+szczyt wejściowy to ściana SW (lewa strona ramy, krawędź 7,5 m), wieloboczne zamknięcie od NE, przybudówka od NW;
+UWAGA: na bocznej elewacji m liczy się od pełnej głębokości obrysu (9,1 m), nie od długości ściany.
+Codex (Astra) oddał: Zarząd Wodny, Dworek Zarządu Portu, Willa Zasztowta, kaplica Klęczącego Pana Jezusa
+(`views/c-wodny.png`, `c-zasztowt.png`, `c-kleczacy.png` obejrzane; `c-dworek.png` – zrzut nieudany, obejrzeć z bliska).
+Jego łatka silnika (bloki `shape: column | sphere`) nałożona, testy 287 OK.
+LEKCJA: przed wpisem obejrzeć WSZYSTKIE zdjęcia obiektu i wydrukować narożniki obrysu w metrach – nie zgadywać frontu.
+NOWE ŻYCZENIE UŻYTKOWNIKA (2026-12-18): oddać augustowskie TYPY zwykłej zabudowy (bloki z wielkiej płyty, domy
+jednorodzinne – „to też lekko schematy"), zamiast ogólnych ceglanych brył silnika. Plan: zebrać zdjęcia typowych bloków
+i domów (Commons „Streets in Augustów" itd.), pogrupować budynki z OSM (building=apartments/house, kondygnacje,
+obrys, wysokość z pomiaru) w kilka typów i podpiąć typy w profilu miasta (sprawdzić w silniku mechanizm stylów
+zwykłych budynków: `harness/buildings.py`, `docs/BUILD.md`).
+UWAGA DYSK: 2026-12-18 build padł na braku miejsca (48 GB zajmuje tmp innego projektu użytkownika – nie ruszać).
+DO ZROBIENIA w zasięgu: Urząd Miejski (zdjęcia `ratusz-*`, znaleźć budynek w OSM), śluza Augustów (komora),
+cmentarze na Zarzeczu, pomniki.
 
 ## Nadal poza wycinkiem (następne powiększenie na NE)
 Yacht Club, dworzec, cerkiew garnizonowa,
