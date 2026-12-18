@@ -118,7 +118,9 @@ def compile_architecture(context, buildings, geography):
     from .landmark_ribbon import ribbon_block
 
     from .city_defaults import LANDMARKS, DECK_RECIPES, FIT_DECK
-    recipes = dict(GENERIC, ribbon_block=ribbon_block)
+    from .landmark_monument import MONUMENTS
+
+    recipes = dict(GENERIC, ribbon_block=ribbon_block, **MONUMENTS)
     if LANDMARKS:
         recipes.update(LANDMARKS())
     features = {f["id"]: f for layer in (buildings, geography) for f in layer["features"]}

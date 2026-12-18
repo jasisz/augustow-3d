@@ -22,7 +22,8 @@ def review_trees(config, mapped, geography, buildings, land_cover):
     """Apply reviewed, optional inventory checks in a stable metric frame."""
     from .buildings import projection
 
-    fill = config.get("woodland_fill", False)
+    woods, planted = config.get("woodland_fill", False), config.get("planted_covers", ())
+    fill = woods or bool(planted)
     review = config.get("tree_clearance", {})
     if not fill and not review:
         return mapped, {}
@@ -34,7 +35,7 @@ def review_trees(config, mapped, geography, buildings, land_cover):
     if fill:
         generated = list(woodland_fill(
             land_cover, mapped, project, unproject, config.get("sparse_woodlands", ()),
-            config.get("woodland_stride", 1), source_url=config["source"]["url"]))
+            config.get("woodland_stride", 1), source_url=config["source"]["url"], planted=planted, woods=woods))
     candidates = mapped + generated
     clear = clear_obstacles(candidates, buildings, geography)
     rendered, withheld = street_clearance(clear, geography, review, project)

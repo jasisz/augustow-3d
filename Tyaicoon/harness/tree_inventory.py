@@ -115,7 +115,8 @@ def match_inventory(mapped, municipal, project, id_field):
     return matches, unresolved
 
 
-def woodland_fill(land_cover, trees, project, unproject, sparse_woodlands=(), stride=1, *, source_url=None):
+def woodland_fill(land_cover, trees, project, unproject, sparse_woodlands=(), stride=1, *, source_url=None,
+                  planted=(), woods=True):
     """Fill unrecorded components and surveyed gaps in explicitly reviewed woods."""
 
     if type(stride) is not int or not 1 <= stride <= 3:
@@ -124,14 +125,17 @@ def woodland_fill(land_cover, trees, project, unproject, sparse_woodlands=(), st
     if set(sparse_woodlands) - available:
         raise ValueError("Unknown sparse woodland")
     index = STRtree([Point(f["geometry"]["coordinates"]) for f in trees])
-    if sparse_woodlands:
+    # Reviewed tree-covered ground of any other cover (a park under old trees): filled like a sparse wood.
+    if set(planted) - {f["id"] for f in land_cover["features"]}:
+        raise ValueError("Unknown planted cover")
+    if sparse_woodlands or planted:
         metric_index = STRtree([Point(project(*f["geometry"]["coordinates"])) for f in trees])
     for cover in land_cover["features"]:
-        if cover["properties"]["cover"] != "woodland":
+        if cover["id"] not in planted and (not woods or cover["properties"]["cover"] != "woodland"):
             continue
         geometry = shape(cover["geometry"])
         parts = geometry.geoms if geometry.geom_type == "MultiPolygon" else [geometry]
-        sparse = cover["id"] in sparse_woodlands
+        sparse = cover["id"] in sparse_woodlands or cover["id"] in planted
         for part in parts:
             if not sparse and len(index.query(part, predicate="intersects")):
                 continue
@@ -161,7 +165,8 @@ def woodland_fill(land_cover, trees, project, unproject, sparse_woodlands=(), st
                         continue
                     leaf_type = cover["properties"].get("leafType")
                     needle = leaf_type == "needleleaved" or (
-                        leaf_type not in {"broadleaved", "needleleaved"} and _variation(identifier + "f") < 0.28)
+                        leaf_type not in {"broadleaved", "needleleaved"} and cover["id"] not in planted
+                        and _variation(identifier + "f") < 0.28)
                     props = dict(form="conifer" if needle else "broadleaf", leafType=leaf_type,
                                  species=None, genus=None, coverId=cover["id"], sourceUrl=source_url or OSM_SOURCE["url"])
                     yield _finish(identifier, list(unproject(x, y)), props, "Synthetic", "Unknown", None, None, None)

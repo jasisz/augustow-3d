@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "osm_snapshot": "2026-12-18",
+ "sources": [],
+ "fountains": [
+  {
+   "id": "fountain-rynek",
+   "name": "Fontanna w parku na Rynku Zygmunta Augusta",
+   "family": "musical_fountain",
+   "radius_m": 4.5,
+   "confidence": "Estimated",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.977993,
+     53.844219
+    ]
+   },
+   "osm": "node/838078465",
+   "evidence": "Position from OpenStreetMap node 838078465; basin size and jets are estimates, no dated photograph was reviewed."
+  }
+ ]
+}
