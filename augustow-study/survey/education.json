@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "crs": "EPSG:4326",
+  "osm_snapshot": "2026-12-18T10:20:50Z",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "date": "2026-12-18",
+      "status": "Observed"
+    }
+  ],
+  "sha256": "0e4d3586d10335dbc15ad6dc83f67653adefe6fc8813588df5904632a5421913",
+  "boundary_sha256": null,
+  "bounds": [
+    22.974,
+    53.8412,
+    22.988,
+    53.8482
+  ],
+  "sites": [
+    {
+      "osm": "node/10852813504",
+      "kind": "kindergarten",
+      "amenity": "kindergarten",
+      "name": "Żłobek nr 1 w Augustowie",
+      "operator": "Gmina Miasto Augustów",
+      "location": [
+        22.9831489,
+        53.8442937
+      ]
+    },
+    {
+      "osm": "node/12029874163",
+      "kind": "school",
+      "amenity": "school",
+      "name": "Szkoła Podstawowa nr 2",
+      "operator": null,
+      "location": [
+        22.9743743,
+        53.8432758
+      ]
+    },
+    {
+      "osm": "node/2530441671",
+      "kind": "kindergarten",
+      "amenity": "kindergarten",
+      "name": "Przedszkole nr 4",
+      "operator": null,
+      "location": [
+        22.983751,
+        53.8451569
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "osm": "way/228291562",
+      "kind": "school",
+      "name": "Szkoła Podstawowa nr 2",
+      "sites": [
+        "node/12029874163"
+      ],
+      "match": "building-tag",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.9738964,
+              53.8430612
+            ],
+            [
+              22.9742332,
+              53.843305
+            ],
+            [
+              22.9742004,
+              53.8433211
+            ],
+            [
+              22.9743238,
+              53.8434092
+            ],
+            [
+              22.9745772,
+              53.8432844
+            ],
+            [
+              22.9744511,
+              53.8431945
+            ],
+            [
+              22.9744763,
+              53.8431822
+            ],
+            [
+              22.9744652,
+              53.8431738
+            ],
+            [
+              22.9744401,
+              53.8431861
+            ],
+            [
+              22.9741179,
+              53.8429539
+            ],
+            [
+              22.9738964,
+              53.8430612
+            ]
+          ]
+        ]
+      },
+      "origin": [
+        22.9742433,
+        53.843178
+      ],
+      "floors": 3,
+      "height_m": null,
+      "roof": null,
+      "finish": {}
+    },
+    {
+      "osm": "way/245889948",
+      "kind": "school",
+      "name": null,
+      "sites": [],
+      "match": "building-tag",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.9871798,
+              53.8424453
+            ],
+            [
+              22.9872244,
+              53.842501
+            ],
+            [
+              22.9873284,
+              53.8424719
+            ],
+            [
+              22.9872838,
+              53.8424163
+            ],
+            [
+              22.9871798,
+              53.8424453
+            ]
+          ]
+        ]
+      },
+      "origin": [
+        22.9872541,
+        53.8424586
+      ],
+      "floors": null,
+      "height_m": null,
+      "roof": null,
+      "finish": {}
+    },
+    {
+      "osm": "way/245889956",
+      "kind": "school",
+      "name": null,
+      "sites": [],
+      "match": "building-tag",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.9868538,
+              53.8422181
+            ],
+            [
+              22.9869385,
+              53.8423074
+            ],
+            [
+              22.9871633,
+              53.8422332
+            ],
+            [
+              22.9870802,
+              53.8421434
+            ],
+            [
+              22.9868538,
+              53.8422181
+            ]
+          ]
+        ]
+      },
+      "origin": [
+        22.9870086,
+        53.8422257
+      ],
+      "floors": null,
+      "height_m": null,
+      "roof": null,
+      "finish": {}
+    },
+    {
+      "osm": "way/245889962",
+      "kind": "school",
+      "name": null,
+      "sites": [],
+      "match": "building-tag",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.9874541,
+              53.8421194
+            ],
+            [
+              22.9875077,
+              53.8421764
+            ],
+            [
+              22.9876284,
+              53.8421369
+            ],
+            [
+              22.9875747,
+              53.8420799
+            ],
+            [
+              22.9874541,
+              53.8421194
+            ]
+          ]
+        ]
+      },
+      "origin": [
+        22.9875412,
+        53.8421282
+      ],
+      "floors": null,
+      "height_m": null,
+      "roof": null,
+      "finish": {}
+    },
+    {
+      "osm": "way/245889967",
+      "kind": "school",
+      "name": null,
+      "sites": [],
+      "match": "building-tag",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.9870802,
+              53.8421434
+            ],
+            [
+              22.9871633,
+              53.8422332
+            ],
+            [
+              22.9873925,
+              53.8421576
+            ],
+            [
+              22.9873079,
+              53.8420683
+            ],
+            [
+              22.9870802,
+              53.8421434
+            ]
+          ]
+        ]
+      },
+      "origin": [
+        22.9872363,
+        53.8421505
+      ],
+      "floors": null,
+      "height_m": null,
+      "roof": null,
+      "finish": {}
+    },
+    {
+      "osm": "way/245889970",
+      "kind": "school",
+      "name": null,
+      "sites": [],
+      "match": "building-tag",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.9863812,
+              53.8421886
+            ],
+            [
+              22.9865623,
+              53.8423595
+            ],
+            [
+              22.986695,
+              53.8423105
+            ],
+            [
+              22.9865139,
+              53.8421396
+            ],
+            [
+              22.9863812,
+              53.8421886
+            ]
+          ]
+        ]
+      },
+      "origin": [
+        22.9865381,
+        53.8422496
+      ],
+      "floors": null,
+      "height_m": null,
+      "roof": null,
+      "finish": {}
+    },
+    {
+      "osm": "way/245889972",
+      "kind": "school",
+      "name": null,
+      "sites": [],
+      "match": "building-tag",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.9876823,
+              53.842353
+            ],
+            [
+              22.9877753,
+              53.8424484
+            ],
+            [
+              22.9879985,
+              53.8423727
+            ],
+            [
+              22.9879055,
+              53.8422773
+            ],
+            [
+              22.9876823,
+              53.842353
+            ]
+          ]
+        ]
+      },
+      "origin": [
+        22.9878404,
+        53.8423629
+      ],
+      "floors": null,
+      "height_m": null,
+      "roof": null,
+      "finish": {}
+    }
+  ]
+}

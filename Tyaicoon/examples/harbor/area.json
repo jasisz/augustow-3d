@@ -1,0 +1,40 @@
+{
+  "id": "harbor",
+  "title": "Alder Harbor",
+  "bbox": [
+    -0.00185052,
+    -0.00113379,
+    0.00185052,
+    0.00113379
+  ],
+  "osm_file": "district.osm",
+  "source": {
+    "name": "Tyaicoon sample district",
+    "url": "urn:tyaicoon:example:harbor",
+    "license": "GPL-3.0-or-later",
+    "date": "2026-12-16",
+    "status": "Synthetic"
+  },
+  "water_service_file": "water-service.json",
+  "water_checks": [
+    {"role": "surface", "type": "harbour", "at": [0, -0.001]}
+  ],
+  "traffic": true,
+  "intro_file": "intro.json",
+  "credits_file": "credits.json",
+  "stories_file": "stories.json",
+  "clock": {
+    "date": "2026-06-21",
+    "timeZone": "UTC"
+  },
+  "tile_size_m": 125,
+  "architecture_file": "architecture.json",
+  "road_traffic_file": "traffic.json",
+  "transit": {
+    "date": "2026-06-21",
+    "file": "shuttle.zip",
+    "url": "urn:tyaicoon:example:shuttle",
+    "terms": "GPL-3.0-or-later, fictional timetable"
+  },
+  "live_transit_fleet": "fleet.json"
+}

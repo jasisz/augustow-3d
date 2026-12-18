@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "crs": "EPSG:4326",
+  "osm_snapshot": "2026-12-18T10:20:50Z",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "date": "2026-12-18",
+      "status": "Observed"
+    }
+  ],
+  "sha256": "0e4d3586d10335dbc15ad6dc83f67653adefe6fc8813588df5904632a5421913",
+  "boundary_sha256": null,
+  "bounds": [
+    22.974,
+    53.8412,
+    22.988,
+    53.8482
+  ],
+  "atlas": []
+}

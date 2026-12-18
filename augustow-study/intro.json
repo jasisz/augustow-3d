@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "title": "Augustów",
+  "absence_days": 14,
+  "greetings": {
+    "05:00": "Dzień dobry",
+    "11:00": "Witaj nad Nettą",
+    "18:00": "Dobry wieczór"
+  },
+  "shots": [
+    {
+      "bearing": 25.0,
+      "distance": 3.7,
+      "eye": 0.36,
+      "aim": 0.46,
+      "title_y": 0.35,
+      "greeting_y": 0.73,
+      "offset": 0,
+      "target": "building-osm-way-220584432"
+    }
+  ]
+}

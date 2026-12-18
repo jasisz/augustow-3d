@@ -1,0 +1,2790 @@
+{
+  "version": 1,
+  "crs": "EPSG:4326",
+  "osm_snapshot": "2026-12-18T10:20:50Z",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "date": "2026-12-18",
+      "status": "Observed"
+    }
+  ],
+  "sha256": "0e4d3586d10335dbc15ad6dc83f67653adefe6fc8813588df5904632a5421913",
+  "boundary_sha256": null,
+  "bounds": [
+    22.974,
+    53.8412,
+    22.988,
+    53.8482
+  ],
+  "candidates": [
+    {
+      "id": "way/220584432",
+      "name": "Bazylika Najświętszego Serca Pana Jezusa",
+      "feature_ids": [
+        "way/220584432"
+      ],
+      "aliases": [
+        "Basilica of the Sacred Heart of Jesus",
+        "Kościół pw. Najświętszego Serca Jezusowego",
+        "Kościół pw. Najświętszego Serca Pana Jezusa",
+        "Касцёл Найсвяцейшага Сэрца Езуса і Св. Барталамея",
+        "Костел Святого Сердца Иисуса и Св. Бартоломея",
+        "耶稣圣心大殿"
+      ],
+      "location": [
+        22.981415738228378,
+        53.8429941
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "3 Maja 10"
+      ],
+      "discovery_channels": [
+        "church",
+        "heritage",
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 11,
+      "signals": [
+        "heritage",
+        "historic",
+        "wikidata",
+        "wikipedia",
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/13114041211",
+      "name": "Ławeczka Beaty",
+      "feature_ids": [
+        "node/13114041211"
+      ],
+      "aliases": [],
+      "location": [
+        22.9811287,
+        53.844781
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "heritage",
+        "monument"
+      ],
+      "work_status": "needs review",
+      "priority": 6,
+      "signals": [
+        "historic",
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/14133920796",
+      "name": "Pomnik Żołnierzy Wyklętych",
+      "feature_ids": [
+        "node/14133920796"
+      ],
+      "aliases": [],
+      "location": [
+        22.9863183,
+        53.8475606
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "heritage",
+        "monument"
+      ],
+      "work_status": "needs review",
+      "priority": 6,
+      "signals": [
+        "historic",
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/846078373",
+      "name": "kolumna króla Zygmunta II Augusta",
+      "feature_ids": [
+        "node/846078373"
+      ],
+      "aliases": [],
+      "location": [
+        22.97894,
+        53.8438393
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "heritage",
+        "monument"
+      ],
+      "work_status": "needs review",
+      "priority": 6,
+      "signals": [
+        "historic",
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/13000939823",
+      "name": "Kaplica domowa",
+      "feature_ids": [
+        "node/13000939823"
+      ],
+      "aliases": [],
+      "location": [
+        22.9795708,
+        53.8468402
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "church"
+      ],
+      "work_status": "needs review",
+      "priority": 5,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/3904544597",
+      "name": "Kościół Zielonoświątkowy w Augustowie",
+      "feature_ids": [
+        "node/3904544597"
+      ],
+      "aliases": [],
+      "location": [
+        22.98472,
+        53.8424745
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "3 Maja 31"
+      ],
+      "discovery_channels": [
+        "church"
+      ],
+      "work_status": "needs review",
+      "priority": 5,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/6467627062",
+      "name": "node/6467627062",
+      "feature_ids": [
+        "node/6467627062"
+      ],
+      "aliases": [],
+      "location": [
+        22.9820529,
+        53.8430285
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "heritage",
+        "monument"
+      ],
+      "work_status": "needs review",
+      "priority": 5,
+      "signals": [
+        "historic"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/6467627063",
+      "name": "node/6467627063",
+      "feature_ids": [
+        "node/6467627063"
+      ],
+      "aliases": [],
+      "location": [
+        22.9811337,
+        53.8432297
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "heritage",
+        "monument"
+      ],
+      "work_status": "needs review",
+      "priority": 5,
+      "signals": [
+        "historic"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/6467627064",
+      "name": "node/6467627064",
+      "feature_ids": [
+        "node/6467627064"
+      ],
+      "aliases": [],
+      "location": [
+        22.9809047,
+        53.8431083
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "heritage"
+      ],
+      "work_status": "needs review",
+      "priority": 5,
+      "signals": [
+        "historic"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/846078434",
+      "name": "node/846078434",
+      "feature_ids": [
+        "node/846078434"
+      ],
+      "aliases": [],
+      "location": [
+        22.9785953,
+        53.8439742
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "heritage",
+        "monument"
+      ],
+      "work_status": "needs review",
+      "priority": 5,
+      "signals": [
+        "historic"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/9941109811",
+      "name": "#AUGUSTÓW",
+      "feature_ids": [
+        "node/9941109811"
+      ],
+      "aliases": [],
+      "location": [
+        22.9879384,
+        53.8463134
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "monument"
+      ],
+      "work_status": "needs review",
+      "priority": 5,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/245868881",
+      "name": "way/245868881",
+      "feature_ids": [
+        "way/245868881"
+      ],
+      "aliases": [],
+      "location": [
+        22.97709908131803,
+        53.841935050000004
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Wojska Polskiego 14"
+      ],
+      "discovery_channels": [
+        "heritage"
+      ],
+      "work_status": "needs review",
+      "priority": 5,
+      "signals": [
+        "historic"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/244873563",
+      "name": "way/244873563",
+      "feature_ids": [
+        "way/244873563"
+      ],
+      "aliases": [],
+      "location": [
+        22.977516619451958,
+        53.8450064
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Rynek Zygmunta Augusta 28"
+      ],
+      "discovery_channels": [
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 4,
+      "signals": [
+        "wikidata",
+        "wikipedia"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/10720862600",
+      "name": "Mostowa/Nadrzeczna (n/ż) (22)",
+      "feature_ids": [
+        "node/10720862600"
+      ],
+      "aliases": [],
+      "location": [
+        22.9833304,
+        53.8462796
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/10720862601",
+      "name": "Rynek Zygmunta Augusta (13)",
+      "feature_ids": [
+        "node/10720862601"
+      ],
+      "aliases": [],
+      "location": [
+        22.979179,
+        53.8445379
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/10720862602",
+      "name": "Jonkajtysa/Szkoła nr 2 (71)",
+      "feature_ids": [
+        "node/10720862602"
+      ],
+      "aliases": [],
+      "location": [
+        22.9757185,
+        53.8429035
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/10732802325",
+      "name": "Jonkajtysa (21)",
+      "feature_ids": [
+        "node/10732802325"
+      ],
+      "aliases": [],
+      "location": [
+        22.9765757,
+        53.8425121
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/10732920592",
+      "name": "3.Maja/Kino (12)",
+      "feature_ids": [
+        "node/10732920592"
+      ],
+      "aliases": [],
+      "location": [
+        22.9869938,
+        53.8414755
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/10732920598",
+      "name": "3.Maja/Kino ISKRA (34)",
+      "feature_ids": [
+        "node/10732920598"
+      ],
+      "aliases": [],
+      "location": [
+        22.9865004,
+        53.8416661
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/10852813504",
+      "name": "Żłobek nr 1 w Augustowie",
+      "feature_ids": [
+        "node/10852813504"
+      ],
+      "aliases": [],
+      "location": [
+        22.9831489,
+        53.8442937
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Jana Kilińskiego 6"
+      ],
+      "discovery_channels": [
+        "kindergarten"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/10867383781",
+      "name": "Żabka",
+      "feature_ids": [
+        "node/10867383781"
+      ],
+      "aliases": [
+        "Żabka",
+        "Жабка"
+      ],
+      "location": [
+        22.9824854,
+        53.8458224
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/12029874163",
+      "name": "Szkoła Podstawowa nr 2",
+      "feature_ids": [
+        "node/12029874163"
+      ],
+      "aliases": [
+        "Q54058",
+        "Zygmunt II August, założyciel Augustowa",
+        "pl:Zygmunt II August"
+      ],
+      "location": [
+        22.9743743,
+        53.8432758
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "school"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/12029904251",
+      "name": "Augustów Dworzec PKS",
+      "feature_ids": [
+        "node/12029904251"
+      ],
+      "aliases": [],
+      "location": [
+        22.9764468,
+        53.8434874
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/12029904254",
+      "name": "Augustów Dworzec PKS",
+      "feature_ids": [
+        "node/12029904254"
+      ],
+      "aliases": [],
+      "location": [
+        22.9765981,
+        53.843294
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/13307175603",
+      "name": "ESCAPE Marek Kondracki",
+      "feature_ids": [
+        "node/13307175603"
+      ],
+      "aliases": [],
+      "location": [
+        22.9815644,
+        53.8416585
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Księdza Ignacego Skorupki 12"
+      ],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/13626867220",
+      "name": "Nowomiejska/Szkoła Społeczna (95)",
+      "feature_ids": [
+        "node/13626867220"
+      ],
+      "aliases": [],
+      "location": [
+        22.9753189,
+        53.8480553
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/13626867221",
+      "name": "Nowomiejska/Targowisko Miejskie (96)",
+      "feature_ids": [
+        "node/13626867221"
+      ],
+      "aliases": [],
+      "location": [
+        22.9792087,
+        53.84673
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/13626867225",
+      "name": "Nadrzeczna/Mostowa (97)",
+      "feature_ids": [
+        "node/13626867225"
+      ],
+      "aliases": [],
+      "location": [
+        22.9828132,
+        53.8469316
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/13626867226",
+      "name": "Nadrzeczna/Wierzbna (101)",
+      "feature_ids": [
+        "node/13626867226"
+      ],
+      "aliases": [],
+      "location": [
+        22.9800517,
+        53.8477819
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/14148505454",
+      "name": "Żabka",
+      "feature_ids": [
+        "node/14148505454"
+      ],
+      "aliases": [
+        "Żabka",
+        "Жабка"
+      ],
+      "location": [
+        22.9777275,
+        53.8420778
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "UL. WOJSKA POLSKIEGO 13"
+      ],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524130506",
+      "name": "Augustów Dworzec PKS",
+      "feature_ids": [
+        "node/2524130506"
+      ],
+      "aliases": [],
+      "location": [
+        22.9767222,
+        53.8434087
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524130508",
+      "name": "Augustów Dworzec PKS",
+      "feature_ids": [
+        "node/2524130508"
+      ],
+      "aliases": [],
+      "location": [
+        22.9768463,
+        53.8435235
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524130509",
+      "name": "Augustów Dworzec PKS",
+      "feature_ids": [
+        "node/2524130509"
+      ],
+      "aliases": [],
+      "location": [
+        22.9766601,
+        53.8433513
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524130511",
+      "name": "Augustów Dworzec PKS",
+      "feature_ids": [
+        "node/2524130511"
+      ],
+      "aliases": [],
+      "location": [
+        22.9767842,
+        53.8434661
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524135685",
+      "name": "ABC Rowery",
+      "feature_ids": [
+        "node/2524135685"
+      ],
+      "aliases": [],
+      "location": [
+        22.9806833,
+        53.8456941
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530339221",
+      "name": "Gama",
+      "feature_ids": [
+        "node/2530339221"
+      ],
+      "aliases": [],
+      "location": [
+        22.9792024,
+        53.8446687
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530441671",
+      "name": "Przedszkole nr 4",
+      "feature_ids": [
+        "node/2530441671"
+      ],
+      "aliases": [],
+      "location": [
+        22.983751,
+        53.8451569
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Jana Kilińskiego 10a"
+      ],
+      "discovery_channels": [
+        "kindergarten"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530741371",
+      "name": "Wędkarski Jan Kamiński",
+      "feature_ids": [
+        "node/2530741371"
+      ],
+      "aliases": [],
+      "location": [
+        22.9829219,
+        53.8457995
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/2539579763",
+      "name": "Społem",
+      "feature_ids": [
+        "node/2539579763"
+      ],
+      "aliases": [],
+      "location": [
+        22.9803778,
+        53.845156
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/3042742613",
+      "name": "Sklep Piekarniczy",
+      "feature_ids": [
+        "node/3042742613"
+      ],
+      "aliases": [],
+      "location": [
+        22.9773225,
+        53.842309
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/3042744139",
+      "name": "Stokrotka",
+      "feature_ids": [
+        "node/3042744139"
+      ],
+      "aliases": [],
+      "location": [
+        22.9759311,
+        53.8450548
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/7306109567",
+      "name": "Bobolandia",
+      "feature_ids": [
+        "node/7306109567"
+      ],
+      "aliases": [],
+      "location": [
+        22.9829713,
+        53.8429028
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/8558692761",
+      "name": "Adaśko",
+      "feature_ids": [
+        "node/8558692761"
+      ],
+      "aliases": [],
+      "location": [
+        22.9821965,
+        53.8451877
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/8558692762",
+      "name": "Lewiatan",
+      "feature_ids": [
+        "node/8558692762"
+      ],
+      "aliases": [],
+      "location": [
+        22.9805161,
+        53.8448231
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/9104962884",
+      "name": "Mostowa/Nadrzeczna (n/ż) (22)",
+      "feature_ids": [
+        "node/9104962884"
+      ],
+      "aliases": [],
+      "location": [
+        22.9832837,
+        53.8462875
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/9104962885",
+      "name": "Mostowa/Sienkiewicza (n/ż) (23)",
+      "feature_ids": [
+        "node/9104962885"
+      ],
+      "aliases": [],
+      "location": [
+        22.983449,
+        53.8463252
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/9104962886",
+      "name": "Rynek Zygmunta Augusta (13)",
+      "feature_ids": [
+        "node/9104962886"
+      ],
+      "aliases": [],
+      "location": [
+        22.9792326,
+        53.8445717
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/9104962887",
+      "name": "3.Maja/Kino (12)",
+      "feature_ids": [
+        "node/9104962887"
+      ],
+      "aliases": [],
+      "location": [
+        22.9859495,
+        53.8419547
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/9104962888",
+      "name": "3.Maja/Kino ISKRA (34)",
+      "feature_ids": [
+        "node/9104962888"
+      ],
+      "aliases": [],
+      "location": [
+        22.9863321,
+        53.841646
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/9104962891",
+      "name": "Jonkajtysa/Szkoła nr 2 (71)",
+      "feature_ids": [
+        "node/9104962891"
+      ],
+      "aliases": [],
+      "location": [
+        22.975667,
+        53.8428247
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/9104962892",
+      "name": "Jonkajtysa (21)",
+      "feature_ids": [
+        "node/9104962892"
+      ],
+      "aliases": [],
+      "location": [
+        22.9766491,
+        53.8425608
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/9943168213",
+      "name": "Drogeria Natura",
+      "feature_ids": [
+        "node/9943168213"
+      ],
+      "aliases": [],
+      "location": [
+        22.9808223,
+        53.8437484
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/1298644423",
+      "name": "Augustów Dworzec PKS",
+      "feature_ids": [
+        "way/1298644423"
+      ],
+      "aliases": [],
+      "location": [
+        22.976771986119108,
+        53.84337005
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "transport"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/1529895654",
+      "name": "trafostacja",
+      "feature_ids": [
+        "way/1529895654"
+      ],
+      "aliases": [],
+      "location": [
+        22.981094414361703,
+        53.84125825
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/198312073",
+      "name": "Portowa",
+      "feature_ids": [
+        "way/198312073"
+      ],
+      "aliases": [
+        "prowadzi do portu pasażerskiego Żeglugi Augustowskiej"
+      ],
+      "location": [
+        22.9899029,
+        53.845792
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/217424554",
+      "name": "Kasa Rolniczego Ubezpieczenia Społecznego w Augustowie",
+      "feature_ids": [
+        "way/217424554"
+      ],
+      "aliases": [
+        "KRUS w Augustowie"
+      ],
+      "location": [
+        22.985282911397036,
+        53.84332955
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Młyńska 29"
+      ],
+      "discovery_channels": [
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/244266865",
+      "name": "Albatros",
+      "feature_ids": [
+        "way/244266865"
+      ],
+      "aliases": [],
+      "location": [
+        22.981053003619564,
+        53.84495165
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Mostowa 3"
+      ],
+      "discovery_channels": [
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/244878098",
+      "name": "Plebania",
+      "feature_ids": [
+        "way/244878098"
+      ],
+      "aliases": [],
+      "location": [
+        22.979919147310966,
+        53.84219295
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Ks. Skorupki 4"
+      ],
+      "discovery_channels": [
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/244949311",
+      "name": "Starostwo Powiatowe",
+      "feature_ids": [
+        "way/244949311"
+      ],
+      "aliases": [],
+      "location": [
+        22.984419803719195,
+        53.842712250000005
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "3 Maja 29"
+      ],
+      "discovery_channels": [
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/245171293",
+      "name": "Lidl",
+      "feature_ids": [
+        "way/245171293"
+      ],
+      "aliases": [],
+      "location": [
+        22.97550950135477,
+        53.84160005
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Wojska Polskiego 28"
+      ],
+      "discovery_channels": [
+        "landmark",
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/245880074",
+      "name": "Zakład Ubezpieczeń Społecznych",
+      "feature_ids": [
+        "way/245880074"
+      ],
+      "aliases": [],
+      "location": [
+        22.98614171769594,
+        53.84244735
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Hoża 8"
+      ],
+      "discovery_channels": [
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/247013790",
+      "name": "Dom zakonny Sióstr Loretanek",
+      "feature_ids": [
+        "way/247013790"
+      ],
+      "aliases": [],
+      "location": [
+        22.979609939323467,
+        53.8468556
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Nowomiejska 22"
+      ],
+      "discovery_channels": [
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/250102563",
+      "name": "Urząd Skarbowy w Augustowie",
+      "feature_ids": [
+        "way/250102563"
+      ],
+      "aliases": [],
+      "location": [
+        22.976361728766374,
+        53.84296605
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Żabia 7"
+      ],
+      "discovery_channels": [
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/41336330",
+      "name": "Mostowa",
+      "feature_ids": [
+        "way/41336330"
+      ],
+      "aliases": [
+        "droga przez most na rzece Netcie"
+      ],
+      "location": [
+        22.9851016,
+        53.8475608
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "structure"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/439600693",
+      "name": "Mostowa",
+      "feature_ids": [
+        "way/439600693"
+      ],
+      "aliases": [
+        "droga przez most na rzece Netcie"
+      ],
+      "location": [
+        22.9840824,
+        53.8468654
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/466557985",
+      "name": "Pod Jabłoniami",
+      "feature_ids": [
+        "way/466557985"
+      ],
+      "aliases": [],
+      "location": [
+        22.98572701150689,
+        53.8463966
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [
+        "Rybacka 3"
+      ],
+      "discovery_channels": [
+        "landmark"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "way/993139517",
+      "name": "Portowa",
+      "feature_ids": [
+        "way/993139517"
+      ],
+      "aliases": [
+        "prowadzi do portu pasażerskiego Żeglugi Augustowskiej"
+      ],
+      "location": [
+        22.9865074,
+        53.8475601
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 1,
+      "signals": [
+        "name"
+      ],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524130510",
+      "name": "node/2524130510",
+      "feature_ids": [
+        "node/2524130510"
+      ],
+      "aliases": [],
+      "location": [
+        22.9770167,
+        53.8435958
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524135687",
+      "name": "node/2524135687",
+      "feature_ids": [
+        "node/2524135687"
+      ],
+      "aliases": [],
+      "location": [
+        22.9793339,
+        53.8433678
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524135688",
+      "name": "node/2524135688",
+      "feature_ids": [
+        "node/2524135688"
+      ],
+      "aliases": [],
+      "location": [
+        22.9803239,
+        53.8439345
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524135689",
+      "name": "node/2524135689",
+      "feature_ids": [
+        "node/2524135689"
+      ],
+      "aliases": [],
+      "location": [
+        22.9789131,
+        53.8451023
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524264249",
+      "name": "node/2524264249",
+      "feature_ids": [
+        "node/2524264249"
+      ],
+      "aliases": [],
+      "location": [
+        22.9808782,
+        53.8442355
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2524264250",
+      "name": "node/2524264250",
+      "feature_ids": [
+        "node/2524264250"
+      ],
+      "aliases": [],
+      "location": [
+        22.9809345,
+        53.8442845
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530339218",
+      "name": "node/2530339218",
+      "feature_ids": [
+        "node/2530339218"
+      ],
+      "aliases": [],
+      "location": [
+        22.9784541,
+        53.8449218
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530339220",
+      "name": "node/2530339220",
+      "feature_ids": [
+        "node/2530339220"
+      ],
+      "aliases": [],
+      "location": [
+        22.9779069,
+        53.845232
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530341063",
+      "name": "node/2530341063",
+      "feature_ids": [
+        "node/2530341063"
+      ],
+      "aliases": [],
+      "location": [
+        22.976617,
+        53.8436956
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530341065",
+      "name": "node/2530341065",
+      "feature_ids": [
+        "node/2530341065"
+      ],
+      "aliases": [],
+      "location": [
+        22.9784567,
+        53.8453792
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530741354",
+      "name": "node/2530741354",
+      "feature_ids": [
+        "node/2530741354"
+      ],
+      "aliases": [],
+      "location": [
+        22.980752,
+        53.8457726
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530741355",
+      "name": "node/2530741355",
+      "feature_ids": [
+        "node/2530741355"
+      ],
+      "aliases": [],
+      "location": [
+        22.9770721,
+        53.8427706
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530741356",
+      "name": "node/2530741356",
+      "feature_ids": [
+        "node/2530741356"
+      ],
+      "aliases": [],
+      "location": [
+        22.9871741,
+        53.8479954
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530741357",
+      "name": "node/2530741357",
+      "feature_ids": [
+        "node/2530741357"
+      ],
+      "aliases": [],
+      "location": [
+        22.9804918,
+        53.8439069
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530741358",
+      "name": "node/2530741358",
+      "feature_ids": [
+        "node/2530741358"
+      ],
+      "aliases": [],
+      "location": [
+        22.9849225,
+        53.8416154
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530741360",
+      "name": "node/2530741360",
+      "feature_ids": [
+        "node/2530741360"
+      ],
+      "aliases": [],
+      "location": [
+        22.9805266,
+        53.8438911
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530741362",
+      "name": "node/2530741362",
+      "feature_ids": [
+        "node/2530741362"
+      ],
+      "aliases": [],
+      "location": [
+        22.9851826,
+        53.8428372
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530741365",
+      "name": "node/2530741365",
+      "feature_ids": [
+        "node/2530741365"
+      ],
+      "aliases": [],
+      "location": [
+        22.976817,
+        53.8425284
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530741366",
+      "name": "node/2530741366",
+      "feature_ids": [
+        "node/2530741366"
+      ],
+      "aliases": [],
+      "location": [
+        22.9783971,
+        53.8457298
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530742417",
+      "name": "node/2530742417",
+      "feature_ids": [
+        "node/2530742417"
+      ],
+      "aliases": [],
+      "location": [
+        22.9806448,
+        53.8421377
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530742420",
+      "name": "node/2530742420",
+      "feature_ids": [
+        "node/2530742420"
+      ],
+      "aliases": [],
+      "location": [
+        22.9853381,
+        53.8423116
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2530742421",
+      "name": "node/2530742421",
+      "feature_ids": [
+        "node/2530742421"
+      ],
+      "aliases": [],
+      "location": [
+        22.9776032,
+        53.8450337
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/2539579696",
+      "name": "node/2539579696",
+      "feature_ids": [
+        "node/2539579696"
+      ],
+      "aliases": [],
+      "location": [
+        22.9804583,
+        53.8454345
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/823520965",
+      "name": "node/823520965",
+      "feature_ids": [
+        "node/823520965"
+      ],
+      "aliases": [],
+      "location": [
+        22.9789571,
+        53.8427702
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "retail"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/838078465",
+      "name": "node/838078465",
+      "feature_ids": [
+        "node/838078465"
+      ],
+      "aliases": [],
+      "location": [
+        22.9779936,
+        53.8442187
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "fountain"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133490",
+      "name": "node/9005133490",
+      "feature_ids": [
+        "node/9005133490"
+      ],
+      "aliases": [],
+      "location": [
+        22.9796897,
+        53.8439524
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133491",
+      "name": "node/9005133491",
+      "feature_ids": [
+        "node/9005133491"
+      ],
+      "aliases": [],
+      "location": [
+        22.979441,
+        53.8437637
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133492",
+      "name": "node/9005133492",
+      "feature_ids": [
+        "node/9005133492"
+      ],
+      "aliases": [],
+      "location": [
+        22.9791511,
+        53.8435558
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133493",
+      "name": "node/9005133493",
+      "feature_ids": [
+        "node/9005133493"
+      ],
+      "aliases": [],
+      "location": [
+        22.9795503,
+        53.8424093
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133494",
+      "name": "node/9005133494",
+      "feature_ids": [
+        "node/9005133494"
+      ],
+      "aliases": [],
+      "location": [
+        22.9787434,
+        53.8432744
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133495",
+      "name": "node/9005133495",
+      "feature_ids": [
+        "node/9005133495"
+      ],
+      "aliases": [],
+      "location": [
+        22.9785791,
+        53.8433547
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133496",
+      "name": "node/9005133496",
+      "feature_ids": [
+        "node/9005133496"
+      ],
+      "aliases": [],
+      "location": [
+        22.9787601,
+        53.8434998
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133497",
+      "name": "node/9005133497",
+      "feature_ids": [
+        "node/9005133497"
+      ],
+      "aliases": [],
+      "location": [
+        22.9789806,
+        53.8436481
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133498",
+      "name": "node/9005133498",
+      "feature_ids": [
+        "node/9005133498"
+      ],
+      "aliases": [],
+      "location": [
+        22.9792688,
+        53.8438575
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133499",
+      "name": "node/9005133499",
+      "feature_ids": [
+        "node/9005133499"
+      ],
+      "aliases": [],
+      "location": [
+        22.9796378,
+        53.8442696
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133500",
+      "name": "node/9005133500",
+      "feature_ids": [
+        "node/9005133500"
+      ],
+      "aliases": [],
+      "location": [
+        22.9799998,
+        53.8439736
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133501",
+      "name": "node/9005133501",
+      "feature_ids": [
+        "node/9005133501"
+      ],
+      "aliases": [],
+      "location": [
+        22.9797547,
+        53.8438135
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133502",
+      "name": "node/9005133502",
+      "feature_ids": [
+        "node/9005133502"
+      ],
+      "aliases": [],
+      "location": [
+        22.979383,
+        53.8435211
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9005133503",
+      "name": "node/9005133503",
+      "feature_ids": [
+        "node/9005133503"
+      ],
+      "aliases": [],
+      "location": [
+        22.9792038,
+        53.8433925
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9175134762",
+      "name": "node/9175134762",
+      "feature_ids": [
+        "node/9175134762"
+      ],
+      "aliases": [],
+      "location": [
+        22.9877354,
+        53.8466871
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9175134763",
+      "name": "node/9175134763",
+      "feature_ids": [
+        "node/9175134763"
+      ],
+      "aliases": [],
+      "location": [
+        22.9874061,
+        53.8469275
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9175134764",
+      "name": "node/9175134764",
+      "feature_ids": [
+        "node/9175134764"
+      ],
+      "aliases": [],
+      "location": [
+        22.9871684,
+        53.8471114
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9175134765",
+      "name": "node/9175134765",
+      "feature_ids": [
+        "node/9175134765"
+      ],
+      "aliases": [],
+      "location": [
+        22.9868923,
+        53.8473233
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "node/9175134766",
+      "name": "node/9175134766",
+      "feature_ids": [
+        "node/9175134766"
+      ],
+      "aliases": [],
+      "location": [
+        22.9866108,
+        53.8475396
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "way/1426566199",
+      "name": "way/1426566199",
+      "feature_ids": [
+        "way/1426566199"
+      ],
+      "aliases": [],
+      "location": [
+        22.98141790341687,
+        53.84490115
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "way/1426568787",
+      "name": "way/1426568787",
+      "feature_ids": [
+        "way/1426568787"
+      ],
+      "aliases": [],
+      "location": [
+        22.982090550000002,
+        53.8452457
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "way/1558279749",
+      "name": "way/1558279749",
+      "feature_ids": [
+        "way/1558279749"
+      ],
+      "aliases": [],
+      "location": [
+        22.9838377,
+        53.8466043
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "way/246116476",
+      "name": "way/246116476",
+      "feature_ids": [
+        "way/246116476"
+      ],
+      "aliases": [],
+      "location": [
+        22.9829022,
+        53.8449728
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "way/299798358",
+      "name": "way/299798358",
+      "feature_ids": [
+        "way/299798358"
+      ],
+      "aliases": [],
+      "location": [
+        22.9864922,
+        53.8476002
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "way/623116505",
+      "name": "way/623116505",
+      "feature_ids": [
+        "way/623116505"
+      ],
+      "aliases": [],
+      "location": [
+        22.9838168,
+        53.8467455
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "way/623116506",
+      "name": "way/623116506",
+      "feature_ids": [
+        "way/623116506"
+      ],
+      "aliases": [],
+      "location": [
+        22.9857106,
+        53.847869
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "structure"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "way/623116507",
+      "name": "way/623116507",
+      "feature_ids": [
+        "way/623116507"
+      ],
+      "aliases": [],
+      "location": [
+        22.9866678,
+        53.8481951
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "way/623116508",
+      "name": "way/623116508",
+      "feature_ids": [
+        "way/623116508"
+      ],
+      "aliases": [],
+      "location": [
+        22.9845175,
+        53.8471253
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "lighting"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    },
+    {
+      "id": "way/623116509",
+      "name": "way/623116509",
+      "feature_ids": [
+        "way/623116509"
+      ],
+      "aliases": [],
+      "location": [
+        22.9858086,
+        53.8477774
+      ],
+      "district": "Augustów · Rynek i Netta",
+      "mapped_addresses": [],
+      "discovery_channels": [
+        "structure"
+      ],
+      "work_status": "needs review",
+      "priority": 0,
+      "signals": [],
+      "synthetic": false
+    }
+  ],
+  "counts": {
+    "church": 3,
+    "heritage": 9,
+    "landmark": 12,
+    "monument": 7,
+    "transport": 24,
+    "kindergarten": 2,
+    "retail": 38,
+    "school": 1,
+    "lighting": 30,
+    "structure": 3,
+    "fountain": 1
+  }
+}

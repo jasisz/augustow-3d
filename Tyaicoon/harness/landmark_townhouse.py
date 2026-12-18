@@ -1,0 +1,751 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Generic town house: plastered or brick walls on the mapped footprint, a street front composed bay by bay and one or
+more pitched roof parts, with the small things that make a historic street house readable: front gables and risalits,
+dormers, balconies, door steps, cornices with dentils, pilasters, window surrounds, parapets with urns and chimneys.
+
+Everything is measured in the street frame of the footprint's oriented rectangle: `t` runs along the street front from
+its left corner to its right one as seen from the street, `d` runs from the front line into the plot. The front is the
+side of the rectangle nearest the `front_at` anchor. Every value comes from `params`; nothing is city specific:
+
+    {"front_at": "front", "eave_m": 7.2, "blank": ["left"],              # sides without openings (party walls)
+     "colors": {"wall", "roof", "trim"?, "plinth"?, "glass"?, "door"?, "ground"?, "surround"?, "chimney"?, "rail"?,
+                "gable"?, "stone"?, "side"?, "frame"?},              # side: plain walls away from the street
+     "rustication": {"to_m": 4.2, "step_m"?: 0.45, "color"?}?,          # banded joints on the dressed sides
+     "back": {"gables": [...]}?,                                         # cross gables on the back wall, as front.gables
+     "plinth_m"?: 0.7, "ground_m"?: 0,                                    # a ground floor painted colors.ground
+     "cornice": {"height_m"?: 0.4, "dentils"?: false}, "string_courses_m"?: [3.6],
+     "pilasters": {"at_t_m": [0.4, 12.0], "width_m": 0.7, "color"?, "from_m"?: 0}?,
+     "storeys": [{"sill_m": 1.0, "height_m": 1.9, "width_m": 1.1, "arched"?: false, "surround"?: false,
+                  "pediment"?: false, "apron"?: false, "bays_t_m"?: [...]}, ...],   # from the ground up
+     "bay_m"?: 3.2,                                                       # spacing where no bays are listed
+     "front": {"bays_t_m": [...] | "bays": 5,
+               "doors": [{"t_m", "width_m", "height_m", "steps"?: 0, "arched"?: false, "color"?}],
+               "gate": {"t_m", "width_m", "height_m"}?,
+               "balconies": [{"t_m", "width_m", "level_m", "depth_m"?: 1.0}],
+               "gables": [{"t0_m", "t1_m", "eave_m", "peak_m", "projection_m"?: 0,
+                           "kind"?: "gable" | "arched" | "stepped", "steps"?: 3, "balls"?: false,
+                           "finial"?: "ball" | "spike", "quoins"?: false,
+                           "window": {"width_m", "height_m", "sill_m", "arched"?, "count"?: 1, "spacing_m"?}?,
+                           "roundel_m"?: 0, "trim"?: true, "plain"?: false,   # plain: no storey bays on a risalit
+                           "openings": [{"width_m", "height_m", "sill_m", "arched"?, "offset_m"?, "door"?}]?,
+                           "oculus": {"level_m", "radius_m"}?}],
+               "parapets": [{"t0_m", "t1_m", "height_m", "color"?, "urns"?: true}]},
+     "roof": {"color"?, "overhang_m"?: 0.35,
+              "parts": [{"rect_m"?: [t0, t1, d0, d1], "kind": "gable" | "hip" | "half_hip" | "flat",
+                         "ridge"?: "parallel" | "perpendicular", "eave_m"?, "ridge_m", "hip_from"?: 0.55,
+                         "gable_windows": {"count", "width_m", "height_m", "sill_m", "arched"?}?}],
+              "dormers": [{"t_m", "width_m", "height_m", "up"?: 0.12, "side"?: "front" | "back", "part"?: 0,
+                           "color"?, "kind"?: "gable" | "shed"}]},
+     "facades": {"left" | "right" | "back": {"bays_m": [...] | "bays": 3, "storeys"?: [...], "doors"?: [...],
+                 "balconies"?: [...], "parapets"?: [...], "color"?: "#..."}},   # another dressed side; metres from its left end, seen from outside
+     "corners": [{"at": "front-left" | "front-right" | "back-left" | "back-right", "kind"?: "chamfer" | "round",
+                  "size_m"?: 2.0,                                         # cut or rounded corners of the outline
+                  "bays_m"?: [...], "storeys"?: [...], "doors"?: [...], "balconies"?: [...],   # a cut corner's own face,
+                  "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
+     "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
+     "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?}],  # extra volumes, e.g. a raised hall
+     "chimneys": [{"t_m", "d_m", "top_m", "size_m"?: [0.9, 0.6]}]}
+
+Without `roof.parts` one part covers the whole oriented rectangle. Walls follow the mapped outline; a roof part covers
+its rectangle. The model declares its body for the far city.
+"""
+
+from math import atan2, cos, hypot, pi, sin
+
+from shapely.geometry import Point, Polygon
+
+from .landmark_generic import SINK_M, _declare_body, _require
+from .landmark_next import _Side, _Surfaces
+
+
+class _Street:
+    """The street frame of a footprint and the drawing helpers bound to it."""
+
+    def __init__(self, model, frame, params, where):
+        self.model, self.params, self.where = model, params, where
+        self.polygon = Polygon(frame["ring"]).buffer(0)
+        corners = list(self.polygon.minimum_rotated_rectangle.exterior.coords)[:4]
+        name = _require(params, "front_at", where)
+        if name not in frame["anchors"]:
+            raise ValueError(f"{where}: unknown anchor '{name}'")
+        target = Point(frame["anchors"][name])
+        sides = [(corners[i], corners[(i + 1) % 4]) for i in range(4)]
+        a, b = min(sides, key=lambda s: Point((s[0][0] + s[1][0]) / 2, (s[0][1] + s[1][1]) / 2).distance(target))
+        centre = self.polygon.minimum_rotated_rectangle.centroid
+        mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        length = hypot(centre.x - mx, centre.y - mz)
+        self.nx, self.nz = (centre.x - mx) / length, (centre.y - mz) / length  # into the plot
+        self.tx, self.tz = -self.nz, self.nx  # to the right of a viewer in the street
+        if (b[0] - a[0]) * self.tx + (b[1] - a[1]) * self.tz < 0:
+            a, b = b, a
+        self.ox, self.oz = a
+        self.width, self.depth = hypot(b[0] - a[0], b[1] - a[1]), 2 * length
+        self.yaw = atan2(-self.tz, self.tx)
+        self.surfaces = _Surfaces()
+        colors = _require(params, "colors", where)
+        self.wall, self.roof = _require(colors, "wall", where), _require(colors, "roof", where)
+        self.trim, self.plinth = colors.get("trim", self.wall), colors.get("plinth", self.wall)
+        self.glass, self.door = colors.get("glass", "#39434a"), colors.get("door", "#4a3527")
+        self.ground, self.surround = colors.get("ground"), colors.get("surround", self.trim)
+        self.chimney, self.rail = colors.get("chimney", "#8b6f5c"), colors.get("rail", "#2e2e2e")
+        self.gable, self.stone = colors.get("gable", self.wall), colors.get("stone", "#9a968c")
+        self.side, self.frame = colors.get("side"), colors.get("frame", "#f1efe9")
+        self.eave = float(_require(params, "eave_m", where))
+        # Cut (chamfered) or rounded street corners, common on corner houses: reshape the outline before anything is drawn.
+        self.cuts = []
+        self.roof_cuts = []   # plan lines the roof must not pass: (point a, point b) per cut or rounded corner
+        for corner in params.get("corners") or []:
+            size = float(corner.get("size_m", 2.0))
+            t = 0.0 if "left" in corner["at"] else self.width
+            d = 0.0 if "front" in corner["at"] else self.depth
+            st, sd = (1 if t == 0 else -1), (1 if d == 0 else -1)
+            if corner.get("kind", "chamfer") == "round":
+                square = Polygon([self.xz(t - st, d - sd), self.xz(t + st * size, d - sd), self.xz(t + st * size, d + sd * size),
+                                  self.xz(t - st, d + sd * size)])
+                disc = Point(self.xz(t + st * size, d + sd * size)).buffer(size, 6)
+                self.polygon = self.polygon.difference(square).union(disc.intersection(square).intersection(
+                    self.polygon.minimum_rotated_rectangle.buffer(0.01))).buffer(0)
+                chord = size * (2 - 2 ** 0.5)   # the 45 degree tangent to the arc
+                self.roof_cuts.append((self.xz(t + st * chord, d), self.xz(t, d + sd * chord)))
+            else:
+                cut = Polygon([self.xz(t - st, d - sd), self.xz(t + st * size, d - sd), self.xz(t - st, d + sd * size)])
+                cut = Polygon([self.xz(t - st, d - sd), self.xz(t + st * (size + 1), d - sd), self.xz(t - st, d + sd * (size + 1))])
+                self.polygon = self.polygon.difference(cut).buffer(0)
+                self.cuts.append((self.xz(t + st * size, d), self.xz(t, d + sd * size), corner))
+                self.roof_cuts.append(self.cuts[-1][:2])
+        self.body, self.annexes = self.polygon, []
+        for annex in params.get("annexes") or []:
+            t0, t1, d0, d1 = annex["rect_m"]
+            box = Polygon([self.xz(t0, d0), self.xz(t1, d0), self.xz(t1, d1), self.xz(t0, d1)])
+            self.annexes.append((self.polygon.intersection(box), annex))
+            self.body = self.body.difference(box)
+
+    def xz(self, t, d):
+        return (self.ox + self.tx * t + self.nx * d, self.oz + self.tz * t + self.nz * d)
+
+    def p(self, t, d, y):
+        x, z = self.xz(t, d)
+        return (x, y, z)
+
+    def td(self, point):
+        x, z = point[0] - self.ox, point[1] - self.oz
+        return (x * self.tx + z * self.tz, x * self.nx + z * self.nz)
+
+    def facing(self, a, b, away_from):
+        """The side a-b with its normal pointing away from `away_from`."""
+        side = _Side(a, b)
+        mx, mz = side.at(0.5)
+        if (away_from[0] - mx) * side.nx + (away_from[1] - mz) * side.nz > 0:
+            side = _Side(b, a)
+        return side
+
+    def front_side(self, t0, t1, d=0.0):
+        """A side on the front line facing the street. It starts at t1: a point at t lies `t1 - t` metres along it."""
+        return _Side(self.xz(t1, d), self.xz(t0, d))
+
+    def box(self, t, d, y0, y1, size_t, size_d, color):
+        x, z = self.xz(t, d)
+        self.model.box((x, (y0 + y1) / 2, z), (size_t, y1 - y0, size_d), color, yaw=self.yaw)
+
+    def arch(self, side, along, level, radius, color, offset):
+        cx, cz = side.at(along / side.length, offset)
+        ux, uz = side.dx / side.length, side.dz / side.length
+        self.surfaces.face(color, [
+            (cx + ux * radius * cos(pi * k / 10), level + radius * sin(pi * k / 10), cz + uz * radius * cos(pi * k / 10))
+            for k in range(11)
+        ])
+
+    def opening(self, side, along, width, sill, height, spec=None, color=None, frame=0.14, offset=0.0):
+        """A window or door on a side, centred `along` metres from its start, with its frame and optional dressing."""
+        spec = spec or {}
+        color = color or self.glass
+        if along - width / 2 < 0.25 or along + width / 2 > side.length - 0.25:
+            return
+        f = lambda m: m / side.length  # noqa: E731
+        arched = spec.get("arched")
+        body = height - width / 2 if arched else height
+        trim = self.surround if spec.get("surround") else self.trim
+        border = 0.26 if spec.get("surround") else frame
+        self.surfaces.wall(side, f(along - width / 2 - border), f(along + width / 2 + border), sill - (0.1 if sill > 0.3 else 0),
+                           sill + body + (0 if arched else border), trim, offset + 0.05)
+        if arched:
+            self.arch(side, along, sill + body, width / 2 + border, trim, offset + 0.05)
+        self.surfaces.wall(side, f(along - width / 2), f(along + width / 2), sill, sill + body, color, offset + 0.09)
+        if arched:
+            self.arch(side, along, sill + body, width / 2, color, offset + 0.09)
+        if color == self.glass and spec.get("bars", True) and width >= 0.8 and body >= 1.2:
+            bar = 0.035 / side.length
+            if width < 1.9:
+                self.surfaces.wall(side, f(along) - bar, f(along) + bar, sill, sill + body, self.frame, offset + 0.11)
+            else:
+                for k in (-1, 1):
+                    self.surfaces.wall(side, f(along + k * width / 6) - bar, f(along + k * width / 6) + bar, sill, sill + body,
+                                       self.frame, offset + 0.11)
+            self.surfaces.wall(side, f(along - width / 2), f(along + width / 2), sill + body * 0.68, sill + body * 0.68 + 0.07,
+                               self.frame, offset + 0.11)
+        top = sill + height + border
+        if spec.get("pediment"):
+            a, b = side.at(f(along - width / 2 - border - 0.1), offset + 0.07), side.at(f(along + width / 2 + border + 0.1), offset + 0.07)
+            m = side.at(f(along), offset + 0.07)
+            self.surfaces.face(trim, [(a[0], top, a[1]), (b[0], top, b[1]), (m[0], top + width * 0.42, m[1])])
+        elif spec.get("lintel"):
+            self.surfaces.wall(side, f(along - width / 2 - border - 0.12), f(along + width / 2 + border + 0.12), top, top + 0.18,
+                               trim, offset + 0.12)
+        if spec.get("apron") and sill > 1.2:
+            self.surfaces.wall(side, f(along - width / 2 - border), f(along + width / 2 + border), sill - 0.85, sill - 0.2,
+                               trim, offset + 0.05)
+        if sill > 0.3 and not spec.get("no_sill"):
+            self.surfaces.wall(side, f(along - width / 2 - border - 0.06), f(along + width / 2 + border + 0.06), sill - 0.16,
+                               sill - 0.06, self.trim, offset + 0.14)
+
+
+def _edge_class(st, side):
+    forward = side.nx * st.nx + side.nz * st.nz
+    right = side.nx * st.tx + side.nz * st.tz
+    if abs(forward) >= abs(right):
+        return "front" if forward < 0 else "back"
+    return "right" if right > 0 else "left"
+
+
+def _bays(spec, default, width):
+    bays = spec.get("bays_t_m", default)
+    if isinstance(bays, (int, float)):
+        bays = [width * (k + 0.5) / int(bays) for k in range(int(bays))]
+    return list(bays or [])
+
+
+def _in_gable(front, t):
+    for gable in front.get("gables") or []:
+        if gable["t0_m"] <= t <= gable["t1_m"]:
+            return gable
+    return None
+
+
+def _walls(st):
+    params, surfaces, eave = st.params, st.surfaces, st.eave
+    front = params.get("front") or {}
+    storeys = params.get("storeys") or []
+    blank = set(params.get("blank") or [])
+    cornice = params.get("cornice") or {}
+    plinth, ground = float(params.get("plinth_m", 0.6)), float(params.get("ground_m", 0))
+    doors = front.get("doors") or []
+    gate = front.get("gate")
+    taken = [(door["t_m"], door["width_m"]) for door in doors] + ([(gate["t_m"], gate["width_m"])] if gate else [])
+    for piece, annex in st.annexes:
+        for part in _pieces(piece):
+            surfaces.prism(list(part.exterior.coords)[:-1], -SINK_M, float(annex["height_m"]), annex.get("color", st.wall),
+                           annex.get("top", st.roof))
+    edges = []
+    for part in _pieces(st.body):
+        ring = list(part.exterior.coords)
+        surfaces.prism(ring[:-1], -SINK_M, eave, st.wall, st.roof)
+        edges += [(a, b, part) for a, b in zip(ring, ring[1:])]
+    facades = params.get("facades") or {}
+    for a, b, part in edges:
+        if hypot(b[0] - a[0], b[1] - a[1]) < 0.3:
+            continue
+        side = _Side(a, b)
+        mx, mz = side.at(0.5, 0.2)
+        if part.contains(Point(mx, mz)):
+            side = _Side(b, a)
+        kind = _edge_class(st, side)
+        if corner := _cut_corner(st, side):
+            _corner_face(st, side, corner, storeys, plinth, ground, cornice)
+            continue
+        if st.side and kind != "front" and kind not in facades:
+            surfaces.wall(side, 0, 1, -SINK_M, eave, st.side, 0.02)
+        elif kind in facades and facades[kind].get("color"):
+            surfaces.wall(side, 0, 1, -SINK_M, eave, facades[kind]["color"], 0.02)
+        if kind == "front" or kind in facades:
+            _rustication(st, side)
+        if ground and st.ground and (kind == "front" or kind in facades or not st.side):
+            surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03)
+        surfaces.wall(side, 0, 1, -SINK_M, plinth, st.plinth, 0.06)
+        band = float(cornice.get("height_m", 0.4))
+        surfaces.wall(side, 0, 1, eave - band, eave, st.trim, 0.13)
+        if cornice.get("dentils") and kind not in blank:
+            for k in range(int(side.length / 0.7)):
+                f0 = (0.2 + k * 0.7) / side.length
+                surfaces.wall(side, f0, f0 + 0.32 / side.length, eave - band - 0.24, eave - band, st.trim, 0.1)
+        for level in params.get("string_courses_m") or []:
+            surfaces.wall(side, 0, 1, level - 0.12, level + 0.12, st.trim, 0.1)
+        if kind in blank:
+            continue
+        t_a, t_b = st.td(side.a)[0], st.td(side.b)[0]
+        for index, storey in enumerate(storeys):
+            width, height, sill = storey["width_m"], storey["height_m"], storey["sill_m"]
+            if kind == "front":
+                for t in _bays(storey, front.get("bays_t_m", front.get("bays")), st.width):
+                    if index == 0 and any(abs(t - at) < (w + width) / 2 + 0.15 for at, w in taken):
+                        continue
+                    if not min(t_a, t_b) < t < max(t_a, t_b):
+                        continue
+                    risalit = _in_gable(front, t)
+                    if risalit and risalit.get("projection_m"):
+                        continue  # drawn on the risalit's own face
+                    st.opening(side, abs(t - t_a), width, sill, height, storey)
+            elif kind in facades:
+                facade = facades[kind]
+                own = (facade.get("storeys") or storeys)[index] if index < len(facade.get("storeys") or storeys) else storey
+                for m in _bays(dict(bays_t_m=facade.get("bays_m", facade.get("bays"))), None, _facade_length(st, kind)):
+                    if index == 0 and any(abs(m - door["t_m"]) < (door["width_m"] + own["width_m"]) / 2 + 0.15
+                                          for door in facade.get("doors") or []):
+                        continue
+                    if (along := _on_facade(st, side, kind, m)) is not None:
+                        st.opening(side, along, own["width_m"], own["sill_m"], own["height_m"], own)
+            elif side.length >= 2.6:
+                count = max(1, round(side.length / float(params.get("bay_m", 3.2))))
+                plain = dict(storey, surround=False, pediment=False, apron=False)
+                for k in range(count):
+                    st.opening(side, side.length * (k + 0.5) / count, min(width, 1.3), sill, min(height, 2.0), plain)
+        if kind in facades and kind != "front":
+            for door in facades[kind].get("doors") or []:
+                if (along := _on_facade(st, side, kind, door["t_m"])) is not None:
+                    _door(st, side, along, door, 0.0)
+            for balcony in facades[kind].get("balconies") or []:
+                if (along := _on_facade(st, side, kind, balcony["t_m"])) is not None:
+                    _balcony(st, side, along, balcony, 0.0)
+            for parapet in facades[kind].get("parapets") or []:
+                m0, m1 = _on_facade(st, side, kind, parapet["t0_m"]), _on_facade(st, side, kind, parapet["t1_m"])
+                if m0 is None or m1 is None:
+                    continue
+                high, color = float(parapet["height_m"]), parapet.get("color", st.wall)
+                x, z = side.at((m0 + m1) / 2 / side.length, -0.15)
+                st.model.box((x, eave + high / 2, z), (abs(m1 - m0), high, 0.35), color, yaw=side.yaw)
+                st.model.box((x, eave + high + 0.06, z), (abs(m1 - m0) + 0.2, 0.12, 0.5), st.trim, yaw=side.yaw)
+                for m in (min(m0, m1) + 0.3, max(m0, m1) - 0.3) if parapet.get("urns", True) else ():
+                    x, z = side.at(m / side.length, -0.15)
+                    st.model.box((x, eave + high + 0.22, z), (0.5, 0.45, 0.5), color, yaw=side.yaw)
+                    st.model.sphere((x, eave + high + 0.85, z), (0.55, 0.8, 0.55), st.trim, sides=8)
+        if kind == "front":
+            for door in doors:
+                if min(t_a, t_b) < door["t_m"] < max(t_a, t_b) and not (_in_gable(front, door["t_m"]) or {}).get("projection_m"):
+                    _door(st, side, abs(door["t_m"] - t_a), door, 0.0)
+            if gate and min(t_a, t_b) < gate["t_m"] < max(t_a, t_b):
+                st.opening(side, abs(gate["t_m"] - t_a), gate["width_m"], 0.0, gate["height_m"], dict(arched=True, no_sill=True),
+                           color="#1d1d1d")
+            pilasters = params.get("pilasters")
+            for t in (pilasters or {}).get("at_t_m", []):
+                if min(t_a, t_b) - 0.01 <= t <= max(t_a, t_b) + 0.01:
+                    half = pilasters.get("width_m", 0.7) / 2 / side.length
+                    centre = min(max(abs(t - t_a) / side.length, half), 1 - half)
+                    surfaces.wall(side, centre - half, centre + half, float(pilasters.get("from_m", 0)), eave - band,
+                                  pilasters.get("color", st.trim), 0.08)
+
+
+def _pieces(geometry):
+    if geometry.is_empty:
+        return []
+    return [g for g in getattr(geometry, "geoms", [geometry]) if g.geom_type == "Polygon" and g.area > 0.5]
+
+
+def _cut_corner(st, side):
+    """The corner spec whose cut line this edge lies on, if any."""
+    mx, mz = side.at(0.5)
+    for a, b, corner in st.cuts:
+        length = hypot(b[0] - a[0], b[1] - a[1])
+        off = abs((b[0] - a[0]) * (mz - a[1]) - (b[1] - a[1]) * (mx - a[0])) / length
+        if off < 0.05 and abs(side.dx * (b[1] - a[1]) - side.dz * (b[0] - a[0])) < 0.05 * side.length * length:
+            return corner
+    return None
+
+
+def _corner_face(st, side, corner, storeys, plinth, ground, cornice):
+    """A cut corner dressed as its own little facade; metres run from its left end as seen from outside."""
+    surfaces, eave = st.surfaces, st.eave
+    left = lambda m: m if side.dx * side.nz - side.dz * side.nx > 0 else side.length - m  # noqa: E731
+    if ground and st.ground:
+        surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03)
+    surfaces.wall(side, 0, 1, -SINK_M, plinth, st.plinth, 0.06)
+    band = float(cornice.get("height_m", 0.4))
+    surfaces.wall(side, 0, 1, eave - band, eave, st.trim, 0.13)
+    _rustication(st, side)
+    for level in st.params.get("string_courses_m") or []:
+        surfaces.wall(side, 0, 1, level - 0.12, level + 0.12, st.trim, 0.1)
+    doors = corner.get("doors") or []
+    for index, storey in enumerate(corner.get("storeys") or storeys):
+        for m in _bays(dict(bays_t_m=corner.get("bays_m", corner.get("bays"))), None, side.length):
+            if index == 0 and any(abs(m - door["t_m"]) < (door["width_m"] + storey["width_m"]) / 2 + 0.15 for door in doors):
+                continue
+            st.opening(side, left(m), storey["width_m"], storey["sill_m"], storey["height_m"], storey)
+    for door in doors:
+        _door(st, side, left(door["t_m"]), door, 0.0)
+    for balcony in corner.get("balconies") or []:
+        _balcony(st, side, left(balcony["t_m"]), balcony, 0.0)
+    if attic := corner.get("attic"):
+        m0, m1 = attic.get("m0_m", 0.3), attic.get("m1_m", side.length - 0.3)
+        high, mid, half = float(attic["height_m"]), left((m0 + m1) / 2), abs(m1 - m0) / 2
+        x, z = side.at(mid / side.length, -0.2)
+        st.model.box((x, eave + high / 2, z), (2 * half, high, 0.4), st.wall, yaw=side.yaw)
+        st.model.box((x, eave + high + 0.06, z), (2 * half + 0.2, 0.12, 0.55), st.trim, yaw=side.yaw)
+        if attic.get("kind") == "arched":
+            for offset, radius, color in ((0.0, half * 0.62, st.wall), (0.03, half * 0.62 - 0.25, st.trim)):
+                st.arch(side, mid, eave + high, radius, color, offset)
+        for m in (min(left(m0), left(m1)) + 0.25, max(left(m0), left(m1)) - 0.25) if attic.get("balls", True) else ():
+            x, z = side.at(m / side.length, -0.2)
+            st.model.sphere((x, eave + high + 0.42, z), (0.5, 0.5, 0.5), st.trim, sides=8)
+
+
+def _facade_length(st, kind):
+    return st.width if kind == "back" else st.depth
+
+
+def _on_facade(st, side, kind, metres):
+    """Metres from the side's start for a point `metres` from the facade's left end as seen from outside, or None when
+    that point is not on this edge (a facade can be several edges, e.g. beside a rounded corner)."""
+    def along(point):
+        t, d = st.td(point)
+        return {"right": d, "left": st.depth - d, "back": st.width - t}[kind]
+
+    a, b = along(side.a), along(side.b)
+    if abs(b - a) < 0.5:
+        return None
+    f = (metres - a) / (b - a)
+    return f * side.length if 0.01 < f < 0.99 else None
+
+
+def _balcony(st, side, along, balcony, offset):
+    """A slab on the wall with an open railing: top and bottom rails and thin posts."""
+    width, level, deep = balcony["width_m"], float(balcony["level_m"]), float(balcony.get("depth_m", 1.0))
+    f = along / side.length
+    x, z = side.at(f, offset + deep / 2)
+    st.model.box((x, level - 0.09, z), (width, 0.18, deep), st.trim, yaw=side.yaw)
+    runs = [(f, offset + deep - 0.03, width, 0.05)]
+    runs += [(f + sign * (width / 2 - 0.03) / side.length, offset + deep / 2, 0.05, deep) for sign in (-1, 1)]
+    for at, out, along_size, deep_size in runs:
+        x, z = side.at(at, out)
+        for y in (level + 0.08, level + 0.95):
+            st.model.box((x, y, z), (along_size, 0.06, deep_size), st.rail, yaw=side.yaw)
+    posts = max(2, round(width / 0.35))
+    for k in range(posts + 1):
+        x, z = side.at(f + (k / posts - 0.5) * (width - 0.06) / side.length, offset + deep - 0.03)
+        st.model.box((x, level + 0.5, z), (0.04, 0.9, 0.04), st.rail, yaw=side.yaw)
+
+
+def _door(st, side, along, door, offset):
+    width, height = door["width_m"], door["height_m"]
+    rise = 0.17 * int(door.get("steps", 0))
+    st.opening(side, along, width, rise, height, dict(arched=door.get("arched"), no_sill=True), color=door.get("color", st.door),
+               offset=offset)
+    for k in range(int(door.get("steps", 0))):
+        x, z = side.at(along / side.length, offset + 0.15 + (k + 0.5) * 0.3)
+        top = rise - k * 0.17
+        if top < 0.3:
+            break  # the lowest treads would lie in the pavement, which is drawn slightly above the model's base
+        st.model.box((x, (top - SINK_M) / 2, z), (width + 0.9 + 0.3 * k, top + SINK_M, 0.3), st.stone, yaw=side.yaw)
+
+
+def _roof_part(st, part, index):
+    """One pitched roof over a rectangle of the street frame. Returns its geometry for dormers and front gables."""
+    roof = st.params.get("roof") or {}
+    color = part.get("color", roof.get("color", st.roof))
+    t0, t1, d0, d1 = part.get("rect_m", (0.0, st.width, 0.0, st.depth))
+    eave, kind = float(part.get("eave_m", st.eave)), part.get("kind", "gable")
+    if kind == "flat":
+        return dict(kind=kind, eave=eave, ridge=eave, half=1.0, slope=0.0, rect=(t0, t1, d0, d1), parallel=True)
+    ridge = float(_require(part, "ridge_m", st.where))
+    parallel = part.get("ridge", "parallel") == "parallel"
+    l0, l1, a0, a1 = (t0, t1, d0, d1) if parallel else (d0, d1, t0, t1)
+    half, centre = (a1 - a0) / 2, (a0 + a1) / 2
+    slope = (ridge - eave) / half
+    over = float(part.get("overhang_m", roof.get("overhang_m", 0.35)))
+    verge = 0.25
+    edge, low = half + over, eave - over * slope
+
+    def at(along, across, y):
+        return st.p(along, centre + across, y) if parallel else st.p(centre + across, along, y)
+
+    face = _corner_clipped(st, st.surfaces.face, slope, low, over, color)
+    blank = set(st.params.get("blank") or [])
+    ends = (("left", "right") if parallel else ("front", "back"))
+    if kind == "gable":
+        for sign in (-1, 1):
+            face(color, [at(l0 - verge, sign * edge, low), at(l1 + verge, sign * edge, low), at(l1 + verge, 0, ridge),
+                         at(l0 - verge, 0, ridge)])
+        for along in (l0, l1):
+            face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, 0, ridge)])
+    elif kind == "hip":
+        inset = min(half, (l1 - l0) / 2)
+        for sign in (-1, 1):
+            face(color, [at(l0 - over, sign * edge, low), at(l1 + over, sign * edge, low), at(l1 - inset, 0, ridge),
+                         at(l0 + inset, 0, ridge)])
+        face(color, [at(l0 - over, -edge, low), at(l0 - over, edge, low), at(l0 + inset, 0, ridge)])
+        face(color, [at(l1 + over, -edge, low), at(l1 + over, edge, low), at(l1 - inset, 0, ridge)])
+    elif kind == "half_hip":
+        share = float(part.get("hip_from", 0.55))
+        level, narrow = eave + share * (ridge - eave), half * (1 - share)
+        inset = narrow * 0.9
+        for sign in (-1, 1):
+            face(color, [at(l0 - verge, sign * edge, low), at(l1 + verge, sign * edge, low), at(l1 + verge, sign * narrow, level),
+                         at(l1 - inset, 0, ridge), at(l0 + inset, 0, ridge), at(l0 - verge, sign * narrow, level)])
+        for along, tip, out in ((l0, l0 + inset, l0 - verge), (l1, l1 - inset, l1 + verge)):
+            face(color, [at(out, -narrow, level), at(out, narrow, level), at(tip, 0, ridge)])
+            face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, narrow, level), at(along, -narrow, level)])
+    else:
+        raise ValueError(f"{st.where}: unknown roof kind '{kind}'")
+    face.close()
+    if (windows := part.get("gable_windows")) and kind in ("gable", "half_hip"):
+        count, width = int(windows.get("count", 2)), windows["width_m"]
+        gap = float(windows.get("spacing_m", width * 2.2))
+        for end, along, inner in zip(ends, (l0, l1), (l0 + 1, l1 - 1)):
+            if end in blank:
+                continue
+            a, b = at(along, -half, 0), at(along, half, 0)
+            c = at(inner, 0, 0)
+            side = st.facing((a[0], a[2]), (b[0], b[2]), (c[0], c[2]))
+            for k in range(count):
+                st.opening(side, half + (k - (count - 1) / 2) * gap, width, windows["sill_m"], windows["height_m"], windows)
+    return dict(kind=kind, eave=eave, ridge=ridge, half=half, slope=slope, rect=(t0, t1, d0, d1), parallel=parallel,
+                color=color)
+
+
+def _corner_clipped(st, face, slope, low, over, color):
+    """Wrap `face` so roof surfaces stop at cut or rounded corners: each corner clips them with a plane that rises from
+    its own eave line at the roof's slope, and `close()` fills that plane in as a small hip."""
+    centre = st.polygon.centroid
+    planes = []
+    for a, b in st.roof_cuts:
+        length = hypot(b[0] - a[0], b[1] - a[1])
+        nx, nz = -(b[1] - a[1]) / length, (b[0] - a[0]) / length
+        if nx * (centre.x - a[0]) + nz * (centre.y - a[1]) < 0:
+            nx, nz = -nx, -nz
+        planes.append((a, nx, nz, []))
+
+    def clipped(tint, points):
+        for a, nx, nz, cut in planes:
+            # Positive inside: the height the hip plane has above this point.
+            side = [low + slope * ((x - a[0]) * nx + (z - a[1]) * nz + over) - y for x, y, z in points]
+            if min(side) >= -1e-6:
+                continue
+            kept = []
+            for i, point in enumerate(points):
+                j = (i + 1) % len(points)
+                if side[i] >= 0:
+                    kept.append(point)
+                if (side[i] >= 0) != (side[j] >= 0):
+                    f = side[i] / (side[i] - side[j])
+                    kept.append(tuple(point[k] + f * (points[j][k] - point[k]) for k in range(3)))
+                    cut.append(kept[-1])
+            points = kept
+            if len(points) < 3:
+                return
+        face(tint, points)
+
+    def close():
+        for _, _, _, cut in planes:
+            unique = []
+            for point in cut:
+                if all(hypot(point[0] - q[0], point[2] - q[2]) + abs(point[1] - q[1]) > 0.02 for q in unique):
+                    unique.append(point)
+            if len(unique) >= 3:
+                cx, cz = sum(q[0] for q in unique) / len(unique), sum(q[2] for q in unique) / len(unique)
+                face(color, sorted(unique, key=lambda q: atan2(q[2] - cz, q[0] - cx)))
+
+    clipped.close = close
+    return clipped
+
+
+def _dormers(st, parts):
+    roof = st.params.get("roof") or {}
+    for dormer in roof.get("dormers") or []:
+        part = parts[int(dormer.get("part", 0))]
+        if not part["parallel"] or part["slope"] <= 0:
+            raise ValueError(f"{st.where}: dormers need a roof part with its ridge parallel to the front")
+        t0, t1, d0, d1 = part["rect"]
+        back = dormer.get("side", "front") == "back"
+        sign, line = (-1, d1) if back else (1, d0)
+        width, height, t = dormer["width_m"], dormer["height_m"], dormer["t_m"]
+        run = float(dormer.get("up", 0.12)) * part["half"]
+        base = part["eave"] + run * part["slope"]
+        d = lambda depth: line + sign * depth  # noqa: E731
+        color, roof_color = dormer.get("color", st.wall), dormer.get("roof_color", part["color"])
+        reach = height / part["slope"]
+        st.box(t, d(run + reach / 2), base - 0.3, base + height, width, reach, color)
+        front = st.facing(st.xz(t - width / 2, d(run)), st.xz(t + width / 2, d(run)), st.xz(t, d(run + 1)))  # symmetric
+        st.opening(front, width / 2, width * 0.56, base + 0.25, height - 0.4, dict(no_sill=True), frame=0.1)
+        if dormer.get("kind", "gable") == "shed":
+            far = (height + 0.25) / part["slope"] * 1.6
+            st.surfaces.face(roof_color, [st.p(t - width / 2 - 0.15, d(run - 0.2), base + height + 0.05),
+                                          st.p(t + width / 2 + 0.15, d(run - 0.2), base + height + 0.05),
+                                          st.p(t + width / 2 + 0.15, d(run + far), base + height + 0.3),
+                                          st.p(t - width / 2 - 0.15, d(run + far), base + height + 0.3)])
+            continue
+        rise = width * 0.45
+        top = base + height + rise
+        deep = (height + rise) / part["slope"]
+        st.surfaces.face(color, [st.p(t - width / 2, d(run), base + height), st.p(t + width / 2, d(run), base + height),
+                                 st.p(t, d(run), top)])
+        for side in (-1, 1):
+            st.surfaces.face(roof_color, [st.p(t + side * (width / 2 + 0.18), d(run - 0.2), base + height - 0.07),
+                                          st.p(t + side * (width / 2 + 0.18), d(run + reach), base + height - 0.07),
+                                          st.p(t, d(run + deep), top), st.p(t, d(run - 0.2), top)])
+
+
+def _gable(st, part, gable, back):
+    """A cross gable rising from the front (or back) wall: its wall, head and the roof running back to the main roof."""
+    front = {} if back else st.params.get("front") or {}
+    t0, t1 = gable["t0_m"], gable["t1_m"]
+    eave, peak = float(gable["eave_m"]), float(gable["peak_m"])
+    out = float(gable.get("projection_m", 0))
+    mid, half = (t0 + t1) / 2, (t1 - t0) / 2
+    line, sign = (part["rect"][3], -1) if back else (0.0, 1)
+    D = lambda d: line + sign * d  # noqa: E731  depth measured inwards from this wall
+    P = lambda t, d, y: st.p(t, D(d), y)  # noqa: E731
+    slope = part["slope"] if part["parallel"] and part["slope"] > 0 else 1.0
+    base = part["eave"]
+    meet = lambda y: max(0.3, (y - base) / slope)  # noqa: E731  depth where a level meets the main roof
+    reach = min(meet(eave) + 0.3, part["half"])
+    ring = [st.xz(t0, D(-out)), st.xz(t1, D(-out)), st.xz(t1, D(reach)), st.xz(t0, D(reach))]
+    st.surfaces.prism(ring, -SINK_M if out else base - 0.4, eave, st.wall, st.wall)
+    if back:
+        face = _Side(st.xz(t0, D(-out)), st.xz(t1, D(-out)))
+        along = lambda t: t - t0  # noqa: E731
+    else:
+        face = st.front_side(t0, t1, -out)
+        along = lambda t: t1 - t  # noqa: E731
+    if out:
+        st.surfaces.wall(face, 0, 1, -SINK_M, float(st.params.get("plinth_m", 0.6)), st.plinth, 0.06)
+        if st.params.get("ground_m") and st.ground:
+            st.surfaces.wall(face, 0, 1, 0, float(st.params["ground_m"]), st.ground, 0.03)
+        _rustication(st, face)
+        for level in st.params.get("string_courses_m") or []:
+            st.surfaces.wall(face, 0, 1, level - 0.12, level + 0.12, st.trim, 0.1)
+        for index, storey in enumerate([] if gable.get("plain") else st.params.get("storeys") or []):
+            for t in _bays(storey, front.get("bays_t_m", front.get("bays")), st.width):
+                taken = any(abs(t - door["t_m"]) < (door["width_m"] + storey["width_m"]) / 2 + 0.15 for door in front.get("doors") or [])
+                if t0 < t < t1 and not (index == 0 and taken):
+                    st.opening(face, along(t), storey["width_m"], storey["sill_m"], storey["height_m"], storey)
+        for door in front.get("doors") or []:
+            if t0 < door["t_m"] < t1:
+                _door(st, face, along(door["t_m"]), door, 0.0)
+        for t in gable.get("quoins_t_m") or (t0 + 0.3, t1 - 0.3) if gable.get("quoins") else []:
+            f = along(t) / face.length
+            for k in range(int(eave / 0.6)):
+                st.surfaces.wall(face, f - 0.3 / face.length, f + 0.3 / face.length, k * 0.6 + 0.08, k * 0.6 + 0.52, st.trim, 0.07)
+    color = gable.get("roof_color", part.get("color", st.roof))
+    kind = gable.get("kind", "gable")
+    if kind == "arched":
+        # A segmental head: a fan of facets up to the peak and a shallow curved roof behind it.
+        steps = 8
+        crown = [(mid + half * cos(pi * k / steps), eave + (peak - eave) * sin(pi * k / steps)) for k in range(steps + 1)]
+        st.surfaces.face(st.wall, [P(t, -out, y) for t, y in crown])
+        for (ta, ya), (tb, yb) in zip(crown, crown[1:]):
+            st.surfaces.face(color, [P(ta, -out - 0.2, ya + 0.05), P(tb, -out - 0.2, yb + 0.05),
+                                     P(tb, meet(yb), yb + 0.05), P(ta, meet(ya), ya + 0.05)])
+    elif kind == "stepped":
+        # Crow steps: nested slabs in front of a lower plain gable roof, with optional ball finials on the shoulders.
+        steps = int(gable.get("steps", 3))
+        for k in range(steps):
+            width, top = 2 * half * (steps - k) / steps, eave + (k + 1) * (peak - eave) / steps
+            st.box(mid, D(-out + 0.2), eave - 0.3, top, width, 0.4, st.wall)
+            st.box(mid, D(-out + 0.2), top, top + 0.12, width + 0.2, 0.55, st.trim)
+            if gable.get("balls") and k < steps - 1:
+                for side in (-1, 1):
+                    x, z = st.xz(mid + side * (width / 2 - 0.3), D(-out + 0.2))
+                    st.model.sphere((x, top + 0.42, z), (0.5, 0.5, 0.5), st.trim, sides=8)
+        low = eave + (peak - eave) * 0.55
+        for side in (-1, 1):
+            st.surfaces.face(color, [P(mid + side * half, -out + 0.4, eave - 0.1), P(mid + side * half, meet(eave), eave - 0.1),
+                                     P(mid, meet(low), low), P(mid, -out + 0.4, low)])
+    else:
+        st.surfaces.face(st.wall, [P(t0, -out, eave), P(t1, -out, eave), P(mid, -out, peak)])
+        for side in (-1, 1):
+            st.surfaces.face(color, [P(mid + side * (half + 0.25), -out - 0.25, eave - 0.1),
+                                     P(mid + side * (half + 0.25), meet(eave), eave - 0.1),
+                                     P(mid, meet(peak), peak), P(mid, -out - 0.25, peak)])
+    if finial := gable.get("finial"):
+        x, z = st.xz(mid, D(-out + 0.2))
+        if finial == "ball":
+            st.model.sphere((x, peak + 0.4, z), (0.55, 0.55, 0.55), st.trim, sides=8)
+        else:
+            st.model.cylinder((x, peak + 0.6, z), 0.03, 0.14, 1.2, st.trim, sides=6)
+    if gable.get("trim", True):
+        st.surfaces.wall(face, 0, 1, eave - 0.3, eave, st.trim, 0.1)
+    if window := gable.get("window"):
+        count = int(window.get("count", 1))
+        gap = float(window.get("spacing_m", window["width_m"] * 1.6))
+        for k in range(count):
+            st.opening(face, half + (k - (count - 1) / 2) * gap, window["width_m"], window["sill_m"], window["height_m"], window)
+    for opening in gable.get("openings") or []:
+        at = half + float(opening.get("offset_m", 0))
+        if opening.get("door"):
+            _door(st, face, at, opening, 0.0)
+        else:
+            st.opening(face, at, opening["width_m"], opening["sill_m"], opening["height_m"], opening)
+    if oculus := gable.get("oculus"):
+        cx, cz = face.at(0.5, 0.06)
+        ux, uz = face.dx / face.length, face.dz / face.length
+        for radius, color, lift in ((oculus["radius_m"] + 0.22, st.trim, 0.0), (oculus["radius_m"], st.glass, 0.04)):
+            st.surfaces.face(color, [(cx + ux * radius * cos(2 * pi * k / 14) + face.nx * lift,
+                                      float(oculus["level_m"]) + radius * sin(2 * pi * k / 14),
+                                      cz + uz * radius * cos(2 * pi * k / 14) + face.nz * lift) for k in range(14)])
+    if roundel := gable.get("roundel_m"):
+        cx, cz = face.at(0.5, 0.08)
+        ux, uz = face.dx / face.length, face.dz / face.length
+        level = eave + (peak - eave) * 0.4
+        st.surfaces.face(st.trim, [(cx + ux * roundel * cos(2 * pi * k / 12), level + roundel * sin(2 * pi * k / 12),
+                                    cz + uz * roundel * cos(2 * pi * k / 12)) for k in range(12)])
+
+
+def _rustication(st, side):
+    """Horizontal joints of a banded (rusticated) wall."""
+    bands = st.params.get("rustication")
+    if not bands:
+        return
+    step, level = float(bands.get("step_m", 0.45)), float(st.params.get("plinth_m", 0.6)) + 0.3
+    while level < float(bands["to_m"]):
+        st.surfaces.wall(side, 0, 1, level, level + 0.07, bands.get("color", st.plinth), 0.035)
+        level += step
+
+
+def _front_gables(st, parts):
+    front = st.params.get("front") or {}
+    for gable in front.get("gables") or []:
+        _gable(st, parts[0], gable, False)
+    for gable in (st.params.get("back") or {}).get("gables") or []:
+        _gable(st, parts[0], gable, True)
+    for parapet in front.get("parapets") or []:
+        t0, t1, high = parapet["t0_m"], parapet["t1_m"], float(parapet["height_m"])
+        color = parapet.get("color", st.wall)
+        st.box((t0 + t1) / 2, 0.15, st.eave, st.eave + high, t1 - t0, 0.35, color)
+        st.box((t0 + t1) / 2, 0.15, st.eave + high, st.eave + high + 0.12, t1 - t0 + 0.2, 0.5, st.trim)
+        if parapet.get("urns", True):
+            for t in (t0 + 0.3, t1 - 0.3):
+                st.box(t, 0.15, st.eave + high, st.eave + high + 0.45, 0.5, 0.5, color)
+                x, z = st.xz(t, 0.15)
+                st.model.sphere((x, st.eave + high + 0.85, z), (0.55, 0.8, 0.55), st.trim, sides=8)
+    for balcony in front.get("balconies") or []:
+        out = float((_in_gable(front, balcony["t_m"]) or {}).get("projection_m", 0))
+        _balcony(st, st.front_side(0.0, st.width, -out), st.width - balcony["t_m"], balcony, 0.0)
+
+
+def _extras(st):
+    for block in st.params.get("blocks") or []:
+        t0, t1, d0, d1 = block["rect_m"]
+        ring = [st.xz(t0, d0), st.xz(t1, d0), st.xz(t1, d1), st.xz(t0, d1)]
+        st.surfaces.prism(ring, float(block["from_m"]), float(block["to_m"]), block.get("color", st.wall),
+                          block.get("top", st.roof))
+    for chimney in st.params.get("chimneys") or []:
+        size = chimney.get("size_m", (0.9, 0.6))
+        top = float(chimney["top_m"])
+        st.box(chimney["t_m"], chimney["d_m"], st.eave, top, size[0], size[1], chimney.get("color", st.chimney))
+        st.box(chimney["t_m"], chimney["d_m"], top, top + 0.12, size[0] + 0.16, size[1] + 0.16, st.trim)
+
+
+def town_house(model, frame):
+    params = frame["params"]
+    where = f"town_house {frame['id']}"
+    st = _Street(model, frame, params, where)
+    _walls(st)
+    roof = params.get("roof") or {}
+    parts = [_roof_part(st, part, index) for index, part in enumerate(roof.get("parts") or [dict(kind="flat")])]
+    _dormers(st, parts)
+    _front_gables(st, parts)
+    _extras(st)
+    st.surfaces.finish(model)
+    main = parts[0]
+    kind = {"half_hip": "gable"}.get(main["kind"], main["kind"])
+    _declare_body(model, main["eave"], dict(kind=kind, height_m=main["ridge"] - main["eave"]))
+
+
+RECIPES = {"town_house": town_house}

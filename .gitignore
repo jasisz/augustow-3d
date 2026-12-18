@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.claude/
+.tyaicoon-upstream-git/
+Tyaicoon/generated/
+augustow-study/city/
+augustow-study/gugik/*.asc
+augustow-study/references/**/*.jpg
+augustow-study/references/**/*.jpeg
+augustow-study/references/**/*.png
+augustow-study/references/**/urls*.txt
+augustow-study/views/
+augustow-study/.progress.lock
+augustow-study/district-new.osm

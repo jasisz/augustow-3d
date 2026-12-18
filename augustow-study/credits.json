@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "author": "Szymon Teżewski",
+  "role": "Model miasta",
+  "cards": [
+    [
+      "Silnik",
+      "Tyaicoon (shalenchanka)"
+    ],
+    [
+      "Mapa",
+      "OpenStreetMap contributors"
+    ],
+    [
+      "Teren i wysokości",
+      "GUGiK"
+    ],
+    [
+      "Modelowanie",
+      "Claude i Codex"
+    ],
+    [
+      "City construction & game engine",
+      "Tyaicoon"
+    ]
+  ],
+  "cityRepository": "https://github.com/jasisz/augustow-3d"
+}

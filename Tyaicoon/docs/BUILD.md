@@ -1,0 +1,172 @@
+# Build a district
+
+[Home](../README.md) · [Research a city](RESEARCH.md) · [Scene format](SCENES.md) · [Package and deploy](DEPLOY.md)
+
+Starting with a place name? Follow the [research guide](RESEARCH.md) first to choose a small extent, find a map and record its terms.
+
+## 1. Put the area beside its source
+
+Create a directory outside the checkout for your input. Save a small, uncompressed OpenStreetMap XML extract there as `district.osm`. Include the referenced nodes, ways and multipolygon members, even when they fall beyond the boundary. The district builder reads this XML locally. It does not import a PBF or fetch a missing street.
+
+Save an `area.json` in that directory. The numbers below are an example window. Replace them with your extract's bounds and record its actual snapshot date.
+
+```json
+{
+  "id": "my-district",
+  "title": "My district",
+  "bbox": [-2.001, 38.999, -1.999, 39.001],
+  "osm_file": "district.osm",
+  "source": {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "date": "2026-01-01",
+    "status": "Observed"
+  },
+  "traffic": true,
+  "tile_size_m": 125
+}
+```
+
+- Give each area a unique lowercase ID with letters, digits and hyphens. Builds with the same ID share an output directory.
+- Coordinates are WGS84 decimal degrees in **west, south, east, north** order. Keep the window small and on one side of the antimeridian. Distances use a local approximation centred on the area.
+- Paths in the profile resolve from the profile's directory. The `city` launcher resolves command-line paths from the repository root. Absolute paths work everywhere.
+- `Observed` describes the origin of the map. A tagged height can still be estimated. For invented maps, use `Synthetic` and your own source details as in [Orchard Grove](../examples/orchard/area.json).
+
+## 2. Compile and check
+
+Run these commands from the repository root, substituting your actual path.
+
+```sh
+./city build /path/to/area.json --tiles --preview
+./city verify my-district
+./city verify my-district-tiles --against my-district
+```
+
+The first build writes both outputs under `generated/`. To use another directory, pass `--output /path/to/builds`. For subsequent commands, give the path to the specific scene directory. Use a dedicated output folder for each bundle. Re-exporting replaces its manifest and prunes superseded tile files.
+
+### What changes when you edit a file?
+
+The stages track configuration values, code, files and upstream results. Changing the tree positions invalidates the XML-dependent work. Changing a tower cap only affects stages that use the architecture catalogue. Compare the `hits`, `runs` and `stages` entries of `stages.json` after two builds. Timing data and the local cache path can vary. Compare the scene hash in `sources.json` for content identity.
+
+Use `--no-stage-cache` to run all stages, or set `CITY_CACHE` to an external directory you own. The defaults are `~/Library/Application Support/Tyaicoon/sources` on macOS and `$XDG_DATA_HOME/tyaicoon/sources` on Linux, falling back to `~/.local/share/tyaicoon/sources`. Intermediate data lives under `.stages/`. Keep the cache local and separate from any files you publish.
+
+## 3. Add detail when you have evidence
+
+### Terrain
+
+Ground defaults to a flat synthetic surface at zero metres. Set `elevation_m` for another constant height, or supply `terrain_file` with a grid that matches the exact area bounds. The file takes this form.
+
+```json
+{
+  "bbox": [-2.001, 38.999, -1.999, 39.001],
+  "columns": 3,
+  "rows": 2,
+  "elevations": [8, 8, 9, 7, 7, 8],
+  "source": "Illustrative slope",
+  "datum": "Local metres"
+}
+```
+
+Rows run north to south and samples within a row run west to east. All values must be finite. Record credits and terms for a real grid in the area's `sources` array. The SVG draws a flat diagram even when the JSON contains relief.
+
+For local point clouds follow [the LiDAR workflow](FIELDWORK.md#2-measure-the-ground-and-roofs). Use `./city qa ID-tiles --against ID --require terrain` to check the resulting tile boundaries. Add `--max-ground-gap METRES` when you need an explicit limit on interpolated ground. A seam check can pass even if the source datum is unknown or a whole bank was interpolated.
+
+### Trees and reviewed gaps
+
+Start with mapped trees. For inventory records, install `requirements-city.txt` and use [match_inventory](../harness/tree_inventory.py) in a local adapter. Pass the mapped features, pairs of coordinates and attributes, a projection in metres and the local record ID field. Only reciprocal neighbours within 4 m with a 1 m margin on both sides are joined. Review ambiguous IDs and keep local species codes, dates and provider rules with the adapter.
+
+To populate unobserved woodland, set `"woodland_fill": true` and `"woodland_origin": [longitude, latitude]` in the area profile, using the same numeric origin in adjacent districts. Start with resolved land cover that excludes roads and buildings. A stride of 1, 2 or 3 in `woodland_stride` thins the same synthetic 9 m grid. A component containing observations is left alone unless its cover ID appears in `sparse_woodlands`. Sparse fill keeps 9 m from observations and 2.5 m from edges.
+
+Use `tree_clearance` for reviewed conflicts, for example `{"street-id":["tree-id"]}`. Only trunks that still intersect that ground street are withheld. Bridge and tunnel reviews require separate evidence. These optional passes exclude points inside building and water polygons. Inspect `metrics.vegetation` and the game, including both banks and neighbouring tiles. Keep observed locations in the inventory.
+
+### Buildings
+
+The harness retains a whole building polygon when it intersects the window. It uses a supported `height` tag first, then `building:levels` times 3.2 m, then a size-based fallback. To supply a documented local height, put a `building_overrides` object in your area and key it by an ID from the scene. Each height needs `height_m`, `height_status`, `height_method` and a reference `url`. Include the source terms in `sources`.
+
+For a procedural landmark, start with the [harbor tower](../examples/harbor/architecture.json). The target identifies a mapped feature. The recipe receives its footprint in metres, with the origin at its centroid. Dimensions, colours and anchors stay in the catalogue. The available recipes include tiered towers, domes, heritage blocks, measured volumes, construction sites, street hotels, retail stores and ribbon blocks.
+
+For a simple rectangular hall, use [`gabled_hall`](../harness/gabled_hall.py). The ridge follows the long axis. Try this entry in a copy of Orchard Grove by saving the array as `hall.json` and setting `"architecture_file": "hall.json"` in `area.json`. The eave and ridge heights are measured above local ground. Choose a different recipe for a courtyard or an irregular plan.
+
+```json
+[
+  {
+    "target": "building-osm-way-109",
+    "recipe": "gabled_hall",
+    "params": {"eave_m": 7, "peak_m": 10, "wall": "#ddc59b", "roof": "#93583c"},
+    "evidence": "Synthetic study of a school hall",
+    "sources": [{"name": "Orchard Grove", "url": "urn:tyaicoon:example:orchard", "license": "GPL-3.0-or-later", "date": "2026-12-16", "status": "Synthetic"}]
+  }
+]
+```
+
+### Choose the builders for your place
+
+The agent can select modules by adding files to the area profile. The filenames below are profile **keys**. Each value points to a local catalogue you prepare from the study. Start with one site, check its ID and evidence, then reuse the treatment where the same design occurs.
+
+| What the user recognises | Builder and profile key | Evidence to collect |
+| --- | --- | --- |
+| Roofs across an ordinary block | [Building fabric](../harness/building_fabric.py) runs by default, with optional `building_fabric_file` | Compare roof shape, ridge direction and materials for a representative sample. |
+| A tower, dome or civic building | [Architecture](../harness/architecture.py) · `architecture_file` | Start with the [example tower](../examples/harbor/architecture.json). Record dimensions, target ID and the view used to check it. |
+| A distinctive row of shops | [Streetscape](../harness/streetscape.py) · `streetscapes_file` | Identify the street-facing wall, frontage rhythm, entrances and upper floors. |
+| Schools and campuses | [Education](../harness/education.py) · `education_file` | Match representative exteriors to footprints and retain wings and courtyards. |
+| A fuel station | [Fuel stations](../harness/fuel_stations.py) · `fuel_stations_file` | Supply a network profile and its inventory with orientation, canopy dimensions and brand cues. |
+| A fountain | [Fountains](../harness/fountains.py) · `fountains_file` | Supply mapped geometry, dated references and a review view. Inspect the `fountains` layer in the version 1 scene. |
+
+These are advanced inputs. Follow the linked loaders for their structures. Keep one architectural treatment per target. Check the version 1 output, then confirm that the selected viewer and transport format support the detail you added. Tile verification covers the collections listed in [the format guide](SCENES.md).
+
+### Time and transport
+
+The optional `clock` object takes an ISO `date` and an IANA `timeZone`. The centre of the district provides the default solar coordinates. The `traffic` option builds a directed lane network and turn movements from mapped roads. It does not predict actual congestion.
+
+For scheduled service, add this object to the area. Use a GTFS ZIP with the text files at its root. Set a service day included in the feed and provide its source and terms.
+
+```json
+{
+  "transit": {
+    "file": "timetable.zip",
+    "date": "2026-06-22",
+    "url": "https://example.org/transit",
+    "terms": "Replace with the publisher's terms"
+  }
+}
+```
+
+Use feeds with routes, trips, stops, explicit arrival and departure times, and calendar or calendar exceptions. Shapes are optional. Without a usable shape, the exported call stays unmatched. The schedule covers the supplied feed for the service date. Use a local subset when the feed is large.
+
+## Check open water
+
+The `water` stage follows terrain corrections. It uses mapped surfaces and channels. Add [water checks and a seasonal service](WATER.md) for a waterfront. Use `./city water harbor-tiles --expect-surface harbour` to check the packaged geometry. Ornamental fountains have their own builder.
+
+## Check a building height
+
+How tall is the school in the second example? After [setup](../README.md#build-your-first-district), run these commands from the repository root.
+
+```sh
+./city build orchard
+.venv/bin/python - <<'PY'
+import json
+from pathlib import Path
+
+scene = json.loads(Path("generated/orchard/scene.json").read_text())
+for building in scene["buildings"]["features"]:
+    p = building["properties"]
+    print(p["name"] or building["id"], f'{p["height_m"]:.1f} m', p["height_method"])
+PY
+```
+
+Three storeys at 3.2 metres each give **9.6 metres**. [Orchard Grove](../examples/orchard/area.json) is synthetic. With real map data, that calculation is marked as an estimate.
+
+## Optional Python helpers
+
+The commands above use only the packages in `requirements.txt`. The lower-level `municipal_water` and `margin_streets` helpers read prepared PBF extracts and additionally need `osmium`. Install it with `.venv/bin/python -m pip install osmium` if you call these helpers directly.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Stage registry needs a newer Python | Create the virtual environment with Python 3.12 or newer. |
+| Missing node or relation | Export the area again with complete references. |
+| Empty map | Check coordinate order, the extract extent and the presence of building or highway tags. |
+| Unknown recipe or missing target | Build once without the catalogue and check the IDs in the scene. |
+| Checksum mismatch | Rebuild from the original inputs into a clean output directory. |

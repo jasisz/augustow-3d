@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "crs": "EPSG:4326",
+  "osm_snapshot": "2026-12-18T10:20:50Z",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "date": "2026-12-18",
+      "status": "Observed"
+    }
+  ],
+  "sha256": "0e4d3586d10335dbc15ad6dc83f67653adefe6fc8813588df5904632a5421913",
+  "boundary_sha256": null,
+  "bounds": [
+    22.974,
+    53.8412,
+    22.988,
+    53.8482
+  ],
+  "fountains": [
+    {
+      "id": "fountain-node-838078465",
+      "name": "Fountain candidate node 838078465",
+      "osm": {
+        "type": "node",
+        "id": 838078465
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.9779936,
+          53.8442187
+        ]
+      },
+      "family": "mapped_fountain_candidate",
+      "water_pattern": "unspecified",
+      "basin_material": "unknown",
+      "confidence": "mapped_unverified",
+      "operational_status": "unverified",
+      "attributes": {
+        "osm_tags": {
+          "amenity": "fountain"
+        },
+        "original_name": null,
+        "geometry_observed": "OSM geometry from the recorded snapshot",
+        "operation_status": "unverified",
+        "geometry_detail": "mapped geometry is observed; unrepresented jets, lighting, materials and water movement are estimates"
+      },
+      "sources": [
+        "https://www.openstreetmap.org/node/838078465"
+      ],
+      "radius_m": 3,
+      "position": [
+        22.9779936,
+        53.8442187
+      ]
+    }
+  ],
+  "references": [],
+  "scenario_date": null
+}

@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "city": "Rynek Zygmunta Augusta, Augustów, Poland",
+  "tasks": {
+    "brief": {
+      "label": "Place, date, boundaries and recognisable views",
+      "status": "done",
+      "note": "First area: Rynek Zygmunta Augusta, basilica and the Netta reach, bbox 22.974 53.8412 22.988 53.8482, summer 2026. Recognition checks: park layout of the Rynek, twin-tower basilica, river with the Mostowa bridge.",
+      "evidence": "area.json"
+    },
+    "research": {
+      "label": "Source availability, coverage and reuse terms",
+      "status": "todo"
+    },
+    "survey": {
+      "label": "Buildings, landmarks, street furniture and local inventories",
+      "status": "active",
+      "progress": "1/2",
+      "note": "Survey run: 121 candidates, 1 fountain, 3 education sites, 0 fuel. Basilica ranks first.",
+      "next_step": "Review the fountain and monuments on the Rynek",
+      "evidence": "survey/inventory.json"
+    },
+    "terrain": {
+      "label": "LiDAR, ground and coverage gaps",
+      "status": "done",
+      "note": "terrain.json: 185 x 157 samples at 5 m from GUGiK NMT 1 m (2025-05-13), 122.2-128.8 m PL-EVRF2007-NH.",
+      "evidence": "gugik/coverage.json"
+    },
+    "water": {
+      "label": "Water surfaces, banks, flow, crossings and seasonal navigation",
+      "status": "active",
+      "progress": "1/3",
+      "note": "River surface and directed channel present in district and tiles (./city water with both expectations).",
+      "next_step": "Compare both banks and the bridge with an orthophoto; decide on a boat service"
+    },
+    "buildings": {
+      "label": "Ordinary roofs, landmarks and courtyards",
+      "status": "active",
+      "progress": "2/3",
+      "note": "967 of 978 heights derived from NMPT minus NMT (7 canopy fallbacks to the median, 11 too small). Basilica rebuilt with the new cross_church recipe from measured sections and Commons photos; compared in views/v4-*.png.",
+      "next_step": "Review tier-2 tower gables, aisle arcade band and colours against photos; sample ordinary roofs",
+      "evidence": "views/v4-front.png"
+    },
+    "streets": {
+      "label": "Roads, crossings, bridges and signals",
+      "status": "todo"
+    },
+    "details": {
+      "label": "Fountains, art, schools, shops, parks and lighting",
+      "status": "todo"
+    },
+    "traffic": {
+      "label": "Typical vehicles, demand and lane behaviour",
+      "status": "todo"
+    },
+    "transit": {
+      "label": "Timetable, fleet, stops and route checks",
+      "status": "blocked",
+      "note": "No official GTFS for ZKM Augustów; unofficial Transitland feed returned 403.",
+      "next_step": "Ask the operator or find a licensed feed"
+    },
+    "stories": {
+      "label": "Verified facts, stories and sources",
+      "status": "active",
+      "progress": "8/8",
+      "note": "8 cited cards (basilica, Albatros, Rynek 3/8/28, 3 Maja 12/16, Mostowa bridge) from the BIP heritage programme, Studia Ełckie and the city canal folder.",
+      "next_step": "Open each card in the game and test its link",
+      "evidence": "stories.json"
+    },
+    "intro": {
+      "label": "Opening subject, greeting and camera",
+      "status": "active",
+      "progress": "1/2",
+      "note": "Opening on the basilica, bearing 25, Polish greetings.",
+      "next_step": "Check framing with ?intro=3 on desktop and phone"
+    },
+    "credits": {
+      "label": "Contributors, artwork and source register",
+      "status": "todo"
+    },
+    "build": {
+      "label": "Cold build, cache, tile verification and second area",
+      "status": "todo"
+    },
+    "review": {
+      "label": "Desktop, phone, day, night and comparison views",
+      "status": "todo"
+    },
+    "release": {
+      "label": "Package, credits and publication decision",
+      "status": "todo"
+    },
+    "city-data": {
+      "label": "Whole-city inputs: 58 GUGiK sheets and the podlaskie PBF",
+      "status": "backlog",
+      "note": "Queue in city/queue.txt downloading to city/gugik; boundary relation 3086462 saved as city/city.geojson",
+      "next_step": "Verify sizes, then plan municipal coverage"
+    },
+    "heritage-four": {
+      "label": "Water Authority, canal museum, Zasztowt villa and chapel",
+      "status": "active",
+      "progress": "0/4",
+      "note": "Matched entrances and elevations to local OSM and 2025 lidar. Canopy obscures the museum, the villa view is inferred and the chapel is on sheet N-34-82-B-d-4-3.",
+      "next_step": "Compile the four town houses and compare views against the dated photographs",
+      "evidence": "../augustow-study/references/city"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-18T10:21:11+00:00",
+      "task": "brief",
+      "status": "active",
+      "note": "Research folder created.",
+      "next_step": "Confirm the area, date and recognition checks in BRIEF.md."
+    },
+    {
+      "at": "2026-12-18T10:29:42+00:00",
+      "task": "brief",
+      "status": "done",
+      "note": "First area: Rynek Zygmunta Augusta, basilica and the Netta reach, bbox 22.974 53.8412 22.988 53.8482, summer 2026. Recognition checks: park layout of the Rynek, twin-tower basilica, river with the Mostowa bridge.",
+      "evidence": "area.json"
+    },
+    {
+      "at": "2026-12-18T10:29:42+00:00",
+      "task": "survey",
+      "status": "active",
+      "progress": "1/2",
+      "note": "Survey run: 121 candidates, 1 fountain, 3 education sites, 0 fuel. Basilica ranks first.",
+      "next_step": "Review the fountain and monuments on the Rynek",
+      "evidence": "survey/inventory.json"
+    },
+    {
+      "at": "2026-12-18T10:29:42+00:00",
+      "task": "water",
+      "status": "active",
+      "progress": "1/3",
+      "note": "River surface and directed channel present in district and tiles (./city water with both expectations).",
+      "next_step": "Compare both banks and the bridge with an orthophoto; decide on a boat service"
+    },
+    {
+      "at": "2026-12-18T10:29:43+00:00",
+      "task": "terrain",
+      "status": "active",
+      "note": "GUGiK NMT 1 m and NMPT 0.5 m (2025-05-13 laser scan) located for sheet N-34-82-B-d-4-4; LAS index returned HTTP 500. Ground is flat synthetic for now.",
+      "next_step": "Download the two grids with the user's approval, build terrain_file and height overrides"
+    },
+    {
+      "at": "2026-12-18T10:37:33+00:00",
+      "task": "buildings",
+      "status": "active",
+      "progress": "1/2",
+      "note": "Basilica modelled with tiered_tower: two 50 m towers, nave, wings and front (architecture.json). Colours and tier proportions are estimates. Ordinary heights still estimated pending GUGiK NMPT.",
+      "next_step": "Run tools/gugik_heights.py when gugik/nmpt.asc is complete; compare the basilica with a dated photo",
+      "evidence": "views/v2-bazylika.png"
+    },
+    {
+      "at": "2026-12-18T10:37:33+00:00",
+      "task": "stories",
+      "status": "active",
+      "progress": "8/8",
+      "note": "8 cited cards (basilica, Albatros, Rynek 3/8/28, 3 Maja 12/16, Mostowa bridge) from the BIP heritage programme, Studia Ełckie and the city canal folder.",
+      "next_step": "Open each card in the game and test its link",
+      "evidence": "stories.json"
+    },
+    {
+      "at": "2026-12-18T10:37:33+00:00",
+      "task": "transit",
+      "status": "blocked",
+      "note": "No official GTFS for ZKM Augustów; unofficial Transitland feed returned 403.",
+      "next_step": "Ask the operator or find a licensed feed"
+    },
+    {
+      "at": "2026-12-18T10:37:33+00:00",
+      "task": "intro",
+      "status": "active",
+      "progress": "1/2",
+      "note": "Opening on the basilica, bearing 25, Polish greetings.",
+      "next_step": "Check framing with ?intro=3 on desktop and phone"
+    },
+    {
+      "at": "2026-12-18T10:37:33+00:00",
+      "task": "city-data",
+      "status": "backlog",
+      "note": "Queue in city/queue.txt downloading to city/gugik; boundary relation 3086462 saved as city/city.geojson",
+      "next_step": "Verify sizes, then plan municipal coverage"
+    },
+    {
+      "at": "2026-12-18T10:46:47+00:00",
+      "task": "terrain",
+      "status": "done",
+      "note": "terrain.json: 185 x 157 samples at 5 m from GUGiK NMT 1 m (2025-05-13), 122.2-128.8 m PL-EVRF2007-NH.",
+      "evidence": "gugik/coverage.json"
+    },
+    {
+      "at": "2026-12-18T10:46:47+00:00",
+      "task": "buildings",
+      "status": "active",
+      "progress": "2/3",
+      "note": "967 of 978 heights derived from NMPT minus NMT (7 canopy fallbacks to the median, 11 too small). Basilica rebuilt with the new cross_church recipe from measured sections and Commons photos; compared in views/v4-*.png.",
+      "next_step": "Review tier-2 tower gables, aisle arcade band and colours against photos; sample ordinary roofs",
+      "evidence": "views/v4-front.png"
+    },
+    {
+      "at": "2026-12-18T13:13:44+00:00",
+      "task": "heritage-four",
+      "status": "active",
+      "progress": "0/4",
+      "note": "Matched entrances and elevations to local OSM and 2025 lidar. Canopy obscures the museum, the villa view is inferred and the chapel is on sheet N-34-82-B-d-4-3.",
+      "next_step": "Compile the four town houses and compare views against the dated photographs",
+      "evidence": "../augustow-study/references/city"
+    }
+  ]
+}
