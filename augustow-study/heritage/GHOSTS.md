@@ -39,3 +39,19 @@ W 1939 nie było już cerkwi na rynku. Cegłę z niej według różnych relacji 
 1. P. Zubowski, Władze wojskowe, cywilne i kościelne a problem cerkwi prawosławnych w II Rzeczypospolitej, „Dzieje Najnowsze" 2017, nr 4, https://www.dn-ihpan.edu.pl/images/DN2017-49-4/08_Zubowski.pdf
 2. Wikipedia (pl): hasła „Augustów" i „Synagoga w Augustowie"
 3. Księga pamięci Augustowa, JewishGen, https://www.jewishgen.org/yizkor/Augustow/aug343.html
+
+## Jak to działa (od 2026-12-18)
+`tools/dawny.py` składa z dzisiejszego miasta osobną scenę centrum (`area-dawny.json`): w kolorze domy, o których lista zabytków mówi, że
+stały przed 1940, i pięć odtworzonych duchów; blado wszystko późniejsze albo bez znanej daty. Przełącznik „Dziś / Dawniej" w przeglądarce
+(`experience.views`) otwiera to samo miejsce w drugiej scenie. Budowa: `python tools/dawny.py`, potem `./city build area-dawny.json --tiles`,
+na końcu zwykła budowa i pakowanie `area.json` (druga scena dołącza się sama).
+
+Ustalenia:
+- Jatke Klojz (Jatke Kalniz) stoi do dziś jako tylne skrzydło Urzędu Skarbowego, Żabia 7: potwierdza to właściciel projektu, pl.wikipedia
+  i księga pamięci. Dzisiejszy kształt jest w `_tax_office`, dawny (goła cegła) w `butchers_prayer_house`.
+- Cerkiew na rynku: dziś stoi tam kolumna Zygmunta Augusta (pl.wikipedia). Wieża na płd.-zach. to wniosek z dwóch pocztówek, niepewny.
+- Cerkiew nad Nettą: w miejscu dzisiejszego skateparku (właściciel projektu); kierunek dzwonnicy niepewny.
+- Synagoga: róg dawnej Stodolnej i Wilczej (dziś Polna); ratusz: luka w płd.-zach. pierzei rynku (punkt z Wikipedii).
+- Wymiary i kolory wszystkich pięciu są szacunkiem.
+Do zrobienia: kościół ewangelicki (róg Kilińskiego i Sienkiewicza), dawna cerkiew garnizonowa, więcej dat domów, więcej dawnych nazw ulic
+(są trzy: Wilcza, Szewska, Ruska), płynne przenikanie zamiast przeładowania.

@@ -349,6 +349,9 @@ def derive(scene, overrides=None, districts=None):
         block["places"] = places
         block["places_source"] = places_source
         origin["places"] = "configured" if "places" in overrides else "derived"
+    if overrides.get("views"):          # versions of this city as sibling scenes: [{"label", "scene": folder, "bbox"?}]
+        block["views"] = overrides["views"]
+        origin["views"] = "configured"
     if "default_hour" in overrides:
         block["default_hour"] = overrides["default_hour"]
         block["default_hour_source"] = "configured"
@@ -386,6 +389,9 @@ def validate(block, scene):
         raise ValueError("experience.home.tilt_deg must be in [0, 90)")
     if not 0 <= home["heading_deg"] < 360:
         raise ValueError("experience.home.heading_deg must be in [0, 360)")
+    for view in block.get("views", ()):
+        if not view.get("label") or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", view.get("scene", "")):
+            raise ValueError("experience.views entries need a label and the folder name of a scene")
     zoom = block.get("zoom") or {}
     low = zoom.get("min_distance_m", 6)
     high = zoom.get("max_distance_m", math.inf)

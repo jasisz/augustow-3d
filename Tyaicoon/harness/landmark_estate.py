@@ -14,36 +14,45 @@ params = {
               "mansard_sides"?: ["front", "back"]}],   # the top floor leans back by mansard_in_m under a steep sheet roof;
                                                   # mansard_shift_m moves that whole floor forward, e.g. as a ceiling over balconies,
                                                   # on every side or {"front": 0.5}
+  # a body also takes "color"?, "gable"? (its colour under a pitched roof) and "pattern"? as town_house `walls`
+  "roofs"?: [...], "blocks"?: [...],              # pitched roofs over rectangles and loose boxes, as town_house `roof.parts`, `blocks`;
+                                                  # a roof takes "gable"? and "pattern"? for the walls under its ends
+  "skylights"?: [{"roof": 0, "at_m", "up"?: 0.3, "side": 1 | -1, "width_m"?: 0.8, "length_m"?: 1.2}],
   "niches"?: [[t0, t1, d0, d1], ...],             # recesses cut into the bodies from the ground up, e.g. for a loggia
   "base_cuts"?: [{"rect_m", "height_m"}],         # parts of the base that are lower, e.g. under a loggia
   "sills_m": [2.9, 5.75, 8.6, 11.4],              # window sills, storey by storey
   "stacks": [{"side": "front" | "back" | "left" | "right", "at_m", "kind"?: "window" | "balcony" | "stair" | "door" |
-              "dormer" | "gate" | "fin", "width_m"?, "height_m"?, "levels"?: [0, 1, ...], "sill_m"?, "from_m"?, "out_m"?: 0.6, "fins"?: true (an accent frame round a loggia), "rail"?: color,
+              "dormer" | "gate" | "fin" | "roundel", "width_m"?, "height_m"?, "levels"?: [0, 1, ...], "sill_m"?, "from_m"?, "out_m"?: 0.6, "wall_m"?, "fins"?: true (an accent frame round a loggia), "rail"?: color,
               "openings"?: [[offset_m, width_m] | [offset_m, width_m, "door"], ...],   # behind a balcony, to the viewer's right
               "pilasters"?: [offset_m, ...], "bracket"?: true, "cover"?: true,          # accent strips, beam below, slab above
               "low_m"?, "high_m"?,                                                      # a fin: an upright accent strip
               "sills_m"?: [...], "steps"?: 4}],      # own sills (staircase landings), steps in front of a door
-  "lettering": [{"side", "at_m", "base_m", "height_m", "text", "color"?, "from_m"?}],   # capitals and digits painted on a wall
+  # a window also takes "arched"?, "surround"? and "lintel"? as in town_house; a roundel is a disc of width_m centred at sill_m
+  # ("half"?: true for a semicircle standing on it) in the glass colour or its own "color", with a trim ring of frame_m
+  "caps"?: [{"t_m", "d_m", "base_m", "width_m", "height_m", "kind": "onion" | "spire", "color"?, "top_m"?: 0, "overhang_m"?: 0.2, "octagon"?: true,
+             "drum_m"?: 2.0, "drum_color"?, "finial"?}],                                    # a helm or onion on an optional drum
+  "lettering": [{"side", "at_m", "base_m", "height_m", "text", "color"?, "from_m"?, "out_m"?}],   # capitals and digits painted on a wall
   "paint": [{"side", "from_m", "to_m", "low_m", "high_m", "color", "start_m"?}],
 }
+"wall_m" looks for the wall at another level, for a window in a gable; a window with "out_m" hangs before the wall, on a block.
 A stack lands on the first wall met by a ray that enters the frame from its side at `at_m` (t for front and back, d for left
 and right). `from_m` starts the ray further in, for a wall behind another wing. Its windows are separate panes, so each is
 lit or dark at night as a whole.
 """
 
-from math import hypot
+from math import cos, hypot, pi, sin
 
 from shapely import unary_union
 from shapely.geometry import LineString, Point, Polygon
 
-from .landmark_generic import SINK_M, _declare_body, _require
-from .landmark_townhouse import _pane_samples, _pieces, _Street
+from .landmark_generic import SINK_M, _declare_body, _finial, _onion, _require
+from .landmark_townhouse import _extras, _pane_samples, _pieces, _roof_part, _Street
 
 SIDES = ("front", "back", "left", "right")
 
-# Strokes on a grid 4 wide and 6 high, enough for addresses: each string is a polyline of "xy" points.
+# Strokes on a grid 4 wide and 6 high, enough for addresses: each string is a polyline of "xy" points; y may be negative.
 GLYPHS = {
-    "A": ["00 26 40", "12 32"], "B": ["00 06 36 45 44 33 03", "33 42 41 30 00"], "C": ["45 36 16 05 01 10 30 41"],
+    "A": ["00 26 40", "12 32"], "Ą": ["00 26 40", "12 32", "40 3-1 4-2"], "B": ["00 06 36 45 44 33 03", "33 42 41 30 00"], "C": ["45 36 16 05 01 10 30 41"],
     "D": ["00 06 26 44 42 20 00"], "E": ["40 00 06 46", "03 33"], "F": ["00 06 46", "03 33"], "G": ["45 36 16 05 01 10 30 41 43 23"],
     "H": ["00 06", "40 46", "03 43"], "I": ["20 26"], "J": ["01 10 20 31 36"], "K": ["00 06", "46 03 40"], "L": ["06 00 40"],
     "M": ["00 06 23 46 40"], "N": ["00 06 40 46"], "O": ["10 01 05 16 36 45 41 30 10"], "P": ["00 06 36 45 44 33 03"],
@@ -68,12 +77,14 @@ class _Estate(_Street):
             base = base.difference(self.rect(cut["rect_m"]))
         self.zones = [(base, self.base_m), *low]
         self.bases = len(self.zones)
+        self.owners = [{}] * self.bases         # the body that each zone belongs to
         for body in params["bodies"]:
             top, rise = float(body["height_m"]), float(body.get("mansard_m", 0))
             zone = self.polygon.intersection(self.rect(body["rect_m"]))
             for niche in params.get("niches") or []:
                 zone = zone.difference(self.rect(niche))
             self.zones.append((zone, top - rise))
+            self.owners.append(body)
             if rise:
                 lean = {side: float(body.get("mansard_in_m", 1.5)) - _shift(body, side) for side in SIDES}
                 sides = body.get("mansard_sides", ("front", "back"))
@@ -81,6 +92,7 @@ class _Estate(_Street):
                 inner = (t0 + lean["left"] * ("left" in sides), t1 - lean["right"] * ("right" in sides),
                          d0 + lean["front"] * ("front" in sides), d1 - lean["back"] * ("back" in sides))
                 self.zones.append((self.polygon.intersection(self.rect(inner)), top))
+                self.owners.append(body)
         self.cache = {}
 
     def rect(self, rect):
@@ -141,10 +153,11 @@ def _massing(st):
         if index < st.bases:
             zone = zone.difference(bodies)            # a body brings its own ground floor; two walls in one plane flicker
             zone = zone.buffer(-0.15, join_style="mitre").buffer(0.15, join_style="mitre")    # nor leave slivers in front of it
-        color = st.base if index < st.bases else st.wall
+        body = st.owners[index]
+        color = st.base if index < st.bases else body.get("color", st.wall)
         for part in _pieces(zone):
             ring = list(part.exterior.coords)[:-1]
-            st.surfaces.prism(ring, -SINK_M, height, color, st.roof)
+            st.surfaces.prism(ring, -SINK_M, height, color, st.roof, pattern=body.get("pattern"))
             for a, b in zip(ring, ring[1:] + ring[:1]):
                 if (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 < 0.09:
                     continue
@@ -154,7 +167,7 @@ def _massing(st):
                 if not st.solid(height + 0.1).covers(Point(x, z)):
                     st.surfaces.wall(side, 0, 1, height - 0.22, height + 0.04, st.sheet, 0.05)  # sheet coping
                 if height <= st.base_m or zone.intersects(st.polygon.exterior):
-                    st.surfaces.wall(side, 0, 1, -SINK_M, min(0.7, height), st.plinth, 0.05)
+                    st.surfaces.wall(side, 0, 1, -SINK_M, min(body.get("plinth_m", 0.7), height), st.plinth, 0.05)
 
 
 def _mansards(st):
@@ -176,6 +189,49 @@ def _mansards(st):
             st.surfaces.face(st.trim, [back[0], back[1], lower[1], lower[0]])
             for k in (0, 1):
                 st.surfaces.face(st.sheet, [back[k], lower[k], upper[k], head[k]])
+
+
+def _roofs(st):
+    plain, parts = (st.gable, st.pattern), []
+    for index, part in enumerate(st.params.get("roofs") or []):
+        st.gable, st.pattern = part.get("gable", plain[0]), part.get("pattern", plain[1])
+        parts.append(_roof_part(st, part, index))
+    st.gable, st.pattern = plain
+    for spec in st.params.get("skylights") or []:
+        roof = parts[spec["roof"]]
+        t0, t1, d0, d1 = roof["rect"]
+        centre, sign = (d0 + d1) / 2 if roof["parallel"] else (t0 + t1) / 2, spec["side"]
+        low = roof["half"] * (1 - spec.get("up", 0.3))
+        run, half = spec.get("length_m", 1.2) / hypot(1, roof["slope"]), spec.get("width_m", 0.8) / 2
+
+        def at(along, across, lift):
+            y = roof["ridge"] - across * roof["slope"] + lift
+            return st.p(along, centre + sign * across, y) if roof["parallel"] else st.p(centre + sign * across, along, y)
+
+        for color, grow, lift in ((st.frame, 0.08, 0.06), (st.glass, 0, 0.1)):
+            a, b = spec["at_m"] - half - grow, spec["at_m"] + half + grow
+            st.surfaces.face(color, [at(a, low + grow, lift), at(b, low + grow, lift), at(b, low - run - grow, lift),
+                                     at(a, low - run - grow, lift)])
+
+
+def _caps(st):
+    for spec in st.params.get("caps") or []:
+        x, _, z = st.p(spec["t_m"], spec["d_m"], 0)
+        base, width, color = float(spec["base_m"]), float(spec["width_m"]), spec.get("color", st.roof)
+        sides, turn = (8, pi / 8) if spec.get("octagon") else (4, pi / 4)
+        radius = width / 2 / cos(pi / sides)
+        if drum := float(spec.get("drum_m", 0)):
+            st.model.cylinder((x, base + drum / 2, z), radius, radius, drum, spec.get("drum_color", st.wall), sides=sides,
+                              yaw=st.yaw + turn, pattern=spec.get("drum_pattern"))
+        top, kind, height = base + drum, spec["kind"], float(spec["height_m"])
+        if kind == "onion":
+            _onion(st.model, x, z, top, width / 2, height, color, 16)
+        elif kind == "spire":
+            st.model.cylinder((x, top + height / 2, z), spec.get("top_m", 0) / 2, radius + spec.get("overhang_m", 0.2), height, color,
+                              sides=sides, yaw=st.yaw + turn)
+        else:
+            raise ValueError(f"{st.where}: unknown cap kind {kind!r}")
+        _finial(st.model, x, z, top + height, spec.get("finial"))
 
 
 def _canopies(st):
@@ -208,7 +264,7 @@ def _paint(st):
         if wall is None:
             raise ValueError(f"{st.where}: paint {spec} meets no wall")
         st.surfaces.wall(st.panel(spec["side"], (a + b) / 2, wall, b - a), 0, 1, low, high, spec["color"],
-                         spec.get("offset_m", 0.03))
+                         spec.get("offset_m", 0.03), pattern=spec.get("pattern"))
 
 
 def _lettering(st):
@@ -225,19 +281,19 @@ def _lettering(st):
             if letter != " " and letter not in GLYPHS:
                 raise ValueError(f"{st.where}: no glyph for {letter!r}")
             for line in GLYPHS.get(letter, ()):
-                points = [(int(p[0]) * unit, int(p[1]) * unit) for p in line.split()]
+                points = [(int(p[0]) * unit, int(p[1:]) * unit) for p in line.split()]
                 for (x0, y0), (x1, y1) in zip(points, points[1:]):
                     length = hypot(x1 - x0, y1 - y0)
                     ux, uy = (x1 - x0) / length * half, (y1 - y0) / length * half
                     corners = [(x0 - ux - uy, y0 - uy + ux), (x1 + ux - uy, y1 + uy + ux), (x1 + ux + uy, y1 + uy - ux),
                                (x0 - ux + uy, y0 - uy - ux)]
                     st.surfaces.face(spec.get("color", "#4c5056"), [
-                        st.point(side, start + right * (index * advance + x), wall, 0.06, base + y) for x, y in corners])
+                        st.point(side, start + right * (index * advance + x), wall, spec.get("out_m", 0.06), base + y) for x, y in corners])
 
 
-def _window(st, side, at, wall, width, sill, height, offset=0.03):
+def _window(st, side, at, wall, width, sill, height, offset=0.03, spec=None):
     panel = st.panel(side, at, wall, width + 1.0)
-    st.opening(panel, panel.length / 2, width, sill, height, dict(bars=False), frame=0.09, offset=offset)
+    st.opening(panel, panel.length / 2, width, sill, height, dict(spec or {}, bars=False), frame=0.09, offset=offset)
     panes = 3 if width >= 2.1 else 2 if width >= 1.1 else 1
     for k in range(1, panes):
         f = 0.5 + (k / panes - 0.5) * width / panel.length
@@ -260,7 +316,7 @@ def _stack(st, spec, sills):
     rail = spec.get("rail", st.rail)
 
     def wall_at(level):
-        wall = st.hit(side, at, level, start)
+        wall = st.hit(side, at, spec.get("wall_m", level), start)
         if wall is None:
             raise ValueError(f"{st.where}: {kind} at {at} on the {side} meets no wall at {level:.1f} m")
         return wall
@@ -290,6 +346,14 @@ def _stack(st, spec, sills):
         st.opening(panel, panel.length / 2, width * 0.66, low + 0.25, height - 0.4, dict(no_sill=True, bars=False), frame=0.07,
                    offset=out)
         return
+    if kind == "roundel":
+        level, radius, out = float(spec["sill_m"]), spec.get("width_m", 1.0) / 2, spec.get("out_m", 0.03)
+        wall = wall_at(level)
+        for r, color, lift in ((radius + spec.get("frame_m", 0.12), st.trim, 0.05), (radius, spec.get("color", st.glass), 0.09)):
+            turn = pi if spec.get("half") else 2 * pi
+            st.surfaces.face(color, [st.point(side, at + r * cos(turn * k / 20), wall, out + lift, level + r * sin(turn * k / 20))
+                                     for k in range(21 if spec.get("half") else 20)])
+        return
     if kind == "fin":
         low, high = float(spec["low_m"]), float(spec["high_m"])
         st.block(side, at, wall_at((low + high) / 2), -0.05, spec.get("out_m", 0.3), spec.get("width_m", 0.22), low, high, st.accent)
@@ -299,7 +363,8 @@ def _stack(st, spec, sills):
         sill = float(spec.get("sill_m", sills[level]))
         wall = wall_at(sill + 0.6)
         if kind == "window":
-            _window(st, side, at, wall, spec.get("width_m", 1.5), sill, spec.get("height_m", 1.4))
+            _window(st, side, at, wall, spec.get("width_m", 1.5), sill, spec.get("height_m", 1.4), spec.get("out_m", 0.03),
+                    {k: spec[k] for k in ("arched", "surround", "lintel") if k in spec})
         elif kind == "stair":
             # A landing: two narrow windows with a painted field between them and a wider one beside, as the viewer reads it.
             unit, right = spec.get("width_m", 2.6) / 26, 1 if side in ("front", "right") else -1
@@ -347,6 +412,9 @@ def estate_block(model, frame):
     st = _Estate(model, frame, params, where)
     _massing(st)
     _mansards(st)
+    _roofs(st)
+    _extras(st)
+    _caps(st)
     _canopies(st)
     _paint(st)
     _lettering(st)

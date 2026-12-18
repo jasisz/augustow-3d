@@ -129680,7 +129680,23 @@
    "distance_m": 420,
    "heading_deg": 20,
    "tilt_deg": 55
-  }
+  },
+  "views": [
+   {
+    "label": "Dziś",
+    "scene": "augustow-rynek-tiles"
+   },
+   {
+    "label": "Dawniej",
+    "scene": "augustow-dawny-tiles",
+    "bbox": [
+     22.9715,
+     53.8405,
+     22.9905,
+     53.8475
+    ]
+   }
+  ]
  },
  "terrain_file": "terrain.json",
  "surveyed_trees_file": "trees.json"

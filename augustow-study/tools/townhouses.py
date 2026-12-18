@@ -4020,7 +4020,87 @@ def _chr3():
         base=13.7, paint=P, rail="#dfe2e4")
 
 
-E += [_wp47(), _wp51(), _wp53(), _chr1(), _chr3()]
+def _tax_office():
+    """Two buildings in one outline: the office of yellow brick on Zabia and, behind it, the plastered walls of the Jatke
+    Klojz, the butchers' prayer house of 1925-1928, with its brick eaves cornice still showing."""
+    yellow, red, cream, white, ochre, old = "#cfae6c", "#8a3f35", "#d8d2c2", "#e9e7e0", "#e3cd92", "#7d4337"
+    tile, sheet = "#8d4a3e", "#a5473c"
+    brick = dict(pattern="brick")
+    bodies = [dict(rect_m=[13.7, 39.65, 0, 12.75], height_m=8.3, color=yellow, plinth_m=1.65, **brick),
+              dict(rect_m=[11.8, 13.7, .7, 6.3], height_m=8.3, color=cream, plinth_m=1.65, **brick),
+              dict(rect_m=[38.6, 42, 4.8, 12.8], height_m=8.0, color=yellow, plinth_m=1.2, **brick),
+              dict(rect_m=[20.6, 25.6, 2.4, 13.1], height_m=12.4, color=cream, **brick),
+              dict(rect_m=[42, 51.2, 4.3, 12.9], height_m=4.3, color=yellow, plinth_m=.7, **brick),
+              dict(rect_m=[7.8, 18.8, 18.8, 36.3], height_m=7.2, color=white, plinth_m=1.0),
+              dict(rect_m=[-.2, 10.7, 12.5, 23.3], height_m=7.8, color=white, plinth_m=1.0)]
+    roofs = [dict(rect_m=[13.7, 39.6, 0, 12.7], kind="gable", eave_m=8.3, ridge_m=15.2, overhang_m=.4, color=tile, gable=yellow, **brick),
+             dict(rect_m=[11.8, 18, .7, 6.3], kind="gable", eave_m=8.3, ridge_m=12.2, overhang_m=.2, color=tile, gable=cream, **brick),
+             dict(rect_m=[36, 42, 4.8, 12.8], kind="gable", eave_m=8.0, ridge_m=12.6, overhang_m=.2, color=tile, gable=yellow, **brick),
+             dict(rect_m=[20.6, 25.6, 2.4, 13.1], kind="gable", ridge="perpendicular", eave_m=12.4, ridge_m=15.4, overhang_m=.2, color=tile, gable=cream, **brick),
+             dict(rect_m=[41.4, 51.1, 4.3, 12.8], kind="hip", eave_m=4.3, ridge_m=9.4, overhang_m=.45, color=tile),
+             dict(rect_m=[7.8, 18.8, 15.5, 36.15], kind="gable", ridge="perpendicular", eave_m=7.2, ridge_m=10.4, overhang_m=.5, color=sheet, gable=white),
+             dict(rect_m=[0, 13.3, 12.5, 23.2], kind="gable", eave_m=7.8, ridge_m=10.5, overhang_m=.4, color=sheet, gable=white)]
+    rail = "#33302e"
+    blocks = [dict(rect_m=[20.4, 23.2, -.9, 1.05], from_m=3.9, to_m=8.8, color=red, top=red, **brick),
+              dict(rect_m=[23.2, 25.6, -.5, 1.05], from_m=3.9, to_m=8.8, color=cream, top=red, **brick),
+              dict(rect_m=[20.5, 25.6, 1.0, 2.4], from_m=8.2, to_m=8.8, color=red, top=red, **brick),
+              dict(rect_m=[20.6, 25.5, -.8, 1.05], from_m=-.3, to_m=.45, color=red, top=red, **brick),
+              *[dict(rect_m=[20.4, 25.6, -.5, -.44], from_m=y, to_m=y + .06, color=rail, top=rail) for y in (9.1, 9.4, 9.75)],
+              *[dict(rect_m=[t, t + .05, -.5, -.44], from_m=8.8, to_m=9.8, color=rail, top=rail) for t in (20.4, 21.45, 22.5, 23.55, 24.6, 25.55)],
+              *[dict(rect_m=r, from_m=12.5, to_m=15.9 + x, color=yellow, top=old, **brick) for r, x in
+                (([27.3, 28.5, 3.2, 4.2], 0), ([34.6, 35.8, 3.2, 4.2], 0), ([17.2, 18.3, 8.6, 9.6], .2), ([30.5, 31.6, 8.8, 9.8], .2))],
+              dict(rect_m=[44.4, 45.4, 5.8, 6.8], from_m=5, to_m=9.6, color=yellow, top=old, **brick),
+              *[dict(rect_m=[t, t + .7, 18.6, 19.5], from_m=9, to_m=11.4, color=yellow, top=old) for t in (2, 5, 9)],
+              # the stepped brick eaves cornice of the prayer house, with short returns on the gable
+              *[dict(rect_m=[a, b, d, 36.4], from_m=y, to_m=y + .24, color=old, top=old, **brick) for a, b, d, y in
+                ((18.75, 18.95, 18.9, 6.45), (18.75, 19.1, 18.9, 6.69), (7.65, 7.85, 23.3, 6.45), (7.5, 7.85, 23.3, 6.69))],
+              *[dict(rect_m=[a, b, 36.1, 36.45], from_m=6.45, to_m=6.93, color=old, top=old, **brick) for a, b in ((17.7, 19.1), (7.5, 8.9))]]
+    eight = (26.5, 28.1, 29.7, 31.6, 33.2, 34.8, 36.7, 38.3)
+    low, high = dict(levels=[0], sill_m=1.75, height_m=2.15, width_m=1.15), dict(levels=[0], sill_m=5.8, height_m=1.5, width_m=1.1)
+    S = []
+    for rows in (low, high):
+        S += _S("front", "window", *eight, 19.3, 17.7, **rows) + _S("front", "window", 15.2, **dict(rows, width_m=.7, height_m=.9))
+        S += _S("back", "window", 27.9, 30.2, 32.5, 34.8, 37.1, **rows)
+        S += _S("left", "window", 3.5, **dict(rows, width_m=1.8, height_m=1.7)) + _S("left", "window", 7.6, 9.2, **rows)
+        S += _S("left", "window", 34.1, **dict(rows, sill_m=rows["sill_m"] - .6, height_m=1.5, width_m=1.6))
+        S += _S("back", "window", 5.9, 3.9, **dict(rows, sill_m=rows["sill_m"] - .4, height_m=1.5, width_m=1.2))
+        S += _S("front", "window", 7.2, 3.0, **dict(rows, sill_m=rows["sill_m"] - .4, height_m=1.5, width_m=1.3))
+    S += _S("front", "window", 21.8, levels=[0], sill_m=5.7, height_m=2.0, width_m=1.9, out_m=1.95) + _S("front", "window", 24.4, levels=[0], sill_m=5.6, height_m=1.9, width_m=1.8, out_m=1.55)
+    S += _S("front", "door", 22.9, width_m=1.7, height_m=2.6, sill_m=.45, color="#e6e8ea") + _S("front", "window", 21.4, 24.8, levels=[0], sill_m=1.3, height_m=1.8, width_m=.9)
+    S += _S("front", "window", 22.4, 24.0, levels=[0], sill_m=10.2, height_m=1.5, width_m=.9)
+    S += _S("left", "window", 5.4, 7.2, levels=[0], sill_m=10.9, height_m=1.2, width_m=1.0, wall_m=7.9, from_m=12.9) + _S("right", "window", 5.4, 6.9, levels=[0], sill_m=11.4, height_m=1.1, width_m=.9, wall_m=8.15, from_m=41.95)
+    S += _S("front", "window", 45.6, 47.6, levels=[0], sill_m=1.6, height_m=1.4, width_m=1.1) + _S("right", "window", 7.4, levels=[0], sill_m=1.5, height_m=1.6, width_m=1.3)
+    # The prayer house: gable towards Jonkajtysa, the courtyard side with its canopied door, the side towards the square.
+    S += _S("back", "window", 16.4, levels=[0], sill_m=4.4, height_m=1.5, width_m=1.2) + _S("back", "window", 14.0, levels=[0], sill_m=4.4, height_m=1.5, width_m=.85)
+    S += _S("back", "window", 13.3, levels=[0], sill_m=8.1, height_m=1.0, width_m=.75, wall_m=6) + _S("back", "window", 15.7, levels=[0], sill_m=1.2, height_m=.9, width_m=1.3)
+    S += _S("left", "window", 29.8, 27.2, 24.9, levels=[0], sill_m=4.4, height_m=1.5, width_m=1.1) + _S("left", "window", 24.9, levels=[0], sill_m=1.4, height_m=1.2, width_m=1.0)
+    S += _S("left", "door", 29.4, width_m=1.1, height_m=2.2, sill_m=.8, steps=4, color="#7a4a2e") + _S("right", "window", 32.5, 28.4, 24.2, levels=[0], sill_m=4.2, height_m=1.7, width_m=1.0)
+    blocks.append(dict(rect_m=[5.9, 7.8, 24.6, 30.2], from_m=3.35, to_m=3.5, color=old, top=sheet))
+    P = [dict(side="left", from_m=31.0, to_m=33.0, low_m=2.9, high_m=6.4, color=ochre), dict(side="left", from_m=25.8, to_m=26.4, low_m=1.1, high_m=6.4, color=ochre),
+         dict(side="back", from_m=8.6, to_m=17.3, low_m=3.7, high_m=6.4, color=ochre), dict(side="right", from_m=19.3, to_m=35.6, low_m=1.1, high_m=6.4, color=ochre),
+         dict(side="left", from_m=2.7, to_m=4.3, low_m=1.7, high_m=8.2, color=red, pattern="brick"), dict(side="front", from_m=1.9, to_m=4.4, low_m=1.1, high_m=7.4, color=ochre)]
+    e = _estate(250102563, "Urząd Skarbowy, ul. Żabia 7 (w tylnym skrzydle dawna synagoga Jatke Klojz)", [22.9764577, 53.8431164], -36, red, bodies, S,
+        "office ridge 15.2 m and eaves 8.3 m, low wing 9.4 m, the two rear wings with ridges of 10.4 m and eaves of 7-8 m.",
+        "yellow brick with red and cream accents and a projecting entrance on Zabia; plastered rear wings under red sheet, with an old "
+        "brick cornice. The rear wing with the gable towards Jonkajtysa is taken for the prayer house of 1925-1928, after the project author, "
+        "Wikipedia and the 1966 memorial book; how the two rear wings split between old and new is an estimate.",
+        base=4.4, paint=P, wall=white, niches=[[20.4, 25.7, -1, 1.0]],
+        signs=[dict(side="front", at_m=21.8, base_m=b, height_m=.36, text=t, color="#f2f0ea", out_m=1.97) for t, b in (("URZĄD", 4.85), ("SKARBOWY", 4.2))])
+    p = e["params"]
+    p.update(roofs=roofs, blocks=blocks, skylights=[dict(roof=0, at_m=t, up=.2, side=-1, width_m=.8, length_m=1.3) for t in (27.2, 29.2, 31.6, 33.3, 36.4, 38.0)])
+    p["colors"].update(plinth=red, base=white, roof="#6d6a66", frame="#f2f2ee", sheet="#5b4038")
+    return e
+
+
+E += [_wp47(), _wp51(), _wp53(), _chr1(), _chr3(), _tax_office()]
+
+# Entries written street by street in tools/today.py.
+import importlib.util
+_spec = importlib.util.spec_from_file_location("today", "tools/today.py")
+_today = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_today)
+_have = {e["target"] for e in E}
+E += [e for e in _today.entries(globals()) if e["target"] not in _have]
 
 # Whole streets recorded house by house (tools/street_auto.py); a hand-made entry above always wins.
 import os

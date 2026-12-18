@@ -40,13 +40,20 @@ class EstateBlockTest(unittest.TestCase):
             if p.get("color") == "#010101" for v in p["vertices"]]
         self.assertAlmostEqual(max(text("front")) - min(text("front")), max(text("back")) - min(text("back")), delta=0.01)
         with self.assertRaises(ValueError):
-            build(lettering=[dict(side="front", at_m=8, base_m=6, height_m=1, text="Ą")])
+            build(lettering=[dict(side="front", at_m=8, base_m=6, height_m=1, text="%")])
 
     def test_every_kind_builds(self):
         kinds = [dict(side="front", at_m=8, kind=k, levels=[1, 2]) for k in ("balcony", "stair")]
         model = build(stacks=[*kinds, dict(side="back", at_m=20, kind="dormer", sill_m=14.2), dict(side="front", at_m=4, kind="gate")],
                       canopy=[["front", 0, 30]], paint=[dict(side="left", from_m=5, to_m=8, low_m=5, high_m=9, color="#ff8800")])
         self.assertGreater(len(model.parts), 5)
+
+    def test_pitched_roof_and_gable_window(self):
+        model = build(roofs=[dict(rect_m=[0, 15, 3, 12], kind="gable", ridge="perpendicular", eave_m=14, ridge_m=18, gable="#aa5544",
+                                  pattern="brick")], skylights=[dict(roof=0, at_m=6, side=1)], blocks=[dict(rect_m=[1, 2, 1, 3], from_m=4, to_m=5)],
+                      stacks=[dict(side="front", at_m=7.5, sill_m=14.5, height_m=1, levels=[0], wall_m=10)])
+        self.assertAlmostEqual(max(v[1] for p in model.parts for v in p.get("vertices", [])), 18, delta=0.2)
+        self.assertIn("brick", {p.get("pattern") for p in model.parts if p.get("color") == "#aa5544"})
 
 
 if __name__ == "__main__":

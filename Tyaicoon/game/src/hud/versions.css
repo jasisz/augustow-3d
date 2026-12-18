@@ -1,0 +1,16 @@
+.hud-versions { display: none; }
+.game-view .hud .hud-versions {
+  display: flex; position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 7; gap: 2px; padding: 3px;
+  border-radius: 999px; background: #15212bcc; border: 1px solid #ffffff24; pointer-events: auto;
+}
+.game-view .hud .hud-versions button {
+  min-height: 38px; padding: 0 18px; border-radius: 999px; color: #f4efe2; font: 600 16px/1 var(--ui-font); cursor: pointer;
+}
+.game-view .hud .hud-versions button[aria-pressed="true"] { background: #f4efe2; color: #15212b; text-shadow: none; cursor: default; }
+.game-view .hud .hud-versions button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.game-view .hud:has(.hud-versions) .entry-hint { top: 74px; }
+.game-view .hud:has(.hud-search[data-open="true"]) .hud-versions { opacity: 0; pointer-events: none; }
+@media (max-width: 620px) {
+  .game-view .hud .hud-versions { left: 8px; top: 62px; transform: none; }
+  .game-view .hud:has(.hud-versions) .entry-hint { top: 22px; }
+}

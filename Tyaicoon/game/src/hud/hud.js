@@ -8,6 +8,7 @@ import {addressLoader} from './address-search.js';
 import {createPlaceSearch} from './place-search.js';
 import {createTimeControl} from './time-control.js';
 import {installGraphics} from './graphics.js';
+import {installVersions} from './versions.js';
 import {createLabelLayer, streetAnchors} from './labels.js';
 import {shareUrl, shareView} from './share.js';
 import {citySettings} from '../city-settings.js';
@@ -46,6 +47,8 @@ export function createHud({data, params, element, controls, camera, canvas, mode
   // --- Places, and the time arc: only one of them is open at a time.
   let time = null;
   if (graphics) installGraphics(element('hud'), graphics, motion, currentUrl);
+  installVersions(element('hud'), {views: data.experience?.views, sceneUrl, defaultScene: import.meta.env?.VITE_DEFAULT_SCENE || citySettings.scene,
+    currentUrl});
   const search = createPlaceSearch({
     addresses, root: element('place-search'), form: element('place-form'), input: element('place-input'), openButton: element('place-open'),
     panel: element('place-panel'), list: element('place-list'), clear: element('place-clear'), places, onChoose: place => { time?.close(); goTo(place); },

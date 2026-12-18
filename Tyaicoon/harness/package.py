@@ -5,7 +5,7 @@ import json
 import re
 from html import escape
 from pathlib import Path
-from shutil import copyfile
+from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
@@ -127,6 +127,16 @@ def package(path, out, *, engine=False, facts=None):
             from .engine import compile_engine
 
             compile_engine(site, folder)
+        # Other versions of this city that the viewer switches to (experience.views) travel along when they are built.
+        for view in (manifest.get("experience") or {}).get("views", ()):
+            other = path.parent.parent / view["scene"]
+            if view["scene"] == folder:
+                continue
+            if not (other / "scene.json").is_file():
+                print(f"Version '{view['label']}' is not built: {other}")
+                continue
+            verify(other)
+            copytree(other, site / "generated" / view["scene"], dirs_exist_ok=True)
         (site / ("map.html" if engine else "index.html")).write_text(page(staged, folder), encoding="utf-8")
         site.rename(out)
     print(f"Open {out / 'index.html'}")

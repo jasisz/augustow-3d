@@ -211,3 +211,7 @@ i pomarańczowymi polami przy klatkach).
 ## Najpierw: duchy (od 2026-12-18)
 Lista i źródła w `GHOSTS.md`. Kolejność: 1) ustalić położenie cerkwi na rynku i ratusza (zdjęcia rynku + plan 1929), 2) modele:
 synagoga, cerkiew na rynku, cerkiew nad Nettą, ratusz, 3) warstwa „Czego już nie ma" w przeglądarce. Potem szkoły i kino.
+
+Z listy właściciela (2026-12-18): Żabia 7 - skarbówka z dawnym Jatke Klojzem z tyłu (way 250102563, zrobione w `_tax_office`, w starym
+widoku ceglany stan z 1945 r.: szczyt z czterema półokrągłymi oknami i okrągłym okienkiem); ul. Tartaczna: tartak, Dom Drzewiarza i
+zachowane stare domy (w tym Tartaczna 24/26 z listy zabytków) - do zrobienia teraz i jako „stoją do dziś" w starym widoku.
