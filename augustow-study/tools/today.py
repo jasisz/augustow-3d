@@ -1643,5 +1643,1029 @@ def _rajgrodzka(h):
     return E
 
 
+class _School:
+    """Collects one large building for the `estate_block` recipe in its street frame. Windows and painted fields find their
+    wall by themselves; `start` begins the search further in, for a wall behind another wing."""
+    MARKS = {"Ó": ("O", "acute"), "Ł": ("L", "bar"), "Ś": ("S", "acute"), "Ż": ("Z", "dot"), "Ę": ("E", "tail"), "Ć": ("C", "acute")}
+
+    def __init__(self, h):
+        self.j = h["_Joinery"]()
+        self.block = self.j.block
+        self.bodies, self.stacks, self.paint, self.roofs, self.letters, self.stacks_up = [], [], [], [], [], []
+
+    def body(self, t0, t1, d0, d1, high, **more):
+        self.bodies.append(dict(rect_m=[t0, t1, d0, d1], height_m=high, **more))
+
+    def roof(self, kind, ridge, rect, eave, top, over=0.35, **more):
+        self.roofs.append(dict(kind=kind, ridge=ridge, rect_m=[round(v, 2) for v in rect], eave_m=eave, ridge_m=top, overhang_m=over, **more))
+
+    def win(self, side, places, width, height, sills, start=None, **more):
+        for at in places:
+            self.stacks.append(dict(side=side, kind="window", at_m=round(at, 2), width_m=width, height_m=height, sills_m=list(sills),
+                                    **({"from_m": start} if start is not None else {}), **more))
+
+    def door(self, side, at, width, height, sill, color, steps=0, start=None):
+        self.stacks.append(dict(side=side, kind="door", at_m=at, width_m=width, height_m=height, sill_m=sill, color=color, steps=steps,
+                                **({"from_m": start} if start is not None else {})))
+
+    def field(self, side, a, b, low, high, color, start=None, lift=0.02, pattern=None):
+        self.paint.append(dict(side=side, from_m=round(a, 3), to_m=round(b, 3), low_m=low, high_m=high, color=color, offset_m=lift,
+                               **({"start_m": start} if start is not None else {}), **({"pattern": pattern} if pattern else {})))
+
+    def box(self, side, line, a, b, out0, out1, low, high, color, top=None, pattern=None):
+        """A box from out0 to out1 metres before a wall standing at `line`."""
+        sign = -1 if side in ("front", "left") else 1
+        c, d = sorted((line + sign * out0, line + sign * out1))
+        self.block(*((a, b, c, d) if side in ("front", "back") else (c, d, a, b)), low, high, color, top)
+        if pattern:
+            self.j.blocks[-1]["pattern"] = pattern
+
+    def shape(self, side, line, points, color, out=0.05, rows=12):
+        """A flat figure on a wall from a convex or star-like outline of (along, height) points, cut into level strips."""
+        low, high = min(y for _, y in points), max(y for _, y in points)
+        for k in range(rows):
+            y = low + (high - low) * (k + 0.5) / rows
+            cuts = sorted(x0 + (x1 - x0) * (y - y0) / (y1 - y0) for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]) if (y0 > y) != (y1 > y))
+            for a, b in zip(cuts[::2], cuts[1::2]):
+                self.box(side, line, a, b, 0, out, y - (high - low) / rows / 2, y + (high - low) / rows / 2, color)
+
+    def text(self, side, line, at, base, high, text, color, out=0.06, start=None, bold=1):
+        """Capitals with the Polish marks the recipe has no glyphs for; `bold` prints the word several times a hair apart."""
+        unit, right = high / 6, 1 if side in ("front", "right") else -1
+        plain = "".join(self.MARKS.get(c, (c,))[0] for c in text).replace(".", " ")
+        for k in range(bold):
+            x, y = ((0, 0), (0.07, 0), (0, 0.05), (0.07, 0.05), (-0.07, 0), (0, -0.05))[k]
+            self.letters.append(dict(side=side, at_m=round(at + x * high, 3), base_m=round(base + y * high, 3), height_m=high, text=plain, color=color,
+                                     out_m=out, **({"from_m": start} if start is not None else {})))
+        first = -(len(text) * 5.4 * unit - 1.4 * unit) / 2
+        for k, c in enumerate(text):
+            mark = "point" if c == "." else self.MARKS.get(c, (0, None))[1]
+            if mark:
+                x0, x1, y0, y1 = dict(acute=(1.8, 3.0, 6.5, 7.6), dot=(1.6, 2.4, 6.6, 7.4), bar=(-0.9, 1.4, 2.8, 3.5), tail=(2.8, 3.7, -1.4, 0), point=(0.2, 1.0, 0, 0.8))[mark]
+                a, b = sorted(at + right * (first + (k * 5.4 + x) * unit) for x in (x0, x1))
+                self.box(side, line, a, b, out - 0.03, out, base + y0 * unit, base + y1 * unit, color)
+
+    def rail(self, side, line, a, b, out, low, color, high=1.0, step=1.5):
+        for y in (low + high / 2, low + high):
+            self.box(side, line, a, b, out - 0.025, out + 0.025, y - 0.03, y + 0.03, color)
+        n = max(1, round((b - a) / step))
+        for k in range(n + 1):
+            t = a + (b - a) * k / n
+            self.box(side, line, t - 0.03, t + 0.03, out - 0.03, out + 0.03, low, low + high, color)
+
+    def vents(self, places, low, high, size=(0.9, 0.6), color="#8f8c86", top="#6d6f72"):
+        for t, d in places:
+            self.block(t - size[0] / 2, t + size[0] / 2, d - size[1] / 2, d + size[1] / 2, low, high, color, top)
+
+    def entry(self, h, way, name, anchor, colors, base, measured, seen, sources, **more):
+        e = h["entry"](way, name, anchor, dict(dict(
+            base_m=base, sills_m=[1.0], colors=colors, bodies=self.bodies, stacks=self.stacks, paint=self.paint, roofs=self.roofs,
+            lettering=self.letters, blocks=self.j.blocks), **more), measured, seen, sources)
+        e["recipe"] = "estate_block"
+        return e
+
+
+def _spread(a, b, n):
+    return [a + (b - a) * k / (n - 1) for k in range(n)]
+
+
+def _szkoly(h):
+    """The cinema and the schools: one hand-made entry each, measured in the surface model and read off street pictures."""
+    E = []
+
+    def seen_from(what, date):
+        return dict(_street_view("", date), name=f"Google Street View, {what} (looked at in a browser; visual reference only, not copied)")
+
+    # --- Kino Iskra
+    o = _School(h)
+    panel, side_panel, stone, dark, red, blue = "#cdc2bc", "#e2dfda", "#96604c", "#4a3b39", "#d2372c", "#2f4fa3"
+    o.body(0, 20.7, 0, 37.6, 9.0)
+    for rect in ((-0.45, 21.15, -0.45, 32.2), (5.2, 21.15, 32.2, 38.0)):
+        o.block(*rect, 8.98, 9.2, "#8a8a86", "#77797a")
+    o.roof("gable", "perpendicular", (5.9, 20.4, 24, 37.4), 9.2, 10.0, over=0.1, color="#77797a")
+    for a, b in ((0, 7), (7, 14), (14, 20.7)):
+        o.field("front", a, b, 3.2, 8.98, panel)
+        o.field("front", a, b, -0.5, 3.2, stone)
+    for k in range(8):
+        o.field("right", 4.7 * k, 4.7 * (k + 1), -0.5, 3.1, stone)
+    for y in (6.35, 4.95):
+        o.box("front", 0, 0, 20.7, 0.02, 0.04, y - 0.03, y + 0.03, dark)
+    for t in (4.4, 7.55, 10.4, 11.85, 13.45, 14.85, 16.45, 17.95):
+        o.box("front", 0, t - 0.025, t + 0.025, 0.02, 0.04, 6.35, 8.95, dark)
+    for y in (6.4, 4.65):
+        o.box("right", 20.7, 0, 37.6, 0, 0.03, y - 0.03, y + 0.03, dark)
+        o.box("back", 37.6, 5.6, 20.7, 0, 0.03, y - 0.03, y + 0.03, "#a9a6a1")
+    for d in (2.4, 6.35, 10.3, 14.25, 18.2, 22.1, 26.55, 30.2, 33.85):
+        o.box("right", 20.7, d - 0.025, d + 0.025, 0, 0.03, 3.1, 8.95, dark)
+    for t in (7.5, 10.8, 13.2, 15.4, 17.3, 19.1):
+        o.box("back", 37.6, t - 0.02, t + 0.02, 0, 0.03, 0, 8.95, "#a9a6a1")
+    o.win("front", (5.26, 6.96, 11.17, 14.2, 17.13), 1.4, 1.4, [4.9])
+    for t in (7.3, 11.5, 14.55):                               # red blinds behind the right leaf
+        o.box("front", 0, t - 0.28, t + 0.28, 0.1, 0.13, 4.95, 6.25, "#c0532f")
+    o.block(-0.3, 20.7, -1.15, 0, 3.28, 3.45, dark, dark)      # the long sloping canopy
+    for k in range(4):
+        o.block(-0.3, 20.7, -1.15 + 0.29 * k, 0, 3.45 + 0.07 * k, 3.52 + 0.07 * k, dark, dark)
+    for t, d in ((-0.25, -0.9),):
+        o.block(t, t + 0.12, d, d + 0.12, 2.9, 3.3, dark)
+    for at, word, color in ((4.75, "BAR", red), (8.65, "3D", blue), (12.35, "KINO", red), (17.55, "ISKRA", red)):
+        o.text("front", 0, at, 3.95, 0.95 if word != "ISKRA" else 0.8, word, color, out=0.75, bold=5)
+        wide = len(word) * 0.8
+        for t in _spread(at - wide / 2 + 0.15, at + wide / 2 - 0.25, len(word) + 1):
+            o.box("front", 0, t - 0.015, t + 0.015, 0.66, 0.69, 3.5, 4.7, dark)
+    o.shape("front", 0, [(14.9, 6.05), (15.5, 5.6), (16.25, 6.2), (16.1, 5.5), (16.5, 5.0), (15.8, 5.0), (14.75, 4.65), (15.1, 5.2)], "#e5a92f", out=0.8)
+    for a, b, low, high_ in ((0.55, 2.75, 0.5, 2.7), (8.55, 10.3, 0.5, 2.7), (18.35, 19.95, 0.5, 2.7), (10.45, 18.15, 1.05, 2.2)):
+        o.box("front", 0, a - 0.08, b + 0.08, 0, 0.1, low - 0.08, high_ + 0.08, "#b9b9b4")
+        o.box("front", 0, a, b, 0, 0.12, low, high_, "#d9c9a0")
+    for k, color in enumerate(("#c9c2a5", "#cf7d35", "#3b4046", "#2e3b36", "#6f7f7a", "#3d6f73", "#46494e", "#3f7dc0", "#7a5aa0", "#d8cfae")):
+        o.box("front", 0, 10.5 + 0.765 * k, 11.2 + 0.765 * k, 0.1, 0.14, 1.1, 2.15, color)
+    o.box("front", 0, 18.45, 19.2, 0.1, 0.14, 1.7, 2.65, "#8e3f4a")
+    o.box("front", 0, 3.3, 8.4, 0, 0.06, 0, 2.95, "#e8e8e4")
+    for a, b, low, high_, color in ((3.45, 4.55, 0.95, 2.2, "#56636a"), (4.65, 5.75, 0.05, 2.2, "#2e2f31"), (5.85, 6.9, 0.95, 2.2, "#56636a"), (7.0, 8.3, 0.95, 2.2, "#56636a"),
+                                    (3.45, 5.75, 2.35, 2.85, "#8d8f7a"), (5.85, 8.3, 2.35, 2.85, "#8d8f7a")):
+        o.box("front", 0, a, b, 0, 0.09, low, high_, color)
+    o.block(0.8, 0.98, -1.25, -0.05, 5.3, 7.65, blue, red)     # the hanging sign with the hotel, food and parking signs
+    o.block(0.78, 1.0, -0.15, -0.05, 5.3, 7.65, red)
+    o.block(0.78, 1.0, -1.3, -1.2, 5.3, 7.65, red)
+    for k in range(4):
+        o.block(0.77, 1.01, -1.05, -0.35, 5.5 + 0.53 * k, 5.88 + 0.53 * k, "#dfe6ef")
+    for a, b, low, high_, color in ((0.1, 2.35, 3.15, 4.85, "#274d6b"), (6.3, 10.0, 3.05, 4.8, "#dfe3d6"), (14.35, 18.0, 3.1, 4.8, "#b8323a"), (22.7, 26.3, 3.15, 4.8, "#e6e6e2")):
+        o.box("right", 20.7, a, b, 0, 0.1, low, high_, "#7b4a35")
+        o.box("right", 20.7, a + 0.14, b - 0.14, 0, 0.13, low + 0.14, high_ - 0.14, color)
+    o.box("right", 20.7, 0.3, 1.2, 0.13, 0.15, 3.35, 4.65, "#b8323a")
+    o.box("right", 20.7, 14.5, 16.2, 0.13, 0.15, 3.3, 4.6, "#34435e")
+    o.box("right", 20.7, 8.2, 9.75, 0, 0.06, 0, 2.3, "#3a302c")
+    o.box("right", 20.7, 8.6, 9.5, 0, 0.09, 0.9, 2.1, "#59646a")
+    o.box("right", 20.7, 14.55, 16.6, 0, 0.06, 0.15, 2.55, "#4f4642")
+    o.box("right", 20.7, 15.55, 15.6, 0, 0.08, 0.15, 2.55, "#2f2926")
+    o.box("right", 20.7, 13.8, 21.2, 0, 1.0, 2.85, 3.0, "#6a5548", "#6a5548")
+    o.box("right", 20.7, 12.4, 24.5, 0, 1.6, -0.5, 0.12, "#a3988c")
+    o.rail("right", 20.7, 12.3, 28.8, 1.65, 0.1, "#8d3b32")
+    for k in range(5):
+        o.box("right", 20.7, 26.6, 30.0, 0.24 * k, 0.24 * (k + 1), 3.0 - 0.09 * k, 3.06 - 0.09 * k, "#7d5244", "#7d5244")
+    for a in (30.8, 32.95):
+        o.box("right", 20.7, a, a + 1.15, 0, 0.06, 0.45, 2.5, "#33291f")
+        o.box("right", 20.7, a + 0.2, a + 0.95, 0, 0.08, 0.9, 2.3, "#2b2f2b")
+        for k in range(3):
+            o.box("right", 20.7, a - 0.1, a + 1.25, 0.28 * k, 0.28 * (k + 1), -0.5, 0.45 - 0.15 * k, "#9d3d30")
+    o.box("right", 20.7, 30.25, 32.35, 0, 0.25, 3.25, 4.2, "#e9e9e6")
+    o.text("right", 20.7, 31.3, 3.55, 0.36, "ISKRA", "#c5282b", out=0.27, bold=3)
+    o.box("right", 20.7, 30.1, 30.75, 0, 0.06, 4.85, 5.5, "#4a555b")
+    o.box("right", 20.7, 30.7, 31.1, 0, 0.8, 4.4, 5.4, "#2f6b49")
+    for d in (0.1, 12.6, 26.5, 37.4):
+        o.box("right", 20.7, d - 0.06, d + 0.06, 0, 0.14, 0.2, 8.9, "#9ba0a3")
+    o.win("back", (18.2, 16.3, 14.4, 11.95, 9.6), 0.8, 1.35, [4.9])
+    o.win("back", (18.2, 16.3, 14.4, 11.95, 9.6), 0.8, 1.2, [1.45])
+    o.win("left", (4, 9, 14, 19, 24), 1.2, 1.35, [4.9])
+    o.door("left", 17, 1.1, 2.1, 0.2, "#6a5548", 1)
+    o.vents([(19.2, 29.5)], 9.1, 10.1, (0.8, 0.8), "#6b4a40", "#8a3f31")
+    o.vents([(10, 10), (14, 18)], 9.1, 9.7, (0.7, 0.7))
+    E.append(o.entry(h, 245150840, "Kino Iskra, ul. 3 Maja 38 (róg Hożej)", [22.9854944, 53.8420573],
+        dict(wall=side_panel, trim="#efeeea", roof="#77797a", glass="#47545b", sheet="#8a8a86", plinth=stone, base=side_panel, frame="#f3f2ee", accent=dark), 0.2,
+        "20.7 x 37.6 m with a nearly flat roof at 9.0-9.2 m, rising to about 10 m over the rear third.",
+        "the cinema with panels of pinkish grey plaster in a grid of dark joints above a ground floor faced with brown stone, a long dark sloping canopy with free-standing letters BAR, 3D, KINO and iskra with a yellow star, "
+        "a glazed entrance, poster cases and a long band of posters; posters in frames, two side doors with a canopy and a ramp with red rails, and the two doors of the club along ul. Hoża; white panels with two rows of narrow windows at the rear. "
+        "Seen: the street front, the side along ul. Hoża and the rear, from the streets. Simplified: 'iskra' is written in script on the building and in capitals here, the pictures on the posters are plain colours. "
+        "Windows and the door of the left side, towards the yard, are estimates, and so are the vents on the roof. Age, estimated from the looks only: post-war.",
+        [seen_from("ul. 3 Maja and ul. Hoża, September 2024", "2024-09")]))
+
+    # --- SP 6
+    o = _School(h)
+    cream, brown, white = "#ece4cc", "#55362f", "#f4f3ee"
+    o.body(0, 35.6, 0, 12.4, 11.4)
+    o.roof("hip", "parallel", (0, 35.5, 0.15, 12.15), 11.45, 13.5, over=0.45)
+    nine = _spread(7.9, 27.9, 9)
+    o.win("front", [t for t in nine if abs(t - 17.9) > 1], 1.55, 1.95, [1.35])
+    o.win("front", nine, 1.55, 1.95, [5.1, 8.95])
+    o.win("front", (3.35, 31.45, 33.35), 1.5, 1.95, [1.35, 5.1, 8.95])
+    o.box("front", 0, 16.95, 19.0, 0, 0.1, 0.25, 2.75, white)
+    for a, b in ((17.05, 17.45), (17.6, 18.45), (18.6, 18.9)):
+        o.box("front", 0, a, b, 0, 0.13, 0.4, 2.6, "#4f5b61")
+    o.box("front", 0, 14.0, 22.4, 0, 2.5, 3.45, 3.62, brown, brown)
+    for k in range(5):
+        o.box("front", 0, 14.0, 22.4, 0, 2.5 - 0.5 * k, 3.62 + 0.07 * k, 3.69 + 0.07 * k, brown, brown)
+    for t in (14.3, 16.6, 20.0, 22.1):
+        o.box("front", 0, t - 0.06, t + 0.06, 2.25, 2.37, 0, 3.45, brown)
+    for k in range(2):
+        o.box("front", 0, 15.5, 21.0, 0, 2.8 - 0.35 * k, -0.5, 0.13 + 0.12 * k, "#a39e94")
+    o.rail("front", 0, 8.0, 15.3, 2.2, 0.1, "#6a4a42", 0.9)
+    o.block(8.0, 15.3, -2.2, -0.9, -0.5, 0.12, "#a39e94")
+    for t in (0.1, 6.3, 29.1, 35.4):
+        o.box("front", 0.1, t - 0.06, t + 0.06, 0.0, 0.2, 0.2, 11.3, brown)
+    o.win("left", (6.5,), 0.65, 0.95, [2.2, 5.4])
+    o.win("back", (3.1, 5.4, 8.75, 10.7, 12.8, 16.3, 18.2, 20.4, 24.0, 29.6, 31.7, 33.8), 1.1, 2.0, [4.6, 8.4])
+    o.win("back", (3.1, 5.4, 8.75, 10.7, 12.8, 16.3, 18.2, 20.4, 24.0, 29.6, 31.7, 33.8), 1.1, 1.8, [1.2])
+    o.block(26.0, 28.4, 12.2, 14.3, -0.8, 10.6, cream, "#e6e4de")
+    o.box("back", 14.3, 26.7, 27.7, 0, 0.06, 0.2, 2.3, "#6a4a42")
+    for low in (4.6, 8.2):
+        o.box("back", 14.3, 26.8, 27.6, 0, 0.06, low, low + 1.2, "#4f5b61")
+    o.block(25.8, 28.6, 14.2, 15.2, 2.5, 2.65, brown, brown)
+    o.vents([(2.6, 8.3), (13.6, 9.2), (23.6, 9.2)], 12.2, 13.8, (1.7, 0.6), "#4b332e", "#3a2a27")
+    o.vents([(7.6, 7.4), (28.9, 6.2)], 12.4, 14.3, (0.7, 2.2), "#4b332e", "#3a2a27")
+    o.vents([(7.0, 11.4), (11.2, 7.0), (15.0, 6.6), (21.8, 6.6), (25.6, 7.2)], 12.0, 13.9, (1.2, 0.6), "#4b332e", "#3a2a27")
+    grid = [dict(roof=0, at_m=at, side=-1, up=up, width_m=1.45, length_m=1.25) for at in (*_spread(8.7, 13.2, 4), *_spread(15.7, 23.2, 6)) for up in (0.14, 0.36, 0.58)]
+    E.append(o.entry(h, 228291563, "Szkoła Podstawowa nr 6, ul. Tartaczna 21", [23.0322509, 53.8537941],
+        dict(wall=cream, trim=white, roof=brown, glass="#4f5b61", sheet=brown, plinth="#7d6a5c", base=cream, frame=white, accent=brown, recess="#33414c"), 0.2,
+        "35.5 x 12.3 m, the two ends set back by 0.4 m; walls up to about 11.4 m, a low hipped roof with its ridge at 13.5 m.",
+        "three storeys in plain cream plaster after insulation, a low brown hipped roof with dark chimneys and solar panels on the street slope, regular white two-leaf windows, the entrance in the middle under a wide brown canopy on posts. "
+        "In October 2021 the same front was still beige with salmon bands between the windows. Seen: the front between lime trees, the blank west end with its two small windows, the western half of the rear and the stair tower there; "
+        "roof and panels on the orthophoto. Estimates: the windows of the front hidden by trees (filled in on the even spacing), the ground floor and the eastern part of the rear, the east end (left blank). "
+        "Age, estimated from the looks only: post-war.",
+        [seen_from("ul. Tartaczna and ul. Lipowa, August 2024", "2024-08"),
+         {"name": "Wikimedia Commons, 7688 October 2021 in Augustów.jpg (Rakoon)", "url": "https://commons.wikimedia.org/wiki/File:7688_October_2021_in_August%C3%B3w.jpg",
+          "license": "CC0", "date": "2021-10-31", "status": "Observed"}], skylights=grid))
+
+    # --- SP 4
+    o = _School(h)
+    pale, mint, green, teal, deep, roofing, grey = "#eef5ec", "#dcf0dd", "#abd6a2", "#8fd3ba", "#4fa98a", "#dcdedd", "#8b8c8a"
+    o.body(1.6, 11.31, 4.8, 12.5, 11.35, color=pale)
+    o.body(6.5, 11.4, -0.1, 4.8, 10.9, color=mint)
+    o.body(0, 11.31, 12.5, 58.3, 9.3, color=mint)
+    o.body(2.7, 16.1, 58.3, 67.1, 9.2, color=pale)
+    o.body(11.3, 23.9, 47.6, 67.1, 9.2, color=green)
+    o.body(23.9, 33, 49.7, 107, 9.2, color=green)
+    o.body(33, 71.2, 58.8, 107, 11.4, color=green)
+    o.body(31.8, 40.5, 54, 58.8, 9.0, color=green)
+    o.roof("gable", "parallel", (1.6, 11.3, 4.8, 12.5), 11.35, 13.0, color=roofing, gable=pale, verge_m=0.2)
+    o.roof("gable", "perpendicular", (0, 11.3, 12.5, 58.3), 9.3, 11.0, color=roofing, gable=green, over=0.4, verge_m=0)
+    o.roof("gable", "parallel", (-0.04, 5.6, 30.75, 38.5), 9.5, 11.1, color=roofing, gable=green, over=0.2, verge_m=0.15)
+    o.roof("gable", "parallel", (2.7, 33.5, 49.8, 67), 9.2, 11.0, color=roofing, gable=pale, verge_m=0.2)
+    o.roof("gable", "perpendicular", (23.9, 42.3, 58, 106.95), 9.2, 10.7, color=roofing, gable=green, over=0.4, verge_m=0.1)
+    o.roof("gable", "perpendicular", (33, 71.1, 58.8, 106.9), 11.4, 13.2, color=roofing, gable=deep, over=0.3, verge_m=0.2)
+    # ul. Sosnowa
+    o.field("left", 4.8, 12.5, -0.5, 4.6, teal)
+    for y in (4.8, 5.15):
+        o.field("left", 4.8, 12.5, y, y + 0.16, teal)
+    for at in (6.65, 9.0, 11.3):
+        for y in (2.75, 6.05, 9.1):
+            o.field("left", at - 1.0, at + 1.0, y - 0.18, y + 1.95, teal if y > 4 else deep, lift=0.03)
+    o.win("left", (6.65, 9.0, 11.3), 1.55, 1.65, [2.85, 6.15, 9.2])
+    for a, b in ((12.5, 30.75), (38.5, 58.3)):
+        for n in range(3):
+            x, y = a + (b - a) * n / 3, a + (b - a) * (n + 1) / 3
+            o.field("left", x, y, -0.5, 1.7, teal)
+            o.field("left", x, y, 1.95, 2.1, teal)
+            o.field("left", x, y, 8.95, 9.2, deep)
+    for a, b in ((30.75, 34.6), (34.6, 38.5)):
+        o.field("left", a, b, -0.5, 2.3, teal)
+        o.field("left", a, b, 2.3, 9.45, green)
+        o.field("left", a, b, 5.3, 8.1, teal, lift=0.03)
+    south = (14.6, 17.0, 19.4, 23.2, 25.6, 28.1, 31.9, 34.4, 36.9, 40.7, 43.2, 45.6, 49.4, 51.9, 54.4)
+    o.win("left", south, 1.6, 1.6, [2.75, 6.15])
+    o.win("left", (14.0, 19.8, 24.6, 28.2, 32.0, 37.0, 41.0, 44.5, 50, 54), 1.4, 1.0, [0.0])
+    o.field("left", 58.3, 62.7, -0.5, 1.7, teal)
+    o.field("left", 62.7, 67, -0.5, 1.7, teal)
+    o.win("left", (60.0, 62.8, 65.5), 1.6, 1.6, [2.75, 6.15])
+    for d in (12.55, 30.7, 38.55, 58.2):
+        o.box("left", 0, d - 0.06, d + 0.06, 0, 0.14, 0.2, 9.2, "#e9ebe7")
+    # the corner of ul. Konopnickiej: a rounded stair tower and the porch beside it
+    for a, b in ((2.8, 4.8),):
+        o.win("front", (4.9,), 0.9, 1.5, [5.2, 7.9], start=4)
+    o.block(3.4, 6.7, 1.5, 4.85, 3.75, 4.0, "#b9c4b4", "#9aa39a")
+    o.block(3.4, 6.7, 1.4, 1.5, 3.8, 4.85, "#8fcf6a")
+    o.block(3.3, 3.4, 1.4, 4.85, 3.8, 4.85, "#8fcf6a")
+    o.text("front", 1.4, 5.05, 4.1, 0.4, "SP 4", "#24613c", out=0.03, start=None, bold=3)
+    o.block(3.6, 4.2, 1.8, 2.4, 0, 3.75, "#9a8377")
+    o.block(3.3, 6.7, 1.3, 4.85, -0.5, 0.35, "#a7a39b")
+    for k in range(2):
+        o.block(3.3, 6.7, 1.3 - 0.3 * (k + 1), 1.3 - 0.3 * k, -0.5, 0.23 - 0.11 * k, "#a7a39b")
+    o.box("front", 4.8, 4.3, 6.1, 0, 0.06, 0.35, 2.75, "#f1f1ed")
+    o.box("front", 4.8, 4.45, 5.15, 0, 0.09, 0.5, 2.6, "#4a565c")
+    o.box("front", 4.8, 5.25, 5.95, 0, 0.09, 0.5, 2.6, "#4a565c")
+    o.win("right", (2.2,), 0.8, 3.2, [2.3, 6.4])
+    # the schoolyard side of the long wing
+    for a in (12.5, 17.6, 22.6, 27.6, 32.6, 37.6, 42.6):
+        for y in (2.6, 6.0):
+            o.field("right", a, min(a + 5, 47.6), y, y + 1.85, teal)
+        o.field("right", a, min(a + 5, 47.6), -0.5, 1.3, deep)
+        o.field("right", a, min(a + 5, 47.6), 1.6, 1.8, deep)
+    o.win("right", south[:12], 1.6, 1.6, [2.75, 6.15])
+    for a, b in ((6.5, 9.2),):
+        o.field("right", 4.8, 12.5, 0, 1.3, deep)
+    for d in (6.3, 7.4, 10.2):
+        o.field("right", d, d + 0.28, 1.3, 10.6, "#cfe3c8")
+    # the middle part facing the schoolyard
+    for x, y in ((16.2, 20.1), (20.1, 24.1)):
+        o.field("front", x, y, 6.2, 8.3, teal)
+        o.field("front", x, y, 4.75, 6.2, "#d2d3c8")
+        o.field("front", x, y, 2.7, 4.75, teal)
+    for x in (11.4,):
+        o.field("front", x, 16.1, -0.5, 1.3, deep)
+        for y in (1.6, 2.0, 2.4):
+            o.field("front", x, 16.1, y, y + 0.18, deep)
+    o.win("front", (17.0, 18.9, 21.0, 22.9), 1.5, 1.8, [2.85, 6.4])
+    o.box("front", 49.8, 24.0, 27.0, 0, 0.35, -0.5, 8.0, "#d2d3c8")
+    o.box("front", 49.8, 24.0, 27.0, 0, 0.4, 8.0, 10.2, deep)
+    for k in range(5):
+        o.box("front", 49.8, 24.0 + 0.3 * k, 27.0 - 0.3 * k, 0, 0.4, 10.2 + 0.18 * k, 10.38 + 0.18 * k, deep)
+    for t in (24.75, 26.25):
+        o.box("front", 49.45, t - 0.5, t + 0.5, 0, 0.07, 4.2, 7.9, white)
+        for k in range(4):
+            o.box("front", 49.45, t - 0.42, t + 0.42, 0, 0.1, 4.28 + 0.92 * k, 5.1 + 0.92 * k, "#4a565c")
+        o.box("front", 49.45, t - 0.42, t + 0.42, 0, 0.1, 1.5, 2.2, "#4a565c")
+    o.win("front", (27.75, 30.1, 31.1), 0.85, 1.7, [6.4])
+    o.win("front", (30.1, 31.1), 0.85, 1.7, [2.85])
+    o.door("front", 28.2, 1.1, 2.3, 0.4, "#5f6b70", 3)
+    o.box("front", 49.8, 27.5, 28.9, 0, 1.0, 3.2, 3.3, "#6f7472")
+    o.field("front", 33.1, 36.6, 3.2, 8.2, "#c9ccc6")
+    o.box("front", 54, 33.0, 36.8, 0, 0.12, 3.3, 8.2, white)
+    for x in range(4):
+        for y in range(5):
+            o.box("front", 54, 33.15 + 0.9 * x, 33.95 + 0.9 * x, 0, 0.15, 3.42 + 0.96 * y, 4.3 + 0.96 * y, "#6b7d88")
+    for k in range(5):
+        o.box("front", 54, 33.0 + 0.38 * k, 36.8 - 0.38 * k, 0, 0.12, 8.2 + 0.22 * k, 8.42 + 0.22 * k, "#b9bdb8")
+    # the hall
+    for side, a, b in (("front", 40.5, 71.1), ("back", 34.8, 71.1), ("right", 58.8, 107)):
+        n = 6 if side == "right" else 5
+        for k in range(n):
+            x, y = a + (b - a) * k / n, a + (b - a) * (k + 1) / n
+            o.field(side, x, y, -0.5, 1.5, deep)
+            for level in (1.8, 2.2, 2.6):
+                o.field(side, x, y, level, level + 0.18, deep)
+            o.field(side, x, y, 8.9, 11.35, deep)
+    for t in (37.6, 55.0, 57.0, 66.0):
+        o.field("back", t, t + 0.25, -0.5, 11.35, "#dfe6da", lift=0.03)
+    for t in (45.0, 52.0, 53.6, 64.0):
+        o.field("front", t, t + 0.25, -0.5, 11.35, "#dfe6da", lift=0.03)
+    o.box("back", 107, 42.8, 48.3, 0, 0.08, 4.9, 10.6, white)
+    for x in range(4):
+        for y in range(5):
+            o.box("back", 107, 42.95 + 1.33 * x, 44.2 + 1.33 * x, 0, 0.11, 5.02 + 1.11 * y, 6.05 + 1.11 * y, "#7c8c97")
+    o.door("back", 69.3, 1.5, 2.4, 0.1, "#c9ced0")
+    # the end of the lower part beside the hall, towards ul. Zacisze
+    o.field("back", 24, 34.6, -0.5, 1.5, grey)
+    o.field("back", 25.2, 31.2, 4.0, 5.9, "#d2d3c8")
+    o.field("back", 25.2, 31.2, 1.9, 4.0, "#d2d3c8")
+    o.field("back", 25.2, 31.2, 6.3, 8.4, deep)
+    o.win("back", (33.3, 29.4, 26.5), 1.75, 1.9, [6.4])
+    o.win("back", (33.3,), 1.75, 1.8, [2.8])
+    o.win("back", (29.4, 26.5), 1.75, 0.65, [4.0])
+    o.win("back", (33.2, 29.4, 26.5), 0.95, 0.7, [0.25])
+    o.box("back", 107, 31.9, 32.05, 0, 0.14, 1.5, 9.1, "#f0f1ec")
+    # the car park side
+    row = (100.5, 98.0, 90.5, 87.3, 84.5, 81.6, 78.1, 74.6, 70.8)
+    for a in _spread(67.1, 102.1, 8):
+        o.field("left", a, a + 5, 1.5, 9.1, pale, start=20)
+        o.field("left", a, a + 5, -0.5, 1.5, "#bdb6aa", start=20)
+    o.field("left", 102.1, 107, 1.5, 9.1, pale, start=20)
+    for d in (99.2, 88.9, 85.9, 83.1, 76.3):
+        o.field("left", d - 0.4, d + 0.4, 6.4, 8.3, teal, start=20, lift=0.03)
+        o.field("left", d - 0.4, d + 0.4, 2.8, 4.6, teal, start=20, lift=0.03)
+    o.win("left", row, 1.65, 1.9, [6.4], start=20)
+    o.win("left", (100.5, 98.0, 90.5, 84.5, 81.6, 78.1), 1.65, 1.8, [2.8], start=20)
+    o.win("left", (87.3, 74.6), 1.65, 0.65, [4.0], start=20)
+    o.box("left", 23.9, 92.2, 96.2, 0, 0.4, 0, 9.7, teal)
+    for k in range(5):
+        o.box("left", 23.9, 92.2 + 0.4 * k, 96.2 - 0.4 * k, 0, 0.4, 9.7 + 0.18 * k, 9.88 + 0.18 * k, teal)
+    o.box("left", 23.5, 93.2, 95.1, 0, 0.07, 4.5, 8.4, white)
+    for k in range(4):
+        for x in (93.3, 94.2):
+            o.box("left", 23.5, x, x + 0.8, 0, 0.1, 4.6 + 0.95 * k, 5.45 + 0.95 * k, "#4a565c")
+    o.box("left", 23.5, 93.2, 95.1, 0, 0.1, 2.2, 2.95, "#4a565c")
+    o.box("left", 23.9, 72.0, 107.0, 0, 2.3, -0.5, 1.35, "#c9c2b6", "#a9a49b")
+    o.rail("left", 23.9, 72.0, 102.0, 2.25, 1.35, "#5b5f62")
+    for k in range(7):
+        o.box("left", 23.9, 102.5, 106.8, 2.3 + 0.3 * k, 2.6 + 0.3 * k, -0.5, 1.16 - 0.19 * k, "#b5afa4")
+    o.box("left", 23.9, 102.6, 105.6, 0, 1.3, 1.35, 4.5, "#ecd187")
+    for k in range(4):
+        o.box("left", 23.9, 102.6 + 0.35 * k, 105.6 - 0.35 * k, 0, 1.3, 4.5 + 0.14 * k, 4.64 + 0.14 * k, "#ecd187")
+    o.box("left", 22.6, 103.1, 105.1, 0, 0.06, 1.4, 4.0, "#5b6a70")
+    o.box("left", 22.6, 104.06, 104.14, 0, 0.09, 1.4, 4.0, white)
+    for x, low, high_ in ((18, 11.0, 12.0), (22, 11.0, 12.0), (27, 10.6, 11.6)):
+        o.vents([(x, 58.4)], low - 0.8, high_, (1.4, 0.6), "#eef0ec", "#8d9192")
+    o.vents([(5.6, d) for d in (17, 24, 28, 41, 48, 55)], 10.2, 11.7, (0.6, 1.5), "#eef0ec", "#8d9192")
+    o.vents([(27.5, d) for d in (70, 77, 84, 91, 98)], 9.4, 10.9, (0.6, 1.4), "#eef0ec", "#8d9192")
+    E.append(o.entry(h, 228291565, "Szkoła Podstawowa nr 4, ul. Konopnickiej 5", [22.9946702, 53.8483671],
+        dict(wall=green, trim=white, roof=roofing, glass="#4f5d66", sheet="#b9c9bf", plinth=teal, base="#a7a39b", frame=white, accent=teal), 0.25,
+        "a wing 11.3 m wide and 58 m long beside ul. Sosnowa with eaves at about 9.3 m, its street end three storeys high (11.4 m, gable 13 m) with a rounded tower of 10.9 m; a middle part of the same 9.2 m; "
+        "a sports hall 38 x 48 m, eaves 11.4 m, ridge 13.2 m, with a lower strip of rooms along it.",
+        "pastel green and white walls with turquoise bands and bases, nearly white sheet roofs. Towards ul. Sosnowa: groups of three windows on two floors over a high basement, a green gabled bay in the middle, the three-storey gable with windows in green surrounds. "
+        "At the corner of ul. Konopnickiej the rounded stair tower and a porch with a light green sign. The sports hall in green with a darker gable, white vertical lines and one large square window; towards the car park a yellow portal on a raised terrace, a turquoise stair bay. "
+        "Seen: the Sosnowa side, the corner, the schoolyard side from ul. Konopnickiej, the ends towards ul. Zacisze and the car park. Estimates: the exact places of the windows on the schoolyard side of the long wing, its basement windows behind pines, the far (north) side of the hall. "
+        "Simplified: a tablet with text on the tower and the school's name beside the door are not drawn.",
+        [seen_from("ul. Sosnowa, ul. Konopnickiej and ul. Zacisze, August 2024", "2024-08")]))
+
+    # --- SP 3 (the frame is turned to stand square with the walls)
+    o = _School(h)
+    cream, pale, band, edge, rust, slate = "#e9e6da", "#b4c6a8", "#7fa07f", "#4e7a56", "#7a4a3c", "#66717a"
+    o.body(1.5, 26.45, 0, 18.8, 13.2, color=cream)
+    o.body(-0.1, 1.65, 6, 9.9, 10.8, color=cream)
+    o.body(26.4, 35.2, 2.3, 15.5, 12.6, color=cream)
+    o.body(32, 35.7, 0.8, 2.5, 7.6, color=cream)
+    o.body(35.2, 60, 2.3, 21.5, 12.9, color=cream)
+    o.body(59.9, 69.2, 4.7, 18.3, 12.4, color=cream)
+    o.body(65.4, 69.2, 3.1, 4.9, 7.6, color=cream)
+    o.body(69.2, 84.5, 4.8, 20.8, 9.3, color=cream)
+    o.body(59.4, 74.2, 18.2, 42.9, 5.4, color=pale)
+    o.body(56.3, 59.5, 28, 42.9, 5.0, color=pale)
+    o.body(59.6, 90.35, 42.3, 51.3, 9.7, color=cream)
+    o.body(68.7, 94.9, 51.2, 61.2, 9.4, color=cream)
+    o.body(83.7, 92.9, 60.1, 69.7, 9.1, color=cream)
+    o.body(92.9, 95.9, 60.1, 64.1, 5.4, color=pale)
+    o.body(59.6, 68.8, 50, 55.2, 7.0, color=cream)
+    o.body(32.1, 60.2, 49.7, 92.2, 7.9, color=cream)
+    o.body(29.7, 46.2, 92.1, 96.7, 4.0, color=cream)
+    o.body(46.2, 60, 92.1, 96.7, 7.0, color=cream)
+    o.roof("gable", "perpendicular", (32.2, 60.1, 50, 92.1), 8.0, 11.0, over=0.5, color=slate, gable=cream, verge_m=0.3)
+    o.block(45.2, 47.1, 52, 90, 10.6, 11.35, slate, slate)
+    north = (3.75, 6.65, 9.6, 12.6, 16.0, 19.0, 22.05, 24.9)
+    middle = (37.6, 40.8, 44.0, 47.1, 50.2, 53.4, 56.7)
+    for places, a, b in ((north, 1.6, 26.4), (middle, 35.8, 60.0)):
+        n = 5
+        for k in range(n):
+            x, y = a + (b - a) * k / n, a + (b - a) * (k + 1) / n
+            o.field("front", x, y, 12.2, 13.15 if a < 5 else 12.85, edge)
+            o.field("front", x, y, 4.4, 5.1, band)
+            o.field("front", x, y, -0.5, 1.1, "#8d8378")
+            o.field("front", x, y, 1.1, 4.4, pale)
+            for level in (1.5, 1.95, 2.4):
+                o.field("front", x, y, level, level + 0.16, "#cfd8c0", lift=0.03)
+        o.win("front", places, 2.15, 1.8, [2.45, 5.95, 9.3])
+        o.win("front", places, 1.9, 0.7, [0.15])
+        for c in (a + 4.2, b - 4.5):                          # the painted gables over the first floor
+            o.shape("front", 0 if a < 5 else 2.4, [(c - 3.4, 7.85), (c + 3.4, 7.85), (c + 3.4, 8.15), (c, 9.05), (c - 3.4, 8.15)], band, out=0.04)
+    o.win("front", (62.0, 64.2), 1.5, 1.8, [2.45, 5.95, 9.3])
+    for a, b, low, line in ((32.0, 35.7, 7.6, 1.0), (65.5, 69.2, 7.6, 3.2)):      # stairs under a rust-brown lean-to roof
+        for k in range(6):
+            o.block(a - 0.1, b + 0.1, line - 0.2 + 0.28 * k, line + 1.6, low + 0.22 * k, low + 0.22 * (k + 1), rust, rust)
+        o.box("front", line, a + 0.9, b - 0.9, 0, 0.06, 4.6, 5.6, "#55636a")
+        o.box("front", line, a + 1.1, b - 1.1, 0, 0.06, 0.3, 2.4, "#8b8f8c")
+    o.win("left", (8.0,), 1.0, 1.6, [3.5, 6.0])
+    o.door("left", 8.0, 1.1, 2.1, 0.2, "#dfe2df")
+    for y0, y1, color in ((12.2, 13.1, edge), (4.4, 5.1, band), (-0.5, 1.1, "#8d8378"), (1.1, 4.4, pale)):
+        for a, b in ((0, 6), (9.9, 18.7)):
+            o.field("left", a, b, y0, y1, color)
+    o.win("back", north, 2.0, 1.75, [2.45, 5.95, 9.3])
+    o.win("back", (37.6, 40.8, 44.0, 47.1, 50.2, 53.4), 2.0, 1.75, [2.45, 5.95, 9.3], start=30)
+    # two-storey part towards ul. Mickiewicza
+    for a, b in ((4.9, 12.8), (12.8, 20.7)):
+        o.field("right", a, b, -0.5, 4.05, pale)
+        o.field("right", a, b, 4.05, 4.65, band)
+        o.field("right", a, b, 9.05, 9.3, edge)
+    o.field("right", 5.4, 14.0, 4.85, 7.0, pale)
+    o.field("right", 14.0, 17.0, 4.85, 7.0, pale)
+    o.shape("right", 84.35, [(5.4, 6.95), (13.9, 6.95), (13.9, 7.45), (9.6, 8.45), (5.4, 7.45)], band, out=0.04)
+    quad = (6.75, 9.7, 12.7, 15.6)
+    o.win("right", quad, 2.15, 1.9, [4.9])
+    o.win("right", quad, 2.15, 1.85, [1.45])
+    for k, (wide, y) in enumerate(((1.9, 7.35), (1.3, 7.08), (2.1, 6.55), (2.2, 6.28))):    # the school's name, too small to spell here
+        o.box("right", 84.35, 18.7 - wide / 2, 18.7 + wide / 2, 0, 0.05, y, y + (0.16 if k % 2 == 0 else 0.1), "#2b3570")
+    o.stacks.append(dict(side="right", kind="roundel", at_m=18.7, sill_m=5.3, width_m=1.0, color="#e6ebee"))
+    o.text("right", 84.35, 7.2, 4.1, 0.42, "SZKOŁA", "#b5477c", out=0.09, bold=2)
+    o.text("right", 84.35, 10.7, 4.15, 0.36, "Z KLASĄ", "#59605c", out=0.09, bold=2)
+    for a, b in ((69.3, 76.8), (76.8, 84.3)):
+        o.field("back", a, b, -0.5, 4.05, pale)
+        o.field("back", a, b, 4.05, 4.65, band)
+        o.field("back", a, b, 9.05, 9.3, edge)
+    o.win("back", (82.8, 79.8, 76.8), 1.6, 1.8, [1.4, 4.9])
+    for a, b in ((69.3, 76.8), (76.8, 84.3)):
+        o.field("front", a, b, -0.5, 4.05, pale)
+        o.field("front", a, b, 4.05, 4.65, band)
+    o.win("front", (71.6, 74.8, 78.0, 81.2), 2.0, 1.85, [1.45, 4.9])
+    # the low link with the entrance
+    for a, b in ((20.8, 28), (28, 35), (35, 42.3)):
+        o.field("right", a, b, 3.75, 4.5, band, start=80)
+        o.field("right", a, b, 5.15, 5.4, edge, start=80)
+    o.win("right", (29.0, 32.0, 35.1, 38.1, 41.0), 2.15, 1.75, [1.35], start=80)
+    o.box("right", 74.1, 22.6, 25.6, 0, 0.1, 0.1, 2.7, "#8a5a45")
+    o.box("right", 74.1, 22.9, 25.3, 0, 0.14, 0.2, 2.5, "#4d5a60")
+    for k in range(7):
+        o.box("right", 74.1, 21.3, 27.0, 0, 4.2 - 0.6 * k, 3.3 + 0.16 * k, 3.46 + 0.16 * k, rust, rust)
+    for d in (21.5, 26.8):
+        for x in (1.0, 4.0):
+            o.box("right", 74.1, d - 0.1, d + 0.1, x - 0.1, x + 0.1, 0, 3.3, rust)
+    # the two-storey part on the right
+    for a, b in ((74.2, 82.2), (82.2, 90.2)):
+        o.field("front", a, b, -0.5, 4.05, pale, start=41)
+        o.field("front", a, b, 4.05, 4.65, band, start=41)
+        o.field("front", a, b, 9.4, 9.7, edge, start=41)
+    o.field("front", 78.2, 86.8, 4.85, 7.0, pale, start=41)
+    o.shape("front", 42.35, [(78.0, 6.95), (86.8, 6.95), (86.8, 7.45), (82.4, 8.45), (78.0, 7.45)], band, out=0.04)
+    o.win("front", (76.6, 79.6, 82.6, 85.5, 88.6), 1.9, 1.9, [1.4, 4.9], start=41)
+    o.field("right", 42.3, 51.2, -0.5, 4.05, pale)
+    o.field("right", 42.3, 51.2, 4.05, 4.65, band)
+    o.field("right", 43.0, 50.5, 4.85, 7.0, pale)
+    o.shape("right", 90.3, [(43.0, 6.95), (50.5, 6.95), (50.5, 7.45), (46.7, 8.45), (43.0, 7.45)], band, out=0.04)
+    o.win("right", (44.6, 48.6), 2.15, 1.9, [1.45, 4.95])
+    o.field("right", 51.3, 60.1, -0.5, 4.1, pale)
+    o.field("right", 51.3, 60.1, 4.1, 4.75, band)
+    o.win("right", (52.9, 55.7, 58.4), 1.9, 1.6, [5.5])
+    o.win("right", (52.9, 55.7, 58.4), 1.9, 0.85, [2.85])
+    o.field("front", 90.4, 94.8, -0.5, 4.1, pale, start=41)
+    o.field("front", 90.4, 94.8, 4.1, 4.75, band, start=41)
+    for k in range(9):                                        # rust-brown sheet over the stairs beside it
+        o.block(92.9, 95.95 - 0.33 * k, 60.2, 64.05, 5.4 + 0.3 * k, 5.4 + 0.3 * (k + 1), rust if k else cream, rust)
+    o.field("right", 64.2, 69.6, -0.5, 4.2, pale)
+    o.box("right", 92.9, 64.2, 69.7, 0, 1.9, 4.2, 4.4, rust, "#b8b2a6")
+    o.rail("right", 92.9, 64.2, 69.6, 1.85, 4.4, rust, 1.05, 0.5)
+    for d in (66.9, 69.6):
+        o.box("right", 92.9, d - 0.07, d + 0.07, 1.65, 1.79, 0, 4.2, rust)
+    o.win("right", (65.5,), 1.2, 1.35, [5.4])
+    o.win("right", (68.4,), 1.6, 1.35, [5.4])
+    o.box("right", 92.9, 66.8, 67.5, 0, 0.1, 4.45, 6.75, "#5a4034")
+    o.win("right", (65.7, 68.2), 1.9, 0.75, [2.8])
+    o.field("back", 84, 92.8, 4.1, 4.7, band)
+    o.win("back", (80.5, 76.5, 72.5), 1.9, 1.8, [1.4, 4.9])
+    # the sports hall
+    for k in range(6):
+        a, b = 61.2 + 5.1 * k, 61.2 + 5.1 * (k + 1)
+        o.field("right", a, min(b, 91.9), 3.4, 3.9, band)
+        o.win("right", (a + 2.55,), 3.9, 1.5, [5.6])
+        o.win("right", (a + 2.55,), 3.9, 1.8, [1.1])
+        o.box("right", 60.15, a - 0.15, a + 0.15, 0, 0.12, 0, 7.8, "#c9c7bd")
+        o.win("left", (a + 2.55 - 5,), 3.9, 1.5, [5.2])
+    o.win("right", (94.4,), 2.2, 1.4, [4.6, 1.2])
+    for at in (36, 41, 52, 57):
+        o.win("back", (at,), 2.0, 1.2, [1.6])
+    o.vents([(5, 10), (10, 5), (12, 14), (19, 5), (21, 13), (39, 7), (42, 15), (47, 7), (49, 15), (56, 8)], 12.9, 14.0, (2.4, 0.7), "#8d8f8a")
+    o.vents([(72, 12), (77, 10), (81, 16), (72, 47), (79, 47), (86, 49), (74, 56), (80, 55), (87, 57)], 9.3, 10.4, (1.6, 0.7), "#8d8f8a")
+    E.append(o.entry(h, 228291561, "Szkoła Podstawowa nr 3, ul. Mickiewicza 1", [22.9776083, 53.8406414],
+        dict(wall=cream, trim=white, roof="#6f7673", glass="#4f5b62", sheet=edge, plinth="#9aa392", base=pale, frame=white, accent=band), 0.3,
+        "two bars of three storeys over a basement along ul. Kościelna, about 13 m high; two-storey parts of 9.3-9.7 m towards ul. Mickiewicza joined by a low link of 5.4 m; a sports hall 28 x 42 m with its ridge at 11 m.",
+        "cream and pale green walls with green bands, painted green gables over some windows and dark green roof edges, flat roofs. Towards ul. Mickiewicza: the two-storey block with four three-leaf windows on each floor, the school's name and round emblem; "
+        "the low link with the entrance under a rust-brown sheet roof on posts; the second block with a small lean-to over stairs and a balcony on posts. Along ul. Kościelna three rows of three-leaf windows and two projecting stairs with rust-brown roofs. "
+        "Grey-blue sheet roof of the sports hall with a raised middle band. Seen: the side of ul. Mickiewicza and, between spruces, the side of ul. Kościelna with its north end. "
+        "Estimates: every window towards the inner courtyard and the playing field, the windows of the hall (seen only from far away), the windows hidden by the spruces, the ground floor of the inner link. "
+        "Simplified: the roof of the hall is symmetrical here, in the survey its eastern side runs lower; the name on the wall is drawn as plain lines.",
+        [seen_from("ul. Mickiewicza and ul. Kościelna, September 2024", "2024-09")], frame_turn_deg=-12.7))
+
+    # --- I LO
+    o = _School(h)
+    mint, orange, pier, dark, maroon, navy = "#cfe1d2", "#d8a75c", "#a9b7aa", "#4c3a36", "#93323c", "#2c355f"
+    o.body(24.3, 84.2, 57.1, 70, 12.9, color=mint)
+    o.body(-0.1, 24.5, 56.2, 73.7, 12.7, color=mint)
+    o.body(9.0, 9.9, 8, 36, 10.5, color=mint)
+    o.body(9.9, 24.35, 8, 36, 8.1, color=mint)
+    o.body(9.1, 24.35, 36, 44.1, 7.4, color=orange)
+    o.body(24.35, 32.5, 8, 57.1, 4.2, color=mint)
+    o.body(9.0, 32.5, -0.1, 8, 3.6, color="#dcb95f")
+    for k in range(12):                                       # the hall's roof falls from the lettered wall to the corridor
+        o.block(9.2 + 1.26 * k, 9.2 + 1.26 * (k + 1), 8, 36, 8.0, 10.6 - 0.2 * k, "#e7ebe6", "#5d6063")
+    for k in range(10):                                       # the low front part: a green roof rising towards the hall
+        o.block(9.0, 32.4, -0.6 + 0.86 * k, 8.0, 3.5 + 0.28 * k, 3.78 + 0.28 * k, "#4b5a52", "#5f8068")
+    for t in (19.3, 21.2):
+        o.block(t - 0.35, t + 0.35, 2.2, 6.0, 5.6, 6.15, "#e6d24a", "#e6d24a")
+    for t in (9.3, 15.0, 17.6, 24.0, 32.1):                   # slanting concrete frames before the low front
+        o.block(t - 0.22, t + 0.22, -1.6, -1.1, -0.5, 3.0, "#d8b75c")
+        for k in range(8):
+            o.block(t - 0.22, t + 0.22, -1.6 + 0.5 * k, -0.7 + 0.5 * k, 2.8 + 0.42 * k, 3.35 + 0.42 * k, "#b7ac86")
+    for a, b in ((9.1, 16.8), (16.8, 24.6), (24.6, 32.3)):
+        o.field("front", a, b, -0.5, 0.45, dark)
+    o.field("front", 27.5, 32.3, 0.45, 3.5, "#cfdcc0")
+    o.win("front", (10.8, 13.0), 1.5, 0.95, [2.1])
+    o.door("front", 16.3, 1.6, 2.2, 0.3, "#1f5b41", 2)
+    o.win("front", (20.0,), 0.9, 0.95, [2.1])
+    o.win("front", (25.5, 30.0), 1.9, 1.7, [1.35])
+    o.win("right", (3.6,), 1.6, 1.4, [1.6], start=40)
+    # the lettered wall of the sports hall
+    for a, b, low, high_ in ((8, 36, 8.45, 10.6), (34.9, 36, 0.2, 8.5), (8, 9.1, 0.2, 8.5), (9.1, 34.9, 1.9, 2.15)):
+        o.box("left", 9.1, a, b, 0, 0.35, low, high_, "#f0f1ee")
+    for n in range(4):
+        o.field("left", 9.1 + 6.45 * n, 9.1 + 6.45 * (n + 1), 0.6, 1.9, "#cfe0cd")
+        o.field("left", 9.1 + 6.45 * n, 9.1 + 6.45 * (n + 1), -0.5, 0.6, "#75605a")
+    high_windows = _spread(32.15, 11.3, 8)
+    for a, b in zip([33.9, *high_windows], [*high_windows, 10.3]):
+        if a - b > 1.2:
+            o.field("left", (b + 0.5) if b > 10.4 else b, (a - 0.5) if a < 33.8 else a, 5.35, 8.4, orange)
+    o.win("left", high_windows, 0.95, 2.95, [5.4])
+    o.win("left", _spread(33.6, 10.0, 16), 0.95, 2.5, [2.5])
+    for letter, at, color in (("Z", 34.35, "#b3293c"), ("S", 33.55, "#1f6d4c"), ("O", 32.75, navy)):
+        o.text("left", 9.1, at, 8.95, 0.95, letter, color, out=0.4, bold=5)
+    o.text("left", 9.1, 25.4, 9.0, 0.66, "I LICEUM OGÓLNOKSZTAŁCĄCE", maroon, out=0.4, bold=3)
+    o.text("left", 9.1, 12.85, 9.02, 0.5, "IM. G. PIRAMOWICZA", navy, out=0.4, bold=2)
+    # the low link behind the courtyard
+    o.win("left", (54.3, 50.6, 47.2, 44.9), 2.4, 1.55, [1.6], start=20)
+    o.box("left", 24.35, 48.5, 52.8, 0, 0.08, 3.5, 4.15, "#eef0ee")
+    o.win("right", _spread(11, 54, 12), 2.2, 1.6, [1.5], start=60)
+    # the long bar
+    floors = (3.0, 6.45, 9.9)
+    tall = _spread(40.8, 71.8, 11)
+    o.win("front", tall, 1.9, 2.15, floors)
+    for t in (*[t - 1.55 for t in tall], 73.3):
+        o.box("front", 57.2, t - 0.35, t + 0.35, 0, 0.12, 2.6, 12.4, pier)
+    o.win("front", (76.5, 79.3, 82.1), 1.8, 1.25, (3.4, 6.9, 10.4))
+    for a, b in ((24.6, 31.1), (31.1, 37.6)):
+        o.field("front", a, b, 5.0, 12.9, orange)
+    o.win("front", (27.0, 29.9), 1.7, 2.0, (6.45, 9.9))
+    o.win("front", (34.4,), 1.5, 0.9, (7.5, 10.9))
+    for a in _spread(24.4, 74.2, 6):
+        o.field("front", a, a + 9.9, -0.5, 1.3, dark)
+    o.win("front", _spread(41, 82, 14), 0.9, 0.6, [0.45])
+    o.win("front", _spread(2.6, 21.8, 7), 2.1, 2.1, floors)
+    for a in (0, 8.1, 16.2):
+        o.field("front", a, a + 8.1, -0.5, 1.3, dark)
+    for a, b in ((57.3, 63.6), (63.6, 69.8)):                 # the west end with the address
+        o.field("right", a, b, 1.5, 12.9, orange)
+        o.field("right", a, b, -0.5, 1.5, dark)
+    o.win("right", (62.0,), 2.2, 2.0, (6.0, 9.65))
+    o.field("right", 60.9, 63.1, 8.0, 9.6, mint, lift=0.03)
+    o.box("right", 84.1, 60.8, 63.2, 0, 0.08, 1.6, 4.5, white)
+    for a in (60.95, 61.75, 62.5):
+        o.box("right", 84.1, a, a + 0.6, 0, 0.11, 1.75, 4.35, "#55656a")
+    o.box("right", 84.1, 59.8, 64.6, 0, 1.7, 4.75, 4.9, "#6d8073", "#6d8073")
+    for k in range(8):
+        o.box("right", 84.1, 60.0 - 0.16 * k, 64.4 + 0.16 * k, 1.8 + 0.32 * k, 2.12 + 0.32 * k, -0.5, 1.4 - 0.18 * k, "#8d8a84")
+    o.box("right", 84.1, 59.9, 64.5, 0, 1.8, -0.5, 1.5, "#8d8a84")
+    for d in (59.9, 64.5):
+        for k in range(7):
+            o.box("right", 84.1, d - 0.03, d + 0.03, 0.6 * k, 0.6 * k + 0.06, 1.4 - 0.3 * max(0, k - 3), 2.5 - 0.32 * max(0, k - 3), "#4f5557")
+        o.box("right", 84.1, d - 0.03, d + 0.03, 0, 1.8, 2.42, 2.5, "#4f5557")
+    o.text("right", 84.1, 66.65, 7.05, 0.58, "ŚRÓDMIEŚCIE 31", "#4b3d33", out=0.07, bold=3)
+    for a in _spread(24.5, 74.2, 6):
+        o.field("back", a, min(a + 9.95, 84), 1.3, 12.9, "#eef0ea")
+        o.field("back", a, min(a + 9.95, 84), -0.5, 1.3, dark)
+    long_side = _spread(26.6, 82.2, 19)
+    o.win("back", long_side, 2.0, 2.1, floors)
+    for t in [t + 1.54 for t in long_side[:-1]]:
+        o.box("back", 69.9, t - 0.4, t + 0.4, 0, 0.12, 2.6, 12.4, pier)
+    for a in (0, 8.15, 16.3):
+        o.field("back", a, a + 8.1, 1.3, 12.7, "#eef0ea")
+        o.field("back", a, a + 8.1, -0.5, 1.3, dark)
+    wide = _spread(3.4, 21.8, 6)
+    o.win("back", wide, 2.4, 2.15, floors)
+    for t in [t + 1.84 for t in wide[:-1]]:
+        o.box("back", 73.6, t - 0.5, t + 0.5, 0, 0.12, 2.6, 12.2, pier)
+    for a, b in ((56.4, 62.1), (62.1, 67.8), (67.8, 73.5)):
+        o.field("left", a, b, -0.5, 12.7, orange)
+    o.box("left", 0, 57.3, 61.4, 0, 2.2, -0.5, 3.4, "#d9e6da", "#8c9692")
+    o.box("left", -2.2, 58.4, 60.4, 0, 0.06, 0.4, 2.8, "#56656a")
+    o.box("left", -2.2, 57.8, 61.0, 0, 0.9, -0.5, 0.3, "#8d8a84")
+    o.win("left", (64.6,), 2.0, 1.6, [1.8])
+    o.vents([(2.6, 61.5)], 12.5, 14.6, (1.6, 1.0), "#8c8b87")
+    o.vents([(t, 63.5 + 1.4 * (k % 2)) for k, t in enumerate((30, 36, 43, 50, 57, 64, 71, 77, 81))], 12.8, 13.8, (0.7, 2.3), "#a3a19c")
+    o.vents([(t, d) for t in (6, 10, 14, 18, 21) for d in (62, 67)], 12.6, 13.2, (1.6, 0.6), "#a3a19c")
+    o.vents([(19.5, d) for d in (13, 18, 23, 28)], 8.6, 9.9, (0.8, 0.8), "#7a5a50")
+    E.append(o.entry(h, 244917846, "I Liceum Ogólnokształcące (ZSO), Śródmieście 31", [22.9866697, 53.8380387],
+        dict(wall=mint, trim=white, roof="#5d6063", glass="#4b5a63", sheet="#7d8a86", plinth=dark, base=mint, frame=white, accent=pier), 0.3,
+        "a three-storey bar 84 m long and 12.7 m deep (17 m at its eastern end), flat roof at 12.7-12.9 m; a sports hall 15 x 28 m whose roof falls from 10.6 m at the lettered wall to about 8.2 m; corridor 4.2 m; a low front part of 3.6-6.5 m.",
+        "pale mint walls with grey-green piers between the windows, orange end walls and an orange strip by the corner of the courtyard, a dark brown plinth. The sports hall with a white frame, eight tall windows between orange panels, a lower row of sixteen narrow windows and the school's name above; "
+        "the western end with the words 'Śródmieście 31' and a raised entrance under a canopy; the low front part with slanting concrete frames, a green sheet roof and a green door. Seen: the hall, the courtyard and the south side from ul. Brzostowskiego in May 2013, the west end and north side in October 2023, the low front on a user panorama of March 2020. "
+        "Estimates: the number and even spacing of the windows on both long sides (partly hidden by trees), the eastern end behind trees with its porch, the corridor's windows towards the playing field, how the front part's openings are spread. "
+        "Simplified: 'im. G. Piramowicza' is written in capitals. The hall and courtyard may have been repainted since 2013.",
+        [seen_from("ul. Brzostowskiego (May 2013), ul. Licealna (October 2023) and a user panorama of March 2020", "2013-05"),
+         {"name": "Wikimedia Commons, ZSO Augustów.JPG (Gettyng)", "url": "https://commons.wikimedia.org/wiki/File:ZSO_August%C3%B3w.JPG", "license": "CC BY-SA 3.0", "date": "2013", "status": "Observed"}]))
+
+    # --- II LO
+    o = _School(h)
+    plaster, tile, red, base = "#f0ece0", "#9c3f38", "#7c2f2c", "#8f8378"
+    o.body(0, 9.65, 0, 25.3, 8.9)
+    o.body(9.6, 44.95, 8.35, 25.3, 8.9)
+    o.body(44.9, 54.7, 0, 25.3, 8.9)
+    o.roof("hip", "parallel", (0, 54.6, 8.4, 25.2), 8.9, 16.3, over=0.55)
+    o.roof("hip", "perpendicular", (0, 9.6, 0, 17.5), 8.9, 12.9, over=0.55)
+    o.roof("hip", "perpendicular", (44.9, 54.6, 0, 17.5), 8.9, 12.9, over=0.55)
+    for side, line, a, b in (("front", 0, 0, 9.6), ("front", 0, 44.9, 54.6), ("front", 8.4, 9.6, 44.9), ("left", 0, 0, 25.2), ("right", 54.6, 0, 25.2), ("back", 25.2, 0, 54.6),
+                             ("right", 9.6, 0, 8.4), ("left", 44.9, 0, 8.4)):
+        o.box(side, line, a, b, 0, 0.22, 8.45, 8.75, "#faf7ee", "#faf7ee")
+        o.box(side, line, a, b, 0, 0.09, 5.1, 5.22, "#faf7ee")
+        o.box(side, line, a, b, 0, 0.1, 0.55 if side != "back" else 1.3, 0.75 if side != "back" else 1.45, red)
+    o.win("front", (2.7, 5.4, 8.0, 47.6, 52.4), 1.95, 2.05, [2.5, 5.95])
+    small = (11.6, 17.0, 20.6, 24.1, 27.25, 30.4, 33.9, 38.0, 43.4)
+    o.win("front", small, 1.45, 2.0, [2.45, 5.9])
+    o.win("front", (14.0, 40.7), 1.45, 1.6, [6.3])
+    for t in (14.0, 40.7):                                    # the two arched doorways
+        o.box("front", 8.4, t - 1.25, t + 1.25, 0, 0.12, 0, 2.7, "#faf7ee")
+        o.stacks.append(dict(side="front", kind="roundel", at_m=t, sill_m=2.7, width_m=2.0, frame_m=0.3, half=True, color="#6d2f27", out_m=0.08))
+        o.box("front", 8.4, t - 1.0, t + 1.0, 0, 0.17, 0.1, 2.72, "#6d2f27")
+        o.box("front", 8.4, t - 0.03, t + 0.03, 0, 0.19, 0.1, 2.72, "#4c1f1b")
+        o.box("front", 8.4, t - 1.4, t + 1.4, 0, 1.2, -0.5, 0.1, "#b0aba1")
+    o.block(34.3, 39.2, 6.5, 7.6, 0, 0.9, plaster, "#b1362f")
+    for k in range(6):
+        o.block(34.3 + 0.8 * k, 35.1 + 0.8 * k, 6.5, 7.6, 0.9, 1.7 - 0.14 * k, plaster, "#b1362f")
+    frame_, pane_ = red, "#47525a"
+    for t in (13.8, 20.5, 27.25, 34.0, 40.6):                 # hipped dormers with a band of four lights
+        o.block(t - 1.75, t + 1.75, 10.6, 13.2, 10.2, 12.45, plaster, tile)
+        o.roof("hip", "perpendicular", (t - 1.75, t + 1.75, 10.6, 16.5), 12.45, 13.9, over=0.35)
+        for k in range(4):
+            x = t - 1.08 + 0.72 * k
+            o.j.window("front", 10.6, x, 0.56, 11.05, 12.15, frame_, pane_, panes=2, transom=0.5, out=0.05)
+    # towards the park the ground lies about a storey and a half lower
+    for a in _spread(0, 47.775, 8):
+        o.field("back", a, a + 6.825, -1.0, 1.3, base)
+    o.box("back", 25.2, 0, 54.6, -0.1, 0.05, -2.6, 0, base)
+    rear = (51.9, 49.1, 45.9, 43.0, 39.8, 37.1, 29.6, 26.7, 23.7, 16.1, 13.2, 10.3, 7.3, 4.7, 1.9)
+    o.win("back", rear, 1.75, 2.1, [2.45, 5.8])
+    for t in (51.9, 48.2, 45.9, 43.5, 38.7, 29.8, 27.1, 24.0, 16.2, 13.3, 10.2, 6.5, 2.4):
+        o.j.window("back", 25.25, t, 1.45, -0.7, 0.75, frame_, pane_, panes=2, transom=0.5, out=0.08)
+    for t in (33.4, 19.9):                                    # stair bays carried up into gabled dormers
+        o.block(t - 1.65, t + 1.65, 21.0, 25.22, 8.7, 11.4, plaster, tile)
+        o.roof("gable", "perpendicular", (t - 1.65, t + 1.65, 17.5, 25.22), 11.4, 13.1, over=0.3, verge_m=0.3)
+        o.j.window("back", 25.22, t, 1.15, 9.3, 11.1, frame_, pane_, panes=2, transom=0.5, out=0.08)
+        for low in (3.45, 4.95, 6.5):
+            o.j.window("back", 25.25, t, 1.1, low, low + 1.25, frame_, pane_, panes=2, transom=0.5, out=0.08)
+        for x in (-1.45, 1.45):
+            o.box("back", 25.2, t + x - 0.22, t + x + 0.22, 0, 0.12, -1.0, 8.4, "#9a9187")
+        o.box("back", 25.2, t - 0.6, t + 0.6, 0, 0.12, -0.9, 2.1, "#7b3a2c")
+        o.box("back", 25.2, t - 0.35, t + 0.35, 0, 0.14, 0.3, 1.7, "#4a3029")
+        for k in range(3):
+            o.box("back", 25.2, t - 0.95 + 0.2 * k, t + 0.95 - 0.2 * k, 0, 1.1, 2.5 + 0.12 * k, 2.62 + 0.12 * k, "#6f665c", "#6f665c")
+        for k in range(5):
+            o.box("back", 25.2, t - 1.3 - 0.2 * k, t + 1.3 + 0.2 * k, 0.5 * k, 0.5 * (k + 1), -2.6, -0.95 - 0.18 * k, "#8c4436")
+    o.block(21.6, 31.7, 20.5, 24.0, 8.9, 11.75, plaster, tile)       # the long dormer between them
+    o.block(21.4, 31.9, 17.5, 24.4, 11.75, 11.95, tile, tile)
+    for k in range(6):
+        o.j.window("back", 24.0, 22.6 + 1.62 * k, 1.0, 10.1, 11.4, frame_, pane_, panes=2, transom=0.5, out=0.06)
+    for t in (41.2, 13.9):
+        o.block(t - 2.1, t + 2.1, 19.5, 23.4, 9.8, 11.9, plaster, tile)
+        o.roof("hip", "perpendicular", (t - 2.1, t + 2.1, 17.0, 23.4), 11.9, 13.3, over=0.35)
+        for k in (-1, 0, 1):
+            o.j.window("back", 23.4, t + 1.15 * k, 0.85, 10.35, 11.6, frame_, pane_, panes=2, transom=0.5, out=0.06)
+    o.win("left", (4.0, 9.6, 15.2, 20.8), 1.5, 2.0, [2.45, 5.9])
+    o.win("right", (4.0, 9.6, 15.2, 20.8), 1.5, 2.0, [2.45, 5.9])
+    for side, line, places in (("front", 0, (0.15, 9.45, 45.05, 54.45)), ("front", 8.4, (22.3, 32.2)), ("back", 25.2, (0.2, 9.2, 22.0, 31.4, 46.9, 54.4))):
+        for t in places:
+            o.box(side, line, t - 0.06, t + 0.06, 0, 0.16, 0.1, 8.6, "#9e3a34")
+    o.vents([(3.8, 11), (8, 19.4), (22, 17.4), (26.5, 19), (41.5, 17.4), (46.5, 19.2), (50, 11.5)], 12.2, 17.2, (0.6, 0.9), "#b39a8c", "#7b4a42")
+    E.append(o.entry(h, 198312071, "II Liceum Ogólnokształcące, al. Wyszyńskiego 1", [22.9989345, 53.8468125],
+        dict(wall=plaster, trim=red, roof=tile, glass="#47525a", sheet=tile, plinth="#e6e1d4", base=plaster, frame=red, accent="#9a9187"), 0.2,
+        "a U-shaped plan of 54.6 x 25.2 m with two wings towards ul. 29 Listopada; eaves 8.9 m above the front yard and about 10.5 m above the lower ground at the rear, main ridge about 16.3 m, wing ridges 12.9 m.",
+        "cream walls, red sheet roofs with hips, windows in dark red frames, a red line above the plinth and red downpipes; five hipped dormers and two arched doorways towards the street; on the park side a grey-brown basement storey, two stair bays with grey strips carried up into gabled dormers, "
+        "a long dormer between them and a hipped one on each side. Seen: the street front from two places in May 2026 (its middle between pines) and the park side on a user panorama of March 2020. "
+        "Estimates: the windows of both side walls, some windows of the middle of the front, the ramp by the right door, the level of the ground at the rear. Age: not established from a source; the plan and roof look like the years between the wars or around 1950.",
+        [seen_from("ul. 29 Listopada, May 2026, and a user panorama of March 2020 on the park side", "2026-05")]))
+
+    # --- ACE
+    o = _School(h)
+    beige, terra, sage, brown, stripe, pink = "#dccbb4", "#c4998a", "#bcc3b4", "#6b4640", "#d9c9b0", "#c49a94"
+    o.body(60.8, 83, -0.1, 13.15, 7.4, color=beige)
+    o.body(62, 77.2, 13.1, 19, 4.5, color=beige)
+    o.body(62, 67, 18.9, 43.1, 5.0, color=beige)
+    o.body(67, 83, 18.7, 43.9, 9.2, color=beige)
+    o.body(57.4, 77, 43, 52.5, 6.2, color=beige)
+    o.body(62.6, 77, 52.4, 65.3, 7.2, color=beige)
+    o.body(7.1, 62.75, 58.1, 74.5, 15.2, color=beige)
+    o.body(61.3, 72.6, 65.2, 84, 3.8, color=beige)
+    o.body(72.4, 80.2, 67.7, 74.8, 3.2, color=beige)
+    o.body(58, 89.1, 83.8, 110.1, 7.4, color=beige)
+    o.body(-0.1, 12.9, 85.2, 119.1, 8.6, color=beige)
+    # the front block: its left half stands on posts over the driveway
+    o.block(43.25, 60.85, 0.02, 13.08, 2.8, 7.4, beige, "#77797a")
+    for a, b, color in ((43.25, 44.1, sage), (49.4, 55.7, sage), (60.8, 66.4, sage), (71.9, 77.5, sage), (82.0, 82.9, sage)):
+        o.box("front", 0, a, b, 0, 0.04, 3.1, 6.95, color)
+    bays = [45.3 + 2.87 * k for k in range(13)]
+    for k, t in enumerate(bays):
+        if k % 4 == 2:
+            o.box("front", 0, t + 1.1, t + 1.77, 0, 0.06, 4.0, 5.95, pink)
+        o.j.window("front", 0, t, 2.15, 4.0, 5.95, white, "#4f5d66", panes=3, transom=0.72, out=0.08)
+    o.box("front", 0, 43.25, 82.9, 0, 0.1, 6.95, 7.4, "#f1f0ea")
+    o.box("left", 43.25, 0, 13.1, 0, 0.1, 6.95, 7.4, "#f1f0ea")
+    o.box("front", 0, 43.25, 82.9, 0, 0.05, 2.8, 3.1, "#e9e6dc")
+    for d in (2.2, 5.1, 8.0, 10.9):
+        o.j.window("left", 43.25, d, 2.15, 4.0, 5.95, white, "#4f5d66", panes=3, transom=0.72, out=0.08)
+    for t in bays[:6]:
+        o.j.window("back", 13.08, t, 2.15, 4.0, 5.95, white, "#4f5d66", panes=3, transom=0.72, out=0.08)
+    for t in (44.5, 49.9, 55.3, 59.4):
+        for d in (0.9, 12.2):
+            o.block(t - 0.28, t + 0.28, d - 0.28, d + 0.28, -0.5, 2.8, brown)
+    for a, b in ((60.8, 68.2), (68.2, 75.6), (75.6, 82.9)):
+        o.field("front", a, b, -0.5, 2.8, brown)
+        for y in (0.9, 1.85):
+            o.field("front", a, b, y, y + 0.1, stripe, lift=0.03)
+    o.win("front", [62.4 + 2.87 * k for k in range(7)], 1.9, 1.5, [1.05])
+    for a, b in ((0, 6.5), (6.5, 13.1)):
+        o.field("right", a, b, -0.5, 2.8, brown)
+        o.box("left", 60.8, a, b, 0, 0.04, -0.5, 2.8, brown)
+    o.win("right", (2.2, 5.1, 8.0, 10.9), 2.1, 1.95, [4.0])
+    o.box("front", 0, 50.7, 54.6, 0, 0.12, 3.22, 3.75, "#f4f5f3")
+    o.text("front", 0, 52.7, 3.48, 0.125, "AUGUSTOWSKIE CENTRUM", "#2b4a6d", out=0.15, bold=2)
+    o.text("front", 0, 52.7, 3.28, 0.125, "EDUKACYJNE", "#2b4a6d", out=0.15, bold=2)
+    o.box("front", 0, 50.8, 51.1, 0.12, 0.14, 3.3, 3.65, "#4a8f3e")
+    o.box("front", 0, 54.2, 54.5, 0.12, 0.14, 3.3, 3.65, "#2d4f8e")
+    # the long wing beside the lawn
+    for a, b in ((19, 25), (25, 31), (31, 37), (37, 43)):
+        o.field("left", a, b, -0.5, 1.4, brown, start=56)
+        o.field("left", a, b, 4.2, 5.0, "#e9e6dc", start=56)
+    o.win("left", _spread(21, 41.5, 7), 2.3, 1.6, [1.9], start=56)
+    for a in (19, 27.3, 35.6):
+        o.field("right", a, a + 8.3, 3.9, 4.3, "#f1f0ea")
+        o.field("right", a, a + 8.3, -0.5, 1.0, brown)
+    o.win("right", _spread(21, 41.8, 8), 2.2, 1.8, [1.5, 5.3])
+    for a, b in ((20, 28), (28, 36), (36, 43)):
+        o.field("left", a, b, 7.3, 7.9, terra, start=66)
+    o.win("left", _spread(21.5, 41.5, 7), 2.3, 1.2, [5.8], start=66)
+    # entrance from the lawn
+    o.field("left", 43.1, 47.7, -0.5, 4.2, beige, start=50)
+    o.box("left", 57.5, 45.6, 50.2, 0, 0.12, 1.1, 4.4, brown)
+    for d in (45.9, 47.0, 48.1, 49.2):
+        o.box("left", 57.5, d, d + 0.95, 0, 0.15, 1.2, 3.5, "#39474d")
+    for d in (46.1, 48.0):
+        o.box("left", 57.5, d, d + 1.5, 0, 0.16, 3.65, 4.2, "#b7313a")
+    o.box("left", 57.5, 43.2, 52.4, 0, 1.2, 4.5, 4.75, "#5b4a44", "#77797a")
+    for k in range(7):
+        o.box("left", 57.5, 44.8, 51.0, 1.2 + 0.32 * k, 1.52 + 0.32 * k, -0.5, 1.0 - 0.15 * k, "#a5a199")
+    o.box("left", 57.5, 44.8, 51.0, 0, 1.2, -0.5, 1.1, "#a5a199")
+    # the four-storey bar
+    axes = [20.3 + 2.71 * k for k in range(16)]
+    for a in _spread(7.2, 53.5, 6):
+        b = a + 9.26
+        o.field("front", a, b, -0.5, 3.9, brown, start=56)
+        for y in (0.75, 2.2):
+            o.field("front", a, b, y, y + 0.12, stripe, start=56, lift=0.03)
+        o.field("front", a, b, 3.9, 4.25, "#f1f0ea", start=56)
+        o.field("front", a, b, 11.5, 15.2, terra, start=56)
+        o.field("front", a, b, 11.25, 11.6, "#f1f0ea", start=56, lift=0.03)
+        o.field("back", a, b, -0.5, 3.9, brown)
+        o.field("back", a, b, 3.9, 4.25, "#f1f0ea")
+        o.field("back", a, b, 11.5, 15.2, terra)
+    o.win("front", axes, 1.8, 2.05, [1.2], start=56)
+    o.win("front", axes, 1.8, 1.75, [5.0, 8.55, 12.0], start=56)
+    for k, t in enumerate(axes[:-1]):
+        o.box("front", 58.2, t + 1.1, t + 1.6, 0, 0.1, 1.0 if k % 2 else 4.25, 14.4, "#eceae2" if k % 2 == 0 else terra)
+    o.box("front", 58.2, 16.6, 18.8, 0, 0.12, 0.9, 14.4, white)      # the glazed stairs
+    for n in range(9):
+        for k in range(3):
+            o.box("front", 58.2, 16.7 + 0.7 * k, 17.35 + 0.7 * k, 0, 0.15, 1.0 + 1.48 * n, 2.38 + 1.48 * n, "#55656e")
+    for a, b in ((58.2, 66.3), (66.3, 74.4)):
+        o.field("left", a, b, -0.5, 3.9, brown, start=1)
+        for y in (0.75, 2.2):
+            o.field("left", a, b, y, y + 0.12, stripe, start=1, lift=0.03)
+        o.field("left", a, b, 3.9, 4.25, "#f1f0ea", start=1)
+        o.field("left", a, b, 11.5, 15.2, terra, start=1)
+        o.field("left", a, b, 11.25, 11.6, "#f1f0ea", start=1, lift=0.03)
+    o.field("left", 59.5, 66.5, 4.25, 13.9, terra, start=1, lift=0.04)
+    o.win("left", (65.75,), 1.1, 2.0, [1.2], start=1)
+    o.win("left", (65.65,), 1.1, 1.55, [5.1, 8.6, 12.1], start=1)
+    o.win("left", (62.2,), 4.3, 2.0, [1.2], start=1)
+    o.win("left", (62.2,), 4.3, 1.55, [5.1, 8.6, 12.1], start=1)
+    for y, high_ in ((1.2, 2.0), (5.1, 1.55), (8.6, 1.55), (12.1, 1.55)):
+        for d in (60.9, 61.75, 62.6, 63.45):
+            o.box("left", 7.2, d - 0.04, d + 0.04, 0, 0.17, y, y + high_, white)
+        o.box("left", 7.2, 60.1, 64.3, 0, 0.17, y + high_ * 0.66, y + high_ * 0.66 + 0.07, white)
+    o.box("left", 7.2, 64.65, 65.0, 0, 0.2, 0.9, 13.9, beige)
+    o.win("back", _spread(14, 59, 17), 1.8, 1.8, [1.2, 5.0, 8.55, 12.0])
+    for a, b, c, d in ((7.0, 62.9, 57.95, 58.25), (7.0, 62.9, 74.35, 74.65), (7.0, 7.3, 57.95, 74.65), (62.6, 62.9, 57.95, 74.65)):
+        o.block(a, b, c, d, 14.9, 15.35, "#f1f0ea", "#6f7473")
+    # the bridge over the driveway and the wing behind it
+    o.block(7.2, 10.8, 74.4, 85.25, 4.0, 8.7, beige, "#77797a")
+    o.block(4.4, 10.8, 81.6, 85.25, 4.0, 8.7, beige, "#77797a")
+    o.box("left", 7.2, 74.5, 81.6, 0, 0.05, 4.0, 4.3, "#f1f0ea")
+    for d in (76.4, 79.7):
+        o.j.window("left", 7.2, d, 2.3, 5.5, 7.9, white, "#4f5d66", panes=3, transom=0.75, out=0.08)
+        o.j.window("right", 10.8, d, 2.3, 5.5, 7.9, white, "#4f5d66", panes=3, transom=0.75, out=0.08)
+    o.j.window("front", 81.6, 5.8, 1.5, 5.5, 7.9, white, "#4f5d66", panes=1, transom=0.75, out=0.08)
+    o.j.window("left", 4.4, 83.5, 1.9, 5.5, 7.9, white, "#4f5d66", panes=1, transom=0.75, out=0.08)
+    for t, d in ((4.8, 82.0), (7.5, 81.2), (10.4, 81.2), (7.5, 75.2), (4.8, 84.8)):
+        o.block(t - 0.3, t + 0.3, d - 0.3, d + 0.3, -0.5, 4.0, brown)
+    o.block(1.0, 10.6, 81.9, 85.2, -0.5, 0.7, "#a5a199")
+    o.rail("front", 81.9, 1.1, 10.5, 0.0, 0.7, "#6d7274")
+    for side, a, b in (("left", 85.3, 119), ("right", 85.3, 119), ("front", 0, 12.6), ("back", 0, 12.6)):
+        n = max(1, round((b - a) / 8))
+        for k in range(n):
+            x, y = a + (b - a) * k / n, a + (b - a) * (k + 1) / n
+            extra = dict(start=84) if side == "front" else dict(start=20) if side == "right" else {}
+            o.field(side, x, y, -0.5, 4.0, brown, **extra)
+            for level in (1.1, 2.5):
+                o.field(side, x, y, level, level + 0.12, stripe, lift=0.03, **extra)
+            o.field(side, x, y, 4.0, 4.3, "#f1f0ea", **extra)
+    o.box("front", 85.2, 5.2, 8.0, 0, 0.06, 0.7, 3.2, "#2f3436")
+    o.win("left", _spread(90, 116, 8), 2.2, 1.8, [1.4, 5.4])
+    o.win("right", _spread(90, 116, 8), 2.2, 1.8, [1.4, 5.4], start=20)
+    o.win("right", _spread(88, 92, 2), 2.0, 1.4, [1.4])
+    o.vents([(t, d) for t, d in ((12, 62), (18, 68), (23, 66), (24.5, 70), (29, 66), (35, 67), (40, 65), (44, 64), (45, 67), (48, 63), (50, 67))], 15.1, 16.0, (1.3, 0.6), "#9b9a93")
+    E.append(o.entry(h, 256564962, "Augustowskie Centrum Edukacyjne, al. Wyszyńskiego 3", [22.9997346, 53.8484088],
+        dict(wall=beige, trim=white, roof="#77797a", glass="#4f5d66", sheet="#8e8f8a", plinth=brown, base="#a5a199", frame=white, accent=terra), 0.12,
+        "a street block 39.6 x 13 m, 7.4 m high, lifted on posts over its left half; two-storey links of 5-9 m; a four-storey bar 55.5 x 16.3 m, 15.2 m high; a rear wing 12.6 x 34 m, 8.6 m high, reached by a bridge over the driveway; lower workshops behind.",
+        "beige walls with terracotta and sage green fields, white bands and a dark brown ground floor with pale stripes, flat roofs. The street block with an even row of three-leaf windows and the name plate of the centre; the four-storey bar with a glazed stair, vertical strips between the windows and, "
+        "at its end, broad windows in a terracotta recess; the bridge on brown posts. Seen: the street block (October 2021 and October 2023), the end and the front of the four-storey bar, the bridge and the entrance from the lawn (July 2012, November 2019). "
+        "Estimates: every wall facing the rear yard and the wood, the workshops at the back (left without windows), the side walls of the links, the number of windows on the rear of the four-storey bar. The dormitory next door and the sports hall are separate buildings and are not part of this entry.",
+        [seen_from("al. Wyszyńskiego (October 2023) and the school grounds (July 2012), and a user panorama of November 2019", "2023-10"),
+         {"name": "Wikimedia Commons, 20211031 123841 October 2021 in Augustów.jpg (Rakoon)", "url": "https://commons.wikimedia.org/wiki/File:20211031_123841_October_2021_in_August%C3%B3w.jpg",
+          "license": "CC0", "date": "2021-10-31", "status": "Observed"}], frame_turn_deg=-3.7))
+
+    # --- ZSZ nr 2, the former Technical Schools: a brick barrack and its post-war additions
+    o = _School(h)
+    brick, shade, tile, plaster, cap = "#bfa56c", "#a58c58", "#9a4b46", "#e3cf9c", "#7d4a44"
+    o.body(0, 97.35, 6.2, 26.85, 8.4, color=brick, pattern="brick", plinth_m=0.9)
+    o.body(-0.1, 26.1, 26.8, 38.2, 4.9, color=brick, pattern="brick")
+    o.body(97.3, 105.15, 6.3, 24.8, 7.8, color=plaster)
+    o.body(105.1, 112.5, -0.1, 28.5, 5.2, color=plaster)
+    o.body(112.5, 126.6, -0.1, 28.5, 8.6, color=plaster)
+    o.roof("gable", "parallel", (0, 97.3, 6.2, 26.8), 8.4, 12.4, over=0.4, gable=brick, pattern="brick", verge_m=0.1)
+    o.block(-0.15, 26.2, 26.8, 38.3, 4.88, 5.08, cap, tile)
+    for t in (25.6, 52.6, 71.2):                              # fire walls showing as low ribs on the roof
+        for k in range(14):
+            d = 6.2 + 20.6 * k / 14
+            y = 8.4 + 4.0 * (1 - abs(d + 0.736 - 16.5) / 10.3)
+            o.block(t - 0.14, t + 0.14, d, d + 20.6 / 14, y - 0.5, y + 0.24, cap, cap)
+
+    def mirrored(t):
+        return 97.3 - t
+
+    for side, line, sign in (("front", 6.2, 1), ("back", 26.8, 1)):
+        if side == "back":
+            clear = lambda t: t > 27  # noqa: E731
+        else:
+            clear = lambda t: True  # noqa: E731
+        for a, b, low, high_, out, color in ((0, 97.3, 4.4, 4.62, 0.1, "#9b9688"), (0, 97.3, 4.0, 4.4, 0.05, shade), (0, 97.3, 7.95, 8.15, 0.12, shade), (0, 97.3, 8.15, 8.35, 0.22, brick)):
+            o.box(side, line, a if side == "front" or low > 5 else 26.2, b, 0, out, low, high_, color)
+        for k in range(150):                                  # the row of small brackets under the eaves
+            t = 5.3 + (92 - 5.3) * k / 149
+            if not 44.6 < t < 50.7:
+                o.box(side, line, t - 0.13, t + 0.13, 0, 0.1, 7.6, 7.95, shade)
+        for a, b in ((0, 4.9), (44.9, 50.4), (92.4, 97.3)):   # end and middle projections with stepped parapets
+            base_ = 0.0 if clear(a) else 5.0
+            o.box(side, line, a, b, 0, 0.35, -0.5 if base_ == 0 else base_, 9.3, brick, cap, "brick")
+            o.box(side, line, a - 0.1, b + 0.1, 0, 0.5, 8.85, 9.15, brick, cap)
+            for x in (a + 0.05, b - 0.6):
+                for y in _spread(1.0, 7.4, 9):
+                    if y > base_:
+                        o.box(side, line, x, x + 0.55, 0.35, 0.42, y, y + 0.5, shade)
+            for k in range(9):
+                t = a + 0.5 + (b - a - 1.0) * k / 8
+                o.box(side, line, t - 0.12, t + 0.12, 0.35, 0.46, 8.3, 8.85, shade)
+            deep = line + (0.35 if side == "back" else -0.35)
+            middle_ = (a + b) / 2
+            inner = 0.75 if side == "front" else -0.75
+            for half, low, high_ in (((b - a) / 2 - 0.05, 9.3, 10.2), ((b - a) / 2 - 1.15, 10.2, 11.1)):
+                o.block(middle_ - half, middle_ + half, *sorted((deep, deep + inner)), low, high_, brick, cap)
+                o.j.blocks[-1]["pattern"] = "brick"
+                o.block(middle_ - half - 0.08, middle_ + half + 0.08, *sorted((deep - 0.08 * sign * (1 if side == "front" else -1), deep + inner)), high_, high_ + 0.12, cap, cap)
+            if 40 < middle_ < 60:
+                for k in range(5):
+                    o.block(middle_ - 1.4 + 0.26 * k, middle_ + 1.4 - 0.26 * k, *sorted((deep, deep + inner)), 11.2 + 0.28 * k, 11.48 + 0.28 * k, brick, cap)
+            for low, high_ in ((1.7, 1.6), (5.6, 1.6)):
+                if low > base_:
+                    o.j.window(side, deep, middle_, 1.45, low, low + high_, white, "#46525a", panes=2, transom=0.6, out=0.08)
+                    o.box(side, deep, middle_ - 1.0, middle_ + 1.0, 0, 0.09, low + high_ + 0.12, low + high_ + 0.4, shade)
+        half_row = [6.6, *[start + step for start in (9.1, 16.3, 23.5, 30.7, 37.9) for step in (0, 1.95, 3.9)]]
+        for t in [*half_row, *[mirrored(v) for v in half_row]]:
+            arched = abs(t - 6.6) < 0.1 or abs(mirrored(t) - 6.6) < 0.1
+            for low, high_ in ((1.45, 2.15), (5.45, 2.05)):
+                if clear(t) or low > 5:
+                    o.win(side, (t,), 1.3 if arched else 1.02, high_, [low], **(dict(arched=True) if arched else dict(wall_m=low)))
+                    o.box(side, line, t - 0.75, t + 0.75, 0, 0.07, low + high_ + (0.22 if not arched else 0.3), low + high_ + (0.42 if not arched else 0.45), shade)
+                    o.box(side, line, t - 0.65, t + 0.65, 0, 0.12, low - 0.2, low - 0.08, shade)
+        for t in (5.1, 15.2, 29.5, 44.6, 50.7, 67.8, 82.1, 92.2):
+            o.box(side, line, t - 0.07, t + 0.07, 0, 0.2, 0.2 if clear(t) else 5.1, 8.3, "#a9adb0")
+    o.win("left", (30.0, 34.5), 1.5, 1.3, [1.6])
+    o.win("back", (3, 8, 13, 18, 23), 1.6, 1.3, [1.6])
+    o.vents([(8, 12), (21, 12), (35, 12.5), (47, 13), (60, 12.5), (74, 12.5), (88, 13)], 10.0, 11.9, (0.5, 0.5), "#8c5a50", tile)
+    o.vents([(16, 21), (88.5, 12.5)], 10.6, 13.2, (1.3, 0.7), "#b07058", tile)
+    # the entrance and the low annexes at the southern end
+    o.field("front", 97.5, 105, -0.5, 3.6, "#e8d7a8")
+    o.win("front", (99.6, 103.0), 2.2, 1.6, [5.0])
+    o.box("front", 6.3, 97.9, 102.2, 0, 1.6, 0.6, 3.3, "#e0cd9d", "#6d4a40")
+    o.box("front", 6.3, 97.6, 104.9, 0, 2.1, 3.3, 3.55, "#5b3d35", "#5b3d35")
+    o.box("front", 4.7, 98.1, 102.0, 0, 0.07, 0.65, 3.2, "#4d2f2a")
+    for a in (98.3, 99.5, 100.7):
+        o.box("front", 4.7, a, a + 1.0, 0, 0.1, 0.8, 3.05, "#4a5358")
+    o.win("front", (103.7,), 1.7, 1.4, [1.6])
+    for k in range(4):
+        o.box("front", 4.7, 97.9, 102.4, 0.35 * k, 0.35 * (k + 1), -0.5, 0.6 - 0.15 * k, "#bdb8ac")
+    for a in (97.9, 102.4):
+        o.box("front", 4.7, a - 0.03, a + 0.03, 0, 1.4, 1.4, 1.46, "#3f7a56")
+    for side, a, b in (("front", 105.2, 112.4), ("front", 112.5, 119.5), ("front", 119.5, 126.5)):
+        o.field(side, a, b, -0.5, 1.1, "#5b3a33")
+    for a, b in ((0, 9.5), (9.5, 19), (19, 28.3)):
+        o.field("right", a, b, -0.5, 1.1, "#5b3a33")
+    o.win("front", (106.9, 110.3), 1.1, 0.9, [2.6])
+    o.door("front", 123.8, 1.4, 2.2, 0.7, "#8a7b62", 4)
+    o.box("front", 0, 122.8, 124.9, 0, 1.2, 3.2, 3.32, "#3f7a56")
+    o.win("front", (116.5, 120.5), 1.8, 1.1, [6.6])
+    o.win("right", _spread(3.5, 25, 6), 2.6, 2.0, [4.6])
+    o.win("back", (108.5,), 1.4, 1.2, [2.4])
+    E.append(o.entry(h, 291358448, "Dawny Zespół Szkół Technicznych (ZSZ nr 2), ul. Komunalna / Tytoniowa 6", [23.0069819, 53.8539981],
+        dict(wall=brick, trim=white, roof="#62676b", glass="#46525a", sheet="#6b5a50", plinth="#8c8375", base=plaster, frame=white, accent=shade), 0.3,
+        "a brick wing 97.3 x 20.6 m with eaves at about 8.4 m and the ridge at 12.4 m, a low annex of 4.9 m behind its northern end; at the southern end a link of 7.8 m and an annex of 5.2 and 8.6 m.",
+        "a long two-storey building of yellow brick, formerly barracks and then a school: white windows in threes, brick bands and brackets under the eaves, projections with stepped parapets in the middle and at both ends, a red sheet roof; pale yellow plastered additions with the entrance at the southern end. "
+        "Read off four press and web photographs, all taken from the west: a panorama of the southern end, the front from the south, the front from the north and the corner by the entrance. There is no Street View in ul. Komunalna. "
+        "Estimates: the exact number of windows and their spacing along the front, the whole rear (drawn like the front) and the annex behind it, the sides of the southern annexes, all levels on the walls. The school was closed; what the building is used for now was not established. "
+        "Age: local press calls it historic; readers' comments under the article speak of barracks of the Krechowiecki Uhlans, which is not confirmed by a source here.",
+        [{"name": "Dziennik Powiatowy, photograph with the article on the future of the school building", "url": "https://www.dziennikpowiatowy.pl/artykul/14309,jaka-bedzie-przyszlosc-budynku-szkoly", "license": "(c) publisher; consulted as reference", "date": "2025-01", "status": "Estimated"},
+         {"name": "Augustow.org, photograph of the Zespół Szkół Technicznych", "url": "https://augustow.org/wp-content/uploads/2020/10/zespol-szkol-technicznych-5.jpg", "license": "(c) publisher; consulted as reference", "date": "2020-10", "status": "Estimated"},
+         {"name": "Szkolnictwo.pl, photograph of the Zespół Szkół Technicznych", "url": "https://szkolnictwo.pl/zdj/PB/PB0155.jpg", "license": "(c) publisher; consulted as reference", "date": "undated", "status": "Estimated"}], frame_turn_deg=-3.4))
+
+    # --- the three-storey block at the northern end of the same school
+    o = _School(h)
+    render = "#c9b9a3"
+    o.body(20.1, 30.2, -0.1, 31.9, 11.0, color=render)
+    o.body(-0.1, 20.2, -0.1, 31.9, 4.6, color="#cfc2b0")
+    o.win("left", _spread(3.2, 28.8, 8), 1.75, 1.5, [5.4, 8.5], start=10)
+    o.box("left", 20.1, 4.6, 8.0, 0, 0.06, 6.95, 8.2, "#2f9a4f")
+    o.text("left", 20.1, 6.3, 7.65, 0.2, "ZESPÓŁ SZKÓŁ", "#ead75a", out=0.08, bold=2)
+    o.text("left", 20.1, 6.3, 7.25, 0.2, "TECHNICZNYCH", "#ead75a", out=0.08, bold=2)
+    o.win("front", (22.6, 27.9), 1.0, 1.7, [1.3, 5.2, 8.3])
+    o.win("front", (7.2, 10.4, 13.4), 2.2, 1.9, [1.1])
+    o.box("front", 0, 15.2, 17.0, 0, 0.08, 0.2, 2.7, "#eceae4")
+    o.win("front", (18.8,), 1.4, 1.5, [1.5])
+    o.box("front", 0, 25.2, 30.1, 0, 2.0, -0.5, 3.0, render, "#8d9ea3")
+    o.box("front", 0, 25.0, 30.2, 0, 2.4, 3.0, 3.25, "#6b7478", "#8d9ea3")
+    o.box("front", -2.0, 26.0, 27.9, 0, 0.07, 1.1, 2.5, white)
+    for a in (26.08, 27.0):
+        o.box("front", -2.0, a, a + 0.82, 0, 0.1, 1.18, 2.42, "#48535a")
+    o.box("front", -2.0, 28.8, 29.8, 0, 0.06, 0.1, 2.4, "#38322f")
+    o.win("left", _spread(17.5, 29.5, 5), 1.8, 1.4, [1.3])
+    o.win("left", (3.0, 7.0, 11.0), 1.8, 1.4, [1.3])
+    o.win("back", (22.6, 27.5), 1.6, 1.5, [1.5, 5.2, 8.3])
+    o.vents([(25, 8), (25, 20)], 11, 11.9, (1.6, 0.8), "#9a9489")
+    E.append(o.entry(h, 291358449, "Dawny Zespół Szkół Technicznych, blok trzypiętrowy, ul. Tytoniowa 6", [23.0072961, 53.8546472],
+        dict(wall=render, trim=white, roof="#62676b", glass="#48535a", sheet="#5c5a57", plinth="#b4a999", base=render, frame=white, accent="#8d9ea3"), 0.3,
+        "a block 10 x 32 m, 11 m high, with a low part of 4.6 m along its northern side.",
+        "a plain three-storey block in greyish beige render with a flat roof joined to the northern end of the brick barracks, a small glazed entrance between them and a green banner with the school's name on the wall towards ul. Tytoniowa. "
+        "Seen: the western end and part of the long northern wall on a press photograph, and part of the northern wall from ul. Tytoniowa in September 2024. Estimates: the number of windows, the eastern end, the rear and most of the low part. Post-war, estimated from the looks only.",
+        [seen_from("ul. Tytoniowa, September 2024", "2024-09"),
+         {"name": "Dziennik Powiatowy, photograph with the article on the future of the school building", "url": "https://www.dziennikpowiatowy.pl/artykul/14309,jaka-bedzie-przyszlosc-budynku-szkoly", "license": "(c) publisher; consulted as reference", "date": "2025-01", "status": "Estimated"}]))
+    return E
+
+
 def entries(h):
-    return _tartaczna(h) + _chreptowicza(h) + _rajgrodzka(h)
+    return _tartaczna(h) + _chreptowicza(h) + _rajgrodzka(h) + _szkoly(h)

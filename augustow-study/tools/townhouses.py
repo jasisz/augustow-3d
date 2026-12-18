@@ -4116,6 +4116,88 @@ def _heating_chimneys(steel=(0, 0)):
 E += [_heating_chimneys((-21.2, -27.0))]
 
 
+def _sienkiewicza7():
+    """A timber house: clipped gables, a gabled dormer and a glazed porch on the axis."""
+    W, D = 12.2, 7.2
+    board, wood, light, tile, brick, stone = "#74402f", "#a8683c", "#8a4f36", "#56625c", "#c4a58c", "#7d766c"
+    timber = dict(pattern="timber")
+    tall = dict(sill_m=.95, height_m=1.85, width_m=1.15, surround=True)
+    st = [dict(side="front", at_m=t, **tall) for t in (1.5, 3.5, 8.7, 10.7)]
+    st += [dict(side="left", at_m=d, **w) for d, w in ((2.2, tall), (5.6, dict(tall, width_m=.85, height_m=1.5, sill_m=1.3)))]
+    st += [dict(side="left", at_m=3.5, sill_m=4.35, height_m=1.1, width_m=1.5, surround=True, wall_m=3)]
+    st += [dict(side="right", at_m=3.6, sill_m=4.4, height_m=1.1, width_m=1.2, wall_m=3)]
+    st += [dict(side="front", at_m=6.1, sill_m=4.15, height_m=1.25, width_m=1.35, surround=True, wall_m=5)]
+    st += [dict(side="front", at_m=t, from_m=-2, sill_m=1.05, height_m=1.2, width_m=.5) for t in (5.05, 5.75, 6.45, 7.15)]
+    st += [dict(side="front", at_m=t, from_m=-2, sill_m=2.42, height_m=.36, width_m=1.1) for t in (5.4, 6.8)]
+    st += [dict(side=s, at_m=-.65, sill_m=1.05, height_m=1.2, width_m=.7, from_m=f) for s, f in (("left", 4), ("right", 8.5))]
+    st += [dict(side="back", at_m=t, sill_m=1.0, height_m=1.4, width_m=1.1) for t in (3.8, 6.4, 10.2)]
+    paint = [dict(side="left", from_m=.05, to_m=D - .05, low_m=3.08, high_m=3.24, color=wood, offset_m=.06)]
+    paint += [dict(side="front", from_m=t - .03, to_m=t + .03, low_m=.25, high_m=2.4, color="#7a4526", start_m=-2) for t in (5.4, 6.1, 6.8)]
+    return dict(target="building-osm-way-245895966", recipe="estate_block", name="Dom drewniany z gankiem, ul. Sienkiewicza 7",
+                anchors={"front": [22.9845261, 53.8451546]}, params=dict(
+        front_at="front", outline_m=[[0, W, 0, D], [2.4, 7.8, D, 9.4], [4.6, 7.6, -1.3, 0]], base_m=.12, colors=dict(wall=board, roof=tile, trim=wood, frame=wood, glass="#3b4a50", plinth=stone, base=stone, sheet=tile, accent=wood),
+        bodies=[dict(rect_m=[0, W, 0, D], height_m=3.2, plinth_m=.5, **timber),
+                dict(rect_m=[4.8, 7.4, 0, 3.4], height_m=5.6, plinth_m=.5, **timber),
+                dict(rect_m=[2.4, 7.8, D, 9.4], height_m=3.2, plinth_m=.5, **timber),
+                dict(rect_m=[4.6, 7.6, -1.3, 0], height_m=2.95, plinth_m=.22, color=wood, pattern="timber_upright")],
+        roofs=[dict(rect_m=[0, W, 0, D], kind="half_hip", hip_from=.62, eave_m=3.2, ridge_m=7.9, overhang_m=.45, gable=light, **timber),
+               dict(rect_m=[4.8, 7.4, -.1, 3.6], kind="gable", ridge="perpendicular", eave_m=5.6, ridge_m=7.3, overhang_m=.3, gable=light, pattern="timber_upright"),
+               dict(rect_m=[2.4, 7.8, 3.6, 9.4], kind="gable", ridge="perpendicular", eave_m=3.2, ridge_m=6.6, overhang_m=.35, gable=light, **timber),
+               dict(rect_m=[4.6, 7.6, -1.3, .3], kind="hip", eave_m=2.95, ridge_m=3.5, overhang_m=.22)],
+        blocks=[dict(rect_m=[W, W + .07, .05, D - .05], from_m=-.3, to_m=3.2, color=brick, top=brick, pattern="brick"),
+                dict(rect_m=[8.1, 8.75, 3.9, 4.5], from_m=6.5, to_m=8.9, color="#cdb694", top="#8a7d6c", pattern="brick")],
+        stacks=st, paint=paint),
+        evidence="Seen in Street View of 2012, 2019 and 2024 (looked at, not copied): boards, clipped gables, dormer, porch, "
+                 "brick right end. Length and the rear wing from the GUGiK orthophotos of 2012-2020, which show about 1.6 m more than the mapped outline. "
+                 "Windows at the back and beside the left corner are estimated.",
+        sources=[dict(name="Google Street View 2012, 2019, 2024; GUGiK orthophotos and NMPT (visual reference)", url="https://mapy.geoportal.gov.pl/",
+                      license="Reference only", date="2026-12-18", status="Observed")])
+
+
+def _parsonage():
+    """The old Evangelical parsonage: a narrow house, its clipped gable and a balcony on scrolled brackets towards the street, a lower wing aside."""
+    W, D, R = 5.3, 13, 9.0
+    grey, pale, tin, white, iron, door = "#75716a", "#b7b2a6", "#7a3b34", "#eceae3", "#2c2b2b", "#4d2c31"
+    tall = dict(sill_m=4.55, height_m=1.95, width_m=1.2, surround=True)
+    low = dict(sill_m=1.35, height_m=1.85, width_m=1.2, surround=True)
+    st = [dict(side="front", at_m=2.65, sill_m=4.3, height_m=2.4, width_m=1.5, surround=True, lintel=True),
+          dict(side="front", at_m=2.65, kind="door", sill_m=.9, height_m=2.35, width_m=1.3, steps=4),
+          *(dict(side="front", at_m=t, sill_m=1.5, height_m=1.7, width_m=.5, surround=True) for t in (1.35, 3.95)),
+          dict(side="front", at_m=7.2, **dict(tall, width_m=1.1))]
+    st += [dict(side="left", at_m=d, **w) for d in (5.4, 9.8) for w in (tall, low)]
+    st += [dict(side="right", at_m=d, **w) for d in (10.4,) for w in (tall, low)] + [dict(side="right", at_m=5, **tall)]
+    st += [dict(side="back", at_m=2.65, **w) for w in (tall, low)]
+    blocks = [dict(rect_m=[.65, 4.65, -1.15, 0], from_m=3.98, to_m=4.2, color=pale, top=pale)]
+    for t in (.75, 4.25):                                        # the scrolled brackets, in steps
+        blocks += [dict(rect_m=[t, t + .3, -out, 0], from_m=a, to_m=b, color=pale, top=pale) for out, a, b in (
+            (1.0, 3.66, 3.98), (.78, 3.4, 3.66), (.46, 3.1, 3.4), (.3, 2.75, 3.1), (.42, 2.45, 2.75))]
+    for y in (4.28, 5.2):                                        # the wrought railing: two rails, uprights and a lozenge band
+        blocks += [dict(rect_m=r, from_m=y, to_m=y + .05, color=iron, top=iron) for r in ([.68, 4.62, -1.12, -1.07], [.68, .73, -1.12, 0], [4.57, 4.62, -1.12, 0])]
+    blocks += [dict(rect_m=[.68 + .197 * k, .705 + .197 * k, -1.11, -1.08], from_m=4.2, to_m=5.22, color=iron, top=iron) for k in range(21)]
+    blocks += [dict(rect_m=[x, x + .025, -1.1 + .22 * k, -1.075 + .22 * k], from_m=4.2, to_m=5.22, color=iron, top=iron) for x in (.69, 4.58) for k in range(5)]
+    blocks += [dict(rect_m=[.68 + .394 * k, .84 + .394 * k, -1.115, -1.075], from_m=4.6, to_m=4.8, color=iron, top=iron) for k in range(10)]
+    blocks += [dict(rect_m=[.9, 1.5, 3.2, 3.8], from_m=8, to_m=11, color="#8a5340", top="#6b665d", pattern="brick"),
+               dict(rect_m=[7.6, 8.1, 5.3, 5.8], from_m=8, to_m=10, color="#6d6a64", top="#55524d")]
+    return dict(target="building-osm-way-245946336", recipe="estate_block", name="Dawna plebania ewangelicka, ul. Kilińskiego 10",
+                anchors={"front": [22.9830941, 53.8448736]}, params=dict(
+        front_at="front", outline_m=[[0, W, 0, D], [W, R, 2.2, 7.8]], base_m=.1,
+        colors=dict(wall=grey, roof=tin, trim=white, frame=white, glass="#56626c", plinth="#65625c", base=grey, sheet=grey, accent=pale, door=door),
+        bodies=[dict(rect_m=[0, W, 0, D], height_m=7.4, plinth_m=.9), dict(rect_m=[W, R, 2.2, 7.8], height_m=6.8, plinth_m=.9)],
+        roofs=[dict(rect_m=[0, W, 0, D], kind="half_hip", hip_from=.5, ridge="perpendicular", eave_m=7.4, ridge_m=10.6, overhang_m=.6, verge_m=[1.0, .5], gable=grey),
+               dict(rect_m=[2.6, R, 2.2, 7.8], kind="half_hip", hip_from=.55, eave_m=6.8, ridge_m=9.4, overhang_m=.5, gable=grey)],
+        blocks=blocks, stacks=st,
+        paint=[dict(side="front", from_m=.02, to_m=W - .02, low_m=3.96, high_m=4.06, color="#8b877f", offset_m=.05)]),
+        evidence="Local knowledge, told to this project: it was the parsonage of the Evangelical church that stood next door; no written source found yet. "
+                 "Street front from Street View of September 2024 (looked at, not copied): grey plaster, clipped gable under a deep hood, a wrought balcony on "
+                 "scrolled brackets, the lower wing. Depth and roofs from the GUGiK orthophotos of 2012-2019 and the surface model (top about 10.5 m). "
+                 "The outline follows the photographs, not the map; the right and rear walls are estimated.",
+        sources=[dict(name="Google Street View 2024; GUGiK orthophotos and NMPT (visual reference)", url="https://mapy.geoportal.gov.pl/",
+                      license="Reference only", date="2026-12-18", status="Observed")])
+
+
+E += [_sienkiewicza7(), _parsonage()]
+
+
 # Entries written street by street in tools/today.py.
 import importlib.util
 _spec = importlib.util.spec_from_file_location("today", "tools/today.py")

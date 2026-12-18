@@ -217,6 +217,29 @@ def butchers_prayer_house():
         "today's tax office.")
 
 
+def evangelical_church():
+    """Only words survive: timber, columns, a tiled and later a sheet roof. It stands pale, as a plain hall of its time."""
+    W, L, out = 11, 19, 2.6
+    wall, tin = "#b99b6c", "#8d9290"
+    st = S("left", "window", 5.5, 9, 12.5, 16, sill_m=2.0, height_m=2.6, width_m=1.2, arched=True)
+    st += S("right", "window", 5.5, 9, 12.5, 16, sill_m=2.0, height_m=2.6, width_m=1.2, arched=True)
+    st += [dict(side="front", kind="door", at_m=W / 2, width_m=1.8, height_m=2.9, sill_m=.3, steps=2)]
+    columns = [dict(rect_m=[t - .22, t + .22, .15, .59], from_m=-.3, to_m=5.2, color="#e9e2d0", top="#e9e2d0") for t in (1.4, 4.2, W - 4.2, W - 1.4)]
+    hall = faded(dict(
+        colors=colors(wall, tin, "#efe8d6"), bodies=[dict(rect_m=[0, W, out, L], height_m=5.2, pattern="timber")],
+        roofs=[dict(rect_m=[0, W, 0, L], kind="gable", ridge="perpendicular", eave_m=5.2, ridge_m=8.9, overhang_m=.35, gable=wall, pattern="timber")],
+        blocks=columns + [dict(rect_m=[0, W, 0, .6], from_m=4.8, to_m=5.2, color="#e9e2d0", top="#e9e2d0")], stacks=st))
+    # The stone of 1915 is known from a photograph, so it keeps its colours; its exact spot in the churchyard is not known.
+    field, stone = "#8f8a7f", "#b9b4a8"
+    hall["blocks"] = hall["blocks"] + [
+        dict(rect_m=[-6.6, -3.4, 8.2, 9.4], from_m=-.4, to_m=1.1, color=field, top=stone),
+        dict(rect_m=[-5.55, -4.45, 8.6, 9.0], from_m=1.1, to_m=2.2, color=stone, top=stone),
+        dict(rect_m=[-5.4, -4.6, 8.62, 8.98], from_m=2.2, to_m=2.5, color=stone, top=stone)]
+    return ghost(12, "Kościół ewangelicki (1841 – II wojna światowa), wygląd nieznany", (22.983762, 53.845068), (.574, .819), W, L, hall,
+        "Known from Wikipedia after Szlaszynski and Makowski (2007): timber, designed by Hipolit Kossuth in 1834, finished in 1841, tiled and from 1890-1892 "
+        "under a sheet roof, its columns repaired in 1851. No picture found: the hall, the portico and the side it faced are assumed, hence the pale colours. Beside it the memorial stone of the German war graves, after a photograph of July 1915 on fotopolska.eu (object b319981, looked at, not copied); a comment there places it in the churchyard. Its exact spot is estimated.")
+
+
 def sawmill():
     """The sawmill in Lipowiec, measured on the GUGiK orthophotos of 2012-2020; walls and windows from press photographs."""
     place = lambda x, y: (23.0372 + x / KX, 53.8549 + y / KY)  # noqa: E731
@@ -312,7 +335,7 @@ def main():
             [walk(v) for v in o]
 
     walk(json.loads((HERE / "heritage/list.json").read_text()))
-    old, missing = {"244913031", "440042787", "440042781"}, []          # Tartaczna 24 and 26; the lodge of the market church, seen on an old postcard from the basilica tower
+    old, missing = {"244913031", "440042787", "440042781", "245946336"}, []          # Tartaczna 24 and 26, the Evangelical parsonage; the lodge of the market church, seen on an old postcard from the basilica tower
     for item in listed:
         years = [int(y) for y in re.findall(r"1[5-9]\d\d", item["built"] or "")]
         early = min(years) < 1940 if years else bool(re.search(r"XVI|XIX|poł|l\. [123]0|pocz", item["built"] or ""))
@@ -342,7 +365,7 @@ def main():
     root[:] = [e for e in root if not (e.tag == "node" and tags(e).get("historic") in ("monument", "memorial"))]
     ways = [w for w in ways if w[1].get("building") not in ("roof", "carport")]
     tree = STRtree([w[2] for w in ways])
-    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), *sawmill()]
+    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), *sawmill()]
     gone = set()
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)

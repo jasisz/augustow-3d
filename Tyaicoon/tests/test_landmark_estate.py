@@ -42,6 +42,17 @@ class EstateBlockTest(unittest.TestCase):
         shafts = [p for p in model.parts if p.get("color") == "#aa5533"]
         self.assertEqual(len(shafts), 3)
 
+    def test_a_measured_outline_replaces_the_mapped_one(self):
+        model = build(outline_m=[[0, 34, 3, 12]], stacks=[dict(side="front", at_m=32, sill_m=1)])
+        self.assertEqual(len(glass_depths(model)) > 0, True)
+
+    def test_a_verge_can_reach_out_at_one_end(self):
+        reach = lambda **more: [v[0] for p in build(roofs=[dict(  # noqa: E731
+            rect_m=[0, 15, 3, 12], kind="gable", eave_m=14, ridge_m=17, color="#abcdef", **more)]).parts
+            if p.get("color") == "#abcdef" for v in p["vertices"]]
+        plain, deep = reach(), reach(verge_m=[1.25, 0.25])
+        self.assertAlmostEqual((max(deep) - min(deep)) - (max(plain) - min(plain)), 1, places=3)
+
     def test_a_stack_beside_the_building_is_an_error(self):
         with self.assertRaises(ValueError):
             build(stacks=[dict(side="front", at_m=40)])

@@ -53,7 +53,9 @@ Ustalenia:
 - Cerkiew nad Nettą: w miejscu dzisiejszego skateparku (właściciel projektu); kierunek dzwonnicy niepewny.
 - Synagoga: róg dawnej Stodolnej i Wilczej (dziś Polna); ratusz: luka w płd.-zach. pierzei rynku (punkt z Wikipedii).
 - Wymiary i kolory wszystkich pięciu są szacunkiem.
-Do zrobienia: kościół ewangelicki (róg Kilińskiego i Sienkiewicza), dawna cerkiew garnizonowa, więcej dat domów, więcej dawnych nazw ulic
+Kościół ewangelicki stoi na biało (znany tylko z opisu: drewniany, kolumny, H. Kossuth 1834, ukończony 1841), obok w kolorze dawna plebania, Kilińskiego 10 (wiedza lokalna, źródła pisanego brak).
+Cmentarz przy kościele: zdjęcie z lipca 1915 (fotopolska.eu, obiekt b319981, Kilińskiego 12 / Sienkiewicza 5): głaz pamiątkowy na murku z kamieni polnych, za nim długi, niski budynek z poziomych desek pod dachem z gontu lub dachówki. Komentarz pod zdjęciem umieszcza pomnik przy kościele. Nie wiadomo, czy budynek w tle to kościół: według Wikipedii kościół miał od 1890–1892 dach z blachy. Szukamy pocztówki, na której widać i cmentarz, i kościół.
+Do zrobienia: dawna cerkiew garnizonowa, więcej dat domów, więcej dawnych nazw ulic
 (są trzy: Wilcza, Szewska, Ruska), płynne przenikanie zamiast przeładowania.
 
 ## Tartak na Lipowcu (w widoku „Dawniej" od 18.12.2026, `sawmill()` w tools/dawny.py)

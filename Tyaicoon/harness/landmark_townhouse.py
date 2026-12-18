@@ -34,7 +34,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                            "oculus": {"level_m", "radius_m"}?}],
                "parapets": [{"t0_m", "t1_m", "height_m", "color"?, "urns"?: true}]},
      "roof": {"color"?, "overhang_m"?: 0.35,
-              "parts": [{"rect_m"?: [t0, t1, d0, d1], "kind": "gable" | "hip" | "half_hip" | "barrel" | "flat",
+              "parts": [{"rect_m"?: [t0, t1, d0, d1], "kind": "gable" | "hip" | "half_hip" | "barrel" | "flat", "verge_m"?: 0.25 | [first end, second end] (how far the roof runs past its gables),
                          "ridge"?: "parallel" | "perpendicular", "eave_m"?, "ridge_m", "hip_from"?: 0.55,
                          "gable_windows": {"count", "width_m", "height_m", "sill_m", "arched"?}?}],
               "dormers": [{"t_m", "width_m", "height_m", "up"?: 0.12, "side"?: "front" | "back", "part"?: 0,
@@ -474,7 +474,7 @@ def _roof_part(st, part, index):
     half, centre = (a1 - a0) / 2, (a0 + a1) / 2
     slope = (ridge - eave) / half
     over = float(part.get("overhang_m", roof.get("overhang_m", 0.35)))
-    verge = 0.25
+    near, far = part.get("verge_m", (0.25, 0.25)) if not isinstance(part.get("verge_m"), (int, float)) else [part["verge_m"]] * 2
     edge, low = half + over, eave - over * slope
 
     def at(along, across, y):
@@ -485,8 +485,8 @@ def _roof_part(st, part, index):
     ends = (("left", "right") if parallel else ("front", "back"))
     if kind == "gable":
         for sign in (-1, 1):
-            face(color, [at(l0 - verge, sign * edge, low), at(l1 + verge, sign * edge, low), at(l1 + verge, 0, ridge),
-                         at(l0 - verge, 0, ridge)])
+            face(color, [at(l0 - near, sign * edge, low), at(l1 + far, sign * edge, low), at(l1 + far, 0, ridge),
+                         at(l0 - near, 0, ridge)])
         for along in (l0, l1):
             face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, 0, ridge)], pattern=st.pattern)
     elif kind == "hip":
@@ -501,9 +501,9 @@ def _roof_part(st, part, index):
         level, narrow = eave + share * (ridge - eave), half * (1 - share)
         inset = narrow * 0.9
         for sign in (-1, 1):
-            face(color, [at(l0 - verge, sign * edge, low), at(l1 + verge, sign * edge, low), at(l1 + verge, sign * narrow, level),
-                         at(l1 - inset, 0, ridge), at(l0 + inset, 0, ridge), at(l0 - verge, sign * narrow, level)])
-        for along, tip, out in ((l0, l0 + inset, l0 - verge), (l1, l1 - inset, l1 + verge)):
+            face(color, [at(l0 - near, sign * edge, low), at(l1 + far, sign * edge, low), at(l1 + far, sign * narrow, level),
+                         at(l1 - inset, 0, ridge), at(l0 + inset, 0, ridge), at(l0 - near, sign * narrow, level)])
+        for along, tip, out in ((l0, l0 + inset, l0 - near), (l1, l1 - inset, l1 + far)):
             face(color, [at(out, -narrow, level), at(out, narrow, level), at(tip, 0, ridge)])
             face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, narrow, level),
                             at(along, -narrow, level)], pattern=st.pattern)
@@ -516,7 +516,7 @@ def _roof_part(st, part, index):
         tail = (over * cos(turn), -over * sin(turn))
         sheet = [(arc[0][0] - tail[0], arc[0][1] + tail[1]), *arc, (arc[-1][0] + tail[0], arc[-1][1] + tail[1])]
         for (u0, y0), (u1, y1) in zip(sheet, sheet[1:]):
-            face(color, [at(l0 - verge, u0, y0), at(l1 + verge, u0, y0), at(l1 + verge, u1, y1), at(l0 - verge, u1, y1)])
+            face(color, [at(l0 - near, u0, y0), at(l1 + far, u0, y0), at(l1 + far, u1, y1), at(l0 - near, u1, y1)])
         for along in (l0, l1):
             for (u0, y0), (u1, y1) in zip(arc, arc[1:]):
                 points = [at(along, u0, eave), at(along, u1, eave), at(along, u1, y1), at(along, u0, y0)]

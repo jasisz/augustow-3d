@@ -8,6 +8,8 @@ along the front, d metres into the plot; `frame_turn_deg` squares the frame with
 params = {
   "front_at": anchor, "frame_turn_deg"?: 0,
   "colors": {"wall", "roof", "trim"?, "glass"?, "recess"?, "accent"?, "sheet"?, "rail"?, "plinth"?, "base"?, "door"?},
+  "outline_m"?: [[t0, t1, d0, d1], ...],          # measured walls that replace the mapped outline where the map is wrong; the
+                                                  # frame still starts at the mapped front left corner
   "base_m": 4.1,                                  # height of the whole outline outside the bodies (shops, porches)
   "canopy"?: [[side, from, to], ...],             # sloping sheet along the top of the base
   "bodies": [{"rect_m": [t0, t1, d0, d1], "height_m", "mansard_m"?: 3.2, "mansard_in_m"?: 1.5, "mansard_shift_m"?: 0,
@@ -74,6 +76,11 @@ class _Estate(_Street):
         self.recess, self.accent = colors.get("recess", "#63666b"), colors.get("accent", "#d8803a")
         self.sheet, self.base = colors.get("sheet", "#4d5964"), colors.get("base", self.wall)
         self.base_m = float(_require(params, "base_m", where))
+        self.before = (-1.0, -1.0)
+        if rects := params.get("outline_m"):
+            self.polygon = unary_union([self.rect(r) for r in rects], grid_size=0.001)
+            self.before = min(r[0] for r in rects) - 1, min(r[2] for r in rects) - 1
+            self.width, self.depth = max(r[1] for r in rects), max(r[3] for r in rects)
         base, low = self.polygon, []
         for cut in params.get("base_cuts") or []:
             low.append((base.intersection(self.rect(cut["rect_m"])), float(cut["height_m"])))
@@ -112,8 +119,8 @@ class _Estate(_Street):
     def hit(self, side, at, level, start=None):
         """Frame coordinate where the wall of `side` stands at `at` and this level, or None."""
         far = 2 * (self.width + self.depth)
-        begin = start if start is not None else (-1.0 if side in ("front", "left") else
-                                                 self.depth + 1 if side == "back" else self.width + 1)
+        begin = start if start is not None else (self.before[1] if side == "front" else
+                                                 self.before[0] if side == "left" else self.depth + 1 if side == "back" else self.width + 1)
         end = begin + far if side in ("front", "left") else begin - far
         along = side in ("front", "back")
         point = (lambda v: self.xz(at, v)) if along else (lambda v: self.xz(v, at))
