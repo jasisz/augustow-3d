@@ -123,6 +123,10 @@ def build_osm_footprints(context, surface=None, *, project=None, lidar_source=No
         target = f"building-osm-{kind}-{key}"
         if target in overrides:
             record = overrides.pop(target)
+            if record.get("absent"):  # still mapped, but seen or measured to be gone; "evidence" says how
+                if not record.get("evidence"):
+                    raise ValueError(f"{target}: an absent building needs its evidence")
+                continue
             props["name"] = record.get("name", props["name"])
             if "height_m" in record:
                 props.update(

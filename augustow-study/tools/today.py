@@ -50,15 +50,21 @@ class _House:
         if pattern:
             self.j.blocks[-1]["pattern"] = pattern
 
-    def shed(self, t0, t1, face, y, pitch, eave, slope, line, wall, color, back=False):
+    def shed(self, t0, t1, face, y, pitch, eave, slope, line, wall, color, back=False, ridge=None, cheeks=False):
         """A wide dormer under one slope: its roof rises from height y at d=face until it meets the main roof, whose
         eave plane starts at height `eave` on d=line. The far half of the gable part stays buried in the main roof."""
         sign = -1 if back else 1
         near = sign * (face - line)
         meet = (y - pitch * near - eave) / (slope - pitch)
+        if ridge:    # keep the buried half from coming out through the opposite slope
+            meet = min(meet, (near + (2 * ridge - eave - y) / slope) / 2)
         top, middle = y + pitch * (meet - near), line + sign * meet
         self.roof("gable", "parallel", (t0, t1, *sorted((face, 2 * middle - face))), y, top, color=color, overhang_m=0.35)
-        self.block(t0, t1, *sorted((face, middle)), eave + slope * near - 0.5, y, wall, color)
+        self.block(t0, t1, *sorted((face, line + sign * max(meet, (y - eave) / slope))), eave + slope * near - 0.5, y, wall, color)
+        for k in range(8) if cheeks else ():     # board the ends in the dormer's own colour, the gable part uses the house gable's
+            a, b = near + (meet - near) * k / 8, near + (meet - near) * (k + 1) / 8
+            for t in (t0 - 0.02, t1 + 0.02):
+                self.block(t - 0.03, t + 0.03, *sorted((line + sign * a, line + sign * b)), y - 0.05, y + pitch * (a - near) + 0.06, wall)
 
     def lean(self, side, wall, out, a, b, high, low, color=None, over=0.25):
         """A lean-to roof falling from height `high` on the wall line to `low` at `out`; its other half lies inside the house."""
@@ -87,8 +93,15 @@ class _House:
         self.stacks.append(dict(t_m=t, d_m=d, top_m=top, size_m=list(size), **({"color": color} if color else {})))
 
     def params(self, eave, colors, over=0.45, **more):
+        # The walls stop 0.2 m below the roof's eave plane, so that the wall trim cannot come through the roof;
+        # under a gable that strip is filled up again.
+        eave = round(eave - 0.2, 2)
+        for part in self.parts:
+            if part["kind"] == "gable" and "overhang_m" not in part and part["eave_m"] > eave:
+                t0, t1, d0, d1 = part["rect_m"]
+                self.block(t0, t1, d0, d1, eave - 0.05, part["eave_m"], colors["wall"], colors["roof"])
         return dict(dict(eave_m=eave, plinth_m=0.4, colors=dict(dict(glass=self.glass, frame=self.frame, trim=colors["wall"]), **colors),
-                         cornice=dict(height_m=0.12), storeys=[], front=dict(bays_t_m=[]), annexes=self.annexes,
+                         cornice=dict(height_m=0.1), storeys=[], front=dict(bays_t_m=[]), annexes=self.annexes,
                          roof=dict(overhang_m=over, parts=self.parts), blocks=self.j.blocks, chimneys=self.stacks), **more)
 
 
@@ -104,7 +117,7 @@ def _tartaczna(h):
     # --- 12
     o, E0, S = _House(h), 3.69, 3.68 / 2.9
     o.roof("hip", "perpendicular", (0, 5.8, 0, 10), E0, 7.37)
-    o.annexes += [dict(rect_m=[5.8, 9, 3.6, 7.7], height_m=2.75, color="#8f6a32", top="#5d4a3a"),
+    o.annexes += [dict(rect_m=[5.8, 9, 3.2, 8.1], height_m=2.75, color="#8f6a32", top="#5d4a3a"),
                   dict(rect_m=[2, 6, 10, 12.4], height_m=2.95, color="#3a2b25", top="#57534f")]
     o.lean("right", 5.8, 8.7, 3.6, 7.7, 3.75, 2.8, "#5d4a3a")
     for k in range(3):                                         # the glazed band of the veranda
@@ -128,7 +141,7 @@ def _tartaczna(h):
     # --- 13
     o, E0, S = _House(h), 3.82, 3.68 / 2.95
     o.roof("hip", "perpendicular", (0, 5.9, 0, 9.9), E0, 7.5)
-    o.annexes += [dict(rect_m=[5.9, 9, 3.4, 7.7], height_m=2.85, color="#3b312c", top="#2f5a3c"),
+    o.annexes += [dict(rect_m=[5.9, 9, 3.0, 8.1], height_m=2.85, color="#3b312c", top="#2f5a3c"),
                   dict(rect_m=[2, 6, 9.9, 12.4], height_m=3.0, color="#3b312c", top="#2f5a3c")]
     o.lean("right", 5.9, 8.1, 3.4, 7.7, 3.85, 2.95)
     o.window("front", 0, 0.9, 2.2, 1.35, 2.5, 2, frame="#e9ebe4")
@@ -172,7 +185,7 @@ def _tartaczna(h):
     o, E0, S = _House(h), 3.6, 3.64 / 2.9
     amber, brown = "#a3752a", "#5b3a22"
     o.roof("gable", "perpendicular", (0, 5.8, 0, 10), E0, 7.24)
-    o.annexes += [dict(rect_m=[5.8, 9, 3.3, 7.8], height_m=2.7, color="#6e3327", top="#4d3b35")]
+    o.annexes += [dict(rect_m=[5.8, 9, 2.9, 8.2], height_m=2.7, color="#6e3327", top="#4d3b35")]
     o.lean("right", 5.8, 8.4, 3.3, 7.8, 3.6, 2.8)
     o.boards("front", 0, 0, 5.8, 0.35, 1.0, amber, "timber_upright")
     for low in (1.0, 2.5, 3.45):
@@ -196,7 +209,7 @@ def _tartaczna(h):
     o, E0 = _House(h, frame="#4a322b"), 3.52
     siding, maroon = "#dddcd5", "#6d302e"
     o.roof("gable", "perpendicular", (0, 6.1, 0, 10.2), E0, 7.38)
-    o.annexes += [dict(rect_m=[6.1, 9, 5.4, 10.4], height_m=2.7, color=siding, top=maroon)]
+    o.annexes += [dict(rect_m=[6.1, 9, 5.0, 10.6], height_m=2.7, color=siding, top=maroon)]
     o.lean("right", 6.1, 8.65, 5.4, 10.2, 3.5, 2.7)
     o.boards("front", 0, 0, 6.1, 0, 0.85, "#6b4038", out=0.05)
     o.window("front", 0, 0.75, 2.15, 1.25, 2.4, 2)
@@ -223,8 +236,9 @@ def _tartaczna(h):
     o, E0 = _House(h), 3.53
     mint = "#a5d8bf"
     o.roof("gable", "perpendicular", (0, 6.1, 0, 10.2), E0, 7.36)
-    o.block(6.0, 9.1, 4.8, 10.2, 3.4, 6.6, mint, "#84403f")
-    o.lean("right", 5.2, 9.1, 4.8, 10.2, 7.25, 6.6, over=0.3)
+    o.annexes += [dict(rect_m=[6.1, 10, 4.4, 10.6], height_m=3.4, color=mint, top=mint)]
+    o.block(3.6, 9.1, 4.8, 10.2, 3.4, 6.65, mint, "#84403f")
+    o.block(3.7, 9.4, 4.55, 10.4, 6.62, 6.78, "#6d3433", "#84403f")
     o.boards("front", 0, 0, 6.1, 1.02, 1.1, "#86bda2", out=0.07)
     o.boards("front", 0, 0, 6.1, 3.3, 3.42, "#86bda2", out=0.1)
     o.window("front", 0, 0.7, 2.2, 1.3, 2.4, 2)
@@ -236,7 +250,7 @@ def _tartaczna(h):
     o.door("front", 4.8, 7.9, 1.0, 0.6, 2.7, "#7a4a2b", 4)
     o.window("left", 0, 2.4, 3.6, 1.3, 2.4, 2)
     o.window("left", 0, 6.4, 7.6, 1.3, 2.4, 2)
-    o.chimney(6.6, 7.0, 7.9, color="#9c4b37")
+    o.chimney(6.2, 7.4, 7.7, color="#9c4b37")
     add(440039864, "Dom, ul. Tartaczna 9", [23.0290285, 53.8533918], o.params(E0, dict(wall=mint, roof="#84403f", plinth="#8fc4aa", gable=mint),
         plinth_m=0.5, blank=["back"]),
         "6.1 x 10.2 m, eaves 3.5 m, a gable to the street with the ridge at 7.4 m; the rear side wing is two storeys high with a top of about 6.6 to 7.2 m.",
@@ -248,7 +262,7 @@ def _tartaczna(h):
     o.roof("gable", "perpendicular", (5.9, 11.9, 0, 10.2), E0, 7.6)
     o.roof("gable", "parallel", (0, 8.9, 3.6, 10.8), 3.5, 7.4)
     o.annexes += [dict(rect_m=[-1, 5.9, 1.2, 4.0], height_m=0.35, color="#8d8a83", top="#8d8a83"),
-                  dict(rect_m=[11.9, 14, 4, 10.4], height_m=2.6, color=oxide, top="#a9abac"),
+                  dict(rect_m=[11.9, 14, 3.6, 10.8], height_m=2.6, color=oxide, top="#a9abac"),
                   dict(rect_m=[-1, 6.5, 10.8, 13.4], height_m=3.4, color=oxide, top="#a9abac")]
     o.lean("right", 11.9, 13.85, 4, 10.3, 3.75, 2.7)
     o.lean("front", 4.0, 1.6, 0, 5.9, 3.55, 3.0, color="#4e4a48", over=0.3)
@@ -291,16 +305,16 @@ def _tartaczna(h):
         o.block(t - 0.09, t + 0.09, 0.1, 0.28, 0.3, 3.5, bark)
     for a, b in ((7.9, 9.5), (9.5, 11.4)):
         o.block(a, b, 0.14, 0.2, 0.35, 1.1, bark)
-    o.door("front", 1.7, 8.8, 0.95, 0.35, 2.4, "#2d2320")
-    o.door("front", 1.7, 10.4, 0.95, 0.35, 2.4, "#2d2320")
+    o.door("front", 1.7, 8.8, 0.95, 0.35, 2.4, "#2d2320", frame="#5a4030")
+    o.door("front", 1.7, 10.4, 0.95, 0.35, 2.4, "#2d2320", frame="#5a4030")
     for a, b in ((1.3, 3.3), (15.6, 17.75)):
         o.window("front", 1.7, a, b, 1.1, 2.6, 2)
     for a, b in ((0, 4.4), (14.6, 19.1)):
         o.boards("front", 1.7, a, b, 0.3, 1.0, bark, "timber_upright")
     for a, b, wa, wb in ((5.0, 8.3, 6.0, 7.8), (10.9, 14.2, 11.4, 13.2)):
-        o.shed(a, b, 1.75, 6.0, 0.48, E0, S, 1.7, "#4a3129", cement)
+        o.shed(a, b, 1.75, 6.0, 0.48, E0, S, 1.7, "#4a3129", cement, ridge=9.17)
         o.window("front", 1.75, wa, wb, 4.5, 5.65, 2 if wa > 9 else 3)
-    o.shed(6.3, 12.9, 9.5, 6.5, 0.45, E0, S, 9.8, "#4a3129", cement, back=True)
+    o.shed(6.3, 12.9, 9.5, 6.5, 0.45, E0, S, 9.8, "#4a3129", cement, back=True, ridge=9.17)
     for a in (7.0, 9.0, 11.2):
         o.window("back", 9.5, a, a + 1.1, 5.1, 6.2, 2)
     for side, line in (("left", 0), ("right", 19.1)):
@@ -326,11 +340,11 @@ def _tartaczna(h):
     veranda(o, 4.5, 8.1, coal, 4)
     o.block(9.2, 9.4, 0.1, 1.7, 0.4, 3.4, coal)
     o.block(8.1, 9.3, 0.14, 0.2, 0.45, 1.15, coal)
-    o.door("front", 1.7, 8.7, 0.9, 0.45, 2.5, "#4a342b")
+    o.door("front", 1.7, 8.7, 0.9, 0.45, 2.5, "#4a342b", frame="#5a4030")
     o.window("front", 1.7, 1.4, 3.2, 1.2, 2.8, 3)
-    o.shed(5.0, 8.3, 1.75, 5.9, 0.48, E0, S, 1.7, "#6d3a2c", tiles)
+    o.shed(5.0, 8.3, 1.75, 5.9, 0.48, E0, S, 1.7, "#6d3a2c", tiles, ridge=9.0)
     o.window("front", 1.75, 5.6, 7.4, 4.45, 5.55, 3)
-    o.shed(5.9, 9.2, 9.5, 6.2, 0.42, E0, S, 9.7, "#6d3a2c", tiles, back=True)
+    o.shed(5.9, 9.2, 9.5, 6.2, 0.42, E0, S, 9.7, "#6d3a2c", tiles, back=True, ridge=9.0)
     o.window("back", 9.5, 6.9, 8.2, 4.9, 5.9, 2)
     o.skylight("front", 1.7, 3.1, 1.5, 2.4, E0, S, "#a9bcc6")
     o.skylight("left", 0, 5.2, 1.6, 2.4, E0, S, "#a9bcc6")
@@ -352,12 +366,12 @@ def _tartaczna(h):
     o.annexes += [dict(rect_m=[-1, 5.3, -0.5, 1.7], height_m=0.45, color="#86503f", top="#7d786f")]
     o.block(0.1, 1.2, 0.14, 0.2, 0.45, 1.15, coal)
     veranda(o, 1.2, 5.2, coal, 4)
-    o.door("front", 1.7, 0.7, 0.9, 0.45, 2.5, "#4a342b")
+    o.door("front", 1.7, 0.7, 0.9, 0.45, 2.5, "#4a342b", frame="#5a4030")
     o.window("right", 5.2, 0.5, 1.4, 1.3, 2.7, 2, frame="#6b3a2c")
     o.window("front", 1.7, 6.7, 8.1, 1.25, 2.85, 2)
-    o.shed(1.3, 4.8, 1.75, 6.0, 0.48, E0, S, 1.7, "#6d3a2c", tiles)
+    o.shed(1.3, 4.8, 1.75, 6.0, 0.48, E0, S, 1.7, "#6d3a2c", tiles, ridge=9.0)
     o.window("front", 1.75, 2.0, 3.9, 4.6, 5.7, 3)
-    o.shed(0.2, 3.9, 9.5, 6.2, 0.42, E0, S, 9.7, "#6d3a2c", tiles, back=True)
+    o.shed(0.2, 3.9, 9.5, 6.2, 0.42, E0, S, 9.7, "#6d3a2c", tiles, back=True, ridge=9.0)
     o.window("back", 9.5, 1.2, 2.5, 4.9, 5.9, 2)
     o.skylight("right", 9.8, 5.0, 1.7, 2.5, E0, S, "#a9bcc6")
     for a in (3.4, 6.8):
@@ -377,7 +391,7 @@ def _tartaczna(h):
     o, E0, S = _House(h), 4.1, 4.45 / 4.75
     orange, sheet = "#97592f", "#50423d"
     o.roof("gable", "parallel", (0, 6.65, 0, 9.5), E0, 8.55)
-    o.shed(0.7, 6.65, 0.55, 6.3, 0.45, E0, S, 0, orange, sheet)
+    o.shed(0.7, 6.65, 0.55, 6.3, 0.45, E0, S, 0, orange, sheet, ridge=8.55, cheeks=True)
     o.block(0.1, 6.65, 5.2, 9.45, 4.0, 7.75, "#9d9c9a", sheet)
     o.roof("gable", "parallel", (0.1, 6.65, 5.0, 9.45), 7.75, 8.2, color=sheet, overhang_m=0.3)
     for a in (1.6, 4.55):
@@ -397,12 +411,12 @@ def _tartaczna(h):
     o, E0, S = _House(h), 4.1, 4.45 / 4.75
     pink, rust = "#c8a3a0", "#6f544a"
     o.roof("gable", "parallel", (0.2, 7.3, 0, 9.5), E0, 8.55)
-    o.shed(0.6, 3.75, 0.6, 5.95, 0.45, E0, S, 0, "#7d4a33", rust)
+    o.shed(0.6, 3.75, 0.6, 5.95, 0.45, E0, S, 0, "#7d4a33", rust, ridge=8.55, cheeks=True)
     o.window("front", 0.6, 0.85, 3.15, 4.55, 5.6, 3)
-    o.shed(0.2, 4.7, 9.4, 7.2, 0.2, E0, S, 9.5, pink, rust, back=True)
+    o.shed(0.2, 4.7, 9.4, 7.2, 0.2, E0, S, 9.5, pink, rust, back=True, ridge=8.55)
     for a in (0.8, 4.2):
         o.window("front", 0, a, a + 1.4, 1.15, 2.6, 2)
-    o.annexes += [dict(rect_m=[7.3, 9, 3, 6.6], height_m=0.6, color="#8d8a83", top="#8d8a83")]
+    o.annexes += [dict(rect_m=[7.3, 9, 2.7, 6.9], height_m=0.6, color="#8d8a83", top="#8d8a83")]
     o.lean("right", 7.3, 8.8, 3.2, 6.4, 3.85, 3.1, over=0.1)   # the canopy over the side door, on two braces
     for d in (3.4, 6.2):
         for k in range(8):
@@ -424,8 +438,8 @@ def _tartaczna(h):
     o, E0, S = _House(h), 3.95, 4.4 / 5
     board, umber = "#5a392b", "#55463e"
     o.roof("gable", "parallel", (1.5, 8.05, 0, 10), E0, 8.35)
-    o.shed(2.9, 8.05, 0.4, 6.05, 0.45, E0, S, 0, board, umber)
-    o.shed(2.7, 8.05, 9.9, 6.3, 0.38, E0, S, 10, board, umber, back=True)
+    o.shed(2.9, 8.05, 0.4, 6.05, 0.45, E0, S, 0, board, umber, ridge=8.35, cheeks=True)
+    o.shed(2.7, 8.05, 9.9, 6.3, 0.38, E0, S, 10, board, umber, back=True, ridge=8.35, cheeks=True)
     for a in (3.0, 5.95):
         o.window("front", 0, a, a + 1.4, 1.25, 2.65, 2)
     for a in (3.35, 5.85):
@@ -433,10 +447,10 @@ def _tartaczna(h):
     for a in (2.6, 5.6):
         o.window("back", 10, a, a + 1.3, 1.25, 2.6, 2)
         o.window("back", 9.9, a + 0.4, a + 1.6, 4.8, 5.9, 2)
-    o.annexes += [dict(rect_m=[-1, 1.5, 3.1, 6.9], height_m=2.6, color="#e2dcae", top=umber)]
+    o.annexes += [dict(rect_m=[-1, 1.5, 2.8, 7.2], height_m=2.6, color="#e2dcae", top=umber)]
     o.lean("left", 1.5, 0, 3.2, 6.8, 3.9, 2.8)
     o.door("front", 3.2, 0.8, 0.85, 0.3, 2.3, "#5a3d2c", 1)
-    o.window("left", 1.5, 1.4, 2.6, 4.9, 6.1, 2)
+    o.window("left", 1.5, 4.2, 5.4, 4.9, 6.1, 2)
     o.window("left", 1.5, 7.6, 8.8, 1.25, 2.6, 2)
     o.chimney(5.0, 4.7, 9.3, (0.5, 0.5), "#93483a")
     o.chimney(8.0, 4.7, 9.5, (0.9, 0.6), "#93483a")
@@ -447,8 +461,8 @@ def _tartaczna(h):
     o, E0, S = _House(h, frame="#5d3a2a"), 3.95, 4.5 / 5
     grey = "#b5b2ad"
     o.roof("gable", "parallel", (0.2, 7.5, 0, 10), E0, 8.45)
-    o.shed(0.45, 7.2, 0.4, 6.25, 0.42, E0, S, 0, board, umber)
-    o.shed(0.8, 7.2, 9.9, 6.45, 0.4, E0, S, 10, board, umber, back=True)
+    o.shed(0.45, 7.2, 0.4, 6.25, 0.42, E0, S, 0, board, umber, ridge=8.45, cheeks=True)
+    o.shed(0.8, 7.2, 9.9, 6.45, 0.4, E0, S, 10, board, umber, back=True, ridge=8.45, cheeks=True)
     for a in (1.0, 4.15):
         o.window("front", 0, a, a + 1.4, 1.2, 2.65, 2)
         o.window("front", 0.4, a + 0.35, a + 1.55, 4.4, 5.9, 2)
@@ -468,7 +482,7 @@ def _tartaczna(h):
     o.window("right", 10.7, 3.0, 4.3, 1.2, 2.6, 2)
     o.chimney(0.35, 4.8, 9.6, (0.7, 0.6), "#93483a")
     o.chimney(3.9, 4.6, 9.4, (0.6, 0.6), "#93483a")
-    add(440042782, "Dom dwurodzinny (zachodnia połowa), ul. Tartaczna 20", [23.0308008, 53.8536112], o.params(E0, dict(wall=grey, roof=umber, plinth="#97938d", gable=board),
+    add(440042782, "Dom dwurodzinny (zachodnia połowa), ul. Tartaczna 20", [23.0308008, 53.8536112], o.params(E0, dict(wall=grey, roof=umber, plinth="#97938d", gable=grey),
         blank=["left"]),
         "7.5 x 10.0 m half of a pair, eaves 3.9 m, ridge 8.4 m, dormers in front and behind; a 3.2 m wide western addition under its own roof at 5.8 to 7.2 m.",
         "light grey plaster with dark brown windows, a brown boarded dormer, and beside it a ground-floor room with a timber-framed terrace on top. The terrace was "
@@ -497,8 +511,9 @@ def _tartaczna(h):
     # The mapped outline is 7.3 m wide, but the survey and the street view both show the house 10.3 m wide.
     o.roof("gable", "parallel", (0.2, 10.3, 0, 10.1), E0, 8.3)
     o.block(7.2, 10.3, 0, 10.1, -0.5, 3.9, raw, slate)
-    o.shed(1.4, 9.9, 0.03, 5.65, 0.33, E0, S, 0, raw, slate)
-    o.shed(0.6, 10.0, 10.0, 5.75, 0.28, E0, S, 10.1, raw, slate, back=True)
+    o.block(7.3, 10.36, -0.06, 10.16, -0.5, 0.4, "#8c8a85")
+    o.shed(1.4, 9.9, 0.03, 5.65, 0.33, E0, S, 0, raw, slate, ridge=8.3)
+    o.shed(0.6, 10.0, 10.0, 5.75, 0.28, E0, S, 10.1, raw, slate, back=True, ridge=8.3)
     o.boards("front", 0, 1.4, 9.9, 3.2, 5.4, raw, out=0.05)
     for a, b in ((1.0, 2.2), (3.7, 5.05)):
         o.window("front", 0, a, b, 1.4, 2.75, 2)
@@ -526,7 +541,8 @@ def _tartaczna(h):
     o.roof("gable", "perpendicular", (9.7, 18.7, 1.5, 11.7), 4.13, 8.54)
     o.roof("gable", "parallel", (0, 13.5, 2, 8.8), 4.04, 7.4)
     o.roof("gable", "parallel", (14.9, 28.4, 8.2, 15.1), 4.1, 7.4)
-    o.lean("front", 1.5, -0.1, 9.6, 18.8, 4.85, 3.6, over=0.4)
+    # The skirt roof over the porch is the visible foot of a hip that disappears behind the gable wall.
+    o.roof("hip", "perpendicular", (9.7, 18.7, 0.5, 11.7), 4.05, 8.4, overhang_m=0.6)
     o.annexes += [dict(rect_m=[9.7, 18.75, -1, 1.9], height_m=0.4, color="#8d8a83", top="#8d8a83"),
                   dict(rect_m=[3.9, 9.7, 8.8, 15.2], height_m=3.2, color=log, top="#8b8a87"),
                   dict(rect_m=[16.6, 29, 15.1, 18], height_m=3.4, color="#c98f55", top="#8b8a87")]
@@ -538,16 +554,16 @@ def _tartaczna(h):
     for sign in (-1, 1):                                       # purlin ends under the verge
         o.block(14.2 + sign * 1.9 - 0.09, 14.2 + sign * 1.9 + 0.09, 0.35, 1.5, 6.15, 6.4, post)
     # Sunburst of battens on the boarded gable.
-    for k in range(13):
-        a = pi * (k + 0.5) / 13
+    for k in range(11):
+        a = pi * (k + 0.5) / 11
         reach = 0.4
         while reach < 4.2:
-            x, y = reach * cos(a), 4.95 + reach * sin(a)
+            x, y = reach * cos(a), 5.15 + reach * sin(a)
             if y > 8.2 - S * abs(x):
                 break
-            o.block(14.2 + x - 0.05, 14.2 + x + 0.05, 1.42, 1.47, y - 0.06, y + 0.06, "#4d2a20")
-            reach += 0.1
-    o.block(13.95, 14.45, 1.4, 1.47, 4.8, 5.08, "#4d2a20")
+            o.block(14.2 + x - 0.07, 14.2 + x + 0.07, 1.42, 1.47, y - 0.07, y + 0.07, "#4d2a20")
+            reach += 0.17
+    o.block(13.95, 14.45, 1.4, 1.47, 5.0, 5.28, "#4d2a20")
     # Porch: five posts carrying four round arches.
     posts = [10.0, 12.1, 14.2, 16.3, 18.4]
     for t in posts:
@@ -563,7 +579,7 @@ def _tartaczna(h):
     for a, b in ((11.2, 12.6), (16.3, 17.7)):
         o.boards("front", 1.9, a - 0.14, b + 0.14, 1.1, 2.85, post, out=0.06)
         o.window("front", 1.9, a, b, 1.2, 2.75, 2)
-    o.door("front", 1.9, 14.3, 1.0, 0.4, 2.5, "#4a2f26")
+    o.door("front", 1.9, 14.3, 1.0, 0.4, 2.5, "#4a2f26", frame=post)
     for a, b, panes in ((1.6, 3.8, 3), (5.9, 8.1, 3), (8.75, 9.45, 1)):
         o.boards("front", 2, a - 0.14, b + 0.14, 1.1, 2.85, post, out=0.06)
         o.window("front", 2, a, b, 1.2, 2.75, panes)
@@ -579,6 +595,8 @@ def _tartaczna(h):
     o.window("right", 28.4, 10.4, 12.0, 1.2, 2.65, 2)
     o.window("left", 0, 4.2, 5.6, 1.2, 2.75, 2)
     o.window("left", 0, 4.6, 5.8, 4.7, 5.8, 2)
+    for t, line in ((2.6, 3.43), (7.3, 3.43), (21.0, 9.65), (25.6, 9.65)):
+        o.window("front", line, t - 0.3, t + 0.3, 5.72, 6.1, 1, frame="#4a3a33")
     for t, top, d in ((4.9, 8.5, 5.2), (10.0, 8.5, 5.0)):
         o.chimney(t, d, top, (0.75, 0.65), red)
     o.chimney(14.3, 10.8, 9.3, (0.9, 0.7), "#4e4743")
@@ -601,20 +619,18 @@ def _tartaczna(h):
         o.j.blocks[-1]["pattern"] = "timber"
         a, b, c, d = rect
         o.block(a - 0.04, b + 0.04, c - 0.04, d + 0.04, -0.5, 0.35, "#4a4542")
-    o.roof("half_hip", "perpendicular", (3.3, 8.6, -0.75, 5.3), 3.4, 6.75, hip_from=0.72, overhang_m=0.5)
-    o.roof("half_hip", "parallel", (1.15, 11.05, 2.9, 7.8), 3.4, 6.5, hip_from=0.72, overhang_m=0.5)
-    o.lean("front", -0.75, -1.5, 2.85, 9.05, 4.15, 3.2, over=0.1)
-    o.lean("left", 1.15, 0.4, 2.45, 8.25, 4.15, 3.2, over=0.1)
-    o.lean("right", 11.05, 11.8, 2.45, 8.25, 4.15, 3.2, over=0.1)
+    o.roof("half_hip", "perpendicular", (3.3, 8.6, -0.45, 5.3), 3.45, 6.8, hip_from=0.72, overhang_m=0.5)
+    o.roof("half_hip", "parallel", (1.4, 10.8, 2.9, 7.8), 3.45, 6.55, hip_from=0.72, overhang_m=0.5)
+    for rect, along, top in (((3.3, 8.6, -1.0, 5.3), "perpendicular", 6.75), ((0.9, 11.3, 2.9, 7.8), "parallel", 6.5)):
+        o.roof("hip", along, rect, 3.4, top, overhang_m=0.5)   # its foot shows as the skirt below the clipped gables
     for k in range(6):                                         # rafter ends under the front skirt
-        o.block(3.3 + 1.0 * k, 3.42 + 1.0 * k, -1.5, -1.0, 3.0, 3.2, "#4a342b")
+        o.block(3.3 + 1.0 * k, 3.42 + 1.0 * k, -1.45, -1.0, 2.72, 2.88, "#4a342b")
     o.boards("front", 2.9, 0.95, 3.25, 0.1, 3.0, "#a98d68", out=0.05)
     o.door("front", 2.9, 1.8, 0.95, 0.3, 2.4, "#23262b", 1)
     o.window("left", 3.3, 0.9, 1.6, 1.3, 2.7, 1)
-    o.lean("front", 2.9, 1.8, 0.8, 3.3, 3.2, 2.8, color="#b9a98a", over=0.05)
     o.window("right", 8.6, 0.6, 1.9, 1.3, 2.6, 2)
     o.window("front", 2.9, 9.4, 10.6, 1.3, 2.6, 2)
-    o.window("right", 11.05, 4.8, 5.9, 4.25, 5.3, 2)
+    o.window("right", 10.8, 4.8, 5.9, 4.25, 5.3, 2)
     for a in (2.0, 5.2, 8.6):
         o.window("back", 7.8, a, a + 1.2, 1.3, 2.6, 2)
     o.chimney(5.95, 1.2, 8.1, (0.35, 0.35), "#b9bcbd")
@@ -627,14 +643,16 @@ def _tartaczna(h):
     o, E0, S = _House(h), 3.52, 4.7 / 4.65
     sand, plum = "#c9bfa6", "#6e4a43"
     o.roof("gable", "parallel", (2.2, 15.4, 0, 9.3), E0, 8.22)
-    o.shed(3.3, 6.7, 0.5, 6.0, 0.22, E0, S, 0, sand, plum)
+    o.shed(3.3, 6.7, 0.5, 6.0, 0.22, E0, S, 0, sand, plum, ridge=8.22)
     o.window("front", 0.5, 4.8, 6.1, 4.55, 5.75, 2)
     for a in (3.2, 6.2, 10.2, 13.0):
         o.window("front", 0, a, a + 1.2, 1.2, 2.5, 2)
     o.door("front", 0, 8.9, 1.0, 0.4, 2.45, "#5a3d2c", 2)
     for a in (3.2, 7.0, 11.0):
         o.window("back", 9.3, a, a + 1.2, 1.2, 2.5, 2)
-    o.annexes += [dict(rect_m=[-1, 2.2, 2.5, 6.1], height_m=2.7, color=sand, top=plum), dict(rect_m=[15.4, 18, 3.2, 6.9], height_m=3.0, color=sand, top=plum)]
+    o.annexes += [dict(rect_m=[-1, 2.2, 2.2, 6.4], height_m=2.7, color=sand, top=plum), dict(rect_m=[15.4, 18, 2.9, 7.2], height_m=3.0, color=sand, top=plum)]
+    o.lean("left", 2.2, 0, 2.6, 6.0, 3.6, 2.8)
+    o.lean("right", 15.4, 17.5, 3.3, 6.8, 3.7, 3.0)
     for side, line in (("left", 2.2), ("right", 15.4)):
         o.window(side, line, 4.0, 5.2, 4.5, 5.7, 2)
     o.chimney(5.3, 4.8, 9.1, (0.9, 0.6), "#7d6f66")

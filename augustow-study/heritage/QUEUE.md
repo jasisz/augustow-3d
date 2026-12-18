@@ -215,3 +215,7 @@ synagoga, cerkiew na rynku, cerkiew nad Nettą, ratusz, 3) warstwa „Czego już
 Z listy właściciela (2026-12-18): Żabia 7 - skarbówka z dawnym Jatke Klojzem z tyłu (way 250102563, zrobione w `_tax_office`, w starym
 widoku ceglany stan z 1945 r.: szczyt z czterema półokrągłymi oknami i okrągłym okienkiem); ul. Tartaczna: tartak, Dom Drzewiarza i
 zachowane stare domy (w tym Tartaczna 24/26 z listy zabytków) - do zrobienia teraz i jako „stoją do dziś" w starym widoku.
+
+Puste obrysy: 4 hale tartaku usunięte (`absent` w `building_overrides`, zawsze z dowodem). Bez zmierzonej wysokości jest jeszcze 130
+budynków, 65 z nich większych niż 60 m2 (największe: 440042684, 1529402830, 1563108059). Każdy jest albo rozebrany, albo nowszy niż pomiar
+z maja 2025; sprawdzać pojedynczo, nie usuwać hurtem. Hale tartaku do widoku „Dawniej": opis w TODAY.md.

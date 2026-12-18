@@ -129221,28 +129221,16 @@
    }
   },
   "building-osm-way-440042671": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#a5a39f",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Sawmill hall pulled down: empty ground on Street View of August 2024 and 0-1 m above ground in the GUGiK survey of 2025-05-13."
   },
   "building-osm-way-440042672": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#a9a7a3",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Sawmill hall pulled down: empty ground on Street View of August 2024 and 0-1 m above ground in the GUGiK survey of 2025-05-13."
   },
   "building-osm-way-440042683": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#aeaca8",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Sawmill hall pulled down: empty ground on Street View of August 2024 and 0-1 m above ground in the GUGiK survey of 2025-05-13."
   },
   "building-osm-way-440042684": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129253,12 +129241,8 @@
    }
   },
   "building-osm-way-440042741": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#a19f9b",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Sawmill hall pulled down: empty ground on Street View of August 2024 and 0-1 m above ground in the GUGiK survey of 2025-05-13."
   },
   "building-osm-way-440049829": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
