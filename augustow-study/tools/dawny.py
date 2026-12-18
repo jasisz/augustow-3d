@@ -14,7 +14,7 @@ from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
 
 HERE = Path(__file__).resolve().parent.parent
-BBOX = [22.9715, 53.8405, 22.9905, 53.8475]
+BBOX = [22.9715, 53.8405, 23.0425, 53.8585]        # from the market to the sawmill in Lipowiec
 KX, KY = 111320 * math.cos(math.radians(53.844)), 111132
 SE, NE = (.819, -.574), (.574, .819)              # the two directions of the town's old grid
 minus = lambda v: (-v[0], -v[1])  # noqa: E731
@@ -199,8 +199,57 @@ def butchers_prayer_house():
         "today's tax office.")
 
 
+def sawmill():
+    """The sawmill in Lipowiec: plans of the halls from their former OpenStreetMap outlines, shapes from press photographs."""
+    place = lambda x, y: (23.0372 + x / KX, 53.8549 + y / KY)  # noqa: E731
+    south, street = (.461, -.887), (-.461, .887)
+    plaster, sheet, brick = "#e4dfd1", "#6f6a63", "#a9583a"
+    press = ("From press photographs of 2021-2024 (augustow.org, Radio Bialystok; looked at, not copied) and the outline that OpenStreetMap kept. "
+             "The sources disagree on the beginning: 1937 by Radio Bialystok. ")
+    arches = lambda side, length, sill, high, wide, step: S(side, "window", *(step / 2 + step * k for k in range(int(length / step))),  # noqa: E731
+                                                             sill_m=sill, height_m=high, width_m=wide)
+    W, D, low = 17.6, 27.5, 11.0
+    st = S("front", "window", 3.4, 8.8, 14.2, sill_m=1.4, height_m=1.5, width_m=3.2)
+    st += S("front", "window", 5.2, 7.0, 8.8, 10.6, 12.4, sill_m=5.9, height_m=1.35, width_m=1.65, wall_m=4.5)
+    st += [dict(side=s, at_m=d, sill_m=3.6, height_m=.95, width_m=1.5) for s in ("left", "right") for d in (1.9, 4.2, 6.5, 8.8)]
+    st += [dict(side=s, at_m=d, sill_m=2.2, height_m=4.4, width_m=1.1) for s in ("left", "right") for d in (13.4, 16.8, 20.2, 23.6)]
+    st += [dict(side="front", at_m=t, from_m=low - 1, sill_m=10.6, height_m=.8, width_m=.6, wall_m=8) for t in (7.6, 10.0)]
+    tall = ghost(6, "Tartak na Lipowcu, hala (rozebrana w 2021)", place(52.6, -29.45), south, W, D, dict(
+        colors=colors(plaster, sheet, "#efece2", "#a59f92"),
+        bodies=[dict(rect_m=[0, W, 0, low], height_m=5.4), dict(rect_m=[0, W, low, D], height_m=8.4)],
+        roofs=[dict(rect_m=[0, W, 0, low], kind="barrel", ridge="perpendicular", eave_m=5.4, ridge_m=8.4, overhang_m=.4),
+               dict(rect_m=[0, W, low, D], kind="barrel", ridge="perpendicular", eave_m=8.4, ridge_m=13.2, overhang_m=.3)],
+        stacks=st), press)
+    L, B = 92, 19.4
+    long = ghost(7, "Tartak na Lipowcu, hala od ulicy (rozebrana w 2021)", place(74.8, 8.6), street, L, B, dict(
+        colors=colors(plaster, sheet, "#efece2", "#a59f92"), bodies=[dict(rect_m=[0, L, 0, B], height_m=6.6)],
+        roofs=[dict(rect_m=[0, L, 0, B], kind="barrel", eave_m=6.6, ridge_m=10.6, overhang_m=.4)],
+        stacks=arches("front", L, 1.8, 2.8, 1.5, 4.6) + arches("back", L, 1.8, 2.8, 1.5, 4.6)), press)
+    halls = []
+    for number, at, face, w, d, wall in ((8, (91.6, -36.1), south, 21.3, 61.5, "#b98a72"), (9, (40.7, 55.7), (.528, -.849), 23.1, 55.7, "#c9c6bf")):
+        params = dict(colors=colors(wall, sheet, "#e6e2d8", "#a59f92"), bodies=[dict(rect_m=[0, w, 0, d], height_m=5.2)],
+                      roofs=[dict(rect_m=[0, w, 0, d], kind="barrel", ridge="perpendicular", eave_m=5.2, ridge_m=9.4, overhang_m=.4)],
+                      stacks=arches("left", d, 2.2, 1.6, 2.2, 5.0) + arches("right", d, 2.2, 1.6, 2.2, 5.0)
+                      + S("front", "door", w / 2, width_m=4, height_m=3.8, sill_m=0))
+        halls.append(ghost(number, "Tartak na Lipowcu, hala", place(*at), face, w, d, faded(params),
+                           press + "The age of this hall is unknown, so it stands pale like the later buildings."))
+    chimney = ghost(10, "Komin tartaku na Lipowcu (50 m, wysadzony 26 czerwca 2024)", place(71.7, -32.7), south, 4.9, 4.9, dict(
+        colors=colors(brick, "#8f8a80", "#efece2"), bodies=[dict(rect_m=[0, 4.9, 0, 4.9], height_m=.35)],
+        caps=[dict(kind="chimney", t_m=2.45, d_m=2.45, base_m=.3, width_m=4.2, top_m=2.6, height_m=49.7, color=brick, pattern="brick",
+                   rings_m=[3.2 * k for k in range(1, 15)], gallery_m=23.5)]),
+        press + "The height of 50 m is reported; the place is where the axis of Jesionowa street in two photographs meets the yard between the halls.")
+    return [tall, long, *halls, chimney]
+
+
 def main():
     area = json.loads((HERE / "area.json").read_text())
+    # The terrain grid must cover exactly the area: cut whole cells out and move the bounds onto them.
+    ground = json.loads((HERE / area["terrain_file"]).read_text())
+    (w, south, e, n), cols, rows_n = ground["bbox"], ground["columns"], ground["rows"]
+    dx, dy = (e - w) / (cols - 1), (n - south) / (rows_n - 1)
+    c0, c1 = round((BBOX[0] - w) / dx), round((BBOX[2] - w) / dx)
+    r0, r1 = round((n - BBOX[3]) / dy), round((n - BBOX[1]) / dy)          # rows run from the north
+    bbox = [round(v, 7) for v in (w + c0 * dx, n - r1 * dy, w + c1 * dx, n - r0 * dy)]
     root = ET.parse(HERE / "district.osm").getroot()
     everything = {w.get("id") for w in root.iter("way")}
     nodes = {n.get("id"): (float(n.get("lon")), float(n.get("lat"))) for n in root.iter("node")}
@@ -234,7 +283,7 @@ def main():
             [walk(v) for v in o]
 
     walk(json.loads((HERE / "heritage/list.json").read_text()))
-    old, missing = {"244913031"}, []          # the lodge of the market church, seen on an old postcard from the basilica tower
+    old, missing = {"244913031", "440042787", "440042781"}, []          # Tartaczna 24 and 26; the lodge of the market church, seen on an old postcard from the basilica tower
     for item in listed:
         years = [int(y) for y in re.findall(r"1[5-9]\d\d", item["built"] or "")]
         early = min(years) < 1940 if years else bool(re.search(r"XVI|XIX|poł|l\. [123]0|pocz", item["built"] or ""))
@@ -264,7 +313,7 @@ def main():
     root[:] = [e for e in root if not (e.tag == "node" and tags(e).get("historic") in ("monument", "memorial"))]
     ways = [w for w in ways if w[1].get("building") not in ("roof", "carport")]
     tree = STRtree([w[2] for w in ways])
-    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house()]
+    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), *sawmill()]
     gone = set()
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)
@@ -274,7 +323,7 @@ def main():
         if way.get("id") in gone:
             root.remove(way)
     present = {e.get("id") for e in root if e.tag == "way"}
-    inside = {w[0].get("id") for w in ways if w[0].get("id") in present and w[2].intersects(Polygon(metres([(BBOX[0], BBOX[1]), (BBOX[2], BBOX[1]), (BBOX[2], BBOX[3]), (BBOX[0], BBOX[3])])))} - gone
+    inside = {w[0].get("id") for w in ways if w[0].get("id") in present and w[2].intersects(Polygon(metres([(bbox[0], bbox[1]), (bbox[2], bbox[1]), (bbox[2], bbox[3]), (bbox[0], bbox[3])])))} - gone
     first = next(root.iter("way"))
     place = list(root).index(first)
     for g in ghosts:
@@ -308,13 +357,6 @@ def main():
         way = target.rsplit("-", 1)[1]
         if target.startswith("building-osm-way-") and way in inside:
             overrides[target] = record if way in old else dict(record, finish=dict(PALE, **faded(record.get("finish") or {})))
-    # The terrain grid must cover exactly the area: cut whole cells out and move the bounds onto them.
-    ground = json.loads((HERE / area["terrain_file"]).read_text())
-    (w, south, e, n), cols, rows_n = ground["bbox"], ground["columns"], ground["rows"]
-    dx, dy = (e - w) / (cols - 1), (n - south) / (rows_n - 1)
-    c0, c1 = round((BBOX[0] - w) / dx), round((BBOX[2] - w) / dx)
-    r0, r1 = round((n - BBOX[3]) / dy), round((n - BBOX[1]) / dy)          # rows run from the north
-    bbox = [round(v, 7) for v in (w + c0 * dx, n - r1 * dy, w + c1 * dx, n - r0 * dy)]
     ground.update(bbox=bbox, columns=c1 - c0 + 1, rows=r1 - r0 + 1,
                   elevations=[v for r in range(r0, r1 + 1) for v in ground["elevations"][r * cols + c0:r * cols + c1 + 1]])
     (HERE / "city/terrain-dawny.json").write_text(json.dumps(ground))
@@ -330,7 +372,7 @@ def main():
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
     for name in ("stories_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file"):
         area.pop(name, None)
-    area.update(id="augustow-dawny", title="Dawny Augustów · rynek i okolice", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
+    area.update(id="augustow-dawny", title="Dawny Augustów · od rynku po tartak", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
                 water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides)
     (HERE / "area-dawny.json").write_text(json.dumps(area, ensure_ascii=False, indent=1))
     print(len(inside), "buildings today,", len(old & inside), "known from before 1940,", len(kept), "of them modelled; no building found for:",

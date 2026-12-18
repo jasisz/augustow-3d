@@ -152128,6 +152128,121 @@
   ]
  },
  {
+  "target": "building-osm-way-1281373650",
+  "recipe": "estate_block",
+  "name": "Komin ciepłowni MPEC (79 m)",
+  "anchors": {
+   "front": [
+    22.986062,
+    53.834142
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": 0.3,
+   "colors": {
+    "wall": "#b9b5ab",
+    "roof": "#a7a39a",
+    "trim": "#e4e2db",
+    "glass": "#3a4850",
+    "plinth": "#a7a39a"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      5.4,
+      0,
+      5.4
+     ],
+     "height_m": 0.3
+    }
+   ],
+   "caps": [
+    {
+     "kind": "chimney",
+     "t_m": 2.7,
+     "d_m": 2.7,
+     "base_m": 0.2,
+     "width_m": 5.3,
+     "top_m": 3.9,
+     "height_m": 79,
+     "color": "#e4e2db",
+     "iron": "#5d5f61",
+     "bands": [
+      "#b23a32",
+      "#e4e2db",
+      "#b23a32",
+      "#e4e2db",
+      "#b23a32",
+      "#e4e2db",
+      "#b23a32"
+     ],
+     "gallery_m": [
+      [
+       23,
+       "#5d5f61"
+      ],
+      [
+       38,
+       "#c8962e"
+      ],
+      [
+       45,
+       "#5d5f61"
+      ],
+      [
+       61,
+       "#5d5f61"
+      ],
+      [
+       69,
+       "#5d5f61"
+      ],
+      [
+       75.5,
+       "#c8962e"
+      ]
+     ],
+     "panels_m": [
+      41.5,
+      47.5,
+      51,
+      57.5,
+      64
+     ]
+    },
+    {
+     "kind": "chimney",
+     "t_m": -21.2,
+     "d_m": -27.0,
+     "base_m": 0,
+     "width_m": 1.5,
+     "top_m": 1.2,
+     "height_m": 33,
+     "color": "#2f6fb4",
+     "strake": "#2a63a3",
+     "gallery_m": [
+      [
+       8.5,
+       "#8b8f92"
+      ]
+     ]
+    }
+   ]
+  },
+  "evidence": "79 m, concrete, red and white from OpenStreetMap; the GUGiK surface model shows 81 m with its aerials. Seven equal bands, the galleries and the aerials read off Street View of August 2024 (looked at, not copied). The second, steel chimney is blue with a spiral fin there; its 33 m are the highest measured point, OpenStreetMap says 40 m.",
+  "sources": [
+   {
+    "name": "OpenStreetMap way 1281373650, node 11893036306; GUGiK NMPT",
+    "url": "https://www.openstreetmap.org/way/1281373650",
+    "license": "ODbL",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
   "target": "building-osm-way-440042655",
   "recipe": "town_house",
   "name": "Dom, ul. Tartaczna 12",

@@ -30,6 +30,18 @@ class EstateBlockTest(unittest.TestCase):
         pane = next(p for p in model.parts if p.get("illumination"))
         self.assertEqual(len({tuple(s) for s in pane["samples"]}), 4)
 
+    def test_a_barrel_roof_keeps_its_crown_and_eaves(self):
+        model = build(roofs=[dict(rect_m=[0, 15, 3, 12], kind="barrel", eave_m=14, ridge_m=17, overhang_m=0, color="#abcdef")])
+        heights = [v[1] for p in model.parts if p.get("color") == "#abcdef" for v in p["vertices"]]
+        self.assertAlmostEqual(max(heights), 17, places=3)
+        self.assertAlmostEqual(min(heights), 14, places=3)
+
+    def test_a_chimney_tapers_to_its_head(self):
+        model = build(caps=[dict(kind="chimney", t_m=5, d_m=6, base_m=0, width_m=4, top_m=2, height_m=40, rings_m=[10, 20], gallery_m=18,
+                                 color="#aa5533")])
+        shafts = [p for p in model.parts if p.get("color") == "#aa5533"]
+        self.assertEqual(len(shafts), 3)
+
     def test_a_stack_beside_the_building_is_an_error(self):
         with self.assertRaises(ValueError):
             build(stacks=[dict(side="front", at_m=40)])

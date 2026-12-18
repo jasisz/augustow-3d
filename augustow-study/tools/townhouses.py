@@ -4094,6 +4094,28 @@ def _tax_office():
 
 E += [_wp47(), _wp51(), _wp53(), _chr1(), _chr3(), _tax_office()]
 
+def _heating_chimneys(steel=(0, 0)):
+    red, white = "#b23a32", "#e4e2db"
+    return dict(target="building-osm-way-1281373650", recipe="estate_block", name="Komin ciepłowni MPEC (79 m)",
+                anchors={"front": [22.986062, 53.834142]}, params=dict(
+        front_at="front", base_m=.3, colors=dict(wall="#b9b5ab", roof="#a7a39a", trim=white, glass="#3a4850", plinth="#a7a39a"),
+        bodies=[dict(rect_m=[0, 5.4, 0, 5.4], height_m=.3)],
+        caps=[dict(kind="chimney", t_m=2.7, d_m=2.7, base_m=.2, width_m=5.3, top_m=3.9, height_m=79, color=white, iron="#5d5f61",
+                   bands=[red, white, red, white, red, white, red],
+                   gallery_m=[[23, "#5d5f61"], [38, "#c8962e"], [45, "#5d5f61"], [61, "#5d5f61"], [69, "#5d5f61"], [75.5, "#c8962e"]],
+                   panels_m=[41.5, 47.5, 51, 57.5, 64]),
+              dict(kind="chimney", t_m=steel[0], d_m=steel[1], base_m=0, width_m=1.5, top_m=1.2, height_m=33, color="#2f6fb4", strake="#2a63a3",
+                   gallery_m=[[8.5, "#8b8f92"]])]),
+        evidence="79 m, concrete, red and white from OpenStreetMap; the GUGiK surface model shows 81 m with its aerials. Seven equal bands, the "
+                 "galleries and the aerials read off Street View of August 2024 (looked at, not copied). The second, steel chimney is blue "
+                 "with a spiral fin there; its 33 m are the highest measured point, OpenStreetMap says 40 m.",
+        sources=[dict(name="OpenStreetMap way 1281373650, node 11893036306; GUGiK NMPT", url="https://www.openstreetmap.org/way/1281373650",
+                      license="ODbL", date="2026-12-18", status="Observed")])
+
+
+E += [_heating_chimneys((-21.2, -27.0))]
+
+
 # Entries written street by street in tools/today.py.
 import importlib.util
 _spec = importlib.util.spec_from_file_location("today", "tools/today.py")

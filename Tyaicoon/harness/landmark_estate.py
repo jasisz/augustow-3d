@@ -29,8 +29,11 @@ params = {
               "sills_m"?: [...], "steps"?: 4}],      # own sills (staircase landings), steps in front of a door
   # a window also takes "arched"?, "surround"? and "lintel"? as in town_house; a roundel is a disc of width_m centred at sill_m
   # ("half"?: true for a semicircle standing on it) in the glass colour or its own "color", with a trim ring of frame_m
-  "caps"?: [{"t_m", "d_m", "base_m", "width_m", "height_m", "kind": "onion" | "spire", "color"?, "top_m"?: 0, "overhang_m"?: 0.2, "octagon"?: true,
+  "caps"?: [{"t_m", "d_m", "base_m", "width_m", "height_m", "kind": "onion" | "spire" | "chimney", "color"?, "top_m"?: 0, "overhang_m"?: 0.2, "octagon"?: true,
              "drum_m"?: 2.0, "drum_color"?, "finial"?}],                                    # a helm or onion on an optional drum
+  # a chimney is a round tapering shaft, width_m wide at the foot and top_m at the head: "pattern"?, "rings_m"?: [heights of iron
+  # bands], "gallery_m"?: height of a railed gallery or [[height, colour], ...], "iron"?: colour of both, "bands"?: [colours from
+  # the foot up, in equal lengths], "panels_m"?: [heights of rings of aerials], "strake"?: colour of a spiral fin at its head
   "lettering": [{"side", "at_m", "base_m", "height_m", "text", "color"?, "from_m"?, "out_m"?}],   # capitals and digits painted on a wall
   "paint": [{"side", "from_m", "to_m", "low_m", "high_m", "color", "start_m"?}],
 }
@@ -214,10 +217,49 @@ def _roofs(st):
                                      at(a, low - run - grow, lift)])
 
 
+def _chimney(st, spec, x, z, base, width, color):
+    height, head, iron = float(spec["height_m"]), float(spec["top_m"]), spec.get("iron", "#3a3432")
+    radius = lambda y: (width + (head - width) * y / height) / 2  # noqa: E731
+    foot, crown = min(3.0, height * 0.08), min(1.6, height * 0.04)
+    bands = spec.get("bands") or [color]
+    shaft = lambda y0, y1, grow, tint: st.model.cylinder(  # noqa: E731
+        (x, base + (y0 + y1) / 2, z), radius(y1) + grow, radius(y0) + grow, y1 - y0, tint, sides=20, pattern=spec.get("pattern"))
+    cuts = sorted({0, foot, height - crown, height, *(height * k / len(bands) for k in range(len(bands)))})
+    for y0, y1 in zip(cuts, cuts[1:]):
+        grow = 0.14 if y1 <= foot else 0.12 if y0 >= height - crown else 0
+        shaft(y0, y1, grow, bands[min(len(bands) - 1, int((y0 + y1) / 2 / height * len(bands)))])
+    st.model.cylinder((x, base + height + 0.02, z), radius(height) - 0.25, radius(height) - 0.25, 0.04, "#1d1a19", sides=20)
+    for y in spec.get("rings_m") or []:
+        st.model.cylinder((x, base + y, z), radius(y) + 0.05, radius(y) + 0.05, 0.12, iron, sides=20)
+    around = lambda reach, turns, count: [  # noqa: E731
+        (x + reach * sin(2 * pi * turns * k / count), z + reach * cos(2 * pi * turns * k / count)) for k in range(count + 1)]
+    for y in spec.get("panels_m") or []:
+        for k, (ax, az) in enumerate(around(radius(y) + 0.7, 1, 6)[:-1]):
+            st.model.box((ax, base + y, az), (0.35, 2.0, 0.2), "#d9dbdc", yaw=2 * pi * k / 6)
+            st.model.beam((x, base + y, z), (ax, base + y, az), 0.05, iron, sides=4)
+    if spec.get("strake"):
+        low, steps = height * 0.6, 48
+        fin = [(ax, base + low + (height - low) * k / steps, az) for k, (ax, az) in enumerate(around(radius(height) + 0.12, 4, steps))]
+        for a, b in zip(fin, fin[1:]):
+            st.model.beam(a, b, 0.1, spec["strake"], sides=4)
+    galleries = spec.get("gallery_m") or []
+    for y, iron in galleries if isinstance(galleries, list) else [(float(galleries), iron)]:
+        reach = radius(y) + 0.95
+        st.model.cylinder((x, base + y, z), reach, reach, 0.1, iron, sides=20)
+        points = [(x + reach * sin(2 * pi * k / 10), z + reach * cos(2 * pi * k / 10)) for k in range(10)]
+        for (ax, az), (bx, bz) in zip(points, points[1:] + points[:1]):
+            st.model.beam((ax, base + y, az), (ax, base + y + 1.1, az), 0.035, iron, sides=4)
+            for rail in (0.55, 1.1):
+                st.model.beam((ax, base + y + rail, az), (bx, base + y + rail, bz), 0.03, iron, sides=4)
+
+
 def _caps(st):
     for spec in st.params.get("caps") or []:
         x, _, z = st.p(spec["t_m"], spec["d_m"], 0)
         base, width, color = float(spec["base_m"]), float(spec["width_m"]), spec.get("color", st.roof)
+        if spec["kind"] == "chimney":
+            _chimney(st, spec, x, z, base, width, color)
+            continue
         sides, turn = (8, pi / 8) if spec.get("octagon") else (4, pi / 4)
         radius = width / 2 / cos(pi / sides)
         if drum := float(spec.get("drum_m", 0)):

@@ -34,7 +34,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                            "oculus": {"level_m", "radius_m"}?}],
                "parapets": [{"t0_m", "t1_m", "height_m", "color"?, "urns"?: true}]},
      "roof": {"color"?, "overhang_m"?: 0.35,
-              "parts": [{"rect_m"?: [t0, t1, d0, d1], "kind": "gable" | "hip" | "half_hip" | "flat",
+              "parts": [{"rect_m"?: [t0, t1, d0, d1], "kind": "gable" | "hip" | "half_hip" | "barrel" | "flat",
                          "ridge"?: "parallel" | "perpendicular", "eave_m"?, "ridge_m", "hip_from"?: 0.55,
                          "gable_windows": {"count", "width_m", "height_m", "sill_m", "arched"?}?}],
               "dormers": [{"t_m", "width_m", "height_m", "up"?: 0.12, "side"?: "front" | "back", "part"?: 0,
@@ -507,6 +507,20 @@ def _roof_part(st, part, index):
             face(color, [at(out, -narrow, level), at(out, narrow, level), at(tip, 0, ridge)])
             face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, narrow, level),
                             at(along, -narrow, level)], pattern=st.pattern)
+    elif kind == "barrel":
+        # An arc through both eaves and the crown, in flat strips; the sheet ends at the eaves' overhang on the arc's tangent.
+        rise, count = ridge - eave, 14
+        radius = (half * half + rise * rise) / (2 * rise)
+        turn = atan2(half, radius - rise)
+        arc = [(radius * sin(turn * (2 * k / count - 1)), ridge - radius * (1 - cos(turn * (2 * k / count - 1)))) for k in range(count + 1)]
+        tail = (over * cos(turn), -over * sin(turn))
+        sheet = [(arc[0][0] - tail[0], arc[0][1] + tail[1]), *arc, (arc[-1][0] + tail[0], arc[-1][1] + tail[1])]
+        for (u0, y0), (u1, y1) in zip(sheet, sheet[1:]):
+            face(color, [at(l0 - verge, u0, y0), at(l1 + verge, u0, y0), at(l1 + verge, u1, y1), at(l0 - verge, u1, y1)])
+        for along in (l0, l1):
+            for (u0, y0), (u1, y1) in zip(arc, arc[1:]):
+                points = [at(along, u0, eave), at(along, u1, eave), at(along, u1, y1), at(along, u0, y0)]
+                face(st.gable, [p for p, y in zip(points, (None, None, y1, y0)) if y is None or y - eave > 1e-6], pattern=st.pattern)
     else:
         raise ValueError(f"{st.where}: unknown roof kind '{kind}'")
     face.close()
