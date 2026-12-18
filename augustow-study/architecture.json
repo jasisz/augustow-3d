@@ -143521,22 +143521,43 @@
    "lettering": [
     {
      "side": "front",
-     "at_m": 29.2,
-     "base_m": 7.88,
+     "at_m": 29.8,
+     "base_m": 7.78,
      "height_m": 0.42,
      "text": "WOJSKA"
     },
     {
      "side": "front",
-     "at_m": 29.2,
-     "base_m": 7.25,
+     "at_m": 29.8,
+     "base_m": 7.15,
      "height_m": 0.42,
      "text": "POLSKIEGO"
     },
     {
      "side": "front",
-     "at_m": 31.66,
-     "base_m": 7.25,
+     "at_m": 32.26,
+     "base_m": 7.15,
+     "height_m": 0.609,
+     "text": "47"
+    },
+    {
+     "side": "right",
+     "at_m": 6.9,
+     "base_m": 8.83,
+     "height_m": 0.42,
+     "text": "WOJSKA"
+    },
+    {
+     "side": "right",
+     "at_m": 6.9,
+     "base_m": 8.2,
+     "height_m": 0.42,
+     "text": "POLSKIEGO"
+    },
+    {
+     "side": "right",
+     "at_m": 9.36,
+     "base_m": 8.2,
      "height_m": 0.609,
      "text": "47"
     },
@@ -143612,13 +143633,21 @@
      "height_m": 0.2
     }
    ],
+   "niches": [
+    [
+     25.45,
+     27.75,
+     4,
+     6.1
+    ]
+   ],
    "colors": {
     "wall": "#c6cacf",
     "trim": "#eceeef",
     "roof": "#7c8083",
     "glass": "#728a96",
     "recess": "#5f636a",
-    "accent": "#e2492c",
+    "accent": "#f0592e",
     "sheet": "#6b7782",
     "rail": "#3d4148",
     "plinth": "#85888c",
@@ -143711,7 +143740,7 @@
     {
      "rect_m": [
       25.2,
-      31,
+      32.8,
       4.9,
       19.1
      ],
@@ -143729,8 +143758,17 @@
     {
      "rect_m": [
       54,
+      59.8,
+      5.4,
+      20.5
+     ],
+     "height_m": 14.1
+    },
+    {
+     "rect_m": [
+      59.8,
       60.5,
-      4.1,
+      4.4,
       20.5
      ],
      "height_m": 14.1
@@ -143739,7 +143777,7 @@
      "rect_m": [
       60.5,
       63.6,
-      5.4,
+      4.4,
       23.1
      ],
      "height_m": 13.8
@@ -143760,8 +143798,9 @@
       10.3,
       16.3
      ],
-     "height_m": 13.1,
-     "mansard_m": 3.3,
+     "height_m": 12.9,
+     "mansard_m": 4.1,
+     "mansard_in_m": 1.9,
      "mansard_sides": [
       "right"
      ]
@@ -143773,16 +143812,17 @@
       16.3,
       21.8
      ],
-     "height_m": 13.1,
-     "mansard_m": 3.3,
+     "height_m": 12.9,
+     "mansard_m": 4.1,
+     "mansard_in_m": 1.9,
      "mansard_sides": [
       "right"
      ],
-     "mansard_out_m": 1.7
+     "mansard_shift_m": 0.9
     },
     {
      "rect_m": [
-      31,
+      32.8,
       34.7,
       5.0,
       19.1
@@ -143791,7 +143831,10 @@
      "mansard_m": 3.35,
      "mansard_sides": [
       "front"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
@@ -143805,7 +143848,10 @@
      "mansard_sides": [
       "front",
       "back"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
@@ -143818,7 +143864,10 @@
      "mansard_m": 3.05,
      "mansard_sides": [
       "front"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
@@ -143831,13 +143880,16 @@
      "mansard_m": 3.35,
      "mansard_sides": [
       "front"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
       44.4,
-      50,
-      6.3,
+      47,
+      5.0,
       19.1
      ],
      "height_m": 17.1,
@@ -143845,7 +143897,26 @@
      "mansard_sides": [
       "front",
       "back"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
+    },
+    {
+     "rect_m": [
+      47,
+      50,
+      6.3,
+      19.1
+     ],
+     "height_m": 17.1,
+     "mansard_m": 3.05,
+     "mansard_sides": [
+      "back"
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     }
    ],
    "stacks": [
@@ -144202,6 +144273,19 @@
      "kind": "balcony",
      "at_m": 26.6,
      "width_m": 2.7,
+     "depth_m": 0.45,
+     "openings": [
+      [
+       -0.3,
+       0.8
+      ],
+      [
+       0.5,
+       0.75,
+       "door"
+      ]
+     ],
+     "cover": true,
      "levels": [
       1,
       2,
@@ -144211,7 +144295,29 @@
     {
      "side": "front",
      "kind": "window",
-     "at_m": 29.4,
+     "at_m": 29.5,
+     "width_m": 1.2,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 40.0,
+     "width_m": 1.2,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 32.0,
      "width_m": 1.5,
      "levels": [
       1,
@@ -144222,7 +144328,7 @@
     {
      "side": "front",
      "kind": "window",
-     "at_m": 32.7,
+     "at_m": 34.9,
      "width_m": 1.5,
      "levels": [
       1,
@@ -144233,19 +144339,8 @@
     {
      "side": "front",
      "kind": "window",
-     "at_m": 35.4,
+     "at_m": 37.3,
      "width_m": 1.5,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 38.3,
-     "width_m": 1.1,
      "levels": [
       1,
       2,
@@ -144255,42 +144350,136 @@
     {
      "side": "front",
      "kind": "balcony",
+     "at_m": 42.6,
+     "width_m": 3.1,
+     "openings": [
+      [
+       -0.8,
+       0.7
+      ],
+      [
+       0.8,
+       0.75,
+       "door"
+      ]
+     ],
+     "pilasters": [
+      0
+     ],
+     "bracket": true,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 44.82,
+     "width_m": 0.7,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 45.92,
+     "width_m": 0.7,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 44.27,
+     "low_m": 4.2,
+     "high_m": 13.1
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 45.37,
+     "low_m": 4.2,
+     "high_m": 13.1
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 46.47,
+     "low_m": 4.2,
+     "high_m": 13.1
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 48.3,
+     "width_m": 1.2,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 34.9,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 37.2,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 40.0,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
      "at_m": 42.2,
-     "width_m": 4.6,
-     "fins": true,
-     "levels": [
-      1,
-      2,
-      3
-     ]
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 44.1,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 45.9,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
     },
     {
      "side": "front",
      "kind": "window",
-     "at_m": 47.6,
-     "width_m": 1.2,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 52.2,
-     "width_m": 1.2,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 55.6,
-     "width_m": 1.5,
+     "at_m": 52.1,
+     "width_m": 1.3,
      "levels": [
       1,
       2,
@@ -144300,9 +144489,35 @@
     {
      "side": "front",
      "kind": "balcony",
-     "at_m": 58.7,
-     "width_m": 3.0,
-     "fins": "open",
+     "at_m": 58.1,
+     "width_m": 3.1,
+     "openings": [
+      [
+       -0.8,
+       0.7
+      ],
+      [
+       0.8,
+       0.75,
+       "door"
+      ]
+     ],
+     "pilasters": [
+      0
+     ],
+     "bracket": true,
+     "levels": [
+      1,
+      2,
+      3
+     ],
+     "cover": true
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 55.88,
+     "width_m": 0.7,
      "levels": [
       1,
       2,
@@ -144312,8 +144527,8 @@
     {
      "side": "front",
      "kind": "window",
-     "at_m": 62.0,
-     "width_m": 1.2,
+     "at_m": 54.78,
+     "width_m": 0.7,
      "levels": [
       1,
       2,
@@ -144322,39 +144537,35 @@
     },
     {
      "side": "front",
-     "kind": "dormer",
-     "at_m": 32.7,
-     "sill_m": 14.3
+     "kind": "fin",
+     "at_m": 56.43,
+     "low_m": 4.2,
+     "high_m": 14.1
     },
     {
      "side": "front",
-     "kind": "dormer",
-     "at_m": 35.4,
-     "sill_m": 14.3
+     "kind": "fin",
+     "at_m": 55.33,
+     "low_m": 4.2,
+     "high_m": 14.1
     },
     {
      "side": "front",
-     "kind": "dormer",
-     "at_m": 38.6,
-     "sill_m": 14.3
+     "kind": "fin",
+     "at_m": 54.23,
+     "low_m": 4.2,
+     "high_m": 14.1
     },
     {
      "side": "front",
-     "kind": "dormer",
-     "at_m": 41.2,
-     "sill_m": 14.3
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 43.8,
-     "sill_m": 14.3
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 47.6,
-     "sill_m": 14.3
+     "kind": "window",
+     "at_m": 61.6,
+     "width_m": 1.4,
+     "levels": [
+      1,
+      2,
+      3
+     ]
     },
     {
      "side": "back",
@@ -144698,7 +144909,7 @@
       8.55,
       11.35
      ],
-     "fins": "loggia",
+     "fins": true,
      "rail": "#3d4148",
      "levels": [
       0,
@@ -144719,7 +144930,7 @@
       8.55,
       11.35
      ],
-     "fins": "loggia",
+     "fins": true,
      "rail": "#3d4148",
      "levels": [
       0,
@@ -144901,29 +145112,31 @@
      "side": "right",
      "kind": "dormer",
      "at_m": 12.0,
-     "sill_m": 10.15,
+     "sill_m": 9.35,
      "width_m": 1.6
     },
     {
      "side": "right",
      "kind": "dormer",
      "at_m": 14.6,
-     "sill_m": 10.15,
+     "sill_m": 9.35,
      "width_m": 1.6
     },
     {
      "side": "right",
      "kind": "dormer",
      "at_m": 18,
-     "sill_m": 10.15,
-     "width_m": 1.6
+     "sill_m": 9.35,
+     "width_m": 1.6,
+     "out_m": 1.5
     },
     {
      "side": "right",
      "kind": "dormer",
      "at_m": 20.4,
-     "sill_m": 10.15,
-     "width_m": 1.6
+     "sill_m": 9.35,
+     "width_m": 1.6,
+     "out_m": 1.5
     },
     {
      "side": "right",
@@ -144940,6 +145153,21 @@
       0,
       1,
       2
+     ],
+     "openings": [
+      [
+       -0.65,
+       0.65
+      ],
+      [
+       0.3,
+       0.65,
+       "door"
+      ],
+      [
+       1.25,
+       0.65
+      ]
      ]
     }
    ],
@@ -144958,7 +145186,7 @@
      "to_m": 25.35,
      "low_m": 0,
      "high_m": 3.85,
-     "color": "#e2492c"
+     "color": "#f0592e"
     },
     {
      "side": "back",
@@ -144974,7 +145202,7 @@
      "to_m": 42.75,
      "low_m": 0,
      "high_m": 3.85,
-     "color": "#e2492c"
+     "color": "#f0592e"
     },
     {
      "side": "front",
@@ -144986,16 +145214,16 @@
     },
     {
      "side": "front",
-     "from_m": 45.1,
-     "to_m": 49.9,
+     "from_m": 47.05,
+     "to_m": 47.6,
      "low_m": 4.4,
      "high_m": 13.9,
      "color": "#5f636a"
     },
     {
      "side": "front",
-     "from_m": 50.1,
-     "to_m": 53.9,
+     "from_m": 54.05,
+     "to_m": 59.75,
      "low_m": 4.4,
      "high_m": 13.8,
      "color": "#5f636a"
@@ -145093,44 +145321,44 @@
     },
     {
      "side": "front",
-     "at_m": 31.8,
-     "base_m": 7.875,
-     "height_m": 0.45,
+     "at_m": 30.4,
+     "base_m": 7.78,
+     "height_m": 0.42,
      "text": "WOJSKA"
     },
     {
      "side": "front",
-     "at_m": 31.8,
-     "base_m": 7.2,
-     "height_m": 0.45,
+     "at_m": 30.4,
+     "base_m": 7.15,
+     "height_m": 0.42,
      "text": "POLSKIEGO"
     },
     {
      "side": "front",
-     "at_m": 34.43,
-     "base_m": 7.2,
-     "height_m": 0.6525,
+     "at_m": 32.86,
+     "base_m": 7.15,
+     "height_m": 0.609,
      "text": "51"
     },
     {
      "side": "front",
-     "at_m": 63.2,
-     "base_m": 7.83,
-     "height_m": 0.42,
+     "at_m": 52.6,
+     "base_m": 7.75,
+     "height_m": 0.4,
      "text": "WOJSKA"
     },
     {
      "side": "front",
-     "at_m": 63.2,
-     "base_m": 7.2,
-     "height_m": 0.42,
+     "at_m": 52.6,
+     "base_m": 7.15,
+     "height_m": 0.4,
      "text": "POLSKIEGO"
     },
     {
      "side": "front",
-     "at_m": 65.66,
-     "base_m": 7.2,
-     "height_m": 0.609,
+     "at_m": 54.94,
+     "base_m": 7.15,
+     "height_m": 0.58,
      "text": "51"
     },
     {
@@ -145183,6 +145411,14 @@
      ],
      "height_m": 1.6
     }
+   ],
+   "niches": [
+    [
+     26.05,
+     28.35,
+     4,
+     6.2
+    ]
    ],
    "colors": {
     "wall": "#c6cacf",
@@ -145283,7 +145519,7 @@
     {
      "rect_m": [
       25.8,
-      31,
+      33.4,
       5.0,
       19.6
      ],
@@ -145292,7 +145528,7 @@
     {
      "rect_m": [
       50.7,
-      56.1,
+      55.3,
       2.4,
       16.7
      ],
@@ -145300,8 +145536,17 @@
     },
     {
      "rect_m": [
+      55.3,
       56.1,
-      60.7,
+      1.7,
+      16.7
+     ],
+     "height_m": 14.2
+    },
+    {
+     "rect_m": [
+      56.1,
+      57.5,
       1.7,
       14.4
      ],
@@ -145309,9 +145554,27 @@
     },
     {
      "rect_m": [
+      57.5,
       60.7,
+      4.1,
+      14.4
+     ],
+     "height_m": 14.7
+    },
+    {
+     "rect_m": [
+      60.7,
+      64.1,
+      4.1,
+      19.7
+     ],
+     "height_m": 14.8
+    },
+    {
+     "rect_m": [
+      64.1,
       67.8,
-      3.3,
+      3.2,
       19.7
      ],
      "height_m": 14.8
@@ -145328,8 +145591,17 @@
     {
      "rect_m": [
       71,
-      79,
+      76.7,
       4.8,
+      20.4
+     ],
+     "height_m": 14.1
+    },
+    {
+     "rect_m": [
+      76.7,
+      79,
+      3.6,
       20.4
      ],
      "height_m": 14.1
@@ -145350,8 +145622,9 @@
       11.4,
       16.9
      ],
-     "height_m": 13.7,
-     "mansard_m": 3.3,
+     "height_m": 13.4,
+     "mansard_m": 4.0,
+     "mansard_in_m": 1.9,
      "mansard_sides": [
       "right"
      ]
@@ -145363,16 +145636,17 @@
       16.9,
       22.4
      ],
-     "height_m": 13.7,
-     "mansard_m": 3.3,
+     "height_m": 13.4,
+     "mansard_m": 4.0,
+     "mansard_in_m": 1.9,
      "mansard_sides": [
       "right"
      ],
-     "mansard_out_m": 1.7
+     "mansard_shift_m": 0.9
     },
     {
      "rect_m": [
-      31,
+      33.4,
       35.300000000000004,
       5.0,
       19.8
@@ -145381,7 +145655,10 @@
      "mansard_m": 3.55,
      "mansard_sides": [
       "front"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
@@ -145395,7 +145672,10 @@
      "mansard_sides": [
       "front",
       "back"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
@@ -145408,7 +145688,10 @@
      "mansard_m": 3.25,
      "mansard_sides": [
       "front"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
@@ -145421,13 +145704,16 @@
      "mansard_m": 3.55,
      "mansard_sides": [
       "front"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
       45.0,
-      50.6,
-      6.0,
+      47.6,
+      5.0,
       19.8
      ],
      "height_m": 17.3,
@@ -145435,7 +145721,26 @@
      "mansard_sides": [
       "front",
       "back"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
+    },
+    {
+     "rect_m": [
+      47.6,
+      50.6,
+      6.0,
+      19.8
+     ],
+     "height_m": 17.3,
+     "mansard_m": 3.25,
+     "mansard_sides": [
+      "back"
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     }
    ],
    "stacks": [
@@ -145862,8 +146167,21 @@
     {
      "side": "front",
      "kind": "balcony",
-     "at_m": 27.4,
-     "width_m": 3.0,
+     "at_m": 27.200000000000003,
+     "width_m": 2.7,
+     "depth_m": 0.45,
+     "openings": [
+      [
+       -0.3,
+       0.8
+      ],
+      [
+       0.5,
+       0.75,
+       "door"
+      ]
+     ],
+     "cover": true,
      "levels": [
       1,
       2,
@@ -145873,41 +146191,52 @@
     {
      "side": "front",
      "kind": "window",
-     "at_m": 30.2,
-     "width_m": 1.6,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 33.2,
-     "width_m": 1.6,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 36.0,
-     "width_m": 1.6,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 39.3,
+     "at_m": 30.1,
      "width_m": 1.2,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 40.6,
+     "width_m": 1.2,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 32.6,
+     "width_m": 1.5,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 35.5,
+     "width_m": 1.5,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 37.9,
+     "width_m": 1.5,
      "levels": [
       1,
       2,
@@ -145917,9 +146246,23 @@
     {
      "side": "front",
      "kind": "balcony",
-     "at_m": 43.4,
-     "width_m": 4.6,
-     "fins": true,
+     "at_m": 43.2,
+     "width_m": 3.1,
+     "openings": [
+      [
+       -0.8,
+       0.7
+      ],
+      [
+       0.8,
+       0.75,
+       "door"
+      ]
+     ],
+     "pilasters": [
+      0
+     ],
+     "bracket": true,
      "levels": [
       1,
       2,
@@ -145929,19 +146272,110 @@
     {
      "side": "front",
      "kind": "window",
-     "at_m": 48.4,
+     "at_m": 45.42,
+     "width_m": 0.7,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 46.52,
+     "width_m": 0.7,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 44.87,
+     "low_m": 4.2,
+     "high_m": 13.1
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 45.97,
+     "low_m": 4.2,
+     "high_m": 13.1
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 47.07,
+     "low_m": 4.2,
+     "high_m": 13.1
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 48.9,
      "width_m": 1.2,
      "levels": [
       1,
       2,
       3
      ]
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 35.5,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 37.8,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 40.6,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 42.8,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 44.7,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 46.5,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
     },
     {
      "side": "front",
      "kind": "window",
      "at_m": 52.2,
-     "width_m": 1.4,
+     "width_m": 1.3,
      "levels": [
       1,
       2,
@@ -145951,7 +146385,18 @@
     {
      "side": "front",
      "kind": "window",
-     "at_m": 54.6,
+     "at_m": 54.1,
+     "width_m": 1.3,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 56.4,
      "width_m": 1.4,
      "levels": [
       1,
@@ -145962,9 +146407,35 @@
     {
      "side": "front",
      "kind": "balcony",
-     "at_m": 58.4,
-     "width_m": 3.8,
-     "fins": "open",
+     "at_m": 58.9,
+     "width_m": 3.1,
+     "openings": [
+      [
+       -0.8,
+       0.7
+      ],
+      [
+       0.8,
+       0.75,
+       "door"
+      ]
+     ],
+     "pilasters": [
+      0
+     ],
+     "bracket": true,
+     "levels": [
+      1,
+      2,
+      3
+     ],
+     "cover": true
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 61.12,
+     "width_m": 0.7,
      "levels": [
       1,
       2,
@@ -145974,10 +146445,9 @@
     {
      "side": "front",
      "kind": "window",
-     "at_m": 62.6,
-     "width_m": 1.6,
+     "at_m": 62.22,
+     "width_m": 0.7,
      "levels": [
-      0,
       1,
       2,
       3
@@ -145985,11 +146455,31 @@
     },
     {
      "side": "front",
+     "kind": "fin",
+     "at_m": 60.57,
+     "low_m": 4.2,
+     "high_m": 14.5
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 61.67,
+     "low_m": 4.2,
+     "high_m": 14.5
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 62.77,
+     "low_m": 4.2,
+     "high_m": 14.5
+    },
+    {
+     "side": "front",
      "kind": "window",
-     "at_m": 65.6,
-     "width_m": 1.6,
+     "at_m": 65.9,
+     "width_m": 1.5,
      "levels": [
-      0,
       1,
       2,
       3
@@ -146001,7 +146491,6 @@
      "at_m": 69.5,
      "width_m": 1.2,
      "levels": [
-      0,
       1,
       2,
       3
@@ -146010,9 +146499,35 @@
     {
      "side": "front",
      "kind": "balcony",
-     "at_m": 73.4,
-     "width_m": 3.4,
-     "fins": "open",
+     "at_m": 75.1,
+     "width_m": 3.1,
+     "openings": [
+      [
+       -0.8,
+       0.7
+      ],
+      [
+       0.8,
+       0.75,
+       "door"
+      ]
+     ],
+     "pilasters": [
+      0
+     ],
+     "bracket": true,
+     "levels": [
+      1,
+      2,
+      3
+     ],
+     "cover": true
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 72.88,
+     "width_m": 0.7,
      "levels": [
       1,
       2,
@@ -146022,12 +146537,62 @@
     {
      "side": "front",
      "kind": "window",
-     "at_m": 77.2,
-     "width_m": 1.6,
+     "at_m": 71.78,
+     "width_m": 0.7,
      "levels": [
       1,
       2,
       3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 73.43,
+     "low_m": 4.2,
+     "high_m": 14.1
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 72.33,
+     "low_m": 4.2,
+     "high_m": 14.1
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 71.23,
+     "low_m": 4.2,
+     "high_m": 14.1
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 77.8,
+     "width_m": 1.5,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 69.3,
+     "width_m": 1.6,
+     "levels": [
+      0
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 72.2,
+     "width_m": 1.6,
+     "levels": [
+      0
      ]
     },
     {
@@ -146077,35 +146642,57 @@
       0,
       1,
       2
+     ],
+     "openings": [
+      [
+       -0.75,
+       0.65
+      ],
+      [
+       0.3,
+       0.65,
+       "door"
+      ],
+      [
+       1.35,
+       0.65
+      ]
+     ],
+     "pilasters": [
+      -0.22,
+      0.83,
+      1.88
      ]
     },
     {
      "side": "right",
      "kind": "dormer",
      "at_m": 12.8,
-     "sill_m": 10.75,
+     "sill_m": 9.95,
      "width_m": 1.6
     },
     {
      "side": "right",
      "kind": "dormer",
      "at_m": 15.2,
-     "sill_m": 10.75,
+     "sill_m": 9.95,
      "width_m": 1.6
     },
     {
      "side": "right",
      "kind": "dormer",
      "at_m": 18.2,
-     "sill_m": 10.75,
-     "width_m": 1.6
+     "sill_m": 9.95,
+     "width_m": 1.6,
+     "out_m": 1.5
     },
     {
      "side": "right",
      "kind": "dormer",
      "at_m": 20.9,
-     "sill_m": 10.75,
-     "width_m": 1.6
+     "sill_m": 9.95,
+     "width_m": 1.6,
+     "out_m": 1.5
     },
     {
      "side": "right",
@@ -146168,42 +146755,6 @@
      "levels": [
       0
      ]
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 33.2,
-     "sill_m": 14.3
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 36.0,
-     "sill_m": 14.3
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 39.3,
-     "sill_m": 14.3
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 41.8,
-     "sill_m": 14.3
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 44.9,
-     "sill_m": 14.3
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 47.6,
-     "sill_m": 14.3
     },
     {
      "side": "back",
@@ -146654,7 +147205,7 @@
       8.55,
       11.35
      ],
-     "fins": "loggia",
+     "fins": true,
      "rail": "#3d4148",
      "levels": [
       0,
@@ -146675,7 +147226,7 @@
       8.55,
       11.35
      ],
-     "fins": "loggia",
+     "fins": true,
      "rail": "#3d4148",
      "levels": [
       0,
@@ -146891,7 +147442,7 @@
     },
     {
      "side": "front",
-     "from_m": 45.9,
+     "from_m": 47.65,
      "to_m": 50.6,
      "low_m": 4.4,
      "high_m": 13.6,
@@ -146899,10 +147450,26 @@
     },
     {
      "side": "front",
-     "from_m": 67.9,
-     "to_m": 70.9,
-     "low_m": 0.8,
+     "from_m": 57.55,
+     "to_m": 60.65,
+     "low_m": 4.4,
      "high_m": 14.3,
+     "color": "#5f636a"
+    },
+    {
+     "side": "front",
+     "from_m": 60.75,
+     "to_m": 64.05,
+     "low_m": 4.4,
+     "high_m": 14.3,
+     "color": "#5f636a"
+    },
+    {
+     "side": "front",
+     "from_m": 71.05,
+     "to_m": 76.65,
+     "low_m": 4.4,
+     "high_m": 13.8,
      "color": "#5f636a"
     },
     {
@@ -146969,42 +147536,42 @@
    "lettering": [
     {
      "side": "front",
-     "at_m": 31.6,
-     "base_m": 7.875,
-     "height_m": 0.45,
+     "at_m": 29.9,
+     "base_m": 7.78,
+     "height_m": 0.42,
      "text": "WOJSKA"
     },
     {
      "side": "front",
-     "at_m": 31.6,
-     "base_m": 7.2,
-     "height_m": 0.45,
+     "at_m": 29.9,
+     "base_m": 7.15,
+     "height_m": 0.42,
      "text": "POLSKIEGO"
     },
     {
      "side": "front",
-     "at_m": 34.23,
-     "base_m": 7.2,
-     "height_m": 0.6525,
+     "at_m": 32.36,
+     "base_m": 7.15,
+     "height_m": 0.609,
      "text": "53"
     },
     {
      "side": "front",
-     "at_m": 53.2,
+     "at_m": 52.6,
      "base_m": 7.83,
      "height_m": 0.42,
      "text": "WOJSKA"
     },
     {
      "side": "front",
-     "at_m": 53.2,
+     "at_m": 52.6,
      "base_m": 7.2,
      "height_m": 0.42,
      "text": "POLSKIEGO"
     },
     {
      "side": "front",
-     "at_m": 55.66,
+     "at_m": 55.06,
      "base_m": 7.2,
      "height_m": 0.609,
      "text": "53"
@@ -147071,6 +147638,14 @@
      ],
      "height_m": 1.6
     }
+   ],
+   "niches": [
+    [
+     25.5,
+     27.8,
+     4,
+     6.2
+    ]
    ],
    "colors": {
     "wall": "#b9bdc3",
@@ -147180,7 +147755,7 @@
     {
      "rect_m": [
       24.9,
-      31,
+      32.9,
       5.0,
       19.5
      ],
@@ -147198,7 +147773,7 @@
     {
      "rect_m": [
       55.5,
-      60,
+      57.7,
       1.6,
       14.1
      ],
@@ -147206,7 +147781,25 @@
     },
     {
      "rect_m": [
+      57.7,
       60,
+      2.8,
+      14.1
+     ],
+     "height_m": 14.1
+    },
+    {
+     "rect_m": [
+      60,
+      63.9,
+      2.8,
+      15.2
+     ],
+     "height_m": 14
+    },
+    {
+     "rect_m": [
+      63.9,
       64.5,
       1.8,
       15.2
@@ -147224,7 +147817,7 @@
     },
     {
      "rect_m": [
-      31.1,
+      32.9,
       34.800000000000004,
       4.9,
       19.6
@@ -147233,7 +147826,10 @@
      "mansard_m": 3.25,
      "mansard_sides": [
       "front"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
@@ -147247,7 +147843,10 @@
      "mansard_sides": [
       "front",
       "back"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
@@ -147260,7 +147859,10 @@
      "mansard_m": 2.95,
      "mansard_sides": [
       "front"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
@@ -147273,13 +147875,16 @@
      "mansard_m": 3.25,
      "mansard_sides": [
       "front"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     },
     {
      "rect_m": [
       44.5,
-      49.3,
-      6.0,
+      47.1,
+      4.9,
       19.6
      ],
      "height_m": 17.0,
@@ -147287,7 +147892,26 @@
      "mansard_sides": [
       "front",
       "back"
-     ]
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
+    },
+    {
+     "rect_m": [
+      47.1,
+      49.3,
+      6.0,
+      19.6
+     ],
+     "height_m": 17.0,
+     "mansard_m": 2.95,
+     "mansard_sides": [
+      "back"
+     ],
+     "mansard_shift_m": {
+      "front": 0.5
+     }
     }
    ],
    "stacks": [
@@ -147615,8 +148239,21 @@
     {
      "side": "front",
      "kind": "balcony",
-     "at_m": 26.5,
-     "width_m": 2.9,
+     "at_m": 26.700000000000003,
+     "width_m": 2.7,
+     "depth_m": 0.45,
+     "openings": [
+      [
+       -0.3,
+       0.8
+      ],
+      [
+       0.5,
+       0.75,
+       "door"
+      ]
+     ],
+     "cover": true,
      "levels": [
       1,
       2,
@@ -147627,107 +148264,6 @@
      "side": "front",
      "kind": "window",
      "at_m": 29.6,
-     "width_m": 1.5,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 33.0,
-     "width_m": 1.5,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 35.8,
-     "width_m": 1.5,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 39.1,
-     "width_m": 1.1,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "balcony",
-     "at_m": 42.8,
-     "width_m": 4.4,
-     "fins": true,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 47.4,
-     "width_m": 1.1,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 52.4,
-     "width_m": 1.5,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 55.4,
-     "width_m": 1.5,
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "balcony",
-     "at_m": 59.6,
-     "width_m": 3.8,
-     "fins": "open",
-     "levels": [
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "window",
-     "at_m": 63,
      "width_m": 1.2,
      "levels": [
       1,
@@ -147738,6 +148274,292 @@
     {
      "side": "front",
      "kind": "window",
+     "at_m": 40.1,
+     "width_m": 1.2,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 32.1,
+     "width_m": 1.5,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 35.0,
+     "width_m": 1.5,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 37.4,
+     "width_m": 1.5,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "balcony",
+     "at_m": 42.7,
+     "width_m": 3.1,
+     "openings": [
+      [
+       -0.8,
+       0.7
+      ],
+      [
+       0.8,
+       0.75,
+       "door"
+      ]
+     ],
+     "pilasters": [
+      0
+     ],
+     "bracket": true,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 44.92,
+     "width_m": 0.7,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 46.02,
+     "width_m": 0.7,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 44.37,
+     "low_m": 4.2,
+     "high_m": 13.1
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 45.47,
+     "low_m": 4.2,
+     "high_m": 13.1
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 46.57,
+     "low_m": 4.2,
+     "high_m": 13.1
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 48.4,
+     "width_m": 1.2,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 35.0,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 37.3,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 40.1,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 42.3,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 44.2,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "dormer",
+     "at_m": 46.0,
+     "sill_m": 14.3,
+     "width_m": 1.6,
+     "out_m": 1.1
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 51.9,
+     "width_m": 1.4,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 54.4,
+     "width_m": 1.4,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 56.6,
+     "width_m": 1.4,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "balcony",
+     "at_m": 59.4,
+     "width_m": 3.1,
+     "openings": [
+      [
+       -0.8,
+       0.7
+      ],
+      [
+       0.8,
+       0.75,
+       "door"
+      ]
+     ],
+     "pilasters": [
+      0
+     ],
+     "bracket": true,
+     "levels": [
+      1,
+      2,
+      3
+     ],
+     "cover": true
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 61.62,
+     "width_m": 0.7,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 62.72,
+     "width_m": 0.7,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 61.07,
+     "low_m": 4.2,
+     "high_m": 14.0
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 62.17,
+     "low_m": 4.2,
+     "high_m": 14.0
+    },
+    {
+     "side": "front",
+     "kind": "fin",
+     "at_m": 63.27,
+     "low_m": 4.2,
+     "high_m": 14.0
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 65.9,
+     "width_m": 1.4,
+     "levels": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "side": "front",
+     "kind": "window",
      "at_m": 52.4,
      "width_m": 1.5,
      "levels": [
@@ -147752,42 +148574,6 @@
      "levels": [
       0
      ]
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 33.0,
-     "sill_m": 14.1
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 35.6,
-     "sill_m": 14.1
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 39.1,
-     "sill_m": 14.1
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 41.6,
-     "sill_m": 14.1
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 44.6,
-     "sill_m": 14.1
-    },
-    {
-     "side": "front",
-     "kind": "dormer",
-     "at_m": 47.2,
-     "sill_m": 14.1
     },
     {
      "side": "back",
@@ -148170,7 +148956,7 @@
       8.55,
       11.35
      ],
-     "fins": "loggia",
+     "fins": true,
      "rail": "#e6e8ea",
      "levels": [
       0,
@@ -148191,7 +148977,7 @@
       8.55,
       11.35
      ],
-     "fins": "loggia",
+     "fins": true,
      "rail": "#e6e8ea",
      "levels": [
       0,
@@ -148399,8 +149185,8 @@
     },
     {
      "side": "front",
-     "from_m": 45.1,
-     "to_m": 49.1,
+     "from_m": 40.95,
+     "to_m": 47.0,
      "low_m": 4.4,
      "high_m": 13.6,
      "color": "#55585f"
@@ -148478,6 +149264,7 @@
     }
    ],
    "base_cuts": [],
+   "niches": [],
    "colors": {
     "wall": "#c6cacf",
     "trim": "#eceeef",
@@ -148807,7 +149594,7 @@
      "kind": "balcony",
      "at_m": 35.4,
      "width_m": 2.6,
-     "fins": "open",
+     "bracket": true,
      "levels": [
       1,
       2,
@@ -149102,6 +149889,7 @@
    "canopy": [],
    "lettering": [],
    "base_cuts": [],
+   "niches": [],
    "colors": {
     "wall": "#c6cacf",
     "trim": "#eceeef",

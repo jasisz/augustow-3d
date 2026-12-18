@@ -10,13 +10,18 @@ params = {
   "colors": {"wall", "roof", "trim"?, "glass"?, "recess"?, "accent"?, "sheet"?, "rail"?, "plinth"?, "base"?, "door"?},
   "base_m": 4.1,                                  # height of the whole outline outside the bodies (shops, porches)
   "canopy"?: [[side, from, to], ...],             # sloping sheet along the top of the base
-  "bodies": [{"rect_m": [t0, t1, d0, d1], "height_m", "mansard_m"?: 3.2, "mansard_in_m"?: 1.5, "mansard_out_m"?: 0.75,
+  "bodies": [{"rect_m": [t0, t1, d0, d1], "height_m", "mansard_m"?: 3.2, "mansard_in_m"?: 1.5, "mansard_shift_m"?: 0,
               "mansard_sides"?: ["front", "back"]}],   # the top floor leans back by mansard_in_m under a steep sheet roof;
-                                                  # the sheet runs on at the same pitch to mansard_out_m, e.g. over balconies
+                                                  # mansard_shift_m moves that whole floor forward, e.g. as a ceiling over balconies,
+                                                  # on every side or {"front": 0.5}
+  "niches"?: [[t0, t1, d0, d1], ...],             # recesses cut into the bodies from the ground up, e.g. for a loggia
   "base_cuts"?: [{"rect_m", "height_m"}],         # parts of the base that are lower, e.g. under a loggia
   "sills_m": [2.9, 5.75, 8.6, 11.4],              # window sills, storey by storey
   "stacks": [{"side": "front" | "back" | "left" | "right", "at_m", "kind"?: "window" | "balcony" | "stair" | "door" |
-              "dormer" | "gate", "width_m"?, "height_m"?, "levels"?: [0, 1, ...], "sill_m"?, "from_m"?, "fins"?: true, "rail"?: color,
+              "dormer" | "gate" | "fin", "width_m"?, "height_m"?, "levels"?: [0, 1, ...], "sill_m"?, "from_m"?, "out_m"?: 0.6, "fins"?: true (an accent frame round a loggia), "rail"?: color,
+              "openings"?: [[offset_m, width_m] | [offset_m, width_m, "door"], ...],   # behind a balcony, to the viewer's right
+              "pilasters"?: [offset_m, ...], "bracket"?: true, "cover"?: true,          # accent strips, beam below, slab above
+              "low_m"?, "high_m"?,                                                      # a fin: an upright accent strip
               "sills_m"?: [...], "steps"?: 4}],      # own sills (staircase landings), steps in front of a door
   "lettering": [{"side", "at_m", "base_m", "height_m", "text", "color"?, "from_m"?}],   # capitals and digits painted on a wall
   "paint": [{"side", "from_m", "to_m", "low_m", "high_m", "color", "start_m"?}],
@@ -65,12 +70,16 @@ class _Estate(_Street):
         self.bases = len(self.zones)
         for body in params["bodies"]:
             top, rise = float(body["height_m"]), float(body.get("mansard_m", 0))
-            self.zones.append((self.polygon.intersection(self.rect(body["rect_m"])), top - rise))
+            zone = self.polygon.intersection(self.rect(body["rect_m"]))
+            for niche in params.get("niches") or []:
+                zone = zone.difference(self.rect(niche))
+            self.zones.append((zone, top - rise))
             if rise:
-                lean, sides = float(body.get("mansard_in_m", 1.5)), body.get("mansard_sides", ("front", "back"))
+                lean = {side: float(body.get("mansard_in_m", 1.5)) - _shift(body, side) for side in SIDES}
+                sides = body.get("mansard_sides", ("front", "back"))
                 t0, t1, d0, d1 = body["rect_m"]
-                inner = (t0 + lean * ("left" in sides), t1 - lean * ("right" in sides),
-                         d0 + lean * ("front" in sides), d1 - lean * ("back" in sides))
+                inner = (t0 + lean["left"] * ("left" in sides), t1 - lean["right"] * ("right" in sides),
+                         d0 + lean["front"] * ("front" in sides), d1 - lean["back"] * ("back" in sides))
                 self.zones.append((self.polygon.intersection(self.rect(inner)), top))
         self.cache = {}
 
@@ -121,8 +130,17 @@ class _Estate(_Street):
         return self.p(at, wall + sign * out, y) if side in ("front", "back") else self.p(wall + sign * out, at, y)
 
 
+def _shift(body, side):
+    shift = body.get("mansard_shift_m", 0)
+    return float(shift.get(side, 0) if isinstance(shift, dict) else shift)
+
+
 def _massing(st):
+    bodies = unary_union([zone for zone, _ in st.zones[st.bases:]], grid_size=0.001)
     for index, (zone, height) in enumerate(st.zones):
+        if index < st.bases:
+            zone = zone.difference(bodies)            # a body brings its own ground floor; two walls in one plane flicker
+            zone = zone.buffer(-0.15, join_style="mitre").buffer(0.15, join_style="mitre")    # nor leave slivers in front of it
         color = st.base if index < st.bases else st.wall
         for part in _pieces(zone):
             ring = list(part.exterior.coords)[:-1]
@@ -135,7 +153,7 @@ def _massing(st):
                 x, z = side.at(0.5, -0.2)
                 if not st.solid(height + 0.1).covers(Point(x, z)):
                     st.surfaces.wall(side, 0, 1, height - 0.22, height + 0.04, st.sheet, 0.05)  # sheet coping
-                if index < st.bases:
+                if height <= st.base_m or zone.intersects(st.polygon.exterior):
                     st.surfaces.wall(side, 0, 1, -SINK_M, min(0.7, height), st.plinth, 0.05)
 
 
@@ -148,10 +166,9 @@ def _mansards(st):
         for side in body.get("mansard_sides", ("front", "back")):
             ends = (t0, t1) if side in ("front", "back") else (d0, d1)
             wall = dict(front=d0, back=d1, left=t0, right=t1)[side]
-            lean = float(body.get("mansard_in_m", 1.5))
-            out = float(body.get("mansard_out_m", 0.75))
-            edge = low - max(0.0, out - 0.75) * rise / (lean + 0.75)
-            lower = [st.point(side, at, wall, out, edge) for at in ends]
+            shift = _shift(body, side)
+            lean = float(body.get("mansard_in_m", 1.5)) - shift
+            lower = [st.point(side, at, wall, 0.75 + shift, low) for at in ends]
             upper = [st.point(side, at, wall, -lean + 0.1, top + 0.05) for at in ends]
             back = [st.point(side, at, wall, 0.0, low) for at in ends]
             head = [st.point(side, at, wall, -lean, low) for at in ends]
@@ -227,6 +244,13 @@ def _window(st, side, at, wall, width, sill, height, offset=0.03):
         st.surfaces.wall(panel, f - 0.04 / panel.length, f + 0.04 / panel.length, sill, sill + height, st.frame, offset + 0.11)
 
 
+def _openings(width):
+    """A window with a balcony door beside it; behind a wide balcony a door to one room and a wide window to another."""
+    if width >= 3.8:
+        return [(-width * 0.24, 0.85, "door"), (width * 0.2, 1.7)]
+    return [(-0.4, 0.9), (0.45, 0.75, "door")]
+
+
 def _stack(st, spec, sills):
     side, at, kind = spec["side"], float(spec["at_m"]), spec.get("kind", "window")
     if side not in SIDES:
@@ -253,18 +277,22 @@ def _stack(st, spec, sills):
         return
     if kind == "dormer":
         width, low, height = spec.get("width_m", 1.7), float(spec["sill_m"]), spec.get("height_m", 1.45)
-        wall = wall_at(low - 0.5)      # the storey below, which the sheet starts from
-        out = 0.6
-        st.block(side, at, wall, -1.9, out, width, low, low + height, st.wall)
+        wall = wall_at(low - 0.9)      # the storey below, which the sheet starts from
+        out = float(spec.get("out_m", 0.6))
+        st.block(side, at, wall, out - 2.5, out, width, low, low + height, st.wall)
         peak = low + height + width * 0.42
         f = lambda t, out, y: st.point(side, t, wall, out, y)  # noqa: E731
         st.surfaces.face(st.wall, [f(at - width / 2, out, low + height), f(at + width / 2, out, low + height), f(at, out, peak)])
         for s in (-1, 1):
             st.surfaces.face(st.sheet, [f(at + s * (width / 2 + 0.14), out + 0.14, low + height - 0.1), f(at, out + 0.14, peak + 0.04),
-                                        f(at, -1.9, peak + 0.04), f(at + s * (width / 2 + 0.14), -1.9, low + height - 0.1)])
+                                        f(at, out - 2.5, peak + 0.04), f(at + s * (width / 2 + 0.14), out - 2.5, low + height - 0.1)])
         panel = st.panel(side, at, wall, width + 0.4)
         st.opening(panel, panel.length / 2, width * 0.66, low + 0.25, height - 0.4, dict(no_sill=True, bars=False), frame=0.07,
                    offset=out)
+        return
+    if kind == "fin":
+        low, high = float(spec["low_m"]), float(spec["high_m"])
+        st.block(side, at, wall_at((low + high) / 2), -0.05, spec.get("out_m", 0.3), spec.get("width_m", 0.22), low, high, st.accent)
         return
     levels = spec.get("levels", range(len(sills)))
     for level in levels:
@@ -283,24 +311,35 @@ def _stack(st, spec, sills):
                     st.surfaces.wall(st.panel(side, place, wall, width * unit), 0, 1, sill - 0.08, sill + 1.53, st.accent, 0.05)
         elif kind == "balcony":
             width, deep = spec.get("width_m", 3.0), spec.get("depth_m", 1.2)
-            floor = sill - 0.95
-            _window(st, side, at - width * 0.16, wall, min(width * 0.45, 1.5), sill, 1.4)
-            _window(st, side, at + width * 0.26, wall, 0.8, floor + 0.12, 2.2)
+            floor, right = sill - 0.95, 1 if side in ("front", "right") else -1
+            for offset, wide, *door in spec.get("openings") or _openings(width):
+                low, high = (floor + 0.12, 2.2) if door else (sill, 1.4)
+                _window(st, side, at + right * offset, wall, wide, low, high)
+            for offset in spec.get("pilasters", ()):
+                st.surfaces.wall(st.panel(side, at + right * offset, wall, 0.36), 0, 1, floor, floor + 2.6, st.accent, 0.08)
             st.block(side, at, wall, 0, deep, width, floor - 0.2, floor, st.trim)
-            st.block(side, at, wall, deep - 0.07, deep, width, floor + 0.12, floor + 1.0, rail)
-            for s in (-1, 1):
-                st.block(side, at + s * (width / 2 - 0.035), wall, 0, deep, 0.07, floor + 0.12, floor + 1.0, rail)
+            if spec.get("bracket"):
+                st.block(side, at, wall, 0, deep - 0.05, 0.28, floor - 0.55, floor - 0.2, st.accent)
+            for low, high in ((0.1, 0.68), (0.8, 1.05)):           # a tall and a low board with a gap between them
+                st.block(side, at, wall, deep - 0.07, deep, width, floor + low, floor + high, rail)
+            for s in (-1, 1):                                       # open bars at the ends
+                end = at + s * (width / 2 - 0.035)
+                st.block(side, end, wall, 0, deep, 0.05, floor + 0.98, floor + 1.05, rail)
+                for k in range(1, 5):
+                    st.block(side, end, wall, deep * k / 5 - 0.015, deep * k / 5 + 0.015, 0.03, floor, floor + 0.98, rail)
         else:
             raise ValueError(f"{st.where}: unknown stack kind {kind!r}")
+    if kind == "balcony" and spec.get("cover"):
+        wall, low = wall_at(sills[max(levels)] + 0.6), sills[max(levels)] + 1.85
+        st.block(side, at, wall, 0, spec.get("depth_m", 1.2), spec.get("width_m", 3.0), low, low + 0.2, st.wall)
     if kind == "balcony" and spec.get("fins"):
         width, deep = spec.get("width_m", 3.0), spec.get("depth_m", 1.2)
         low, high = sills[min(levels)] - 1.15, sills[max(levels)] + 2.1
         wall = wall_at(sills[max(levels)] + 0.6)
-        for s in (-1, 0, 1) if spec["fins"] == "open" else (-1, 1):
-            st.block(side, at + s * (width / 2 + 0.1), wall, 0 if s else deep - 0.1, deep + 0.1, 0.2, low, high, st.accent)
+        for s in (-1, 1):
+            st.block(side, at + s * (width / 2 + 0.1), wall, 0, deep + 0.1, 0.2, low, high, st.accent)
         st.block(side, at, wall, deep - 0.15, deep + 0.1, width + 0.4, high - 0.3, high, st.accent)
-        if spec["fins"] == "loggia":
-            st.block(side, at, wall, 0, deep, width + 0.4, high - 0.15, high + 0.15, st.wall)
+        st.block(side, at, wall, 0, deep, width + 0.4, high - 0.15, high + 0.15, st.wall)
 
 
 def estate_block(model, frame):

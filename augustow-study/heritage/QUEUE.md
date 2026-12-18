@@ -206,3 +206,4 @@ NOWY TYP `estate_block` (silnik: `harness/landmark_estate.py`): bloki Wojska Pol
 Elewacje od Norwida według Street View (loggie, klatki, mansardy, napisy). Braki: schody i podjazdy przed usługami, szyldy; układ części okien od podwórek i oba fronty
 Chreptowicza 3 są szacowane. Chreptowicza 5–13 to zwykłe czterokondygnacyjne płyty (następny kandydat na typ, z numerami
 i pomarańczowymi polami przy klatkach).
+- 2026-12-18 (poprawka): bloki WP 47/51/53 - rozstaw osi od ulicy policzony ze Street View (47 na wprost), balkony z dwoma otworami i belką, pionowe pasy, wnęki, piętro wysunięte nad balkony od Norwida. Szacowane: które otwory to drzwi, prawa część 53.

@@ -3738,10 +3738,10 @@ _SILLS = [1.6, 5.5, 8.45, 11.4, 14.35]
 _LANDINGS = [3.95, 6.8, 9.65, 12.5]
 
 
-def _estate(way, name, anchor, turn, accent, bodies, stacks, measured, seen, *, base=4.1, signs=(), cuts=(), canopy=(), paint=(), rail="#3d4148",
+def _estate(way, name, anchor, turn, accent, bodies, stacks, measured, seen, *, base=4.1, signs=(), cuts=(), niches=(), canopy=(), paint=(), rail="#3d4148",
             wall="#c6cacf", recess="#5f636a"):
     e = entry(way, name, anchor, dict(
-        frame_turn_deg=turn, base_m=base, sills_m=_SILLS, canopy=list(canopy), lettering=list(signs), base_cuts=list(cuts),
+        frame_turn_deg=turn, base_m=base, sills_m=_SILLS, canopy=list(canopy), lettering=list(signs), base_cuts=list(cuts), niches=list(niches),
         colors=dict(wall=wall, trim="#eceeef", roof="#7c8083", glass="#728a96", recess=recess, accent=accent, sheet="#6b7782",
                     rail=rail, plinth="#85888c", base="#b9bdc2", door="#4a4f55", frame="#f4f5f5"),
         bodies=bodies, stacks=stacks, paint=list(paint)), measured, seen, [])
@@ -3811,8 +3811,8 @@ _WING = [2.95, 5.75, 8.55, 11.35]
 def _wing(wide, narrow, plain, recess, accent_rail):
     """A courtyard wing towards Norwida: a wide and a narrow loggia in accent frames on every storey, a dark recess with a
     small window between them and a light wall with two windows; low basement windows under all of it."""
-    S = _S("back", "balcony", sum(wide) / 2, width_m=wide[1] - wide[0] - .45, depth_m=1.35, sills_m=_WING, fins="loggia", rail=accent_rail)
-    S += _S("back", "balcony", sum(narrow) / 2, width_m=narrow[1] - narrow[0] - .45, depth_m=1.35, sills_m=_WING, fins="loggia", rail=accent_rail)
+    S = _S("back", "balcony", sum(wide) / 2, width_m=wide[1] - wide[0] - .45, depth_m=1.35, sills_m=_WING, fins=True, rail=accent_rail)
+    S += _S("back", "balcony", sum(narrow) / 2, width_m=narrow[1] - narrow[0] - .45, depth_m=1.35, sills_m=_WING, fins=True, rail=accent_rail)
     S += _S("back", "window", sum(recess) / 2, width_m=.8, height_m=1.2, sills_m=_WING)
     S += _S("back", "window", plain[0] + 1.5, plain[0] + 3.2, width_m=1.0, height_m=1.5, sills_m=_WING)
     S += _S("back", "window", wide[0] + 1.5, wide[1] - 1.5, plain[0] + 1.5, plain[0] + 3.2, width_m=.8, height_m=.45, sill_m=-.15, levels=[0])
@@ -3823,36 +3823,50 @@ def _wing(wide, narrow, plain, recess, accent_rail):
 def _tall(o, d, back, high, recess_d):
     """The five-storey middle: a mansard all along the street, on the courtyard side only over the two bays."""
     both, street = ["front", "back"], ["front"]
-    rows = [((31, 34.7, d, back), high + .3, street), ((34.7, 38.1, d, back), high, both), ((38.1, 42, d, back - 1.9), high, street),
-            ((42, 44.4, d, back - .4), high + .3, street), ((44.4, 50, recess_d, back), high, both)]
-    return [dict(rect_m=[r[0] + o, r[1] + o, r[2], r[3]], height_m=h, mansard_m=round(h - 14.05, 2), mansard_sides=sides) for r, h, sides in rows]
+    rows = [((32.8, 34.7, d, back), high + .3, street), ((34.7, 38.1, d, back), high, both), ((38.1, 42, d, back - 1.9), high, street),
+            ((42, 44.4, d, back - .4), high + .3, street), ((44.4, 47, d, back), high, both), ((47, 50, recess_d, back), high, ["back"])]
+    return [dict(rect_m=[r[0] + o, r[1] + o, r[2], r[3]], height_m=h, mansard_m=round(h - 14.05, 2), mansard_sides=sides,
+                 mansard_shift_m=dict(front=.5)) for r, h, sides in rows]
+
+
+def _middle(o):
+    """The street side of the middle, the same in 47, 51 and 53 (`o` shifts it, 47 is 0): a loggia in a niche, five axes of
+    windows, the balcony group under the mansard and six dormers standing out with the top floor."""
+    S = _S("front", "balcony", 26.6 + o, width_m=2.7, depth_m=.45, openings=[[-.3, .8], [.5, .75, "door"]], cover=True, **_UP)
+    S += _S("front", "window", 29.5 + o, 40.0 + o, width_m=1.2, **_UP) + _S("front", "window", 32.0 + o, 34.9 + o, 37.3 + o, width_m=1.5, **_UP)
+    S += _group(42.6 + o, 13.1) + _S("front", "window", 48.3 + o, width_m=1.2, **_UP)
+    return S + _S("front", "dormer", *[round(t + o, 2) for t in (34.9, 37.2, 40.0, 42.2, 44.1, 45.9)], sill_m=14.3, width_m=1.6, out_m=1.1)
+
+
+def _group(at, high, way=1, **more):
+    """A balcony with two openings and an accent beam below it, then two narrow windows between three full-height accent
+    fins on its right (`way` 1) or left (-1)."""
+    S = _S("front", "balcony", at, width_m=3.1, openings=[[-.8, .7], [.8, .75, "door"]], pilasters=[0], bracket=True, **_UP, **more)
+    S += _S("front", "window", *[round(at + way * v, 2) for v in (2.22, 3.32)], width_m=.7, **_UP)
+    return S + _S("front", "fin", *[round(at + way * v, 2) for v in (1.67, 2.77, 3.87)], low_m=4.2, high_m=high)
 
 
 _UP = dict(levels=[1, 2, 3])
 
 
 def _wp47():
-    red, dark = "#e2492c", "#5f636a"
+    red, dark = "#f0592e", "#5f636a"
     bodies = [dict(rect_m=r, height_m=h) for r, h in [
         ((0, 4.8, 19.0, 27.7), 13.3), ((4.8, 7.2, 19, 23.8), 13.3), ((7.2, 10.2, 19, 25.8), 14.7), ((10.2, 16.6, 19.0, 26.2), 14.7), ((2, 3.6, 15.8, 19.3), 14.6), ((3.4, 10, 9.2, 19.3), 14.9),
-        ((10, 15.6, 10.8, 19.3), 14.6), ((15.6, 18.8, 6.4, 17.5), 14.6), ((18.8, 25.2, 3.7, 17.2), 14.3), ((25.2, 31, 4.9, 19.1), 14.1),
-        ((50, 54, 6.6, 19), 14.1), ((54, 60.5, 4.1, 20.5), 14.1), ((60.5, 63.6, 5.4, 23.1), 13.8), ((60.5, 64.4, 10.3, 23.1), 13)]]
-    bodies += [dict(rect_m=[62, 66.9, 10.3, 16.3], height_m=13.1, mansard_m=3.3, mansard_sides=["right"]),
-               dict(rect_m=[62, 66.5, 16.3, 21.8], height_m=13.1, mansard_m=3.3, mansard_sides=["right"], mansard_out_m=1.7)]
+        ((10, 15.6, 10.8, 19.3), 14.6), ((15.6, 18.8, 6.4, 17.5), 14.6), ((18.8, 25.2, 3.7, 17.2), 14.3), ((25.2, 32.8, 4.9, 19.1), 14.1),
+        ((50, 54, 6.6, 19), 14.1), ((54, 59.8, 5.4, 20.5), 14.1), ((59.8, 60.5, 4.4, 20.5), 14.1), ((60.5, 63.6, 4.4, 23.1), 13.8), ((60.5, 64.4, 10.3, 23.1), 13)]]
+    bodies += [dict(rect_m=[62, 66.9, 10.3, 16.3], height_m=12.9, mansard_m=4.1, mansard_in_m=1.9, mansard_sides=["right"]),
+               dict(rect_m=[62, 66.5, 16.3, 21.8], height_m=12.9, mansard_m=4.1, mansard_in_m=1.9, mansard_sides=["right"], mansard_shift_m=.9)]
     bodies += _tall(0, 5.0, 19.1, 17.1, 6.3)
     S = _shops(8.2, 18.6, skip=(13,)) + _shops(26, 36.5, skip=(30.5,)) + _shops(38.2, 61, skip=(43, 51, 58)) + _S("front", "window", 64.4, width_m=2.4, levels=[0], sill_m=.95, height_m=1.9)
     S += _S("front", "window", 6.6, width_m=1.9, **_UP) + _S("front", "window", 11.6, 14.0, width_m=1.2, **_UP)
     S += _S("front", "window", 17.2, width_m=1.3, **_UP) + _S("front", "window", 21.2, width_m=1.9, **_UP)
-    S += _S("front", "balcony", 26.6, width_m=2.7, **_UP) + _S("front", "window", 29.4, 32.7, 35.4, width_m=1.5, **_UP)
-    S += _S("front", "window", 38.3, width_m=1.1, **_UP) + _S("front", "balcony", 42.2, width_m=4.6, fins=True, **_UP)
-    S += _S("front", "window", 47.6, width_m=1.2, **_UP) + _S("front", "window", 52.2, width_m=1.2, **_UP)
-    S += _S("front", "window", 55.6, width_m=1.5, **_UP) + _S("front", "balcony", 58.7, width_m=3.0, fins="open", **_UP)
-    S += _S("front", "window", 62.0, width_m=1.2, **_UP)
-    S += _S("front", "dormer", 32.7, 35.4, 38.6, 41.2, 43.8, 47.6, sill_m=14.3)
+    S += _middle(0) + _S("front", "window", 52.1, width_m=1.3, **_UP)
+    S += _group(58.1, 14.1, -1, cover=True) + _S("front", "window", 61.6, width_m=1.4, **_UP)
     stairs, P = _stairs([(22, 26.3, 14.2, 23.6, 3), (38.1, 42, 17.1, 41, 4)], red)
     P += [dict(side="front", from_m=10.1, to_m=15.4, low_m=4.4, high_m=14.3, color=dark),
-          dict(side="front", from_m=45.1, to_m=49.9, low_m=4.4, high_m=13.9, color=dark),
-          dict(side="front", from_m=50.1, to_m=53.9, low_m=4.4, high_m=13.8, color=dark)]
+          dict(side="front", from_m=47.05, to_m=47.6, low_m=4.4, high_m=13.9, color=dark),
+          dict(side="front", from_m=54.05, to_m=59.75, low_m=4.4, high_m=13.8, color=dark)]
     S += stairs + _court(0, "#3d4148") + _S("back", "window", 18.4, 20.7, width_m=1.2, **_UP)
     S += _S("back", "door", 20.8, width_m=1.1) + _S("back", "gate", 18.3, width_m=1.8, height_m=2.6, sill_m=.1)
     S += _S("back", "window", 51.6, 53.6, width_m=1.4) + _S("back", "balcony", 56.4, width_m=2.4, **_UP) + _S("back", "window", 58.6, width_m=1.5) + _S("back", "window", 62, width_m=1.6)
@@ -3861,15 +3875,16 @@ def _wp47():
     S, P = S + wing, P + dark_wing
     S += _S("left", "window", 20.7, width_m=1.1) + _S("left", "window", 12.6, 14.6, width_m=1.2)
     low = [1.35, 4.15, 6.95]                                     # the first balcony is almost at the ground
-    S += _S("right", "window", 12.0, 14.6, width_m=1.3, sills_m=low, levels=[0, 1, 2]) + _S("right", "dormer", 12.0, 14.6, 18, 20.4, sill_m=10.15, width_m=1.6)
-    S += _S("right", "balcony", 19, width_m=4.8, depth_m=1.4, sills_m=low, levels=[0, 1, 2])
+    S += _S("right", "window", 12.0, 14.6, width_m=1.3, sills_m=low, levels=[0, 1, 2]) + _S("right", "dormer", 12.0, 14.6, sill_m=9.35, width_m=1.6) + _S("right", "dormer", 18, 20.4, sill_m=9.35, width_m=1.6, out_m=1.5)
+    S += _S("right", "balcony", 19, width_m=4.8, depth_m=1.4, sills_m=low, levels=[0, 1, 2], openings=[[-.65, .65], [.3, .65, "door"], [1.25, .65]])
     return _estate(245272772, "Blok, ul. Wojska Polskiego 47", [22.9748560, 53.8397048], -5.4, red, bodies, S,
         "shops about 4.1 m, stepped bodies 13-15 m, the middle 17 m under a mansard, courtyard porches about 4 m.",
         "light grey plaster with dark recesses and red fields by the staircases, dark balcony rails, red fins, dormers in a row; "
         "shopfront divisions and some courtyard windows are estimates.",
         canopy=[["front", 6.7, 18.7], ["front", 25.2, 62]], paint=P,
         cuts=[dict(rect_m=[10.2, 17, 26.2, 28], height_m=1.6), dict(rect_m=[4.8, 7.2, 23.8, 28], height_m=1.6), dict(rect_m=[66.5, 68, 16.3, 22], height_m=.2)],
-        signs=_sign("front", 29.2, "WOJSKA/POLSKIEGO", "47", 7.25, .42) + _sign("back", 30.2, "WOJSKA/POLSKIEGO", "47", 3.35, .4)
+        niches=[[25.45, 27.75, 4, 6.1]],
+        signs=_sign("front", 29.8, "WOJSKA/POLSKIEGO", "47", 7.15, .42) + _sign("right", 6.9, "WOJSKA/POLSKIEGO", "47", 8.2, .42) + _sign("back", 30.2, "WOJSKA/POLSKIEGO", "47", 3.35, .4)
               + _sign("back", 53.0, "WOJSKA/POLSKIEGO", "47", 3.35, .4))
 
 
@@ -3877,32 +3892,29 @@ def _wp51():
     lime, dark = "#b7c42f", "#5f636a"
     bodies = [dict(rect_m=r, height_m=h) for r, h in [
         ((0, 5.5, 19.3, 27.6), 13.3), ((5.5, 8.3, 19.3, 24.5), 13.3), ((8.3, 11.1, 19.5, 26.4), 14.8), ((11.1, 17.3, 19.5, 26.9), 14.8), ((3.2, 4.8, 16.4, 20), 14.7), ((4.4, 10, 9.4, 20), 14.9),
-        ((10, 16.4, 11.1, 20.1), 14.7), ((16.4, 19.4, 6.4, 17.4), 14.2), ((19.4, 25.8, 3.9, 17.4), 14.1), ((25.8, 31, 5.0, 19.6), 14.1),
-        ((50.7, 56.1, 2.4, 16.7), 14.2), ((56.1, 60.7, 1.7, 14.4), 14.7), ((60.7, 67.8, 3.3, 19.7), 14.8), ((67.8, 71, 6.5, 19.7), 14.6),
-        ((71, 79, 4.8, 20.4), 14.1), ((77.9, 81.8, 11.4, 23.8), 14.0)]]
-    bodies += [dict(rect_m=[79.4, 85.0, 11.4, 16.9], height_m=13.7, mansard_m=3.3, mansard_sides=["right"]),
-               dict(rect_m=[79.4, 84.5, 16.9, 22.4], height_m=13.7, mansard_m=3.3, mansard_sides=["right"], mansard_out_m=1.7)]
+        ((10, 16.4, 11.1, 20.1), 14.7), ((16.4, 19.4, 6.4, 17.4), 14.2), ((19.4, 25.8, 3.9, 17.4), 14.1), ((25.8, 33.4, 5.0, 19.6), 14.1),
+        ((50.7, 55.3, 2.4, 16.7), 14.2), ((55.3, 56.1, 1.7, 16.7), 14.2), ((56.1, 57.5, 1.7, 14.4), 14.7), ((57.5, 60.7, 4.1, 14.4), 14.7), ((60.7, 64.1, 4.1, 19.7), 14.8), ((64.1, 67.8, 3.2, 19.7), 14.8), ((67.8, 71, 6.5, 19.7), 14.6),
+        ((71, 76.7, 4.8, 20.4), 14.1), ((76.7, 79, 3.6, 20.4), 14.1), ((77.9, 81.8, 11.4, 23.8), 14.0)]]
+    bodies += [dict(rect_m=[79.4, 85.0, 11.4, 16.9], height_m=13.4, mansard_m=4.0, mansard_in_m=1.9, mansard_sides=["right"]),
+               dict(rect_m=[79.4, 84.5, 16.9, 22.4], height_m=13.4, mansard_m=4.0, mansard_in_m=1.9, mansard_sides=["right"], mansard_shift_m=.9)]
     bodies += _tall(.6, 5.0, 19.8, 17.3, 6.0)
-    bodies[-5]["rect_m"][0] = 31
     S = _shops(7.4, 21, skip=(14,)) + _shops(23, 59.5, skip=(41.5, 57)) + _shops(74.6, 76.8)
     S += _S("front", "window", 7.2, width_m=1.9, **_UP) + _S("front", "window", 12, 14.8, width_m=1.2, **_UP)
     S += _S("front", "window", 17.9, width_m=1.3, **_UP) + _S("front", "window", 22.4, width_m=1.9, **_UP)
-    S += _S("front", "balcony", 27.4, width_m=3.0, **_UP) + _S("front", "window", 30.2, 33.2, 36.0, width_m=1.6, **_UP)
-    S += _S("front", "window", 39.3, width_m=1.2, **_UP) + _S("front", "balcony", 43.4, width_m=4.6, fins=True, levels=[1, 2, 3])
-    S += _S("front", "window", 48.4, width_m=1.2, **_UP) + _S("front", "window", 52.2, 54.6, width_m=1.4, **_UP)
-    S += _S("front", "balcony", 58.4, width_m=3.8, fins="open", **_UP) + _S("front", "window", 62.6, 65.6, width_m=1.6)
-    S += _S("front", "window", 69.5, width_m=1.2) + _S("front", "balcony", 73.4, width_m=3.4, fins="open", **_UP) + _S("front", "window", 77.2, width_m=1.6, **_UP)
+    S += _middle(.6) + _S("front", "window", 52.2, 54.1, width_m=1.3, **_UP) + _S("front", "window", 56.4, width_m=1.4, **_UP)
+    S += _group(58.9, 14.5, cover=True) + _S("front", "window", 65.9, width_m=1.5, **_UP) + _S("front", "window", 69.5, width_m=1.2, **_UP)
+    S += _group(75.1, 14.1, -1, cover=True) + _S("front", "window", 77.8, width_m=1.5, **_UP) + _S("front", "window", 69.3, 72.2, width_m=1.6, levels=[0])
     # The end towards Norwida: windows, then wide balconies on three storeys under a leaning roof with dormers.
     low = [1.95, 4.75, 7.55]                                     # the first balcony is about a metre above the ground
     S += _S("right", "window", 12.8, 15.2, width_m=1.3, sills_m=low, levels=[0, 1, 2])
-    S += _S("right", "balcony", 19.6, width_m=5.0, depth_m=1.4, sills_m=low, levels=[0, 1, 2])
-    S += _S("right", "dormer", 12.8, 15.2, 18.2, 20.9, sill_m=10.75, width_m=1.6)
+    S += _S("right", "balcony", 19.6, width_m=5.0, depth_m=1.4, sills_m=low, levels=[0, 1, 2], openings=[[-.75, .65], [.3, .65, "door"], [1.35, .65]], pilasters=[-.22, .83, 1.88])
+    S += _S("right", "dormer", 12.8, 15.2, sill_m=9.95, width_m=1.6) + _S("right", "dormer", 18.2, 20.9, sill_m=9.95, width_m=1.6, out_m=1.5)
     S += _S("right", "window", 12.8, 15.2, 18.2, 20.9, width_m=.8, height_m=.45, sill_m=-.5, levels=[0]) + _S("right", "window", 5.6, 8.8, width_m=1.4, levels=[0])
-    S += _S("front", "dormer", 33.2, 36.0, 39.3, 41.8, 44.9, 47.6, sill_m=14.3)
     stairs, P = _stairs([(21.8, 26.9, 14.1, 23.7, 3), (38.7, 42.6, 17.3, 41.7, 4), (56.1, 60.6, 14.2, 59, 3), (73.2, 77.8, 14.1, 76.3, 3)], lime)
     P += [dict(side="front", from_m=10.1, to_m=16.3, low_m=4.4, high_m=14.4, color=dark),
-          dict(side="front", from_m=45.9, to_m=50.6, low_m=4.4, high_m=13.6, color=dark),
-          dict(side="front", from_m=67.9, to_m=70.9, low_m=.8, high_m=14.3, color=dark)]
+          dict(side="front", from_m=47.65, to_m=50.6, low_m=4.4, high_m=13.6, color=dark),
+          dict(side="front", from_m=57.55, to_m=60.65, low_m=4.4, high_m=14.3, color=dark), dict(side="front", from_m=60.75, to_m=64.05, low_m=4.4, high_m=14.3, color=dark),
+          dict(side="front", from_m=71.05, to_m=76.65, low_m=4.4, high_m=13.8, color=dark)]
     S += stairs + _court(.6, "#3d4148") + _S("back", "window", 18.4, 20.4, width_m=1.2)
     S += _S("back", "balcony", 52.2, width_m=2.3, **_UP) + _S("back", "door", 52.2, width_m=1.3) + _S("back", "window", 54.8, width_m=1.5)
     S += _S("back", "balcony", 61.7, width_m=2.1, **_UP) + _S("back", "window", 64.2, width_m=1.5) + _S("back", "window", 66.6, width_m=.9) + _S("back", "window", 69.2, 71.6, width_m=1.4)
@@ -3916,7 +3928,8 @@ def _wp51():
         "divisions and most courtyard windows are estimates.",
         canopy=[["front", 6.4, 21.9], ["front", 22.3, 60.5], ["front", 73.7, 84.4]], paint=P,
         cuts=[dict(rect_m=[84.5, 87, 16.9, 22.5], height_m=.75), dict(rect_m=[11.1, 17.3, 26.9, 29], height_m=1.6), dict(rect_m=[5.5, 8.3, 24.5, 28], height_m=1.6)],
-        signs=_sign("right", 7.6, "WOJSKA/POLSKIEGO", "51", 8.0, .5, from_m=83) + _sign("front", 31.8, "WOJSKA/POLSKIEGO", "51", 7.2, .45) + _sign("front", 63.2, "WOJSKA/POLSKIEGO", "51", 7.2, .42)
+        niches=[[26.05, 28.35, 4, 6.2]],
+        signs=_sign("right", 7.6, "WOJSKA/POLSKIEGO", "51", 8.0, .5, from_m=83) + _sign("front", 30.4, "WOJSKA/POLSKIEGO", "51", 7.15, .42) + _sign("front", 52.6, "WOJSKA/POLSKIEGO", "51", 7.15, .4)
               + _sign("back", 30.8, "WOJSKA/POLSKIEGO", "51", 3.35, .4))
 
 
@@ -3924,22 +3937,19 @@ def _wp53():
     amber, dark = "#e8a52c", "#55585f"
     bodies = [dict(rect_m=r, height_m=h) for r, h in [
         ((0, 5.1, 20, 28.3), 13.2), ((5.1, 7.6, 19.4, 25.2), 13.3), ((7.6, 10.6, 19.4, 26.6), 14.1), ((10.6, 16.6, 19.4, 26.8), 14.1), ((1.6, 3.3, 17, 20.1), 13.9), ((3.1, 6, 11.9, 20.1), 14), ((6, 10, 9.2, 20), 14),
-        ((10, 14.8, 11.1, 20), 13.9), ((14.8, 18.5, 7.0, 17.8), 14), ((18.5, 24.9, 4.2, 17.8), 14), ((24.9, 31, 5.0, 19.5), 14),
-        ((49.2, 55.5, 2.1, 15.8), 14), ((55.5, 60, 1.6, 14.1), 14.1), ((60, 64.5, 1.8, 15.2), 14), ((64.5, 67.5, 3.4, 15.2), 13.9)]]
+        ((10, 14.8, 11.1, 20), 13.9), ((14.8, 18.5, 7.0, 17.8), 14), ((18.5, 24.9, 4.2, 17.8), 14), ((24.9, 32.9, 5.0, 19.5), 14),
+        ((49.2, 55.5, 2.1, 15.8), 14), ((55.5, 57.7, 1.6, 14.1), 14.1), ((57.7, 60, 2.8, 14.1), 14.1), ((60, 63.9, 2.8, 15.2), 14), ((63.9, 64.5, 1.8, 15.2), 14), ((64.5, 67.5, 3.4, 15.2), 13.9)]]
     bodies += _tall(.1, 4.9, 19.6, 17.0, 6.0)
     bodies[-1]["rect_m"][1] = 49.3
     S = _shops(6.9, 19.6, skip=(13,)) + _shops(21.3, 36, skip=(28.5,)) + _shops(38.2, 48.8, skip=(43,))
     S += _S("front", "window", 8, width_m=1.9, **_UP) + _S("front", "window", 11.4, 13.6, width_m=1.2, **_UP)
     S += _S("front", "window", 16.6, width_m=1.2, **_UP) + _S("front", "window", 21.4, width_m=1.9, **_UP)
-    S += _S("front", "balcony", 26.5, width_m=2.9, **_UP) + _S("front", "window", 29.6, 33.0, 35.8, width_m=1.5, **_UP)
-    S += _S("front", "window", 39.1, width_m=1.1, **_UP) + _S("front", "balcony", 42.8, width_m=4.4, fins=True, **_UP)
-    S += _S("front", "window", 47.4, width_m=1.1, **_UP) + _S("front", "window", 52.4, 55.4, width_m=1.5, **_UP)
-    S += _S("front", "balcony", 59.6, width_m=3.8, fins="open", **_UP) + _S("front", "window", 63, width_m=1.2, **_UP)
+    S += _middle(.1) + _S("front", "window", 51.9, 54.4, width_m=1.4, **_UP) + _S("front", "window", 56.6, width_m=1.4, **_UP)
+    S += _group(59.4, 14.0, cover=True) + _S("front", "window", 65.9, width_m=1.4, **_UP)
     S += _S("front", "window", 52.4, 55.4, width_m=1.5, levels=[0])
-    S += _S("front", "dormer", 33.0, 35.6, 39.1, 41.6, 44.6, 47.2, sill_m=14.1)
     stairs, P = _stairs([(21.9, 26.6, 14, 23.4, 3), (38.2, 42.1, 17, 41.2, 4), (55.6, 60, 14.1, 58.4, 3)], amber, dark)
     P += [dict(side="front", from_m=10.1, to_m=14.7, low_m=4.4, high_m=13.7, color=dark),
-          dict(side="front", from_m=45.1, to_m=49.1, low_m=4.4, high_m=13.6, color=dark)]
+          dict(side="front", from_m=40.95, to_m=47.0, low_m=4.4, high_m=13.6, color=dark)]
     white = "#e6e8ea"
     S += stairs + _court(.1, white) + _S("back", "window", 18.0, 20.4, width_m=1.4, **_UP) + _S("back", "door", 20.2, width_m=1.2, color="#c8452f")
     S += _S("back", "window", 51.4, 53.4, width_m=.8) + _S("back", "gate", 65.4, width_m=2.8, height_m=3.2, sill_m=0)
@@ -3954,7 +3964,8 @@ def _wp53():
         "towards Chreptowicza; shopfront divisions and most courtyard windows are estimates.",
         canopy=[["front", 6, 20.3], ["front", 20.5, 49.2]], paint=P, wall="#b9bdc3", recess=dark,
         cuts=[dict(rect_m=[10.6, 16.6, 26.8, 29], height_m=1.6), dict(rect_m=[5.1, 7.6, 25.2, 29], height_m=1.6)],
-        signs=_sign("front", 31.6, "WOJSKA/POLSKIEGO", "53", 7.2, .45) + _sign("front", 53.2, "WOJSKA/POLSKIEGO", "53", 7.2, .42)
+        niches=[[25.5, 27.8, 4, 6.2]],
+        signs=_sign("front", 29.9, "WOJSKA/POLSKIEGO", "53", 7.15, .42) + _sign("front", 52.6, "WOJSKA/POLSKIEGO", "53", 7.2, .42)
               + _sign("back", 19.4, "WOJSKA/POLSKIEGO", "53", 3.75, .42) + _sign("back", 52.4, "WOJSKA/POLSKIEGO", "53", 3.75, .42))
 
 
@@ -3966,7 +3977,7 @@ def _chr1():
     S += _S("front", "balcony", 4.8, width_m=3.4, **_UP) + _S("front", "window", 8.4, width_m=1.2, **_UP)
     S += _S("front", "balcony", 12.6, width_m=3.4, **_UP) + _S("front", "window", 15.8, width_m=1.3, **_UP) + _S("front", "balcony", 18.9, width_m=3.2, **_UP)
     S += _S("front", "window", 22.4, width_m=1.3, **_UP) + _S("front", "balcony", 25.4, width_m=3.4, **_UP) + _S("front", "window", 28.4, width_m=1.3, **_UP)
-    S += _S("front", "balcony", 31, width_m=2.9, **_UP) + _S("front", "balcony", 35.4, width_m=2.6, fins="open", **_UP)
+    S += _S("front", "balcony", 31, width_m=2.9, **_UP) + _S("front", "balcony", 35.4, width_m=2.6, bracket=True, **_UP)
     S += _S("front", "dormer", 11.4, 14, 16.6, 19.2, 22.8, 25.4, 28.0, 30.6, sill_m=14.0)
     S += _S("back", "dormer", 14.0, 17.0, 20.2, 23.4, 26.2, sill_m=14.0)
     S += _S("back", "window", 14.0, 17.0, 23.4, width_m=1.5) + _S("back", "window", 20.2, width_m=2.2) + _S("back", "door", 15.2, 27.4, width_m=1.4)
