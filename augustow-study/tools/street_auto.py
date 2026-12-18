@@ -13,6 +13,7 @@ import numpy as np
 from pyproj import Transformer
 from shapely import contains_xy
 from shapely.geometry import Point, shape
+from shapely.geometry import box, Polygon
 from shapely.ops import nearest_points, transform
 
 warnings.filterwarnings("ignore")
@@ -56,7 +57,40 @@ def measure(way, want):
     h = bilinear(sx, sy, surf, pts[..., 0].ravel(), pts[..., 1].ravel()) - bilinear(gx, gy, ground, pts[..., 0].ravel(), pts[..., 1].ravel())
     h = np.where(contains_xy(poly, pts[..., 0].ravel(), pts[..., 1].ravel()), h, np.nan).reshape(len(ds), len(ts))
     lon, lat = inv.transform(anchor.x, anchor.y)
-    return name, [round(lon, 7), round(lat, 7)], W, D, h
+    frame = Polygon([(float(np.dot(np.array(q) - o, t)), float(np.dot(np.array(q) - o, n))) for q in poly.exterior.coords])
+    return name, [round(lon, 7), round(lat, 7)], W, D, h, frame
+
+
+def roof_rects(frame, W, D):
+    """Rectangles of the street frame that together cover an L-, T- or U-shaped outline, largest first, so that no
+    roof hangs over the empty part of the oriented rectangle. One rectangle when the outline nearly fills it."""
+    frame = frame.buffer(0)
+    if frame.area >= 0.9 * W * D:
+        return [(0.0, W, 0.0, D)]
+    def cuts(values, top):
+        out = [0.0]
+        for v in sorted(min(max(v, 0.0), top) for v in values) + [top]:
+            if v - out[-1] > 0.8: out.append(v)
+        out[-1] = top
+        return out
+    ts, ds = cuts([q[0] for q in frame.exterior.coords], W), cuts([q[1] for q in frame.exterior.coords], D)
+    inside = np.array([[frame.intersection(box(ts[i], ds[j], ts[i + 1], ds[j + 1])).area >
+                        0.6 * (ts[i + 1] - ts[i]) * (ds[j + 1] - ds[j]) for i in range(len(ts) - 1)] for j in range(len(ds) - 1)])
+    rects = []
+    while inside.any() and len(rects) < 4:
+        best = None
+        for j0 in range(len(ds) - 1):
+            for j1 in range(j0 + 1, len(ds)):
+                for i0 in range(len(ts) - 1):
+                    for i1 in range(i0 + 1, len(ts)):
+                        if inside[j0:j1, i0:i1].all():
+                            area = (ts[i1] - ts[i0]) * (ds[j1] - ds[j0])
+                            if best is None or area > best[0]: best = (area, i0, i1, j0, j1)
+        area, i0, i1, j0, j1 = best
+        if rects and (area < 6 or min(ts[i1] - ts[i0], ds[j1] - ds[j0]) < 1.6):
+            break
+        rects.append((ts[i0], ts[i1], ds[j0], ds[j1])); inside[j0:j1, i0:i1] = False
+    return rects
 
 
 def roof_of(h):
@@ -72,18 +106,20 @@ def roof_of(h):
 
 
 def build(o):
-    road, anchor, W, D, h = measure(o["way"], o.get("street", ""))
+    road, anchor, W, D, h, frame = measure(o["way"], o.get("street", ""))
+    rects = roof_rects(frame, W, D); m0, m1, n0, n1 = rects[0]
     eave, ridge, kind, along = roof_of(h)
     n = int(o.get("storeys", 1))
     if "eave_m" in o: eave = float(o["eave_m"])
     elif kind != "flat": eave = min(max(eave - 0.3, 2.7 * n + 0.2), 3.9 * n + 0.6, ridge - 0.8)
     if o.get("roof_kind"): kind = o["roof_kind"]
     if o.get("ridge"): along = o["ridge"]
+    elif len(rects) > 1: along = "parallel" if m1 - m0 >= n1 - n0 else "perpendicular"   # ridge along the main wing
     if kind == "flat":      # one level: the usual roof height, not the eave of a pitched reading or a tree above it
         ok = h[np.isfinite(h) & (h > 2.2)]
         eave = ridge = float(o.get("eave_m", np.percentile(ok, 60) if ok.size else 3.0 * n + 0.5))
     else:                   # a crown over the roof reads as a ridge: no steeper than about 50 degrees
-        ridge = min(float(o.get("ridge_m", ridge)), eave + 0.6 * (D if along == "parallel" else W))
+        ridge = min(float(o.get("ridge_m", ridge)), eave + 0.6 * ((n1 - n0) if along == "parallel" else (m1 - m0)))
         ridge = max(ridge, eave + 0.8)
     plinth = float(o.get("plinth_m", 0.5)); floor = (eave - plinth - 0.25) / n
     win_h = min(1.75, max(1.1, floor - 1.35)); wide = float(o.get("window_m", 1.15))
@@ -121,9 +157,18 @@ def build(o):
                                    spacing_m=1.5, arched=bool(g.get("arched")))
         front["gables"] = [gable]
     part = dict(kind=kind, ridge=along, ridge_m=round(ridge, 2))
-    roof_d = dict(overhang_m=float(o.get("overhang_m", 0.4)), parts=[part])
+    parts = [part]
+    if len(rects) > 1 and kind != "flat":   # an outline with wings: one roof per wing instead of one over the whole rectangle
+        part["rect_m"] = [round(v, 2) for v in rects[0]]
+        pitch = (ridge - eave) / (((n1 - n0) if along == "parallel" else (m1 - m0)) / 2)
+        for a0, a1, b0, b1 in rects[1:]:
+            wing = "parallel" if a1 - a0 >= b1 - b0 else "perpendicular"
+            half = min(a1 - a0, b1 - b0) / 2
+            parts.append(dict(kind="gable" if kind == "half_hip" else kind, ridge=wing, rect_m=[round(v, 2) for v in (a0, a1, b0, b1)],
+                              ridge_m=round(eave + max(0.6, min(pitch, 1.0) * half), 2)))
+    roof_d = dict(overhang_m=float(o.get("overhang_m", 0.4)), parts=parts)
     if o.get("dormers") and kind != "flat" and along == "parallel":
-        k = int(o["dormers"]); spots = [W * (i + 0.5) / k for i in range(k)]
+        k = int(o["dormers"]); spots = [m0 + (m1 - m0) * (i + 0.5) / k for i in range(k)] if n0 < 1.0 else []
         if g: spots = [s for s in spots if not W * g.get("from", 0.3) - 0.8 < s < W * g.get("to", 0.7) + 0.8]
         roof_d["dormers"] = [dict(t_m=round(s, 2), width_m=1.5, height_m=1.3, up=0.2, kind=o.get("dormer_kind", "gable"),
                                   color=o.get("dormer_color", wall)) for s in spots]
