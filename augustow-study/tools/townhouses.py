@@ -430,6 +430,168 @@ E.append(entry(228291564, "Urząd Miejski w Augustowie, ul. Młyńska 35", [22.9
      photo("20211031 133858 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-31"),
      photo("7738 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-31")]))
 
+# Garrison church (former Orthodox church of 1896, now Our Lady of Częstochowa): yellow brick, front tower with a
+# tall dark spire on a ring of columns. The spire is above the lidar returns: its height is an estimate from photos.
+E.append(entry(245272553, "Kościół pw. Matki Bożej Częstochowskiej (dawna cerkiew garnizonowa)", [23.0039632, 53.8571324], dict(
+    eave_m=8.2, plinth_m=0.9,
+    colors=dict(wall="#c9b684", side="#c9b684", trim="#bfa566", plinth="#77716c", roof="#8a4a40", gable="#c9b684", glass="#4d555c",
+                door="#7a2f2a", frame="#e8e2d0", stone="#8d8983"),
+    cornice=dict(height_m=0.7, dentils=True), string_courses_m=[2.0, 6.3],
+    pilasters=dict(at_t_m=[1.4, 6.6, 12.9, 18.1], width_m=0.7),
+    storeys=[dict(sill_m=2.3, height_m=3.6, width_m=1.1, arched=True, surround=True)],
+    front=dict(bays_t_m=[3.9, 15.6],
+               doors=[dict(t_m=9.65, width_m=1.9, height_m=3.3, steps=4, arched=True, color="#7a2f2a")],
+               gables=[dict(t0_m=7.2, t1_m=12.1, eave_m=5.6, peak_m=8.6, projection_m=1.1, plain=True)]),
+    facades=dict(right=dict(bays_m=[4.6, 9.4, 14.2, 19.0, 29.4]), left=dict(bays_m=[12.3, 22.7, 27.5, 32.3, 37.1]),
+                 back=dict(bays_m=[])),
+    annexes=[dict(rect_m=[-1, 5.6, 33.2, 42.5], height_m=5.3, color="#c9b684"), dict(rect_m=[13.9, 20.5, 33.2, 42.5], height_m=5.3, color="#c9b684"),
+             dict(rect_m=[5.6, 13.9, 37.4, 42.5], height_m=5.6, color="#c9b684")],
+    blocks=[dict(rect_m=[7.0, 12.6, 1.4, 7.0], from_m=8.2, to_m=16.2, color="#c9b684", top="#3d4044"),
+            dict(rect_m=[6.7, 12.9, 1.1, 7.3], from_m=16.2, to_m=16.6, color="#3d4044", top="#3d4044"),
+            dict(rect_m=[7.7, 11.9, 2.1, 6.3], from_m=16.6, to_m=18.0, color="#c9b684", top="#3d4044"),
+            dict(rect_m=[7.9, 8.9, 1.34, 1.4], from_m=12.6, to_m=15.0, color="#3a3632", top="#3a3632"),
+            dict(rect_m=[9.3, 10.3, 1.34, 1.4], from_m=12.6, to_m=15.0, color="#3a3632", top="#3a3632"),
+            dict(rect_m=[10.7, 11.7, 1.34, 1.4], from_m=12.6, to_m=15.0, color="#3a3632", top="#3a3632"),
+            dict(rect_m=[12.6, 12.66, 2.3, 3.3], from_m=12.6, to_m=15.0, color="#3a3632", top="#3a3632"),
+            dict(rect_m=[6.94, 7.0, 2.3, 3.3], from_m=12.6, to_m=15.0, color="#3a3632", top="#3a3632"),
+            dict(rect_m=[12.6, 12.66, 3.7, 4.7], from_m=12.6, to_m=15.0, color="#3a3632", top="#3a3632"),
+            dict(rect_m=[6.94, 7.0, 3.7, 4.7], from_m=12.6, to_m=15.0, color="#3a3632", top="#3a3632"),
+            dict(rect_m=[12.6, 12.66, 5.1, 6.1], from_m=12.6, to_m=15.0, color="#3a3632", top="#3a3632"),
+            dict(rect_m=[6.94, 7.0, 5.1, 6.1], from_m=12.6, to_m=15.0, color="#3a3632", top="#3a3632"),
+            dict(rect_m=[11.34, 11.78, 4.71, 5.15], from_m=18.0, to_m=20.2, color="#d9d5c8", shape="column"),
+            dict(rect_m=[10.31, 10.75, 5.74, 6.18], from_m=18.0, to_m=20.2, color="#d9d5c8", shape="column"),
+            dict(rect_m=[8.85, 9.29, 5.74, 6.18], from_m=18.0, to_m=20.2, color="#d9d5c8", shape="column"),
+            dict(rect_m=[7.82, 8.26, 4.71, 5.15], from_m=18.0, to_m=20.2, color="#d9d5c8", shape="column"),
+            dict(rect_m=[7.82, 8.26, 3.25, 3.69], from_m=18.0, to_m=20.2, color="#d9d5c8", shape="column"),
+            dict(rect_m=[8.85, 9.29, 2.22, 2.66], from_m=18.0, to_m=20.2, color="#d9d5c8", shape="column"),
+            dict(rect_m=[10.31, 10.75, 2.22, 2.66], from_m=18.0, to_m=20.2, color="#d9d5c8", shape="column"),
+            dict(rect_m=[11.34, 11.78, 3.25, 3.69], from_m=18.0, to_m=20.2, color="#d9d5c8", shape="column"),
+            dict(rect_m=[6.13, 13.47, 0.53, 7.87], from_m=20.20, to_m=20.65, color="#454a50", top="#454a50"),
+            dict(rect_m=[6.20, 13.40, 0.60, 7.80], from_m=20.65, to_m=21.10, color="#454a50", top="#454a50"),
+            dict(rect_m=[6.30, 13.30, 0.70, 7.70], from_m=21.10, to_m=21.55, color="#454a50", top="#454a50"),
+            dict(rect_m=[6.48, 13.12, 0.88, 7.52], from_m=21.55, to_m=22.00, color="#454a50", top="#454a50"),
+            dict(rect_m=[6.65, 12.95, 1.05, 7.35], from_m=22.00, to_m=22.45, color="#454a50", top="#454a50"),
+            dict(rect_m=[6.83, 12.77, 1.23, 7.17], from_m=22.45, to_m=22.90, color="#454a50", top="#454a50"),
+            dict(rect_m=[7.00, 12.60, 1.40, 7.00], from_m=22.90, to_m=23.35, color="#454a50", top="#454a50"),
+            dict(rect_m=[7.18, 12.42, 1.58, 6.82], from_m=23.35, to_m=23.80, color="#454a50", top="#454a50"),
+            dict(rect_m=[7.35, 12.25, 1.75, 6.65], from_m=23.80, to_m=24.25, color="#454a50", top="#454a50"),
+            dict(rect_m=[7.52, 12.08, 1.92, 6.48], from_m=24.25, to_m=24.70, color="#454a50", top="#454a50"),
+            dict(rect_m=[7.67, 11.93, 2.07, 6.33], from_m=24.70, to_m=25.15, color="#454a50", top="#454a50"),
+            dict(rect_m=[7.82, 11.78, 2.22, 6.18], from_m=25.15, to_m=25.60, color="#454a50", top="#454a50"),
+            dict(rect_m=[7.97, 11.63, 2.37, 6.03], from_m=25.60, to_m=26.05, color="#454a50", top="#454a50"),
+            dict(rect_m=[8.12, 11.48, 2.52, 5.88], from_m=26.05, to_m=26.50, color="#454a50", top="#454a50"),
+            dict(rect_m=[8.22, 11.38, 2.62, 5.78], from_m=26.50, to_m=26.95, color="#454a50", top="#454a50"),
+            dict(rect_m=[8.32, 11.28, 2.72, 5.68], from_m=26.95, to_m=27.40, color="#454a50", top="#454a50"),
+            dict(rect_m=[8.42, 11.18, 2.82, 5.58], from_m=27.40, to_m=27.85, color="#454a50", top="#454a50"),
+            dict(rect_m=[8.52, 11.08, 2.92, 5.48], from_m=27.85, to_m=28.30, color="#454a50", top="#454a50"),
+            dict(rect_m=[8.61, 10.99, 3.01, 5.39], from_m=28.30, to_m=28.75, color="#454a50", top="#454a50"),
+            dict(rect_m=[8.69, 10.91, 3.09, 5.31], from_m=28.75, to_m=29.20, color="#454a50", top="#454a50"),
+            dict(rect_m=[8.77, 10.83, 3.17, 5.23], from_m=29.20, to_m=29.65, color="#454a50", top="#454a50"),
+            dict(rect_m=[8.85, 10.75, 3.25, 5.15], from_m=29.65, to_m=30.10, color="#454a50", top="#454a50"),
+            dict(rect_m=[8.94, 10.66, 3.34, 5.06], from_m=30.10, to_m=30.55, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.00, 10.60, 3.40, 5.00], from_m=30.55, to_m=31.00, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.06, 10.54, 3.46, 4.94], from_m=31.00, to_m=31.45, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.12, 10.48, 3.52, 4.88], from_m=31.45, to_m=31.90, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.19, 10.41, 3.59, 4.81], from_m=31.90, to_m=32.35, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.25, 10.35, 3.65, 4.75], from_m=32.35, to_m=32.80, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.30, 10.30, 3.70, 4.70], from_m=32.80, to_m=33.25, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.36, 10.24, 3.76, 4.64], from_m=33.25, to_m=33.70, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.42, 10.18, 3.82, 4.58], from_m=33.70, to_m=34.15, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.47, 10.13, 3.87, 4.53], from_m=34.15, to_m=34.60, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.53, 10.08, 3.92, 4.48], from_m=34.60, to_m=35.05, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.58, 10.03, 3.98, 4.43], from_m=35.05, to_m=35.50, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.63, 9.97, 4.03, 4.38], from_m=35.50, to_m=35.95, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.68, 9.93, 4.08, 4.33], from_m=35.95, to_m=36.40, color="#454a50", top="#454a50"),
+            dict(rect_m=[9.76, 9.84, 4.16, 4.24], from_m=36.4, to_m=38.0, color="#2a2a2a", top="#2a2a2a"),
+            dict(rect_m=[9.5, 10.1, 4.16, 4.24], from_m=37.3, to_m=37.38, color="#2a2a2a", top="#2a2a2a"),
+            dict(rect_m=[18.4, 19.6, 23.0, 26.4], from_m=0.0, to_m=5.2, color="#c9b684", top="#8a4a40"),
+            dict(rect_m=[19.6, 19.66, 24.0, 25.4], from_m=0.9, to_m=3.6, color="#7a2f2a", top="#7a2f2a"),
+            dict(rect_m=[18.4, 19.7, 23.6, 25.8], from_m=5.2, to_m=6.0, color="#8a4a40", top="#8a4a40"),
+            dict(rect_m=[18.4, 19.7, 24.2, 25.2], from_m=6.0, to_m=6.7, color="#8a4a40", top="#8a4a40")],
+    roof=dict(overhang_m=0.4, color="#8a4a40", parts=[
+        dict(rect_m=[1.1, 18.4, 1.1, 33.2], kind="hip", ridge="perpendicular", ridge_m=11.6),
+        dict(rect_m=[5.6, 13.9, 33.2, 37.4], kind="hip", ridge="perpendicular", eave_m=7.6, ridge_m=9.6),
+        dict(rect_m=[6.4, 13.1, 37.4, 41.7], kind="hip", ridge="perpendicular", eave_m=5.6, ridge_m=6.8),
+        dict(rect_m=[1.5, 5.6, 33.2, 37.4], kind="hip", eave_m=5.3, ridge_m=6.2),
+        dict(rect_m=[13.9, 18.0, 33.2, 37.4], kind="hip", eave_m=5.3, ridge_m=6.2)])),
+    "19.5 x 41.7 m; nave eave about 8.2 m and ridge 11.6 m, chancel ridge 9.6 m, apse about 6 m, side rooms about 5.5 m; tower masonry measured to about 20 m, spire tip estimated at about 36 m from photographs.",
+    "yellow brick with brick pilasters and dentil cornice on a stone plinth, tall round-arched windows, a red-brown sheet roof, the gabled porch with a red arched door on the entrance front, the tower over the entrance with belfry openings, a ring of pale columns and a tall dark flared spire with a cross, a gabled side porch, the lower chancel, apse and side rooms; the spire is stepped, the oculi and small upper windows are not modelled.",
+    [photo("Augustów, kościół pw. Matki Boskiej Częstochowskiej 1.JPG", "Platanacero", "Public domain", "2009-10-04"),
+     photo("Augustów, kościół pw. Matki Boskiej Częstochowskiej 3.JPG", "Platanacero", "Public domain", "2009-10-04"),
+     photo("Our Lady of Czestochowa church in Augustow 01.JPG", "Witia", "CC BY-SA 3.0", "2012-08-05")]))
+
+# Divine Mercy church (late 20th century): white, a steep brown roof on a plan turned 45 degrees in its plot, a front
+# tower with a tall cross. The side walls that rise under the roof are drawn as steps.
+E.append(entry(229427625, "Kościół pw. Miłosierdzia Bożego, ul. Waryńskiego", [22.9951735, 53.8425089], dict(
+    frame_turn_deg=45, eave_m=5.0, plinth_m=0.5, blank=["front", "left", "right", "back"],
+    colors=dict(wall="#f1efe8", side="#f1efe8", trim="#f1efe8", plinth="#c9b071", roof="#4f3a33", gable="#f1efe8", glass="#59626c",
+                door="#4a2f25", frame="#f1efe8", stone="#b5b0a6"),
+    cornice=dict(height_m=0.2),
+    storeys=[dict(sill_m=1.2, height_m=2.0, width_m=0.8, surround=False)],
+    front=dict(bays_t_m=[]),
+    blocks=[dict(rect_m=[10.20, 17.40, 0.50, 3.60], from_m=0.0, to_m=11.60, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[8.88, 18.72, 3.60, 4.90], from_m=0.0, to_m=10.28, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[9.26, 9.82, 3.53, 3.60], from_m=2.4, to_m=9.38, color="#59626c", top="#59626c"),
+            dict(rect_m=[17.78, 18.34, 3.53, 3.60], from_m=2.4, to_m=9.38, color="#59626c", top="#59626c"),
+            dict(rect_m=[7.56, 20.04, 4.90, 6.20], from_m=0.0, to_m=8.96, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[7.94, 8.50, 4.83, 4.90], from_m=2.4, to_m=8.06, color="#59626c", top="#59626c"),
+            dict(rect_m=[19.10, 19.66, 4.83, 4.90], from_m=2.4, to_m=8.06, color="#59626c", top="#59626c"),
+            dict(rect_m=[6.24, 21.36, 6.20, 7.50], from_m=0.0, to_m=7.64, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[6.62, 7.18, 6.13, 6.20], from_m=2.4, to_m=6.74, color="#59626c", top="#59626c"),
+            dict(rect_m=[20.42, 20.98, 6.13, 6.20], from_m=2.4, to_m=6.74, color="#59626c", top="#59626c"),
+            dict(rect_m=[4.92, 22.68, 7.50, 8.80], from_m=0.0, to_m=6.32, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[5.30, 5.86, 7.43, 7.50], from_m=2.4, to_m=5.42, color="#59626c", top="#59626c"),
+            dict(rect_m=[21.74, 22.30, 7.43, 7.50], from_m=2.4, to_m=5.42, color="#59626c", top="#59626c"),
+            dict(rect_m=[3.60, 24.00, 8.80, 10.10], from_m=0.0, to_m=5.00, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[3.98, 4.54, 8.73, 8.80], from_m=2.4, to_m=4.10, color="#59626c", top="#59626c"),
+            dict(rect_m=[23.06, 23.62, 8.73, 8.80], from_m=2.4, to_m=4.10, color="#59626c", top="#59626c"),
+            dict(rect_m=[3.60, 24.00, 10.10, 17.30], from_m=0.0, to_m=5.00, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[4.92, 22.68, 17.30, 18.60], from_m=0.0, to_m=6.32, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[6.24, 21.36, 18.60, 19.90], from_m=0.0, to_m=7.64, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[7.56, 20.04, 19.90, 21.20], from_m=0.0, to_m=8.96, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[8.88, 18.72, 21.20, 22.50], from_m=0.0, to_m=10.28, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[10.20, 17.40, 22.50, 23.80], from_m=0.0, to_m=11.60, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[10.20, 17.40, 23.80, 27.00], from_m=0.0, to_m=11.60, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[8.6, 19.0, 0.3, 1.3], from_m=0.0, to_m=17.0, color="#f1efe8", top="#f1efe8"),
+            dict(rect_m=[11.3, 16.3, 0.3, 3.6], from_m=17.0, to_m=19.5, color="#f1efe8", top="#f1efe8"),
+            dict(rect_m=[12.0, 15.6, 0.5, 4.1], from_m=19.5, to_m=26.0, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[12.5, 15.1, 1.0, 3.6], from_m=26.0, to_m=31.0, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[13.1, 14.5, 1.6, 3.0], from_m=31.0, to_m=33.5, color="#f1efe8", top="#4f3a33"),
+            dict(rect_m=[13.72, 13.88, 2.22, 2.38], from_m=33.5, to_m=39.2, color="#5a4a3a", top="#5a4a3a"),
+            dict(rect_m=[12.7, 14.9, 2.22, 2.38], from_m=37.0, to_m=37.2, color="#5a4a3a", top="#5a4a3a"),
+            dict(rect_m=[12.7, 14.9, 0.23, 0.3], from_m=0.4, to_m=4.4, color="#4a2f25", top="#4a2f25"),
+            dict(rect_m=[12.2, 15.4, 0.0, 0.3], from_m=4.4, to_m=4.7, color="#f1efe8", top="#f1efe8"),
+            dict(rect_m=[12.8, 14.8, 0.23, 0.3], from_m=5.4, to_m=11.4, color="#59626c", top="#59626c"),
+            dict(rect_m=[12.7, 14.9, 0.23, 0.3], from_m=13.0, to_m=15.2, color="#9aa3ad", top="#9aa3ad"),
+            dict(rect_m=[9.7, 10.5, 0.23, 0.3], from_m=5.4, to_m=11.4, color="#59626c", top="#59626c"),
+            dict(rect_m=[17.1, 17.9, 0.23, 0.3], from_m=5.4, to_m=11.4, color="#59626c", top="#59626c"),
+            dict(rect_m=[9.7, 10.5, 0.23, 0.3], from_m=1.6, to_m=4.2, color="#59626c", top="#59626c"),
+            dict(rect_m=[17.1, 17.9, 0.23, 0.3], from_m=1.6, to_m=4.2, color="#59626c", top="#59626c"),
+            dict(rect_m=[13.3, 14.3, 0.43, 0.5], from_m=21.5, to_m=23.5, color="#3b2c27", top="#3b2c27"),
+            dict(rect_m=[18.0, 27.4, 25.2, 31.6], from_m=0.0, to_m=6.6, color="#f1efe8", top="#4f3a33")],
+    roof=dict(overhang_m=0.3, color="#4f3a33", parts=[
+        dict(rect_m=[10.20, 17.40, 0.50, 3.60], kind="gable", ridge="perpendicular", eave_m=11.60, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[8.88, 18.72, 3.60, 4.90], kind="gable", ridge="perpendicular", eave_m=10.28, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[7.56, 20.04, 4.90, 6.20], kind="gable", ridge="perpendicular", eave_m=8.96, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[6.24, 21.36, 6.20, 7.50], kind="gable", ridge="perpendicular", eave_m=7.64, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[4.92, 22.68, 7.50, 8.80], kind="gable", ridge="perpendicular", eave_m=6.32, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[3.60, 24.00, 8.80, 10.10], kind="gable", ridge="perpendicular", eave_m=5.00, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[3.60, 24.00, 10.10, 17.30], kind="gable", ridge="perpendicular", eave_m=5.00, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[4.92, 22.68, 17.30, 18.60], kind="gable", ridge="perpendicular", eave_m=6.32, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[6.24, 21.36, 18.60, 19.90], kind="gable", ridge="perpendicular", eave_m=7.64, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[7.56, 20.04, 19.90, 21.20], kind="gable", ridge="perpendicular", eave_m=8.96, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[8.88, 18.72, 21.20, 22.50], kind="gable", ridge="perpendicular", eave_m=10.28, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[10.20, 17.40, 22.50, 23.80], kind="gable", ridge="perpendicular", eave_m=11.60, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[10.20, 17.40, 23.80, 27.00], kind="gable", ridge="perpendicular", eave_m=11.60, ridge_m=15.2, overhang_m=0.15),
+            dict(rect_m=[0.0, 3.8, 10.1, 17.3], kind="gable", eave_m=5.0, ridge_m=7.6),
+            dict(rect_m=[23.8, 27.5, 10.1, 17.3], kind="gable", eave_m=5.0, ridge_m=7.6),
+            dict(rect_m=[18.0, 27.4, 25.2, 31.6], kind="gable", eave_m=6.6, ridge_m=9.5)])),
+    "nave about 20 m wide and 26.5 m long on an eight-sided plan, side eaves about 5 m, ridge about 15.2 m; side wings 3.6 x 7.2 m; tower body measured to about 23 m and the cross to 39.2 m; attached house about 9.4 x 6.4 m, ridge about 9.5 m.",
+    "white render, a steep dark brown roof, the tall white frontispiece with the door, an arched window and a round window, a stepped white tower with a tall cross, slit windows of rising height in the angled walls (drawn as steps), low gabled side wings and the attached house; the tower's dark chevrons and the brick fence are not modelled, and the back was not photographed.",
+    [photo("Augustów, kościół pw. Miłosierdzia Bożego 1.JPG", "Platanacero", "Public domain", "2009-10-01"),
+     photo("Augustów, kościół pw. Miłosierdzia Bożego 2.JPG", "Platanacero", "Public domain", "2009-10-04"),
+     photo("Augustów, kościół pw. Miłosierdzia Bożego 3.JPG", "Platanacero", "Public domain", "2009-10-04")]))
+
 RAKOON = [photo("7589 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-30")]
 E.append(entry(241440042, "Kamienica, Rynek Zygmunta Augusta 25", [22.9770452, 53.8444308], dict(
     eave_m=7.4, plinth_m=0.4, blank=["left", "right"],
@@ -951,6 +1113,213 @@ E.append(entry(250105676, "Kaplica Klęczącego Pana Jezusa, ul. Zygmuntowska 65
 # The chapel is west of the sheet used by entry() for the town centre.
 E[-1]["sources"][0] = dict(GUGIK, name="GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-3",
     url="https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696251_N-34-82-B-d-4-3.asc")
+
+
+# North-east extension. The downtown sheet in entry() does not cover these footprints.
+def _ne_sheet(sheet, number):
+    return dict(GUGIK, name=f"GUGiK NMPT 0.5 m and NMT 1 m, sheet {sheet}",
+                url=f"https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_{number}_{sheet}.asc")
+
+
+_DABEK = _ne_sheet("N-34-83-A-c-3-1", 1696258)
+_LIPOWIEC = _ne_sheet("N-34-83-A-c-3-3", 1696260)
+
+
+def _foresters_hall():
+    j = _Joinery()
+    block, face = j.block, j.face
+    pine, dark, oak, gold = "#503830", "#332726", "#78523b", "#d4a661"
+    roof, iron, stone, glass, white = "#777778", "#884f40", "#88817a", "#303437", "#efece1"
+    # The shoulders at d=7.6 separate the two-storey house from the tall single-room hall.
+    parts = [dict(kind="gable", rect_m=[0, 13.78, 0, 7.57], ridge_m=11.35),
+             dict(kind="gable", ridge="perpendicular", rect_m=[1.05, 12.68, 4.1, 26.65], eave_m=4.75, ridge_m=10.05),
+             dict(kind="gable", rect_m=[1.06, 12.6, 23.45, 29.8], eave_m=3.95, ridge_m=6.9),
+             dict(kind="gable", ridge="perpendicular", rect_m=[4, 9.78, -1.84, 2.8], eave_m=7.02, ridge_m=9.85)]
+    for side, line, hall in (("left", 0, 1.1), ("right", 13.78, 12.65)):
+        for d in (10.3, 14.55, 18.8, 23.05):
+            j.window(side, hall, d, 1.65, 1.04, 4.26, white, glass, transom=0.5)
+        j.window(side, hall, 27.82, 1.04, 1.17, 2.65, white, glass, out=0.16)
+        for level in (1.07, 4.39):
+            face(side, line, 3.78, 7.55, level - 0.88, level, dark, 0.075, 0.1)
+            face(side, line, 3.78, 7.65, level, level + 0.09, oak, 0.16, 0.19)
+    for level in (1.07, 4.39):
+        face("front", 0, 6.89, 13.78, level - 0.88, level, dark, 0.08, 0.12)
+        face("front", 0, 6.89, 13.85, level, level + 0.09, oak, 0.16, 0.19)
+    for t in (2.92, 10.86):
+        parts.append(dict(kind="gable", ridge="perpendicular", rect_m=[t - 0.55, t + 0.55, 0.72, 1.95],
+                          eave_m=8.24, ridge_m=8.93, color=iron, overhang_m=0.05))
+        face("front", 0.72, t, 0.48, 8.26, 8.51, glass)
+    # Three open arches on each tier. Keep daylight between the posts and the window wall.
+    for i in range(4):
+        block(3.76, 10.02, -2.04 - 0.32 * i, -1.71 - 0.32 * i, -0.65, 0.54 - 0.17 * i, stone)
+    block(4, 9.78, -1.8, 0.2, -0.6, 0.55, stone)
+    block(4, 9.78, -1.8, 0.15, 3.65, 3.9, dark, oak)
+    block(3.94, 9.84, -1.87, 0.14, 6.81, 7.04, dark)
+    face("front", 0, 6.89, 1.52, 0.55, 3.02, oak, 0.22, 0.23)
+    face("front", 0, 6.89, 0.05, 0.55, 3.02, dark, 0.25)
+    j.window("front", 0, 6.89, 1.28, 4.03, 6.25, white, glass)
+    for i in range(4):
+        t = 4.16 + 1.82 * i
+        block(t - 0.12, t + 0.12, -1.74, -1.47, 0.5, 6.91, pine)
+        for y in (3.66, 6.84):
+            for sign in (-1, 1):
+                if not 0 <= i + sign < 4:
+                    continue
+                for n in range(6):
+                    x = t + sign * (0.16 + 0.115 * n)
+                    block(x - 0.065, x + 0.065, -1.69, -1.52, y - 0.76 + 0.11 * n, y - 0.43 + 0.11 * n, oak)
+    for y in (3.96, 4.79):
+        block(4.14, 9.64, -1.71, -1.57, y, y + 0.09, gold)
+        for t in (4.16, 9.62):
+            block(t - 0.06, t + 0.06, -1.61, 0, y, y + 0.09, oak)
+    for i in range(8):
+        face("front", -1.61, 6.19 + i * 0.2, 0.05, 4, 4.8, gold)
+    # Radiating boards on the balcony and in the projecting gable.
+    for sign in (-1, 1):
+        for i in range(10):
+            for slope in (0.46, 1.0, 2.0):
+                rise = (i + 0.5) * 0.075
+                face("front", -1.62, 6.89 + sign * (1.04 + rise / slope), 0.15, 4 + rise, 4.09 + rise, gold)
+                face("front", -1.84, 6.89 + sign * rise / slope, 0.16, 7.18 + rise, 7.29 + rise, oak)
+    return dict(eave_m=7.56, plinth_m=0.42, colors=dict(wall=pine, gable=dark, roof=roof, trim=white, frame=white,
+                glass=glass, plinth=stone), cornice=dict(height_m=0.045), blank=["back"],
+        front=dict(bays_t_m=[1.99, 3.47, 5.38, 8.4, 10.31, 11.79]),
+        storeys=[dict(sill_m=y, height_m=1.65, width_m=1.06) for y in (1.25, 4.64)],
+        facades=dict(left=dict(bays_m=[23.7, 26, 28.3]), right=dict(bays_m=[1.48, 3.78, 6.08])),
+        annexes=[dict(rect_m=[-1, 15, 7.59, 26.65], height_m=4.76),
+                 dict(rect_m=[-1, 15, 26.65, 31], height_m=3.96)],
+        roof=dict(overhang_m=0.53, parts=parts), blocks=j.blocks)
+
+
+E.append(entry(440039663, "Dom Drzewiarza, ul. Tartaczna 19", [23.0308887, 53.8536220], _foresters_hall(),
+    "13.8 x 29.8 m. The 7.6 m deep cross wing has a ridge at 11.3 m. A central peak extends forward to d=-2 m. "
+    "Behind the shoulders the narrower hall rises to 10 m and drops to about 5 m at the far end.",
+    "The heritage point lies in this T-plan. The projecting porch and high cross roof face SSE to Tartaczna, "
+    "with the hall running NNW to Klubowa. The neighbouring address polygon has one uninterrupted 46 m ridge. "
+    "Dark timber, pale transoms, three-bay two-tier porch with braces and sunburst rails, two small roof lights. "
+    "Estimated carpentry, grey roof junctions, symmetric hall slopes, east windows and lower rear extension.",
+    [photo(f"Dom Drzewiarza in Augustow 0{i}.JPG", "Witia", "CC BY-SA 4.0", "2014-08-22") for i in range(1, 4)]))
+E[-1]["sources"][0] = _LIPOWIEC
+
+
+def _presidents_villa():
+    j = _Joinery()
+    boards, grey, roof, wood = "#a3a595", "#706d64", "#895948", "#886748"
+    white, glass, stone = "#eee9de", "#44494a", "#827e72"
+    # Both gables have low returns in the grid. Only the SE veranda is visible in the winter view.
+    j.block(26.5, 29.8, 2.05, 9.46, -0.5, 0.61, stone, wood)
+    for d in (2.24, 4.59, 6.94, 9.29):
+        j.block(29.33, 29.52, d - 0.1, d + 0.1, 0.6, 3.64, wood)
+    for i in range(25):
+        d = 2.28 + i * 0.29
+        j.block(29.45, 29.55, d, d + 0.11, 0.62, 1.45, boards)
+    j.block(29.39, 29.61, 2.12, 9.44, 1.45, 1.56, wood)
+    j.face("right", 26.56, 3.04, 1.08, 0.59, 3.14, "#503728")
+    j.window("right", 26.56, 5.38, 1.13, 1.32, 3.08, white, glass)
+    for d in (3.55, 7.24):
+        j.window("right", 26.56, d, 1.02, 4.82, 6.27, white, glass, transom=None)
+    j.face("right", 26.56, 5.27, 0.56, 7.62, 8.03, glass)
+    # Continuous low shed dormer on the sunlit slope.
+    j.block(12.32, 25.55, 1.16, 3.87, 5.52, 6.66, boards)
+    for t in (13.55, 15.26, 16.97, 18.68, 20.39, 22.1, 23.81):
+        j.window("front", 1.16, t, 1.12, 5.81, 6.49, white, glass, transom=None)
+    return dict(eave_m=4.46, plinth_m=0.82, colors=dict(wall=boards, roof=roof, trim=white, gable=grey,
+                glass=glass, plinth=grey, chimney="#af8e6d"), cornice=dict(height_m=0.08),
+        front=dict(bays_t_m=[2.6, 5.58, 9.83, 13.35, 16.68, 19.8, 23.82]),
+        storeys=[dict(sill_m=1.38, height_m=1.6, width_m=1.22)],
+        facades=dict(back=dict(bays=7), left=dict(bays=2), right=dict(bays_m=[])),
+        roof=dict(overhang_m=0.38, parts=[
+            dict(kind="gable", ridge_m=9.19),
+            dict(kind="gable", ridge="perpendicular", rect_m=[6.63, 13.05, -1.02, 10.77], ridge_m=9.1),
+            dict(kind="gable", rect_m=[12.27, 25.65, 1.07, 6.97], eave_m=6.66, ridge_m=7.63, overhang_m=0.14),
+            dict(kind="gable", ridge="perpendicular", rect_m=[23.17, 29.95, 1.78, 9.73], eave_m=3.56, ridge_m=4.55)]),
+        chimneys=[dict(t_m=t, d_m=d, top_m=h, size_m=[0.78, 0.69])
+                  for t, d, h in ((6.35, 2.8, 9.36), (11.98, 6, 10.34), (18.81, 2.56, 9.74), (23, 5.15, 9.56))],
+        blocks=j.blocks)
+
+
+E.append(entry(245272671, "Yacht Klub Polski (Willa Prezydenta), Dąbek 6", [23.0168478, 53.8580659],
+    _presidents_villa(),
+    "26.6 x 10.5 m, ridge about 9.2 m, crossing at t=10 m, raised SW slope and a 3.4-4.1 m apron at t=29-30 m.",
+    "Dąbek 6 and the long intersecting ridges match the villa. The smaller building SE has a single 6 m ridge. "
+    "The winter sun on the dormer side, right-hand porch and chimney at t=19 m put the veranda on the SE gable. "
+    "Faded grey-green timber, pale frames, rusty sheet roof. From one view only: estimated windows, chimney sizes, "
+    "porch supports, dormer and roof joins. Plain NE and NW elevations, smaller rear projections omitted.",
+    [photo("Yacht Klub Polski in Augustow winter 01.JPG", "Witia", "CC BY-SA 4.0", "2012-02-11")]))
+E[-1]["sources"][0] = _DABEK
+
+
+def _railway_water_tower():
+    j = _Joinery()
+    block, face = j.block, j.face
+    brick, concrete, render, steel, glass = "#b98d72", "#a49b8d", "#beb6aa", "#3d3a38", "#434950"
+    t, d = 2.96, 2.94
+
+    # A wider octagonal tank and a smaller lantern. Short courses along the diagonals
+    # preserve the flats for the slit windows, unlike a circular drum.
+    def octagon(radius, low, high, color, top):
+        half = radius * 0.4142
+        block(t - radius, t + radius, d - half, d + half, low, high, color, top)
+        for sign in (-1, 1):
+            step = (radius - half) / 22
+            for i in range(22):
+                span = radius - (i + 0.5) * step
+                a = d + sign * (half + i * step)
+                b = a + sign * step
+                block(t - span, t + span, min(a, b), max(a, b), low, high, color, top)
+
+    octagon(3.84, 13.94, 20.48, render, steel)
+    octagon(4.09, 20.48, 20.64, concrete, steel)
+    octagon(2.28, 20.61, 21.97, render, steel)
+    octagon(2.54, 21.97, 22.13, concrete, steel)
+    for radius, y0, y1 in ((0.09, 22.1, 22.44), (0.22, 22.44, 22.5)):
+        block(t - radius, t + radius, d - radius, d + radius, y0, y1, steel, shape="column")
+
+    # The footbridge crosses the view of the gauge and door on the SSW flat.
+    for side, sign, centre, at, shaft in (("front", -1, d, t, 0.03), ("back", 1, d, t, 5.86),
+                                          ("left", -1, t, d, 0.06), ("right", 1, t, d, 5.84)):
+        for y in (3.61, 7.09, 10.57, 15.62):
+            line = centre + sign * 3.84 if y > 14 else shaft
+            face(side, line, at, 0.69, y, y + 3.02, steel, 0.14, 0.26)
+            for i in range(6):
+                tint = "#ac9d74" if y > 14 and i in (0, 3) else glass
+                face(side, line, at, 0.55, y + i * 0.49 + 0.07, y + i * 0.49 + 0.49, tint, 0.16)
+        j.window(side, centre + sign * 2.28, at, 0.65, 20.92, 21.49, steel, glass, transom=None)
+        for s in (-1, 1):
+            face(side, shaft, at + s * 1.16, 0.31, -0.5, 13.79, concrete, 0.16, 0.35)
+            face(side, shaft, at + s * 1.3, 0.31, 13.56, 13.99, concrete, 0.93, 1.08)
+    for st in (-1, 1):
+        for sd in (-1, 1):
+            for r, width, lo, hi in ((3.84, 0.7, 15.62, 18.64), (2.28, 0.84, 20.85, 21.57)):
+                for i in range(8):
+                    offset = (i - 3.5) * width / 8
+                    x, z = t + st * (r + offset) * 0.7071, d + sd * (r - offset) * 0.7071
+                    block(x - 0.104, x + 0.104, z - 0.104, z + 0.104, lo, hi, steel)
+    face("back", 5.86, 2.88, 1.43, -0.1, 2.95, concrete, 0.17, 0.28)
+    face("back", 5.86, 2.88, 1.12, -0.05, 2.42, "#56332c", 0.21)
+    face("back", 5.86, 2.88, 1.12, 2.47, 2.92, steel, 0.21)
+    face("back", 6.78, 3.87, 0.23, 14.06, 19.6, steel, 0.21, 0.24)
+    face("back", 6.78, 3.87, 0.07, 14.06, 19.6, "#985739", 0.24)
+    for y in (14.69, 16.91, 19.13):
+        face("back", 6.78, 2.2, 0.26, y, y + 0.06, steel, 0.13, 0.16)
+    return dict(frame_turn_deg=45, eave_m=13.95, plinth_m=0.46, cornice=dict(height_m=0.44),
+                colors=dict(wall=brick, roof=steel, trim=concrete, plinth=concrete),
+                string_courses_m=[3.33, 6.81, 10.29], roof=dict(parts=[dict(kind="flat")]), blocks=j.blocks)
+
+
+E.append(entry(289951617, "Kolejowa wieża ciśnień, ul. Turystyczna 14", [23.0254763, 53.8534821],
+    _railway_water_tower(),
+    "Octagonal shaft about 5.8 m across flats, upper returns beyond the walls to about 8 m across, "
+    "outer ledge about 20.5 m, centre 22.2 m.",
+    "The bridge steps pass SE of the shaft. Across the tracks the gauge is above the door on the bridge side, "
+    "assigned to the SSW flat opposite Turystyczna. Brick panels between concrete ribs, alternating glazed bays, "
+    "overhanging rendered tank, six-pane lights and smaller lantern. Estimated floor divisions, gauge bearing, "
+    "unseen openings and roof vent. Diagonal flats stepped, diagonal windows simplified.",
+    [photo(title, "Aw58", "CC BY-SA 4.0", "2014-09-07") for title in (
+        "Augustów, wieża ciśnień przy stacji kolejowej.jpg", "Kolejowa wieża ciśnień w Augustowie - 07.09.2014.jpg",
+        "Wieża ciśnień przy stacji kolejowej w Augustowie.jpg")] +
+    [photo(f"WK15 Augustów ({i}) Lichen99.jpg", "Lichen99", WITIA, "2015-08-18") for i in (10, 6)]))
+E[-1]["sources"][0] = _LIPOWIEC
 
 E.append(entry(245868881, "Dom, ul. Wojska Polskiego 14", [22.9772561, 53.8418705], dict(
     eave_m=4.7, plinth_m=0.5,

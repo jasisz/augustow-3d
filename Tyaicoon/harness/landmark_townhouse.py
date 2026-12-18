@@ -8,6 +8,7 @@ its left corner to its right one as seen from the street, `d` runs from the fron
 side of the rectangle nearest the `front_at` anchor. Every value comes from `params`; nothing is city specific:
 
     {"front_at": "front", "eave_m": 7.2, "blank": ["left"],              # sides without openings (party walls)
+     "frame_turn_deg"?: 0,                                               # frame turned from the oriented rectangle
      "colors": {"wall", "roof", "trim"?, "plinth"?, "glass"?, "door"?, "ground"?, "surround"?, "chimney"?, "rail"?,
                 "gable"?, "stone"?, "side"?, "frame"?},              # side: plain walls away from the street
      "rustication": {"to_m": 4.2, "step_m"?: 0.45, "color"?}?,          # banded joints on the dressed sides
@@ -55,6 +56,7 @@ and stretches vertically to fill the given height. For example a 3 m column on a
 
 from math import atan2, cos, hypot, pi, sin
 
+from shapely.affinity import rotate
 from shapely.geometry import Point, Polygon
 
 from .landmark_generic import SINK_M, _declare_body, _require
@@ -67,14 +69,22 @@ class _Street:
     def __init__(self, model, frame, params, where):
         self.model, self.params, self.where = model, params, where
         self.polygon = Polygon(frame["ring"]).buffer(0)
-        corners = list(self.polygon.minimum_rotated_rectangle.exterior.coords)[:4]
+        box = self.polygon.minimum_rotated_rectangle
+        if turn := float(params.get("frame_turn_deg", 0)):
+            # A plan set diagonally in its oriented rectangle (a nave across a square plot): frame it by the
+            # bounding box turned by this angle from the oriented rectangle instead.
+            first = list(box.exterior.coords)
+            angle = atan2(first[1][1] - first[0][1], first[1][0] - first[0][0]) * 180 / pi + turn
+            pivot = self.polygon.centroid
+            box = rotate(rotate(self.polygon, -angle, origin=pivot).envelope, angle, origin=pivot)
+        corners = list(box.exterior.coords)[:4]
         name = _require(params, "front_at", where)
         if name not in frame["anchors"]:
             raise ValueError(f"{where}: unknown anchor '{name}'")
         target = Point(frame["anchors"][name])
         sides = [(corners[i], corners[(i + 1) % 4]) for i in range(4)]
         a, b = min(sides, key=lambda s: Point((s[0][0] + s[1][0]) / 2, (s[0][1] + s[1][1]) / 2).distance(target))
-        centre = self.polygon.minimum_rotated_rectangle.centroid
+        centre = box.centroid
         mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
         length = hypot(centre.x - mx, centre.y - mz)
         self.nx, self.nz = (centre.x - mx) / length, (centre.y - mz) / length  # into the plot
