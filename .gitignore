@@ -15,3 +15,4 @@ augustow-study/references/**/urls*.txt
 augustow-study/views/
 augustow-study/.progress.lock
 augustow-study/district-new.osm
+augustow-study/references/**/*.html
