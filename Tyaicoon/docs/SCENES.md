@@ -32,9 +32,11 @@ Read the status together with the method and source. **Observed** means a source
 
 ### Landmark wall patterns
 
-Any part in `architecture[].parts`, including a merged `mesh`, can set `"pattern": "brick"` or `"pattern": "timber"`. Omit the field for a plain finish. The pattern shades the part's existing colour on near-vertical faces. Brick courses are 0.27 m high with staggered joints every 0.65 m. Timber boards are 0.20 m high. Both fade at a distance.
+Any part in `architecture[].parts`, including a merged `mesh`, can set `"pattern": "brick"`, `"pattern": "timber"` (horizontal boards) or `"pattern": "timber_upright"`. Omit the field for a plain finish. The pattern shades the part's existing colour on near-vertical faces. Brick courses are 0.27 m high with staggered joints every 0.65 m. Timber boards are 0.20 m high. Both fade at a distance.
 
-The `town_house` recipe accepts `"walls": "brick"` or `"walls": "timber"` in `params`. Other recipes can pass `pattern="brick"` or `pattern="timber"` to a model primitive or a surface helper. On a prism, the pattern applies only to the walls. Render tiles retain the full parts array.
+The `estate_block` recipe builds stepped blocks of flats: a ground-floor base on the whole footprint, bodies of different heights, mansards, and vertical stacks of windows, balconies and staircase windows that land on whichever wall stands there. Its parameters are listed in `harness/landmark_estate.py`.
+
+The `town_house` recipe accepts the same names as `"walls"` in `params`. Other recipes can pass `pattern="brick"` or `pattern="timber"` to a model primitive or a surface helper. On a prism, the pattern applies only to the walls. Render tiles retain the full parts array.
 
 ### Road surfaces
 

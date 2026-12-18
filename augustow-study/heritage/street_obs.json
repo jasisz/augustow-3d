@@ -2454,24 +2454,6 @@
   "seen": "a small old timber house of dark boards with a rusty sheet roof."
  },
  {
-  "way": 244868321,
-  "street": "Zarzecze",
-  "name": "Pałac na Wodzie (sanatorium), ul. Zarzecze 17B",
-  "where": "Zarzecze, lakeside promenade",
-  "storeys": 4,
-  "wall": "#e9caa6",
-  "ground": "#f2f0ea",
-  "trim": "#f4efe4",
-  "roof": "#4a4a4e",
-  "bays": 18,
-  "door": 0.3,
-  "steps": 2,
-  "roof_kind": "flat",
-  "string_course": true,
-  "surround": true,
-  "seen": "a large sanatorium on the lake shore: peach plaster with pale pilasters over a white ground floor, a cornice, a recessed dark attic storey and iron balconies. First pass from one street picture (2012); the rounded lakeside part and the stair towers need a hand-made entry."
- },
- {
   "way": 245272661,
   "street": "",
   "name": "Dawne koszary (drewniane), ul. 1 Pułku Ułanów Krechowieckich 3",

@@ -761,8 +761,10 @@ from .landmark_measured import measured_massing  # noqa: E402  (generic, declare
 from .landmark_retail import retail_store  # noqa: E402  (generic, declares its own massing)
 from .landmark_church import cross_church  # noqa: E402  (generic, declares its body and towers)
 from .landmark_townhouse import town_house  # noqa: E402  (imports helpers from this module)
+from .landmark_estate import estate_block  # noqa: E402  (declares its body)
 
 GENERIC = {
+    "estate_block": estate_block,
     "gabled_hall": hall_recipe,
     "tiered_tower": tiered_tower,
     "domed_drum": domed_drum,

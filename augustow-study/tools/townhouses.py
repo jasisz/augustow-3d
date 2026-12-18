@@ -3599,6 +3599,416 @@ E.append(entry(243385803, "Kaplica Matki Bożej Studzienicznej", [23.09722, 53.8
 E[-1]["sources"][0] = _STUDZIENICZNA
 
 
+# Pałac na Wodzie (sanatorium): the frame faces the lake (west), t runs from the north end to the south point.
+def _palace_on_water():
+    wall, trim, white, dark, glass, rail = "#e6c9ad", "#f1e9d8", "#f0eeea", "#3c4043", "#4a5458", "#2f2f31"
+    B = []
+    def blk(t0, t1, d0, d1, low, high, color, top=None, shape=None):
+        b = dict(rect_m=[round(v, 2) for v in (t0, t1, d0, d1)], from_m=round(low, 2), to_m=round(high, 2), color=color)
+        if shape: b["shape"] = shape
+        else: b["top"] = top or color
+        B.append(b)
+    def drum(t, d, r, low, high, color):
+        blk(t - r, t + r, d - r, d + r, low, high, color, shape="column")
+    def window(t, d, width, low, high, out=-1, arched=False):      # a framed opening on a wall facing the lake or away
+        f, g = sorted((d, d + out * .06)), sorted((d + out * .06, d + out * .1))
+        blk(t - width / 2 - .14, t + width / 2 + .14, *f, low - .12, high + .14, trim)
+        blk(t - width / 2, t + width / 2, *g, low, high, glass)
+        blk(t - .04, t + .04, *sorted((d + out * .1, d + out * .13)), low, high, trim)
+        if arched:
+            for k, share in enumerate((.82, .5)):
+                blk(t - width * share / 2 - .12, t + width * share / 2 + .12, *f, high + .3 * k, high + .3 * (k + 1) + .12, trim)
+                blk(t - width * share / 2, t + width * share / 2, *g, high + .3 * k, high + .3 * (k + 1), glass)
+    def railing(t0, t1, d, level):                                # iron bars, not a solid band
+        blk(t0, t1, d - .03, d + .03, level + .95, level + 1.02, rail)
+        blk(t0, t1, d - .03, d + .03, level + .1, level + .15, rail)
+        n = max(2, round((t1 - t0) / .45))
+        for k in range(n + 1):
+            x = t0 + (t1 - t0) * k / n
+            blk(x - .02, x + .02, d - .02, d + .02, level, level + .97, rail)
+    # stair tower at the north end
+    blk(3.7, 10.3, -.15, 10.4, 0, 15.0, wall)
+    for low, high, out in ((6.0, 6.25, .12), (11.4, 11.75, .2), (14.8, 15.1, .3)):
+        blk(3.7 - out, 10.3 + out, -.15 - out, 10.4 + out, low, high, trim)
+    blk(3.55, 10.45, -.3, 10.55, 15.1, 16.3, dark)
+    for t in (4.0, 10.0):
+        blk(t - .3, t + .3, -.28, -.15, 0, 14.8, trim)
+    window(7.0, -.15, 1.3, 3.6, 5.5)
+    window(7.0, -.15, 1.0, 6.8, 8.1, arched=True); window(7.0, -.15, 1.0, 9.1, 10.4, arched=True)
+    window(7.0, -.15, 2.6, 12.2, 14.2)
+    # terrace over the lower storeys, with the upper floor set back behind it
+    blk(0, 3.7, -.1, .1, 5.9, 6.1, trim); railing(.1, 3.7, .12, 6.1)
+    blk(10.3, 51.6, -.15, .1, 5.75, 6.1, trim); railing(10.4, 51.4, .1, 6.1)
+    for t in (14.0, 18.2, 22.4, 40.6):
+        window(t, 2.8, 1.7, 6.3, 8.7)
+    for t in (27.6, 31.5, 35.4):
+        window(t, 2.8, 1.7, 6.3, 8.7)
+    for t in (13.2, 18.0, 22.2, 26.5, 31.5, 36.5, 40.8):            # arched windows behind the arcade
+        window(t, 0, 2.0, 2.5, 4.6, arched=True)
+    for t in (46.2, 50.0):
+        window(t, 0, 2.6, 2.4, 4.6, arched=True)
+    for t in (46.2, 50.0):
+        window(t, 0, 1.2, .5, 1.6)
+    # portico: a raised landing, six columns, entablature; pediment with the name band on the upper floor
+    blk(24.0, 39.0, -3.4, 0, 0, 1.9, white, "#8f8b84")
+    for side, start in ((-1, 24.0), (1, 39.0)):
+        for k in range(7):
+            x0, x1 = sorted((start + side * k * .4, start + side * (k + 1) * .4))
+            blk(x0, x1, -3.2, -.8, 0, 1.9 - .27 * (k + 1) + .02, "#8f8b84")
+    for t in (24.5, 27.3, 30.1, 32.9, 35.7, 38.5):
+        blk(t - .32, t + .32, -3.12, -2.48, 1.9, 2.25, trim)
+        blk(t - .24, t + .24, -3.04, -2.56, 2.25, 5.3, "#d9b48f", shape="column")
+        blk(t - .32, t + .32, -3.12, -2.48, 5.3, 5.6, trim)
+    blk(23.9, 39.1, -3.3, 0, 5.6, 6.1, trim); railing(24.0, 39.0, -3.2, 6.1); railing(24.2, 38.8, -3.3, 1.9)
+    for t in (26.0, 37.0):
+        for x in (t - .0,):
+            blk(x - .25, x + .25, 2.1, 2.6, 6.1, 9.2, "#d9b48f", shape="column")
+    blk(25.2, 37.8, 1.9, 3.2, 9.2, 10.3, trim); blk(27.2, 35.8, 1.84, 1.9, 9.45, 10.05, "#57493d")
+    for k in range(6):                                             # stepped tympanum
+        blk(25.2 + k * 1.02, 37.8 - k * 1.02, 2.0, 3.4, 10.3 + k * .32, 10.3 + (k + 1) * .32, wall if k else trim, dark)
+    # round tower with a low conical roof
+    t, d = 49.2, 10.4
+    drum(t, d, 5.6, 6.0, 12.9, wall); drum(t, d, 5.75, 9.2, 9.45, trim); drum(t, d, 5.95, 12.7, 13.1, trim)
+    for k in range(6):
+        drum(t, d, 6.0 - k * .95, 13.1 + k * .27, 13.1 + (k + 1) * .27, dark)
+    drum(t, d, .12, 14.7, 15.6, dark)
+    window(t, d - 5.55, 3.2, 6.3, 8.4); window(t, d - 5.55, 3.2, 10.0, 12.2)
+    blk(42.5, 47.0, 14.0, 25.0, 10.2, 12.4, "#8a8f90", "#5d666a")  # raised skylight roof behind the round tower
+    # parking side: balconies of the upper floor
+    for t in (2.6, 6.6, 10.6, 14.6, 18.6, 22.6, 26.6, 30.2):
+        edge = 18.0 + .6 * t / 32.6
+        blk(t - 1.1, t + 1.1, edge, edge + .9, 6.35, 6.6, trim); railing(t - 1.05, t + 1.05, edge + .86, 6.6)
+        blk(t - 1.0, t + 1.0, edge, edge + .45, 9.35, 9.55, trim)
+        window(t, edge, 1.3, 6.7, 8.9, out=1)
+        if not 24 < t < 32:
+            window(t, edge, 1.1, 4.0, 5.5, out=1)
+        else:
+            window(t, edge, 1.5, 3.3, 5.0, out=1, arched=True)
+    return dict(
+        eave_m=10.2, plinth_m=0.3, ground_m=3.0, bay_m=4.0,
+        colors=dict(wall=wall, trim=trim, plinth="#d8d4cb", ground=white, roof="#59656b", gable=wall, glass=glass, door="#5b3a24",
+                    frame="#4a3427", rail=rail, stone="#8f8b84"),
+        cornice=dict(height_m=0.35), string_courses_m=[3.0],
+        storeys=[dict(sill_m=4.0, height_m=1.6, width_m=1.2, surround=True), dict(sill_m=6.8, height_m=2.1, width_m=1.3, surround=True)],
+        front=dict(bays_t_m=[], doors=[dict(t_m=48.1, width_m=1.1, height_m=2.1)]),
+        facades=dict(back=dict(bays_m=[])),
+        annexes=[dict(rect_m=[-1, 3.7, -1, 2.7], height_m=6.0), dict(rect_m=[10.3, 42.6, -1, 2.8], height_m=6.0),
+                 dict(rect_m=[42.5, 52.0, -1, 7.0], height_m=6.0)],
+        blocks=B, roof=dict(overhang_m=0.3, parts=[dict(kind="flat", ridge_m=10.2)]))
+
+E.append(entry(244868321, "Pałac na Wodzie (sanatorium), ul. Zarzecze 17B", [22.98085, 53.85195], _palace_on_water(),
+    "64.9 m long; main roof about 10.2-11 m, a terrace strip about 2.8 m wide at 6 m along the lake side, stair tower at the north "
+    "end about 16.3 m, round tower about 11 m across with a low conical roof from about 13 to 14.7 m.",
+    "peach plaster with cream trim over a white ground floor, terrace with iron railings above arched windows, a columned porch with "
+    "two flights of steps, a pediment with the name band, balconies on the parking side. Column count, window spacing and the porch "
+    "size are estimates; arches and the pediment are stepped, the statues and the name lettering are left out.",
+    [{"name": "Google Street View and a user panorama at the palace, July 2012 and August 2019 (looked at in a browser; visual "
+              "reference only, not copied)",
+      "url": "https://www.google.com/maps", "license": "(c) the photographers / Google; consulted as reference", "date": "2019-08",
+      "status": "Estimated"}]))
+
+# Detached timber bell tower beside the church at Studzieniczna: boarded shaft, louvred belfry, low tented roof.
+def _studzieniczna_belfry():
+    board, dark, lead = "#a2583a", "#4b2f27", "#6c4a48"
+    B = [dict(rect_m=[-.1, 3.8, -.1, 4.0], from_m=4.75, to_m=4.95, color=dark, top=dark),
+         dict(rect_m=[.12, 3.58, .12, 3.78], from_m=4.9, to_m=6.1, color="#33231f", top=dark)]
+    for k in range(6):                                              # louvre boards around the belfry
+        low = 4.98 + k * .185
+        B.append(dict(rect_m=[-.06, 3.76, -.06, 3.96], from_m=round(low, 3), to_m=round(low + .12, 3), color="#6b4534", top=dark))
+    for t in (-.04, 3.6):
+        for d in (-.04, 3.8):
+            B.append(dict(rect_m=[t, t + .14, d, d + .14], from_m=0, to_m=6.1, color=dark, top=dark))
+    B += [dict(rect_m=[1.79, 1.91, 1.89, 2.01], from_m=7.2, to_m=7.9, color="#55575a", shape="column"),
+          dict(rect_m=[1.72, 1.98, 1.82, 2.08], from_m=7.4, to_m=7.66, color="#55575a", shape="sphere")]
+    return dict(
+        eave_m=4.8, plinth_m=.15, walls="timber_upright", blank=["front", "back", "left", "right"],
+        colors=dict(wall=board, trim=board, plinth=dark, roof=lead, gable=board, glass="#3b3230", door=dark, chimney=lead, stone=dark),
+        cornice=dict(height_m=.05), storeys=[], front=dict(bays_t_m=[], doors=[]),
+        blocks=B, roof=dict(overhang_m=.45, parts=[dict(kind="hip", eave_m=6.1, ridge_m=7.25)]), chimneys=[])
+
+E.append(entry(1308484266, "Dzwonnica przy kościele w Studzienicznej", [23.0936625, 53.8588155], _studzieniczna_belfry(),
+    "3.7 x 3.9 m in plan, roof edge about 6.1 m and middle about 7 m.",
+    "reddish upright boards with dark corner posts, a louvred belfry under a low four-sided sheet roof and a ball finial. The "
+    "door side and the louvre count are estimates; identified by the project author.",
+    [photo("Kościół Matki Bożej Szkaplerznej w Studzienicznej (1).jpg", "Lesnydzban", "CC BY 4.0", "2024-09-12")]))
+
+# One estate type of the 1980s: shops on the ground floor, stepped bays, recessed staircases and a mansard in the middle.
+# Wojska Polskiego 47, 51 and 53 and Chreptowicza 1 and 3 share it; each has its own accent colour.
+_SILLS = [1.6, 5.5, 8.45, 11.4, 14.35]
+_LANDINGS = [3.95, 6.8, 9.65, 12.5]
+
+
+def _estate(way, name, anchor, turn, accent, bodies, stacks, measured, seen, *, base=4.1, signs=(), cuts=(), canopy=(), paint=(), rail="#3d4148",
+            wall="#c6cacf", recess="#5f636a"):
+    e = entry(way, name, anchor, dict(
+        frame_turn_deg=turn, base_m=base, sills_m=_SILLS, canopy=list(canopy), lettering=list(signs), base_cuts=list(cuts),
+        colors=dict(wall=wall, trim="#eceeef", roof="#7c8083", glass="#728a96", recess=recess, accent=accent, sheet="#6b7782",
+                    rail=rail, plinth="#85888c", base="#b9bdc2", door="#4a4f55", frame="#f4f5f5"),
+        bodies=bodies, stacks=stacks, paint=list(paint)), measured, seen, [])
+    e["recipe"] = "estate_block"
+    e["evidence"] = e["evidence"].replace("Read off the photograph(s) and estimated:", "Seen from the street and the courtyard and estimated:")
+    return e
+
+
+def _S(side, kind, *at, **more):
+    if kind in ("window", "balcony"):
+        more.setdefault("levels", [0, 1, 2, 3])
+    if kind == "stair":
+        more.setdefault("sills_m", _LANDINGS)
+        more.setdefault("levels", [0, 1, 2])
+    return [dict(side=side, kind=kind, at_m=a, **more) for a in at]
+
+
+def _shops(a, b, step=1.55, width=1.1, skip=()):
+    out, t = [], a
+    while t <= b:
+        if not any(abs(t - s) < 1.3 for s in skip):
+            out.append(dict(side="front", kind="window", at_m=round(t, 2), width_m=width, height_m=1.9, sill_m=.95, levels=[0]))
+        t += step
+    return out + [dict(side="front", kind="door", at_m=s, width_m=1.4, height_m=2.6, sill_m=.2) for s in skip]
+
+
+def _sign(side, at, street, number, base, high=.55, **more):
+    """The address as painted on the walls: the street in one or two lines and a taller number beside or below."""
+    lines = street.split("/")
+    out = [dict(side=side, at_m=at, base_m=base + (len(lines) - 1 - k) * high * 1.5, height_m=high, text=t, **more) for k, t in enumerate(lines)]
+    half = max(map(len, lines)) * high * .9 / 2
+    shift = (half + high * (1.8 if len(number) > 1 else 1.2)) * (1 if side in ("front", "right") else -1)
+    return [*out, dict(side=side, at_m=round(at + shift, 2), base_m=base, height_m=high * 1.45, text=number, **more)]
+
+
+def _stairs(recesses, accent, recess="#5f636a"):
+    """Recessed staircases on the courtyard side, each (from, to, wall height, porch centre, landings): a dark wall, landings
+    with an accent field, a narrow kitchen window on the viewer's right and a porch in the accent colour."""
+    S, P = [], []
+    for a, b, high, porch, landings in recesses:
+        P.append(dict(side="back", from_m=a + .02, to_m=b - .02, low_m=4.25, high_m=high - .25, color=recess))
+        P.append(dict(side="back", from_m=porch - 1.75, to_m=porch + 1.75, low_m=0, high_m=3.85, color=accent))
+        S += _S("back", "stair", b - 1.75, levels=list(range(landings)), width_m=2.6)
+        S += _S("back", "window", a + .55, width_m=.6, height_m=1.1, levels=[1, 2, 3])
+        S += _S("back", "door", porch, width_m=1.5, height_m=2.3, sill_m=.6, steps=4, color="#33383e")
+    return S, P
+
+
+def _court(o, rail, *, two=True):
+    """The middle of the courtyard side shared by Wojska Polskiego 47, 51 and 53; `o` shifts it along the front (47 is 0).
+    From the viewer's left: plain bay, mansard bay with two dormers, balcony tower, staircase, mansard bay with one dormer,
+    second balcony tower, plain end bay."""
+    S = _S("back", "window", 47.9 + o, width_m=.8, **_UP) + _S("back", "window", 45.8 + o, width_m=1.4, **_UP)
+    S += _S("back", "dormer", 48.2 + o, 46.4 + o, width_m=1.65, sill_m=14.15)
+    S += _S("back", "balcony", 43.2 + o, width_m=2.2, levels=[1, 2, 3, 4], rail=rail)
+    S += _S("back", "window", 36.3 + o, width_m=1.6, **_UP) + _S("back", "dormer", 36.3 + o, width_m=2.0, sill_m=14.15)
+    S += _S("back", "balcony", 32.1 + o, width_m=4.7, rail=rail, **_UP) + _S("back", "balcony", 33.1 + o, width_m=2.2, levels=[4], rail=rail)
+    S += _S("back", "window", 28.2 + o, width_m=1.6, **_UP)
+    S += _S("back", "window", 47.6 + o, 45.6 + o, 36.3 + o, 28.2 + o, width_m=1.5, height_m=1.1, levels=[0])
+    S += _S("back", "door", 33.7 + o, 31.0 + o, width_m=1.3, height_m=2.4, color="#3b4148")
+    return S
+
+
+_WING = [2.95, 5.75, 8.55, 11.35]
+
+
+def _wing(wide, narrow, plain, recess, accent_rail):
+    """A courtyard wing towards Norwida: a wide and a narrow loggia in accent frames on every storey, a dark recess with a
+    small window between them and a light wall with two windows; low basement windows under all of it."""
+    S = _S("back", "balcony", sum(wide) / 2, width_m=wide[1] - wide[0] - .45, depth_m=1.35, sills_m=_WING, fins="loggia", rail=accent_rail)
+    S += _S("back", "balcony", sum(narrow) / 2, width_m=narrow[1] - narrow[0] - .45, depth_m=1.35, sills_m=_WING, fins="loggia", rail=accent_rail)
+    S += _S("back", "window", sum(recess) / 2, width_m=.8, height_m=1.2, sills_m=_WING)
+    S += _S("back", "window", plain[0] + 1.5, plain[0] + 3.2, width_m=1.0, height_m=1.5, sills_m=_WING)
+    S += _S("back", "window", wide[0] + 1.5, wide[1] - 1.5, plain[0] + 1.5, plain[0] + 3.2, width_m=.8, height_m=.5, sill_m=.7, levels=[0])
+    P = [dict(side="back", from_m=recess[0] + .05, to_m=recess[1] - .05, low_m=1.6, high_m=13, color="#5f636a")]
+    return S, P
+
+
+def _tall(o, d, back, high, recess_d):
+    """The five-storey middle: a mansard all along the street, on the courtyard side only over the two bays."""
+    both, street = ["front", "back"], ["front"]
+    rows = [((31, 34.7, d, back), high + .3, street), ((34.7, 38.1, d, back), high, both), ((38.1, 42, d, back - 1.9), high, street),
+            ((42, 44.4, d, back - .4), high + .3, street), ((44.4, 50, recess_d, back), high, both)]
+    return [dict(rect_m=[r[0] + o, r[1] + o, r[2], r[3]], height_m=h, mansard_m=round(h - 14.05, 2), mansard_sides=sides) for r, h, sides in rows]
+
+
+_UP = dict(levels=[1, 2, 3])
+
+
+def _wp47():
+    red, dark = "#e2492c", "#5f636a"
+    bodies = [dict(rect_m=r, height_m=h) for r, h in [
+        ((0, 4.8, 19.0, 27.7), 13.3), ((4.8, 7.2, 19, 23.8), 13.3), ((7.2, 10.2, 19, 25.8), 14.7), ((10.2, 16.6, 19.0, 26.2), 14.7), ((2, 3.6, 15.8, 19.3), 14.6), ((3.4, 10, 9.2, 19.3), 14.9),
+        ((10, 15.6, 10.8, 19.3), 14.6), ((15.6, 18.8, 6.4, 17.5), 14.6), ((18.8, 25.2, 3.7, 17.2), 14.3), ((25.2, 31, 4.9, 19.1), 14.1),
+        ((50, 54, 6.6, 19), 14.1), ((54, 60.5, 4.1, 20.5), 14.1), ((60.5, 63.6, 5.4, 23.1), 13.8), ((60.5, 64.4, 10.3, 23.1), 13)]]
+    bodies += [dict(rect_m=[62, 66.9, 10.3, 16.3], height_m=13.2, mansard_m=3, mansard_sides=["right"]),
+               dict(rect_m=[62, 66.5, 16.3, 21.8], height_m=13.2, mansard_m=3, mansard_sides=["right"])]
+    bodies += _tall(0, 5.0, 19.1, 17.1, 6.3)
+    S = _shops(8.2, 18.6, skip=(13,)) + _shops(26, 36.5, skip=(30.5,)) + _shops(38.2, 61, skip=(43, 51, 58)) + _S("front", "window", 64.4, width_m=2.4, levels=[0], sill_m=.95, height_m=1.9)
+    S += _S("front", "window", 6.6, width_m=1.9, **_UP) + _S("front", "window", 11.6, 14.0, width_m=1.2, **_UP)
+    S += _S("front", "window", 17.2, width_m=1.3, **_UP) + _S("front", "window", 21.2, width_m=1.9, **_UP)
+    S += _S("front", "balcony", 26.6, width_m=2.7, **_UP) + _S("front", "window", 29.4, 32.7, 35.4, width_m=1.5, **_UP)
+    S += _S("front", "window", 38.3, width_m=1.1, **_UP) + _S("front", "balcony", 42.2, width_m=4.6, fins=True, **_UP)
+    S += _S("front", "window", 47.6, width_m=1.2, **_UP) + _S("front", "window", 52.2, width_m=1.2, **_UP)
+    S += _S("front", "window", 55.6, width_m=1.5, **_UP) + _S("front", "balcony", 58.7, width_m=3.0, fins="open", **_UP)
+    S += _S("front", "window", 62.0, width_m=1.2, **_UP)
+    S += _S("front", "dormer", 32.7, 35.4, 38.6, 41.2, 43.8, 47.6, sill_m=14.3)
+    stairs, P = _stairs([(22, 26.3, 14.2, 23.6, 3), (38.1, 42, 17.1, 41, 4)], red)
+    P += [dict(side="front", from_m=10.1, to_m=15.4, low_m=4.4, high_m=14.3, color=dark),
+          dict(side="front", from_m=45.1, to_m=49.9, low_m=4.4, high_m=13.9, color=dark),
+          dict(side="front", from_m=50.1, to_m=53.9, low_m=4.4, high_m=13.8, color=dark)]
+    S += stairs + _court(0, "#3d4148") + _S("back", "window", 18.4, 20.7, width_m=1.2, **_UP)
+    S += _S("back", "door", 20.8, width_m=1.1) + _S("back", "gate", 18.3, width_m=1.8, height_m=2.6, sill_m=.1)
+    S += _S("back", "window", 51.6, 53.6, width_m=1.4) + _S("back", "balcony", 56.4, width_m=2.4, **_UP) + _S("back", "window", 58.6, width_m=1.5) + _S("back", "window", 62, width_m=1.6)
+
+    wing, dark_wing = _wing((10.2, 15.8), (4.8, 7.2), (.1, 4.8), (7.2, 10.2), "#3d4148")
+    S, P = S + wing, P + dark_wing
+    S += _S("left", "window", 20.7, width_m=1.1) + _S("left", "window", 12.6, 14.6, width_m=1.2)
+    S += _S("right", "window", 12.0, 14.6, width_m=1.3, sills_m=_WING, levels=[0, 1, 2]) + _S("right", "dormer", 12.0, 14.6, 18, 20.4, sill_m=10.4, width_m=1.6)
+    S += _S("right", "balcony", 19, width_m=4.8, sills_m=_WING, levels=[0, 1, 2])
+    return _estate(245272772, "Blok, ul. Wojska Polskiego 47", [22.9748560, 53.8397048], -5.4, red, bodies, S,
+        "shops about 4.1 m, stepped bodies 13-15 m, the middle 17 m under a mansard, courtyard porches about 4 m.",
+        "light grey plaster with dark recesses and red fields by the staircases, dark balcony rails, red fins, dormers in a row; "
+        "shopfront divisions and some courtyard windows are estimates.",
+        canopy=[["front", 6.7, 18.7], ["front", 25.2, 62]], paint=P,
+        cuts=[dict(rect_m=[10.2, 17, 26.2, 28], height_m=1.6), dict(rect_m=[4.8, 7.2, 23.8, 28], height_m=1.6), dict(rect_m=[66.5, 68, 16.3, 22], height_m=1.6)],
+        signs=_sign("front", 29.2, "WOJSKA/POLSKIEGO", "47", 7.25, .42) + _sign("back", 30.2, "WOJSKA/POLSKIEGO", "47", 3.35, .4)
+              + _sign("back", 53.0, "WOJSKA/POLSKIEGO", "47", 3.35, .4))
+
+
+def _wp51():
+    lime, dark = "#b7c42f", "#5f636a"
+    bodies = [dict(rect_m=r, height_m=h) for r, h in [
+        ((0, 5.5, 19.3, 27.6), 13.3), ((5.5, 8.3, 19.3, 24.5), 13.3), ((8.3, 11.1, 19.5, 26.4), 14.8), ((11.1, 17.3, 19.5, 26.9), 14.8), ((3.2, 4.8, 16.4, 20), 14.7), ((4.4, 10, 9.4, 20), 14.9),
+        ((10, 16.4, 11.1, 20.1), 14.7), ((16.4, 19.4, 6.4, 17.4), 14.2), ((19.4, 25.8, 3.9, 17.4), 14.1), ((25.8, 31, 5.0, 19.6), 14.1),
+        ((50.7, 56.1, 2.4, 16.7), 14.2), ((56.1, 60.7, 1.7, 14.4), 14.7), ((60.7, 67.8, 3.3, 19.7), 14.8), ((67.8, 71, 6.5, 19.7), 14.6),
+        ((71, 79, 4.8, 20.4), 14.1), ((77.9, 81.8, 11.4, 23.8), 14.0)]]
+    bodies += [dict(rect_m=[79.4, 85.0, 11.4, 16.9], height_m=13.9, mansard_m=3.1, mansard_sides=["right"]),
+               dict(rect_m=[79.4, 84.5, 16.9, 22.4], height_m=13.9, mansard_m=3.1, mansard_sides=["right"])]
+    bodies += _tall(.6, 5.0, 19.8, 17.3, 6.0)
+    bodies[-5]["rect_m"][0] = 31
+    S = _shops(7.4, 21, skip=(14,)) + _shops(23, 59.5, skip=(41.5, 57)) + _shops(74.6, 76.8)
+    S += _S("front", "window", 7.2, width_m=1.9, **_UP) + _S("front", "window", 12, 14.8, width_m=1.2, **_UP)
+    S += _S("front", "window", 17.9, width_m=1.3, **_UP) + _S("front", "window", 22.4, width_m=1.9, **_UP)
+    S += _S("front", "balcony", 27.4, width_m=3.0, **_UP) + _S("front", "window", 30.2, 33.2, 36.0, width_m=1.6, **_UP)
+    S += _S("front", "window", 39.3, width_m=1.2, **_UP) + _S("front", "balcony", 43.4, width_m=4.6, fins=True, levels=[1, 2, 3])
+    S += _S("front", "window", 48.4, width_m=1.2, **_UP) + _S("front", "window", 52.2, 54.6, width_m=1.4, **_UP)
+    S += _S("front", "balcony", 58.4, width_m=3.8, fins="open", **_UP) + _S("front", "window", 62.6, 65.6, width_m=1.6)
+    S += _S("front", "window", 69.5, width_m=1.2) + _S("front", "balcony", 73.4, width_m=3.4, fins="open", **_UP) + _S("front", "window", 77.2, width_m=1.6, **_UP)
+    # The end towards Norwida: windows, then wide balconies on three storeys under a leaning roof with dormers.
+    S += _S("right", "window", 12.8, 15.2, width_m=1.3, sills_m=_WING, levels=[0, 1, 2])
+    S += _S("right", "balcony", 19.6, width_m=5.0, depth_m=1.4, sills_m=_WING, levels=[0, 1, 2])
+    S += _S("right", "dormer", 12.8, 15.2, 18.2, 20.9, sill_m=11.0, width_m=1.6)
+    S += _S("right", "window", 12.8, 15.2, 18.2, 20.9, width_m=.8, height_m=.5, sill_m=.7, levels=[0]) + _S("right", "window", 5.6, 8.8, width_m=1.4, levels=[0])
+    S += _S("front", "dormer", 33.2, 36.0, 39.3, 41.8, 44.9, 47.6, sill_m=14.3)
+    stairs, P = _stairs([(21.8, 26.9, 14.1, 23.7, 3), (38.7, 42.6, 17.3, 41.7, 4), (56.1, 60.6, 14.2, 59, 3), (73.2, 77.8, 14.1, 76.3, 3)], lime)
+    P += [dict(side="front", from_m=10.1, to_m=16.3, low_m=4.4, high_m=14.4, color=dark),
+          dict(side="front", from_m=45.9, to_m=50.6, low_m=4.4, high_m=13.6, color=dark),
+          dict(side="front", from_m=67.9, to_m=70.9, low_m=.8, high_m=14.3, color=dark)]
+    S += stairs + _court(.6, "#3d4148") + _S("back", "window", 18.4, 20.4, width_m=1.2)
+    S += _S("back", "balcony", 52.2, width_m=2.3, **_UP) + _S("back", "door", 52.2, width_m=1.3) + _S("back", "window", 54.8, width_m=1.5)
+    S += _S("back", "balcony", 61.7, width_m=2.1, **_UP) + _S("back", "window", 64.2, width_m=1.5) + _S("back", "window", 66.6, width_m=.9) + _S("back", "window", 69.2, 71.6, width_m=1.4)
+    S += _S("back", "window", 79.9, width_m=1.3)
+    wing, dark_wing = _wing((11.1, 16.5), (5.5, 8.3), (.6, 5.5), (8.3, 11.1), "#3d4148")
+    S, P = S + wing, P + dark_wing
+    S += _S("left", "window", 21, width_m=1.1, sills_m=_WING) + _S("left", "window", 13.8, width_m=1.5)
+    return _estate(245842289, "Blok, ul. Wojska Polskiego 51", [22.9739792, 53.8389087], -4.1, lime, bodies, S,
+        "shops about 4.1 m, stepped bodies 13-15 m, the middle 17.4 m under a mansard, courtyard porches about 4 m.",
+        "light grey plaster with dark recesses, lime accents, dark balcony rails, six dormers, a long sheet canopy; shopfront "
+        "divisions and most courtyard windows are estimates.",
+        canopy=[["front", 6.4, 21.9], ["front", 22.3, 60.5], ["front", 73.7, 84.4]], paint=P,
+        cuts=[dict(rect_m=[84.5, 87, 16.9, 22.5], height_m=1.6), dict(rect_m=[11.1, 17.3, 26.9, 29], height_m=1.6), dict(rect_m=[5.5, 8.3, 24.5, 28], height_m=1.6)],
+        signs=_sign("right", 7.6, "WOJSKA/POLSKIEGO", "51", 8.0, .5, from_m=83) + _sign("front", 31.8, "WOJSKA/POLSKIEGO", "51", 7.2, .45) + _sign("front", 63.2, "WOJSKA/POLSKIEGO", "51", 7.2, .42)
+              + _sign("back", 30.8, "WOJSKA/POLSKIEGO", "51", 3.35, .4))
+
+
+def _wp53():
+    amber, dark = "#e8a52c", "#55585f"
+    bodies = [dict(rect_m=r, height_m=h) for r, h in [
+        ((0, 5.1, 20, 28.3), 13.2), ((5.1, 7.6, 19.4, 25.2), 13.3), ((7.6, 10.6, 19.4, 26.6), 14.1), ((10.6, 16.6, 19.4, 26.8), 14.1), ((1.6, 3.3, 17, 20.1), 13.9), ((3.1, 6, 11.9, 20.1), 14), ((6, 10, 9.2, 20), 14),
+        ((10, 14.8, 11.1, 20), 13.9), ((14.8, 18.5, 7.0, 17.8), 14), ((18.5, 24.9, 4.2, 17.8), 14), ((24.9, 31, 5.0, 19.5), 14),
+        ((49.2, 55.5, 2.1, 15.8), 14), ((55.5, 60, 1.6, 14.1), 14.1), ((60, 64.5, 1.8, 15.2), 14), ((64.5, 67.5, 3.4, 15.2), 13.9)]]
+    bodies += _tall(.1, 4.9, 19.6, 17.0, 6.0)
+    bodies[-1]["rect_m"][1] = 49.3
+    S = _shops(6.9, 19.6, skip=(13,)) + _shops(21.3, 36, skip=(28.5,)) + _shops(38.2, 48.8, skip=(43,))
+    S += _S("front", "window", 8, width_m=1.9, **_UP) + _S("front", "window", 11.4, 13.6, width_m=1.2, **_UP)
+    S += _S("front", "window", 16.6, width_m=1.2, **_UP) + _S("front", "window", 21.4, width_m=1.9, **_UP)
+    S += _S("front", "balcony", 26.5, width_m=2.9, **_UP) + _S("front", "window", 29.6, 33.0, 35.8, width_m=1.5, **_UP)
+    S += _S("front", "window", 39.1, width_m=1.1, **_UP) + _S("front", "balcony", 42.8, width_m=4.4, fins=True, **_UP)
+    S += _S("front", "window", 47.4, width_m=1.1, **_UP) + _S("front", "window", 52.4, 55.4, width_m=1.5, **_UP)
+    S += _S("front", "balcony", 59.6, width_m=3.8, fins="open", **_UP) + _S("front", "window", 63, width_m=1.2, **_UP)
+    S += _S("front", "window", 52.4, 55.4, width_m=1.5, levels=[0])
+    S += _S("front", "dormer", 33.0, 35.6, 39.1, 41.6, 44.6, 47.2, sill_m=14.1)
+    stairs, P = _stairs([(21.9, 26.6, 14, 23.4, 3), (38.2, 42.1, 17, 41.2, 4), (55.6, 60, 14.1, 58.4, 3)], amber, dark)
+    P += [dict(side="front", from_m=10.1, to_m=14.7, low_m=4.4, high_m=13.7, color=dark),
+          dict(side="front", from_m=45.1, to_m=49.1, low_m=4.4, high_m=13.6, color=dark)]
+    white = "#e6e8ea"
+    S += stairs + _court(.1, white) + _S("back", "window", 18.0, 20.4, width_m=1.4, **_UP) + _S("back", "door", 20.2, width_m=1.2, color="#c8452f")
+    S += _S("back", "window", 51.4, 53.4, width_m=.8) + _S("back", "gate", 65.4, width_m=2.8, height_m=3.2, sill_m=0)
+    S += _S("back", "balcony", 61.9, width_m=2.4, rail=white, **_UP) + _S("back", "window", 64.0, 66.1, width_m=1.0, **_UP)
+    wing, dark_wing = _wing((10.6, 15.5), (5.1, 7.6), (.5, 5.1), (7.6, 10.6), white)
+    S, P = S + wing, P + dark_wing
+    S += _S("left", "window", 21.7, width_m=1.1, sills_m=_WING) + _S("left", "window", 14.4, width_m=1.5)
+    S += _S("front", "gate", 65.6, width_m=2.4, height_m=3.2, sill_m=0)
+    return _estate(245843253, "Blok, ul. Wojska Polskiego 53", [22.9730794, 53.8380585], -8.0, amber, bodies, S,
+        "shops about 4.1 m, stepped bodies 13-14 m, the middle 17 m under a mansard, courtyard porches about 4 m.",
+        "grey plaster with dark recesses, amber fins and staircase fields, dark balcony rails, six dormers, a passage at the end "
+        "towards Chreptowicza; shopfront divisions and most courtyard windows are estimates.",
+        canopy=[["front", 6, 20.3], ["front", 20.5, 49.2]], paint=P, wall="#b9bdc3", recess=dark,
+        cuts=[dict(rect_m=[10.6, 16.6, 26.8, 29], height_m=1.6), dict(rect_m=[5.1, 7.6, 25.2, 29], height_m=1.6)],
+        signs=_sign("front", 31.6, "WOJSKA/POLSKIEGO", "53", 7.2, .45) + _sign("front", 53.2, "WOJSKA/POLSKIEGO", "53", 7.2, .42)
+              + _sign("back", 19.4, "WOJSKA/POLSKIEGO", "53", 3.75, .42) + _sign("back", 52.4, "WOJSKA/POLSKIEGO", "53", 3.75, .42))
+
+
+def _chr1():
+    orange, dark = "#ea8423", "#5f636a"
+    bodies = [dict(rect_m=[-1, 9.8, 5.5, 18], height_m=13.9), dict(rect_m=[33, 41, 3.6, 16], height_m=14.2)]
+    bodies += [dict(rect_m=[9.8, 21, 5.2, 17.4], height_m=16.8, mansard_m=3.1), dict(rect_m=[21, 33, 3.0, 17.4], height_m=16.8, mansard_m=3.1)]
+    S = _shops(4.2, 23.4, skip=(12, 20)) + _S("front", "window", 25.3, 28.2, 30.4, 34.9, width_m=1.3, levels=[0], sill_m=.95, height_m=1.9)
+    S += _S("front", "balcony", 4.8, width_m=3.4, **_UP) + _S("front", "window", 8.4, width_m=1.2, **_UP)
+    S += _S("front", "balcony", 12.6, width_m=3.4, **_UP) + _S("front", "window", 15.8, width_m=1.3, **_UP) + _S("front", "balcony", 18.9, width_m=3.2, **_UP)
+    S += _S("front", "window", 22.4, width_m=1.3, **_UP) + _S("front", "balcony", 25.4, width_m=3.4, **_UP) + _S("front", "window", 28.4, width_m=1.3, **_UP)
+    S += _S("front", "balcony", 31, width_m=2.9, **_UP) + _S("front", "balcony", 35.4, width_m=2.6, fins="open", **_UP)
+    S += _S("front", "dormer", 11.4, 14, 16.6, 19.2, 22.8, 25.4, 28.0, 30.6, sill_m=14.0)
+    S += _S("back", "dormer", 14.0, 17.0, 20.2, 23.4, 26.2, sill_m=14.0)
+    S += _S("back", "window", 14.0, 17.0, 23.4, width_m=1.5) + _S("back", "window", 20.2, width_m=2.2) + _S("back", "door", 15.2, 27.4, width_m=1.4)
+    S += _S("back", "stair", 11.5, 31.2, width_m=2.2, levels=[0, 1, 2, 3]) + _S("back", "door", 11.5, 31.2, width_m=1.5, height_m=2.4)
+    S += _S("back", "window", 27.4, width_m=1.6, **_UP)
+    S += [dict(s) for s in _S("back", "window", 8.8, width_m=1.0, **_UP)]
+    P = [dict(side="back", from_m=10.5, to_m=12.6, low_m=4.2, high_m=13.5, color=dark),
+         dict(side="back", from_m=10.5, to_m=12.6, low_m=0, high_m=3.9, color=orange),
+         dict(side="back", from_m=29.6, to_m=32.7, low_m=3.8, high_m=13.5, color=dark),
+         dict(side="back", from_m=29.6, to_m=32.7, low_m=0, high_m=3.8, color=orange)]
+    return _estate(245843254, "Blok, ul. Chreptowicza 1", [22.9725579, 53.8371854], .2, orange, bodies, S,
+        "shops about 4.1 m, end bodies about 14 m, the middle 16.8 m under a mansard on both sides.",
+        "grey plaster with dark recesses and orange staircase fields, light balcony panels, a row of dormers on both sides, a sheet "
+        "canopy over the shops; the street side is partly hidden by birches and its bay rhythm follows a 2019 view.",
+        canopy=[["front", 3.2, 24]], paint=P, rail="#dfe2e4",
+        signs=_sign("back", 19.5, "CHREPTOWICZA", "1", 4.25, .6))
+
+
+def _chr3():
+    orange, dark = "#e36a2c", "#5f636a"
+    bodies, S, P = [], [], []
+    for t, d in ((0, 0), (19.1, 5.65), (38.1, 11.0)):              # three identical sections stepping back from the street
+        bodies += [dict(rect_m=[t + 10.4, t + 13.7, d + 1.3, d + 13.5], height_m=16.7, mansard_m=3.0),
+                   dict(rect_m=[t + 4, t + 10.4, d + 1.3, d + 12.1], height_m=16.7, mansard_m=3.0, mansard_sides=["front"]),
+                   dict(rect_m=[t + 7.5, t + 10.4, d + 10, d + 15.2], height_m=16.9)]
+        S += _S("front", "window", t + 6.0, width_m=1.6) + _S("front", "balcony", t + 9.0, width_m=3.0, **_UP) + _S("front", "window", t + 12.2, width_m=1.5)
+        S += _S("front", "dormer", t + 5.8, t + 8.8, sill_m=13.9)
+        S += _S("front", "window", t + 1.6, t + 16.6, width_m=1.6) if t else _S("front", "window", 1.8, 16.4, width_m=1.6)
+        # Courtyard side, seen at the eastern section: the staircase under the mansard, then a light bay and balconies.
+        S += _S("back", "stair", t + 11.8, width_m=2.2) + _S("back", "door", t + 11.8, width_m=1.5, height_m=2.4)
+        S += _S("back", "dormer", t + 11.0, t + 12.7, width_m=1.5, sill_m=13.9)
+        S += _S("back", "window", t + 9.7, width_m=.7) + _S("back", "window", t + 8.4, width_m=1.1) + _S("back", "balcony", t + 6.1, width_m=2.3, **_UP)
+        S += _S("back", "window", t + 2.4, width_m=1.6) + _S("back", "window", t + 16, width_m=1.6)
+        P += [dict(side="back", from_m=t + 10.6, to_m=t + 12.95, low_m=0, high_m=3.7, color=orange),
+              dict(side="back", from_m=t + 10.6, to_m=t + 12.95, low_m=3.7, high_m=13.5, color=dark)]
+    return _estate(245843629, "Blok, ul. Chreptowicza 3", [22.9734874, 53.8369000], 16.3, orange, bodies, S,
+        "three stepped sections, 16.7 m under mansards with 13.7 m links between them.",
+        "grey plaster with dark staircase fields, orange accents and light balcony panels like the neighbouring number 1. Trees hide "
+        "most of both fronts, so window and balcony positions are estimates based on the outline and that neighbour.",
+        base=13.7, paint=P, rail="#dfe2e4")
+
+
+E += [_wp47(), _wp51(), _wp53(), _chr1(), _chr3()]
+
 # Whole streets recorded house by house (tools/street_auto.py); a hand-made entry above always wins.
 import os
 if os.path.exists("heritage/street_auto.json"):
@@ -3609,9 +4019,14 @@ if os.path.exists("heritage/street_auto.json"):
 for _e in E:
     if _e["target"].rsplit("-", 1)[-1] in {"245960751", "1414649447", "244227221"}:
         _e["params"].setdefault("walls", "brick")
+    if _e["target"].endswith("-243385804"):        # the church at Studzieniczna is clad in upright boards
+        _e["params"]["walls"] = "timber_upright"
+        for _b in _e["params"].get("blocks", []):
+            if _b.get("pattern") == "timber":
+                _b["pattern"] = "timber_upright"
 
 path = "architecture.json"
 old = json.load(open(path))
-keep = [e for e in old if e["recipe"] != "town_house"]
+keep = [e for e in old if e["recipe"] not in ("town_house", "estate_block")]
 json.dump(keep + E, open(path, "w"), ensure_ascii=False, indent=1)
 print(len(keep), "kept,", len(E), "town houses written")

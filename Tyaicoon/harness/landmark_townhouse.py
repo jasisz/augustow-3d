@@ -10,7 +10,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
     {"front_at": "front", "eave_m": 7.2, "blank": ["left"],              # sides without openings (party walls)
      "frame_turn_deg"?: 0,                                               # frame turned from the oriented rectangle
      "lit"?: true,                                  # glass parts glow at night
-     "walls"?: "brick" | "timber",                  # optional pattern over the wall colours, plain if omitted
+     "walls"?: "brick" | "timber" | "timber_upright",  # optional pattern over the wall colours, plain if omitted
      "colors": {"wall", "roof", "trim"?, "plinth"?, "glass"?, "door"?, "ground"?, "surround"?, "chimney"?, "rail"?,
                 "gable"?, "stone"?, "side"?, "frame"?},              # side: wall colour away from the street
      "rustication": {"to_m": 4.2, "step_m"?: 0.45, "color"?}?,          # banded joints on the dressed sides
@@ -46,7 +46,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                   "bays_m"?: [...], "storeys"?: [...], "doors"?: [...], "balconies"?: [...],   # a cut corner's own face,
                   "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
      "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
-     "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?, "pattern"?: "brick" | "timber",
+     "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?, "pattern"?: as `walls`,
                  "shape"?: "box" | "column" | "sphere"}],  # box by default, top colour applies only to boxes; a block
                                                            # of the wall colour takes `walls`, `pattern` sets its own
      "chimneys": [{"t_m", "d_m", "top_m", "size_m"?: [0.9, 0.6]}]}

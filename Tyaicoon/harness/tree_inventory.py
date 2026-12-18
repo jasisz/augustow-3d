@@ -172,6 +172,47 @@ def woodland_fill(land_cover, trees, project, unproject, sparse_woodlands=(), st
                     yield _finish(identifier, list(unproject(x, y)), props, "Synthetic", "Unknown", None, None, None)
 
 
+SURVEY_FORMS = {"broadleaf", "conifer", "birch", "lime", "columnar"}
+
+
+def surveyed_trees(document, mapped, bbox, land_cover, project, *, clearance=4.0):
+    """Trees read from a canopy survey: measured positions and heights, estimated crowns and forms.
+
+    A survey top within `clearance` metres of a mapped tree is the same tree; the mapped record wins.
+    """
+    if not document.get("source_url") or not document.get("method"):
+        raise ValueError("Provide the source_url and method of the surveyed trees")
+    columns = {name: i for i, name in enumerate(document["columns"])}
+    if not {"lon", "lat", "height_m"} <= set(columns):
+        raise ValueError("Surveyed trees need lon, lat and height_m columns")
+    west, south, east, north = bbox
+    woods = [f for f in land_cover["features"] if f["properties"]["cover"] == "woodland"]
+    wood_index = STRtree([shape(f["geometry"]) for f in woods])
+    known = STRtree([Point(project(*f["geometry"]["coordinates"])) for f in mapped])
+    for row in document["trees"]:
+        lon, lat, height = (row[columns[name]] for name in ("lon", "lat", "height_m"))
+        if not all(type(v) in (int, float) and math.isfinite(v) for v in (lon, lat, height)) or not 0 < height < 80:
+            raise ValueError(f"Invalid surveyed tree: {row}")
+        if not (west <= lon <= east and south <= lat <= north):
+            continue
+        if len(mapped) and len(known.query(Point(project(lon, lat)), predicate="dwithin", distance=clearance)):
+            continue
+        identifier = f"survey-tree-{round(lon * 1e6)}-{round(lat * 1e6)}"
+        form = row[columns["form"]] if "form" in columns else None
+        hits = wood_index.query(Point(lon, lat), predicate="within")
+        leaf = woods[min(hits)]["properties"].get("leafType") if len(hits) else None
+        if leaf in {"broadleaved", "needleleaved"}:
+            form = "conifer" if leaf == "needleleaved" else "broadleaf"
+        form = form or ("conifer" if _variation(identifier + "f") < 0.28 else "broadleaf")
+        if form not in SURVEY_FORMS:
+            raise ValueError(f"Unknown surveyed tree form {form!r}")
+        props = dict(form=form, leafType=leaf, species=None, genus=None, sourceUrl=document["source_url"])
+        crown = row[columns["crown_diameter_m"]] if "crown_diameter_m" in columns else None
+        tree = _finish(identifier, [lon, lat], props, "Observed", "Estimated", height, None, crown)
+        tree["properties"]["evidence"]["crown"] = "Estimated"
+        yield tree
+
+
 def street_clearance(trees, geography, review, project):
     """Withhold only reviewed trunks still intersecting a surface at ground level."""
     streets = {f["id"]: f for f in geography["features"] if f["id"] in review}

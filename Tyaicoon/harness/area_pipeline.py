@@ -133,14 +133,17 @@ def land_cover(context, slots, args):
     )
 
 
-@stage("vegetation", version=2, reads=("geography", "buildings", "land_cover"),
+@stage("vegetation", version=3, reads=("geography", "buildings", "land_cover"),
        writes=("geography", "vegetation", "_tree_review"))
 def vegetation(context, slots, args):
     from .vegetation import review_trees, trees
 
     features = slots["geography"]["features"]
+    survey = None
+    if path := context.config.get("surveyed_trees_file"):
+        survey = json.loads(context.reference(path).read_text())
     rendered, slots["_tree_review"] = review_trees(
-        context.config, list(trees(features)), slots["geography"], slots["buildings"], slots["land_cover"])
+        context.config, list(trees(features)), slots["geography"], slots["buildings"], slots["land_cover"], survey)
     slots["vegetation"] = dict(type="FeatureCollection", features=rendered)
     slots["geography"]["features"] = [f for f in features if f["properties"]["kind"] != "tree"]
 

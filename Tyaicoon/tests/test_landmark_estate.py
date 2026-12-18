@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+import unittest
+
+from harness.landmark_generic import estate_block
+from harness.architecture import Model
+
+
+def build(**params):
+    frame = dict(id="test", ring=[[0, 0], [30, 0], [30, 12], [0, 12], [0, 0]], anchors={"front": [15, -10]}, params=dict(
+        front_at="front", base_m=4, colors=dict(wall="#cccccc", roof="#777777", glass="#334455", accent="#ff8800"),
+        bodies=[dict(rect_m=[0, 15, 3, 12], height_m=14), dict(rect_m=[15, 30, 5, 12], height_m=17, mansard_m=3)], **params))
+    model = Model()
+    estate_block(model, frame)
+    return model
+
+
+def glass_depths(model):
+    return {round(v[2], 1) for p in model.parts if p.get("illumination") for v in p["vertices"]}
+
+
+class EstateBlockTest(unittest.TestCase):
+    def test_stacks_land_on_the_wall_of_their_level(self):
+        model = build(stacks=[dict(side="front", at_m=20, levels=[0], sill_m=1), dict(side="front", at_m=20, levels=[1])])
+        depths = sorted(glass_depths(model))
+        self.assertEqual(len(depths), 2)
+        self.assertAlmostEqual(depths[1] - depths[0], 5, delta=0.2)
+
+    def test_panes_light_up_as_wholes(self):
+        model = build(stacks=[dict(side="back", at_m=8)])
+        pane = next(p for p in model.parts if p.get("illumination"))
+        self.assertEqual(len({tuple(s) for s in pane["samples"]}), 4)
+
+    def test_a_stack_beside_the_building_is_an_error(self):
+        with self.assertRaises(ValueError):
+            build(stacks=[dict(side="front", at_m=40)])
+
+    def test_lettering_reads_left_to_right_for_the_viewer(self):
+        text = lambda side: [v[0] for p in build(  # noqa: E731
+            lettering=[dict(side=side, at_m=8, base_m=6, height_m=1, text="L ", color="#010101")]).parts
+            if p.get("color") == "#010101" for v in p["vertices"]]
+        self.assertAlmostEqual(max(text("front")) - min(text("front")), max(text("back")) - min(text("back")), delta=0.01)
+        with self.assertRaises(ValueError):
+            build(lettering=[dict(side="front", at_m=8, base_m=6, height_m=1, text="Ą")])
+
+    def test_every_kind_builds(self):
+        kinds = [dict(side="front", at_m=8, kind=k, levels=[1, 2]) for k in ("balcony", "stair")]
+        model = build(stacks=[*kinds, dict(side="back", at_m=20, kind="dormer", sill_m=14.2), dict(side="front", at_m=4, kind="gate")],
+                      canopy=[["front", 0, 30]], paint=[dict(side="left", from_m=5, to_m=8, low_m=5, high_m=9, color="#ff8800")])
+        self.assertGreater(len(model.parts), 5)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -9,7 +9,7 @@ from shapely.geometry import Point, Polygon, shape
 
 from .geography_osm import _coordinates, _tags, area_document
 
-SURFACE_PATTERNS = ("brick", "timber")
+SURFACE_PATTERNS = ("brick", "timber", "timber_upright")  # boards laid flat, boards standing upright
 
 
 def _number(value):

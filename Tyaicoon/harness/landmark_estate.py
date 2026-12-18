@@ -1,0 +1,323 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Generic stepped block of flats: a ground-floor base, bodies of different heights and facade parts in vertical stacks.
+
+Blocks of the 1980s are rarely one slab: bays step back and forth, staircases sit in recesses and the middle may carry a
+mansard floor. The recipe takes the mapped footprint and describes the rest in the street frame of `town_house` (t metres
+along the front, d metres into the plot; `frame_turn_deg` squares the frame with the walls).
+
+params = {
+  "front_at": anchor, "frame_turn_deg"?: 0,
+  "colors": {"wall", "roof", "trim"?, "glass"?, "recess"?, "accent"?, "sheet"?, "rail"?, "plinth"?, "base"?, "door"?},
+  "base_m": 4.1,                                  # height of the whole outline outside the bodies (shops, porches)
+  "canopy"?: [[side, from, to], ...],             # sloping sheet along the top of the base
+  "bodies": [{"rect_m": [t0, t1, d0, d1], "height_m", "mansard_m"?: 3.2, "mansard_in_m"?: 1.5,
+              "mansard_sides"?: ["front", "back"]}],   # the top floor leans back by mansard_in_m under a steep sheet roof
+  "base_cuts"?: [{"rect_m", "height_m"}],         # parts of the base that are lower, e.g. under a loggia
+  "sills_m": [2.9, 5.75, 8.6, 11.4],              # window sills, storey by storey
+  "stacks": [{"side": "front" | "back" | "left" | "right", "at_m", "kind"?: "window" | "balcony" | "stair" | "door" |
+              "dormer" | "gate", "width_m"?, "height_m"?, "levels"?: [0, 1, ...], "sill_m"?, "from_m"?, "fins"?: true, "rail"?: color,
+              "sills_m"?: [...], "steps"?: 4}],      # own sills (staircase landings), steps in front of a door
+  "lettering": [{"side", "at_m", "base_m", "height_m", "text", "color"?, "from_m"?}],   # capitals and digits painted on a wall
+  "paint": [{"side", "from_m", "to_m", "low_m", "high_m", "color", "start_m"?}],
+}
+A stack lands on the first wall met by a ray that enters the frame from its side at `at_m` (t for front and back, d for left
+and right). `from_m` starts the ray further in, for a wall behind another wing. Its windows are separate panes, so each is
+lit or dark at night as a whole.
+"""
+
+from math import hypot
+
+from shapely import unary_union
+from shapely.geometry import LineString, Point, Polygon
+
+from .landmark_generic import SINK_M, _declare_body, _require
+from .landmark_townhouse import _pane_samples, _pieces, _Street
+
+SIDES = ("front", "back", "left", "right")
+
+# Strokes on a grid 4 wide and 6 high, enough for addresses: each string is a polyline of "xy" points.
+GLYPHS = {
+    "A": ["00 26 40", "12 32"], "B": ["00 06 36 45 44 33 03", "33 42 41 30 00"], "C": ["45 36 16 05 01 10 30 41"],
+    "D": ["00 06 26 44 42 20 00"], "E": ["40 00 06 46", "03 33"], "F": ["00 06 46", "03 33"], "G": ["45 36 16 05 01 10 30 41 43 23"],
+    "H": ["00 06", "40 46", "03 43"], "I": ["20 26"], "J": ["01 10 20 31 36"], "K": ["00 06", "46 03 40"], "L": ["06 00 40"],
+    "M": ["00 06 23 46 40"], "N": ["00 06 40 46"], "O": ["10 01 05 16 36 45 41 30 10"], "P": ["00 06 36 45 44 33 03"],
+    "R": ["00 06 36 45 44 33 03", "23 40"], "S": ["01 10 30 41 42 33 13 04 05 16 36 45"], "T": ["20 26", "06 46"],
+    "U": ["06 01 10 30 41 46"], "W": ["06 10 24 30 46"], "Y": ["06 23 46", "23 20"], "Z": ["06 46 00 40"],
+    "0": ["10 01 05 16 36 45 41 30 10"], "1": ["14 26 20"], "2": ["05 16 36 45 44 00 40"], "3": ["05 16 36 45 44 33 42 41 30 10 01", "13 33"],
+    "4": ["30 36 02 42"], "5": ["46 06 03 33 42 41 30 00"], "6": ["36 16 05 01 10 30 41 42 33 03"], "7": ["06 46 10"],
+    "8": ["13 04 05 16 36 45 44 33 13 02 01 10 30 41 42 33"], "9": ["10 30 41 45 36 16 05 04 13 43"],
+}
+
+
+class _Estate(_Street):
+    def __init__(self, model, frame, params, where):
+        super().__init__(model, frame, dict(params, eave_m=max(b["height_m"] for b in _require(params, "bodies", where))), where)
+        colors = params["colors"]
+        self.recess, self.accent = colors.get("recess", "#63666b"), colors.get("accent", "#d8803a")
+        self.sheet, self.base = colors.get("sheet", "#4d5964"), colors.get("base", self.wall)
+        self.base_m = float(_require(params, "base_m", where))
+        base, low = self.polygon, []
+        for cut in params.get("base_cuts") or []:
+            low.append((base.intersection(self.rect(cut["rect_m"])), float(cut["height_m"])))
+            base = base.difference(self.rect(cut["rect_m"]))
+        self.zones = [(base, self.base_m), *low]
+        self.bases = len(self.zones)
+        for body in params["bodies"]:
+            top, rise = float(body["height_m"]), float(body.get("mansard_m", 0))
+            self.zones.append((self.polygon.intersection(self.rect(body["rect_m"])), top - rise))
+            if rise:
+                lean, sides = float(body.get("mansard_in_m", 1.5)), body.get("mansard_sides", ("front", "back"))
+                t0, t1, d0, d1 = body["rect_m"]
+                inner = (t0 + lean * ("left" in sides), t1 - lean * ("right" in sides),
+                         d0 + lean * ("front" in sides), d1 - lean * ("back" in sides))
+                self.zones.append((self.polygon.intersection(self.rect(inner)), top))
+        self.cache = {}
+
+    def rect(self, rect):
+        t0, t1, d0, d1 = rect
+        return Polygon([self.xz(t0, d0), self.xz(t1, d0), self.xz(t1, d1), self.xz(t0, d1)])
+
+    def solid(self, level):
+        key = sum(height > level for _, height in self.zones), round(level, 2)
+        if key not in self.cache:
+            self.cache[key] = unary_union(
+                [zone for zone, height in self.zones if height > level], grid_size=0.001)
+        return self.cache[key]
+
+    def hit(self, side, at, level, start=None):
+        """Frame coordinate where the wall of `side` stands at `at` and this level, or None."""
+        far = 2 * (self.width + self.depth)
+        begin = start if start is not None else (-1.0 if side in ("front", "left") else
+                                                 self.depth + 1 if side == "back" else self.width + 1)
+        end = begin + far if side in ("front", "left") else begin - far
+        along = side in ("front", "back")
+        point = (lambda v: self.xz(at, v)) if along else (lambda v: self.xz(v, at))
+        crossing = self.solid(level).intersection(LineString([point(begin), point(end)]))
+        if crossing.is_empty:
+            return None
+        values = [self.td(p)[1 if along else 0] for line in getattr(crossing, "geoms", [crossing]) for p in line.coords]
+        return min(values) if side in ("front", "left") else max(values)
+
+    def panel(self, side, at, wall, width):
+        """A straight piece of wall of this width centred at `at`, facing out."""
+        low, high = at - width / 2, at + width / 2
+        inward = 1 if side in ("front", "left") else -1
+        if side in ("front", "back"):
+            return self.facing(self.xz(low, wall), self.xz(high, wall), self.xz(at, wall + inward))
+        return self.facing(self.xz(wall, low), self.xz(wall, high), self.xz(wall + inward, at))
+
+    def block(self, side, at, wall, out0, out1, width, y0, y1, color):
+        """A box standing out of a wall between two distances from it."""
+        sign = -1 if side in ("front", "left") else 1
+        middle, deep = wall + sign * (out0 + out1) / 2, abs(out1 - out0)
+        if side in ("front", "back"):
+            self.box(at, middle, y0, y1, width, deep, color)
+        else:
+            self.box(middle, at, y0, y1, deep, width, color)
+
+    def point(self, side, at, wall, out, y):
+        sign = -1 if side in ("front", "left") else 1
+        return self.p(at, wall + sign * out, y) if side in ("front", "back") else self.p(wall + sign * out, at, y)
+
+
+def _massing(st):
+    for index, (zone, height) in enumerate(st.zones):
+        color = st.base if index < st.bases else st.wall
+        for part in _pieces(zone):
+            ring = list(part.exterior.coords)[:-1]
+            st.surfaces.prism(ring, -SINK_M, height, color, st.roof)
+            for a, b in zip(ring, ring[1:] + ring[:1]):
+                if (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 < 0.09:
+                    continue
+                middle = part.representative_point()
+                side = st.facing(a, b, (middle.x, middle.y))
+                x, z = side.at(0.5, -0.2)
+                if not st.solid(height + 0.1).covers(Point(x, z)):
+                    st.surfaces.wall(side, 0, 1, height - 0.22, height + 0.04, st.sheet, 0.05)  # sheet coping
+                if index < st.bases:
+                    st.surfaces.wall(side, 0, 1, -SINK_M, 0.7, st.plinth, 0.05)
+
+
+def _mansards(st):
+    for body in st.params["bodies"]:
+        if not (rise := float(body.get("mansard_m", 0))):
+            continue
+        t0, t1, d0, d1 = body["rect_m"]
+        top, low = float(body["height_m"]), float(body["height_m"]) - rise
+        for side in body.get("mansard_sides", ("front", "back")):
+            ends = (t0, t1) if side in ("front", "back") else (d0, d1)
+            wall = dict(front=d0, back=d1, left=t0, right=t1)[side]
+            lean = float(body.get("mansard_in_m", 1.5))
+            lower = [st.point(side, at, wall, 0.75, low) for at in ends]
+            upper = [st.point(side, at, wall, -lean + 0.1, top + 0.05) for at in ends]
+            back = [st.point(side, at, wall, 0.0, low) for at in ends]
+            head = [st.point(side, at, wall, -lean, low) for at in ends]
+            st.surfaces.face(st.sheet, [lower[0], lower[1], upper[1], upper[0]])
+            st.surfaces.face(st.trim, [back[0], back[1], lower[1], lower[0]])
+            for k in (0, 1):
+                st.surfaces.face(st.sheet, [back[k], lower[k], upper[k], head[k]])
+
+
+def _canopies(st):
+    for side, start, end in st.params.get("canopy") or []:
+        at, step = start, 0.5
+        runs = []
+        while at < end - 1e-6:                        # follow the steps of the base
+            wall = st.hit(side, min(at + step / 2, end), st.base_m - 0.5)
+            if wall is not None:
+                if runs and abs(runs[-1][2] - wall) < 0.15:
+                    runs[-1][1] = min(at + step, end)
+                else:
+                    runs.append([at, min(at + step, end), wall])
+            at += step
+        for a, b, wall in runs:
+            edge = [st.point(side, at, wall, 0.85, st.base_m - 0.75) for at in (a, b)]
+            ridge = [st.point(side, at, wall, -0.1, st.base_m + 0.25) for at in (a, b)]
+            foot = [st.point(side, at, wall, 0.0, st.base_m - 0.75) for at in (a, b)]
+            st.surfaces.face(st.sheet, [edge[0], edge[1], ridge[1], ridge[0]])
+            st.surfaces.face(st.trim, [foot[0], foot[1], edge[1], edge[0]])
+            for k in (0, 1):
+                st.surfaces.face(st.sheet, [foot[k], edge[k], ridge[k]])
+
+
+def _paint(st):
+    for spec in st.params.get("paint") or []:
+        a, b = spec["from_m"], spec["to_m"]
+        low, high = float(spec["low_m"]), float(spec["high_m"])
+        wall = st.hit(spec["side"], (a + b) / 2, (low + high) / 2, spec.get("start_m"))
+        if wall is None:
+            raise ValueError(f"{st.where}: paint {spec} meets no wall")
+        st.surfaces.wall(st.panel(spec["side"], (a + b) / 2, wall, b - a), 0, 1, low, high, spec["color"],
+                         spec.get("offset_m", 0.03))
+
+
+def _lettering(st):
+    for spec in st.params.get("lettering") or []:
+        side, at, base, high = spec["side"], float(spec["at_m"]), float(spec["base_m"]), float(spec["height_m"])
+        wall = st.hit(side, at, base + high / 2, spec.get("from_m"))
+        if wall is None:
+            raise ValueError(f"{st.where}: lettering {spec['text']!r} meets no wall")
+        unit, half = high / 6, high * 0.055
+        advance = 5.4 * unit
+        right = 1 if side in ("front", "right") else -1        # the reader's right along the frame
+        start = at - right * (len(spec["text"]) * advance - 1.4 * unit) / 2
+        for index, letter in enumerate(spec["text"]):
+            if letter != " " and letter not in GLYPHS:
+                raise ValueError(f"{st.where}: no glyph for {letter!r}")
+            for line in GLYPHS.get(letter, ()):
+                points = [(int(p[0]) * unit, int(p[1]) * unit) for p in line.split()]
+                for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                    length = hypot(x1 - x0, y1 - y0)
+                    ux, uy = (x1 - x0) / length * half, (y1 - y0) / length * half
+                    corners = [(x0 - ux - uy, y0 - uy + ux), (x1 + ux - uy, y1 + uy + ux), (x1 + ux + uy, y1 + uy - ux),
+                               (x0 - ux + uy, y0 - uy - ux)]
+                    st.surfaces.face(spec.get("color", "#4c5056"), [
+                        st.point(side, start + right * (index * advance + x), wall, 0.06, base + y) for x, y in corners])
+
+
+def _window(st, side, at, wall, width, sill, height, offset=0.03):
+    panel = st.panel(side, at, wall, width + 1.0)
+    st.opening(panel, panel.length / 2, width, sill, height, dict(bars=False), frame=0.09, offset=offset)
+    panes = 3 if width >= 2.1 else 2 if width >= 1.1 else 1
+    for k in range(1, panes):
+        f = 0.5 + (k / panes - 0.5) * width / panel.length
+        st.surfaces.wall(panel, f - 0.04 / panel.length, f + 0.04 / panel.length, sill, sill + height, st.frame, offset + 0.11)
+
+
+def _stack(st, spec, sills):
+    side, at, kind = spec["side"], float(spec["at_m"]), spec.get("kind", "window")
+    if side not in SIDES:
+        raise ValueError(f"{st.where}: unknown side {side!r}")
+    start = spec.get("from_m")
+    sills = spec.get("sills_m", sills)
+    rail = spec.get("rail", st.rail)
+
+    def wall_at(level):
+        wall = st.hit(side, at, level, start)
+        if wall is None:
+            raise ValueError(f"{st.where}: {kind} at {at} on the {side} meets no wall at {level:.1f} m")
+        return wall
+
+    if kind in ("door", "gate"):
+        width, height = spec.get("width_m", 1.3), spec.get("height_m", 2.3)
+        low = float(spec.get("sill_m", 0.15))
+        panel = st.panel(side, at, wall_at(low + 1), width + 1.0)
+        st.opening(panel, panel.length / 2, width, low, height, dict(no_sill=True), frame=0.1, offset=0.06,
+                   color="#1b1c1e" if kind == "gate" else spec.get("color", st.door))
+        count = int(spec.get("steps", 0))
+        for k in range(count):
+            st.block(side, at, wall_at(low + 1), k * 0.3, (k + 1) * 0.3, width + 0.8, -SINK_M, low * (count - k) / count, st.stone)
+        return
+    if kind == "dormer":
+        width, low, height = spec.get("width_m", 1.7), float(spec["sill_m"]), spec.get("height_m", 1.45)
+        wall = wall_at(low - 0.5)      # the storey below, which the sheet starts from
+        out = 0.6
+        st.block(side, at, wall, -1.9, out, width, low, low + height, st.wall)
+        peak = low + height + width * 0.42
+        f = lambda t, out, y: st.point(side, t, wall, out, y)  # noqa: E731
+        st.surfaces.face(st.wall, [f(at - width / 2, out, low + height), f(at + width / 2, out, low + height), f(at, out, peak)])
+        for s in (-1, 1):
+            st.surfaces.face(st.sheet, [f(at + s * (width / 2 + 0.14), out + 0.14, low + height - 0.1), f(at, out + 0.14, peak + 0.04),
+                                        f(at, -1.9, peak + 0.04), f(at + s * (width / 2 + 0.14), -1.9, low + height - 0.1)])
+        panel = st.panel(side, at, wall, width + 0.4)
+        st.opening(panel, panel.length / 2, width * 0.66, low + 0.25, height - 0.4, dict(no_sill=True, bars=False), frame=0.07,
+                   offset=out)
+        return
+    levels = spec.get("levels", range(len(sills)))
+    for level in levels:
+        sill = float(spec.get("sill_m", sills[level]))
+        wall = wall_at(sill + 0.6)
+        if kind == "window":
+            _window(st, side, at, wall, spec.get("width_m", 1.5), sill, spec.get("height_m", 1.4))
+        elif kind == "stair":
+            # A landing: two narrow windows with a painted field between them and a wider one beside, as the viewer reads it.
+            unit, right = spec.get("width_m", 2.6) / 26, 1 if side in ("front", "right") else -1
+            for offset, width, glass in ((-9.5, 7, True), (-3.5, 5, False), (2.5, 7, True), (9.5, 7, False)):
+                place = at + right * offset * unit
+                if glass:
+                    _window(st, side, place, wall, width * unit, sill, 1.45)
+                else:
+                    st.surfaces.wall(st.panel(side, place, wall, width * unit), 0, 1, sill - 0.08, sill + 1.53, st.accent, 0.05)
+        elif kind == "balcony":
+            width, deep = spec.get("width_m", 3.0), spec.get("depth_m", 1.2)
+            floor = sill - 0.95
+            _window(st, side, at - width * 0.16, wall, min(width * 0.45, 1.5), sill, 1.4)
+            _window(st, side, at + width * 0.26, wall, 0.8, floor + 0.12, 2.2)
+            st.block(side, at, wall, 0, deep, width, floor - 0.2, floor, st.trim)
+            st.block(side, at, wall, deep - 0.07, deep, width, floor + 0.12, floor + 1.0, rail)
+            for s in (-1, 1):
+                st.block(side, at + s * (width / 2 - 0.035), wall, 0, deep, 0.07, floor + 0.12, floor + 1.0, rail)
+        else:
+            raise ValueError(f"{st.where}: unknown stack kind {kind!r}")
+    if kind == "balcony" and spec.get("fins"):
+        width, deep = spec.get("width_m", 3.0), spec.get("depth_m", 1.2)
+        low, high = sills[min(levels)] - 1.15, sills[max(levels)] + 2.1
+        wall = wall_at(sills[max(levels)] + 0.6)
+        for s in (-1, 0, 1) if spec["fins"] == "open" else (-1, 1):
+            st.block(side, at + s * (width / 2 + 0.1), wall, 0 if s else deep - 0.1, deep + 0.1, 0.2, low, high, st.accent)
+        st.block(side, at, wall, deep - 0.15, deep + 0.1, width + 0.4, high - 0.3, high, st.accent)
+        if spec["fins"] == "loggia":
+            st.block(side, at, wall, 0, deep, width + 0.4, high - 0.15, high + 0.15, st.wall)
+
+
+def estate_block(model, frame):
+    params, where = frame["params"], f"estate_block {frame['id']}"
+    st = _Estate(model, frame, params, where)
+    _massing(st)
+    _mansards(st)
+    _canopies(st)
+    _paint(st)
+    _lettering(st)
+    sills = [float(v) for v in params.get("sills_m", (2.9, 5.75, 8.6, 11.4))]
+    for spec in params.get("stacks") or []:
+        _stack(st, spec, sills)
+    st.surfaces.finish(model)
+    for part in model.parts:
+        if "pattern" not in part and part.get("color", "").lower() == st.glass.lower():
+            part["illumination"] = "window"
+            if part.get("kind") == "mesh":
+                part["samples"] = _pane_samples(part)
+    _declare_body(model, sorted(b["height_m"] for b in params["bodies"])[len(params["bodies"]) // 2], dict(kind="flat", height_m=0))
+
+
+RECIPES = {"estate_block": estate_block}

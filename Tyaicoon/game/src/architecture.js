@@ -31,14 +31,16 @@ float wallLine(float cell, float pixel, float radius) {
 ` + shader.fragmentShader.replace('#include <emissivemap_fragment>', `
 if (vMasonry > .5 && abs(vWallNormal.y) < .25) {
   bool brick = vMasonry < 1.5;
-  float row = vWallPosition.y / (brick ? .27 : .24);
+  bool upright = vMasonry > 2.5;
+  vec2 along = normalize(vec2(vWallNormal.z, -vWallNormal.x));
+  float row = upright ? dot(vWallPosition.xz, along) / .22 : vWallPosition.y / (brick ? .27 : .24);
   float pixel = fwidth(row);
   float fade = 1. - smoothstep(.22, .6, pixel);
   // Boards read by the shadow under each lap, so their gap is drawn wider and darker than a mortar bed.
   float shade = brick ? .10 * wallLine(row - .10, pixel, .05) - .26 * wallLine(row, pixel, .055)
+    : upright ? -.4 * wallLine(row, pixel, .06)
     : .13 * wallLine(row - .14, pixel, .07) - .44 * wallLine(row, pixel, .075);
   if (brick) {
-    vec2 along = normalize(vec2(vWallNormal.z, -vWallNormal.x));
     float column = dot(vWallPosition.xz, along) / .65;
     // Measure the pixel before staggering alternate courses.
     float across = fwidth(column);
@@ -56,7 +58,7 @@ function installLandmarkSurface(material, lift) {
     toneAtNight(shader, lift);
     wallPatterns(shader);
   };
-  material.customProgramCacheKey = () => lift ? 'landmark-tone-3' : 'landmark-finish-tone-3';
+  material.customProgramCacheKey = () => lift ? 'landmark-tone-4' : 'landmark-finish-tone-4';
 }
 
 // Every landmark uses the same parameters, so they share one material instance.
@@ -201,7 +203,7 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
     if (!byFinish.has(finish)) byFinish.set(finish, []);
     const indices = byFinish.get(finish);
     const color = new THREE.Color(surface[finish] ?? part.color);
-    const pattern = part.pattern === 'brick' ? 1 : part.pattern === 'timber' ? 2 : 0;
+    const pattern = {brick: 1, timber: 2, timber_upright: 3}[part.pattern] ?? 0;
     const points = piece.getAttribute('position'), index = piece.getIndex();
     const expand = pattern !== 0 && part.kind === 'mesh' && sharesCrease(points, index);
     const count = expand ? index.count : points.count;

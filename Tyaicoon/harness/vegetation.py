@@ -1,7 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Map individual trees and record the evidence for their dimensions."""
 
-from .tree_inventory import _finish, _osm_observation, clear_obstacles, street_clearance, woodland_fill
+from .tree_inventory import (
+    _finish,
+    _osm_observation,
+    clear_obstacles,
+    street_clearance,
+    surveyed_trees,
+    woodland_fill,
+)
 
 
 def trees(features):
@@ -18,14 +25,19 @@ def trees(features):
             )
 
 
-def review_trees(config, mapped, geography, buildings, land_cover):
+def review_trees(config, mapped, geography, buildings, land_cover, survey=None):
     """Apply reviewed, optional inventory checks in a stable metric frame."""
     from .buildings import projection
 
     woods, planted = config.get("woodland_fill", False), config.get("planted_covers", ())
     fill = woods or bool(planted)
     review = config.get("tree_clearance", {})
-    if not fill and not review:
+    surveyed = []
+    if survey:
+        metric, _ = projection(config["bbox"])
+        surveyed = list(surveyed_trees(survey, mapped, config["bbox"], land_cover, metric))
+        mapped = mapped + surveyed
+    if not fill and not review and not survey:
         return mapped, {}
     origin = config.get("woodland_origin")
     if fill and not origin:
@@ -39,5 +51,6 @@ def review_trees(config, mapped, geography, buildings, land_cover):
     candidates = mapped + generated
     clear = clear_obstacles(candidates, buildings, geography)
     rendered, withheld = street_clearance(clear, geography, review, project)
-    return rendered, dict(syntheticCandidates=len(generated), insideBuildingOrWater=len(candidates)-len(clear),
+    counts = dict(surveyed=len(surveyed)) if survey else {}
+    return rendered, dict(**counts, syntheticCandidates=len(generated), insideBuildingOrWater=len(candidates)-len(clear),
                           streetConflicts=withheld)

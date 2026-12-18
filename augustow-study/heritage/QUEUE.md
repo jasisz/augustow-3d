@@ -192,3 +192,17 @@ w pierwszym przejściu. Street View wewnątrz osiedla jest z 2012 r. Nieobejrzan
 - Typy budynków: `heritage/types.json` + klucz `type` w `street_obs.json` (obserwacja nadpisuje typ, pomiar zostaje indywidualny). 5 koszar już na typach; przepinać resztę ulic i dodać typy bloków osiedlowych.
 - Do poprawki: most — chodniki wyszły ciemne jak asfalt, jasny klocek przy południowym przyczółku; molo — jasny pasek ścieżki na pokładzie; kościoły bez rysunku cegły (dodać `walls="brick"`); wielkie okno koszar nr 1 powinno być łukowe; koszary 3 i 13 sprawdzić pod kątem ryzalitów; 52 mola z OSM nie weszły do sceny (128 z ~180) — sprawdzić dlaczego.
 - Dalej z listy właściciela: cerkiew 737421707, Studzieniczna 243385804/243385803, szkoły, Kino Iskra, sanatorium MOR, Willa Zasztowta, Pałac na Wodzie (ręcznie).
+
+## 2026-12-18 (noc) — po Studzienicznej
+- Zrobione: białe trójkąty na brzegach (teren cięty po linii wody), jasne chodniki i najazd mostu, 4 mola z relacji OSM, poręcze tylko na szerokich molach, cegła na kościołach św. Jana i Św. Rodziny, kościół 243385804 i kaplica 243385803 w Studzienicznej.
+- Do zrobienia: drzewa! Studzieniczna stoi w lesie i starym drzewostanie, a w scenie jest prawie łysa (tak samo Willa Zasztowta bez sosen); sprawdzić zadrzewienie z NMPT-NMT. Kościół w Studzienicznej: deski na elewacji frontowej pionowe, w szczycie ukośne (rysujemy poziome), brakuje drewnianej dzwonnicy i płotu z bramą.
+- Widok na telefonie nigdy nie był sprawdzany.
+- Pałac na Wodzie 244868321 zmierzony: skrzydło ok. 10.5-11.5 m, zaokrąglona część nad wodą 13-14.7 m, wieża klatki t 55-59 ok. 16.3 m, niski pas 6 m z tyłu (d > 31).
+
+## Partia: drzewa, pałac, dzwonnica, bloki (2026-12-18)
+ZROBIONE: 198 tys. drzew z NMPT−NMT (`tools/trees_from_heights.py` → `trees.json`, forma i korona szacowane); Pałac na Wodzie
+(244868321); dzwonnica w Studzienicznej (1308484266); pionowe deski (`timber_upright`) na kościele 243385804.
+NOWY TYP `estate_block` (silnik: `harness/landmark_estate.py`): bloki Wojska Polskiego 47, 51, 53 i Chreptowicza 1, 3.
+Elewacje od Norwida według Street View (loggie, klatki, mansardy, napisy). Braki: schody i podjazdy przed usługami, szyldy; układ części okien od podwórek i oba fronty
+Chreptowicza 3 są szacowane. Chreptowicza 5–13 to zwykłe czterokondygnacyjne płyty (następny kandydat na typ, z numerami
+i pomarańczowymi polami przy klatkach).

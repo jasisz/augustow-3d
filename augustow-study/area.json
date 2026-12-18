@@ -129668,9 +129668,6 @@
  "memorial_ways": [
   "245181985"
  ],
- "planted_covers": [
-  "osm-way-41336937-cover"
- ],
  "woodland_origin": [
   22.98,
   53.845
@@ -129685,5 +129682,6 @@
    "tilt_deg": 55
   }
  },
- "terrain_file": "terrain.json"
+ "terrain_file": "terrain.json",
+ "surveyed_trees_file": "trees.json"
 }
