@@ -58,6 +58,6 @@ Do zrobienia: kościół ewangelicki (róg Kilińskiego i Sienkiewicza), dawna c
 
 ## Tartak na Lipowcu (w widoku „Dawniej" od 18.12.2026, `sawmill()` w tools/dawny.py)
 - Komin: ceglany, okrągły, zwężany, 50 m, z ciemnymi obręczami i galeryjką w niespełna połowie wysokości; wysadzony 26.06.2024
-  (radio.bialystok.pl/wiadomosci/suwalki/id/240270, augustow.org 2024). Miejsce: przecięcie osi Jesionowej ze zdjęć z podwórzem między halami (szacunek).
+  (radio.bialystok.pl/wiadomosci/suwalki/id/240270, augustow.org 2024). Miejsce: odczytane z ortofotomap GUGiK 2012, 2019 i 2020 (WMS StandardResolutionTime, parametr TIME), na wschód od hali; dokładność ok. 1 m.
 - Hala: jasny tynk, wysoki łukowy dach, półkolisty szczyt, niższe skrzydło z pasmem okien; rozebrana wiosną 2021 (augustow.org 2021).
 - Początek tartaku: 1937 według Radia Białystok; wynik wyszukiwania mówił o 1916 (Niemcy, z elektrownią), źródło do sprawdzenia.

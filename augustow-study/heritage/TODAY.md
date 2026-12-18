@@ -40,3 +40,29 @@ user panoramas of July 2019 at 53.83722 N 22.97571 E and 53.83698 N 22.97661 E (
 
 Not seen: both ends of 7, the east end of 11, the north gable of 13, the east side of 13 since its plastering, the upper west side of 9.
 No. 13 stands about 0.6 m south and 0.4 m east of its mapped outline in the survey; the model keeps the outline and moves the openings.
+
+## ul. Rajgrodzka, from ul. Polna to ul. Kwaśna
+
+Done, north-east side: 2 (way 250102552), 4 (250102560), the garage beside it (439610499), 6 (439609953), 6A (439609913), 8 (439610312),
+10 (439609624), 12 (439610343), 12A (439610482), 14 (439610408), 14A (439610539), 16 (439610478), 18 (439609681).
+South-west side: Polna 8 (250102561), 1 = primary school no. 2 (228291562, `estate_block`), 3 (439610008), 3A (439609924), 5 (439609715),
+7 (439610263), 9 (439610238), 11 (439609919), 13 (439609851), 15 (439610383), 17 (439609599), 19 (250098892).
+
+The ordinary house here is 9-11 x 7-9 m, one storey, ridge along the street at 7-8 m; half of them have clipped gables (2/4, 8, 9, 10).
+Three cube houses (3A, 6, 18) have a low roof hipped on one side only: drawn as a hip part and a gable part over each other.
+
+Street View is from September 2024. Numbers 11 and 19 are hidden by thujas, so their fronts follow July 2012.
+
+### Looks pre-war? Estimates from form only, no source checked, not dates
+
+- Likely: 2/4, 10, 13, 15, 17 (timber, old plan, boarding, porches, panelled door).
+- Possible, hidden by siding or plaster: 3, 5, 6A, 7, 8, 9, 12, 19. Form of an old cottage, but a house of about 1950 can look the same.
+- Uncertain: 14/14A (bare brick, arched lintels; could be late 1940s or 50s), 16 (rebuilt with a dormer).
+- Post-war: 1, 3A, 6, 11, 12A, 18, Polna 8, the garage beside 4.
+
+### Outlines against the survey
+
+Numbers 10, 14, 14A and 16 stand 1.0-1.2 m nearer to the street and 0.6-0.8 m further west than their outlines; the models follow the survey and
+hide the outline under a flat strip 12 cm high. The outline of 13 reaches 2.2 m too far west. The lean-to of 2 is not on the map.
+
+Left out: 15A and the sheds in the back yards.

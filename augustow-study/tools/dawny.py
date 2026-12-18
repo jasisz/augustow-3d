@@ -200,45 +200,56 @@ def butchers_prayer_house():
 
 
 def sawmill():
-    """The sawmill in Lipowiec: plans of the halls from their former OpenStreetMap outlines, shapes from press photographs."""
+    """The sawmill in Lipowiec, measured on the GUGiK orthophotos of 2012-2020; walls and windows from press photographs."""
     place = lambda x, y: (23.0372 + x / KX, 53.8549 + y / KY)  # noqa: E731
-    south, street = (.461, -.887), (-.461, .887)
-    plaster, sheet, brick = "#e4dfd1", "#6f6a63", "#a9583a"
-    press = ("From press photographs of 2021-2024 (augustow.org, Radio Bialystok; looked at, not copied) and the outline that OpenStreetMap kept. "
-             "The sources disagree on the beginning: 1937 by Radio Bialystok. ")
-    arches = lambda side, length, sill, high, wide, step: S(side, "window", *(step / 2 + step * k for k in range(int(length / step))),  # noqa: E731
-                                                             sill_m=sill, height_m=high, width_m=wide)
-    W, D, low = 17.6, 27.5, 11.0
-    st = S("front", "window", 3.4, 8.8, 14.2, sill_m=1.4, height_m=1.5, width_m=3.2)
-    st += S("front", "window", 5.2, 7.0, 8.8, 10.6, 12.4, sill_m=5.9, height_m=1.35, width_m=1.65, wall_m=4.5)
-    st += [dict(side=s, at_m=d, sill_m=3.6, height_m=.95, width_m=1.5) for s in ("left", "right") for d in (1.9, 4.2, 6.5, 8.8)]
-    st += [dict(side=s, at_m=d, sill_m=2.2, height_m=4.4, width_m=1.1) for s in ("left", "right") for d in (13.4, 16.8, 20.2, 23.6)]
-    st += [dict(side="front", at_m=t, from_m=low - 1, sill_m=10.6, height_m=.8, width_m=.6, wall_m=8) for t in (7.6, 10.0)]
-    tall = ghost(6, "Tartak na Lipowcu, hala (rozebrana w 2021)", place(52.6, -29.45), south, W, D, dict(
+    south, street, yard = (.461, -.887), (-.461, .887), (.528, -.849)
+    plaster, sheet, rust, brick = "#e4dfd1", "#5c5a57", "#74423a", "#96583f"
+    press = ("Plan and roofs from the GUGiK orthophotos of 2012-2020, walls from press photographs of 2021-2024 (augustow.org, Radio Bialystok; "
+             "looked at, not copied). The sources disagree on the beginning: 1937 by Radio Bialystok. ")
+    row = lambda side, length, sill, high, wide, step: S(side, "window", *(step / 2 + step * k for k in range(int(length / step))),  # noqa: E731
+                                                          sill_m=sill, height_m=high, width_m=wide)
+    W, D, low, mid = 33.2, 62.7, 17.3, 39
+    st = [dict(side="front", at_m=t, sill_m=1.4, height_m=1.5, width_m=3.2) for t in (6.6, 12.6, 18.6)]
+    st += [dict(side="front", at_m=t, sill_m=5.9, height_m=1.2, width_m=1.75, wall_m=5.3) for t in (8.8, 10.7, 12.6, 14.5, 16.4)]
+    st += [dict(side="front", at_m=t, from_m=low - 1, sill_m=10.6, height_m=.8, width_m=.6, wall_m=8.2) for t in (12.6, 15.2)]
+    st += [dict(side="left", at_m=d, sill_m=4.2, height_m=.9, width_m=1.5, wall_m=4.6) for d in (2.4, 5.4, 8.4, 11.4, 14.4)]
+    st += [dict(side="left", at_m=d, sill_m=1.2, height_m=1.5, width_m=2.2) for d in (3, 7, 11, 15)]
+    st += [dict(side="left", at_m=d, sill_m=2.2, height_m=4.6, width_m=1.1) for d in (19.8, 23.4, 27, 30.6, 34.2, 42, 46, 50, 54, 58)]
+    st += [dict(side="right", at_m=d, sill_m=2.2, height_m=4.6, width_m=1.1) for d in (19.8, 23.4, 27, 30.6)]
+    st += [dict(side="right", at_m=d, sill_m=1.6, height_m=1.2, width_m=2.0) for d in (38, 43, 48, 53, 58)]
+    roof = lambda rect, eave, ridge, color: dict(rect_m=rect, kind="barrel", ridge="perpendicular", eave_m=eave, ridge_m=ridge,  # noqa: E731
+                                                 overhang_m=.3, color=color)
+    tall = ghost(6, "Tartak na Lipowcu, hala (rozebrana w 2021)", place(94, -33), south, W, D, dict(base_m=-1.4,
         colors=colors(plaster, sheet, "#efece2", "#a59f92"),
-        bodies=[dict(rect_m=[0, W, 0, low], height_m=5.4), dict(rect_m=[0, W, low, D], height_m=8.4)],
-        roofs=[dict(rect_m=[0, W, 0, low], kind="barrel", ridge="perpendicular", eave_m=5.4, ridge_m=8.4, overhang_m=.4),
-               dict(rect_m=[0, W, low, D], kind="barrel", ridge="perpendicular", eave_m=8.4, ridge_m=13.2, overhang_m=.3)],
-        stacks=st), press)
-    L, B = 92, 19.4
-    long = ghost(7, "Tartak na Lipowcu, hala od ulicy (rozebrana w 2021)", place(74.8, 8.6), street, L, B, dict(
-        colors=colors(plaster, sheet, "#efece2", "#a59f92"), bodies=[dict(rect_m=[0, L, 0, B], height_m=6.6)],
-        roofs=[dict(rect_m=[0, L, 0, B], kind="barrel", eave_m=6.6, ridge_m=10.6, overhang_m=.4)],
-        stacks=arches("front", L, 1.8, 2.8, 1.5, 4.6) + arches("back", L, 1.8, 2.8, 1.5, 4.6)), press)
-    halls = []
-    for number, at, face, w, d, wall in ((8, (91.6, -36.1), south, 21.3, 61.5, "#b98a72"), (9, (40.7, 55.7), (.528, -.849), 23.1, 55.7, "#c9c6bf")):
-        params = dict(colors=colors(wall, sheet, "#e6e2d8", "#a59f92"), bodies=[dict(rect_m=[0, w, 0, d], height_m=5.2)],
-                      roofs=[dict(rect_m=[0, w, 0, d], kind="barrel", ridge="perpendicular", eave_m=5.2, ridge_m=9.4, overhang_m=.4)],
-                      stacks=arches("left", d, 2.2, 1.6, 2.2, 5.0) + arches("right", d, 2.2, 1.6, 2.2, 5.0)
-                      + S("front", "door", w / 2, width_m=4, height_m=3.8, sill_m=0))
-        halls.append(ghost(number, "Tartak na Lipowcu, hala", place(*at), face, w, d, faded(params),
-                           press + "The age of this hall is unknown, so it stands pale like the later buildings."))
-    chimney = ghost(10, "Komin tartaku na Lipowcu (50 m, wysadzony 26 czerwca 2024)", place(71.7, -32.7), south, 4.9, 4.9, dict(
+        bodies=[dict(rect_m=[0, 3.4, 1, low], height_m=3.3), dict(rect_m=[3.4, 21.8, 0, low], height_m=5.4),
+                dict(rect_m=[3.4, 24.4, low, mid], height_m=8.4), dict(rect_m=[3.4, 24.4, mid, D], height_m=9.2),
+                dict(rect_m=[24.4, W, 35, 61.3], height_m=4.6)],
+        roofs=[roof([3.4, 21.8, 0, low], 5.4, 8.3, sheet), roof([3.4, 24.4, low, mid], 8.4, 12.8, rust), roof([3.4, 24.4, mid, D], 9.2, 13.8, rust)],
+        caps=[dict(kind="chimney", t_m=12.6, d_m=37, base_m=12.4, width_m=1.7, top_m=1.7, height_m=1.7, color="#7c463a")], stacks=st), press)
+    pale = []
+    A, B, L, M = 17.6, 27.5, 92, 19.4
+    for number, name, at, face, w, d, params in (
+            (7, "hala od ulicy", (74.8, 8.6), street, L, M, dict(
+                bodies=[dict(rect_m=[0, 21, 0, M], height_m=5.6), dict(rect_m=[21, 46, 0, M], height_m=8.2), dict(rect_m=[46, 76, 0, M], height_m=6.6),
+                        dict(rect_m=[76, L, 0, M], height_m=5.0)],
+                roofs=[dict(rect_m=[a, b, 0, M], kind="gable", eave_m=e, ridge_m=e + 1.3, overhang_m=.3) for a, b, e in (
+                    (0, 21, 5.6), (21, 46, 8.2), (46, 76, 6.6), (76, L, 5.0))],
+                stacks=row("front", L, 1.6, 2.2, 1.6, 4.6) + row("back", L - 18, 1.6, 2.2, 1.6, 4.6))),
+            (11, "skrzydło", (52.6, -29.45), south, A, B, dict(
+                bodies=[dict(rect_m=[0, A, 0, B], height_m=5)], roofs=[dict(rect_m=[0, A, 0, B], kind="gable", ridge="perpendicular", eave_m=5, ridge_m=6.2, overhang_m=.3)],
+                stacks=row("left", B, 1.6, 2, 1.6, 4.6) + row("right", B, 1.6, 2, 1.6, 4.6) + S("front", "door", A / 2, width_m=3.4, height_m=3.4, sill_m=0))),
+            *((n, "hala północna", at, yard, w, d, dict(
+                bodies=[dict(rect_m=[0, w, 0, d], height_m=5.2)], roofs=[roof([0, w, 0, d], 5.2, 9.4, "#5c5f62")],
+                stacks=row("left", d, 2.2, 1.6, 2.2, 5) + row("right", d, 2.2, 1.6, 2.2, 5) + S("front", "door", w / 2, width_m=4, height_m=3.8, sill_m=0)))
+              for n, at, w, d in ((8, (40.7, 55.7), 23.1, 55.7), (9, (2.2, 50.3), 27, 25.6)))):
+        pale.append(ghost(number, f"Tartak na Lipowcu, {name}", place(*at), face, w, d, faded(dict(params, colors=colors(plaster, sheet, "#efece2", "#a59f92"))),
+                          press + "The age of this part is unknown, so it stands pale like the later buildings."))
+    chimney = ghost(10, "Komin tartaku na Lipowcu (50 m, wysadzony 26 czerwca 2024)", place(113.1, -27.3), south, 4.9, 4.9, dict(
         colors=colors(brick, "#8f8a80", "#efece2"), bodies=[dict(rect_m=[0, 4.9, 0, 4.9], height_m=.35)],
         caps=[dict(kind="chimney", t_m=2.45, d_m=2.45, base_m=.3, width_m=4.2, top_m=2.6, height_m=49.7, color=brick, pattern="brick",
                    rings_m=[3.2 * k for k in range(1, 15)], gallery_m=23.5)]),
-        press + "The height of 50 m is reported; the place is where the axis of Jesionowa street in two photographs meets the yard between the halls.")
-    return [tall, long, *halls, chimney]
+        press + "The height of 50 m is reported; the foot is where the leaning shaft and its shadow meet on the orthophotos of 2012, 2019 and 2020.")
+    return [tall, *pale, chimney]
 
 
 def main():
