@@ -59115,5 +59115,14 @@
   22.98,
   53.845
  ],
- "fountains_file": "fountains.json"
+ "fountains_file": "fountains.json",
+ "experience": {
+  "home": {
+   "lon": 22.979,
+   "lat": 53.8438,
+   "distance_m": 420,
+   "heading_deg": 20,
+   "tilt_deg": 55
+  }
+ }
 }

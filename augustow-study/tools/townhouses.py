@@ -592,6 +592,43 @@ E.append(entry(229427625, "Kościół pw. Miłosierdzia Bożego, ul. Waryńskieg
      photo("Augustów, kościół pw. Miłosierdzia Bożego 2.JPG", "Platanacero", "Public domain", "2009-10-04"),
      photo("Augustów, kościół pw. Miłosierdzia Bożego 3.JPG", "Platanacero", "Public domain", "2009-10-04")]))
 
+# "Atol" (2003): the pavilion on the market square, former tourist information. One low-resolution aerial photograph
+# on the city's website was the only view: it is a local reference and is not redistributed.
+E.append(entry(244913029, "Atol, Rynek Zygmunta Augusta", [22.9797238, 53.8438454], dict(
+    eave_m=3.6, plinth_m=0.3,
+    colors=dict(wall="#e6e2d8", side="#e6e2d8", trim="#f1efe9", plinth="#8d8983", roof="#8f8f8c", glass="#3f78a8", door="#2f4a63", frame="#d9dde0"),
+    cornice=dict(height_m=0.25),
+    storeys=[dict(sill_m=0.9, height_m=1.9, width_m=1.4, surround=False)],
+    front=dict(bays_t_m=[3.8, 9.5, 11.8]),
+    blocks=[dict(rect_m=[1.6, 13.4, 0.2, 11.6], from_m=0.0, to_m=7.1, color="#e6e2d8", top="#8f8f8c"),
+            dict(rect_m=[1.3, 6.4, 0.1, 4.6], from_m=0.0, to_m=9.0, color="#e6e2d8", top="#9a4a3a"),
+            dict(rect_m=[13.4, 13.5, 0.4, 6.4], from_m=3.7, to_m=6.8, color="#3f78a8", top="#3f78a8"),
+            dict(rect_m=[6.6, 13.2, 0.1, 0.2], from_m=0.9, to_m=6.6, color="#3f78a8", top="#3f78a8"),
+            dict(rect_m=[8.2, 10.6, 5.0, 7.4], from_m=7.1, to_m=7.25, color="#4f93c4", top="#4f93c4"),
+            dict(rect_m=[1.6, 13.4, 0.2, 0.35], from_m=7.1, to_m=8.0, color="#e6e2d8", top="#e6e2d8"),
+            dict(rect_m=[1.6, 13.4, 11.45, 11.6], from_m=7.1, to_m=8.0, color="#e6e2d8", top="#e6e2d8"),
+            dict(rect_m=[18.07, 18.67, 0.28, 0.88], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[18.01, 18.61, 0.84, 1.44], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[17.95, 18.55, 1.40, 2.00], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[17.89, 18.49, 1.96, 2.56], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[17.83, 18.43, 2.52, 3.12], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[17.67, 18.27, 3.07, 3.67], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[17.40, 18.00, 3.60, 4.20], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[17.13, 17.73, 4.13, 4.73], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[16.82, 17.42, 4.60, 5.20], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[16.45, 17.05, 5.00, 5.60], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[16.08, 16.68, 5.40, 6.00], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[15.68, 16.28, 5.73, 6.33], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[15.25, 15.85, 6.00, 6.60], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[14.82, 15.42, 6.27, 6.87], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[14.27, 14.88, 6.48, 7.08], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c"),
+            dict(rect_m=[13.62, 14.23, 6.62, 7.22], from_m=0.3, to_m=3.5, color="#3f78a8", top="#8f8f8c")],
+    roof=dict(color="#8f8f8c", parts=[dict(kind="flat"),
+        dict(rect_m=[1.3, 6.4, 0.1, 4.6], kind="gable", ridge="perpendicular", eave_m=9.0, ridge_m=10.9, color="#9a4a3a")])),
+    "18.4 x 16.3 m; the main block about 7.1 m, a corner turret about 10.9 m, low wings about 3.6 m.",
+    "pale rendered terraced block with flat roofs, a small gabled turret with a red roof, blue glazing on the curved low wing and the upper floor, and a small pool on the roof terrace; which side each feature faces is inferred from the roof heights, and all openings are estimates.",
+    []))
+
 RAKOON = [photo("7589 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-30")]
 E.append(entry(241440042, "Kamienica, Rynek Zygmunta Augusta 25", [22.9770452, 53.8444308], dict(
     eave_m=7.4, plinth_m=0.4, blank=["left", "right"],
@@ -1137,6 +1174,14 @@ def _foresters_hall():
              dict(kind="gable", ridge="perpendicular", rect_m=[4, 9.78, -1.84, 2.8], eave_m=7.02, ridge_m=9.85),
              dict(kind="hip", rect_m=[3.78, 10, -2.13, 0.38], eave_m=6.9, ridge_m=7.56, overhang_m=0.16)]
     for side, line, hall in (("left", 0, 1.1), ("right", 13.78, 12.65)):
+        # A low skirt runs under the timber fan on each end of the cross roof.
+        parts.append(dict(kind="hip", ridge="perpendicular", rect_m=[line - 0.63, line + 0.63, -0.07, 7.64],
+                          eave_m=7.38, ridge_m=7.94, overhang_m=0.1))
+        for sign in (-1, 1):
+            for slope in (0.53, 1.14, 2.56):
+                for i in range(9):
+                    rise = (i + 0.5) * 0.124
+                    face(side, line, 3.78 + sign * rise / slope, 0.19, 7.89 + rise, 8.04 + rise, pine, 0.13, 0.16)
         for d in (10.3, 14.55, 18.8, 23.05):
             j.window(side, hall, d, 1.65, 1.04, 4.26, white, glass, transom=0.5)
         j.window(side, hall, 27.82, 1.04, 1.17, 2.65, white, glass, out=0.16)
@@ -1159,6 +1204,9 @@ def _foresters_hall():
     face("front", 0, 6.89, 1.52, 0.55, 3.02, oak, 0.22, 0.23)
     face("front", 0, 6.89, 0.05, 0.55, 3.02, dark, 0.25)
     j.window("front", 0, 6.89, 1.28, 4.03, 6.25, white, glass)
+    for i in range(4):
+        face("front", 0, 6.89, 1.5, 5 + i * 0.32, 5.19 + i * 0.32, oak, 0.21, 0.09)
+    face("front", 0, 0.81, 0.54, 2.35, 2.64, "#bdb498", 0.1, 0.12)
     for i in range(4):
         t = 4.16 + 1.82 * i
         block(t - 0.12, t + 0.12, -1.74, -1.47, 0.5, 6.91, pine)
@@ -1296,10 +1344,16 @@ def _railway_water_tower():
     for st in (-1, 1):
         for sd in (-1, 1):
             for r, width, lo, hi in ((3.84, 0.7, 15.62, 18.64), (2.28, 0.84, 20.85, 21.57)):
-                for i in range(8):
-                    offset = (i - 3.5) * width / 8
+                for i in range(6):
+                    offset = (i - 2.5) * width / 6
                     x, z = t + st * (r + offset) * 0.7071, d + sd * (r - offset) * 0.7071
                     block(x - 0.104, x + 0.104, z - 0.104, z + 0.104, lo, hi, steel)
+                    if r > 3 and 0 < i < 5:
+                        for k in range(6):
+                            y = lo + 0.49 * k
+                            x0, z0 = x + st * 0.069, z + sd * 0.069
+                            block(x0 - 0.08, x0 + 0.08, z0 - 0.08, z0 + 0.08, y + 0.07, y + 0.49,
+                                  "#9c906d" if k == 4 else glass)
     face("back", 5.86, 2.88, 1.43, -0.1, 2.95, concrete, 0.17, 0.28)
     face("back", 5.86, 2.88, 1.12, -0.05, 2.42, "#56332c", 0.21)
     face("back", 5.86, 2.88, 1.12, 2.47, 2.92, steel, 0.21)
@@ -1359,6 +1413,11 @@ def _augustow_station():
                 block(11.76, 12.35 + i * 0.33, at - 2.12 - 0.13 * i, at + 2.12 + 0.13 * i,
                       -0.75, 0.42 - 0.16 * i, stone)
         if high:
+            face(side, line, at, 3.28, 4.96, 5.51, brick, 0.106, 0.31)
+            for s in (-1, 1):
+                for i in range(3):
+                    face(side, line, at + s * (0.68 + i * 0.34), 0.14, 4.97 - i * 0.15,
+                         5.56 - i * 0.15, trim, 0.16, 0.24)
             for k in range(5):
                 face(side, line, at, 3.23 - 0.49 * k, 5.5 + 0.21 * k, 5.72 + 0.21 * k, brick, 0.12, 1.05)
             face(side, line, at, 1.04, 6.52, 6.64, roof, 0.18, 1.21)
@@ -1405,8 +1464,9 @@ def _augustow_station():
     for d in (11.46, 23.22):
         block(-0.15, 1.55, d - 2.2, d + 2.2, 5.44, 5.96, brick, roof)
     for d in (2.84, 31.99):
-        block(10.47, 11.69, d - 0.6, d + 0.6, 4.98, 6.23, brick, roof)
-        block(10.4, 11.75, d - 0.66, d + 0.66, 6.23, 6.32, trim, roof)
+        block(10.47, 11.87, d - 0.6, d + 0.6, 4.7, 6.23, brick, roof)
+        block(10.4, 11.94, d - 0.66, d + 0.66, 6.23, 6.32, trim, roof)
+        face("right", 11.87, d, 0.51, 4.44, 5.05, trim, 0.05, 0.71)
     # Small round-headed vents on the four hip slopes.
     for side, line, at in (("left", 1.63, 8.25), ("left", 1.63, 26.29), ("right", 9.94, 8.25),
                            ("right", 9.94, 26.29), ("front", 1.55, 5.78), ("back", 33.05, 5.78)):
@@ -1442,6 +1502,10 @@ def _hetman():
     brick, stone, tile, roof = "#bba689", "#796962", "#9d6149", "#564a42"
     trim, wood, glass, rail = "#e0d1ad", "#4c352a", "#465054", "#3b3532"
 
+    def room(side, line, d, y0, y1, width=1.19):
+        face(side, line, d, width + 0.39, y0 - 0.19, y1 + 0.19, trim, 0.065, 0.14)
+        j.window(side, line, d, width, y0, y1, wood, glass, transom=None)
+
     # The Sportowa anchor selects the SSE end. The grid has open ground under much of
     # the mapped east strip, interrupted by the canopy at d=26-36. The slope exposes
     # the basement at the south end, below the dining-room terrace.
@@ -1455,8 +1519,9 @@ def _hetman():
             j.window("front", 2.35, t, 1.18, y, y + 1.56, wood, glass)
     for d in (4.11, 7.59, 11.07, 14.55, 18.03, 21.51, 24.99):
         for side, line in (("left", 0), ("right", 10.36)):
-            j.window(side, line, d, 2.15, 1.31, 3.32, wood, glass, panes=3, transom=0.76)
-            j.window(side, line, d, 1.19, 5.07, 6.51, wood, glass, transom=None)
+            j.window(side, line, d, 2.15, 1.31, 3.32, wood, glass, panes=3, transom=0.68)
+            face(side, line, d, 2.34, 2.04, 2.11, wood, 0.15)
+            room(side, line, d, 5.07, 6.51)
     # Dining terrace on masonry piers. The upper gallery starts beyond the glazed garden exit.
     block(-2.51, 0.05, 2.53, 24.28, 0.53, 0.83, stone, trim)
     for i in range(8):
@@ -1478,11 +1543,12 @@ def _hetman():
             block(line, 0.1, d - 0.09, d + 0.09, 3.81, 4.09, wood)
     for i in range(14):
         d = 38.79 + 2.6 * i
-        j.window("left", 0, d, 1.19, 1.65, 3.24, wood, glass, transom=None)
-        j.window("left", 0, d, 1.19, 4.28, 6.48, wood, glass, transom=None)
+        room("left", 0, d, 1.65, 3.24)
+        room("left", 0, d, 4.28, 6.48)
+        face("left", 0, d, 1.24, 4.27, 4.93, wood, 0.16, 0.11)
         if d < 70:
-            j.window("right", 10.36, d, 1.12, 0.86, 3.01, wood, glass, transom=None)
-            j.window("right", 10.36, d, 1.16, 5.01, 6.46, wood, glass, transom=None)
+            room("right", 10.36, d, 0.86, 3.01, 1.12)
+            room("right", 10.36, d, 5.01, 6.46, 1.16)
     for i in range(26):
         for side, line in (("left", 0), ("right", 10.36)):
             d = 4.75 + 2.69 * i
@@ -1491,15 +1557,27 @@ def _hetman():
                 face(side, line, d, 0.39, 7.63, 8.1, wood, 0.1)
 
     # Fieldstone entrance bay, architect's tablet and a shallow vaulted canopy on four posts.
-    block(10.3, 13.74, 26.48, 36.2, -0.5, 7.37, stone, roof)
+    block(10.3, 13.74, 26.48, 36.2, -0.5, 7.37, "#ac9b86", roof)
+    # Stagger the joints in the red and grey stone facing under the canopy.
+    stones = (stone, "#827168", "#76665f", "#927466", "#837a72", "#8e7369", "#6e6561")
+    for row in range(17):
+        y = 1 + row * 0.375
+        d = 26.48
+        for i in range(24):
+            end = min(36.2, d + (0.46, 0.69, 0.55, 0.48, 0.61)[(i + 2 * row) % 5])
+            if end - d > 0.05 and (d < 30.46 or end > 32.22 or row in (7, 8, 15, 16)):
+                face("right", 13.74, (d + end) / 2, end - d - 0.027, y, y + 0.35,
+                     stones[(i * 3 + row * row + row) % len(stones)], 0.022)
+            if end == 36.2:
+                break
+            d = end
     block(10.3, 16.19, 25.76, 36.92, -0.82, 0.99, tile)
     for i in range(7):
         block(16.19 + i * 0.33, 16.52 + i * 0.33, 27.5, 35.17, -0.74, 0.86 - 0.15 * i, tile)
     for i in range(32):
         d = 26.06 + (i + 0.5) * 0.33
         y = 7.93 - 0.024 * (d - 31.34) ** 2
-        block(10.21, 16.47, d - 0.165, d + 0.165, y - 0.19, y, trim, roof)
-        face("right", 16.47, d, 0.33, y - 0.18, y, roof)
+        block(10.21, 16.47, d - 0.165, d + 0.165, y - 0.19, y, roof)
     for d in (26.8, 29.83, 32.86, 35.89):
         block(15.7, 15.97, d - 0.135, d + 0.135, 0.98, 7.86 - 0.024 * (d - 31.34) ** 2, trim, shape="column")
     for y in (1.02, 4.37):
@@ -1508,6 +1586,9 @@ def _hetman():
         for side, line in (("front", 26.48), ("back", 36.2)):
             j.window(side, line, 12.02, 1.86, y + 0.42, y + 1.98, wood, glass)
     face("right", 13.74, 35.41, 0.77, 2.21, 2.77, rail)
+    face("right", 13.74, 31.34, 1.26, 3.36, 3.98, trim, 0.07)
+    face("right", 13.74, 31.34, 0.49, 3.65, 3.96, "#8d4036", 0.1)
+    j.window("right", 13.74, 31.34, 1.42, 4.97, 6.48, wood, glass)
     block(13.71, 15.15, 28.89, 33.79, 4.19, 4.36, trim)
     for i in range(15):
         d = 28.98 + i * 0.337
@@ -1539,7 +1620,7 @@ E.append(entry(245170407, "Dom Turysty (Zajazd Hetman), ul. Sportowa 1", [23.000
     "eaves about 8.6 m. Lower NNW return, 7.4-7.9 m canopy at d=26-36 m and 13.9 m stack beside it.",
     "The canopy and parking on the ENE side locate the fieldstone portico, four pale columns, terrace, plaque "
     "and balcony. The lawn descends WSW to Necko below the timber gallery, glazed exit and dining terrace. "
-    "Estimated bay counts, railings, entrance curve, retaining walls, short ends and service wing. The measured "
+    "Estimated bay counts, railings, entrance curve, stonework, retaining walls, short ends and service wing. The measured "
     "roof stops short of the mapped east edge. The detached gazebo and separate hillside stairs are omitted.",
     [*[photo(f"Dom Turysty in Augustow 0{i}.jpg", "Witia", "CC BY 3.0", "2011-04-27") for i in range(1, 7)],
      *[photo(f"Dom Turysty in Augustow 0{i}.jpg", "Witia", WITIA, "2011-04-27") for i in range(7, 10)],
@@ -1670,6 +1751,12 @@ def _officers_club():
             for y0, y1 in ((3.22, 3.64), (3.72, 5.02)):
                 face("left", t, d, 0.206, y0, y1, glass, 0.15)
     block(43.93, 46, 32.57, 36.41, 5.61, 5.75, copper)
+    # Small spread-wing insignia over the canopy. Omit the inscription at this scale.
+    for sign in (-1, 1):
+        for i in range(4):
+            face("left", 45.54, 34.49 + sign * (0.06 + i * 0.12), 0.13,
+                 6.93 + i * 0.057, 7.07 + i * 0.057, steel, 0.065, 0.19)
+    face("left", 45.54, 34.49, 0.17, 6.79, 7.21, steel, 0.08, 0.1)
     # Upper returns, broad stack, square stair tower, recessed cabin and flying roof.
     for t0, t1, d0, d1, height in ((50.1, 59.45, 29.24, 46.08, 12.11), (45.38, 58.2, 39.05, 49.28, 12.08),
                                    (57.36, 64.07, 38.83, 46.44, 12.06), (50.63, 58.86, 22.88, 30.23, 14.49),
@@ -1745,7 +1832,7 @@ E.append(entry(303728338, "Oficerski Yacht Club", [23.0052151, 53.8610687], _off
     "N end 13.9 m, oblique wing 10.6 m. The stair drums rise to 14.2 and 15.6 m. Entrance at t=46 m, d=34 m "
     "under a 7.8 m roof, lookout at t=55 m, d=33 m with roof at 22 m, mast near 24 m.",
     "The W service drive, falling ground and round stair identify the garage and shop below the corner balcony. "
-    "The path from the turning circle ends at the NNW curved stone entrance below the railed lookout. Pier steps "
+    "The path from the north turning circle ends at the curved stone entrance below the railed lookout. Pier steps "
     "lie beyond the opposite glazed bow. Yellow render and pale surrounds follow the 2011 views. Estimated glazing, "
     "rails, entrance curve, steps, rooftop setbacks and south pavilion. Lettering, gate, lodge and boathouse omitted. "
     "The undated harbour view shows an earlier garage arrangement.",
