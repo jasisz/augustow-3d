@@ -7,10 +7,30 @@ from types import SimpleNamespace
 from shapely.geometry import shape
 
 from harness.geography_osm import build_vectors
+from harness.scene_tiles import split_feature
 from harness.street_space import StreetIndex, street_properties
 
 
 class StreetSpaceTests(unittest.TestCase):
+    def test_crossing_keeps_the_widest_host_surface_in_render_tiles(self):
+        xml = """<osm>
+          <node id="1" lat="0.5" lon="0.4"/>
+          <node id="2" lat="0.5" lon="0.5"><tag k="highway" v="crossing"/></node>
+          <node id="3" lat="0.6" lon="0.5"/>
+          <way id="10"><nd ref="1"/><nd ref="2"/><tag k="highway" v="service"/>
+            <tag k="surface" v="asphalt"/></way>
+          <way id="11"><nd ref="2"/><nd ref="3"/><tag k="highway" v="residential"/>
+            <tag k="surface" v="gravel"/></way>
+        </osm>"""
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "area.osm"
+            path.write_text(xml)
+            context = SimpleNamespace(bbox=(0, 0, 1, 1), config={}, fetch=lambda key, url: path)
+            collection, _ = build_vectors(context)
+        props = {f["id"]: split_feature("geography", f)[0]["properties"] for f in collection["features"]}
+        self.assertEqual(props["osm-way-11-road-0"]["surface"], "gravel")
+        self.assertEqual(props["osm-node-2-crossing-0"]["roadSurface"], "gravel")
+
     def test_railway_platform_deck_keeps_the_mapped_alignment(self):
         xml = """<osm><node id="1" lat="53.630" lon="5.125"/>
         <node id="2" lat="53.630" lon="5.126"/>

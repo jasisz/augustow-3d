@@ -303,6 +303,7 @@ class Atlas:
                 a, b = (self.index.project(coords[k]) for k in (max(0, i - 1), min(len(coords) - 1, i + 1)))
                 crossing.update(
                     roadWidth=props["width"],
+                    roadSurface=props["surface"],
                     roadBearing=math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) % 360,
                 )
         props.update(

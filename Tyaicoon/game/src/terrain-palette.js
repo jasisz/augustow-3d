@@ -1,14 +1,15 @@
 import * as THREE from 'three';
+import {roadColours} from './road-surface.js';
 
 // Display estimates for dry summer daylight, in sRGB. Shared by terrain and street meshes.
 export const surface = {
-  unknown: '#939892', asphalt: '#505459', parking: '#686d70', concrete: '#a4a6a4',
+  ...roadColours,
+  unknown: '#939892', parking: '#686d70',
   hardstanding: '#9b9d9a', setts: '#77777a', paving: '#abb0af', plaza: '#c4c3bf',
   plazaBorder: '#8f9191', graniteInlay: '#b3948b', lightSetts: '#a5a4a3',
   kerb: '#a2a4a2', platform: '#a5a8a6', transit: '#5d595a', marking: '#e5e5dd',
   cycle: '#985e53', cyclePavers: '#a57166', water: '#688b8c',
-  gravel: '#aca499', earth: '#8a7869', sand: '#c5b9a2', rubber: '#996c62',
-  lawn: '#789369', meadow: '#8c996c', woodland: '#566d54', scrub: '#6b805c',
+  rubber: '#996c62', meadow: '#8c996c', woodland: '#566d54', scrub: '#6b805c',
   turf: '#628771', rail: '#807d78', railHead: '#575e61', bridge: '#b7bab8',
   markingYellow: '#d9b443',
 };
@@ -17,8 +18,42 @@ export const surface = {
 // A neutral grain modulates albedo; the surface swatch supplies the main colour.
 const courses = {stone: [8, 10], lightSetts: [8, 10], pavement: [3, 5], cyclePavers: [3, 5], platform: [3, 5]};
 
+// Two staggered rows of fans repeat in both directions. Each outer arc cuts off the
+// next fan, so its joints follow concentric courses without a straight tile boundary.
+function fanStone(u, v) {
+  let fan = Math.floor(v * 2);
+  let x = u - 0.5 * fan;
+  x -= Math.round(x);
+  let y = v - 0.5 * fan + 0.5;
+  const radius = Math.SQRT1_2;
+  if (x * x + y * y > radius * radius) {
+    x += x < 0 ? 0.5 : -0.5;
+    y -= 0.5;
+    fan = 1 - fan;
+  }
+  const pitch = radius / 8;
+  const radial = (radius - Math.hypot(x, y)) / pitch, row = Math.floor(radial);
+  const angular = Math.atan2(x, y) * (7.5 - row) + (row % 2) * 0.5;
+  const col = Math.floor(angular);
+  return [row + fan * 8, col, pitch * Math.min(radial - row, 1 + row - radial, angular - col, 1 + col - angular)];
+}
+
+function roadBlock(kind, u, v) {
+  if (kind === 'roadSetts') return fanStone(u, v);
+  const rough = kind === 'cobbles';
+  const cols = 8, rows = rough ? 10 : 16;
+  // Distort the rough courses periodically so the sides still meet on repeat.
+  const y = v * rows + (rough ? 0.09 * Math.sin(u * 8 * Math.PI) : 0);
+  const row = Math.floor(y);
+  const x = u * cols + (row & 1) * 0.5 + (rough ? 0.08 * Math.sin(v * 12 * Math.PI) : 0);
+  const col = Math.floor(x);
+  const joint = Math.min(Math.min(x - col, 1 + col - x) / cols, Math.min(y - row, 1 + row - y) / rows);
+  return [(row + rows) % rows, (col + cols) % cols, joint];
+}
+
 export function surfaceGrain(kind, size = 192) {
   const pattern = courses[kind];
+  const blocks = kind === 'roadSetts' || kind === 'cobbles' || kind === 'roadPavers';
   const pixels = new Uint8Array(size * size * 4);
   let seed = 134803;
   for (let y = 0; y < size; y++) {
@@ -27,7 +62,16 @@ export function surfaceGrain(kind, size = 192) {
       const noise = seed / 4294967296;
       let value = 249 + (noise - 0.5) * 11;
       let warmth = 0;
-      if (pattern) {
+      if (blocks) {
+        const [row, col, joint] = roadBlock(kind, (x + 0.5) / size, (y + 0.5) / size);
+        const n = Math.sin((col + 7) * 83.3 + row * 17.7) * 421.9;
+        const shade = n - Math.floor(n) - 0.5;
+        const rough = kind === 'cobbles', stone = kind !== 'roadPavers';
+        const edge = Math.max(0, 1 - joint / (rough ? 0.007 : stone ? 0.0055 : 0.004));
+        value = 237 + shade * (rough ? 44 : stone ? 36 : 17) +
+          (noise - 0.5) * (rough ? 24 : stone ? 16 : 9) - edge * (rough ? 78 : stone ? 68 : 46);
+        warmth = shade * (stone ? 13 : 4);
+      } else if (pattern) {
         const [cols, rows] = pattern;
         const cy = y / size * rows, row = Math.floor(cy);
         const cx = x / size * cols + (row % 2) * 0.5, col = Math.floor(cx) % cols;

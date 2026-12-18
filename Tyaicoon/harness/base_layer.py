@@ -6,7 +6,7 @@ One file for the whole camera area, loaded once by the game and drawn under and 
 - a terrain grid (Mapzen Skadi elevations, shifted onto the tiles' vertical reference and replaced by the
   tiles' own lattice where they exist, so the two meet without a step),
 - water (areas and river lines), forests, parks and grass, farmland and built-up land use as polygons,
-- every road and railway line by class (drawn as ribbons of a width per class),
+- every road and railway line by class, with mapped carriageway surfaces,
 - district names with a label point.
 
 Everything is read offline from the cache the harness already uses for the city (the inventory's OpenStreetMap
@@ -571,12 +571,31 @@ def scan_osm(path, rect, frame, backdrop_bbox=None):
             geometry = transform(project, geometry).intersection(metric_box)
             layer, cls = kind
             geometry = geometry.simplify(SIMPLIFY_M[layer])
+            surface = tags.get("surface") if layer == "road" and cls != "path" else None
             for part in getattr(geometry, "geoms", [geometry]):
                 if part.geom_type == "LineString" and part.length > 0:
-                    lines[(layer, cls)].append(part)
+                    lines[(layer, cls)].append((part, surface))
                     counts[f"{layer}:{cls}"] += 1
             newest = max(newest or obj.timestamp, obj.timestamp)
     return polygons, lines, counts, newest, backdrop
+
+
+def pack_lines(lines, layer, x0, z0):
+    """Keep the original class arrays. Only index surfaces for lines that survive quantisation."""
+    out, surfaces = defaultdict(list), {}
+    for (lay, cls), parts in sorted(lines.items()):
+        if lay != layer:
+            continue
+        tags = []
+        for line, surface in parts:
+            flat = encode_line(list(line.coords), x0, z0)
+            if flat:
+                out[cls].append(flat)
+                if layer == "road":
+                    tags.append(surface)
+        if any(tags):
+            surfaces[cls] = tags
+    return dict(out), surfaces
 
 
 def districts_in(path, rect, frame, name_keys=("SENIUNIJA", "name", "NAME")):
@@ -685,20 +704,11 @@ def build_base(args):
                 out.append([cls, rings])
         return out
 
-    def pack_lines(layer):
-        out = defaultdict(list)
-        for (lay, cls), parts in sorted(lines.items()):
-            if lay != layer:
-                continue
-            for line in parts:
-                flat = encode_line(list(line.coords), x0, z0)
-                if flat:
-                    out[cls].append(flat)
-        return dict(out)
-
-    roads, rails, rivers = pack_lines("road"), pack_lines("rail"), pack_lines("river")
+    roads, road_surfaces = pack_lines(lines, "road", x0, z0)
+    rails, _ = pack_lines(lines, "rail", x0, z0)
+    rivers, _ = pack_lines(lines, "river", x0, z0)
     length_km = lambda layer: {
-        cls: round(sum(l.length for l in parts) / 1000, 1)
+        cls: round(sum(line.length for line, _ in parts) / 1000, 1)
         for (lay, cls), parts in sorted(lines.items())
         if lay == layer
     }
@@ -733,6 +743,7 @@ def build_base(args):
         surfaces=pack_polygons("surfaces"),
         landuse=pack_polygons("landuse"),
         roads=roads,
+        road_surfaces=road_surfaces,
         rails=rails,
         road_width_m=ROAD_WIDTH_M,
         river_width_m=RIVER_WIDTH_M,

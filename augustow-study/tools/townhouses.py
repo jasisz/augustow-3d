@@ -131,32 +131,232 @@ E.append(entry(244868320, "Kamienica, Rynek Zygmunta Augusta 14", [22.9782287, 5
     [photo("14, Rynek Zygmunta Augusta in Augustow.jpg", "Witia", WITIA, "2011-05-01")]))
 
 E.append(entry(245162697, "Kamienica Halickiego, ul. 3 Maja 12", [22.9825378, 53.8430073], dict(
-    eave_m=9.5, plinth_m=1.3,
-    colors=dict(wall="#e1e8dc", trim="#f3f5ee", plinth="#7c6f67", roof="#6f767a", gable="#e1e8dc", glass="#4c5458", door="#dfe2d6",
-                rail="#26282a", stone="#7c6f67"),
-    cornice=dict(height_m=0.5, dentils=True), string_courses_m=[4.7], rustication=dict(to_m=4.5, color="#c7cfc3"),
-    storeys=[dict(sill_m=2.1, height_m=2.1, width_m=1.2), dict(sill_m=5.7, height_m=2.3, width_m=1.2, lintel=True)],
-    # The front is the ul. Ściegiennego side (facing the basilica); t runs from the ul. 3 Maja corner to the yard gate.
-    corners=[dict(at="front-left", kind="chamfer", size_m=4.2, bays_m=[1.8, 4.3],
-                  doors=[dict(t_m=1.8, width_m=1.5, height_m=2.9, steps=6)],
-                  balconies=[dict(t_m=1.8, width_m=3.2, level_m=4.6, depth_m=1.2)],
-                  attic=dict(height_m=1.3, kind="arched", m0_m=0.2, m1_m=3.6))],
-    front=dict(bays_t_m=[6.4, 14.0, 16.8, 19.4, 22.0],
-               balconies=[dict(t_m=10.5, width_m=3.9, level_m=9.9, depth_m=1.3), dict(t_m=14.0, width_m=3.0, level_m=4.6, depth_m=1.1)],
-               gables=[dict(t0_m=8.9, t1_m=12.1, eave_m=12.7, peak_m=15.2, kind="stepped", steps=2, balls=True, projection_m=0.5,
-                            plain=True, quoins=True, oculus=dict(level_m=8.5, radius_m=0.55),
-                            openings=[dict(door=True, width_m=1.0, height_m=2.4, steps=1),
-                                      dict(width_m=1.3, height_m=3.3, sill_m=4.2, arched=True, surround=False),
-                                      dict(width_m=1.1, height_m=2.2, sill_m=10.0)])],
-               parapets=[dict(t0_m=15.8, t1_m=19.3, height_m=0.9), dict(t0_m=19.8, t1_m=23.3, height_m=0.9)]),
-    facades=dict(left=dict(bays_m=[1.5, 3.8, 6.1, 8.4, 10.9],
-                           parapets=[dict(t0_m=0.3, t1_m=3.2, height_m=0.9)])),
-    roof=dict(overhang_m=0.4, parts=[
-        dict(rect_m=[0, 15.3, 0, 17.1], kind="gable", ridge="perpendicular", ridge_m=14.0),
-        dict(rect_m=[15.3, 23.5, 0, 10.6], kind="gable", ridge_m=12.9,
-             gable_windows=dict(count=2, width_m=0.9, height_m=1.5, sill_m=10.3, spacing_m=2.8))])),
-    "23.5 m along ul. Ściegiennego and 17.1 m along ul. 3 Maja; the main block (15.3 m of the Ściegiennego side) has its ridge at 14.0 m parallel to ul. 3 Maja, the two-storey wing its ridge at 12.9 m; the risalit top reaches 15.2 m.",
-    "the Ściegiennego (church) side with the three-storey risalit: a small door, the tall round-headed stair window, an oculus, the top balcony and a shaped gable with ball finials (drawn stepped), a first-floor balcony beside it and attic parapets with urns on the wing; the cut street corner facing the crossing with the main entrance and steps, a balcony above it and the arched attic dated 1911; the plainer 3 Maja side with an attic parapet with urns at its far end; the yard end wall with two attic windows; bay positions.",
+    # Ściegiennego is the long front. The 3 Maja elevation runs from the adjoining house towards the cut corner.
+    eave_m=9.68, plinth_m=0.86, ground_m=4.98,
+    colors=dict(wall="#dce8df", ground="#dae1d6", trim="#f3f4ea", surround="#eff1e5", side="#e9e9df",
+                plinth="#665652", roof="#8f979c", gable="#e9e9e2", glass="#586572", frame="#d1d1c5",
+                door="#8a8980", stone="#b29e8c", chimney="#c4c6bd", rail="#22262a"),
+    cornice=dict(height_m=0.38, dentils=True), rustication=dict(to_m=4.65, step_m=0.47, color="#a6b0a5"),
+    pilasters=dict(at_t_m=[2.15, 5.48, 14.06, 19.47, 23.1], from_m=5.1, width_m=0.36, color="#e5eee4"),
+    storeys=[dict(sill_m=1.84, height_m=2.04, width_m=1.16),
+             dict(sill_m=5.78, height_m=2.21, width_m=1.24, surround=True, lintel=True)],
+    corners=[dict(at="front-left", kind="chamfer", size_m=1.94, bays_m=[1.36],
+                  storeys=[dict(sill_m=1.84, height_m=2.04, width_m=1.16),
+                           dict(sill_m=5.05, height_m=2.94, width_m=1.43, surround=True, lintel=True)],
+                  doors=[dict(t_m=1.36, width_m=1.43, height_m=3.88, color="#586572")],
+                  balconies=[dict(t_m=1.36, width_m=2.64, level_m=5.02, depth_m=1.12)],
+                  attic=dict(kind="arched", m0_m=0.04, m1_m=2.68, height_m=0.67, balls=True))],
+    front=dict(bays_t_m=[3.55, 6.78, 12.88, 15.57, 18.06, 21.31],
+               doors=[dict(t_m=18.06, width_m=1.28, height_m=3.88, color="#586572")],
+               balconies=[dict(t_m=9.85, width_m=3.16, level_m=9.45, depth_m=1.95),
+                          dict(t_m=15.57, width_m=2.9, level_m=5.02, depth_m=1.23)],
+               gables=[
+                   # Three bays above the ordinary eaves, with a low roof behind a panelled parapet.
+                   dict(t0_m=5.48, t1_m=14.22, eave_m=12.17, peak_m=13.27, kind="stepped", steps=1,
+                        openings=[dict(offset_m=x, width_m=1.14, sill_m=9.84, height_m=1.65) for x in (-3.03, 3.03)]
+                                 + [dict(width_m=1.28, sill_m=9.45, height_m=2.04)]),
+                   # The stair projects below the high balcony. Its arched light straddles the floor line.
+                   dict(t0_m=8.24, t1_m=11.46, projection_m=0.49, eave_m=9.24, peak_m=9.36,
+                        kind="arched", plain=True, trim=False, oculus=dict(level_m=8.05, radius_m=0.48),
+                        openings=[dict(door=True, width_m=1.05, height_m=2.35, steps=1),
+                                  dict(width_m=1.22, height_m=3.35, sill_m=3.58, arched=True, surround=True)])],
+               parapets=[dict(t0_m=19.16, t1_m=23.28, height_m=0.92, urns=False)]),
+    facades=dict(
+        left=dict(bays_m=[1.35, 3.08, 5.7, 8.22, 10.74, 13.28],
+                  balconies=[dict(t_m=2.22, width_m=3.15, level_m=5.02, depth_m=0.72)],
+                  parapets=[dict(t0_m=0.15, t1_m=4.34, height_m=0.92, urns=False)]),
+        right=dict(color="#e9e9e2", bays_m=[4.12, 6.72, 8.75],
+                   storeys=[dict(sill_m=1.86, height_m=2.04, width_m=1.16),
+                            dict(sill_m=5.83, height_m=2.1, width_m=1.24)],
+                   doors=[dict(t_m=8.75, width_m=1.26, height_m=3.92, color="#586572")])),
+    roof=dict(overhang_m=0.24, parts=[
+        dict(rect_m=[6.65, 23.55, 0, 10.62], kind="gable", ridge_m=13.24,
+             gable_windows=dict(count=2, width_m=0.98, height_m=1.4, sill_m=9.74, spacing_m=1.78)),
+        # A short hip closes the cross roof over the corner, below the taller perpendicular ridge.
+        dict(rect_m=[0, 12.25, 0, 10.62], kind="hip", ridge_m=13.3),
+        # Return the front of the tall ridge into a hip behind the attics. Its far end is a party gable.
+        dict(rect_m=[0, 15.28, 0, 17.03], kind="hip", ridge="perpendicular", ridge_m=14.06),
+        dict(rect_m=[0, 15.28, 7.7, 17.03], kind="gable", ridge="perpendicular", ridge_m=14.02),
+        # A narrow return just below the verge traces the two sloping mouldings on the rendered gable.
+        dict(rect_m=[23.27, 23.565, 0, 10.62], kind="gable", eave_m=9.32, ridge_m=12.88,
+             overhang_m=0, color="#eaeae2")],
+        dormers=[dict(t_m=15.98, width_m=1.67, height_m=1.24, up=0.13, color="#858b8e"),
+                 dict(t_m=17.6, width_m=1.56, height_m=1.15, up=0.15, color="#858b8e", side="back")]),
+    chimneys=[dict(t_m=8.03, d_m=11.35, top_m=14.87, size_m=[0.78, 2.45]),
+              dict(t_m=20.12, d_m=5.79, top_m=13.62, size_m=[0.71, 0.62])],
+    blocks=[
+        # Shallow concentric treads meet the diagonal door above the plinth.
+        *[dict(shape="column", rect_m=[1.19-r, 1.19+r, 1.19-r, 1.19+r],
+               from_m=0.16*k, to_m=0.16*(k+1), color="#b4a698")
+          for k, r in enumerate((2.02, 1.84, 1.66, 1.48, 1.3, 1.12))],
+        # Panelled base to the glazed bank door and short iron handrails on the curved flight.
+        *[dict(rect_m=[t-0.052, t+0.052, d-0.052, d+0.052], from_m=0.95, to_m=1.77, color="#b9bdb7", top="#d0d1c7")
+          for k in range(-5, 6) for t, d in [(0.92+0.092*k, 0.9-0.092*k)]],
+        *[dict(rect_m=[t-0.034, t+0.034, d-0.034, d+0.034], from_m=y, to_m=y+0.95, color="#35393d")
+          for sign in (-1, 1) for k in range(5) for t, d, y in [
+              (0.72+sign*0.68-0.156*k, 0.72-sign*0.68-0.156*k, 0.8-0.16*k)]],
+        *[dict(rect_m=[t-0.03, t+0.03, d-0.03, d+0.03], from_m=y, to_m=y+0.065, color="#35393d", top="#35393d")
+          for sign in (-1, 1) for k in range(17) for t, d, y in [
+              (0.72+sign*0.68-0.039*k, 0.72-sign*0.68-0.039*k, 1.73-0.04*k)]],
+        # Parallel flights either side of the shop landing. The yard steps run out towards the gate.
+        *[dict(rect_m=[17.28-0.28*k, 18.84+0.28*k, -1.02, 0], from_m=0.17*(5-k), to_m=0.17*(6-k),
+               color="#907767", top="#ac9480") for k in range(6)],
+        *[dict(rect_m=[23.38, 24.12+0.29*k, 7.89-0.07*k, 9.61+0.07*k], from_m=0.17*(5-k), to_m=0.17*(6-k),
+               color="#b4a18c", top="#d0bfa8") for k in range(6)],
+        *[dict(rect_m=[t-0.025, t+0.025, -1.04, -0.99], from_m=y, to_m=y+0.87, color="#25282b")
+          for sign in (-1, 1) for k in range(6) for t, y in [(18.06+sign*(0.74+0.28*k), 1.02-0.17*k)]],
+        dict(rect_m=[17.3, 18.82, -1.04, -0.99], from_m=1.84, to_m=1.9, color="#25282b"),
+        *[dict(rect_m=[t-0.02, t+0.02, -1.04, -0.99], from_m=1, to_m=1.86, color="#25282b")
+          for t in (17.57, 17.82, 18.06, 18.3, 18.55)],
+        *[dict(rect_m=[t-0.16, t+0.16, -1.04, -0.99], from_m=y, to_m=y+0.06, color="#25282b")
+          for sign in (-1, 1) for k in range(5) for t, y in [(18.06+sign*(0.88+0.28*k), 1.7-0.17*k)]],
+        # Thin guard on the yard side of the steps, leaving the gate side open.
+        *[dict(rect_m=[t-0.025, t+0.025, d-0.025, d+0.025], from_m=y, to_m=y+0.81, color="#333734")
+          for k in range(6) for t, d, y in [(24.03+0.29*k, 7.98-0.07*k, 1.02-0.17*k)]],
+        *[dict(rect_m=[t-0.05, t+0.05, d-0.03, d+0.03], from_m=y, to_m=y+0.065, color="#333734")
+          for k in range(21) for t, d, y in [(24.03+0.0725*k, 7.98-0.0175*k, 1.8-0.0425*k)]],
+        # The green bank fascia turns onto the first two bays of Ściegiennego.
+        dict(rect_m=[-0.22, 0.03, 1.96, 16.97], from_m=4.03, to_m=4.76, color="#08754d"),
+        dict(rect_m=[1.95, 7.94, -0.22, 0.03], from_m=4.03, to_m=4.76, color="#08754d"),
+        *[dict(rect_m=[-0.25, -0.21, d0, d1], from_m=4.12, to_m=4.72, color="#e9ece8")
+          for d0, d1 in ((2, 6.53), (7.21, 11.59), (12.27, 16.13))],
+        *[dict(rect_m=[t0, t1, -0.25, -0.21], from_m=4.12, to_m=4.72, color="#e9ece8")
+          for t0, t1 in ((1.99, 4.12), (4.91, 7.89))],
+        dict(rect_m=[-0.99, -0.15, 12.02, 12.15], from_m=4.02, to_m=4.76, color="#08754d", top="#08754d"),
+        # Projecting mouldings stop at the stair window and return around the yard end.
+        *[dict(rect_m=rect, from_m=y, to_m=y+h, color=tint, top="#848682")
+          for y, h, out, tint in ((0.86, 0.09, 0.12, "#bebfb3"), (4.91, 0.14, 0.16, "#f3f4ea"),
+                                  (5.06, 0.05, 0.2, "#c5c6b9"), (8.63, 0.08, 0.14, "#f3f4ea"))
+          for rect in ([1.94, 8.25, -out, 0.02], [11.45, 23.42, -out, 0.02], [-out, 0.02, 1.94, 17.03],
+                       [23.38, 23.42+out, -out, 10.63])],
+        *[dict(rect_m=rect, from_m=9.52, to_m=9.69, color="#f3f4ea", top="#646863")
+          for rect in ([1.92, 5.51, -0.32, 0.05], [14.2, 23.64, -0.32, 0.05], [-0.32, 0.05, 1.92, 17.03])],
+        # Broken joints in the two courses of darker stone.
+        *[dict(rect_m=[t, t+0.77, -0.085, -0.05], from_m=y, to_m=y+0.38, color=tint, top=tint)
+          for y, start in ((0.04, 2), (0.46, 2.4)) for i in range(25) for t in [start+0.81*i]
+          if t+0.77 < 8.24 or 11.46 < t < 17.15 or t > 18.8
+          for tint in [("#715f56", "#796962", "#564947", "#665150")[i%4]]],
+        *[dict(rect_m=[23.44, 23.493, d, d+0.78], from_m=y, to_m=y+0.38, color=tint, top=tint)
+          for y, start in ((0.04, 0.04), (0.46, 0.45)) for i in range(9) for d in [start+0.83*i]
+          for tint in [("#796962", "#564947", "#665150")[i%3]]],
+        *[dict(rect_m=[-0.08, 0, d, d+0.78], from_m=y, to_m=y+0.38, color=tint, top=tint)
+          for y, start in ((0.04, 2.28), (0.46, 2.68)) for i in range(17) for d in [start+0.84*i]
+          for tint in [("#715f56", "#796962", "#564947", "#665150")[i%4]]],
+        # Sill flashings, lintel caps and raised keys above the rusticated openings.
+        *[dict(rect_m=rect, from_m=y, to_m=y+h, color=tint, top="#777873")
+          for y, h, radius, out, tint in ((3.99, 0.42, 0.15, 0.1, "#eaeade"), (5.67, 0.07, 0.94, 0.2, "#888c88"),
+                                          (8.44, 0.09, 1.02, 0.22, "#f3f4ea"))
+          for rect in ([[t-radius, t+radius, -out, 0] for t in (3.55, 6.78, 12.88, 15.57, 18.06, 21.31)]
+                       + [[-out, 0, d-radius, d+radius] for d in (3.75, 6.29, 8.81, 11.33, 13.95, 15.68)])],
+        # Balcony doors meet their slabs. Narrow shadow lines set off the upper window surrounds.
+        *[dict(rect_m=rect, from_m=5.03, to_m=5.79, color=tint, top=tint)
+          for radius, out, tint in ((0.76, 0.17, "#eff1e5"), (0.62, 0.21, "#586572"), (0.035, 0.24, "#d1d1c5"))
+          for rect in ([15.57-radius, 15.57+radius, -out, 0], [-out, 0, 13.95-radius, 13.95+radius])],
+        *[dict(rect_m=rect, from_m=low, to_m=high, color="#c6cdc3", top="#c6cdc3")
+          for a, b, low, high in ((-0.76, -0.71, 5.75, 8.08), (0.71, 0.76, 5.75, 8.08), (-0.76, 0.76, 8.08, 8.15))
+          for rect in ([[t+a, t+b, -0.11, 0] for t in (3.55, 6.78, 12.88, 15.57, 18.06, 21.31)]
+                       + [[-0.11, 0, d+a, d+b] for d in (3.75, 6.29, 8.81, 11.33, 13.95, 15.68)])],
+        # Faceted consoles rising to the balcony slabs, including the pair across the chamfer.
+        *[dict(rect_m=[t-0.13, t+0.13, -out-run, -out+0.04], from_m=y-1.42+0.15*k, to_m=min(y-0.18, y-1.27+0.15*k),
+               color="#e8ece0", top="#e8ece0")
+          for centre, spread, y, out in ((9.85, 1.1, 9.45, 0.49), (15.57, 1.04, 5.02, 0))
+          for t in (centre-spread, centre+spread)
+          for k, run in enumerate((0.2, 0.21, 0.24, 0.3, 0.39, 0.51, 0.67, 0.86, 1.1))],
+        *[dict(rect_m=[t-run-0.1, t+0.12, 1.94-t-run-0.1, 2.06-t], from_m=3.63+0.19*k, to_m=min(4.84, 3.82+0.19*k),
+               color="#e8ece0", top="#e8ece0")
+          for t in (0.26, 1.68) for k, run in enumerate((0.09, 0.11, 0.14, 0.19, 0.27, 0.39, 0.56))],
+        # Infill to the wrought iron fronts and returns. On the diagonal, t+d is constant along each rail.
+        *[dict(rect_m=[t-r, t+r, d-r, d+r], from_m=y+low, to_m=y+high, color="#26292b", top="#26292b")
+          for t, d, y in ([(9.85+0.344*k, -1.92, 9.45) for k in range(-4, 5)]
+                          + [(15.57+0.355*(k+0.5), -1.2, 5.02) for k in range(-4, 4)]
+                          + [(0.21+0.228*(k+0.5), 0.19-0.228*(k+0.5), 5.02) for k in range(-4, 4)])
+          for r, low, high in ((0.021, 0.08, 0.95), (0.055, 0.37, 0.58), (0.04, 0.18, 0.26), (0.04, 0.71, 0.79))],
+        *[dict(rect_m=[t-0.024, t+0.024, d-0.024, d+0.024], from_m=y, to_m=y+0.94, color="#242729")
+          for sign in (-1, 1) for t, d, y in (
+              [(9.85+sign*1.55, -0.25*k, 9.45) for k in range(1, 8)]
+              + [(15.57+sign*1.42, -0.24*k, 5.02) for k in range(1, 5)]
+              + [(0.98+sign*0.91-0.155*k, 0.96-sign*0.91-0.155*k, 5.02) for k in range(1, 5)])],
+        *[dict(rect_m=[centre-r, centre+r, -out-0.02, -out+0.02], from_m=y+h, to_m=y+h+0.034, color="#22262a")
+          for centre, r, out, y in ((9.85, 1.57, 1.92, 9.45), (15.57, 1.44, 1.2, 5.02)) for h in (0.2, 0.78)],
+        # Panelling on the stair door and a divided fanlight and oculus.
+        *[dict(rect_m=[9.85-r, 9.85+r, -0.615, -0.57], from_m=low, to_m=high, color="#bbbcb1")
+          for r, low, high in ((0.42, 0.33, 0.77), (0.42, 0.88, 1.95), (0.42, 2.04, 2.39),
+                               (0.6, 6.29, 6.34), (0.025, 6.3, 6.92), (0.48, 8.03, 8.07), (0.024, 7.57, 8.53))],
+        *[dict(rect_m=[t-0.016, t+0.016, -0.625, -0.59], from_m=3.59, to_m=6.3, color="#bcbcb1")
+          for t in (9.41, 9.63, 10.07, 10.29)],
+        *[dict(rect_m=[t-0.055, t+0.055, -0.63, -0.57], from_m=2.61, to_m=2.99, color="#eaeade")
+          for t in (9.31, 9.56, 10.14, 10.39)],
+        dict(rect_m=[9.69, 10.01, -0.66, -0.57], from_m=2.58, to_m=3.19, color="#f0f0e2"),
+        # Flashing on the two shoulders of the raised floor.
+        *[dict(rect_m=[t-0.22, t+0.22, 0.4, 3.78], from_m=12.16, to_m=12.2, color="#515861")
+          for t in (5.66, 14.04)],
+        # Raised centre with a blind niche, curved shoulders and a shallow triangular crown.
+        dict(rect_m=[8.73, 10.97, -0.17, 0.25], from_m=12.03, to_m=14.66, color="#e2ece3"),
+        *[dict(rect_m=[9.85-r, 9.85+r, -0.15, 0.24], from_m=13.32+0.12*k, to_m=13.445+0.12*k, top="#747a75")
+          for k, r in enumerate((1.68, 1.46, 1.33, 1.24, 1.18, 1.15, 1.13))],
+        *[dict(rect_m=[9.85-r, 9.85+r, -0.22, 0.29], from_m=14.65+0.03*k, to_m=14.68+0.03*k,
+               color="#edf0e6", top="#777e7a") for k in range(20) for r in [1.24-0.056*k]],
+        *[dict(rect_m=[9.85-r, 9.85+r, -0.21, -0.15], from_m=low, to_m=high, color="#c6d3ca", top="#d4ddd4")
+          for r, low, high in ((0.52, 12.05, 13.68), (0.49, 13.68, 13.84), (0.42, 13.84, 13.99),
+                               (0.31, 13.99, 14.1), (0.17, 14.1, 14.15))],
+        *[dict(rect_m=[t-0.16, t+0.16, -0.23, 0.26], from_m=12.02, to_m=top, color="#eff2e7", top="#949990")
+          for t, top in ((5.67, 13.43), (8.9, 14.64), (10.8, 14.64), (14.03, 13.43))],
+        *[dict(shape="sphere", rect_m=[t-0.17, t+0.17, -0.17, 0.17], from_m=y, to_m=y+0.35, color="#e8e9dc")
+          for t, y in ((5.67, 13.43), (8.9, 14.82), (9.85, 15.25), (10.8, 14.82), (14.03, 13.43))],
+        *[dict(rect_m=[t-1.22, t+1.22, -0.045, 0.03], from_m=low, to_m=low+0.075, color="#edf1e8")
+          for t in (7.26, 12.44) for low in (12.36, 12.99)],
+        *[dict(rect_m=[t-0.04, t+0.04, -0.045, 0.03], from_m=12.43, to_m=12.99, color="#edf1e8")
+          for t in (6.08, 8.44, 11.26, 13.62)],
+        *[dict(rect_m=[5.5+0.39*k, 5.69+0.39*k, -0.18, 0], from_m=11.72, to_m=11.89, color="#eceee4")
+          for k in range(23)],
+        # Low parapets with three pedestals each, outer bowls and a central ball.
+        *[dict(rect_m=[t-r, t+r, d-r, d+r], from_m=y, to_m=top, shape=shape, color="#e8eee3", top="#838983")
+          for t, d in ((19.37, 0.14), (21.22, 0.14), (23.07, 0.14), (0.14, 12.9), (0.14, 14.78), (0.14, 16.64))
+          for r, y, top, shape in ((0.2, 9.68, 10.76, "box"), (0.25, 10.76, 10.84, "box"),
+                                  (0.13, 10.84, 10.95, "column"),
+                                  (0.17, 10.95, 11.29, "sphere") if t == 21.22 or d == 14.78 else (0.24, 10.95, 11.13, "sphere"))],
+        # Plain yard gable. Mask the banded joints and carry only the end returns of the main cornice.
+        dict(rect_m=[23.38, 23.451, 0, 10.62], from_m=0.95, to_m=4.91, color="#e3e3d8"),
+        dict(rect_m=[23.39, 23.55, 0.67, 10.04], from_m=8.68, to_m=9.68, color="#e9e9e2", top="#e9e9e2"),
+        *[dict(rect_m=[23.45, 23.6, d-0.76, d+0.76], from_m=y, to_m=y+0.06, color="#868a84")
+          for d in (4.12, 6.72, 8.75) for y in (1.72, 5.69) if d != 8.75 or y > 5],
+        # Slightly recessed frames on the plain gable and short dentilled cornice returns.
+        *[dict(rect_m=[23.48, 23.55, d-0.68, d+0.68], from_m=y, to_m=y+0.056, color="#b3b4aa")
+          for d in (4.12, 6.72, 8.75) for y in (3.95, 8) if d != 8.75 or y > 5],
+        *[dict(rect_m=[23.38, 23.72, d, d+0.75], from_m=9.43, to_m=9.67, color="#f1f0e7")
+          for d in (-0.12, 9.96)],
+        # Small lozenge lights, built as thin horizontal sections in the rendered end wall.
+        *[dict(rect_m=[23.42, depth, d-r, d+r], from_m=10.21+0.022*k, to_m=10.232+0.022*k, color=tint, top=tint)
+          for d in (2.54, 8.08) for depth, tint, n in ((23.59, "#f9f8ef", 15), (23.62, "#59636a", 10))
+          for k in range(-n, n+1) for r in [0.022*(n+0.65-abs(k))]],
+        # Sills below the attic lights, security bars, door panels and the shallow metal canopy on two brackets.
+        *[dict(rect_m=[23.57, 23.73, d-0.73, d+0.73], from_m=9.6, to_m=9.66, color="#747872")
+          for d in (4.42, 6.2)],
+        *[dict(rect_m=[23.51, 23.54, d-0.57, d+0.57], from_m=y, to_m=y+0.026, color="#bbbcb8")
+          for d in (4.12, 6.72) for y in (2.12, 2.49, 2.86, 3.59)],
+        *[dict(rect_m=[23.51, 23.54, d-0.014, d+0.014], from_m=1.87, to_m=3.9, color="#bbbcb8")
+          for centre in (4.12, 6.72) for d in (centre-0.34, centre+0.34)],
+        *[dict(rect_m=[23.49, 23.56, d0, d1], from_m=low, to_m=high, color="#cdcfc6")
+          for d0, d1, low, high in ((8.1, 9.4, 1.02, 1.92), (8.1, 8.33, 1.92, 3.02), (9.17, 9.4, 1.92, 3.02),
+                                    (8.1, 9.4, 3.02, 3.16))],
+        dict(rect_m=[23.54, 23.59, 8.33, 9.17], from_m=1.25, to_m=1.77, color="#b0b3a9"),
+        *[dict(rect_m=[23.4+0.18*k, 23.58+0.18*k, 7.63, 9.87], from_m=4.11-0.035*k, to_m=4.23-0.035*k,
+               color="#565e62", top="#656d73") for k in range(8)],
+        *[dict(rect_m=[23.44, 23.56+out, d-0.032, d+0.032], from_m=y, to_m=high, color="#2a2a27")
+          for d in (7.82, 9.68) for out, y, high in ((0, 3.24, 3.66), (0.11, 3.66, 3.84),
+                                                     (0.27, 3.84, 3.97), (0.54, 3.97, 4.11))],
+    ]),
+    "Derived dimensions in the OSM street frame are about 23.5 m along Ściegiennego and 17.1 m along 3 Maja, "
+    "with a 10.6 m wide yard wing. The two ridges reach about 14 and 13 m. The raised front spans roughly 8.5 m "
+    "and rises to about 13.4 m at its shoulders and 15.3 m in the centre.",
+    "Observed in the cited Commons photographs and two local Street View references are "
+    "the cut bank entrance on curved steps, its iron balcony and arched attic, banded plaster above stone, dentils, "
+    "the projecting stair with a tall arched window and oculus under a higher balcony, three upper bays, shaped "
+    "parapets with finials, a dormer and the green bank fascia in the newer view. The plain yard gable has two attic "
+    "windows flanked by diamond lights, three first-floor windows and two ground-floor windows beside a canopied door. "
+    "Estimated features include colours, opening sizes and spacing, chamfer, steps, the shallow 3 Maja balcony, "
+    "ironwork, mouldings, roof junctions, the rear dormer and details obscured by trees. "
+    "The cut is inferred within the mapped outline. The rail patterns and finials are simplified. Lettering and signage graphics are omitted.",
     [photo("12, 3 Maja Street in Augustow 02.jpg", "Witia", WITIA, "2011-04-28"),
      photo("12, 3 Maja Street in Augustow 03.jpg", "Witia", WITIA, "2011-04-28"),
      photo("12, 3 Maja Street in Augustow.jpg", "Witia", WITIA, "2011-05-01"),
@@ -2695,6 +2895,12 @@ E.append(entry(245474237, "Niebieski dom (Cafe Słodziak), ul. Mostowa 12B", [22
     [own("the blue house on Mostowa from the street"), street_view("Mostowa near no. 9", "2024-09")]))
 
 E.append(_albatros())
+
+# Whole streets recorded house by house (tools/street_auto.py); a hand-made entry above always wins.
+import os
+if os.path.exists("heritage/street_auto.json"):
+    have = {e["target"] for e in E}
+    E += [e for e in json.load(open("heritage/street_auto.json")) if e["target"] not in have]
 
 path = "architecture.json"
 old = json.load(open(path))

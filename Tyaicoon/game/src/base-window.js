@@ -1,6 +1,6 @@
 // Retain compact copies of the mapped vectors in the base worker. A local repaint scans bounding boxes,
 // then decodes only the paths intersecting the camera window. All coordinates stay relative to base.rect.
-function packGroup(records, polygon) {
+function packGroup(records, polygon, tags) {
   const count = records.length;
   const bounds = new Float32Array(count * 4);
   const offsets = new Uint32Array(count + 1);
@@ -11,9 +11,10 @@ function packGroup(records, polygon) {
   records.forEach((record, i) => {
     offsets[i] = length;
     for (const path of pathsOf(record)) length += path.length + 1;
-    if (polygon) {
-      let id = classes.indexOf(record[0]);
-      if (id < 0) id = classes.push(record[0]) - 1;
+    if (polygon || tags) {
+      const label = polygon ? record[0] : tags[i];
+      let id = classes.indexOf(label);
+      if (id < 0) id = classes.push(label) - 1;
       classIds[i] = id;
     }
   });
@@ -34,7 +35,7 @@ function packGroup(records, polygon) {
     }
     bounds.set([west, north, east, south], i * 4);
   });
-  return ([x0, z0, x1, z1]) => {
+  return ([x0, z0, x1, z1], selectedTags) => {
     const found = [];
     for (let i = 0; i < count; i++) {
       const j = i * 4;
@@ -46,6 +47,7 @@ function packGroup(records, polygon) {
         pos += size;
       }
       found.push(polygon ? [classes[classIds[i]], paths] : paths[0]);
+      if (selectedTags) selectedTags.push(classes[classIds[i]]);
     }
     return found;
   };
@@ -56,13 +58,22 @@ export function indexBaseVectors(base) {
   const margin = Math.max(12, ...Object.values(road_width_m ?? {}), ...Object.values(river_width_m ?? {})) + 6;
   const areas = ['landuse', 'estimated_surfaces', 'green', 'surfaces', 'water'].map(layer => [layer, packGroup(base[layer] ?? [], true)]);
   const lines = ['rivers', 'roads', 'rails'].map(layer => [layer,
-    Object.entries(base[layer] ?? {}).map(([kind, paths]) => [kind, packGroup(paths, false)])]);
+    Object.entries(base[layer] ?? {}).map(([kind, paths]) => {
+      const tags = layer === 'roads' && base.road_surfaces?.[kind];
+      return [kind, packGroup(paths, false, tags), Boolean(tags)];
+    })]);
   return view => {
     const bounds = [view[0] - rect[0] - margin, view[1] - rect[1] - margin,
       view[2] - rect[0] + margin, view[3] - rect[1] + margin];
-    const vectors = {rect, road_width_m, river_width_m};
+    const vectors = {rect, road_width_m, river_width_m, road_surfaces: {}};
     for (const [layer, query] of areas) vectors[layer] = query(bounds);
-    for (const [layer, classes] of lines) vectors[layer] = Object.fromEntries(classes.map(([kind, query]) => [kind, query(bounds)]));
+    for (const [layer, classes] of lines) {
+      vectors[layer] = {};
+      for (const [kind, query, tagged] of classes) {
+        if (tagged) vectors.road_surfaces[kind] = [];
+        vectors[layer][kind] = query(bounds, tagged ? vectors.road_surfaces[kind] : null);
+      }
+    }
     return vectors;
   };
 }

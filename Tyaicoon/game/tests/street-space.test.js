@@ -1,12 +1,59 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {buildStreetSpace} from '../src/street-space.js';
+import {streetTexture} from '../src/terrain-palette.js';
+import {LinearMipmapLinearFilter, RepeatWrapping} from 'three';
 
 const project = (point) => point;
 const road = (id, coordinates, properties) => ({
   id,
   geometry: {type: 'LineString', coordinates},
   properties: {kind: 'road', surface: 'asphalt', width: 9, lanes: 3, ...properties},
+});
+
+test('carriageway patterns share the road mesh, world UVs and mipmapped textures', () => {
+  const line = [[3, 4], [28, 12]];
+  const draw = surface => buildStreetSpace([road('way', line, {surface})], project, () => 0);
+  const original = draw(undefined).getObjectByName('asphalt');
+  for (const [tag, kind] of [['asphalt', 'asphalt'], ['paved', 'asphalt'], ['unknown', 'asphalt'],
+    ['sett', 'roadSetts'], ['paving_stones', 'roadPavers'], ['cobblestone', 'cobbles'], ['pebblestone', 'cobbles']]) {
+    const mesh = draw(tag).getObjectByName(kind);
+    assert.deepEqual(mesh.geometry.attributes.position.array, original.geometry.attributes.position.array);
+    assert.deepEqual(mesh.geometry.attributes.uv.array, original.geometry.attributes.uv.array);
+    const map = mesh.material.map;
+    assert.equal(map, streetTexture(kind));
+    assert.equal(map.wrapS, RepeatWrapping);
+    assert.equal(map.wrapT, RepeatWrapping);
+    assert.ok(map.generateMipmaps);
+    assert.equal(map.minFilter, LinearMipmapLinearFilter);
+  }
+  const stone = draw('sett').getObjectByName('roadSetts').material;
+  const pavers = draw('paving_stones').getObjectByName('roadPavers').material;
+  assert.ok(original.material.color.g < stone.color.g && stone.color.g < pavers.color.g);
+  assert.notDeepEqual(stone.map.image.data, pavers.map.image.data);
+  assert.notDeepEqual(stone.map.image.data, streetTexture('cobbles').image.data);
+});
+
+test('loose surfaces omit lane paint, cycle symbols, transit strips and zebras but keep sidewalks', () => {
+  const crossing = {id: 'cross', geometry: {type: 'Point', coordinates: [0, 0]},
+    properties: {kind: 'crossing', roadWidth: 9, roadBearing: 90}};
+  const draw = surface => buildStreetSpace([crossing, road('way', [[-20, 0], [0, 0], [20, 0]],
+    {surface, transitLanes: [1], cycleway: {right: 'lane'}, sidewalk: {left: 'yes'}})], project, () => 0);
+  for (const tag of ['unpaved', 'gravel', 'fine_gravel', 'dirt', 'ground', 'compacted', 'sand']) {
+    const group = draw(tag);
+    assert.equal(group.getObjectByName('marking'), undefined);
+    assert.equal(group.getObjectByName('transit'), undefined);
+    assert.equal(group.getObjectByName('pavement').material.map, streetTexture('pavement'));
+  }
+  for (const tag of [undefined, 'asphalt', 'sett', 'paving_stones']) {
+    const group = draw(tag);
+    assert.ok(group.getObjectByName('marking'));
+    assert.ok(group.getObjectByName('transit'));
+  }
+  const isolated = roadSurface => buildStreetSpace([{...crossing, properties: {...crossing.properties, roadSurface}}],
+    project, () => 0).getObjectByName('marking');
+  assert.equal(isolated('dirt'), undefined);
+  assert.ok(isolated('asphalt'));
 });
 
 test('directed transit strip stays on the right and stops at a mapped junction', () => {

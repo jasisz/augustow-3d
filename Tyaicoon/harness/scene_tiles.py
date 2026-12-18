@@ -119,6 +119,7 @@ RENDER_ALLOWLIST = {
         "code",
         "roadBearing",
         "roadWidth",
+        "roadSurface",
         "shelter",
         "markings",
         "crossing",

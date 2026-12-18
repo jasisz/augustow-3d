@@ -155,3 +155,6 @@ Otwarte:
 - Niedopasowane zdjęcia: Greek Zorbas (adres niepewny, Kościelna 4?), Prestige House, Chreptowicza 11, dom nr 16, nr 18A, nr 5/5A, fryzjer Marek, nowe domy — zapytać o adresy.
 - Rynek 1: ścięty narożnik bez własnych okien; 3 Maja 20: obejrzeć front od ulicy; WP 29A: okna wieżyczki i podcień to płaskie panele; Mostowa 12A: szczyt mało schodkowy.
 - Bazylika: porównać bok z u10.jpg; kościół Miłosierdzia: iglica wg u12.jpg; kolumna Zygmunta wg u03.jpg.
+
+- Street View w Chrome działa (2026-12-18): tools/street_views.py STUDY "ulica" daje po jednym widoku na budynek, obserwacje wpisuję do heritage/street_obs.json, tools/street_auto.py mierzy resztę i pisze heritage/street_auto.json (townhouses.py dołącza). Właściciel: "tak zrobimy całe miasto", Rynek koniecznie.
+- Nawierzchnie ulic (prośba właściciela): Mostowa i Rynek mają kostkę z wachlarzowym wzorem, reszta asfalt — sprawdzić, co silnik robi z tagiem surface.

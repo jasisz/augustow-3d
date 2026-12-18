@@ -3,14 +3,16 @@
 // as a main-thread fallback. Colours repeat the surface swatches of terrain-palette.js (woodland, scrub, lawn,
 // meadow) so the base reads as the same world as the tiles; that module pulls in three.js, which the worker does
 // not need. Water is darker than the flat swatch, close to the lit river surface of hydrography.js.
-const surface = {woodland: '#566d54', scrub: '#6b805c', lawn: '#789369', meadow: '#8c996c', water: '#4f6e72'};
+import {roadColours, roadMaterial} from './road-surface.js';
+
+const surface = {woodland: '#566d54', scrub: '#6b805c', lawn: roadColours.lawn, meadow: '#8c996c', water: '#4f6e72'};
 
 export const basePalette = {
   ground: '#a7a796',
   landuse: {farm: '#b4b28c', residential: '#aaa59d', industrial: '#9e9c99', commercial: '#aea69d'},
   green: {forest: surface.woodland, scrub: surface.scrub, park: surface.lawn, grass: surface.meadow, cemetery: '#6f8467'},
-  surfaces: {asphalt: '#505459', parking: '#686d70', concrete: '#a4a6a4', paving: '#abb0af',
-    setts: '#77777a', gravel: '#aca499', earth: '#8a7869', sand: '#c5b9a2', turf: '#628771',
+  surfaces: {...roadColours, parking: '#686d70', paving: '#abb0af',
+    setts: '#77777a', turf: '#628771',
     rubber: '#996c62', pitch: '#789369'},
   water: surface.water,
   road: {major: '#e0d3b4', primary: '#d8cdb3', secondary: '#cfc8b6', tertiary: '#c6c2b6', local: '#bab7ae',
@@ -86,7 +88,22 @@ export function paintBase(ctx, base, size, palette = basePalette, view = base.re
   for (const [cls, lines] of Object.entries(base.rivers ?? {})) strokes(lines, base.river_width_m?.[cls] ?? 4, palette.water);
   // Major roads get a darker casing so the network reads at a distance.
   for (const cls of ['tertiary', 'secondary', 'primary', 'major']) strokes(base.roads?.[cls], (base.road_width_m?.[cls] ?? 8) + 6, palette.casing);
-  for (const cls of ROAD_ORDER) strokes(base.roads?.[cls], base.road_width_m?.[cls] ?? 5, palette.road[cls]);
+  for (const cls of ROAD_ORDER) {
+    const lines = base.roads?.[cls], tags = base.road_surfaces?.[cls];
+    const width = base.road_width_m?.[cls] ?? 5;
+    if (!tags) {
+      strokes(lines, width, palette.road[cls]);
+      continue;
+    }
+    // Batch by colour within the class so wider roads still cross over smaller ones.
+    const groups = new Map();
+    lines.forEach((line, i) => {
+      const colour = palette.surfaces?.[roadMaterial(tags[i])] ?? palette.road[cls];
+      if (!groups.has(colour)) groups.set(colour, []);
+      groups.get(colour).push(line);
+    });
+    for (const [colour, paths] of groups) strokes(paths, width, colour);
+  }
   for (const [cls, lines] of Object.entries(base.rails ?? {})) strokes(lines, base.road_width_m?.[cls] ?? 3, palette.rail);
 }
 

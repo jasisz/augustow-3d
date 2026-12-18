@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {curbFrame, drawStop, stopGeometry, stopMaterial} from './transport-stops.js';
 import {surface, streetTexture} from './terrain-palette.js';
+import {roadMaterial, unpaved} from './road-surface.js';
 import {entryIndexAt} from './feature-ranges.js';
 
 import overlays from '../../configs/terrain/overlays.json' with {type: 'json'};
@@ -41,17 +42,14 @@ function widthOf(p) {
   );
 }
 function surfaceMaterial(surface, fallback, cycling = false) {
-  if (['sett', 'cobblestone', 'unhewn_cobblestone'].includes(surface)) return 'stone';
-  if (['paving_stones', 'bricks', 'paved:stones'].includes(surface))
-    return cycling ? 'cyclePavers' : 'pavement';
-  if (['compacted', 'gravel', 'fine_gravel', 'pebblestone'].includes(surface)) return 'gravel';
-  if (surface === 'sand') return 'sand';
-  if (surface === 'grass') return 'lawn';
-  if (['dirt', 'earth', 'ground', 'unpaved', 'mud', 'grass_paver'].includes(surface))
-    return 'earth';
-  if (surface?.startsWith('concrete')) return 'concrete';
-  if (surface === 'asphalt') return cycling ? 'cycle' : 'asphalt';
-  return fallback;
+  // Paths and sidewalks keep their own slab sizes, cycle colours and gravel finish.
+  if (surface === 'paved') return fallback;
+  if (surface === 'pebblestone') return 'gravel';
+  const kind = roadMaterial(surface);
+  if (kind === 'roadSetts' || kind === 'cobbles') return 'stone';
+  if (kind === 'roadPavers') return cycling ? 'cyclePavers' : 'pavement';
+  if (kind === 'asphalt' && cycling) return 'cycle';
+  return kind ?? fallback;
 }
 function profile(points) {
   const distances = [0];
@@ -121,7 +119,7 @@ export function createStreetMaterials() {
           alphaTest: kind.startsWith('face:') ? .5 : 0,
           roughness: 1,
           side: THREE.DoubleSide,
-          map: kind.startsWith('face:') ? signTexture(kind.slice(5)) : ['stone', 'lightSetts', 'pavement', 'cyclePavers', 'platform', 'asphalt', 'concrete', 'transit', 'cycle', 'gravel'].includes(kind) ? streetTexture(kind) : null,
+          map: kind.startsWith('face:') ? signTexture(kind.slice(5)) : texturedKinds.has(kind) ? streetTexture(kind) : null,
         }),
       );
     const layer = surfaceLayers[kind];
@@ -143,8 +141,11 @@ export function createStreetMaterials() {
 // their order (markings, kerbs and lanes above paving).
 // Strips that only ever appear as thin lines (markings, kerbs, trolley wires).
 const thinKinds = new Set(['marking', 'kerb', 'wire']);
+const texturedKinds = new Set(['stone', 'lightSetts', 'pavement', 'cyclePavers', 'platform', 'asphalt',
+  'concrete', 'transit', 'cycle', 'gravel', 'roadSetts', 'roadPavers', 'cobbles']);
 const surfaceLayers = {
   gravel: 1, concrete: 2, asphalt: 3, pavement: 4, stone: 5, cycle: 6, cyclePavers: 7,
+  roadPavers: 4, roadSetts: 5, cobbles: 5,
   lightSetts: 8, transit: 8, platform: 8, kerb: 9, marking: 10,
 };
 // Geometry of an instanced furniture kind (unit size, scaled per instance).
@@ -329,14 +330,14 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       for (let j = 1; j <= steps; j++) {
         const distance = lerp(knots[i - 1], knots[i], j / steps);
         const b = edge(distance);
-        if (kind === 'pavement' || (['stone', 'lightSetts'].includes(kind) && f.properties.kind === 'path')) {
+        if (kind === 'pavement' || kind === 'roadPavers' || (['stone', 'lightSetts'].includes(kind) && f.properties.kind === 'path')) {
           const center = ([left, right]) => [(left[0] + right[0]) / 2, (left[2] + right[2]) / 2];
           const from = center(a),
             to = center(b),
             radius = (right - left) / 2;
           indexSegment(paving, from, to, radius, {from, to, radius, height});
         }
-        // Longitudinal UVs follow the curved street instead of a global cardinal grid.
+        // Walkways follow the path. Carriageways share world UVs with junctions and adjacent ways.
         const u = left / 1.5,
           v = right / 1.5,
           s = previous / 1.5,
@@ -348,7 +349,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
           textured ? [u, s, v, s, u, t, v, s, v, t, u, t] : null,
         );
         // A raised landing has a visible retaining face where the bank drops away.
-        if (joins.length && (kind === 'asphalt' || kind === 'pavement' || kind === 'cyclePavers'))
+        if (joins.length && (kind === 'asphalt' || kind === 'pavement' || kind === 'roadPavers' || kind === 'cyclePavers'))
           for (const side of [0, 1]) {
             const topA = a[side], topB = b[side];
             const low = ([x, y, z]) => [x, Math.min(y, elevation(x, z) + base - 0.10), z];
@@ -419,8 +420,9 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       }
       continue;
     }
-    const roadMaterial = surfaceMaterial(p.surface, 'asphalt');
-    strip(line, f, roadMaterial, -half, half, base);
+    const material = roadMaterial(p.surface) ?? 'asphalt';
+    const paint = !unpaved(material);
+    strip(line, f, material, -half, half, base);
     // Fill the small wedges between the square ends of joining ways.
     pts.forEach((v, i) => {
       const node = segmentNodes.get(key(v, p.layer));
@@ -433,7 +435,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
           z = v[1] + Math.sin(angle) * half;
         return [x, elevation(x, z) + base - 0.012, z];
       });
-      for (let j = 0; j < rim.length; j++) face(roadMaterial, f, [center, rim[(j + 1) % rim.length], rim[j]]);
+      for (let j = 0; j < rim.length; j++) face(material, f, [center, rim[(j + 1) % rim.length], rim[j]]);
     });
     const gaps = pts.flatMap((v, i) => {
       const n = segmentNodes.get(key(v, p.layer));
@@ -452,9 +454,9 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       end = half - (cycleSide('right') ? cycleWidth : 0);
     const lane = (end - start) / (p.lanes || 1);
     for (const [a, b] of runs) {
-      for (const index of p.transitLanes ?? [])
+      for (const index of paint ? p.transitLanes ?? [] : [])
         strip(line, f, 'transit', start + lane * index, start + lane * (index + 1), base + 0.015, a, b);
-      for (let i = 1; i < (p.lanes ?? 1); i++) {
+      for (let i = 1; paint && i < (p.lanes ?? 1); i++) {
         const transit = p.transitLanes ?? [];
         if (transit.includes(i) !== transit.includes(i - 1)) {
           strip(line, f, 'marking', start + lane * i - 0.11, start + lane * i + 0.11, base + 0.04, a, b);
@@ -468,7 +470,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
         ['left', -1],
         ['right', 1],
       ]) {
-        if (cycleSide(side)) {
+        if (paint && cycleSide(side)) {
           const x = (half - cycleWidth) * sign;
           if (p.laneFinish === 'light-granite-setts') {
             strip(line, f, 'lightSetts', Math.min(x, half * sign), Math.max(x, half * sign), base + 0.014, a, b);
@@ -707,6 +709,10 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       p.markings !== 'no' &&
       p.crossing !== 'unmarked'
     ) {
+      // Older scenes only identify the host by the shared road node and width.
+      const host = p.roadSurface ?? p.surface ?? segmentNodes.get(key([x, z], p.layer))?.roads
+        .find(road => widthOf(road.properties) === p.roadWidth)?.properties.surface;
+      if (unpaved(roadMaterial(host))) continue;
       const theta = (p.roadBearing * Math.PI) / 180,
         dx = Math.sin(theta),
         dz = -Math.cos(theta);

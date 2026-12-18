@@ -89,6 +89,27 @@ test('paintBase never strokes thinner than the minimum width', () => {
   assert.equal(widths[0], 0.6);
 });
 
+test('road colours follow the surface through window filtering and keep class widths and casing', async () => {
+  const {indexBaseVectors} = await import('../src/base-window.js');
+  const base = {rect: [0, 0, 1000, 1000], road_width_m: {local: 7, primary: 16},
+    roads: {local: [900, 10, 20, 30, 40, 50].map(x => [x, 20, 0, 40]), primary: [[10, 50, 90, 0]]},
+    road_surfaces: {local: ['gravel', 'sett', null, 'paving_stones', 'ground', 'unknown'], primary: ['asphalt']}};
+  const view = [0, 0, 100, 100], nearby = indexBaseVectors(base)(view);
+  assert.deepEqual(nearby.road_surfaces.local, base.road_surfaces.local.slice(1));
+  for (const [data, palette] of [[base, basePalette], [nearby, localPalette]]) {
+    const ctx = mockContext();
+    paintBase(ctx, data, 100, palette, view);
+    const strokes = ctx.calls.filter(c => c.name === 'strokeStyle').map(c => c.value);
+    assert.deepEqual(strokes, [palette.casing, ...(data === base ? [palette.surfaces.gravel] : []),
+      palette.surfaces.roadSetts, palette.road.local, palette.surfaces.roadPavers,
+      palette.surfaces.earth, palette.surfaces.asphalt]);
+    const widths = ctx.calls.filter(c => c.name === 'lineWidth').map(c => c.value);
+    assert.equal(widths[0], 22);
+    assert.ok(widths.slice(1, -1).every(width => width === 7));
+    assert.equal(widths.at(-1), 16);
+  }
+});
+
 test('selectionName', () => {
   assert.equal(selectionName({id: 'building-1', properties: {height_m: 10, name: 'Town Hall'}}), 'Town Hall');
   assert.equal(selectionName({id: 'trip-1', properties: {kind: 'bus', name: '1G · Station'}}), '1G · Station');

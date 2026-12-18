@@ -102,6 +102,14 @@
       "progress": "4/4",
       "note": "Four town_house entries compiled from local OSM, the 2025 lidar sheets and 16 Commons references. Compared the port, museum, villa and chapel from three angles each. Museum canopy and villa orientation are the main uncertainties. 288 tiles verified, 3621 facts and 8 stories, 287 tests passed. The separate tools/landmark_townhouse.patch tested in a writable engine copy rounds the chapel shafts and balls. Stock engine retains square profiles. Offline views, no live server changes.",
       "evidence": "views/heritage-four"
+    },
+    "surfaces": {
+      "label": "Street surface rendering",
+      "status": "active",
+      "progress": "0/2",
+      "note": "Matched Mostowa setts and the nearest tagged Młyńska asphalt in the local extract. The tiled district has no separate municipal base.",
+      "next_step": "Compare street and aerial renders and verify the municipal painter separately.",
+      "evidence": "district.osm"
     }
   },
   "history": [
@@ -215,6 +223,15 @@
       "progress": "4/4",
       "note": "Four town_house entries compiled from local OSM, the 2025 lidar sheets and 16 Commons references. Compared the port, museum, villa and chapel from three angles each. Museum canopy and villa orientation are the main uncertainties. 288 tiles verified, 3621 facts and 8 stories, 287 tests passed. The separate tools/landmark_townhouse.patch tested in a writable engine copy rounds the chapel shafts and balls. Stock engine retains square profiles. Offline views, no live server changes.",
       "evidence": "views/heritage-four"
+    },
+    {
+      "at": "2026-12-18T15:23:11+00:00",
+      "task": "surfaces",
+      "status": "active",
+      "progress": "0/2",
+      "note": "Matched Mostowa setts and the nearest tagged Młyńska asphalt in the local extract. The tiled district has no separate municipal base.",
+      "next_step": "Compare street and aerial renders and verify the municipal painter separately.",
+      "evidence": "district.osm"
     }
   ]
 }

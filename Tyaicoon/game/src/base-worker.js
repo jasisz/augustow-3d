@@ -51,13 +51,13 @@ self.onmessage = async ({data: {url, size, view, lit, releaseTextureData, overvi
       for (const tile of overview) tile.image.close?.();
       queryWindow = indexBaseVectors(base);
     }
-    const {terrain, water, rivers, green, landuse, estimated_surfaces, surfaces, roads, rails, backdrop_buildings, ...rest} = base;
+    const {terrain, water, rivers, green, landuse, estimated_surfaces, surfaces, roads, road_surfaces, rails, backdrop_buildings, ...rest} = base;
     // ?night=2: lit buildings beyond the detailed tiles ([lon, lat, r, g, b]) in base-rectangle metres.
     const [lon0, lat0] = base.origin, metresLon = 111320 * Math.cos(lat0 * Math.PI / 180);
     const litLocal = lit?.map(([lon, lat, ...rgb]) => [(lon - lon0) * metresLon - base.rect[0], (lat0 - lat) * 111132 - base.rect[1], ...rgb]);
     const backdrop = backdrop_buildings?.length ? buildBackdrop(backdrop_buildings, terrain, heights, litLocal) : null;
     const message = {ok: true, heights, size, pixels, backdrop, meta: {...rest, terrain: {...terrain, heights: undefined}},
-      vectors: pixels ? null : {water, rivers, green, landuse, estimated_surfaces, surfaces, roads, rails}};
+      vectors: pixels ? null : {water, rivers, green, landuse, estimated_surfaces, surfaces, roads, road_surfaces, rails}};
     self.postMessage(message, [heights.buffer, ...(pixels ? [pixels.buffer] : []),
       ...(backdrop ? Object.values(backdrop).map(array => array.buffer) : [])]);
   } catch (error) {

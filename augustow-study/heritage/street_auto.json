@@ -1,0 +1,4661 @@
+[
+ {
+  "target": "building-osm-way-245166237",
+  "recipe": "town_house",
+  "name": "Apteka, ul. Mostowa 2",
+  "anchors": {
+   "front": [
+    22.9806652,
+    53.8442362
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 9.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b9b7b3",
+    "side": "#b9b7b3",
+    "trim": "#d9d7d2",
+    "plinth": "#8f8b84",
+    "roof": "#6d6f72",
+    "gable": "#b9b7b3",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#e9e9e6"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 2.72,
+     "bays_t_m": [
+      1.84,
+      9.19
+     ]
+    },
+    {
+     "sill_m": 5.78,
+     "height_m": 1.75,
+     "width_m": 1.6,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.84,
+     5.51,
+     9.19
+    ],
+    "doors": [
+     {
+      "t_m": 5.51,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 2.76,
+      "t1_m": 8.27,
+      "eave_m": 9.4,
+      "peak_m": 9.3,
+      "kind": "gable"
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 9.4
+     }
+    ]
+   },
+   "ground_m": 4.63
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.0 m to Mostowa, depth 6.2 m, eave about 9.4 m, top 9.4 m, roof flat (parallel ridge). Seen and estimated: a grey two-storey pavilion with a low pediment over the middle, wide upper windows and a green pharmacy fascia over glazed shop fronts. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245166237",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245166236",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 2A",
+  "anchors": {
+   "front": [
+    22.9807472,
+    53.8442978
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.41,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#8c8f86",
+    "side": "#8c8f86",
+    "trim": "#8c8f86",
+    "plinth": "#8f8b84",
+    "roof": "#5f6164",
+    "gable": "#8c8f86",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#6f7a66"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 2.74,
+     "bays_t_m": [
+      1.62
+     ]
+    },
+    {
+     "sill_m": 4.78,
+     "height_m": 1.75,
+     "width_m": 1.8,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.62,
+     4.87
+    ],
+    "doors": [
+     {
+      "t_m": 4.87,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.9,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 7.41
+     }
+    ]
+   },
+   "ground_m": 3.63
+  },
+  "evidence": "Measured from the GUGiK surface model: front 6.5 m to Mostowa, depth 8.7 m, eave about 7.4 m, top 7.4 m, roof flat (parallel ridge). Seen and estimated: part of a long two-storey shop row largely covered in ivy, with a ribbon of upper windows under a wide flat eave. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245166236",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245166238",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 2B",
+  "anchors": {
+   "front": [
+    22.9808067,
+    53.8443426
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.54,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#8c8f86",
+    "side": "#8c8f86",
+    "trim": "#8c8f86",
+    "plinth": "#8f8b84",
+    "roof": "#5f6164",
+    "gable": "#8c8f86",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#6f7a66"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 2.64,
+     "bays_t_m": [
+      1.57
+     ]
+    },
+    {
+     "sill_m": 4.84,
+     "height_m": 1.75,
+     "width_m": 1.8,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.57,
+     4.71
+    ],
+    "doors": [
+     {
+      "t_m": 4.71,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.9,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 7.54
+     }
+    ]
+   },
+   "ground_m": 3.69
+  },
+  "evidence": "Measured from the GUGiK surface model: front 6.3 m to Mostowa, depth 8.6 m, eave about 7.5 m, top 7.5 m, roof flat (parallel ridge). Seen and estimated: part of a long two-storey shop row largely covered in ivy, with a ribbon of upper windows under a wide flat eave. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245166238",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245166235",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 2C",
+  "anchors": {
+   "front": [
+    22.9808608,
+    53.8443833
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.66,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#9a9c96",
+    "side": "#9a9c96",
+    "trim": "#9a9c96",
+    "plinth": "#8f8b84",
+    "roof": "#5f6164",
+    "gable": "#9a9c96",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#7f8a8f"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 2.16,
+     "bays_t_m": [
+      1.33
+     ]
+    },
+    {
+     "sill_m": 4.91,
+     "height_m": 1.75,
+     "width_m": 1.8,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.33,
+     3.99
+    ],
+    "doors": [
+     {
+      "t_m": 3.99,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.9,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 7.66
+     }
+    ]
+   },
+   "ground_m": 3.76
+  },
+  "evidence": "Measured from the GUGiK surface model: front 5.3 m to Mostowa, depth 8.6 m, eave about 7.7 m, top 7.7 m, roof flat (parallel ridge). Seen and estimated: part of a long two-storey shop row with a photographer's shop, a ribbon of upper windows under a wide flat eave. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245166235",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245166234",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 2D",
+  "anchors": {
+   "front": [
+    22.9809161,
+    53.8444248
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.02,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#9a9c96",
+    "side": "#9a9c96",
+    "trim": "#9a9c96",
+    "plinth": "#8f8b84",
+    "roof": "#5f6164",
+    "gable": "#9a9c96",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#7f8a8f"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 2.78,
+     "bays_t_m": [
+      1.64
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.64,
+     4.93
+    ],
+    "doors": [
+     {
+      "t_m": 4.93,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.9,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "perpendicular",
+      "ridge_m": 4.02
+     }
+    ]
+   },
+   "ground_m": 3.57
+  },
+  "evidence": "Measured from the GUGiK surface model: front 6.6 m to Mostowa, depth 8.7 m, eave about 4.0 m, top 4.0 m, roof flat (perpendicular ridge). Seen and estimated: the end of a long two-storey shop row, a ribbon of upper windows under a wide flat eave. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245166234",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245166337",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 4",
+  "anchors": {
+   "front": [
+    22.9810879,
+    53.8445541
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.47,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e4e2da",
+    "side": "#e4e2da",
+    "trim": "#e4e2da",
+    "plinth": "#8f8b84",
+    "roof": "#8b9094",
+    "gable": "#e4e2da",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f4f3ee",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.37,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.78,
+      8.89
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.78,
+     5.33,
+     8.89
+    ],
+    "doors": [
+     {
+      "t_m": 5.33,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 2.67,
+      "t1_m": 8.0,
+      "eave_m": 3.47,
+      "peak_m": 5.86,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 3.97,
+       "count": 2,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.93
+     }
+    ],
+    "dormers": []
+   },
+   "chimneys": [
+    {
+     "t_m": 3.73,
+     "d_m": 5.27,
+     "top_m": 8.83,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.7 m to Mostowa, depth 10.5 m, eave about 3.5 m, top 7.9 m, roof gable (parallel ridge). Seen and estimated: a low house clad in white siding with a middle door on steps, a wide roof dormer with a balcony and a pale grey sheet roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245166337",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245166446",
+  "recipe": "town_house",
+  "name": "Dom handlowy, ul. Mostowa 6",
+  "anchors": {
+   "front": [
+    22.9813231,
+    53.8447316
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.58,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a9a8a4",
+    "side": "#a9a8a4",
+    "trim": "#bdbcb7",
+    "plinth": "#8f8b84",
+    "roof": "#55585c",
+    "gable": "#a9a8a4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.06,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.25,
+      3.75,
+      8.76,
+      11.26
+     ]
+    },
+    {
+     "sill_m": 4.36,
+     "height_m": 1.56,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.25,
+     3.75,
+     6.26,
+     8.76,
+     11.26
+    ],
+    "doors": [
+     {
+      "t_m": 6.26,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 4.51,
+      "t1_m": 8.26,
+      "eave_m": 6.58,
+      "peak_m": 11.4,
+      "kind": "arched",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 7.08,
+       "count": 2,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 6.58
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.5 m to Mostowa, depth 10.2 m, eave about 6.6 m, top 6.6 m, roof flat (parallel ridge). Seen and estimated: a grey commercial block with a taller middle bay under a segmental top, a gateway on the left, shops behind wide steps and a roof railing. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245166446",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245166447",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 8",
+  "anchors": {
+   "front": [
+    22.981506,
+    53.84487
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.5,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#c9853b",
+    "side": "#c9853b",
+    "trim": "#f1efe8",
+    "plinth": "#8f8b84",
+    "roof": "#70767b",
+    "gable": "#c9853b",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      3.02,
+      9.06,
+      15.1
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     3.02,
+     9.06,
+     15.1
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.6
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 9.06,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#c9853b"
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 6.34,
+     "d_m": 6.5,
+     "top_m": 8.5,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 18.1 m to Mostowa, depth 13.0 m, eave about 4.5 m, top 7.6 m, roof gable (parallel ridge). Seen and estimated: an orange boarded timber house with white window frames and a grey sheet roof, seen at an angle from the street. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245166447",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245471697",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 10",
+  "anchors": {
+   "front": [
+    22.9818243,
+    53.845111
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 10.32,
+   "plinth_m": 1.0,
+   "colors": {
+    "wall": "#e3d9c5",
+    "side": "#e3d9c5",
+    "trim": "#9a5340",
+    "plinth": "#8f8b84",
+    "roof": "#8a3f33",
+    "gable": "#e3d9c5",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#9a5340"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 2.17,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.9,
+      5.7,
+      13.31
+     ]
+    },
+    {
+     "sill_m": 4.97,
+     "height_m": 1.67,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 7.99,
+     "height_m": 1.67,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.9,
+     5.7,
+     9.51,
+     13.31
+    ],
+    "doors": [
+     {
+      "t_m": 9.51,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 9.51,
+      "width_m": 3.2,
+      "level_m": 3.92,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 4.56,
+      "t1_m": 9.43,
+      "eave_m": 10.32,
+      "peak_m": 12.51,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 10.82,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 14.76
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 11.41,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#e3d9c5"
+     }
+    ]
+   },
+   "ground_m": 3.82,
+   "chimneys": [
+    {
+     "t_m": 5.32,
+     "d_m": 7.23,
+     "top_m": 15.66,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 15.2 m to Mostowa, depth 14.5 m, eave about 10.3 m, top 14.8 m, roof gable (parallel ridge). Seen and estimated: cream plaster with brick-red panels over a brick ground floor of shops, timber-railed balconies in the middle, two gabled roof bays and a red tile roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245471697",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245471693",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 12",
+  "anchors": {
+   "front": [
+    22.9819418,
+    53.8451999
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 10.6,
+   "plinth_m": 1.0,
+   "colors": {
+    "wall": "#eae3d3",
+    "side": "#eae3d3",
+    "trim": "#9a5340",
+    "plinth": "#8f8b84",
+    "roof": "#8a3f33",
+    "gable": "#eae3d3",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#9a5340"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.79,
+      5.37
+     ]
+    },
+    {
+     "sill_m": 5.07,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 8.19,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.79,
+     5.37,
+     8.95
+    ],
+    "doors": [
+     {
+      "t_m": 8.95,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 8.95,
+      "width_m": 3.2,
+      "level_m": 4.02,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 3.54,
+      "t1_m": 7.19,
+      "eave_m": 10.6,
+      "peak_m": 12.25,
+      "kind": "gable"
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 15.65
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 2.68,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#eae3d3"
+     },
+     {
+      "t_m": 8.05,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#eae3d3"
+     }
+    ]
+   },
+   "ground_m": 3.92,
+   "chimneys": [
+    {
+     "t_m": 3.76,
+     "d_m": 6.56,
+     "top_m": 16.55,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.7 m to Mostowa, depth 13.1 m, eave about 10.6 m, top 15.7 m, roof gable (parallel ridge). Seen and estimated: cream plaster over a brick ground floor with arched restaurant windows, rounded balconies stacked in the middle under a glazed canopy, and a red tile roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245471693",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245470004",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 5",
+  "anchors": {
+   "front": [
+    22.9818297,
+    53.8451151
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.53,
+   "plinth_m": 1.0,
+   "colors": {
+    "wall": "#c9c9c6",
+    "side": "#c9c9c6",
+    "trim": "#c9c9c6",
+    "plinth": "#8f8b84",
+    "roof": "#6a6c6f",
+    "gable": "#c9c9c6",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.95,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.38,
+      4.15
+     ]
+    },
+    {
+     "sill_m": 5.59,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.38,
+     4.15,
+     6.91
+    ],
+    "doors": [
+     {
+      "t_m": 6.91,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 5
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 6.91,
+      "width_m": 3.2,
+      "level_m": 4.54,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "perpendicular",
+      "ridge_m": 8.53
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.3 m to Mostowa, depth 11.2 m, eave about 8.5 m, top 8.5 m, roof flat (perpendicular ridge). Seen and estimated: a grey two-storey flat-roofed house of the 1970s with a recessed entrance on steps, a small balcony and a roof railing. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245470004",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245470007",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 9",
+  "anchors": {
+   "front": [
+    22.9819847,
+    53.8452325
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.89,
+   "plinth_m": 1.2,
+   "colors": {
+    "wall": "#d9d8d3",
+    "side": "#d9d8d3",
+    "trim": "#d9d8d3",
+    "plinth": "#8f8b84",
+    "roof": "#6a6c6f",
+    "gable": "#d9d8d3",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 2.15,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      4.79,
+      7.98
+     ]
+    },
+    {
+     "sill_m": 5.37,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.6,
+     4.79,
+     7.98
+    ],
+    "doors": [
+     {
+      "t_m": 1.6,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 6
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 1.6,
+      "width_m": 3.2,
+      "level_m": 4.32,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 7.89
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.6 m to Mostowa, depth 11.2 m, eave about 7.9 m, top 7.9 m, roof flat (parallel ridge). Seen and estimated: a pale two-storey flat-roofed house on a high basement with red brick steps and a small middle balcony. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245470007",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245166448",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 11",
+  "anchors": {
+   "front": [
+    22.9821102,
+    53.8453274
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.28,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#8f8a80",
+    "side": "#8f8a80",
+    "trim": "#8f8a80",
+    "plinth": "#8f8b84",
+    "roof": "#5d5d5f",
+    "gable": "#8f8a80",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.5,
+      7.51
+     ]
+    },
+    {
+     "sill_m": 4.72,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.5,
+     7.51
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 7.28
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.0 m to Mostowa, depth 17.2 m, eave about 7.3 m, top 7.3 m, roof flat (parallel ridge). Seen and estimated: a grey-brown two-storey cube with wide windows; a souvenir shop and a tent stand in front of it. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245166448",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245470010",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 7",
+  "anchors": {
+   "front": [
+    22.9819046,
+    53.8451718
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.07,
+   "plinth_m": 1.0,
+   "colors": {
+    "wall": "#c9c9c6",
+    "side": "#c9c9c6",
+    "trim": "#c9c9c6",
+    "plinth": "#8f8b84",
+    "roof": "#6a6c6f",
+    "gable": "#c9c9c6",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.95,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      4.28,
+      7.14
+     ]
+    },
+    {
+     "sill_m": 5.36,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.43,
+     4.28,
+     7.14
+    ],
+    "doors": [
+     {
+      "t_m": 1.43,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 5
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 1.43,
+      "width_m": 3.2,
+      "level_m": 4.31,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.07
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.6 m to Mostowa, depth 11.2 m, eave about 8.1 m, top 8.1 m, roof flat (parallel ridge). Seen and estimated: the right half of a grey two-storey flat-roofed pair of the 1970s with an entrance on steps, a small balcony and a roof railing. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245470010",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245474235",
+  "recipe": "town_house",
+  "name": "Apteka, ul. Mostowa 12C",
+  "anchors": {
+   "front": [
+    22.9823038,
+    53.8454852
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.8,
+   "colors": {
+    "wall": "#efece4",
+    "side": "#efece4",
+    "trim": "#b9553f",
+    "plinth": "#8f8b84",
+    "roof": "#9a3f33",
+    "gable": "#efece4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#efece4"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.25,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.76,
+      5.29
+     ]
+    },
+    {
+     "sill_m": 5.43,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.76,
+     5.29,
+     8.81
+    ],
+    "doors": [
+     {
+      "t_m": 8.81,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 13.87
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 2.64,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#efece4"
+     },
+     {
+      "t_m": 7.93,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#efece4"
+     }
+    ]
+   },
+   "ground_m": 4.28,
+   "chimneys": [
+    {
+     "t_m": 3.7,
+     "d_m": 5.93,
+     "top_m": 14.77,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.6 m to Mostowa, depth 11.9 m, eave about 8.4 m, top 13.9 m, roof gable (parallel ridge). Seen and estimated: white plaster with brick-red bands, a pharmacy on the ground floor and two round-headed roof dormers in a red tile roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245474235",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245474388",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 18",
+  "anchors": {
+   "front": [
+    22.9823837,
+    53.8455443
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a8553f",
+    "side": "#a8553f",
+    "trim": "#e6dccb",
+    "plinth": "#8f8b84",
+    "roof": "#9a3f33",
+    "gable": "#a8553f",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.58
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.58,
+     4.73
+    ],
+    "doors": [
+     {
+      "t_m": 4.73,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 4.73,
+      "width_m": 2.522258485569846,
+      "level_m": 2.92,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 0.63,
+      "t1_m": 5.68,
+      "eave_m": 8.3,
+      "peak_m": 10.57,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 8.8,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.21
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.21,
+     "d_m": 5.94,
+     "top_m": 10.11,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 6.3 m to Mostowa, depth 11.9 m, eave about 8.3 m, top 9.2 m, roof gable (parallel ridge). Seen and estimated: a narrow brick-faced house with dark balconies stacked on two floors and a cream gable with a round window. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245474388",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475059",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 20",
+  "anchors": {
+   "front": [
+    22.982654,
+    53.8457569
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.0,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a88a72",
+    "side": "#a88a72",
+    "trim": "#8a6e5a",
+    "plinth": "#8f8b84",
+    "roof": "#5f5a57",
+    "gable": "#a88a72",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.27,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.47,
+      7.4
+     ]
+    },
+    {
+     "sill_m": 4.08,
+     "height_m": 1.27,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.47,
+     7.4,
+     12.33
+    ],
+    "doors": [
+     {
+      "t_m": 12.33,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 5
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 6.0
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.8 m to Mostowa, depth 12.2 m, eave about 6.0 m, top 6.0 m, roof flat (parallel ridge). Seen and estimated: a low brown plastered house with wide upper windows and an outside stair to the door. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475059",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475058",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 22",
+  "anchors": {
+   "front": [
+    22.9828061,
+    53.845869
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.24,
+   "plinth_m": 1.0,
+   "colors": {
+    "wall": "#8f3a2c",
+    "side": "#8f3a2c",
+    "trim": "#f1efe8",
+    "plinth": "#8d8d8d",
+    "roof": "#8b9094",
+    "gable": "#8f3a2c",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.95,
+     "height_m": 1.64,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.63,
+      4.9
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.63,
+     4.9,
+     8.16
+    ],
+    "doors": [
+     {
+      "t_m": 8.16,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.08
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.43,
+     "d_m": 8.07,
+     "top_m": 9.98,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.8 m to Mostowa, depth 16.1 m, eave about 4.2 m, top 9.1 m, roof gable (parallel ridge). Seen and estimated: a red-painted timber house on a grey plinth with white window frames, a door on side steps and a grey sheet roof with the ridge along the street. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475058",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475772",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 24",
+  "anchors": {
+   "front": [
+    22.9829964,
+    53.8460141
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.26,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f0eee8",
+    "side": "#f0eee8",
+    "trim": "#f0eee8",
+    "plinth": "#8f8b84",
+    "roof": "#4f4042",
+    "gable": "#f0eee8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.66,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.72,
+      8.59
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.72,
+     5.15,
+     8.59
+    ],
+    "doors": [
+     {
+      "t_m": 5.15,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 10.08
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.61,
+     "d_m": 9.34,
+     "top_m": 10.98,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.3 m to Mostowa, depth 18.7 m, eave about 3.3 m, top 10.1 m, roof hip (parallel ridge). Seen and estimated: a small white corner house with a hairdresser's shop and a steep dark hipped sheet roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475772",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475775",
+  "recipe": "town_house",
+  "name": "Bank, ul. Mostowa 28",
+  "anchors": {
+   "front": [
+    22.9830832,
+    53.8460831
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.32,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e9e8e4",
+    "side": "#e9e8e4",
+    "trim": "#e9e8e4",
+    "plinth": "#8f8b84",
+    "roof": "#77797c",
+    "gable": "#e9e8e4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.83,
+      5.5
+     ]
+    },
+    {
+     "sill_m": 5.24,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.83,
+     5.5,
+     9.17
+    ],
+    "doors": [
+     {
+      "t_m": 9.17,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.32
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.0 m to Mostowa, depth 10.4 m, eave about 8.3 m, top 8.3 m, roof flat (parallel ridge). Seen and estimated: a white two-storey corner block with a bank on the ground floor and roof terraces with white parapets. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475775",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475774",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 28A",
+  "anchors": {
+   "front": [
+    22.9831723,
+    53.8461539
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.39,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9bf8f",
+    "side": "#d9bf8f",
+    "trim": "#d9bf8f",
+    "plinth": "#8f8b84",
+    "roof": "#6b6460",
+    "gable": "#d9bf8f",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.7,
+     "bays_t_m": [
+      1.48,
+      7.42
+     ]
+    },
+    {
+     "sill_m": 5.27,
+     "height_m": 1.75,
+     "width_m": 1.7,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.48,
+     4.45,
+     7.42
+    ],
+    "doors": [
+     {
+      "t_m": 4.45,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.39
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.9 m to Mostowa, depth 10.4 m, eave about 8.4 m, top 8.4 m, roof flat (parallel ridge). Seen and estimated: part of a long ochre two-storey house with wide three-light windows, a middle door on steps and a low roof behind a parapet. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475774",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475932",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 30",
+  "anchors": {
+   "front": [
+    22.983328,
+    53.8462777
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.51,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9bf8f",
+    "side": "#d9bf8f",
+    "trim": "#d9bf8f",
+    "plinth": "#8f8b84",
+    "roof": "#6b6460",
+    "gable": "#d9bf8f",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.7,
+     "bays_t_m": [
+      5.33,
+      8.89
+     ]
+    },
+    {
+     "sill_m": 4.83,
+     "height_m": 1.75,
+     "width_m": 1.7,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.78,
+     5.33,
+     8.89
+    ],
+    "doors": [
+     {
+      "t_m": 1.78,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 7.51
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.7 m to Mostowa, depth 10.8 m, eave about 7.5 m, top 7.5 m, roof flat (parallel ridge). Seen and estimated: part of a long ochre two-storey house with wide three-light windows and a door on steps. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475932",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475933",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 32",
+  "anchors": {
+   "front": [
+    22.9833997,
+    53.8463369
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.61,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#efede8",
+    "side": "#efede8",
+    "trim": "#efede8",
+    "plinth": "#8f8b84",
+    "roof": "#7a5a48",
+    "gable": "#efede8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.08,
+      5.4
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.08,
+     3.24,
+     5.4
+    ],
+    "doors": [
+     {
+      "t_m": 3.24,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 5
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 3.24,
+      "width_m": 2.590736673646335,
+      "level_m": 2.83,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "hip",
+      "ridge": "parallel",
+      "ridge_m": 8.35
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.27,
+     "d_m": 5.41,
+     "top_m": 9.25,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 6.5 m to Mostowa, depth 10.8 m, eave about 5.6 m, top 8.3 m, roof hip (parallel ridge). Seen and estimated: a white two-storey villa with a middle door on a double stair, a balcony above it, a brown hipped roof and two brick chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475933",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475056",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 15",
+  "anchors": {
+   "front": [
+    22.9824906,
+    53.8456317
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.86,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#ece3cd",
+    "side": "#ece3cd",
+    "trim": "#cdbf9f",
+    "plinth": "#8f8b84",
+    "roof": "#5a5557",
+    "gable": "#ece3cd",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.85,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.53,
+      4.6,
+      10.73
+     ]
+    },
+    {
+     "sill_m": 4.15,
+     "height_m": 1.35,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.86,
+     "height_m": 1.35,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.53,
+     4.6,
+     7.67,
+     10.73
+    ],
+    "doors": [
+     {
+      "t_m": 7.67,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 2.45,
+      "t1_m": 9.81,
+      "eave_m": 8.86,
+      "peak_m": 12.17,
+      "kind": "arched",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 9.36,
+       "count": 2,
+       "spacing_m": 1.5,
+       "arched": true
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 12.9
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.29,
+     "d_m": 12.24,
+     "top_m": 13.8,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.3 m to Mostowa, depth 24.5 m, eave about 8.9 m, top 12.9 m, roof gable (perpendicular ridge). Seen and estimated: cream plaster in three storeys over shops, with two round-topped gables holding arched windows. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475056",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475057",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 17",
+  "anchors": {
+   "front": [
+    22.9826223,
+    53.8457332
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 10.06,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9b596",
+    "side": "#d9b596",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#3f4247",
+    "gable": "#d9b596",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#d9b596"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.94,
+      5.83,
+      9.71
+     ]
+    },
+    {
+     "sill_m": 4.55,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 7.66,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.94,
+     5.83,
+     9.71,
+     13.59
+    ],
+    "doors": [
+     {
+      "t_m": 13.59,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 13.59,
+      "width_m": 3.2,
+      "level_m": 3.5,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 8.54,
+      "t1_m": 13.21,
+      "eave_m": 10.06,
+      "peak_m": 12.16,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 10.56,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": true
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 13.18
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 3.88,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#d9b596"
+     }
+    ]
+   },
+   "ground_m": 3.4,
+   "chimneys": [
+    {
+     "t_m": 5.44,
+     "d_m": 6.26,
+     "top_m": 14.08,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 15.5 m to Mostowa, depth 12.5 m, eave about 10.1 m, top 13.2 m, roof gable (parallel ridge). Seen and estimated: peach plaster with a stone-clad tower-like bay under a steep dark roof, a long flowered balcony, a gateway and a shop behind steps. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475057",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475204",
+  "recipe": "town_house",
+  "name": "Pawilon, ul. Mostowa 19",
+  "anchors": {
+   "front": [
+    22.9827896,
+    53.8458568
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.0,
+   "plinth_m": 0.9,
+   "colors": {
+    "wall": "#6f9a63",
+    "side": "#6f9a63",
+    "trim": "#f0ece0",
+    "plinth": "#8f8b84",
+    "roof": "#5d5f60",
+    "gable": "#6f9a63",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.35,
+     "height_m": 2.0,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.05,
+      10.26
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.05,
+     6.16,
+     10.26
+    ],
+    "doors": [
+     {
+      "t_m": 6.16,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 4.0
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.3 m to Mostowa, depth 10.7 m, eave about 4.0 m, top 4.0 m, roof flat (parallel ridge). Seen and estimated: a single-storey green pavilion with white arched panels and an ice-cream shop behind wide steps. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475204",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475205",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 23",
+  "anchors": {
+   "front": [
+    22.9830738,
+    53.8460756
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.02,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#9a6a3c",
+    "side": "#9a6a3c",
+    "trim": "#e9e2cf",
+    "plinth": "#8f8b84",
+    "roof": "#7d4a3c",
+    "gable": "#9a6a3c",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.12,
+      6.35
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.12,
+     6.35,
+     10.58
+    ],
+    "doors": [
+     {
+      "t_m": 10.58,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 6.93
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.44,
+     "d_m": 5.44,
+     "top_m": 7.83,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.7 m to Mostowa, depth 10.9 m, eave about 3.0 m, top 6.9 m, roof gable (parallel ridge). Seen and estimated: a low timber house with plank walls and pale window frames, largely hidden behind maples. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475205",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475207",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 25",
+  "anchors": {
+   "front": [
+    22.9832074,
+    53.8461818
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e9dcc0",
+    "side": "#e9dcc0",
+    "trim": "#c9b48f",
+    "plinth": "#8f8b84",
+    "roof": "#8a3f33",
+    "gable": "#e9dcc0",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#e9dcc0"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.67,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.55,
+      7.75
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.55,
+     4.65,
+     7.75
+    ],
+    "doors": [
+     {
+      "t_m": 4.65,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 4.65,
+      "width_m": 3.2,
+      "level_m": 2.92,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 1.86,
+      "t1_m": 7.44,
+      "eave_m": 8.3,
+      "peak_m": 10.81,
+      "kind": "arched",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 8.8,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": true
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 12.58
+     }
+    ]
+   },
+   "ground_m": 2.82,
+   "chimneys": [
+    {
+     "t_m": 3.26,
+     "d_m": 12.61,
+     "top_m": 13.48,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.3 m to Mostowa, depth 25.2 m, eave about 8.3 m, top 12.6 m, roof gable (parallel ridge). Seen and estimated: a cream three-storey house with a restaurant below, a balcony across the first floor and a round-topped gable with a wide arched window. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475207",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245475773",
+  "recipe": "town_house",
+  "name": "Dom, ul. Mostowa 27",
+  "anchors": {
+   "front": [
+    22.9834858,
+    53.846408
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f3f1ec",
+    "side": "#f3f1ec",
+    "trim": "#f3f1ec",
+    "plinth": "#8f8b84",
+    "roof": "#a3352c",
+    "gable": "#f3f1ec",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#a3352c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.04,
+      6.11,
+      14.25,
+      18.32
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.04,
+     6.11,
+     10.18,
+     14.25,
+     18.32
+    ],
+    "doors": [
+     {
+      "t_m": 10.18,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 10.18,
+      "width_m": 3.2,
+      "level_m": 4.23,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 0.41,
+      "t1_m": 4.07,
+      "eave_m": 8.4,
+      "peak_m": 10.05,
+      "kind": "arched"
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 12.6
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 5.09,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#f3f1ec"
+     },
+     {
+      "t_m": 15.27,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#f3f1ec"
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 7.13,
+     "d_m": 8.6,
+     "top_m": 13.5,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 20.4 m to Mostowa, depth 17.2 m, eave about 8.4 m, top 12.6 m, roof gable (parallel ridge). Seen and estimated: a long white house with french balconies on the first floor, two gabled dormers and a round-topped end bay in a red tile roof, behind a white timber pergola. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Mostowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245475773",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244872038",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 29",
+  "anchors": {
+   "front": [
+    22.9780354,
+    53.844993
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.44,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f2f1ee",
+    "side": "#f2f1ee",
+    "trim": "#f2f1ee",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6d",
+    "gable": "#f2f1ee",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      10.68
+     ]
+    },
+    {
+     "sill_m": 4.79,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     3.56,
+     10.68
+    ],
+    "doors": [
+     {
+      "t_m": 3.56,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 3.56,
+      "width_m": 3.2,
+      "level_m": 3.74,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 12.1
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 7.12,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#f2f1ee"
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.98,
+     "d_m": 16.4,
+     "top_m": 13.0,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.2 m to Rynek Zygmunta Augusta, depth 32.8 m, eave about 7.4 m, top 12.1 m, roof gable (parallel ridge). Seen and estimated: a narrow white two-storey house with a shop, an iron balcony across the first floor and a wide roof dormer. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244872038",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244872037",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 30",
+  "anchors": {
+   "front": [
+    22.9781957,
+    53.8449292
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 10.16,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b9ada3",
+    "side": "#b9ada3",
+    "trim": "#8a5a4a",
+    "plinth": "#8f8b84",
+    "roof": "#5d5553",
+    "gable": "#b9ada3",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#a89a8f"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.37,
+      7.12
+     ]
+    },
+    {
+     "sill_m": 6.16,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.37,
+     7.12,
+     11.87
+    ],
+    "doors": [
+     {
+      "t_m": 11.87,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 11.87,
+      "width_m": 3.2,
+      "level_m": 5.11,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 10.16
+     }
+    ]
+   },
+   "ground_m": 5.01
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.2 m to Rynek Zygmunta Augusta, depth 22.1 m, eave about 10.2 m, top 10.2 m, roof flat (parallel ridge). Seen and estimated: a pebble-dashed two-storey house with a gateway on the left, a shop, a balcony over the door and a timber-railed roof terrace. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244872037",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244872034",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 31",
+  "anchors": {
+   "front": [
+    22.9783685,
+    53.8448604
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.46,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e9d9a8",
+    "side": "#e9d9a8",
+    "trim": "#b98a5a",
+    "plinth": "#8f8b84",
+    "roof": "#6d5a50",
+    "gable": "#e9d9a8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#d9c9a0"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      10.21
+     ]
+    },
+    {
+     "sill_m": 4.8,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     3.4,
+     10.21
+    ],
+    "doors": [
+     {
+      "t_m": 3.4,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 3.4,
+      "width_m": 3.2,
+      "level_m": 3.75,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 0.68,
+      "t1_m": 12.94,
+      "eave_m": 7.46,
+      "peak_m": 12.97,
+      "kind": "arched",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 7.96,
+       "count": 2,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.23
+     }
+    ]
+   },
+   "ground_m": 3.65,
+   "chimneys": [
+    {
+     "t_m": 4.77,
+     "d_m": 6.53,
+     "top_m": 12.13,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.6 m to Rynek Zygmunta Augusta, depth 13.1 m, eave about 7.5 m, top 11.2 m, roof gable (parallel ridge). Seen and estimated: a cream house with a shop, a long balcony on the first floor and a round-topped gable holding two small windows. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244872034",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244872036",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 32",
+  "anchors": {
+   "front": [
+    22.9786094,
+    53.8447646
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.85,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f1f0ec",
+    "side": "#f1f0ec",
+    "trim": "#f1f0ec",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6d",
+    "gable": "#f1f0ec",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.7,
+     "bays_t_m": [
+      1.1,
+      5.49
+     ]
+    },
+    {
+     "sill_m": 5.0,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.1,
+     3.29,
+     5.49
+    ],
+    "doors": [
+     {
+      "t_m": 3.29,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 3.29,
+      "width_m": 2.634262259151831,
+      "level_m": 3.95,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 7.85
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 6.6 m to Rynek Zygmunta Augusta, depth 20.9 m, eave about 7.8 m, top 7.8 m, roof flat (parallel ridge). Seen and estimated: a white two-storey house with shop windows and a long iron balcony across the first floor; which map outline it is on this side is an estimate. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244872036",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244872039",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 33",
+  "anchors": {
+   "front": [
+    22.9787356,
+    53.8447144
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e6ead2",
+    "side": "#e6ead2",
+    "trim": "#f4f4ee",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6d",
+    "gable": "#e6ead2",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": true
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.42,
+      12.1
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": true
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.42,
+     7.26,
+     12.1
+    ],
+    "doors": [
+     {
+      "t_m": 7.26,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 7.26,
+      "width_m": 3.2,
+      "level_m": 4.23,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 3.63,
+      "t1_m": 10.89,
+      "eave_m": 8.4,
+      "peak_m": 11.67,
+      "kind": "arched",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 8.9,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": true
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 11.66
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 5.08,
+     "d_m": 4.76,
+     "top_m": 12.56,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.5 m to Rynek Zygmunta Augusta, depth 9.5 m, eave about 8.4 m, top 11.7 m, roof gable (perpendicular ridge). Seen and estimated: a pale green and white ornate front with a shop, an iron balcony and a raised attic with a large arched window; which map outline it is on this side is an estimate. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244872039",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244831443",
+  "recipe": "town_house",
+  "name": "Sklep, Rynek Zygmunta Augusta 34",
+  "anchors": {
+   "front": [
+    22.9791913,
+    53.844533
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.56,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#9d9fa1",
+    "side": "#9d9fa1",
+    "trim": "#9d9fa1",
+    "plinth": "#8f8b84",
+    "roof": "#5a5c5f",
+    "gable": "#9d9fa1",
+    "glass": "#6f8088",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#8f9193"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 4.42,
+     "bays_t_m": [
+      8.72,
+      14.54,
+      20.36,
+      26.17
+     ]
+    },
+    {
+     "sill_m": 5.36,
+     "height_m": 1.75,
+     "width_m": 2.6,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.91,
+     8.72,
+     14.54,
+     20.36,
+     26.17
+    ],
+    "doors": [
+     {
+      "t_m": 2.91,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.56
+     }
+    ]
+   },
+   "ground_m": 4.21
+  },
+  "evidence": "Measured from the GUGiK surface model: front 29.1 m to Rynek Zygmunta Augusta, depth 22.1 m, eave about 8.6 m, top 8.6 m, roof flat (parallel ridge). Seen and estimated: a modern grey supermarket with a glazed upper floor, a long picture band over the ground floor and a roof railing. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244831443",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244830639",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 38",
+  "anchors": {
+   "front": [
+    22.979479,
+    53.8444185
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.72,
+   "plinth_m": 1.1,
+   "colors": {
+    "wall": "#f1efea",
+    "side": "#f1efea",
+    "trim": "#f1efea",
+    "plinth": "#a8553f",
+    "roof": "#6a6a6d",
+    "gable": "#f1efea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 2.05,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.24,
+      11.2
+     ]
+    },
+    {
+     "sill_m": 5.24,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.24,
+     6.72,
+     11.2
+    ],
+    "doors": [
+     {
+      "t_m": 6.72,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 5
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.38
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.71,
+     "d_m": 5.86,
+     "top_m": 10.28,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.4 m to Rynek Zygmunta Augusta, depth 11.7 m, eave about 7.7 m, top 9.4 m, roof gable (parallel ridge). Seen and estimated: a plain white two-storey house on a red brick plinth with a middle door on steps and red drainpipes. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244830639",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244830641",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 39",
+  "anchors": {
+   "front": [
+    22.9796552,
+    53.8443484
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.67,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f3f2ee",
+    "side": "#f3f2ee",
+    "trim": "#f3f2ee",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6d",
+    "gable": "#f3f2ee",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#2f2f31"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.48,
+      12.4
+     ]
+    },
+    {
+     "sill_m": 4.91,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.48,
+     7.44,
+     12.4
+    ],
+    "doors": [
+     {
+      "t_m": 7.44,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 7.44,
+      "width_m": 3.2,
+      "level_m": 3.86,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.75
+     }
+    ]
+   },
+   "ground_m": 3.76,
+   "chimneys": [
+    {
+     "t_m": 5.21,
+     "d_m": 5.8,
+     "top_m": 10.65,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.9 m to Rynek Zygmunta Augusta, depth 11.6 m, eave about 7.7 m, top 9.7 m, roof gable (parallel ridge). Seen and estimated: a white house with a black-framed clothes shop on dark steps and a balcony across the first floor. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244830641",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244830642",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 40",
+  "anchors": {
+   "front": [
+    22.9798315,
+    53.8442782
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.24,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e9dfc8",
+    "side": "#e9dfc8",
+    "trim": "#e9dfc8",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6d",
+    "gable": "#e9dfc8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#b98a6a"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      7.21,
+      12.02
+     ]
+    },
+    {
+     "sill_m": 4.69,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.4,
+     7.21,
+     12.02
+    ],
+    "doors": [
+     {
+      "t_m": 2.4,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.55
+     }
+    ]
+   },
+   "ground_m": 3.54,
+   "chimneys": [
+    {
+     "t_m": 5.05,
+     "d_m": 9.4,
+     "top_m": 11.45,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.4 m to Rynek Zygmunta Augusta, depth 18.8 m, eave about 7.2 m, top 10.5 m, roof gable (parallel ridge). Seen and estimated: a cream house over a brick-toned ground floor with a gateway and shop windows, mostly hidden by a lime tree. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244830642",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244872035",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 41",
+  "anchors": {
+   "front": [
+    22.9799704,
+    53.844221
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e9dfc8",
+    "side": "#e9dfc8",
+    "trim": "#e9dfc8",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a6d",
+    "gable": "#e9dfc8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#b5684f"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      3.78,
+      6.3
+     ]
+    },
+    {
+     "sill_m": 4.72,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.26,
+     3.78,
+     6.3
+    ],
+    "doors": [
+     {
+      "t_m": 1.26,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.76
+     }
+    ]
+   },
+   "ground_m": 3.57,
+   "chimneys": [
+    {
+     "t_m": 2.65,
+     "d_m": 6.44,
+     "top_m": 10.66,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 7.6 m to Rynek Zygmunta Augusta, depth 12.9 m, eave about 7.3 m, top 9.8 m, roof gable (parallel ridge). Seen and estimated: a cream house over a brick ground floor with a restaurant and shop windows, mostly hidden by a lime tree. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244872035",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244830638",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 41A",
+  "anchors": {
+   "front": [
+    22.9800625,
+    53.8441824
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.58,
+   "plinth_m": 1.2,
+   "colors": {
+    "wall": "#ece6d6",
+    "side": "#ece6d6",
+    "trim": "#ece6d6",
+    "plinth": "#a8553f",
+    "roof": "#6a6a6d",
+    "gable": "#ece6d6",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 2.15,
+     "height_m": 1.72,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.26,
+      6.28
+     ]
+    },
+    {
+     "sill_m": 5.22,
+     "height_m": 1.72,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.26,
+     3.77,
+     6.28
+    ],
+    "doors": [
+     {
+      "t_m": 3.77,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 6
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.92
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.64,
+     "d_m": 6.48,
+     "top_m": 10.82,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 7.5 m to Rynek Zygmunta Augusta, depth 13.0 m, eave about 7.6 m, top 9.9 m, roof gable (parallel ridge). Seen and estimated: a pale house on a brick plinth with a middle door on a wide stair, mostly hidden by a lime tree. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244830638",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ }
+]

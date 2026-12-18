@@ -648,6 +648,7 @@ def build_vectors(context):
                             **_placement(tags),
                             roadId=f"osm-way-{osm_id}",
                             roadWidth=props["width"],
+                            roadSurface=props["surface"],
                             roadBearing=round(math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) % 360, 2),
                         )
             append(

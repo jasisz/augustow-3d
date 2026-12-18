@@ -2,7 +2,7 @@
 import unittest
 
 import numpy as np
-from shapely.geometry import box
+from shapely.geometry import LineString, box
 
 from harness import base_layer as bl
 
@@ -70,6 +70,19 @@ class LineClassTests(unittest.TestCase):
 
 
 class EncodingTests(unittest.TestCase):
+    def test_surface_index_follows_surviving_roads_only(self):
+        long = LineString([(0, 0), (12, 0)])
+        short = LineString([(0, 0), (0.2, 0)])
+        lines = {
+            ("road", "local"): [(long, None), (short, "dirt"), (long, "sett"), (long, "asphalt")],
+            ("road", "path"): [(long, None)],
+            ("rail", "rail"): [(long, None)],
+        }
+        roads, surfaces = bl.pack_lines(lines, "road", 0, 0)
+        self.assertEqual(roads, {"local": [[0, 0, 12, 0]] * 3, "path": [[0, 0, 12, 0]]})
+        self.assertEqual(surfaces, {"local": [None, "sett", "asphalt"]})
+        self.assertEqual(bl.pack_lines(lines, "rail", 0, 0), ({"rail": [[0, 0, 12, 0]]}, {}))
+
     def test_round_trip_with_offset(self):
         coords = [(1000.2, 2000.4), (1010.6, 2000.4), (1010.6, 2020.0)]
         flat = bl.encode_line(coords, 1000, 2000)
