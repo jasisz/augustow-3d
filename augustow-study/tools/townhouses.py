@@ -1,7 +1,12 @@
 """Write the town_house entries of architecture.json (run from the study folder). Each value is either measured from
 GUGiK NMPT - NMT (eave, ridge, plan) or read off the named Commons photograph (openings, colours, ornaments)."""
 import json
+import os
+import sys
 from urllib.parse import quote
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from market import rail, stairs  # noqa: E402
 
 GUGIK = {"name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
          "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
@@ -25,6 +30,21 @@ def entry(way, name, anchor, params, measured, seen, photos):
 
 WITIA = "CC BY-SA 3.0 pl"
 E = []
+def wrought_balcony(t0, t1, level, deep=1.0, color="#3b3230", slab="#8a7466"):
+    """A balcony of wrought iron: a dense lattice with rings between two bands, on three curved brackets."""
+    out = [dict(rect_m=[t0, t1, -deep, 0], from_m=level - .14, to_m=level, color=slab, top=slab)]
+    for y in (.06, .2, .8, .95):
+        out += [dict(rect_m=[t0, t1, -deep, -deep + .035], from_m=level + y, to_m=level + y + .035, color=color, top=color), *(dict(rect_m=[t, t + .035, -deep, 0], from_m=level + y, to_m=level + y + .035, color=color, top=color) for t in (t0, t1 - .035))]
+    n = round((t1 - t0) / .16)
+    out += [dict(rect_m=[t0 + k * (t1 - t0) / n - .011, t0 + k * (t1 - t0) / n + .011, -deep, -deep + .022], from_m=level, to_m=level + .97, color=color, top=color) for k in range(n + 1)]
+    out += [dict(rect_m=[t - .011, t + .011, -deep * (k + .5) / 6, -deep * (k + .5) / 6 + .022], from_m=level, to_m=level + .97, color=color, top=color) for t in (t0 + .02, t1 - .02) for k in range(6)]
+    m = round((t1 - t0) / .4)
+    out += [dict(rect_m=[t - h, t + h, -deep - .01, -deep + .03], from_m=level + .5 - w, to_m=level + .5 + w, color=color, top=color) for k in range(m) for t in [t0 + (k + .5) * (t1 - t0) / m] for h, w in ((.13, .05), (.05, .13))]
+    for t in (t0 + .3, (t0 + t1) / 2, t1 - .3):
+        out += [dict(rect_m=[t - .05, t + .05, -deep * (1 - .22 * k), 0], from_m=level - .24 - .1 * k, to_m=level - .13 - .1 * k, color=color, top=color) for k in range(5)]
+    return out
+
+
 E.append(entry(244873563, "Kamienica, Rynek Zygmunta Augusta 28", [22.9776989, 53.8449251], dict(
     eave_m=5.1, plinth_m=1.2,
     colors=dict(wall="#e2d5ae", trim="#efe7cb", plinth="#6f6f6b", roof="#8a4438", gable="#cfc3a2", glass="#3f4a4c",
@@ -43,21 +63,25 @@ E.append(entry(244873563, "Kamienica, Rynek Zygmunta Augusta 28", [22.9776989, 5
     [photo("28 Rynek Zygmunta Augusta in Augustow 01.JPG", "Witia", WITIA, "2014-08-19")]))
 
 E.append(entry(244869344, "Kamienica (poczta), Rynek Zygmunta Augusta 3", [22.9798316, 53.8439245], dict(
-    eave_m=9.4, plinth_m=0.7, ground_m=4.0, blank=["left", "right"],
+    eave_m=9.4, plinth_m=0.7, ground_m=4.0, blank=["left", "right"], walls="brick", ground_walls=None,
     colors=dict(wall="#c7a56c", ground="#d8b668", trim="#f4f0e6", surround="#9c6b5d", plinth="#7d766b", roof="#463a35",
                 glass="#4b5960", door="#d9d6cf", chimney="#b38d5e", stone="#6b6763"),
     cornice=dict(height_m=0.45, dentils=True), string_courses_m=[4.1, 8.0],
     storeys=[dict(sill_m=1.3, height_m=2.2, width_m=1.1, bays_t_m=[1.9, 4.9, 6.4, 11.2, 12.7, 15.7]),
              dict(sill_m=5.3, height_m=2.1, width_m=1.2, surround=True, pediment=True, apron=True,
                   bays_t_m=[1.9, 4.6, 6.6, 8.8, 11.0, 13.0, 15.7])],
-    front=dict(doors=[dict(t_m=8.8, width_m=1.5, height_m=2.8, steps=4)],
+    front=dict(doors=[dict(t_m=8.8, width_m=1.5, height_m=2.8, steps=0)], balconies=[],
                parapets=[dict(t0_m=0.2, t1_m=3.5, height_m=0.85, color="#b98f62"), dict(t0_m=14.1, t1_m=17.4, height_m=0.85, color="#b98f62")]),
+    blocks=[*wrought_balcony(7.2, 10.4, 5.0, 1.05), *stairs(6.9, 9.0, .68, 4, "#8d8a84", d=-1.5), dict(rect_m=[6.9, 17.4, -1.5, 0], from_m=-.3, to_m=.68, color="#a5a29c", top="#b3b0aa"),
+            *rail(9.1, 17.4, -1.48, .68, 1.0, "#77797a", 1.2), dict(rect_m=[9.1, 17.4, -1.49, -1.46], from_m=1.15, to_m=1.19, color="#77797a", top="#77797a"), dict(rect_m=[3.1, 3.6, -.55, -.1], from_m=-.1, to_m=1.45, color="#c03a2e", top="#a83227"),
+            *(dict(rect_m=[t - .2, t + .2, .1, .5], from_m=10.2, to_m=11.0, color="#b3734f", top="#b3734f", shape="column") for t in (.4, 3.3, 14.3, 17.2)), *(dict(rect_m=[t - .24, t + .24, .06, .54], from_m=10.9, to_m=11.4, color="#c08a5f", top="#c08a5f", shape="sphere") for t in (.4, 3.3, 14.3, 17.2)),
+            *(dict(rect_m=[t - .8, t + .8, -.05, 0], from_m=7.95 + .1 * k, to_m=8.02 + .1 * k, color="#9c6b5d", top="#9c6b5d") for t in (1.9, 4.6, 6.6, 8.8, 11.0, 13.0, 15.7) for k in (1, 3))],
     annexes=[dict(rect_m=[-1, 19, 14.4, 20], height_m=4.1, color="#cdbf9f", top="#6a6a68")],
     roof=dict(overhang_m=0.3, parts=[dict(rect_m=[0, 17.6, 0, 14.3], kind="gable", ridge_m=12.7)],
               dormers=[dict(t_m=t, width_m=1.5, height_m=1.5, up=0.1, color="#4a3a30") for t in (1.9, 5.4, 8.8, 12.2, 15.7)]),
     chimneys=[dict(t_m=6.3, d_m=8.2, top_m=13.9, size_m=[2.2, 0.9]), dict(t_m=11.3, d_m=8.2, top_m=13.9, size_m=[2.2, 0.9])]),
     "17.6 m front, main block 14.2 m deep with a 4 m rear annex, front eave about 9.4 m, ridge 12.7 m (dormer tops 13.3 m).",
-    "yellow brick upper floor with terracotta window surrounds and pediments, a plastered ground floor, five dormers, two brick parapets with urns, two wide chimneys; bay positions.",
+    "yellow brick upper floor with terracotta window surrounds and pediments, a plastered ground floor, a balcony with a dark iron railing over the entrance, five dormers, two brick parapets with urns, two wide chimneys; bay positions.",
     [photo("4, Rynek Zygmunta Augusta in Augustow.jpg", "Witia", WITIA, "2011-04-28"),
      photo("Augustów rynek kamienica 18.07.2009 p.jpg", "Przykuta", "CC BY-SA 4.0", "2009-07-18")]))
 
@@ -77,9 +101,9 @@ E.append(entry(244869343, "Kamienica, Rynek Zygmunta Augusta 4", [22.9797169, 53
     [photo("Augustów rynek kamienica 18.07.2009 p.jpg", "Przykuta", "CC BY-SA 4.0", "2009-07-18")]))
 
 E.append(entry(244870156, "Kamienica, Rynek Zygmunta Augusta 8", [22.9792695, 53.8435119], dict(
-    eave_m=8.9, plinth_m=0.7, blank=["right"],
+    eave_m=8.9, plinth_m=0.7, blank=["right"], facades=dict(left=dict(bays_m=[], color="#a39b8d")),      # the bare, weathered party wall towards no. 7
     colors=dict(wall="#ebe7de", trim="#f8f5ef", plinth="#9a9489", roof="#84877f", glass="#4a3a36", door="#4a2622", rail="#2c2c2c",
-                stone="#8d8a84", side="#a59c8c", frame="#6b3a32"),
+                stone="#8d8a84", side="#a39b8d", gable="#a39b8d", frame="#6b3a32"),
     cornice=dict(height_m=0.45, dentils=True), string_courses_m=[4.3],
     storeys=[dict(sill_m=1.4, height_m=2.2, width_m=1.2, bays_t_m=[4.6, 8.8, 11.7]),
              dict(sill_m=5.1, height_m=2.3, width_m=1.2, lintel=True, bays_t_m=[1.7, 4.6, 6.7, 8.8, 11.7])],
@@ -89,7 +113,7 @@ E.append(entry(244870156, "Kamienica, Rynek Zygmunta Augusta 8", [22.9792695, 53
                             window=dict(width_m=0.8, height_m=1.25, sill_m=8.55, arched=True)),
                        dict(t0_m=10.2, t1_m=13.2, eave_m=9.4, peak_m=10.9, projection_m=0.25, quoins=True,
                             window=dict(width_m=0.8, height_m=1.25, sill_m=8.55, arched=True))]),
-    roof=dict(overhang_m=0.3, parts=[dict(rect_m=[0, 13.4, 0, 14.0], kind="gable", ridge_m=11.6)]),
+    roof=dict(overhang_m=0.3, parts=[dict(rect_m=[0, 13.4, 0, 14.0], kind="gable", ridge_m=11.6, gable_windows=dict(count=2, width_m=.6, height_m=.95, sill_m=9.1, spacing_m=1.9))]),
     chimneys=[dict(t_m=5.0, d_m=7.4, top_m=12.4), dict(t_m=9.5, d_m=7.4, top_m=12.4)]),
     "13.4 m front, 14 m deep, front eave about 8.9 m, ridge 11.6 m.",
     "white plaster, two end risalits with pediments and round-headed attic windows, a dentil cornice, the middle balcony, the pharmacy door with steps in the left risalit; bay positions.",
@@ -436,12 +460,13 @@ E.append(entry(1085184707, "Dom Pamięci Obławy Augustowskiej – nowy pawilon"
 
 E.append(entry(244869341, "Kamienica, Rynek Zygmunta Augusta 2", [22.9799520, 53.8440127], dict(
     eave_m=7.9, plinth_m=0.5, blank=["left", "right"],
-    colors=dict(wall="#eadfe0", trim="#f6f1ee", plinth="#a84a3c", roof="#7c3f3a", gable="#e3d8d6", glass="#3c4447", door="#f1efe9",
+    colors=dict(wall="#d9d9e2", trim="#f4f3f2", plinth="#a84a3c", roof="#7c3f3a", gable="#e3d8d6", glass="#3c4447", door="#f1efe9",
                 frame="#5b3526", rail="#5a2c26", stone="#a84a3c"),
     cornice=dict(height_m=0.35), string_courses_m=[4.0],
     storeys=[dict(sill_m=0.9, height_m=2.2, width_m=1.5, bays_t_m=[1.5, 6.2]), dict(sill_m=4.9, height_m=1.8, width_m=1.2)],
-    front=dict(bays_t_m=[1.5, 3.9, 6.2], doors=[dict(t_m=3.9, width_m=1.5, height_m=2.5, steps=1)],
-               balconies=[dict(t_m=3.9, width_m=2.9, level_m=4.2, depth_m=0.9)]),
+    front=dict(bays_t_m=[1.5, 3.9, 6.2], doors=[dict(t_m=3.9, width_m=1.5, height_m=2.6, steps=0)]),
+    blocks=[*wrought_balcony(2.4, 5.4, 4.45, 1.0, color="#5a2f28"), *stairs(2.9, 5.6, .6, 4, "#a84a3c", d=-1.0), dict(rect_m=[1.3, 5.6, -1.0, 0], from_m=-.3, to_m=.6, color="#a84a3c", top="#b55a4a"), dict(rect_m=[.2, 1.3, -1.6, 0], from_m=-.3, to_m=.45, color="#d9cfc4", top="#a84a3c"),
+            dict(rect_m=[3.4, 4.4, -.04, 0], from_m=4.6, to_m=6.9, color="#f6f1ee", top="#f6f1ee"), dict(rect_m=[3.5, 4.3, -.07, 0], from_m=4.65, to_m=6.1, color="#4b8f8a", top="#4b8f8a"), dict(rect_m=[3.5, 4.3, -.07, 0], from_m=6.2, to_m=6.8, color="#59676b", top="#59676b")],
     roof=dict(overhang_m=0.3, parts=[dict(kind="gable", ridge_m=10.7)],
               dormers=[dict(t_m=3.9, width_m=1.1, height_m=0.6, up=0.3, color="#7c3f3a")])),
     "7.7 m front, 14.6 m deep, eave about 7.9 m, ridge 10.7 m parallel to the square.",
@@ -1159,7 +1184,7 @@ def _atol_gatehouse():
                                                rect_m=[0, 4.47, 0.31, 6.88])]), blocks=blocks)
 
 
-E.append(entry(244913031, "Gatehouse by Atol, Rynek Zygmunta Augusta", [22.9796674, 53.8443435], _atol_gatehouse(),
+E.append(entry(244913031, "Budynek bramny przy Atolu, Rynek Zygmunta Augusta", [22.9796674, 53.8443435], _atol_gatehouse(),
     "A separate 4.5 x 7.2 m footprint. The roof falls on either side of a NE-SW ridge at about 5.6 m. "
     "The SW end reaches about 5.9 m and the lower slopes are around 4.1-4.5 m.",
     "The SW gable faces Atol across the paving. Pale infill with brick steps and red tile, about 3.8 m to the "
@@ -4195,11 +4220,94 @@ def _parsonage():
                       license="Reference only", date="2026-12-18", status="Observed")])
 
 
-E += [_sienkiewicza7(), _parsonage()]
+def _wojska13():
+    """A guest house over shops: a wide low gable between two dormers, two long balconies, a dark rusticated ground floor."""
+    W, D, B = 13.7, 12.65, 16.75
+    wall, dark, sheet, iron, rim = "#8f8c86", "#4b4a4a", "#34393d", "#b9bcbe", "#5d5c5a"
+    glass = dict(color="#5c676c")
+    st = [dict(side="front", at_m=t, sill_m=4.35, height_m=1.6, width_m=1.35, surround=True) for t in (1.95, 11.75)]
+    st += [dict(side="front", at_m=t, sill_m=7.75, height_m=1.25, width_m=1.15) for t in (2.0, 11.7)]
+    st += [dict(side="front", at_m=t, kind="door", sill_m=3.65, height_m=2.4, width_m=2.2, color="#4e5960") for t in (5.35, 8.35)]
+    st += [dict(side="front", at_m=t, kind="door", sill_m=6.95, height_m=2.05, width_m=1.8, color="#4e5960") for t in (5.5, 8.2)]
+    st += [dict(side="front", at_m=t, sill_m=.45, height_m=2.0, width_m=w) for t, w in ((3.9, 1.7), (6.1, 1.7), (8.7, 2.2))]
+    st += [dict(side="front", at_m=t, kind="door", sill_m=.1, height_m=2.35, width_m=1.3, steps=1, color="#3d464b") for t in (1.9, 11.6)]
+    st += [dict(side="back", at_m=t, sill_m=y, height_m=1.4, width_m=1.3) for t in (2, 5.6, 8.1, 11.7) for y in (1.1, 4.3, 7.4)]
+    st += [dict(side="right", at_m=6.3, sill_m=8.3, height_m=.9, width_m=.8)]
+    blocks = []
+    for t0, t1, y in ((3.1, 10.6, 3.5), (4.2, 9.5, 6.8)):         # the balconies: a slab, two rails and thin uprights
+        blocks.append(dict(rect_m=[t0, t1, -1.15, 0], from_m=y - .18, to_m=y, color=dark, top="#8b8a87"))
+        for h in (.12, 1.0):
+            blocks += [dict(rect_m=r, from_m=y + h, to_m=y + h + .05, color=iron, top=iron) for r in ([t0, t1, -1.14, -1.09], [t0, t0 + .05, -1.14, 0], [t1 - .05, t1, -1.14, 0])]
+        n = round((t1 - t0) / .26)
+        blocks += [dict(rect_m=[x, x + .03, -1.13, -1.1], from_m=y, to_m=y + 1.02, color=iron, top=iron) for k in range(n + 1) for x in [t0 + (t1 - t0 - .03) * k / n]]
+    blocks += [dict(rect_m=[.2, 3.6, -.12, 0], from_m=2.75, to_m=3.2, color="#3f9a3c", top="#3f9a3c"),
+               dict(rect_m=[10.5, 13.5, -.12, 0], from_m=2.7, to_m=3.45, color="#26272a", top="#26272a")]
+    side = [dict(rect_m=[t0, t1, d0, d1], height_m=9.1, plinth_m=0) for t0, t1 in ((.75, 3.25), (10.45, 12.95)) for d0, d1 in ((.25, 3.6), (9, 12.6))]
+    roofs = [dict(rect_m=[0, W, 0, D], kind="gable", ridge="parallel", eave_m=7.3, ridge_m=10.9, overhang_m=.35, gable=wall),
+             dict(rect_m=[3.7, 10, 0, B], kind="gable", ridge="perpendicular", eave_m=9.35, ridge_m=10.95, overhang_m=.45, verge_m=.6, gable=wall)]
+    roofs += [dict(rect_m=[t0, t1, d0, d1], kind="gable", ridge="perpendicular", eave_m=9.1, ridge_m=10.0, overhang_m=.3, verge_m=[.3, .3], gable=wall)
+              for t0, t1 in ((.75, 3.25), (10.45, 12.95)) for d0, d1 in ((.25, 5.4), (7.3, 12.6))]
+    return dict(target="building-osm-way-245869187", recipe="estate_block", name="Dom z noclegami i sklepami, ul. Wojska Polskiego 13",
+                anchors={"front": [22.9776107, 53.8421624]}, params=dict(
+        front_at="front", base_m=3.2,
+        colors=dict(wall=wall, roof=sheet, trim=rim, frame="#2f3236", glass="#5f6d75", plinth="#3a3a3b", base=dark, sheet=sheet, accent=iron, door="#3d464b"),
+        bodies=[dict(rect_m=[0, W, 0, D], height_m=7.3, plinth_m=.4), dict(rect_m=[3.7, 10, 0, B], height_m=9.35, plinth_m=.4), *side],
+        roofs=roofs, blocks=blocks, stacks=st,
+        paint=[dict(side="front", from_m=.02, to_m=W - .02, low_m=y, high_m=y + .04, color="#2f2f30", offset_m=.04) for y in (.75, 1.35, 1.95, 2.55)]),
+        evidence="Street front from Street View of September 2017 and 2024 (looked at, not copied): three gables, two balconies, the dark ground floor with shops. "
+                 "Plan from OpenStreetMap, heights from the GUGiK surface model (ridge about 11 m). The back, the rear dormers and the storey heights are estimated.",
+        sources=[dict(name="Google Street View 2017, 2024; GUGiK NMPT (visual reference)", url="https://www.geoportal.gov.pl/",
+                      license="Reference only", date="2026-12-18", status="Observed")])
 
+
+def _rynek7():
+    """A long low shop house with its ridge along the square, large shop windows and a tiled terrace with two stairs; a wing in the yard."""
+    W, D, B = 13.8, 11.6, 26.0
+    wall, tile, roof, grey = "#d0a189", "#a05c40", "#77604f", "#9b9186"
+    st = [dict(side="front", at_m=1.35, kind="door", sill_m=.95, height_m=3.0, width_m=1.5, color="#7fa3b5"),
+          dict(side="front", at_m=5.2, kind="door", sill_m=.95, height_m=2.7, width_m=1.5, color="#3b4146"),
+          dict(side="front", at_m=8.1, kind="door", sill_m=.95, height_m=2.7, width_m=1.5, color="#3b4146"),
+          *(dict(side="front", at_m=t, sill_m=1.45, height_m=2.2, width_m=w) for t, w in ((10.3, 1.9), (12.5, 1.6)))]
+    st += [dict(side="left", at_m=d, sill_m=1.5, height_m=1.5, width_m=1.2) for d in (15, 18.5, 22)]
+    st += [dict(side="right", at_m=d, sill_m=1.5, height_m=1.5, width_m=1.2, from_m=20) for d in (15, 18.5, 22)]
+    st += [dict(side="back", at_m=t, sill_m=1.4, height_m=1.5, width_m=1.2) for t in (9, 11.8)]
+    blocks = [dict(rect_m=[3.9, 13.6, -2.1, 0], from_m=-.4, to_m=.9, color=tile, top="#8c5a45")]
+    blocks += [dict(rect_m=[3.9 - .32 * (k + 1), 3.9 - .32 * k, -2.1, 0], from_m=-.4, to_m=.9 - .18 * (k + 1), color=tile, top="#8c5a45") for k in range(4)]
+    blocks += [dict(rect_m=[4.4, 6.4, -2.1 - .32 * (k + 1), -2.1 - .32 * k], from_m=-.4, to_m=.9 - .18 * (k + 1), color=tile, top="#8c5a45") for k in range(4)]
+    iron = "#57595b"
+    blocks += [dict(rect_m=[6.6, 13.6, -2.08, -2.03], from_m=y, to_m=y + .05, color=iron, top=iron) for y in (1.35, 1.8)]
+    blocks += [dict(rect_m=[t, t + .05, -2.08, -2.03], from_m=.9, to_m=1.85, color=iron, top=iron) for t in (6.6, 8.35, 10.1, 11.85, 13.55)]
+    blocks += [dict(rect_m=[2.45, 4.1, -.05, 0], from_m=1.3, to_m=3.9, color="#4f8fae", top="#4f8fae")]
+    return dict(target="building-osm-way-244869487", recipe="estate_block", name="Kamienica sklepowa, Rynek Zygmunta Augusta 7",
+                anchors={"front": [22.9794372, 53.8436353]}, params=dict(
+        front_at="front", base_m=.1, outline_m=[[0, W, 0, D], [0, 6.8, D, B]],
+        colors=dict(wall=wall, roof=roof, trim="#8f7263", frame="#e9e6df", glass="#56626a", plinth=tile, base=wall, sheet="#5d5048", accent=iron, door="#3b4146"),
+        bodies=[dict(rect_m=[0, W, 0, D], height_m=4.75, plinth_m=.9), dict(rect_m=[0, 6.8, D, B], height_m=4.3, color=grey, plinth_m=.5)],
+        roofs=[dict(rect_m=[0, W, 0, D], kind="gable", ridge="parallel", eave_m=4.75, ridge_m=8.9, overhang_m=.45, gable=grey),
+               dict(rect_m=[0, 6.8, 8, B], kind="gable", ridge="perpendicular", eave_m=4.3, ridge_m=7.2, overhang_m=.35, gable=grey)],
+        blocks=blocks, stacks=st),
+        evidence="Front from public panoramas of June 2016 and Street View of September 2024 (looked at, not copied): peach plaster, brown sheet roof, a terracotta "
+                 "terrace with stairs, shop windows, a grey bare gable. Ridge direction and heights from the GUGiK surface model (eaves about 4.8 m, ridge 8.9 m). "
+                 "Opening sizes, the painted panel (one plain field) and the yard side are estimated.",
+        sources=[dict(name="Google Maps panoramas 2016, 2024; GUGiK NMPT (visual reference)", url="https://www.geoportal.gov.pl/",
+                      license="Reference only", date="2026-12-18", status="Observed")])
+
+
+E += [_sienkiewicza7(), _parsonage(), _wojska13(), _rynek7()]
+
+
+# Streets walked house by house in Street View; each file holds its fronts and the date range of every house.
+import importlib.util
+import sys
+for _street in ("market", "maja", "mostowa", "wojska"):
+    _spec = importlib.util.spec_from_file_location(_street, f"tools/{_street}.py")
+    _module = sys.modules[_street] = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_module)
+    _new = _module.entries(globals())
+    E = [e for e in E if e["target"] not in {n["target"] for n in _new}] + _new
+    open(f"heritage/dates-{_street}.json", "w").write(json.dumps(_module.dates(), ensure_ascii=False, indent=1) + "\n")
 
 # Entries written street by street in tools/today.py.
-import importlib.util
 _spec = importlib.util.spec_from_file_location("today", "tools/today.py")
 _today = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_today)
@@ -4211,6 +4319,20 @@ import os
 if os.path.exists("heritage/street_auto.json"):
     have = {e["target"] for e in E}
     E += [e for e in json.load(open("heritage/street_auto.json")) if e["target"] not in have]
+
+# Roofs whose ridge the height model shows running the other way (tools/roof_check.py).
+for _way, _parts, _ridge in (("244872038", (1,), "parallel"), ("241440043", (0, 2), "parallel"), ("244870154", (0,), "parallel"), ("245869499", (0,), "parallel"),
+                             ("245868093", (0,), "parallel"), ("244877279", (0,), "parallel"), ("244877280", (0,), "parallel"), ("245272661", (0,), "perpendicular")):
+    for _e in E:
+        if _e["target"].endswith("-" + _way):
+            for _k in _parts:
+                _e["params"]["roof"]["parts"][_k]["ridge"] = _ridge
+for _e in E:                                       # Wojska Polskiego 15: the tall bay in the middle, doors at both ends, seen in Street View 2017 and 2024
+    if _e["target"].endswith("-245869186"):
+        _e["params"]["front"] = dict(bays_t_m=[2.9, 4.6, 8.2, 10.0], doors=[dict(t_m=1.3, width_m=1.0, height_m=2.3, steps=3), dict(t_m=11.7, width_m=1.05, height_m=2.3, steps=3)],
+                                     gables=[dict(t0_m=4.0, t1_m=9.1, eave_m=6.3, peak_m=8.15, kind="gable", window=dict(width_m=1.5, height_m=1.15, sill_m=5.15))])
+        for _s in _e["params"]["storeys"]:
+            _s["bays_t_m"] = [2.9, 4.6, 8.2, 10.0]
 
 # Brick churches read off the photographs: the coursing is drawn over their wall colour.
 for _e in E:

@@ -1,10 +1,12 @@
+import {tr} from '../locale.js';
+
 // Teach one gesture at a time. Only the visible instruction can advance the lesson.
 const STORAGE = 'entry-hint-seen';
 
 function steps(touch) {
   return touch
-    ? {move:'Drag to look around', zoom:'Pinch to zoom', select:'Tap an object'}
-    : {move:'Drag to look around', zoom:'Scroll to zoom', select:'Click an object'};
+    ? {move:tr('Drag to look around'), zoom:tr('Pinch to zoom'), select:tr('Tap an object')}
+    : {move:tr('Drag to look around'), zoom:tr('Scroll to zoom'), select:tr('Click an object')};
 }
 
 export function hintText({touch, kind = 'move'}) {

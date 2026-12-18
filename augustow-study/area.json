@@ -1,6 +1,9 @@
 {
  "id": "augustow-rynek",
  "title": "Augustów · śródmieście, port, Zarzecze, Lipowiec i Borki",
+ "language": "pl",
+ "page_title": "Augustów w 3D",
+ "search_file": "search.json",
  "bbox": [
   22.91,
   53.817,

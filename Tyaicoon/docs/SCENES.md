@@ -26,7 +26,7 @@ The bounding box uses west, south, east, north. GeoJSON positions use longitude,
 - `geography.features` includes roads, paths, crossings, platforms, bridges, piers and water. Select by `properties.kind`.
 - Optional `hydrography.features` stores surfaces, channels, routes and service piers in WGS84. A district or tiled scene can be inspected with `./city water`. See the [water guide](WATER.md) for evidence, geometry and seasonal behaviour.
 - `vegetation` and `land_cover` separate individual trees from surface polygons.
-- `terrain` stores a row-major elevation grid. `experience` records a suggested starting view and limits. `clock` is optional.
+- `terrain` stores a row-major elevation grid. `experience` records a suggested starting view and limits. `clock` is optional. `language` (optional, for example `pl`) is the language of the interface. `page_title` (optional) names the browser tab and shared links. `search` (optional) points to the search index, described below.
 
 Read the status together with the method and source. **Observed** means a source recorded the attribute. **Derived** means it was calculated from evidence. **Estimated** marks an inference or uncertain measurement. **Synthetic** marks an invented input or fallback. A synthetic example uses OSM-style identifiers to exercise the parser. Its IDs do not refer to real mapped objects.
 
@@ -84,3 +84,21 @@ The viewer checks the ground just inland of each bridge end and eases the approa
 A surface can supply `properties.level.profile` as ordered WGS 84 [longitude, latitude, absolute elevation in metres] points in the terrain datum. The nearest centreline segment sets the cross-section, with linear interpolation along it. Use a single reach per polygon and keep successive bends separated. Check both ends against adjacent water and sample the actual deck edges above the rendered mesh. Existing planes and terrain-relative surfaces still work.
 
 To retain a reviewed short road across a district clip, list its OSM way ID as a string in `atlas_join.whole_road_ways` and the exported feature in `atlas_join.replace_geography` on the owner. The way must intersect the district. Verify revision, access, endpoints and adjacent road ownership before applying this to a seam. Bridge spans have a separate `whole_bridge_ways` list.
+
+## Make a place searchable
+
+Add `"search_file": "search.json"` to an area file. The build then writes `search-<hash>.json` beside the scene, and the viewer loads it when a visitor first opens the search. House numbers come from the OpenStreetMap extract and are listed only where the scene has the building. Streets, waters, piers and building names come from the scene. A modelled building is shown from its `front` anchor, any other from its own street. A street sign such as `Rope Walk (now New Street)` makes the addresses of New Street answer to both names.
+
+`search.json` holds what only the city knows. All fields except `version` are optional.
+
+| Field | Meaning |
+|---|---|
+| `version` | `1` |
+| `kinds` | `[kind, pattern]` pairs. A building is listed only when its name matches one, so shops and firms stay out. See `KINDS` in [search_index.py](../harness/search_index.py) |
+| `skip` | Patterns of names to leave out |
+| `rename` | Better names for the result list |
+| `aliases` | Extra words that find a name |
+| `words` | Short forms: `{"st": "saint"}` |
+| `optional` | Words a visitor may add or leave out |
+| `featured` | Beginnings of the names offered before anything is typed, in order |
+| `places` | `name`, `kind` and either `building` (left out when the scene lacks it) or `lon` and `lat`. Optional: `distance_m`, `heading_deg`, `aliases` and `only` (a list of area IDs) |

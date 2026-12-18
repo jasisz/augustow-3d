@@ -118,10 +118,11 @@ def assign_fabric(context, buildings, architecture):
         if feature["id"] in reviewed:
             continue
         props = feature["properties"]
-        footprint = shape(feature["geometry"])
-        point = footprint.representative_point()
         district = areas["default"]
-        for zone in areas.get("zones", []):
+        zones = areas.get("zones", [])
+        if zones:
+            point = shape(feature["geometry"]).representative_point()
+        for zone in zones:
             w, s, e, n = zone["bbox"]
             if w <= point.x <= e and s <= point.y <= n:
                 district = zone["context"]

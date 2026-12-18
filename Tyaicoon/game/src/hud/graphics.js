@@ -1,4 +1,5 @@
 import {canApplyGraphics, graphicsUrl, presets, suggestedPreset} from '../graphics.js';
+import {tr} from '../locale.js';
 import './graphics.css';
 
 export function installGraphics(hud, settings, motion, currentUrl) {
@@ -6,7 +7,7 @@ export function installGraphics(hud, settings, motion, currentUrl) {
   button.type = 'button';
   button.id = 'graphics-button';
   button.className = 'hud-icon hud-graphics';
-  button.title = 'Graphics settings';
+  button.title = tr('Graphics settings');
   button.setAttribute('aria-label', button.title);
   button.setAttribute('aria-haspopup', 'dialog');
   button.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -19,11 +20,11 @@ export function installGraphics(hud, settings, motion, currentUrl) {
   dialog.className = 'graphics-dialog';
   dialog.setAttribute('aria-labelledby', 'graphics-title');
   dialog.innerHTML = `<form>
-    <header><h2 id="graphics-title">Graphics</h2>
-      <button type="button" aria-label="Close graphics settings">×</button></header>
+    <header><h2 id="graphics-title">${tr('Graphics')}</h2>
+      <button type="button" aria-label="${tr('Close graphics settings')}">×</button></header>
     <p class="graphics-stats"></p>
-    <fieldset aria-label="Quality preset"></fieldset>
-    <footer><span>Reloads this view</span><button type="submit">Apply &amp; reload</button></footer>
+    <fieldset aria-label="${tr('Quality preset')}"></fieldset>
+    <footer><span>${tr('Reloads this view')}</span><button type="submit">${tr('Apply &amp; reload')}</button></footer>
   </form>`;
   document.body.append(dialog);
   const form = dialog.querySelector('form');
@@ -31,10 +32,10 @@ export function installGraphics(hud, settings, motion, currentUrl) {
   const apply = form.querySelector('button[type=submit]');
   const rows = new Map();
   for (const key of ['auto', ...settings.available]) {
-    const option = key === 'auto' ? {name: 'Automatic', detail: ''} : presets[key];
+    const option = key === 'auto' ? {name: tr('Automatic'), detail: ''} : presets[key];
     const row = document.createElement('label');
     row.innerHTML = `<input type="radio" name="quality" value="${key}">
-      <span><strong>${option.name}</strong><small>${option.detail}</small></span><em>Recommended</em>`;
+      <span><strong>${tr(option.name)}</strong><small>${tr(option.detail)}</small></span><em>${tr('Recommended')}</em>`;
     rows.set(key, row);
     list.append(row);
   }
@@ -47,10 +48,10 @@ export function installGraphics(hud, settings, motion, currentUrl) {
       row.querySelector('input').checked = key === settings.choice;
       row.querySelector('em').hidden = key !== suggestion;
     }
-    rows.get('auto').querySelector('small').textContent = 'Device estimate · ' + presets[settings.recommended].name;
-    const status = settings.profile.recovered ? 'Recovery mode' : 'Current quality';
-    const reading = fps == null ? 'Move the camera to measure FPS' : `Camera · ${fps} FPS`;
-    form.querySelector('.graphics-stats').textContent = `${status} · ${presets[settings.active].name} / ${reading}`;
+    rows.get('auto').querySelector('small').textContent = tr('Device estimate · {preset}', {preset: tr(presets[settings.recommended].name)});
+    const status = settings.profile.recovered ? tr('Recovery mode') : tr('Current quality');
+    const reading = fps == null ? tr('Move the camera to measure FPS') : tr('Camera · {fps} FPS', {fps});
+    form.querySelector('.graphics-stats').textContent = `${status} · ${tr(presets[settings.active].name)} / ${reading}`;
     refresh();
     dialog.showModal();
     form.querySelector(':checked').focus({preventScroll: true});

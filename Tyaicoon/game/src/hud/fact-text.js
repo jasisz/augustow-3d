@@ -5,22 +5,26 @@
 // a derived one starts with "counted from" or "counted on this map", an estimated one with "estimated from", a curated one carries
 // "reviewed" and the date. Identical source lines share one numeral; beyond four, lines of one publisher and date share one footnote.
 
+import {decimal, formatTag, language, number, opening, tr, trn} from '../locale.js';
+
+export {number};
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const dateText = iso => {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso ?? ''));
-  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : '';
+  if (!m) return '';
+  if (language() !== 'en') return new Date(Date.UTC(m[1], m[2] - 1, m[3])).toLocaleDateString(formatTag(), {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
 };
-export const number = n => Number(n).toLocaleString('en-GB', {maximumFractionDigits: 0});
 export function ordinal(n) {
+  if (language() !== 'en') return `${number(n)}.`;
   const v = n % 100;
   if (v >= 11 && v <= 13) return `${number(n)}th`;
   return `${number(n)}${{1: 'st', 2: 'nd', 3: 'rd'}[n % 10] ?? 'th'}`;
 }
-export const plural = (n, one, many = `${one}s`) => `${number(n)} ${n === 1 ? one : many}`;
-export const km = m => `${m >= 10000 ? Math.round(m / 1000) : (m / 1000).toFixed(1)} km`;
+export const km = m => `${m >= 10000 ? Math.round(m / 1000) : decimal(m / 1000)} km`;
 export const metres = m => m >= 1000 ? km(m) : `${number(Math.round(m / 10) * 10 || m)} m`;
 // A round, spoken distance: "about 150 m".
-export const about = m => m >= 1000 ? `about ${(m / 1000).toFixed(1)} km` : `about ${number(Math.max(10, Math.round(m / 10) * 10))} m`;
+export const about = m => tr('about {distance}', {distance: m >= 1000 ? `${decimal(m / 1000)} km` : `${number(Math.max(10, Math.round(m / 10) * 10))} m`});
 
 export const value = fact => fact?.value;
 const list = x => Array.isArray(x) ? x : x === undefined || x === null ? [] : [x];
@@ -29,7 +33,7 @@ const list = x => Array.isArray(x) ? x : x === undefined || x === null ? [] : [x
 function sourceName(id, sources) {
   const entry = sources?.[id];
   const name = entry?.name ?? id;
-  return name.replace(/\s*\(.*?\)\s*$/, '').trim();
+  return tr(name.replace(/\s*\(.*?\)\s*$/, '').trim());
 }
 const THE = new Set(['gtfs']);
 
@@ -41,18 +45,20 @@ export function sourceLine(fact, sources) {
   const ids = all.filter(id => id !== 'districts').length ? all.filter(id => id !== 'districts') : all;
   const when = dateText(fact.reviewed ?? fact.date);
   const names = ids.slice(0, 2).map(id => id === 'wikidata' && fact.record ? `Wikidata ${fact.record}` : sourceName(id, sources));
-  const who = names.join(' and ');
+  const who = names.join(tr(' and '));
   const the = ids.length === 1 && THE.has(ids[0]);
+  const whom = the ? tr('the {who}', {who}) : who;
   const status = String(fact.status ?? 'Observed');
-  if (fact.reviewed) return `${who || 'Curated record'}, reviewed ${when}`;
-  if (fact.scope === 'map' || (!ids.length)) return 'counted on this map';
-  if (status === 'Estimated') return `estimated from ${the ? 'the ' : ''}${who}${when ? `, ${when}` : ''}`;
+  if (fact.reviewed) return tr('{who}, reviewed {when}', {who: who || tr('Curated record'), when});
+  if (fact.scope === 'map' || (!ids.length)) return tr('counted on this map');
+  if (status === 'Estimated') return `${tr('estimated from {who}', {who: whom})}${when ? `, ${when}` : ''}`;
   if (status === 'Derived') {
     // "counted" for counts, "derived" for everything else worked out (a distance, a place in a polygon, a length).
-    const how = /\bcount|number of|trips|departures|points|platforms|vehicles|registered|addresses|buildings/i.test(String(fact.method ?? 'count')) ? 'counted' : 'derived';
-    return `${how} from ${the ? 'the ' : ''}${who}${when ? (the ? ` for ${when}` : `, ${when}`) : ''}`;
+    const counted = /\bcount|number of|trips|departures|points|platforms|vehicles|registered|addresses|buildings/i.test(String(fact.method ?? 'count'));
+    const body = when ? (the ? tr('{who} for {when}', {who: whom, when}) : `${whom}, ${when}`) : whom;
+    return counted ? tr('counted from {who}', {who: body}) : tr('derived from {who}', {who: body});
   }
-  return the ? `${who} for ${when}` : `${who}${when ? `, ${when}` : ''}`;
+  return the ? tr('{who} for {when}', {who, when}) : `${who}${when ? `, ${when}` : ''}`;
 }
 
 // Who published a fact and when, without how it was used: lines of one publisher and date may share one footnote.
@@ -65,13 +71,14 @@ export function sourceKey(fact) {
 }
 
 // One footnote for several source lines of the same publisher and date: "the Transit timetable for 4 Dec 2026 (recorded; counted)".
-const HOW = /^(counted|derived|estimated) from /;
+const HOW = {counted: 'counted from {who}', derived: 'derived from {who}', estimated: 'estimated from {who}'};
+const howOf = text => Object.keys(HOW).find(how => text.startsWith(opening(HOW[how])));
 export function mergedSourceText(texts) {
   const unique = [...new Set(texts)];
   if (unique.length === 1) return unique[0];
-  const rest = unique.map(t => t.replace(HOW, '').replace(/^the /, ''));
+  const rest = unique.map(t => { const how = howOf(t); return (how ? t.slice(opening(HOW[how]).length) : t).replace(/^the /, ''); });
   if (rest.every(r => r === rest[0])) {
-    const hows = [...new Set(unique.map(t => HOW.exec(t)?.[1] ?? 'recorded'))];
+    const hows = [...new Set(unique.map(t => tr(howOf(t) ?? 'recorded')))];
     return `${rest[0]} (${hows.join('; ')})`;
   }
   return unique.join('; ');
@@ -103,8 +110,8 @@ export function numberSources(cites, cap = 4) {
 export const THIN_SPACE = '\u202F';
 // A house number stays with its street: the space between an abbreviated street name ("Market Road", "Garden Avenue") or any word that
 // ends in a full stop and the number after it becomes a no-break space, so a line never breaks as "Market Road" / "7". One character for
-// one, so offsets (search highlights) are kept.
-export const keepAddress = text => String(text ?? '').replace(/(\p{L}\.) (?=\d)/gu, '$1\u00A0');
+// one, so offsets (search highlights) are kept. A number stays with its unit the same way ("50 m", "1932 r.").
+export const keepAddress = text => String(text ?? '').replace(/(\p{L}\.) (?=\d)/gu, '$1\u00A0').replace(/(\d) (?=(?:m|km|min|r)\b)/g, '$1\u00A0');
 export const markGap = before => (/\d$/.test(String(before ?? '')) ? THIN_SPACE : '');
 
 // How a fact's status reads in words (the sign is never the only cue).
@@ -131,18 +138,21 @@ export function footnotes() {
 export function floorsText(f) {
   const v = f?.value;
   if (!v || !(v.floors >= 1)) return null;
-  const n = v.floors, base = plural(n, 'floor');
-  if (v.like && v.of && v.of > 1) return `${base}, like ${number(v.like)} of the ${number(v.of)} ${String(v.purpose ?? 'building').toLowerCase()} buildings in ${v.district ?? 'the district'}`;
+  const n = v.floors, base = trn(n, '{n} floor', '{n} floors');
+  if (v.like && v.of && v.of > 1) return tr('{floors}, like {like} of the {of} {purpose} buildings in {district}', {floors: base, like: number(v.like), of: number(v.of),
+    purpose: String(v.purpose ?? 'building').toLowerCase(), district: v.district ?? tr('the district')});
   return base;
 }
 
 // A rank is worth saying only when the thing is sharply placed: in the top or bottom tenth of its set. Otherwise nothing.
 export const sharpRank = rank => Boolean(rank?.position && rank?.of > 1 && (rank.position <= Math.max(1, Math.floor(rank.of / 10)) || rank.position > rank.of - Math.floor(rank.of / 10)));
 // "2nd of 2,869 streets with addresses", or '' when the rank is not sharp.
-export function rankText(rank, noun) {
+// `long`: "2nd longest of 310 named streets".
+export function rankText(rank, noun, long = false) {
   if (!sharpRank(rank)) return '';
-  if (rank.position === 1) return `the most of ${number(rank.of)} ${noun ?? rank.set ?? ''}`.trim();
-  return `${ordinal(rank.position)} of ${number(rank.of)} ${noun ?? rank.set ?? ''}`.trim();
+  const words = {rank: ordinal(rank.position), total: number(rank.of), noun: tr(noun ?? rank.set ?? '')};
+  if (rank.position === 1) return (long ? tr('the longest of {total} {noun}', words) : tr('the most of {total} {noun}', words)).trim();
+  return (long ? tr('{rank} longest of {total} {noun}', words) : tr('{rank} of {total} {noun}', words)).trim();
 }
 
 // Whether a set of vehicles-on-the-road counts (series of 5-minute steps from 00:00) has a value at `seconds` of the service day.

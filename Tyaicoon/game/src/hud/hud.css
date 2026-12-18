@@ -308,6 +308,9 @@
 /* The place lines, the one city line, the footnotes (docs/DETAILS-CONTENT.md, sections 3 and 4). */
 .game-view .det-place .det-val { color: var(--ui-ink); }
 .game-view .det-city { margin-top: 6px; }
+/* Other languages have longer labels than English: a wider column keeps "Nawierzchnia" in one piece. */
+:root:not(:lang(en)) .game-view .det .det-row { grid-template-columns: 84px minmax(0, 1fr); }
+:root:not(:lang(en)) .game-view .det-lab { letter-spacing: .04em; hyphens: auto; }
 .game-view .det-cityrow .det-lab { color: var(--ui-accent); }
 .game-view .det-mark { margin-left: 2px; font-size: 10.5px; font-weight: 600; line-height: 1; vertical-align: super; color: var(--ui-ink-faint); cursor: pointer; text-shadow: inherit; }
 .game-view .det-mark.on, .game-view .det-mark:hover { color: var(--ui-accent); }

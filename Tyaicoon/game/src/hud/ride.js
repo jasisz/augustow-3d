@@ -1,4 +1,5 @@
 import {Vector3} from 'three';
+import {tr} from '../locale.js';
 
 // A bus stays selectable when its detailed meshes give way to a shared
 // instanced box. Work only on a click and use the rendered body sections.
@@ -37,7 +38,7 @@ export function createRide({button, controls, camera, getTransit, reducedMotion,
   function paint() {
     button.hidden = !trip;
     button.setAttribute('aria-pressed',String(following));
-    button.textContent = following ? 'Stop following · '+route : 'Follow '+route;
+    button.textContent = following ? tr('Stop following · {route}', {route}) : tr('Follow {route}', {route});
   }
   function stop() {
     if (!following) return;

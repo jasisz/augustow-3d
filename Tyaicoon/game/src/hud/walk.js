@@ -1,3 +1,5 @@
+import {opening, tr} from '../locale.js';
+
 // A walk remembers lightweight coordinates and selection keys, never tiles or geometry.
 export function createWalk(button, fly, restore) {
   const trail = [];
@@ -5,7 +7,7 @@ export function createWalk(button, fly, restore) {
   function showOrigin() {
     const origin = trail.at(-1);
     button.hidden = !origin;
-    button.textContent = origin ? '← Back to ' + origin.label : '';
+    button.textContent = origin ? tr('← Back to {place}', {place: origin.label}) : '';
     button.title = button.textContent;
   }
   async function travel(pose, returning) {
@@ -34,6 +36,7 @@ export function createWalk(button, fly, restore) {
 
 // A street name must match the full address prefix, not a suffix of a longer name.
 export function streetGloss(glosses, address) {
-  const street = address?.replace(/^(?:part of|beside) /, '').split(/\s+(?=\d)/, 1)[0];
+  const before = [opening('part of {address}'), opening('beside {address}')].find(words => address?.startsWith(words)) ?? '';
+  const street = address?.slice(before.length).split(/\s+(?=\d)/, 1)[0];
   return glosses?.[street] || '';
 }

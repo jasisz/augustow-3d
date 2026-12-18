@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // A switch between versions of one city, e.g. today and long ago. Every version is a scene of its own in the same
 // coordinates (experience.views: [{label, scene: folder, bbox}]), so a switch reopens the present view in the other one.
+import {tr} from '../locale.js';
 import {folderOf, versionUrl} from './version-url.js';
 import './versions.css';
 
@@ -32,7 +33,7 @@ export function installVersions(hud, {views, sceneUrl, defaultScene, currentUrl,
   const group = document.createElement('div');
   group.className = 'hud-versions';
   group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', 'Version of the city');
+  group.setAttribute('aria-label', tr('Version of the city'));
   for (const view of views) {
     const button = document.createElement('button');
     button.type = 'button';

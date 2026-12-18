@@ -21,3 +21,4 @@ site/
 .wrangler/
 docs/
 augustow-study/references/duchy/
+/tmp*/

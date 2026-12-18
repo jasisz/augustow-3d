@@ -3,8 +3,10 @@
 // frames it renders anyway; the interface itself never asks for one. No game controls here: money, goals, speed
 // and building belong to the game that comes later.
 import './hud.css';
+import {tr} from '../locale.js';
 import {buildPlaces} from './places.js';
 import {addressLoader} from './address-search.js';
+import {indexLoader} from './place-index.js';
 import {createPlaceSearch} from './place-search.js';
 import {createTimeControl} from './time-control.js';
 import {installGraphics} from './graphics.js';
@@ -27,7 +29,7 @@ export function createHud({data, params, element, controls, camera, canvas, mode
   const profiles = import.meta.glob('../../../configs/*-credits.json',{import:'default',eager:true});
   const profile = Object.values(profiles).find(p=>p.scene===scene.pathname) ?? data.presentation?.credits;
   const credits = element('credits-open');
-  if (!profile) credits.textContent = 'Map credits';
+  if (!profile) credits.textContent = tr('Map credits');
   credits.addEventListener('click',async ()=>{
     if (credits.disabled) return;
     credits.disabled = true;
@@ -38,7 +40,7 @@ export function createHud({data, params, element, controls, camera, canvas, mode
       openCredits({profile,data,scene,reducedMotion});
     } catch (error) {
       console.error(error);
-      say('Could not open credits. Please try again.');
+      say(tr('Could not open credits. Please try again.'));
     } finally { credits.disabled = false; }
   });
   const addresses = addressLoader(sceneUrl, data.origin,
@@ -50,7 +52,7 @@ export function createHud({data, params, element, controls, camera, canvas, mode
   installVersions(element('hud'), {views: data.experience?.views, sceneUrl, defaultScene: import.meta.env?.VITE_DEFAULT_SCENE || citySettings.scene,
     currentUrl, currentCamera, frame});
   const search = createPlaceSearch({
-    addresses, root: element('place-search'), form: element('place-form'), input: element('place-input'), openButton: element('place-open'),
+    addresses, index: indexLoader(data.search, sceneUrl), root: element('place-search'), form: element('place-form'), input: element('place-input'), openButton: element('place-open'),
     panel: element('place-panel'), list: element('place-list'), clear: element('place-clear'), places, onChoose: place => { time?.close(); goTo(place); },
     onLayout: () => queueMicrotask(refreshReserved), onOpen: () => time?.close(),
   });
@@ -66,7 +68,7 @@ export function createHud({data, params, element, controls, camera, canvas, mode
         value: element('time-value'), phase: element('time-phase'), moments: [...panel.querySelectorAll('[data-moment]')], now: element('time-now'),
         sunText: element('time-sun'), line: element('time-line'), mark: element('time-mark'),
         toggle: element('time-toggle'), hour: element('time-hour'), light: element('time-light'),
-        keepClear: [element('place-open'), element('share-button'), element('names-button'), element('graphics-button')].filter(Boolean),
+        keepClear: [element('place-open'), element('share-button'), element('names-button'), element('graphics-button'), document.querySelector('.hud-versions')].filter(Boolean),
       },
     });
     // The arc leaves with the next camera move, whoever makes it.
@@ -133,15 +135,15 @@ export function createHud({data, params, element, controls, camera, canvas, mode
   }
   const share = element('share-button');
   const touchFirst = () => matchMedia('(pointer: coarse)').matches && !matchMedia('(hover: hover)').matches;
-  share.title = touchFirst() && navigator.share ? 'Share this view' : 'Copy a link to this view';
+  share.title = touchFirst() && navigator.share ? tr('Share this view') : tr('Copy a link to this view');
   share.setAttribute('aria-label', share.title);
   share.addEventListener('click', async () => {
     const url = currentUrl();
     citySettings.prepareShare?.(url, document.body.dataset.night === '1');
     writeUrl(url);
     const result = await shareView({device: navigator, touch: touchFirst(), title: document.title, url: url.href, copy});
-    if (result === 'copied') say('Link copied', 'Paste it anywhere to share this view.');
-    if (result === 'manual') say('Copy the link from the address bar');
+    if (result === 'copied') say(tr('Link copied'), tr('Paste it anywhere to share this view.'));
+    if (result === 'manual') say(tr('Copy the link from the address bar'));
   });
 
   // --- Names on the map. A fixed pool; the cost follows the labels near the camera. Off by default: the map names only what
@@ -202,7 +204,7 @@ export function createHud({data, params, element, controls, camera, canvas, mode
   function setNames(on, {remember = true} = {}) {
     namesOn = on;
     namesButton.setAttribute('aria-pressed', String(on));
-    namesButton.title = on ? 'Hide street and landmark names (N)' : 'Show street and landmark names (N)';
+    namesButton.title = on ? tr('Hide street and landmark names (N)') : tr('Show street and landmark names (N)');
     if (on) anchorAll();
     layer.setEnabled(on && params.get('labels') !== '0');
     if (remember) { try { sessionStorage.setItem(NAMES_KEY, on ? '1' : '0'); } catch { /* storage may be off */ } }
@@ -237,7 +239,7 @@ export function createHud({data, params, element, controls, camera, canvas, mode
   refreshReserved();
 
   namesButton.setAttribute('aria-pressed', String(namesOn));
-  namesButton.title = namesOn ? 'Hide street and landmark names (N)' : 'Show street and landmark names (N)';
+  namesButton.title = namesOn ? tr('Hide street and landmark names (N)') : tr('Show street and landmark names (N)');
   element('hud').classList.add('ready');
 
   return {

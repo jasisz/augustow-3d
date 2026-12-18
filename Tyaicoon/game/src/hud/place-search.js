@@ -1,7 +1,9 @@
 // The search: an icon that opens into one line, and results as lines of type on the map (places.js is the index). A
 // combobox over a listbox: arrows move, Enter flies, Escape closes, `/` or Ctrl/Cmd+K open it. Enter works as a key
 // press and as the form's own submit (a phone's "Go" key sends no usable key event), and both do the same thing.
-// A numbered query can lazily load the city's own address asset.
+// The scene's own index (place-index.js) loads when the field is first opened. Without one, a numbered query can lazily
+// load the city's address asset.
+import {tr} from '../locale.js';
 import {looksLikeAddress} from './address-search.js';
 import {kindLabel, searchPlaces, shortList} from './places.js';
 import {keepAddress} from './fact-text.js';
@@ -20,42 +22,45 @@ function highlighted(text, ranges) {
   return fragment;
 }
 
-export function createPlaceSearch({root, form, input, openButton, panel, list, clear, places, addresses, onChoose, onLayout, onOpen}) {
+export function createPlaceSearch({root, form, input, openButton, panel, list, clear, places, addresses, index, onChoose, onLayout, onOpen}) {
   let opened = false, listed = false, rows = [], active = -1;
   const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
-  let lookup, loading, failed = false, submitted = null;
+  let lookup, found, loading, failed = false, submitted = null;
+  // Show a note while `load` fetches what the list needs, then build the list again.
+  function wait(text, load, done) {
+    const note = document.createElement('div');
+    note.className = 'place-empty';
+    note.textContent = text;
+    list.append(note);
+    loading ??= load().then(done, () => { failed = true; }).then(() => {
+      loading = null;
+      if (!listed) return;
+      build();
+      if (submitted === input.value.trim() && rows.length) submit();
+      submitted = null;
+    });
+  }
   function build() {
     list.replaceChildren();
     rows = [];
     active = -1;
     input.removeAttribute('aria-activedescendant');
     const query = input.value.trim();
-    const numbered = addresses && looksLikeAddress(query);
-    if (numbered && !lookup && !failed) {
-      const note = document.createElement('div');
-      note.className = 'place-empty';
-      note.textContent = 'Looking up addresses…';
-      list.append(note);
-      loading ??= addresses().then(result => { lookup = result; }, () => { failed = true; }).then(() => {
-        loading = null;
-        if (!listed) return;
-        build();
-        if (submitted === input.value.trim() && rows.length && lookup) submit();
-        submitted = null;
-      });
-      return;
-    }
-    const matches = numbered && lookup ? lookup(query) : [];
+    if (index && !found && !failed) return wait(tr('Opening the list of places…'), index, result => { found = result; });
+    const numbered = addresses && !found && looksLikeAddress(query);
+    if (numbered && !lookup && !failed) return wait(tr('Looking up addresses…'), addresses, result => { lookup = result; });
+    const matches = found ? found.search(query) : numbered && lookup ? lookup(query) : [];
     const entries = query
       ? [{title: null, items: [...matches,...searchPlaces(places, query, 8)].slice(0,8)}]
-      : shortList(places).map(group => ({title: group.title, items: group.items.map(place => ({place, ranges: []}))}));
+      : (found ?? {shortList: () => shortList(places)}).shortList().map(group => ({title: group.title, items: group.items.map(place => ({place, ranges: []}))}));
     if (!entries.some(group => group.items.length)) {
       const empty = document.createElement('div');
       empty.className = 'place-empty';
       const title = document.createElement('strong');
-      title.textContent = numbered && failed ? 'Address search unavailable' : numbered ? 'No matching address' : query ? 'No such place' : 'No places listed';
-      empty.append(title, numbered && failed ? 'Reopen search to retry.' : query ? `Nothing here is called “${keepAddress(query)}”.` : 'This area lists no places yet.');
+      const unavailable = failed && (index || numbered);
+      title.textContent = unavailable ? index ? tr('Search unavailable') : tr('Address search unavailable') : numbered || (found && looksLikeAddress(query)) ? tr('No matching address') : query ? tr('No such place') : tr('No places listed');
+      empty.append(title, unavailable ? tr('Reopen search to retry.') : query ? tr('Nothing here is called “{query}”.', {query: keepAddress(query)}) : tr('This area lists no places yet.'));
       list.append(empty);
       active = -1;
       return;

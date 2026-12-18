@@ -6,7 +6,8 @@
 // Rotation: an entry related to a measure a line of the thing used is preferred (a route's length calls for the longest and shortest
 // routes); otherwise the next in order, from an index derived from the feature id, so a thing is stable across sessions; never an entry
 // seen in the last three views; a "right now" entry at most every third view.
-import {number, plural, km, rankText, seriesAt, sumSeries} from './fact-text.js';
+import {tr, trn} from '../locale.js';
+import {number, km, rankText, seriesAt, sumSeries} from './fact-text.js';
 
 const v = fact => fact?.value;
 
@@ -16,7 +17,7 @@ const v = fact => fact?.value;
 function general(c) {
   const city = c?.city ?? {}, out = [];
   const addr = city.addresses, streets = city.streets_with_addresses;
-  if (v(addr) && v(streets)) out.push({id: 'addresses', measures: ['addresses', 'street'], text: `${number(v(addr))} addresses on ${number(v(streets))} streets`, fact: addr});
+  if (v(addr) && v(streets)) out.push({id: 'addresses', measures: ['addresses', 'street'], text: tr('{addresses} addresses on {streets} streets', {addresses: number(v(addr)), streets: number(v(streets))}), fact: addr});
   out.push(...districtExtremes(c), ...mapEntries(c));
   return out;
 }
@@ -24,21 +25,21 @@ function districtExtremes(c) {
   const districts = Object.entries(c?.districts ?? {}).map(([name, d]) => [name, v(d.addresses)]).filter(([, n]) => Number.isFinite(n));
   if (districts.length < 3) return [];
   const top = districts.reduce((a, b) => (b[1] > a[1] ? b : a)), low = districts.reduce((a, b) => (b[1] < a[1] ? b : a));
-  return [{id: 'district_extremes', measures: ['district', 'addresses'], text: `${top[0]} has the most addresses of the ${districts.length} districts, ${number(top[1])}; ${low[0]} the fewest, ${number(low[1])}`, fact: c.districts[top[0]].addresses}];
+  return [{id: 'district_extremes', measures: ['district', 'addresses'], text: tr('{top} has the most addresses of the {total} districts, {most}; {low} the fewest, {fewest}', {top: top[0], total: districts.length, most: number(top[1]), low: low[0], fewest: number(low[1])}), fact: c.districts[top[0]].addresses}];
 }
 function mapEntries(c) {
   const city = c?.city ?? {}, out = [];
   const tall = city.tallest_on_map;
-  if (v(tall)?.floors) out.push({id: 'tallest', measures: ['floors'], text: `The tallest building on this map has ${plural(v(tall).floors, 'floor')}${v(tall).address ? `, on ${v(tall).address}` : ''}`, fact: tall});
-  if (v(city.buildings_on_map)) out.push({id: 'buildings_on_map', measures: ['floors'], text: `${number(v(city.buildings_on_map))} buildings are modelled on this map so far`, fact: city.buildings_on_map});
+  if (v(tall)?.floors) out.push({id: 'tallest', measures: ['floors'], text: `${tr('The tallest building on this map has {floors}', {floors: trn(v(tall).floors, '{n} floor', '{n} floors')})}${v(tall).address ? tr(', on {address}', {address: v(tall).address}) : ''}`, fact: tall});
+  if (v(city.buildings_on_map)) out.push({id: 'buildings_on_map', measures: ['floors'], text: trn(v(city.buildings_on_map), '{n} buildings are modelled on this map so far', '{n} buildings are modelled on this map so far'), fact: city.buildings_on_map});
   return out;
 }
 
 // Building and district lines: the district of the thing, with its rank where it is sharp, and what is on this map.
 function buildings(c, {district} = {}) {
   const out = [...mapEntries(c)], d = district && c?.districts?.[district];
-  if (d && v(d.buildings_registered)) out.push({id: 'district_buildings', measures: ['district'], text: `${district} has ${number(v(d.buildings_registered))} registered buildings`, fact: d.buildings_registered});
-  if (d && v(d.platforms)) { const r = rankText(d.platforms.rank, 'districts'); out.push({id: 'district_platforms', measures: ['district', 'stops'], text: `${district} has ${plural(v(d.platforms), 'platform')}${r ? `, ${r}` : ''}`, fact: d.platforms}); }
+  if (d && v(d.buildings_registered)) out.push({id: 'district_buildings', measures: ['district'], text: tr('{district} has {buildings} registered buildings', {district, buildings: number(v(d.buildings_registered))}), fact: d.buildings_registered});
+  if (d && v(d.platforms)) { const r = rankText(d.platforms.rank, 'districts'); out.push({id: 'district_platforms', measures: ['district', 'stops'], text: `${tr('{district} has {platforms}', {district, platforms: trn(v(d.platforms), '{n} platform', '{n} platforms')})}${r ? `, ${r}` : ''}`, fact: d.platforms}); }
   out.push(...districtExtremes(c));
   return out;
 }
@@ -47,45 +48,45 @@ function transit(c, {seconds = 0, mode = null, routes = null} = {}) {
   const city = c?.city ?? {}, out = [];
   const modes = Object.keys(v(city.vehicles_out) ?? {});
   const peaks = v(city.peak_vehicles) ?? {};
-  const word = m => (m === 'trolleybus' ? 'trolleybuses' : 'buses');
+  const word = m => tr(m === 'trolleybus' ? 'trolleybuses' : 'buses');
   const useModes = mode && modes.includes(mode) ? [mode] : modes;
   for (const m of useModes) {
     const now = seriesAt(v(city.vehicles_out)[m], seconds), peak = peaks[m];
-    if (now !== null) out.push({id: `on_road_${m}`, measures: ['on_road', 'route_trips'], live: true, text: `${number(now)} ${word(m)} ${now === 1 ? 'is' : 'are'} scheduled to be on the road now`, fact: city.vehicles_out});
-    if (peak) out.push({id: `peak_${m}`, measures: ['on_road'], text: `The timetable's peak for ${word(m)} is ${number(peak.vehicles)} on the road, at ${peak.at}`, fact: city.peak_vehicles});
+    if (now !== null) out.push({id: `on_road_${m}`, measures: ['on_road', 'route_trips'], live: true, text: trn(now, '{n} {vehicles} is scheduled to be on the road now', '{n} {vehicles} are scheduled to be on the road now', {vehicles: word(m)}), fact: city.vehicles_out});
+    if (peak) out.push({id: `peak_${m}`, measures: ['on_road'], text: tr('The timetable\'s peak for {vehicles} is {count} on the road, at {time}', {vehicles: word(m), count: number(peak.vehicles), time: peak.at}), fact: city.peak_vehicles});
   }
   if (!mode && modes.length > 1) {
     const total = seriesAt(sumSeries(modes.map(m => v(city.vehicles_out)[m])), seconds);
-    if (total !== null) out.push({id: 'on_road_all', measures: ['on_road'], live: true, text: `${number(total)} buses and trolleybuses are scheduled to be on the road now`, fact: city.vehicles_out});
+    if (total !== null) out.push({id: 'on_road_all', measures: ['on_road'], live: true, text: tr('{count} buses and trolleybuses are scheduled to be on the road now', {count: number(total)}), fact: city.vehicles_out});
   }
   const rt = v(city.routes);
-  if (rt && rt.bus !== undefined) out.push({id: 'routes', measures: ['routes', 'route_length'], text: `${plural(rt.bus, 'bus route')} and ${plural(rt.trolleybus ?? 0, 'trolleybus route')} run in the city`, fact: city.routes});
+  if (rt && rt.bus !== undefined) out.push({id: 'routes', measures: ['routes', 'route_length'], text: tr('{bus} and {trolleybus} run in the city', {bus: trn(rt.bus, '{n} bus route', '{n} bus routes'), trolleybus: trn(rt.trolleybus ?? 0, '{n} trolleybus route', '{n} trolleybus routes')}), fact: city.routes});
   const longest = v(city.longest_route), shortest = v(city.shortest_route);
   for (const m of useModes) {
     if (longest?.[m] && shortest?.[m]) out.push({id: `lengths_${m}`, measures: ['route_length'],
-      text: `The longest ${m} route is the ${longest[m].ref}, ${km(longest[m].length_m)}; the shortest the ${shortest[m].ref}, ${km(shortest[m].length_m)}`, fact: city.longest_route});
+      text: tr('The longest {mode} route is the {long}, {longest}; the shortest the {short}, {shortest}', {mode: tr(m), long: longest[m].ref, longest: km(longest[m].length_m), short: shortest[m].ref, shortest: km(shortest[m].length_m)}), fact: city.longest_route});
   }
   // The busiest route of each mode, from the routes file (the one with the most trips on the service day).
   for (const m of useModes) {
     const best = Object.values(routes ?? {}).find(r => v(r?.mode) === m && r?.trips?.rank?.position === 1);
-    if (best) out.push({id: `busiest_route_${m}`, measures: ['route_trips', 'route_length'], text: `The busiest ${m} route is the ${v(best.ref)}: ${number(v(best.trips))} trips a day`, fact: best.trips});
+    if (best) out.push({id: `busiest_route_${m}`, measures: ['route_trips', 'route_length'], text: tr('The busiest {mode} route is the {route}: {trips} trips a day', {mode: tr(m), route: v(best.ref), trips: number(v(best.trips))}), fact: best.trips});
   }
   const busiest = v(city.busiest_platform);
-  if (busiest?.departures) out.push({id: 'busiest_platform', measures: ['departures', 'stops'], text: `The busiest platform is ${busiest.name}: ${number(busiest.departures)} departures a day on ${plural(busiest.routes, 'route')}`, fact: city.busiest_platform});
+  if (busiest?.departures) out.push({id: 'busiest_platform', measures: ['departures', 'stops'], text: tr('The busiest platform is {name}: {departures} departures a day on {routes}', {name: busiest.name, departures: number(busiest.departures), routes: trn(busiest.routes, '{n} route', '{n} routes')}), fact: city.busiest_platform});
   const name = v(city.busiest_stop_name);
-  if (name?.departures) out.push({id: 'busiest_name', measures: ['departures', 'stops'], text: `${name.name} is the busiest stop name: ${number(name.departures)} departures a day across its platforms`, fact: city.busiest_stop_name});
-  if (v(city.platforms) && v(city.stop_names)) out.push({id: 'platforms', measures: ['stops'], text: `${number(v(city.platforms))} platforms under ${number(v(city.stop_names))} stop names`, fact: city.platforms});
-  if (v(city.trips)) out.push({id: 'trips', measures: ['route_trips', 'departures'], text: `The timetable has ${number(v(city.trips))} trips on the service day`, fact: city.trips});
+  if (name?.departures) out.push({id: 'busiest_name', measures: ['departures', 'stops'], text: tr('{name} is the busiest stop name: {departures} departures a day across its platforms', {name: name.name, departures: number(name.departures)}), fact: city.busiest_stop_name});
+  if (v(city.platforms) && v(city.stop_names)) out.push({id: 'platforms', measures: ['stops'], text: tr('{platforms} platforms under {names} stop names', {platforms: number(v(city.platforms)), names: number(v(city.stop_names))}), fact: city.platforms});
+  if (v(city.trips)) out.push({id: 'trips', measures: ['route_trips', 'departures'], text: tr('The timetable has {trips} trips on the service day', {trips: number(v(city.trips))}), fact: city.trips});
   return out;
 }
 
 function streets(c) {
   const city = c?.city ?? {}, out = [];
   const most = v(city.most_addresses_street);
-  if (most && v(city.streets_with_addresses)) out.push({id: 'most_addresses', measures: ['addresses', 'street'], text: `${number(v(city.streets_with_addresses))} streets have addresses; ${most.name} has the most, ${number(most.addresses)}`, fact: city.most_addresses_street});
-  if (v(city.single_address_streets)) out.push({id: 'single_address', measures: ['addresses', 'street'], text: `${number(v(city.single_address_streets))} streets have a single address`, fact: city.single_address_streets});
+  if (most && v(city.streets_with_addresses)) out.push({id: 'most_addresses', measures: ['addresses', 'street'], text: tr('{streets} streets have addresses; {name} has the most, {addresses}', {streets: number(v(city.streets_with_addresses)), name: most.name, addresses: number(most.addresses)}), fact: city.most_addresses_street});
+  if (v(city.single_address_streets)) out.push({id: 'single_address', measures: ['addresses', 'street'], text: tr('{streets} streets have a single address', {streets: number(v(city.single_address_streets))}), fact: city.single_address_streets});
   const addr = city.addresses;
-  if (v(addr) && v(city.streets_with_addresses)) out.push({id: 'addresses', measures: ['addresses', 'street'], text: `${number(v(addr))} addresses on ${number(v(city.streets_with_addresses))} streets`, fact: addr});
+  if (v(addr) && v(city.streets_with_addresses)) out.push({id: 'addresses', measures: ['addresses', 'street'], text: tr('{addresses} addresses on {streets} streets', {addresses: number(v(addr)), streets: number(v(city.streets_with_addresses))}), fact: addr});
   return out;
 }
 

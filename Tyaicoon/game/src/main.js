@@ -21,6 +21,7 @@ import {platformPicker} from './transport-stops.js';
 import {familyNames} from './fabric-materials.js';
 import * as THREE from 'three';
 import { createCameraRig } from './camera-rig.js';
+import {formatTag, language, tr, trData, trn} from './locale.js';
 import { resolveExperience } from './experience.js';
 import {createRide, nearbyTransit} from './hud/ride.js';
 import { installEntryHint } from './hud/entry-hint.js';
@@ -45,7 +46,7 @@ import { createDetails } from './hud/details.js';
 import { createWalk } from './hud/walk.js';
 import { createTransitLookup, matchPlatform, clockText } from './hud/transit-lookup.js';
 import { createFacts, fetchJson as fetchFactsJson } from './hud/facts.js';
-import { streetFactsFor } from './hud/details-kinds.js';
+import { SURFACE_WORDS, streetFactsFor } from './hud/details-kinds.js';
 import { flags as perfFlags, measureStream, createPerf, runBench, readScene, sceneReady, sceneFailed, exposeViewer, random as perfRandom, firstFrame, playable } from './perf.js';
 import {ROAD_TICK_MS} from './traffic-motion.js';
 import { createStreaming, openingTiles, warmTileDownloads, wrapScene } from './tiles.js';
@@ -73,24 +74,27 @@ const statusStep = element('scene-status-step');
 // are kept for window.__viewer.camera.loadSteps().
 const loadSteps = [];
 const mapMessages = {
-  'Opening the scene':'Opening the map',
-  'Loading the tiles of the opening view':'Drawing the streets',
-  'Loading road traffic':'Adding traffic',
-  'Loading the transit timetable':'Starting public transport',
-  'Loading the tiles in view':'Drawing the neighbourhood',
-  'Loading advertising':'Adding signs',
-  'Compiling shaders':'Setting the light',
-  'Baking tree impostors':'Adding trees',
-  'Warming up materials':'Finishing the map'
+  'Opening the scene':tr('Opening the map'),
+  'Loading the tiles of the opening view':tr('Drawing the streets'),
+  'Loading road traffic':tr('Adding traffic'),
+  'Loading the transit timetable':tr('Starting public transport'),
+  'Loading the tiles in view':tr('Drawing the neighbourhood'),
+  'Loading advertising':tr('Adding signs'),
+  'Compiling shaders':tr('Setting the light'),
+  'Baking tree impostors':tr('Adding trees'),
+  'Warming up materials':tr('Finishing the map')
 };
 const loadStep = name => {
   loadSteps.push({step: name, ms: Math.round(performance.now())});
-  if (!mapStatus.hidden) statusStep.textContent = `${surveyMode ? name : mapMessages[name] ?? name}…`;
+  if (!mapStatus.hidden) statusStep.textContent = `${surveyMode && language() === 'en' ? name : mapMessages[name] ?? name}…`;
 };
+// What went wrong, in words of the page's language; the browser's own messages are English or technical.
+class SceneError extends Error {}
+const failureText = error => language() === 'en' || error instanceof SceneError ? error.message : tr('Check the connection and open the page again.');
 const clearSelection = element('clear-selection');
 const hideAssumptions = element('hide-assumptions');
 const presetButtons = document.querySelector('.presets');
-const formatNumber = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
+const formatNumber = new Intl.NumberFormat(formatTag(), { maximumFractionDigits: 1 });
 let selectMesh = () => {};
 // Game and Survey modes (game/README.md, game/README.md). The game opens full-screen in 3D at the
 // scene's home view. Survey mode keeps the research viewer exactly as before: the sidebar, the preset strip,
@@ -102,7 +106,12 @@ let surveyMode = surveyRequested(params);
 citySettings.start?.({surveyMode, sceneUrl});
 document.body.classList.toggle('game-view', !surveyMode);
 // The tab names what the game view is: a city to look around. Survey mode keeps its research title.
-const pageTitle = () => citySettings.title + (surveyMode ? ' · City survey' : ' · Explore the city');
+// An area's own title (scripts/lib/page-language.mjs) stands alone in the tab; the engine's says what the page does.
+const pageTitle = () => {
+  const own = document.documentElement.dataset.pageTitle ?? citySettings.pageTitle;
+  if (own) return surveyMode ? `${own} · ${tr('City survey')}` : own;
+  return `${citySettings.title} · ${surveyMode ? tr('City survey') : tr('Explore the city')}`;
+};
 document.title = pageTitle();
 // A shared link carries the camera (cam=lon,lat,distance,heading,tilt; hud/share.js). The game opens there instead of
 // at the home view; Home still goes home.
@@ -227,8 +236,8 @@ const DEFAULT_SUN = new THREE.Vector3(-0.65, 0.9, -0.38);
 
 // Routine memory limits and automatic recovery stay silent in the game.
 const deviceNotices = {
-  stale: 'A newer version of the game is available.',
-  lost: 'The city view was interrupted.',
+  stale: tr('A newer version of the game is available.'),
+  lost: tr('The city view was interrupted.'),
 };
 const shownNotices = new Set();
 let staleUrl = null;  // where the stale-page notice's Reload goes (version-check.js)
@@ -239,7 +248,7 @@ function showDeviceNotice(kind) {
   box.replaceChildren(deviceNotices[kind]);
   const reload = document.createElement('button');
   reload.type = 'button';
-  reload.textContent = 'Reload';
+  reload.textContent = tr('Reload');
   // A stale page reloads at an address the cache does not hold (version-check.js), not from the cache again.
   reload.addEventListener('click', () => (kind === 'stale' && staleUrl ? location.replace(staleUrl) : location.reload()));
   box.append(' ', reload);
@@ -312,10 +321,10 @@ function sourceNode(value) {
     anchor.href = link;
     anchor.target = '_blank';
     anchor.rel = 'noopener noreferrer';
-    anchor.textContent = name;
+    anchor.textContent = trData(name);
     return anchor;
   }
-  return document.createTextNode(name ?? 'Unavailable');
+  return document.createTextNode(name == null ? tr('Unavailable') : trData(name));
 }
 function creditsFor(data) {
   const credits = element('credits');
@@ -333,12 +342,12 @@ function creditsFor(data) {
     if (/openstreetmap/i.test(`${source.name} ${source.url}`)) {
       for (const target of [credits, mapCredits]) {
         if (target.querySelector('a[href="https://www.openstreetmap.org/copyright"]')) continue;
-        target.append(sourceNode({name:'© OpenStreetMap contributors',url:'https://www.openstreetmap.org/copyright'}));
+        target.append(sourceNode({name:tr('© OpenStreetMap contributors'),url:'https://www.openstreetmap.org/copyright'}));
       }
       continue;
     }
     if (source.status === 'Synthetic' && !element('map-credits').textContent)
-      mapCredits.textContent = 'Fictional district · ' + citySettings.title;
+      mapCredits.textContent = tr('Fictional district') + ' · ' + citySettings.title;
     const line = document.createElement('p');
     line.append(sourceNode(source));
     if (source.attribution) line.append(` · ${source.attribution}`);
@@ -351,22 +360,26 @@ function creditsFor(data) {
     }
   }
 }
+// Research notes a study writes in English prose. Another language shows the fact, its status and its source without them.
+const PROSE = new Set(['Reconstruction', 'Method', 'Evidence', 'Site evidence', 'Map evidence', 'Material evidence', 'Boundary evidence', 'Model assumptions',
+  'Roof layout', 'Use evidence', 'Condition evidence', 'Documented features', 'Reference review', 'Placement evidence', 'Species evidence', 'Canopy form',
+  'Paving alignment', 'Paving colour', 'Orientation evidence', 'Head geometry', 'Aiming', 'Footprint match', 'Model', 'Placement', 'Support']);
 function updateInspection(feature, sources, modeledRoof, architecture, partial = false) {
   const inspection = element('inspection');
   clearSelection.hidden = !feature;
   inspection.replaceChildren();
   if (!feature) {
     const prompt = document.createElement('p');
-    prompt.textContent = 'Select an object to see its details and sources.';
+    prompt.textContent = tr('Select an object to see its details and sources.');
     inspection.append(prompt);
     return;
   }
   const properties = feature.properties;
   const heading = document.createElement('h3');
-  const streetKinds = {rail:'Railway', memorial:'Memorial', bridge:'Bridge', pier:'Pier', court:'Sports court', plaza:'Public square', water: properties.waterType || 'Water', street_lighting:'Street light', road: 'Road', path: 'Path', platform: 'Boarding platform', crossing: 'Crossing', tree: 'Tree', signal: 'Traffic signal', sign: 'Road sign', regulated: 'Signal-controlled location'};
+  const streetKinds = {rail:tr('Railway'), memorial:tr('Memorial'), bridge:tr('Bridge'), pier:tr('Pier'), court:tr('Sports court'), plaza:tr('Public square'), water: tr(properties.waterType || 'Water'), street_lighting:tr('Street light'), road: tr('Road'), path: tr('Path'), platform: tr('Boarding platform'), crossing: tr('Crossing'), tree: tr('Tree'), signal: tr('Traffic signal'), sign: tr('Road sign'), regulated: tr('Signal-controlled location')};
   const building = Boolean(properties.activity || String(feature.id).startsWith('building-'));
   heading.textContent = building ? buildingTitle(properties,architecture) : architecture?.name || properties.name ||
-    outdoorAdNames[properties.kind] || streetKinds[properties.kind] || readable(properties.kind || properties.cover || properties.role) || 'City object';
+    tr(outdoorAdNames[properties.kind]) || streetKinds[properties.kind] || tr(readable(properties.kind || properties.cover || properties.role)) || tr('City object');
   if (partial) {
     inspection.append(heading);
     const id = document.createElement('small');
@@ -376,11 +389,11 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
   }
   const fields = document.createElement('dl');
   function row(label, value) {
-    if (value == null || value === '') return;
+    if (value == null || value === '' || (PROSE.has(label) && language() !== 'en')) return;
     const term = document.createElement('dt');
-    term.textContent = label;
+    term.textContent = tr(label);
     const detail = document.createElement('dd');
-    detail.append(value);
+    detail.append(typeof value === 'string' ? tr(value) : value);
     fields.append(term, detail);
   }
   function knownSource(value) {
@@ -471,7 +484,7 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
       const trunk = basis === 'trunk';
       const value = formatNumber.format(properties[field] * (trunk ? 100 : 1));
       const source = {municipal: 'city survey', osm: 'OpenStreetMap'}[properties.dimensionSources?.[basis]];
-      row(label, [value + (trunk ? ' cm' : ' m'), evidence[basis], source].filter(Boolean).join(' · '));
+      row(label, [value + (trunk ? ' cm' : ' m'), evidence[basis], source].filter(Boolean).map(x => tr(x)).join(' · '));
     }
     row('Survey date', properties.surveyDate);
     if (properties.flaggedInventoryHeightM) row('Survey height under review', `${properties.flaggedInventoryHeightM} m`);
@@ -509,11 +522,11 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
     row('Sport', readable(properties.sport));
     row('Structure', readable(properties.structure));
     row('Source date', properties.sourceTimestamp);
-    row('Surface', properties.surface?.replaceAll('_', ' '));
+    row('Surface', language() === 'en' ? properties.surface?.replaceAll('_', ' ') : SURFACE_WORDS[properties.surface] ?? readable(properties.surface));
     if (typeof properties.floating === 'boolean') row('Floating', properties.floating ? 'Yes' : 'No');
     if (Number.isFinite(properties.width)) {
       const basis = {observed: 'map width tag', derived: 'from lane count', estimated: properties.kind === 'pier' ? 'typical pier width' : 'road or path class'};
-      row('Width', `${formatNumber.format(properties.width)} m · ${basis[properties.widthStatus] ?? 'modeled'}`);
+      row('Width', `${formatNumber.format(properties.width)} m · ${tr(basis[properties.widthStatus] ?? 'modeled')}`);
     }
     row('Mapped lanes', properties.lanes?.toString());
     if (properties.transitLanes?.length) row('Bus / PSV lanes', String(properties.transitLanes.length));
@@ -526,7 +539,7 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
     row('Bicycle access', properties.bicycle);
     row('One-way traffic', properties.oneway);
     for (const [label, sides] of [['Sidewalk',properties.sidewalk],['Cycleway',properties.cycleway]]) {
-      for (const side of ['left','right']) if (sides?.[side]) row(label+' · '+side,readable(sides[side]));
+      for (const side of ['left','right']) if (sides?.[side]) row(tr(label)+' · '+tr(side),readable(sides[side]));
     }
     if (properties.pavingFinish) {
       const finish = properties.pavingFinish;
@@ -598,7 +611,7 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
   if (summary) {
     evidence?.();
     const details = document.createElement('details'), label = document.createElement('summary');
-    label.textContent = 'Building details and sources';
+    label.textContent = tr('Building details and sources');
     details.append(label,fields);
     inspection.append(heading,summary,details);
   } else inspection.append(heading,fields);
@@ -1167,7 +1180,7 @@ async function loadViewer(data, baseUrl) {
   function seasonButton(id, label, defaultView) {
     const button = element(id);
     button.hidden = false;
-    button.textContent = summer ? 'Return to survey date' : label;
+    button.textContent = summer ? tr('Return to survey date') : tr(label);
     button.onclick = () => {
       const url = new URL(location.href);
       if (summer) url.searchParams.delete('season');
@@ -1494,7 +1507,7 @@ async function loadViewer(data, baseUrl) {
     streaming.require(data.requires_tiles?.[activeKey]);
     fromStreet = Boolean(useApproach && landmark?.approach);
     approach.hidden = !landmark?.approach || Boolean(blindMode && !roadStudy(blindMode));
-    approach.textContent = fromStreet ? 'Elevated view' : roads.includes(landmark) ? 'Eye level' : 'Street approach';
+    approach.textContent = fromStreet ? tr('Elevated view') : roads.includes(landmark) ? tr('Eye level') : tr('Street approach');
     if (surveyMode) {
       controls.maxPolarAngle = Math.PI * (fromStreet || monuments.includes(landmark) ? 0.76 : 0.455);
       controls.minDistance = fromStreet || roads.includes(landmark) || waterways.includes(landmark) ? 3 : (landmark?.camera?.min_distance_m ?? 35);
@@ -1651,7 +1664,7 @@ async function loadViewer(data, baseUrl) {
     if (!current) {
       readMoving = null;
       const note = document.createElement('p');
-      note.textContent = 'This object has left the view or finished its trip.';
+      note.textContent = tr('This object has left the view or finished its trip.');
       element('inspection').append(note);
       return;
     }
@@ -1678,7 +1691,7 @@ async function loadViewer(data, baseUrl) {
     }
     // The render record alone lacks fields the inspector reads (names, sources): wait for the props file.
     const waiting = document.createElement('p');
-    waiting.textContent = 'Loading sources…';
+    waiting.textContent = tr('Loading sources…');
     updateInspection(feature,sources,modeledRoof,architecture,true);
     element('inspection').append(waiting);
     clearSelection.hidden = false;
@@ -1690,9 +1703,9 @@ async function loadViewer(data, baseUrl) {
     }, () => {
       if (selectedFeature !== feature || !waiting.isConnected) return;
       onDetails(feature, architecture);   // the name from the render record alone: its kind, never a placeholder
-      waiting.textContent = 'Details could not be loaded. ';
+      waiting.textContent = tr('Details could not be loaded.') + ' ';
       const retry = document.createElement('button');
-      retry.textContent = 'Retry';
+      retry.textContent = tr('Retry');
       retry.onclick = () => inspectTileFeature(feature,modeledRoof,architecture);
       waiting.append(retry);
     });
@@ -2388,7 +2401,7 @@ async function loadViewer(data, baseUrl) {
     swatch.className = 'swatch';
     swatch.style.backgroundColor = color;
     const text = document.createElement('span');
-    text.textContent = label;
+    text.textContent = tr(label);
     const count = document.createElement('span');
     count.textContent = formatNumber.format(counts[status]);
     entry.append(swatch, text, count);
@@ -2406,7 +2419,7 @@ async function loadViewer(data, baseUrl) {
     if ((!model.vegetation.visible && selectedFeature?.properties.kind === 'tree') ||
         model.buildings.some(mesh => !mesh.visible && hasFeature(mesh, selectedFeature))) selectMesh(null);
     element('building-count').textContent = formatNumber.format(visibleCount);
-    element('building-count').setAttribute('aria-label', `${visibleCount} visible buildings`);
+    element('building-count').setAttribute('aria-label', trn(visibleCount, '{n} visible building', '{n} visible buildings'));
     if (shadowBox?.isBox3) cascades.invalidateBox(shadowBox); else cascades.invalidate('all');
     render();
   }
@@ -2418,7 +2431,7 @@ async function loadViewer(data, baseUrl) {
   streaming.onChange(event => {
     if (event.type === 'removed' && selectedTile === event.record) {
       selectMesh(null);
-      element('inspection').textContent = 'The selected object’s tile has unloaded.';
+      element('inspection').textContent = tr('The selected object’s tile has unloaded.');
     }
     if (event.type === 'added' && event.record.result.buildingBatches?.some(mesh => mesh.userData.fabricMaterials)) element('height-colors-label').hidden = false;
     // A removed record has its box reset to the nominal tile box; use the built bounds kept on arrival.
@@ -2437,14 +2450,14 @@ async function loadViewer(data, baseUrl) {
     const wasBlind = Boolean(blindMode);
     blindMode = mode;
     document.body.classList.toggle('blind-view', enabled);
-    document.title = enabled ? 'City study' : pageTitle();
+    document.title = enabled ? tr('City study') : pageTitle();
     if (enabled || wasBlind) {
       if (enabled && !wasBlind) previousHeightFilter = hideAssumptions.checked;
       hideAssumptions.checked = enabled ? false : previousHeightFilter;
       applyVisibility();
     }
     namesToggle.setAttribute('aria-pressed', String(enabled));
-    namesToggle.textContent = enabled ? 'Show names' : 'Hide names';
+    namesToggle.textContent = enabled ? tr('Show names') : tr('Hide names');
     selectMesh(null);
     for (const button of viewButtons) {
       const view = views.get(button.dataset.view);
@@ -2465,7 +2478,7 @@ async function loadViewer(data, baseUrl) {
         [buttons[i], buttons[j]] = [buttons[j], buttons[i]];
       }
       buttons.forEach((button, index) => {
-        button.textContent = `View ${index + 1}`;
+        button.textContent = tr('View {n}', {n: index + 1});
         button.hidden = false;
         presetButtons.append(button);
       });
@@ -2593,17 +2606,17 @@ async function loadViewer(data, baseUrl) {
   element('road-compare').addEventListener('click', () => toggleMode('corridors'));
   element('scene-title').textContent = data.title || citySettings.title;
   const terrain = data.terrain;
-  if (data.has_architecture) element('scene-subtitle').textContent = 'Architectural colors mark reconstructed buildings. Other colors show height evidence.';
-  if (fabricMeshes.length) element('scene-subtitle').textContent = 'Select a building to inspect its facade, roof and height evidence.';
-  if (!model.hasTerrain) element('scene-subtitle').textContent = 'Public data reconstruction · flat terrain';
+  if (data.has_architecture) element('scene-subtitle').textContent = tr('Architectural colors mark reconstructed buildings. Other colors show height evidence.');
+  if (fabricMeshes.length) element('scene-subtitle').textContent = tr('Select a building to inspect its facade, roof and height evidence.');
+  if (!model.hasTerrain) element('scene-subtitle').textContent = `${tr('Public data reconstruction')} · ${tr('flat terrain')}`;
   if (model.hasTerrain && terrain.datum) {
     const note = document.createElement('p');
-    note.textContent = /vertical datum/i.test(terrain.datum) ? terrain.datum : `Terrain vertical datum: ${terrain.datum}`;
+    note.textContent = /vertical datum/i.test(terrain.datum) ? terrain.datum : tr('Terrain vertical datum: {datum}', {datum: terrain.datum});
     element('credits').append(note);
   }
   if (data.has_water_or_bridge) {
     const note = document.createElement('p');
-    note.textContent = 'River and bridge elevations are modeled.';
+    note.textContent = tr('River and bridge elevations are modeled.');
     element('credits').append(note);
   }
   creditsFor(data);
@@ -2903,7 +2916,7 @@ try {
   // The manifest selects content-hashed tile files and the current set of
   // baked parents. Revalidate it even when an older release is still cached.
   const response = await fetch(sceneUrl, {cache: 'no-cache'});
-  if (!response.ok) throw new Error(`Scene request failed (${response.status}).`);
+  if (!response.ok) throw new SceneError(tr('Scene request failed ({status}).', {status: response.status}));
   const data = await readScene(response);
   if (data.version === 2 && data.kind === 'street-atlas') {
     const {showAtlas, streetScene} = await import('./street-atlas.js');
@@ -2920,17 +2933,17 @@ try {
       sceneReady();
     }
   } else if (data.version === 3 && data.kind === 'city-tiles') {
-    if (data.bbox?.length !== 4 || !Array.isArray(data.tiles)) throw new Error('Unsupported scene bundle.');
+    if (data.bbox?.length !== 4 || !Array.isArray(data.tiles)) throw new SceneError(tr('Unsupported scene bundle.'));
     await loadViewer(data, sceneUrl);
   } else {
-    if (data.version !== 1 || data.bbox?.length !== 4 || !data.buildings?.features) throw new Error('Unsupported scene bundle.');
+    if (data.version !== 1 || data.bbox?.length !== 4 || !data.buildings?.features) throw new SceneError(tr('Unsupported scene bundle.'));
     await loadViewer(wrapScene(data), sceneUrl);
   }
 } catch (error) {
   console.error(error);
   window.__postcard?.end(false);
   sceneFailed(error);
-  statusStep.textContent = `${surveyMode ? 'Could not open the city survey.' : 'Could not open the city.'} ${error.message}`;
+  statusStep.textContent = `${surveyMode ? tr('Could not open the city survey.') : tr('Could not open the city.')} ${failureText(error)}`;
   mapStatus.querySelector('.street-pair').hidden = true;
   mapStatus.hidden = false;
 }

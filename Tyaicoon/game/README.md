@@ -51,6 +51,12 @@ Restart the dev server after rebuilding a district. It stages a snapshot of the 
 | Bus movement and selection | [timetable](src/transit-service.js), [lane paths](src/transit-lane-path.js), [follow camera](src/transit-follow.js), [fleet geometry](src/vehicle-fleet.js) | Stops, vehicle body, trip direction and continuity |
 | Search, selection, sharing and facts | [HUD](src/hud/hud.js), [selection](src/hud/selectable.js), [facts](src/hud/facts.js), [story lines](src/hud/discovery.js), [credits](src/hud/credits.js) | Click two neighbouring buildings and inspect their different sources |
 
+## Speak the city's language
+
+The interface is written in English. Add `"language": "pl"` to an area file to show a city in another language. The harness copies the field into `scene.json`. The viewer's build reads it, translates [index.html](index.html) and sets `<html lang>`. A visitor therefore sees one language from the first paint. Build the viewer with that scene's manifest, as the package command does.
+
+Write a text as `tr('Fly to {destination}', {destination})` and a count as `trn(n, '{n} stop', '{n} stops')` from [locale.js](src/locale.js). The English text is the key. Each language is one file in `src/locale/`, with every plural category of `Intl.PluralRules`. A missing entry falls back to English, and [the locale test](tests/locale.test.js) lists it. Register a new dictionary in `locale.js`. Names, stories and other study data stay in the language of the study.
+
 ## Share the engine with a city project
 
 Keep one source for reusable code. Pin a Tyaicoon commit in your city project and use the same checkout for development. Keep the city's entry HTML, data, local artwork and profiles in its own repository. A city can use the engine directly through `./city play PROFILE` or link its source files into the application's tree.

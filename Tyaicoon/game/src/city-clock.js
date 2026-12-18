@@ -1,3 +1,4 @@
+import {tr} from './locale.js';
 import * as THREE from 'three';
 import {setBuildingTime} from './building-light.js';
 import {skyLook, skyState, sunDirection} from './sun.js';
@@ -148,12 +149,12 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
       const tomorrow = new Date(Date.parse(local.date + 'T12:00Z') + dayMs).toISOString().slice(0,10);
       const events = solarEvents(midnight, civilInstant(tomorrow,'00:00',formatter), latitude, longitude);
       const display = t => t === undefined ? '—' : civilParts(t, formatter).time;
-      eventsLabel = 'Sunrise ' + display(events.rise) + ' · Sunset ' + display(events.set);
+      eventsLabel = tr('Sunrise {rise} · Sunset {set}', {rise: display(events.rise), set: display(events.set)});
     }
     const radiation = radiationAt(bundled?.rows, instant) ?? radiationAt(profile?.rows, instant);
     get('city-daylight').textContent = eventsLabel + ' · ' + (radiation
-      ? Math.round(radiation[0]) + ' W/m² · Satellite estimate (Open-Meteo)'
-      : 'Estimated from sun elevation');
+      ? Math.round(radiation[0]) + ' W/m² · ' + tr('Satellite estimate (Open-Meteo)')
+      : tr('Estimated from sun elevation'));
     illuminate?.(instant,local,radiation);
     if (label !== local.time) {
       input.value = local.time;

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-game-title="Explore the city" data-survey-title="City survey">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,7 +16,8 @@
         var survey = s === '1' || (s !== '0' && (p.get('shots') === '1' || p.get('bench') === '1' || p.has('view') ||
           p.has('blind') || p.has('stop') || p.get('street') === '1'));
         document.body.classList.toggle('game-view', !survey);
-        document.title = survey ? 'Tyaicoon · City survey' : 'Tyaicoon · Explore the city';
+        var words = document.documentElement.dataset;  // translated with the page (scripts/lib/page-language.mjs)
+        document.title = words.pageTitle ? words.pageTitle + (survey ? ' · ' + words.surveyTitle : '') : 'Tyaicoon · ' + (survey ? words.surveyTitle : words.gameTitle);
       })();
     </script>
     <div class="layout">

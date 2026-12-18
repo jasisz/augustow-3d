@@ -3,11 +3,15 @@
 // and the named views of monuments, schools, fountains, waterways and streets. Nothing here names a place, and
 // the search runs on this local index only (game/README.md, section 4).
 
-const KIND_LABEL = {
+import {tr} from '../locale.js';
+
+export const KIND_LABEL = {
   landmark: 'Landmark', district: 'District', monument: 'Monument', school: 'School', fountain: 'Fountain',
   water: 'Waterway', street: 'Street', place: 'Place', address: 'Address',
+  worship: 'Place of worship', health: 'Health', culture: 'Culture', office: 'Public office', station: 'Station', bridge: 'Bridge',
+  pier: 'Pier', lake: 'Lake', lock: 'Lock', park: 'Park', cemetery: 'Cemetery', beach: 'Beach',
 };
-export const kindLabel = kind => KIND_LABEL[kind] ?? 'Place';
+export const kindLabel = kind => tr(KIND_LABEL[kind] ?? 'Place');
 
 // Views of the scene that are searchable, with the kind each one gets. Road and fuel studies are research
 // captures with technical names: they stay in Survey mode.
@@ -120,8 +124,8 @@ export function buildPlaces(data) {
 export function shortList(places, {landmarks = 6, districts = 6} = {}) {
   const featured = kind => places.filter(place => place.featured && place.kind === kind).sort((a, b) => a.rank - b.rank);
   return [
-    {title: 'Landmarks', items: featured('landmark').slice(0, landmarks)},
-    {title: 'Districts', items: featured('district').slice(0, districts)},
+    {title: tr('Landmarks'), items: featured('landmark').slice(0, landmarks)},
+    {title: tr('Districts'), items: featured('district').slice(0, districts)},
   ].filter(group => group.items.length);
 }
 

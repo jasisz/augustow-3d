@@ -66,3 +66,177 @@ Numbers 10, 14, 14A and 16 stand 1.0-1.2 m nearer to the street and 0.6-0.8 m fu
 hide the outline under a flat strip 12 cm high. The outline of 13 reaches 2.2 m too far west. The lean-to of 2 is not on the map.
 
 Left out: 15A and the sheds in the back yards.
+
+## Cinema and schools (batch 4)
+
+The OSM ways of the schools given at first are the school grounds; the entries target the buildings on them.
+
+| Building | Way | Looked at | Main estimates |
+|---|---|---|---|
+| Kino Iskra, 3 Maja 38 | 245150840 | Street View 2024-09, three sides | left side towards the yard, roof vents, posters as plain colours |
+| SP 3, Mickiewicza 1 | 228291561 | Street View 2024-09, two street sides | courtyard, sports hall windows, windows behind spruces; hall roof is symmetrical here and is not in reality |
+| SP 4, Konopnickiej 5 | 228291565 | Street View 2024-08 from four sides | window places on the schoolyard side of the long wing, north side of the hall |
+| SP 6, Tartaczna 21 | 228291563 | Street View 2024-08, Commons photo 2021 | eastern half of the rear, east end, windows behind lime trees |
+| I LO, Śródmieście 31 | 244917846 | Street View 2013-05 and 2023-10, user panorama 2020-03, Commons photo 2013 | spacing of the long rows, eastern end; hall and courtyard show the look of 2013 |
+| II LO, al. Wyszyńskiego 1 | 198312071 | Street View 2026-05, user panorama 2020-03 | northern side wall, ground level at the rear |
+| ACE, al. Wyszyńskiego 3 | 256564962 | Commons photo 2021, Street View 2012 and 2023, user panorama 2019 | all walls towards the rear yard, workshops left blank |
+| Former Technical Schools (ZSZ 2), brick wing | 291358448 | four press and web photographs; no Street View in ul. Komunalna | number and spacing of windows, all levels, whole rear |
+| Former Technical Schools, three-storey block | 291358449 | press photograph, Street View 2024-09 from ul. Tytoniowa | windows, rear, low part |
+
+Not modelled: the dormitory (198312070) and the sports hall (405417898) beside ACE.
+
+Possibly from before 1940, no source found yet:
+- 291358448: yellow brick barracks with stepped parapets. The press calls the building historic; readers' comments name the Krechowiecki Uhlans. Worth checking for the "Dawniej" view.
+- 198312071: hipped tile-pattern roof, arched doorways and dormers; could also be from around 1950.
+
+## Ul. Kilińskiego (batch 5)
+
+Looked at in Street View of September 2024 (visual reference only); roofs from the GUGiK surface model and orthophoto. Openings were measured
+from the pictures and then compared with them from the same camera places; they are good to about 0.3-0.5 m.
+
+| No. | Way | What it is | Main estimates |
+|---|---|---|---|
+| 2 | 245884134 | low plastered house with a carved porch | window inside the porch, steps, rear |
+| 4 | 245884133 | two-storey white cube | left two thirds of the front (thujas), sides, rear |
+| 5 | 245936021 | white house with a covered terrace | wall behind the terrace, gable window places, rear |
+| 6 | 217424483 | crèche (Żłobek nr 1) | right half of the front (trees), ends, rear, low wing |
+| 8 | 245936020 | small red-brown boarded house | door, second front window, left gable, rear |
+| 8A | 245936022 | boarded block of flats with a loggia | openings inside the loggia, rear |
+| 10A | 245946323 | kindergarten (Przedszkole nr 4) | far part of the right wing (spruces), sides, rear; mural only hinted at |
+| 11 | 245272605 | long mint house with a timber porch | right gable window, rear |
+| 13 | 245274373 | narrow grey two-storey house | left side, rear, entrance |
+| 15 | 245946319 | **gone**: bare ground in the survey, fenced gravel lot in 2024 | drawn as a flat patch; should be removed from the map |
+| 16 | 245946331 | old cottage with a glazed veranda | left side, rear, rear wing |
+| 17 | 245946327 | unfinished concrete house | third floor, right side, rear, roof details; the cut-off corner is drawn square |
+| 18 | 245946322 | green boarded house | rear |
+| 19A | 245946321 | dark brown half of a long timber house | left front window, rear |
+| 19 | 245946325 | the other half, in pale siding | ground floor of the gable, entrance, rear |
+| 20 | 245946324 | long dark brown boarded house | dormer windows, rear buildings |
+| 21 | 245946332 | buff brick house with a hipped roof | garage side, long sides, rear |
+| 22 | 245946330 | apartments, gable closing the street | both sides, rear |
+| 23 | 245946329 | white villa with a terrace bay | openings behind the terrace, left side, rear |
+| 25 | 245946334 | symmetrical cottage with a porch | rear part's windows |
+| 27 | 245946326 | cream house with board shutters | left front window, doors, rear |
+
+Already in townhouses.py: 10 and Sienkiewicza 7.
+
+### Outlines against the survey
+
+21 is mapped as a U; a full house 8.6 x 18.3 m stands there and reaches 9 m nearer to the street. 5 has a shop bay 2.6 m before its outline, 4 is
+2 m deeper than mapped, 11 is 1 m longer on the right, 25 has a low rear part that the map lacks.
+
+### Looks pre-1940 (from the looks only, no source found)
+
+- 2: plaster with pilasters and panels, carved porch posts, on the old pavement line.
+- 11: long storey-high house, tall windows with transoms, steep roof, timber porch.
+- 16: cottage with a central glazed porch, clipped boarded gables, small panes.
+- 18: log-house proportions, clipped gables, tall cased windows; renovated.
+- 19 and 19A: one long timber house under one roof; 19 is hidden under siding.
+- 20: timber core; dormers and cladding are recent.
+- 25: strict symmetry, central porch, clipped gables; under siding.
+- 27: storey-high house on the pavement line with old board shutters.
+- 8 and 13: possible, but rebuilt or plain; least certain.
+
+The grey house with the round gable between 15 and 17 carries the plate "15 B" (way 440237090, no address in OpenStreetMap) and is modelled: built about 1990-2010.
+
+## No branding
+
+Shop signs, shop names and advertising boards are not modelled. They were taken out of Kilińskiego 5, 8A and 22, Kino Iskra (hanging sign and side
+banners) and Rajgrodzka 6A. Lettering that belongs to a building stays: the cinema's neon, schools, the kindergarten, house numbers.
+
+## Ul. Sienkiewicza (batch 6)
+
+Looked at in Street View of September 2024 (visual reference only), measured as in batch 5. Number 7 is in townhouses.py.
+
+| No. | Way | What it is | Main estimates |
+|---|---|---|---|
+| 1 | 245895957 | low olive house, painted pediments over the windows, box dormer | right gable, rear |
+| 2 | 245895955 | long cream corner house, clipped gables, green roof | side to ul. Kilińskiego, rear |
+| 6 | 245895963 | low boarded house deep in its garden | left half of the front, sides |
+| 8 | 245895964 | red boards, graphite trims, wide front gable | left gable windows, rear |
+| 10 | 245895959 | two storeys, pale siding, raised middle part, rust roof | left side, rear |
+| 12 | 245895958 | timber house in two colours, closed porch | place of the colour change, rear |
+| 14 | 245895969 | tall white house with two gables over a brick ground floor | sides, rear, ground floor on the right |
+| 16 | 245895961 | bungalow with a garage block | long sides, rear |
+| 18 | 245895269 | two-household house, brick-tiled bay with a terrace | gable windows, rear |
+| 18A | 245895262 | white house with a wide flush gable, green roof | right side, rear |
+| 20 | 245895258 | grey cube with a terrace bay | left side, rear |
+| 22 | 245895261 | small dark boarded house, orange roof | right gable, rear, window behind a tree |
+| 22A | 245948033 | behind the street, only roofs seen | **all walls and windows** |
+| 24 | 245895266 | long low house under creeper, diamond tiles and brown sheet | **all walls and openings** |
+| 26 | 245895260 | low house in white siding | left gable, rear |
+| 28 | 245895271 | white house with a small gabled dormer | gables, rear |
+| 7A | 245895960 | balcony under the roof along the whole front | door, steps, sides, rear |
+| 9 | 245895962 | salmon cube with a terrace bay | right side, rear |
+| 11 | 245895967 | cube in white siding with a balcony bay | bay window, left side, rear |
+| 13, 15 | 245895965, 245895968 | pair with loggias, ochre and grey | rear |
+| 15A | 245895954 | roofed balcony along the front | left two thirds of the front (conifers), left side, rear |
+| 19, 21 | 245895259, 245895275 | pair, blue-grey siding and mint plaster | sides, rear, entrance of 21 |
+| 23 | 245895263 | tall grey house with two pointed dormers | sides, rear |
+| 25 | 245895267 | bare cement gable to the street | sides, rear |
+| 27 | 245895265 | brown boards, front gable with a timber balcony | rear wing |
+| 29 | 245895264 | low cream house with a closed porch | side door, rear |
+| Hoża 33 | 245893992 | villa at the roundabout with a columned porch | side towards 29, rear |
+
+OpenStreetMap gives way 245893992 no address; the plate says 33 and the house stands on the corner with ul. Hoża.
+
+### Outlines against the survey
+
+14 stands about 1.8 m further left than its outline. 1, 9, 11, 13 and 15 reach 0.6-1.0 m nearer to the street, 19 and 21 stand 0.9 m further back,
+8 is 1.5 m deeper. 9 and 11 have terrace bays 1.4 m deep that the map lacks.
+
+## Ul. Żabia and ul. Polna (batch 7)
+
+Function `_zabia` (numbers 1, 3, 3A, 5, 9, 20; 7 is in townhouses.py) and `_polna` (1-31; 8 was made with ul. Rajgrodzka).
+Street View of August and September 2024 (Polna 4: August 2025), looked at again and measured against the survey. Heights of roofs come from the survey.
+
+| No. | way | what it looks like | estimates |
+|---|---|---|---|
+| Żabia 1 | 250102559 | olive house with a round-topped middle gable, white arcade | rear |
+| Żabia 3 | 250102557 | curved gable with a yellow panel, arcade on mauve columns | rear |
+| Żabia 3A | 250102558 | two pairs of steep dormers over deep eaves | columns and doors seen at a slant, rear |
+| Żabia 5 | 250102555 | long balconies under a vaulted roof, corner cut at an angle, passage | passage side, rear |
+| Żabia 9 | 250102553 | two grit-plaster towers with brick strips, the right one cut to the corner | left wall, rear |
+| Żabia 20 | 440236489 | narrow white house with loggias and a granite arcade | rear |
+| 1 | 250102556 | mauve cube | left side, rear |
+| 2 | 244874001 | long low pink house, white gable | rear; creeper on the corner left out |
+| 3 | 250102551 | red-brown cottage with a middle porch | left side, rear wing |
+| 3A | 1135268086 | sheds | **all walls** |
+| 4 | 250102564 | unpainted wooden house, clipped gable to the street | side windows further back, door, rear |
+| 9 | 250102550 | white house in an overgrown garden | **front**, left side, rear |
+| 10 | 439567092 | cream villa with a very steep gable and shutters | rear |
+| 11 | 439567111, 439567129 | grey-brown block in two halves | right upper windows (spruce), sides, rear |
+| 12 | 439567029 | white house with a clipped tile gable | left half of the front (tree), left side, rear |
+| 12A | 439567081 | cream house under dark shingles | right two thirds of the front (limes), right gable, rear |
+| 13 | 439567084 | grey-green cube | right two thirds of the front (spruces), sides, rear |
+| 14 | 439567060 | pale grey cube, one window a floor | sides, rear |
+| 14A | 1135268057 | terrace with geraniums | terrace height, left gable, sides, rear |
+| 17 | 439567121 | pale siding, bowed canopy | middle of the front (lime), sides, rear |
+| 19 | 439567165 | sage-green cube with a flower balcony | right side, rear |
+| 21 | 439567087 | long narrow single-slope building | left side, left part of the front (thujas) |
+| 23 | 439567151 | green and beige cube with a canopy | right side, rear |
+| 25 | 264420982 | tall gable with a timber balcony and truss | left side, rear |
+| 27 | 439567063 | apricot gable with outside stairs | right side, rear |
+| 29 | 440236716 | hidden; only the roof is known | **all walls and openings** |
+| 31 | 439567027 | wide brown roof, corner porch | ground floor, right side, rear |
+
+Way 439567129 has no address in OpenStreetMap; it is the right half of the house numbered 11.
+
+Outlines against the survey: Żabia 1 stands 1.3 m and Żabia 3, 3A and 5 about 2 to 3 m further left (south-east) than their outlines, Polna 1 stands 1.6 m further back,
+Polna 10 is 1.5 m wider on the right side.
+
+Looks pre-1940 (form only, no source found): Polna 2 (long low town house on the old building line), Polna 3 (symmetrical wooden cottage with a porch),
+Polna 4 (long wooden house with a clipped gable to the street). Ul. Żabia and ul. Polna lie outside the fitted photograph of 1944.
+
+## The aerial photograph of 30 October 1944
+
+`aerial1944-houses.json` says for each house of ul. Sienkiewicza and ul. Kilińskiego whether a building of the same shape stood at the spot.
+The low sun from the south-west lights the south-west roof slopes. Around Sienkiewicza the houses lie about 6 m south of today's outlines, around Kilińskiego
+about 8 m south-east; the streets show the same shift, so this is the fit of the photograph and not the houses.
+
+- Yes: Sienkiewicza 2, 12, 18, 24, 26; Kilińskiego 18, 20, 25, 27. Sienkiewicza 24 is the best match: even its rear wing and the two kinds of roof agree.
+- No, although the form looks old: Sienkiewicza 8, 10, 18A, 28, 29.
+- Houses that stood then and are gone: a long one between Sienkiewicza 14 and 16, one partly under 14, one at 20, reaching to the edge of 22, one between 9 and 11.
+- Kilińskiego 2-15B and Sienkiewicza 1 lie outside the photograph; exposure 957 of 26 October may cover them but is not fitted to the map.
+
+`dates-today.json` holds a range of building years for every house in this file.

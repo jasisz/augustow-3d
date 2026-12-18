@@ -16,6 +16,9 @@ params = {
               "mansard_sides"?: ["front", "back"]}],   # the top floor leans back by mansard_in_m under a steep sheet roof;
                                                   # mansard_shift_m moves that whole floor forward, e.g. as a ceiling over balconies,
                                                   # on every side or {"front": 0.5}
+  # "octagon": true cuts the corners of a body to equal sides (its rect should be square); its eight walls are numbered from the
+  # front, 0, towards the viewer's right, and take windows as {"kind": "facet", "body": 0, "face": 1, "width_m", "sill_m", "height_m"};
+  # "bands": [[low_m, high_m, color, out_m], ...] runs a cornice or string course round all walls of a body
   # a body also takes "color"?, "gable"? (its colour under a pitched roof) and "pattern"? as town_house `walls`
   "roofs"?: [...], "blocks"?: [...],              # pitched roofs over rectangles and loose boxes, as town_house `roof.parts`, `blocks`;
                                                   # a roof takes "gable"? and "pattern"? for the walls under its ends
@@ -32,7 +35,7 @@ params = {
   # a window also takes "arched"?, "surround"? and "lintel"? as in town_house; a roundel is a disc of width_m centred at sill_m
   # ("half"?: true for a semicircle standing on it) in the glass colour or its own "color", with a trim ring of frame_m
   "caps"?: [{"t_m", "d_m", "base_m", "width_m", "height_m", "kind": "onion" | "spire" | "chimney", "color"?, "top_m"?: 0, "overhang_m"?: 0.2, "octagon"?: true,
-             "drum_m"?: 2.0, "drum_color"?, "finial"?}],                                    # a helm or onion on an optional drum
+             "drum_m"?: 2.0, "drum_color"?, "openings"?: {"width_m", "height_m", "color", "sill_m"?}, "finial"?}],                                    # a helm or onion on an optional drum
   # a chimney is a round tapering shaft, width_m wide at the foot and top_m at the head: "pattern"?, "rings_m"?: [heights of iron
   # bands], "gallery_m"?: height of a railed gallery or [[height, colour], ...], "iron"?: colour of both, "bands"?: [colours from
   # the foot up, in equal lengths], "panels_m"?: [heights of rings of aerials], "strake"?: colour of a spiral fin at its head
@@ -50,7 +53,7 @@ from math import cos, hypot, pi, sin
 from shapely import unary_union
 from shapely.geometry import LineString, Point, Polygon
 
-from .landmark_generic import SINK_M, _declare_body, _finial, _onion, _require
+from .landmark_generic import SINK_M, _declare_body, _finial, _onion, _require, _tier_openings
 from .landmark_townhouse import _extras, _pane_samples, _pieces, _roof_part, _Street
 
 SIDES = ("front", "back", "left", "right")
@@ -90,7 +93,7 @@ class _Estate(_Street):
         self.owners = [{}] * self.bases         # the body that each zone belongs to
         for body in params["bodies"]:
             top, rise = float(body["height_m"]), float(body.get("mansard_m", 0))
-            zone = self.polygon.intersection(self.rect(body["rect_m"]))
+            zone = self.polygon.intersection(Polygon(self.octagon(body)) if body.get("octagon") else self.rect(body["rect_m"]))
             for niche in params.get("niches") or []:
                 zone = zone.difference(self.rect(niche))
             self.zones.append((zone, top - rise))
@@ -108,6 +111,13 @@ class _Estate(_Street):
     def rect(self, rect):
         t0, t1, d0, d1 = rect
         return Polygon([self.xz(t0, d0), self.xz(t1, d0), self.xz(t1, d1), self.xz(t0, d1)])
+
+    def octagon(self, body):
+        """The corners of an octagonal body; wall k runs from corner k to k + 1, wall 0 is the front."""
+        t0, t1, d0, d1 = body["rect_m"]
+        a, b = (t1 - t0) / (2 + 2 ** 0.5), (d1 - d0) / (2 + 2 ** 0.5)
+        return [self.xz(t, d) for t, d in ((t0 + a, d0), (t1 - a, d0), (t1, d0 + b), (t1, d1 - b), (t1 - a, d1), (t0 + a, d1),
+                                           (t0, d1 - b), (t0, d0 + b))]
 
     def solid(self, level):
         key = sum(height > level for _, height in self.zones), round(level, 2)
@@ -173,6 +183,8 @@ def _massing(st):
                     continue
                 middle = part.representative_point()
                 side = st.facing(a, b, (middle.x, middle.y))
+                for low, high, tint, out in body.get("bands") or []:
+                    st.surfaces.wall(side, 0, 1, low, high, tint, out)
                 x, z = side.at(0.5, -0.2)
                 if not st.solid(height + 0.1).covers(Point(x, z)):
                     st.surfaces.wall(side, 0, 1, height - 0.22, height + 0.04, st.sheet, 0.05)  # sheet coping
@@ -272,6 +284,8 @@ def _caps(st):
         if drum := float(spec.get("drum_m", 0)):
             st.model.cylinder((x, base + drum / 2, z), radius, radius, drum, spec.get("drum_color", st.wall), sides=sides,
                               yaw=st.yaw + turn, pattern=spec.get("drum_pattern"))
+            if spec.get("openings"):
+                _tier_openings(st.model, x, z, base, base + drum, width / 2, sides, turn, st.yaw, spec["openings"])
         top, kind, height = base + drum, spec["kind"], float(spec["height_m"])
         if kind == "onion":
             _onion(st.model, x, z, top, width / 2, height, color, 16)
@@ -341,7 +355,10 @@ def _lettering(st):
 
 
 def _window(st, side, at, wall, width, sill, height, offset=0.03, spec=None):
-    panel = st.panel(side, at, wall, width + 1.0)
+    _glazing(st, st.panel(side, at, wall, width + 1.0), width, sill, height, offset, spec)
+
+
+def _glazing(st, panel, width, sill, height, offset=0.03, spec=None):
     st.opening(panel, panel.length / 2, width, sill, height, dict(spec or {}, bars=False), frame=0.09, offset=offset)
     panes = 3 if width >= 2.1 else 2 if width >= 1.1 else 1
     for k in range(1, panes):
@@ -357,6 +374,12 @@ def _openings(width):
 
 
 def _stack(st, spec, sills):
+    if spec.get("kind") == "facet":
+        body = st.params["bodies"][spec["body"]]
+        ring, face, (t0, t1, d0, d1) = st.octagon(body), spec["face"], body["rect_m"]
+        panel = st.facing(ring[face], ring[(face + 1) % 8], st.xz((t0 + t1) / 2, (d0 + d1) / 2))
+        _glazing(st, panel, spec["width_m"], float(spec["sill_m"]), spec["height_m"], spec=spec)
+        return
     side, at, kind = spec["side"], float(spec["at_m"]), spec.get("kind", "window")
     if side not in SIDES:
         raise ValueError(f"{st.where}: unknown side {side!r}")

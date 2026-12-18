@@ -6,9 +6,9 @@ from harness.architecture import Model
 
 
 def build(**params):
-    frame = dict(id="test", ring=[[0, 0], [30, 0], [30, 12], [0, 12], [0, 0]], anchors={"front": [15, -10]}, params=dict(
+    frame = dict(id="test", ring=[[0, 0], [30, 0], [30, 12], [0, 12], [0, 0]], anchors={"front": [15, -10]}, params=dict(dict(
         front_at="front", base_m=4, colors=dict(wall="#cccccc", roof="#777777", glass="#334455", accent="#ff8800"),
-        bodies=[dict(rect_m=[0, 15, 3, 12], height_m=14), dict(rect_m=[15, 30, 5, 12], height_m=17, mansard_m=3)], **params))
+        bodies=[dict(rect_m=[0, 15, 3, 12], height_m=14), dict(rect_m=[15, 30, 5, 12], height_m=17, mansard_m=3)]), **params))
     model = Model()
     estate_block(model, frame)
     return model
@@ -52,6 +52,11 @@ class EstateBlockTest(unittest.TestCase):
             if p.get("color") == "#abcdef" for v in p["vertices"]]
         plain, deep = reach(), reach(verge_m=[1.25, 0.25])
         self.assertAlmostEqual((max(deep) - min(deep)) - (max(plain) - min(plain)), 1, places=3)
+
+    def test_an_octagonal_body_takes_windows_on_its_slanting_walls(self):
+        body = dict(rect_m=[0, 9, 3, 12], height_m=14, octagon=True, bands=[[5, 5.3, "#fedcba", 0.1]])
+        model = build(bodies=[body], stacks=[dict(kind="facet", body=0, face=1, width_m=1, sill_m=2, height_m=1.5)])
+        self.assertTrue(any(p.get("color") == "#fedcba" for p in model.parts))
 
     def test_a_stack_beside_the_building_is_an_error(self):
         with self.assertRaises(ValueError):

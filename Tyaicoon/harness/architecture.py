@@ -219,7 +219,6 @@ def compile_architecture(context, buildings, geography):
             if not line or line["geometry"]["type"] != "LineString":
                 raise ValueError(f"Missing deck alignment for {target}.")
             frame["line"] = local(line["geometry"]["coordinates"])
-        model = Model()
         if access := spec.get("roof_access"):
             for ramp in [access, *access.get("other_ramps", [])]:
                 drive = features.get(ramp["feature"])
@@ -244,17 +243,27 @@ def compile_architecture(context, buildings, geography):
                 frame["roof_aisles"].append(local(aisle["geometry"]["coordinates"]))
         if spec["recipe"] not in recipes:
             raise ValueError(f"Unknown recipe {spec['recipe']!r} for {target}. Choose from {sorted(recipes)}")
-        recipes[spec["recipe"]](model, frame)
-        if not model.parts:
-            raise ValueError(f"Empty landmark model for {target}.")
-        for ring in model.ground_cover:
+        def compile_model():
+            model = Model()
+            recipes[spec["recipe"]](model, frame)
+            if not model.parts:
+                raise ValueError(f"Empty landmark model for {target}.")
+            return model.parts, model.ground_cover
+
+        if root := getattr(context, "build_cache", None):
+            from .build_cache import recipe
+
+            parts, ground_cover = recipe(root, spec, feature, frame, compile_model)
+        else:
+            parts, ground_cover = compile_model()
+        for ring in ground_cover:
             _clear_paths(Polygon([(lon + x / metres_lon, lat - z / 111132) for x, z in ring]), geography)
         result.append(
             dict(
                 target=target,
                 origin=[round(lon, 10), round(lat, 10)],
                 name=spec.get("name") or feature["properties"].get("name"),
-                parts=model.parts,
+                parts=parts,
                 evidence=spec["evidence"],
                 sources=spec["sources"],
             )

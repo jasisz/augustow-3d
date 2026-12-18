@@ -5,6 +5,8 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 import {generatorHash} from './scripts/lib/generator-hash.mjs';
+import {titlePage, translatePage} from './scripts/lib/page-language.mjs';
+import {tr} from './src/locale.js';
 
 // __TILE_GENERATOR__: the generator version of baked HLOD parents (docs/PERFORMANCE.md 2.7), from the source of
 // the modules this viewer is built from; tile-build.js uses a bundle's baked parents only when it matches. The
@@ -54,7 +56,7 @@ function showStreetPair(profiles) {
     index = Math.max(0,parseInt(sessionStorage.getItem(key),10)) % profile.pairs.length || 0;
     if (!window.__postcard) sessionStorage.setItem(key, String(index + 1));
   } catch {}
-  root.querySelector('.street-kicker').textContent = profile.city + ' · Street names';
+  root.querySelector('.street-kicker').textContent = profile.city + ' · ' + profile.kicker;
   root.querySelectorAll('.street-word').forEach((el,i) => {
     const [name,meaning] = profile.pairs[index][i];
     el.querySelector('b').textContent = name;
@@ -73,7 +75,7 @@ function streetProfiles() {
       if (!glosses[name]) throw Error('Missing street translation: ' + name);
       return [name,glosses[name]];
     }));
-    return {scene:config.scene,city:config.city,pairs,defaultScene:process.env.VITE_DEFAULT_SCENE};
+    return {scene:config.scene,city:config.city,kicker:tr('Street names'),pairs,defaultScene:process.env.VITE_DEFAULT_SCENE};
   });
 }
 
@@ -102,6 +104,12 @@ function startPageScript(postcard, clock) {
         {tag: 'script', children: '(' + showStreetPair.toString() + ')(' + pairs + ');', injectTo: 'body'}];
     },
   };
+}
+
+// The page speaks the language of its scene (the manifest's `language`, written from the area file by the harness).
+// Its browser tab has the area's `page_title`.
+function pageLanguage(tag, title) {
+  return {name: 'page-language', transformIndexHtml: {order: 'pre', handler: html => titlePage(translatePage(html, tag), title)}};
 }
 
 // Serve the allowlisted package only. Keep the study, source cache and build diagnostics off HTTP.
@@ -154,7 +162,7 @@ export default defineConfig(({command}) => {
     // Keep worker URLs relative to the installed package in development.
     optimizeDeps: {exclude:['three-mesh-bvh']},
     define: build ? {__TILE_GENERATOR__: JSON.stringify(generatorHash()), __BUILD__: JSON.stringify(build)} : {},
-    plugins: [demoSite(),startPageScript(opening, initialClock), ...(build ? [{
+    plugins: [demoSite(),pageLanguage(manifest?.language, manifest?.page_title),startPageScript(opening, initialClock), ...(build ? [{
       name: 'version-file',
       generateBundle() { this.emitFile({type: 'asset', fileName: 'version.json', source: JSON.stringify(build) + '\n'}); },
     }] : [])],

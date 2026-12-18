@@ -5,9 +5,8 @@ A pipeline is an ordered list of stages. Each stage reads and writes named slots
 declares them; `ALL` stands for every public slot (a legacy function that takes the whole scene). The cache key of
 a stage is the hash of its name, version, code (its source and every harness module it imports, transitively),
 the hashes of the slots it reads, and the dependencies it was seen to use while it ran: the configuration keys and
-build arguments it read, and the files it opened (project files by digest, source cache files by size and
-modification time). A later run is a hit when the key matches and every recorded dependency is unchanged; the hit
-restores the slots the stage wrote, the source receipts it recorded and the context fields it set.
+build arguments it read, and the files it opened (by content digest). A later run is a hit when the key
+matches and every recorded dependency is unchanged. The hit restores the slots the stage wrote, the source receipts it recorded and the context fields it set.
 
 After every stage the runner hashes every slot and fails when a slot changed that the stage did not declare
 (`StageError`), so a missing declaration cannot make a cached rebuild differ from a cold one.
@@ -339,25 +338,27 @@ def _file_state(path, cache_root):
     path = Path(path)
     if not path.exists():
         return None
-    if cache_root and path.is_relative_to(cache_root):
-        stat = path.stat()  # source cache files are immutable and checked by their receipts
-        return f"size:{stat.st_size}:mtime:{stat.st_mtime_ns}"
     return _file_digest(path) if path.is_file() else "directory"
 
 
 def _file_label(path, cache_root, config_root=None):
     path = Path(path)
+    if path.is_relative_to(ROOT / "generated" / ".cache"):
+        return None  # Derived results are not source dependencies of the calling stage.
     if path.is_relative_to(ROOT):
         return "root:" + str(path.relative_to(ROOT))
     if cache_root and path.is_relative_to(cache_root):
         return "cache:" + str(path.relative_to(cache_root))
     if config_root and path.is_relative_to(config_root):
         return "config:" + str(path.relative_to(config_root))
-    return None
+    # A study may import a catalogue from a sibling directory.
+    return "absolute:" + str(path)
 
 
 def _resolve_label(label, cache_root, config_root=None):
     kind, _, rest = label.partition(":")
+    if kind == "absolute":
+        return Path(rest)
     return {"root": ROOT, "cache": Path(cache_root or "."), "config": Path(config_root or ".")}[kind] / rest
 
 
@@ -640,8 +641,8 @@ class StageStore:
 
     def __init__(self, root):
         self.root = Path(root).expanduser().resolve()
-        if self.root.is_relative_to(ROOT):
-            raise ValueError("Choose a stage cache outside the project.")
+        if self.root.is_relative_to(ROOT) and not self.root.is_relative_to(ROOT / "generated" / ".cache"):
+            raise ValueError("Choose a stage cache outside the project or in generated/.cache.")
         self.used = []
 
     def _directory(self, area, stage, static):

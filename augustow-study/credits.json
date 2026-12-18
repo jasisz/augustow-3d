@@ -9,7 +9,7 @@
     ],
     [
       "Mapa",
-      "OpenStreetMap contributors"
+      "współtwórcy OpenStreetMap"
     ],
     [
       "Teren i wysokości",
@@ -18,10 +18,6 @@
     [
       "Modelowanie",
       "Claude i Codex"
-    ],
-    [
-      "City construction & game engine",
-      "Tyaicoon"
     ]
   ],
   "cityRepository": "https://github.com/jasisz/augustow-3d"

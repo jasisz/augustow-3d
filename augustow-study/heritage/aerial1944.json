@@ -1,0 +1,57 @@
+[
+ {
+  "name": "Partyzantow/Szpitalna",
+  "pixel": [
+   698.7,
+   777.7
+  ],
+  "place": [
+   22.988591,
+   53.84796
+  ]
+ },
+ {
+  "name": "Kasztanowa bend",
+  "pixel": [
+   765.9,
+   953.7
+  ],
+  "place": [
+   22.989648,
+   53.846835
+  ]
+ },
+ {
+  "name": "Sienkiewicza/Kilinskiego",
+  "pixel": [
+   209.5,
+   1018.4
+  ],
+  "place": [
+   22.983855,
+   53.845479
+  ]
+ },
+ {
+  "name": "Sienkiewicza/Hoza",
+  "pixel": [
+   447.6,
+   1352.3
+  ],
+  "place": [
+   22.987318,
+   53.843679
+  ]
+ },
+ {
+  "name": "Hoza/Mlynska",
+  "pixel": [
+   289.8,
+   1476.5
+  ],
+  "place": [
+   22.986055,
+   53.842754
+  ]
+ }
+]

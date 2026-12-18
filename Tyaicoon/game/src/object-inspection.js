@@ -1,3 +1,4 @@
+import {tr} from './locale.js';
 import {lightState,nightLook,windowSpec} from './building-light.js';
 
 export const outdoorAdNames = {billboard: 'Billboard', panel: 'Advertising panel', banner: 'Advertising banner', 'poster-column': 'Poster column'};
@@ -11,7 +12,7 @@ export function buildingTitle(properties, architecture) {
   if (name) return name;
   if (activity?.addresses?.length) return activity.addresses[0].label;
   const use = activity?.use;
-  return use && use !== 'unknown' ? readable(use) + ' building' : 'Building';
+  return use && use !== 'unknown' ? tr(readable(use) + ' building') : tr('Building');
 }
 
 export function buildingSummary(properties, row, source, architecture) {
@@ -21,7 +22,7 @@ export function buildingSummary(properties, row, source, architecture) {
   row('Address',addresses.join(' · '));
   row('Use',readable(a.use));
   const purposes = a.registeredPurposes ?? [];
-  row('Registered purpose',[...new Set(purposes.map(r=>r.label || 'Code '+r.code))].join(' · '));
+  row('Registered purpose',[...new Set(purposes.map(r=>r.label || tr('Code {code}', {code: r.code})))].join(' · '));
   row('Condition',readable(a.condition));
   row('Building hours',a.hours);
   const state = document.createElement('span');
@@ -33,7 +34,7 @@ export function buildingSummary(properties, row, source, architecture) {
   row('Light now',state);
   if (a.facade) row('Facade installation',a.facade.description);
   for (const unit of a.premises) {
-    row('Premises', [unit.name,readable(unit.category),unit.level != null && 'Level '+unit.level,unit.opening_hours].filter(Boolean).join(' · '));
+    row('Premises', [unit.name,tr(readable(unit.category)),unit.level != null && tr('Level {n}', {n: unit.level}),unit.opening_hours].filter(Boolean).join(' · '));
   }
   return () => {
     row('Mapped type',a.mappedType);
@@ -52,11 +53,11 @@ export function buildingSummary(properties, row, source, architecture) {
 export function lightDescription(spec,hasWindows=true,id) {
   spec = windowSpec(spec,id);
   const s = lightState(spec);
-  const windows = !spec ? 'Window schedule unavailable' : spec.profile === 'dark' ? 'Interior lights off' :
-    s.night <= .01 ? 'Daylight' : !hasWindows ? 'Interior glazing unmodeled' : 'Window lighting target '+Math.round(s.fraction*100)+'%';
-  const floor = hasWindows && spec?.groundHours && s.night > .01 ? ' · ground floor '+Math.round(s.ground*100)+'%' : '';
-  return windows + floor + (spec?.facade ? (s.facade ? ' · facade lit' : ' · facade off') : '') +
-    (spec ? ' · simulation'+(s.hoursApplied ? ' using mapped hours' : '') : '');
+  const windows = !spec ? tr('Window schedule unavailable') : spec.profile === 'dark' ? tr('Interior lights off') :
+    s.night <= .01 ? tr('Daylight') : !hasWindows ? tr('Interior glazing unmodeled') : tr('Window lighting target {n}%', {n: Math.round(s.fraction*100)});
+  const floor = hasWindows && spec?.groundHours && s.night > .01 ? ' · '+tr('ground floor {n}%', {n: Math.round(s.ground*100)}) : '';
+  return windows + floor + (spec?.facade ? ' · '+(s.facade ? tr('facade lit') : tr('facade off')) : '') +
+    (spec ? ' · '+(s.hoursApplied ? tr('simulation using mapped hours') : tr('simulation')) : '');
 }
 
 export function visibleObject(object) {

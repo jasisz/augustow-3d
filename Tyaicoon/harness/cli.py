@@ -2,6 +2,7 @@
 """Plan research, build offline districts and package scenes for a viewer."""
 
 import argparse
+import fcntl
 import json
 import os
 import sys
@@ -10,13 +11,13 @@ from pathlib import Path
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
-from . import experience, research, scene_tiles, stages
+from . import build_cache, experience, research, scene_tiles, stages
 from .area_pipeline import AREA, scene_of
 from .bundle_io import store
 from .context import DEFAULT_CACHE, ROOT, BuildContext, area, digest, write_json
 from .geography_osm import OSM_SOURCE
 from .package import package
-from .validation import validate_scene, verify
+from .validation import validate_scene, verify, verify_manifest
 
 OUTPUT = ROOT / "generated"
 
@@ -53,10 +54,30 @@ def export(path, out, city=None):
 
 def build(args):
     config = load_area(args.config)
+    directory = args.output / config["id"]
+    directory.mkdir(exist_ok=True, parents=True)
+    # A second build of the same output must not prune tiles the first is still publishing.
+    lock = os.open(directory, os.O_RDONLY)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        _build(args, config, directory)
+    finally:
+        os.close(lock)
+
+
+def _build(args, config, directory):
     if args.tiles:
         scene_tiles.city_frame(args.config)
     context = BuildContext(config, args.cache, offline=True)
-    stage_cache = None if args.no_stage_cache else stages.StageStore(stages.default_root(context.cache))
+    stage_cache = root = None
+    if not args.no_stage_cache:
+        version = build_cache.source_key()
+        scope = build_cache.fingerprint([
+            str(context.cache), list(map(str, context.roots)), config["_directory"], str(directory.resolve()),
+        ])
+        root = build_cache.CACHE / scope / version
+        context.build_cache = root
+        stage_cache = stages.StageStore(root / "stages")
     state = {}
     rows = AREA.run(context, state, args, store=stage_cache)
     scene, lanes = scene_of(state, config)
@@ -76,13 +97,20 @@ def build(args):
         add_water_service(scene, json.loads(profile_path.read_text()), folder=profile_path.parent)
     scene["experience"] = experience.derive(scene, config.get("experience"))
     experience.validate(scene["experience"], scene)
+    if language := config.get("language"):
+        scene["language"] = language
+    if page_title := config.get("page_title"):
+        scene["page_title"] = page_title
+    if config.get("search_file"):
+        from .search_index import build as build_search
+
+        scene["search"] = build_search(context, scene, directory)
     if config.get("intro_file") or config.get("credits_file"):
         from .presentation import compile_presentation
 
         scene["presentation"] = compile_presentation(context, scene)
-    validate_scene(scene)
-    directory = args.output / config["id"]
-    directory.mkdir(exist_ok=True, parents=True)
+    # The canonical writer below rejects non-finite numbers during encoding.
+    validate_scene(scene, check_json=False)
     if lanes:
         reference = store(directory, "traffic-network", lanes)
         scene["trafficNetwork"] = dict(
@@ -126,7 +154,7 @@ def build(args):
     for label, name in config.items():
         if label.endswith("_file") and isinstance(name, str):
             inputs[label] = digest(context.reference(name))
-    write_json(path, scene)
+    scene_hash, shared = build_cache.write_scene(path, scene)
     write_json(
         directory / "sources.json",
         dict(
@@ -135,28 +163,37 @@ def build(args):
             bbox=config["bbox"],
             sources=scene["sources"],
             inputs=inputs,
-            scene_sha256=digest(path),
+            scene_sha256=scene_hash,
         ),
     )
     hits = stages.write_manifest(directory / "stages.json", AREA, config["id"], rows, stage_cache)
     if stage_cache:
         stage_cache.record_run(config["id"])
-    verify(directory)
+        stage_cache.prune()
+    verify_manifest(directory, scene, validated=True)
     print(
         f"{scene['title']}  |  {len(scene['buildings']['features'])} buildings  |  "
         f"{len(scene['geography']['features'])} geographic features  |  "
         f"{len(scene['vegetation']['features'])} trees"
     )
-    print(f"{hits}/{len(rows)} stages cached  |  SHA-256 {digest(path)}")
+    print(f"{hits}/{len(rows)} stages cached  |  SHA-256 {scene_hash}")
     print(path)
     if args.tiles:
         bundle = directory.with_name(directory.name + "-tiles")
-        export(path, bundle, args.config)
-        if config.get("facts") or config.get("stories_file"):
-            from .district_facts import compile_facts
+        # Normalize tuples and mapping keys exactly as a standalone export does.
+        primary = json.loads(path.read_bytes())
+        with build_cache.TileWriter(bundle, root, shared) as writer:
+            manifest = scene_tiles.export_path(path, bundle, args.config, primary=primary, writer=writer)
+            if config.get("facts") or config.get("stories_file"):
+                from .district_facts import compile_facts
 
-            compile_facts(bundle, scene, config)
-            verify(bundle, json.loads(path.read_text()))
+                compile_facts(bundle, scene, config, cache=root)
+            verify_manifest(
+                bundle, json.loads((bundle / "scene.json").read_bytes()), primary,
+                validated=True, receipts=writer,
+            )
+        print(scene_tiles.summary(manifest, bundle))
+        print(f"Verified {bundle / 'scene.json'}")
     if args.preview:
         preview(path)
 
@@ -204,7 +241,8 @@ def main():
     builder.add_argument("--preview", action="store_true", help="Write an illustrated SVG map.")
     builder.add_argument("--output", type=Path, default=OUTPUT)
     builder.add_argument("--cache", type=Path, default=os.environ.get("CITY_CACHE", DEFAULT_CACHE))
-    builder.add_argument("--no-stage-cache", action="store_true", help="Recompute all stages.")
+    builder.add_argument("--no-stage-cache", "--no-cache", action="store_true",
+                         help="Recompute all stages, models, tiles and facts without the build cache.")
     builder.add_argument("--offline", action="store_true", help="Local inputs only (the default).")
     commands.add_parser("stages", help="List stages, versions and their dependencies.")
     for command, help_text in [

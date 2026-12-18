@@ -1,5 +1,12 @@
+import {language, tr, trData} from '../locale.js';
+import {dateText} from './fact-text.js';
+
 // Compose the register from the same manifest the viewer actually opened.
 // Keep each attribution, even when two records reference the same service.
+// A source as a visitor reads it: known names and terms, and dates, in the page's language.
+export const sourceWords = text => trData(text);
+export const readableDate = date => language() === 'en' ? date : dateText(date) || date;
+
 export function webLink(value) {
   try {
     const url = new URL(value);
@@ -9,9 +16,9 @@ export function webLink(value) {
 
 // Structured manifests record the newest source date, not the build time.
 export function factDateLabel(built) {
-  if (typeof built === 'string' && built.trim()) return 'City facts compiled ' + built.trim();
+  if (typeof built === 'string' && built.trim()) return tr('City facts compiled {date}', {date: readableDate(built.trim())});
   const date = built?.sources_date;
-  return typeof date === 'string' && date.trim() ? 'Latest city facts source · ' + date.trim() : null;
+  return typeof date === 'string' && date.trim() ? tr('Latest city facts source · {date}', {date: readableDate(date.trim())}) : null;
 }
 
 const licences = {

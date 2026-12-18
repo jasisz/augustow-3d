@@ -10,11 +10,13 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import dates
 from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
 
 HERE = Path(__file__).resolve().parent.parent
-BBOX = [22.9715, 53.8405, 23.0425, 53.8585]        # from the market to the sawmill in Lipowiec
+BBOX = [22.9715, 53.8395, 23.0425, 53.8645]        # from the market to the sawmill in Lipowiec, north to the barracks and the yacht club
+YEAR = 1939
 KX, KY = 111320 * math.cos(math.radians(53.844)), 111132
 SE, NE = (.819, -.574), (.574, .819)              # the two directions of the town's old grid
 minus = lambda v: (-v[0], -v[1])  # noqa: E731
@@ -34,24 +36,26 @@ def faded(value):
     return value
 
 
-# From the heritage list's own notes: "d. ul. Wilcza (późniejsza ul. Polna)", "d. ul. Szewskiej i Ruskiej (ob. Kilińskiego i Sienkiewicza)".
-OLD_NAMES = {"Polna": "Wilcza (dziś Polna)", "Jana Kilińskiego": "Szewska (dziś Kilińskiego)", "Henryka Sienkiewicza": "Ruska (dziś Sienkiewicza)"}
+# Dluga: captions of postcards of 1907-1910. The rest from the heritage list's own notes: "d. ul. Wilcza (późniejsza ul. Polna)", "d. ul. Szewskiej i Ruskiej (ob. Kilińskiego i Sienkiewicza)".
+OLD_NAMES = {"Polna": "Wilcza (dziś Polna)", "Jana Kilińskiego": "Szewska (dziś Kilińskiego)", "Henryka Sienkiewicza": "Ruska (dziś Sienkiewicza)",
+             "3 Maja": "Długa (dziś 3 Maja)"}
 COMMONS = "https://commons.wikimedia.org/wiki/Category:Augustów"
 
 
 # Modelled by hand and plainly of after the war by their form: pavilions, cube houses, offices, blocks, garages, Atol.
-LATER = set("""244913029 1085184707 217424476 228291562 244870505 244948049 244873559 245163301 244869342 244869487 244949309 245475204
-440039779 245475775 250102561 439609924 439609953 439609919 439610482 439609681 439610499""".split())
+LATER = set("""244913029 1085184707 217424476 228291562 244870505 244948049 244873559 245163301 244869342 244949309 245475204
+440039779 245475775 250102561 439609924 439609953 439609919 439610482 439609681 439610499 245150840 228291561 244917846 256564962 291358449
+299798341 1076846532 1076846536 1076846537 1077415768 245869187""".split())
 NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kindergarten", "service", "electricity", "greenhouse"}
 
 
-def surely_later(way, t, plan, record, modelled):
+def surely_later(way, t, plan, record, name):
     """Not in Augustow before 1940 beyond reasonable doubt; whatever is merely undated stays, in white.
     The rules are estimates from form: no house of the old town had four full storeys or a wide flat roof."""
     if way in LATER or t.get("building") in NEW_KINDS or re.match(r"19[4-9]\d|20\d\d", t.get("start_date", "")):
         return True
-    if modelled:
-        return False
+    if name:                                       # modelled from photographs: its name tells
+        return bool(re.match(r"(Blok|Pawilon|Biurowiec|Garaż|Sklep|Dom handlowy|Przedszkole|Żłobek|Szkoła|Dom wielorodzinny|Dom z apart)", name))
     height, flat = record.get("height_m", 0), record.get("roof_shape") == "flat"
     storeys = int(t["building:levels"]) if t.get("building:levels", "").isdigit() else 0
     return storeys >= 4 or height >= 14 or flat and (height >= 6 or plan.area >= 400)
@@ -157,13 +161,17 @@ def market_church():
     blocks += [dict(rect_m=[c - 2.1, c - 1.35, -1.2, .1], from_m=-.5, to_m=5.2, color=white, top=trim), dict(rect_m=[c + 1.35, c + 2.1, -1.2, .1], from_m=-.5, to_m=5.2, color=white, top=trim),
               *[dict(rect_m=[c - a, c + a, 3.1 - a, 3.1 + a], from_m=y, to_m=y + .35, color=trim, top=tin) for a, y in ((3.35, 8.5), (3.3, 14.6), (2.5, 18.6))],
               *[dict(rect_m=[c - 2.4, c + 2.4, -1.4 - k * .35, -1.2], from_m=-.5, to_m=.6 - k * .2, color="#a9a59a", top="#a9a59a") for k in range(3)]]
+    for way in (-1, 1):                                          # the white wall in line with the front, a gate on each side
+        for a, b, high, tint in ((3.1, 7.2, 1.5, white), (7.2, 7.6, 1.8, white), (7.6, 9.2, 1.4, "#4a4744"), (9.2, 9.6, 1.8, white), (9.6, 24, 1.5, white)):
+            x0, x1 = sorted((c + way * a, c + way * b))
+            blocks.append(dict(rect_m=[x0, x1, .3, .4 if high == 1.4 else .65], from_m=-.5, to_m=high, color=tint, top=trim if tint == white else tint))
     st = S("front", "door", c, width_m=1.7, height_m=3.4, sill_m=.6)
     for s, at in (("front", c), ("back", c), ("left", 3.1), ("right", 3.1)):
         st += S(s, "window", at, sill_m=9.9, height_m=3.2, width_m=1.5, arched=True, surround=True, from_m=None if s != "back" else 23)
     for s in ("left", "right"):
         st += S(s, "window", 9.6, sill_m=2.4, height_m=2.8, width_m=1.2, arched=True, surround=True) + S(s, "window", 18.0, 19.7, 21.4, sill_m=3.4, height_m=3.0, width_m=1.0, arched=True, surround=True) + S(s, "window", 14.4, 25, sill_m=2.6, height_m=2.6, width_m=.9, arched=True)
         st += S(s, "roundel", 19.7, sill_m=7.3, width_m=6.4, half=True, color=white, frame_m=.35, wall_m=7) + S(s, "roundel", 3.1, sill_m=7.2, width_m=1.0)
-    return ghost(3, "Cerkiew św. św. Piotra i Pawła (1884–1926)", (22.97894, 53.843839), minus(NE), W, L, dict(
+    return ghost(3, "Cerkiew św. św. Piotra i Pawła (1884–1926)", (22.97894, 53.843839), SE, W, L, dict(
         colors=colors(white, tin, trim), bodies=bodies, roofs=roofs, blocks=blocks, stacks=st,
         caps=[dict(t_m=c, d_m=3.1, base_m=14.9, width_m=4.6, height_m=.01, drum_m=3.8, octagon=True, kind="spire"),
               dict(t_m=c, d_m=3.1, base_m=18.9, width_m=4.5, height_m=6.8, octagon=True, kind="spire", top_m=.9, overhang_m=.3),
@@ -171,7 +179,9 @@ def market_church():
               dict(t_m=c, d_m=19.7, base_m=10.4, width_m=3.6, height_m=5.2, drum_m=4.2, octagon=True, kind="onion", finial=CROSS)]),
         "From a postcard: a three-tiered bell tower with an octagon and a spire over the gabled porch, a nave and a square body with rounded "
         "gables under one onion dome. Pulled down in 1926. Wikipedia puts it where the column of Sigismund Augustus stands today. The "
-        "tower facing south-west is inferred from two postcards (the long side on the open cobbles, the garden behind).")
+        "tower faces south-east, to the side of the post office: on a German postcard of the First World War (Marktplatz, rechts Feldpost) the lodge that "
+        "still stands shows its long side and its north-east end beside the front of the church, so both were seen from the east; a second one from "
+        "the south-west agrees. The perspective puts the tower about 15 m south-east of the column, give or take 15 m. Postcards looked at, not copied.")
 
 
 def river_church():
@@ -218,26 +228,98 @@ def butchers_prayer_house():
 
 
 def evangelical_church():
-    """Only words survive: timber, columns, a tiled and later a sheet roof. It stands pale, as a plain hall of its time."""
-    W, L, out = 11, 19, 2.6
-    wall, tin = "#b99b6c", "#8d9290"
-    st = S("left", "window", 5.5, 9, 12.5, 16, sill_m=2.0, height_m=2.6, width_m=1.2, arched=True)
-    st += S("right", "window", 5.5, 9, 12.5, 16, sill_m=2.0, height_m=2.6, width_m=1.2, arched=True)
-    st += [dict(side="front", kind="door", at_m=W / 2, width_m=1.8, height_m=2.9, sill_m=.3, steps=2)]
-    columns = [dict(rect_m=[t - .22, t + .22, .15, .59], from_m=-.3, to_m=5.2, color="#e9e2d0", top="#e9e2d0") for t in (1.4, 4.2, W - 4.2, W - 1.4)]
-    hall = faded(dict(
-        colors=colors(wall, tin, "#efe8d6"), bodies=[dict(rect_m=[0, W, out, L], height_m=5.2, pattern="timber")],
-        roofs=[dict(rect_m=[0, W, 0, L], kind="gable", ridge="perpendicular", eave_m=5.2, ridge_m=8.9, overhang_m=.35, gable=wall, pattern="timber")],
-        blocks=columns + [dict(rect_m=[0, W, 0, .6], from_m=4.8, to_m=5.2, color="#e9e2d0", top="#e9e2d0")], stacks=st))
-    # The stone of 1915 is known from a photograph, so it keeps its colours; its exact spot in the churchyard is not known.
-    field, stone = "#8f8a7f", "#b9b4a8"
-    hall["blocks"] = hall["blocks"] + [
-        dict(rect_m=[-6.6, -3.4, 8.2, 9.4], from_m=-.4, to_m=1.1, color=field, top=stone),
-        dict(rect_m=[-5.55, -4.45, 8.6, 9.0], from_m=1.1, to_m=2.2, color=stone, top=stone),
-        dict(rect_m=[-5.4, -4.6, 8.62, 8.98], from_m=2.2, to_m=2.5, color=stone, top=stone)]
-    return ghost(12, "Kościół ewangelicki (1841 – II wojna światowa), wygląd nieznany", (22.983762, 53.845068), (.574, .819), W, L, hall,
-        "Known from Wikipedia after Szlaszynski and Makowski (2007): timber, designed by Hipolit Kossuth in 1834, finished in 1841, tiled and from 1890-1892 "
-        "under a sheet roof, its columns repaired in 1851. No picture found: the hall, the portico and the side it faced are assumed, hence the pale colours. Beside it the memorial stone of the German war graves, after a photograph of July 1915 on fotopolska.eu (object b319981, looked at, not copied); a comment there places it in the churchyard. Its exact spot is estimated.")
+    """An octagon under a tent roof with a glazed lantern, a sacristy on one side and the porch on the other; war graves of 1915 before it."""
+    R, D, L = 2.8, 12.1, 18.6                                    # the octagon starts at R and is D across
+    wall, white, tin, wood = "#ab9370", "#f1ede2", "#80837f", "#8b7355"
+    arch = dict(width_m=1.35, sill_m=1.65, height_m=2.45, arched=True)
+    st = [dict(kind="facet", body=0, face=k, **arch) for k in (0, 1, 3, 4, 5, 7)]
+    st += S("front", "door", 1.3, width_m=1.0, height_m=2.1, sill_m=.35, steps=2, color="#7a6a55")
+    st += S("front", "window", 16.1, sill_m=1.5, height_m=1.1, width_m=.6)
+    st += S("right", "door", D / 2, width_m=1.6, height_m=2.8, sill_m=.3, steps=2)
+    cornice = [[4.95, 5.2, white, .1], [5.2, 5.5, white, .24], [0, .55, white, .07]]
+    low = [[4.2, 4.6, white, .12], [0, .55, white, .07]]
+    bodies = [dict(rect_m=[R, R + D, 0, D], height_m=5.5, octagon=True, bands=cornice),
+              dict(rect_m=[0, 4, 3.55, 8.55], height_m=4.6, bands=low), dict(rect_m=[14, 17.4, 3.55, 8.55], height_m=4.6, bands=low)]
+    roofs = [dict(rect_m=[0, 4.4, 3.55, 8.55], kind="hip", eave_m=4.6, ridge_m=5.9, overhang_m=.3),
+             dict(rect_m=[13.3, L, 3.55, 8.55], kind="gable", ridge="parallel", eave_m=4.6, ridge_m=6.0, overhang_m=.3, gable=white)]
+    c = R + D / 2
+    caps = [dict(t_m=c, d_m=D / 2, base_m=5.5, width_m=D, height_m=3.1, kind="spire", octagon=True, overhang_m=.45, top_m=2.6, color=tin),
+            dict(t_m=c, d_m=D / 2, base_m=8.3, width_m=2.7, height_m=1.1, kind="spire", octagon=True, overhang_m=.25, drum_m=3.1, drum_color=white,
+                 openings=dict(width_m=.72, height_m=1.75, sill_m=.95, color="#46525a"), color=tin, finial=dict(height_m=1.3, color="#c9a94e", radius_m=.05, cross=True))]
+    blocks = [dict(rect_m=[17.9, 18.35, d - .22, d + .22], from_m=-.3, to_m=4.25, color=white, top=white) for d in (3.85, 5.2, 6.9, 8.25)]
+    blocks += [dict(rect_m=[17.4, L, 3.55, 8.55], from_m=4.2, to_m=4.6, color=white, top=white)]
+    grass, sand = "#5f7445", "#d8ceb4"
+    for t in (2.2, 5.8, 10.6, 14.2):                             # the graves: turf edges, sand on top, plain timber crosses
+        for k in range(9):
+            d = -6 - 1.7 * k
+            blocks += [dict(rect_m=[t, t + 2.1, d - .95, d], from_m=-.4, to_m=.22, color=grass, top=grass),
+                       dict(rect_m=[t + .14, t + 1.96, d - .81, d - .14], from_m=.2, to_m=.26, color=sand, top=sand)]
+            h = 1.35 + .12 * ((k * 5 + int(t)) % 4)
+            blocks += [dict(rect_m=[t + 2.14, t + 2.21, d - .52, d - .43], from_m=-.4, to_m=h, color=wood, top=wood),
+                       dict(rect_m=[t + 2.14, t + 2.2, d - .82, d - .13], from_m=h - .45, to_m=h - .31, color=wood, top=wood)]
+    blocks += [dict(rect_m=[19.4 + .22 * k, 19.5 + .22 * k, 3.0, 3.06], from_m=-.4, to_m=1.2, color=white, top=white) for k in range(30)]
+    blocks += [dict(rect_m=[19.3, 26, 3.06, 3.1], from_m=y, to_m=y + .09, color=white, top=white) for y in (.2, .8)]
+    field, stone = "#8f8a7f", "#b9b4a8"                          # the memorial stone of 1915; its exact spot is not known
+    blocks += [dict(rect_m=[19.6, 22.8, -9.4, -8.2], from_m=-.4, to_m=1.1, color=field, top=stone),
+               dict(rect_m=[20.65, 21.75, -9, -8.6], from_m=1.1, to_m=2.2, color=stone, top=stone),
+               dict(rect_m=[20.8, 21.6, -8.98, -8.62], from_m=2.2, to_m=2.5, color=stone, top=stone)]
+    return ghost(12, "Kościół ewangelicki (1841 – II wojna światowa)", (22.983762, 53.845068), (.574, .819), L, D, dict(
+        outline_m=[[0, L, 0, D]], colors=dict(colors(wall, tin, white, white), sheet=tin), bodies=bodies, roofs=roofs, caps=caps, blocks=blocks, stacks=st),
+        "From a photograph of the First World War found locally, looked at and not copied: an octagon with round-headed windows, a seamed tent roof, "
+        "an octagonal glazed lantern, low wings at both ends, one with a white pillar, and rows of German war graves. Sizes follow from the height of a soldier in it "
+        "(about 12 m across, walls 5.5 m). Wikipedia after Szlaszynski and Makowski (2007): timber, by Hipolit Kossuth, finished in 1841, sheet roof of 1890-1892. "
+        "The colours, the far side, the lantern's top, the number of graves and the compass direction (porch to the former Szewska) are estimated; the memorial "
+        "stone follows a photograph of July 1915 (fotopolska.eu b319981).")
+
+
+def court_house():
+    """The former court in Dluga (today 3 Maja): two storeys between two end bays under round gables, a balcony over the middle door."""
+    W, D, E = 25, 12, 5.2                                        # E: how wide the end bays are
+    wall, trim, tin, iron = "#c9ad78", "#ece2c8", "#6f4a3e", "#2f2d2b"
+    bays = [6.6 + 1.967 * k for k in range(7)]
+    up, low = dict(sill_m=5.75, height_m=2.15, width_m=1.0, surround=True, lintel=True), dict(sill_m=1.65, height_m=2.1, width_m=1.0, surround=True)
+    st = S("front", "window", *(b for k, b in enumerate(bays) if k != 3), **up) + S("front", "window", *(b for k, b in enumerate(bays) if k != 3), **low)
+    st += S("front", "window", 12.5, sill_m=4.98, height_m=2.9, width_m=1.2, surround=True, lintel=True)
+    st += S("front", "door", 12.5, width_m=1.5, height_m=2.7, sill_m=.75, steps=4)
+    for c in (E / 2, W - E / 2):                                 # the paired windows of the end bays and the round light in each gable
+        st += S("front", "window", c - .75, c + .75, **dict(up, width_m=.95)) + S("front", "roundel", c, sill_m=10.35, width_m=.8, wall_m=8.5, out_m=.04, color="#4a453d")
+    st += S("front", "window", E / 2 - .75, E / 2 + .75, **dict(low, width_m=.95))
+    st += S("front", "window", W - E / 2, sill_m=.8, height_m=3.0, width_m=1.5, arched=True, surround=True)
+    for s in ("left", "right"):
+        st += S(s, "window", 3.2, 8.6, **up) + S(s, "window", 3.2, 8.6, **low)
+    st += S("back", "window", 3, 7, 11, 14, 18, 22, **dict(up, lintel=False)) + S("back", "window", 3, 7, 11, 18, 22, **low) + S("back", "door", 14, width_m=1.2, height_m=2.3, sill_m=.6, steps=3)
+    blocks, roofs, paint = [], [dict(rect_m=[0, W, 0, D], kind="hip", eave_m=8.8, ridge_m=12.6, overhang_m=.4)], []
+    for t in (0, W - E):
+        blocks += [dict(rect_m=[t, t + E, -.3, .25], from_m=8.8, to_m=9.75, color=wall, top=trim),
+                   dict(rect_m=[t - .12, t + E + .12, -.48, .25], from_m=8.62, to_m=8.82, color=trim, top=trim),
+                   dict(rect_m=[t - .06, t + E + .06, -.4, .3], from_m=9.75, to_m=9.9, color=trim, top=trim)]
+        for x in (t + .3, t + E - .3):                           # piers with urns beside the gable
+            blocks += [dict(rect_m=[x - .25, x + .25, -.32, .2], from_m=9.9, to_m=10.5, color=wall, top=trim),
+                       dict(rect_m=[x - .14, x + .14, -.2, .08], from_m=10.5, to_m=11.0, color=trim, top=trim)]
+        for x in (t + .28, t + E / 2, t + E - .28):              # pilasters of the upper floor
+            blocks += [dict(rect_m=[x - .16, x + .16, -.42, -.3], from_m=4.95, to_m=8.62, color=trim, top=trim)]
+        roofs += [dict(rect_m=[t + 1.0, t + E - 1.0, -.3, .25], kind="barrel", ridge="perpendicular", eave_m=9.9, ridge_m=11.5, overhang_m=.08, verge_m=.1, gable=wall, color=trim)]
+    for a, b in ((0, E), (E, W - E), (W - E, W)):                # string courses and the grooves of the ground floor
+        paint += [dict(side="front", from_m=a + .02, to_m=b - .02, low_m=4.55, high_m=4.85, color=trim, offset_m=.09)]
+        paint += [dict(side="front", from_m=a + .02, to_m=b - .02, low_m=y, high_m=y + .05, color="#a98f60", offset_m=.02) for y in (1.4, 2.1, 2.8, 3.5, 4.1)]
+    paint += [dict(side="front", from_m=E, to_m=W - E, low_m=8.4, high_m=8.75, color=trim, offset_m=.14)]
+    blocks += [dict(rect_m=[10.9, 14.1, -1.15, 0], from_m=4.78, to_m=4.96, color=trim, top=trim)]
+    blocks += [dict(rect_m=[t, t + .22, -.8, 0], from_m=4.2, to_m=4.78, color=trim, top=trim) for t in (11.15, 13.63)]
+    for y in (5.05, 5.9):
+        blocks += [dict(rect_m=r, from_m=y, to_m=y + .05, color=iron, top=iron) for r in ([10.93, 14.07, -1.12, -1.07], [10.93, 10.98, -1.12, 0], [14.02, 14.07, -1.12, 0])]
+    blocks += [dict(rect_m=[10.93 + .19 * k, 10.96 + .19 * k, -1.11, -1.08], from_m=4.96, to_m=5.95, color=iron, top=iron) for k in range(17)]
+    for a, b in ((0, 11.4), (13.6, W)):                          # the iron fence of the front garden
+        blocks += [dict(rect_m=[a, b, -3.02, -2.98], from_m=y, to_m=y + .05, color=iron, top=iron) for y in (.45, 1.25)]
+        blocks += [dict(rect_m=[a + .25 * k, a + .25 * k + .03, -3.02, -2.98], from_m=-.3, to_m=1.45, color=iron, top=iron) for k in range(int((b - a) / .25) + 1)]
+    blocks += [dict(rect_m=[t, t + .6, 5.7, 6.3], from_m=11, to_m=13.6, color="#8a5340", top="#6b665d") for t in (6.5, 18)]
+    return ghost(13, "Dawny sąd, ul. Długa (dziś 3 Maja), miejsce przybliżone", (22.984922, 53.842123), (.55, .835), W, D, dict(
+        outline_m=[[0, W, 0, D], [0, E, -.3, 0], [W - E, W, -.3, 0]], colors=colors(wall, tin, trim, "#8f887b"),
+        bodies=[dict(rect_m=[0, W, 0, D], height_m=8.8, plinth_m=.8), dict(rect_m=[0, E, -.3, D], height_m=8.8, plinth_m=.8),
+                dict(rect_m=[W - E, W, -.3, D], height_m=8.8, plinth_m=.8)],
+        roofs=roofs, blocks=blocks, stacks=st, paint=paint),
+        "Facade after postcards of 1907, about 1910 and 1915 (fotopolska.eu and jzi.org.pl, looked at, not copied). That it was the court is local knowledge, told to this "
+        "project. It stood on the even side of the street: the basilica shows behind it on the left. The spot, about 250 m from the towers, is worked out from the perspective "
+        "of one postcard and may be some fifty metres off. The number of windows is read from a slanted view.")
 
 
 def sawmill():
@@ -315,7 +397,12 @@ def main():
                 ways.append((way, t, Polygon(metres(ring)).buffer(0)))
     tree = STRtree([w[2] for w in ways])
     covers = lambda p: [ways[i][0].get("id") for i in tree.query(p) if ways[i][2].covers(p)]  # noqa: E731
-    key = lambda street, number: (re.sub(r"^(ul\.|ulica|al\.|aleja)\s+", "", street.strip().lower()), number.lower())  # noqa: E731
+
+    def key(street, number):
+        """One spelling for the registers' and the map's street names: no titles, first names or ranks."""
+        words = re.sub(r"\b(ul\.|ulica|al\.|aleja|ks\.|księdza|ignacego|kard\.|kardynała|stefana|marii|henryka|jana(?= kili)|adama)\s*", "", street.strip().lower())
+        return re.sub(r"^i pułku", "1 pułku", words).strip(), number.lower()
+
     houses = {}
     for way, t, _ in ways:
         if "addr:housenumber" in t:
@@ -323,7 +410,7 @@ def main():
     for node in root.iter("node"):
         if "addr:housenumber" in (t := tags(node)):
             houses.setdefault(key(t.get("addr:street", ""), t["addr:housenumber"]), set()).update(covers(Point(*metres([nodes[node.get("id")]])[0])))
-    listed = []
+    listed, listed_dates = [], {}
 
     def walk(o):
         if isinstance(o, dict):
@@ -335,7 +422,7 @@ def main():
             [walk(v) for v in o]
 
     walk(json.loads((HERE / "heritage/list.json").read_text()))
-    old, missing = {"244913031", "440042787", "440042781", "245946336"}, []          # Tartaczna 24 and 26, the Evangelical parsonage; the lodge of the market church, seen on an old postcard from the basilica tower
+    old, missing = {"244913031", "440042787", "440042781", "245946336", "439594803", "1077415767", "228291565", "198312071", "303728338"}, []          # Tartaczna 24 and 26, the Evangelical parsonage; the lodge of the market church, seen on an old postcard from the basilica tower
     for item in listed:
         years = [int(y) for y in re.findall(r"1[5-9]\d\d", item["built"] or "")]
         early = min(years) < 1940 if years else bool(re.search(r"XVI|XIX|poł|l\. [123]0|pocz", item["built"] or ""))
@@ -346,6 +433,8 @@ def main():
         if item.get("lat"):
             found |= set(covers(Point(*metres([(item["lon"], item["lat"])])[0])))
         old |= found
+        if span := dates.years(item["built"]):
+            listed_dates.update({way: dict(built=span, how="register", note=f"{item['name']}: {item['built']}") for way in found})
         if not found:
             missing.append(item["address"])
     # Today's street furniture and car parks go; three streets get the old names that the sources state.
@@ -365,15 +454,21 @@ def main():
     root[:] = [e for e in root if not (e.tag == "node" and tags(e).get("historic") in ("monument", "memorial"))]
     ways = [w for w in ways if w[1].get("building") not in ("roof", "carport")]
     tree = STRtree([w[2] for w in ways])
-    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), *sawmill()]
+    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill()]
     gone = set()
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)
         gone |= {ways[i][0].get("id") for i in tree.query(plan) if ways[i][2].intersects(plan)}
     print("replaced by lost buildings:", sorted(gone))
-    modelled = {m["target"][17:] for m in json.loads((HERE / "architecture.json").read_text())}
-    later = {w.get("id") for w, t, plan in ways if w.get("id") not in old and surely_later(
-        w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), w.get("id") in modelled)}
+    modelled = {m["target"][17:]: m["name"] for m in json.loads((HERE / "architecture.json").read_text())}
+    (HERE / "heritage/dates-register.json").write_text(json.dumps(listed_dates, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    known = dates.load()
+    dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
+    old |= {way for way, there in dated.items() if there and way in everything}
+    old -= {way for way, there in dated.items() if there is False}
+    later = {way for way, there in dated.items() if there is False and way in everything}
+    later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and surely_later(
+        w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), modelled.get(w.get("id")))}
     print(len(later), "buildings of after the war left out")
     gone |= later
     # Shops, offices and other places of today say nothing about the old town; house numbers and streets stay.
@@ -433,7 +528,7 @@ def main():
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
     for name in ("stories_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file"):
         area.pop(name, None)
-    area.update(id="augustow-dawny", title="Dawny Augustów · od rynku po tartak", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
+    area.update(id="augustow-dawny", title="Dawny Augustów", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
                 water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides)
     (HERE / "area-dawny.json").write_text(json.dumps(area, ensure_ascii=False, indent=1))
     print(len(inside), "buildings today,", len(old & inside), "known from before 1940,", len(kept), "of them modelled; no building found for:",

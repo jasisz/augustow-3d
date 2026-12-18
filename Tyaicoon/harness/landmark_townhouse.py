@@ -15,7 +15,8 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                 "gable"?, "stone"?, "side"?, "frame"?},              # side: wall colour away from the street
      "rustication": {"to_m": 4.2, "step_m"?: 0.45, "color"?}?,          # banded joints on the dressed sides
      "back": {"gables": [...]}?,                                         # cross gables on the back wall, as front.gables
-     "plinth_m"?: 0.7, "ground_m"?: 0,                                    # a ground floor painted colors.ground
+     "plinth_m"?: 0.7, "ground_m"?: 0,                                    # a ground floor painted colors.ground; "ground_walls"?: its own
+                                                                         # pattern, null for plain plaster under patterned walls
      "cornice": {"height_m"?: 0.4, "dentils"?: false}, "string_courses_m"?: [3.6],
      "pilasters": {"at_t_m": [0.4, 12.0], "width_m": 0.7, "color"?, "from_m"?: 0}?,
      "storeys": [{"sill_m": 1.0, "height_m": 1.9, "width_m": 1.1, "arched"?: false, "surround"?: false,
@@ -102,6 +103,9 @@ class _Street:
         self.pattern = params.get("walls")
         if "walls" in params and self.pattern not in SURFACE_PATTERNS:
             raise ValueError(f"{where}: unknown walls pattern {self.pattern!r}")
+        self.ground_pattern = params.get("ground_walls", self.pattern)
+        if self.ground_pattern is not None and self.ground_pattern not in SURFACE_PATTERNS:
+            raise ValueError(f"{where}: unknown ground_walls pattern {self.ground_pattern!r}")
         colors = _require(params, "colors", where)
         self.wall, self.roof = _require(colors, "wall", where), _require(colors, "roof", where)
         self.trim, self.plinth = colors.get("trim", self.wall), colors.get("plinth", self.wall)
@@ -283,7 +287,7 @@ def _walls(st):
         if kind == "front" or kind in facades:
             _rustication(st, side)
         if ground and st.ground and (kind == "front" or kind in facades or not st.side):
-            surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03, pattern=st.pattern)
+            surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03, pattern=st.ground_pattern)
         surfaces.wall(side, 0, 1, -SINK_M, plinth, st.plinth, 0.06)
         band = float(cornice.get("height_m", 0.4))
         surfaces.wall(side, 0, 1, eave - band, eave, st.trim, 0.13)
@@ -380,7 +384,7 @@ def _corner_face(st, side, corner, storeys, plinth, ground, cornice):
     surfaces, eave = st.surfaces, st.eave
     left = lambda m: m if side.dx * side.nz - side.dz * side.nx > 0 else side.length - m  # noqa: E731
     if ground and st.ground:
-        surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03, pattern=st.pattern)
+        surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03, pattern=st.ground_pattern)
     surfaces.wall(side, 0, 1, -SINK_M, plinth, st.plinth, 0.06)
     band = float(cornice.get("height_m", 0.4))
     surfaces.wall(side, 0, 1, eave - band, eave, st.trim, 0.13)
@@ -647,7 +651,7 @@ def _gable(st, part, gable, back):
     if out:
         st.surfaces.wall(face, 0, 1, -SINK_M, float(st.params.get("plinth_m", 0.6)), st.plinth, 0.06)
         if st.params.get("ground_m") and st.ground:
-            st.surfaces.wall(face, 0, 1, 0, float(st.params["ground_m"]), st.ground, 0.03, pattern=st.pattern)
+            st.surfaces.wall(face, 0, 1, 0, float(st.params["ground_m"]), st.ground, 0.03, pattern=st.ground_pattern)
         _rustication(st, face)
         for level in st.params.get("string_courses_m") or []:
             st.surfaces.wall(face, 0, 1, level - 0.12, level + 0.12, st.trim, 0.1)

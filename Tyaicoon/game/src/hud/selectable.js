@@ -10,11 +10,13 @@
 // `selectableType` on every candidate it meets (cheap: a few property reads, no allocation); `describe` runs once per
 // selection, when the properties file has merged the full record in.
 
+import {tr} from '../locale.js';
+
 const readable = value => String(value ?? '').replaceAll('_', ' ').replace(/^./, c => c.toUpperCase());
 
 const TRANSIT = new Set(['bus', 'trolleybus', 'tram', 'train', 'ferry', 'vehicle']);
-const EDUCATION = {school: 'School', kindergarten: 'Kindergarten', university: 'University', college: 'College'};
-const BUILDING_KINDS = {
+export const EDUCATION = {school: 'School', kindergarten: 'Kindergarten', university: 'University', college: 'College'};
+export const BUILDING_KINDS = {
   apartments: 'Apartment building', house: 'House', detached: 'House', semidetached_house: 'House', terrace: 'Terraced houses',
   residential: 'Residential building', dormitory: 'Dormitory', church: 'Church', chapel: 'Chapel', cathedral: 'Cathedral',
   retail: 'Shop', commercial: 'Commercial building', office: 'Office building', hotel: 'Hotel', government: 'Government building',
@@ -23,13 +25,13 @@ const BUILDING_KINDS = {
   train_station: 'Station', transportation: 'Station', sports_hall: 'Sports hall', stadium: 'Stadium', museum: 'Museum',
   theatre: 'Theatre', synagogue: 'Synagogue', kiosk: 'Kiosk', barn: 'Barn', ruins: 'Ruins',
 };
-const USES = {residential: 'Residential building', office: 'Office building', retail: 'Shop', industrial: 'Industrial building',
+export const USES = {residential: 'Residential building', office: 'Office building', retail: 'Shop', industrial: 'Industrial building',
   hotel: 'Hotel', public: 'Public building', mixed: 'Mixed-use building', service: 'Service building'};
-const ROADS = {motorway: 'Motorway', trunk: 'Main road', primary: 'Main road', secondary: 'Road', tertiary: 'Road', unclassified: 'Street',
+export const ROADS = {motorway: 'Motorway', trunk: 'Main road', primary: 'Main road', secondary: 'Road', tertiary: 'Road', unclassified: 'Street',
   residential: 'Street', living_street: 'Street', pedestrian: 'Pedestrian street', service: 'Service road', cycleway: 'Cycle path',
   footway: 'Footway', path: 'Path', steps: 'Steps', track: 'Track'};
-const WATER = {river: 'River', stream: 'Stream', canal: 'Canal', lake: 'Lake', pond: 'Pond', reservoir: 'Reservoir', riverbank: 'River'};
-const STOPS = {bus: 'Bus stop', trolleybus: 'Trolleybus stop', tram: 'Tram stop', train: 'Station', ferry: 'Ferry pier'};
+export const WATER = {river: 'River', stream: 'Stream', canal: 'Canal', lake: 'Lake', pond: 'Pond', reservoir: 'Reservoir', riverbank: 'River'};
+export const STOPS = {bus: 'Bus stop', trolleybus: 'Trolleybus stop', tram: 'Tram stop', train: 'Station', ferry: 'Ferry pier'};
 
 // A name worth showing: not empty and not an identifier the data builders made up ("Fountain candidate way 319795069").
 const text = value => {
@@ -59,14 +61,14 @@ export function selectableType(feature, architecture = null, moving = null) {
 
 function buildingKind(props, architecture) {
   const activity = props.activity ?? {};
-  if ((activity.premises ?? []).some(unit => unit?.category === 'fuel')) return {kind: 'Fuel station', family: 'fuel'};
+  if ((activity.premises ?? []).some(unit => unit?.category === 'fuel')) return {kind: tr('Fuel station'), family: 'fuel'};
   const type = props.building_type ?? activity.mappedType;
-  if (EDUCATION[type]) return {kind: EDUCATION[type], family: 'education'};
-  if (type && BUILDING_KINDS[type]) return {kind: BUILDING_KINDS[type], family: 'building'};
+  if (EDUCATION[type]) return {kind: tr(EDUCATION[type]), family: 'education'};
+  if (type && BUILDING_KINDS[type]) return {kind: tr(BUILDING_KINDS[type]), family: 'building'};
   const use = activity.use;
-  if (use && USES[use]) return {kind: USES[use], family: 'building'};
-  if (architecture) return {kind: 'Landmark', family: 'building'};
-  return {kind: 'Building', family: 'building'};
+  if (use && USES[use]) return {kind: tr(USES[use]), family: 'building'};
+  if (architecture) return {kind: tr('Landmark'), family: 'building'};
+  return {kind: tr('Building'), family: 'building'};
 }
 
 // What the name on the map says: {title, subtitle, detail, type, family}. A named thing leads with its name and carries
@@ -88,17 +90,17 @@ export function describe(type, feature, architecture = null, moving = null) {
       return name ? {...named(name, kind, family, address), official} : named(kind, '', family, address);
     }
     case 'street': return named(text(props.name), '');
-    case 'pier': return text(props.name) ? named(text(props.name), 'Pier') : named('Pier', '');
-    case 'bridge': return text(props.name) ? named(text(props.name), 'Bridge') : named('Bridge', ROADS[props.highway] ? `Carries a ${ROADS[props.highway].toLowerCase()}` : '');
-    case 'stop': return text(props.name) ? named(text(props.name), STOPS[props.mode] ?? 'Stop') : named(STOPS[props.mode] ?? 'Stop', '');
+    case 'pier': return text(props.name) ? named(text(props.name), tr('Pier')) : named(tr('Pier'), '');
+    case 'bridge': return text(props.name) ? named(text(props.name), tr('Bridge')) : named(tr('Bridge'), ROADS[props.highway] ? tr('Carries a {road}', {road: tr(ROADS[props.highway]).toLowerCase()}) : '');
+    case 'stop': return text(props.name) ? named(text(props.name), tr(STOPS[props.mode] ?? 'Stop')) : named(tr(STOPS[props.mode] ?? 'Stop'), '');
     case 'vehicle': {
       const name = text(props.name);
-      const kind = props.kind === 'vehicle' ? 'Vehicle' : STOPS[props.kind]?.replace(/ stop$| pier$/, '') ?? readable(props.kind);
+      const kind = tr(props.kind === 'vehicle' ? 'Vehicle' : STOPS[props.kind]?.replace(/ stop$| pier$/, '') ?? readable(props.kind));
       return name ? named(name, kind) : named(kind, '');
     }
-    case 'monument': return text(props.name) ? named(text(props.name), readable(props.memorial ?? props.kind)) : named(readable(props.memorial ?? props.kind), text(props.inscription));
-    case 'fountain': return text(props.name) ? named(text(props.name), 'Fountain') : named('Fountain', '');
-    case 'water': return named(text(props.name), WATER[props.waterType] ?? 'Water');
+    case 'monument': return text(props.name) ? named(text(props.name), tr(readable(props.memorial ?? props.kind))) : named(tr(readable(props.memorial ?? props.kind)), text(props.inscription));
+    case 'fountain': return text(props.name) ? named(text(props.name), tr('Fountain')) : named(tr('Fountain'), '');
+    case 'water': return named(text(props.name), tr(WATER[props.waterType] ?? 'Water'));
     default: return null;
   }
 }
