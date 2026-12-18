@@ -760,6 +760,35 @@ def _extras(st):
         st.box(chimney["t_m"], chimney["d_m"], top, top + 0.12, size[0] + 0.16, size[1] + 0.16, st.trim)
 
 
+def _pane_samples(part):
+    """One light sample per vertex: the middle of the pane it belongs to, so a window is lit or dark as a whole."""
+    vertices = part["vertices"]
+    parent = list(range(len(vertices)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    seen = {}
+    for i, v in enumerate(vertices):       # panes drawn in several pieces share corner positions
+        key = tuple(round(c, 2) for c in v)
+        parent[find(i)] = find(seen.setdefault(key, i))
+    for face in part["faces"]:
+        for i in face[1:]:
+            parent[find(i)] = find(face[0])
+    groups = {}
+    for i in range(len(vertices)):
+        groups.setdefault(find(i), []).append(i)
+    samples = [None] * len(vertices)
+    for members in groups.values():
+        middle = [round(sum(vertices[i][axis] for i in members) / len(members), 2) for axis in range(3)]
+        for i in members:
+            samples[i] = middle
+    return samples
+
+
 def town_house(model, frame):
     params = frame["params"]
     where = f"town_house {frame['id']}"
@@ -776,6 +805,8 @@ def town_house(model, frame):
         for part in model.parts:
             if part.get("color", "").lower() == st.glass.lower():
                 part["illumination"] = "window"
+                if part.get("kind") == "mesh":
+                    part["samples"] = _pane_samples(part)
     main = parts[0]
     kind = {"half_hip": "gable"}.get(main["kind"], main["kind"])
     _declare_body(model, main["eave"], dict(kind=kind, height_m=main["ridge"] - main["eave"]))

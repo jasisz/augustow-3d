@@ -137,7 +137,8 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
       positions.push(x, points.getY(i) + baseAt(x, z), z);
       colors.push(color.r, color.g, color.b);
       if (illumination) {
-        const sample = part.center || [points.getX(i),points.getY(i),points.getZ(i)];
+        // `samples` (one per vertex of a mesh part) keeps each pane of a merged glass mesh lit or dark as a whole.
+        const sample = part.center || (part.samples?.length === points.count ? part.samples[i] : null) || [points.getX(i),points.getY(i),points.getZ(i)];
         illumination.push(roles[part.illumination] || 0,...sample);
       }
       if (textured) uvs.push((x + uvOrigin[0]) / 1.5, (z + uvOrigin[1]) / 1.5);
