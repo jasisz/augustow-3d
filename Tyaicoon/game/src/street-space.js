@@ -415,8 +415,9 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       }
       strip(line, f, material, -half, split ? 0 : half, level, start);
       if (split) {
-        strip(line, f, surfaceMaterial(p.footSurface ?? p.surface, 'pavement'), 0, half, level);
-        strip(line, f, 'marking', -0.045, 0.045, level + 0.02);
+        const footMaterial = surfaceMaterial(p.footSurface ?? p.surface, 'pavement');
+        strip(line, f, footMaterial, 0, half, level);
+        if (!unpaved(material) && !unpaved(footMaterial)) strip(line, f, 'marking', -0.045, 0.045, level + 0.02);
       }
       continue;
     }
@@ -453,11 +454,11 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
     const start = -half + (cycleSide('left') ? cycleWidth : 0),
       end = half - (cycleSide('right') ? cycleWidth : 0);
     const lane = (end - start) / (p.lanes || 1);
+    const transit = paint ? p.transitLanes ?? [] : [];
     for (const [a, b] of runs) {
-      for (const index of paint ? p.transitLanes ?? [] : [])
+      for (const index of transit)
         strip(line, f, 'transit', start + lane * index, start + lane * (index + 1), base + 0.015, a, b);
       for (let i = 1; paint && i < (p.lanes ?? 1); i++) {
-        const transit = p.transitLanes ?? [];
         if (transit.includes(i) !== transit.includes(i - 1)) {
           strip(line, f, 'marking', start + lane * i - 0.11, start + lane * i + 0.11, base + 0.04, a, b);
           continue;
@@ -710,9 +711,12 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       p.crossing !== 'unmarked'
     ) {
       // Older scenes only identify the host by the shared road node and width.
-      const host = p.roadSurface ?? p.surface ?? segmentNodes.get(key([x, z], p.layer))?.roads
-        .find(road => widthOf(road.properties) === p.roadWidth)?.properties.surface;
-      if (unpaved(roadMaterial(host))) continue;
+      let tag = p.roadSurface;
+      if (tag === undefined) {
+        const node = segmentNodes.get(key([x, z], p.layer));
+        tag = p.surface ?? node?.roads.find(road => widthOf(road.properties) === p.roadWidth)?.properties.surface;
+      }
+      if (unpaved(roadMaterial(tag))) continue;
       const theta = (p.roadBearing * Math.PI) / 180,
         dx = Math.sin(theta),
         dz = -Math.cos(theta);

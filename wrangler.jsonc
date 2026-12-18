@@ -1,0 +1,6 @@
+{
+  // Static site only: the packaged viewer and city tiles from `city package … --out site`.
+  "name": "augustow-3d",
+  "compatibility_date": "2026-12-16",
+  "assets": { "directory": "./site" }
+}

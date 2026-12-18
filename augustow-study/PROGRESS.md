@@ -1,6 +1,6 @@
 # Rynek Zygmunta Augusta, Augustów, Poland · Work log
 
-**3/18 planned tasks complete** · 6 active · 1 blocked · 0 skipped · 1 in backlog
+**4/18 planned tasks complete** · 5 active · 1 blocked · 0 skipped · 1 in backlog
 
 Task counts exclude skipped work and backlog. They do not measure geographic coverage.
 
@@ -12,7 +12,6 @@ Task counts exclude skipped work and backlog. They do not measure geographic cov
 - **transit** · blocked · Ask the operator or find a licensed feed
 - **stories** · active · Open each card in the game and test its link
 - **intro** · active · Check framing with ?intro=3 on desktop and phone
-- **surfaces** · active · Compare street and aerial renders and verify the municipal painter separately.
 
 ## Work by stage
 
@@ -35,7 +34,7 @@ Task counts exclude skipped work and backlog. They do not measure geographic cov
 | review | Desktop, phone, day, night and comparison views | todo |  |  |  |  |
 | release | Package, credits and publication decision | todo |  |  |  |  |
 | heritage-four | Water Authority, canal museum, Zasztowt villa and chapel | done | 4/4 | Four town_house entries compiled from local OSM, the 2025 lidar sheets and 16 Commons references. Compared the port, museum, villa and chapel from three angles each. Museum canopy and villa orientation are the main uncertainties. 288 tiles verified, 3621 facts and 8 stories, 287 tests passed. The separate tools/landmark_townhouse.patch tested in a writable engine copy rounds the chapel shafts and balls. Stock engine retains square profiles. Offline views, no live server changes. |  | views/heritage-four |
-| surfaces | Street surface rendering | active | 0/2 | Matched Mostowa setts and the nearest tagged Młyńska asphalt in the local extract. The tiled district has no separate municipal base. | Compare street and aerial renders and verify the municipal painter separately. | district.osm |
+| surfaces | Street surface rendering | done | 2/2 | Compared offline street and aerial renders of Mostowa setts and tagged Młyńska asphalt. Audited all 905 road features and both loose-surface crossings. The original 937-tile district passed reconstruction and budgets, with 4833 facts and 8 stories. The cold and warm hashes match. Tested the municipal base separately. 289 Python and 447 viewer tests passed. Browser launch failed, so live WebGL filtering remains unverified. The study bounds expanded during review. |  | views/surfaces/README.md |
 
 ## Backlog
 
@@ -45,6 +44,8 @@ Task counts exclude skipped work and backlog. They do not measure geographic cov
 
 ## History
 
+- 2026-12-18T15:37:15+00:00 · surfaces · done · progress — 2/2 · note — Compared offline street and aerial renders of Mostowa setts and tagged Młyńska asphalt. Audited all 905 road features and both loose-surface crossings. The original 937-tile district passed reconstruction and budgets, with 4833 facts and 8 stories. The cold and warm hashes match. Tested the municipal base separately. 289 Python and 447 viewer tests passed. Browser launch failed, so live WebGL filtering remains unverified. The study bounds expanded during review. · evidence — views/surfaces/README.md
+- 2026-12-18T15:32:49+00:00 · surfaces · active · progress — 1/2 · note — Original 937-tile build verified with 4833 facts, 8 stories and zero over-budget leaves. Checked packed surfaces in the municipal painter and varied the sett shading after comparing offline street views. · next step — Check final overhead and street comparisons and repeat regression tests. · evidence — district.osm
 - 2026-12-18T15:23:11+00:00 · surfaces · active · progress — 0/2 · note — Matched Mostowa setts and the nearest tagged Młyńska asphalt in the local extract. The tiled district has no separate municipal base. · next step — Compare street and aerial renders and verify the municipal painter separately. · evidence — district.osm
 - 2026-12-18T13:26:10+00:00 · heritage-four · done · progress — 4/4 · note — Four town_house entries compiled from local OSM, the 2025 lidar sheets and 16 Commons references. Compared the port, museum, villa and chapel from three angles each. Museum canopy and villa orientation are the main uncertainties. 288 tiles verified, 3621 facts and 8 stories, 287 tests passed. The separate tools/landmark_townhouse.patch tested in a writable engine copy rounds the chapel shafts and balls. Stock engine retains square profiles. Offline views, no live server changes. · evidence — views/heritage-four
 - 2026-12-18T13:13:44+00:00 · heritage-four · active · progress — 0/4 · note — Matched entrances and elevations to local OSM and 2025 lidar. Canopy obscures the museum, the villa view is inferred and the chapel is on sheet N-34-82-B-d-4-3. · next step — Compile the four town houses and compare views against the dated photographs · evidence — ../augustow-study/references/city

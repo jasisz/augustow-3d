@@ -9,6 +9,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
 
     {"front_at": "front", "eave_m": 7.2, "blank": ["left"],              # sides without openings (party walls)
      "frame_turn_deg"?: 0,                                               # frame turned from the oriented rectangle
+     "lit"?: true,                                  # glass parts glow at night
      "colors": {"wall", "roof", "trim"?, "plinth"?, "glass"?, "door"?, "ground"?, "surround"?, "chimney"?, "rail"?,
                 "gable"?, "stone"?, "side"?, "frame"?},              # side: plain walls away from the street
      "rustication": {"to_m": 4.2, "step_m"?: 0.45, "color"?}?,          # banded joints on the dressed sides
@@ -770,6 +771,11 @@ def town_house(model, frame):
     _front_gables(st, parts)
     _extras(st)
     st.surfaces.finish(model)
+    # Glass lights up at night like the windows of ordinary buildings; `lit: false` keeps a house dark.
+    if params.get("lit", True):
+        for part in model.parts:
+            if part.get("color", "").lower() == st.glass.lower():
+                part["illumination"] = "window"
     main = parts[0]
     kind = {"half_hip": "gable"}.get(main["kind"], main["kind"])
     _declare_body(model, main["eave"], dict(kind=kind, height_m=main["ridge"] - main["eave"]))

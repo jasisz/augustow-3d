@@ -30,6 +30,12 @@ The bounding box uses west, south, east, north. GeoJSON positions use longitude,
 
 Read the status together with the method and source. **Observed** means a source recorded the attribute. **Derived** means it was calculated from evidence. **Estimated** marks an inference or uncertain measurement. **Synthetic** marks an invented input or fallback. A synthetic example uses OSM-style identifiers to exercise the parser. Its IDs do not refer to real mapped objects.
 
+### Road surfaces
+
+Road features carry the OSM `surface` tag. A crossing's optional `roadSurface` comes from the same road as its width and bearing. The viewer omits lane paint and zebra stripes on loose surfaces. Stone patterns and colours are estimates. Generic `paved` uses the asphalt finish. Missing or unknown tags retain the original asphalt mesh and class-based map colour.
+
+In the optional municipal base, `road_surfaces[class][i]` is the tag for `roads[class][i]` after clipping and quantisation. A null value, a missing class or a missing `road_surfaces` field uses the class colour. Widths and casings still follow road class.
+
 ## Load a tile
 
 After running `./city build harbor --tiles`, try this from the checkout.

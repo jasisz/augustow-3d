@@ -88,6 +88,7 @@ For citywide work use `--map ../study/region.osm.pbf --boundary ../study/city.ge
 ## 4. Reconstruct streets and public space
 
 1. Walk the network from a central square to an outer district. Check arterials, local streets, service roads, paths, bridges, underpasses, stairs, crossings and platforms. Record direction, access, surface, lanes, turns and the street name the player will see. Compare with buildings hidden as well as visible.
+   Where does the carriageway change material? Compare the mapped [road surfaces](SCENES.md#road-surfaces) with street views, especially at junctions. Check sidewalks separately. A `sett` tag identifies the material but leaves the laying pattern uncertain.
 2. Confirm water polygons and flow, including missing members beyond the extract. Check buried channels and culverts. Inspect bridge clearance and continuity from above and beside the deck. Verify the river visually even when the data contains water records.
 3. Review land cover, street trees, parks, surfaces, sports areas and paved plazas against dated orthophotos. Distinguish individual mapped trees from procedural canopy. Keep imagery with uncertain redistribution rights out of the release.
 4. Check road signs, signal heads and supports. Inspect poles against above-ground footprints and bridge decks. Record freestanding, attached and unresolved supports separately. Inspect daytime rooflines and nighttime pavement.

@@ -4657,5 +4657,3303 @@
     "status": "Observed"
    }
   ]
+ },
+ {
+  "target": "building-osm-way-241440043",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 21",
+  "anchors": {
+   "front": [
+    22.9765,
+    53.8440341
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#eeeeea",
+    "side": "#eeeeea",
+    "trim": "#6a4a3a",
+    "plinth": "#8f8b84",
+    "roof": "#4a4d52",
+    "gable": "#eeeeea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#6a4a3a",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#eeeeea"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.6,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.98,
+      9.92
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.98,
+     5.95,
+     9.92
+    ],
+    "doors": [
+     {
+      "t_m": 5.95,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.25
+     }
+    ]
+   },
+   "ground_m": 2.73,
+   "string_courses_m": [
+    2.78
+   ],
+   "chimneys": [
+    {
+     "t_m": 4.17,
+     "d_m": 16.95,
+     "top_m": 10.15,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.9 m to Rynek Zygmunta Augusta, depth 33.9 m, eave about 5.6 m, top 9.2 m, roof gable (perpendicular ridge). Seen and estimated: a white two-storey corner house with brown-framed shop windows and a moulded band between the floors. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, west side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/241440043",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-241440037",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 22",
+  "anchors": {
+   "front": [
+    22.9765,
+    53.8440341
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.08,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#efefeb",
+    "side": "#efefeb",
+    "trim": "#dcdcd4",
+    "plinth": "#8f8b84",
+    "roof": "#5a5d62",
+    "gable": "#efefeb",
+    "glass": "#5c676c",
+    "door": "#7a4a2c",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.85,
+      8.54,
+      19.92,
+      25.61
+     ]
+    },
+    {
+     "sill_m": 5.11,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": true
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.85,
+     8.54,
+     14.23,
+     19.92,
+     25.61
+    ],
+    "doors": [
+     {
+      "t_m": 14.23,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 7.11,
+      "width_m": 3.2,
+      "level_m": 4.06,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 10.81,
+      "t1_m": 17.64,
+      "eave_m": 8.08,
+      "peak_m": 11.15,
+      "kind": "arched",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 8.58,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": true
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.77
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 9.96,
+     "d_m": 6.65,
+     "top_m": 12.67,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 28.5 m to Rynek Zygmunta Augusta, depth 13.3 m, eave about 8.1 m, top 11.8 m, roof gable (parallel ridge). Seen and estimated: a white two-storey front with an arched brown doorway in the middle under a round-topped ornamental attic, and a balcony to the left. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, west side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/241440037",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244872933",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 20",
+  "anchors": {
+   "front": [
+    22.9766172,
+    53.8439858
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.08,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#8a4a3a",
+    "side": "#8a4a3a",
+    "trim": "#8a4a3a",
+    "plinth": "#8f8b84",
+    "roof": "#6a5248",
+    "gable": "#8a4a3a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3a",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.96,
+      5.89,
+      13.73
+     ]
+    },
+    {
+     "sill_m": 4.61,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.96,
+     5.89,
+     9.81,
+     13.73
+    ],
+    "doors": [
+     {
+      "t_m": 9.81,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.3
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 5.49,
+     "d_m": 6.06,
+     "top_m": 11.2,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 15.7 m to Rynek Zygmunta Augusta, depth 12.1 m, eave about 7.1 m, top 10.3 m, roof gable (parallel ridge). Seen and estimated: a red brick two-storey house with shops on the ground floor, a low-pitched roof and two brick chimneys. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, south-west side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244872933",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244872934",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 19",
+  "anchors": {
+   "front": [
+    22.9767893,
+    53.8439144
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.79,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e6dcc0",
+    "side": "#e6dcc0",
+    "trim": "#e6dcc0",
+    "plinth": "#8f8b84",
+    "roof": "#6a5a50",
+    "gable": "#e6dcc0",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.69,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.2,
+      10.98
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.2,
+     6.59,
+     10.98
+    ],
+    "doors": [
+     {
+      "t_m": 6.59,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.17
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.61,
+     "d_m": 6.19,
+     "top_m": 8.07,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.2 m to Rynek Zygmunta Augusta, depth 12.4 m, eave about 3.8 m, top 7.2 m, roof gable (parallel ridge). Seen and estimated: a low cream single-storey house behind lime trees. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, south-west side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244872934",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-241440045",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 24",
+  "anchors": {
+   "front": [
+    22.9769093,
+    53.8443289
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.21,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#9a5a48",
+    "side": "#9a5a48",
+    "trim": "#9a5a48",
+    "plinth": "#8f8b84",
+    "roof": "#8a4a3c",
+    "gable": "#9a5a48",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.35,
+      4.04,
+      9.42
+     ]
+    },
+    {
+     "sill_m": 4.68,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.35,
+     4.04,
+     6.73,
+     9.42
+    ],
+    "doors": [
+     {
+      "t_m": 6.73,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.14
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.77,
+     "d_m": 5.54,
+     "top_m": 11.04,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.8 m to Rynek Zygmunta Augusta, depth 11.1 m, eave about 7.2 m, top 10.1 m, roof gable (parallel ridge). Seen and estimated: a brick two-storey house with shops, largely hidden by a tree and a passing van; details estimated. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, west side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/241440045",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244873559",
+  "recipe": "town_house",
+  "name": "Biurowiec, Rynek Zygmunta Augusta 27",
+  "anchors": {
+   "front": [
+    22.9773546,
+    53.8446625
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 10.25,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#7a4638",
+    "side": "#7a4638",
+    "trim": "#7a4638",
+    "plinth": "#8f8b84",
+    "roof": "#4a4a4d",
+    "gable": "#7a4638",
+    "glass": "#3d464d",
+    "door": "#4d3a30",
+    "frame": "#2f3236",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#7a4638"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 2.55,
+     "bays_t_m": [
+      2.51,
+      7.54,
+      17.59,
+      22.61
+     ]
+    },
+    {
+     "sill_m": 4.62,
+     "height_m": 1.75,
+     "width_m": 1.5,
+     "surround": false
+    },
+    {
+     "sill_m": 7.79,
+     "height_m": 1.75,
+     "width_m": 1.5,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.51,
+     7.54,
+     12.56,
+     17.59,
+     22.61
+    ],
+    "doors": [
+     {
+      "t_m": 12.56,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 10.25
+     }
+    ]
+   },
+   "ground_m": 3.47
+  },
+  "evidence": "Measured from the GUGiK surface model: front 25.1 m to Rynek Zygmunta Augusta, depth 30.7 m, eave about 10.3 m, top 10.3 m, roof flat (parallel ridge). Seen and estimated: a modern dark brick office block of three storeys with dark glazed corners and a recessed entrance. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, north-west side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244873559",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244868322",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 15",
+  "anchors": {
+   "front": [
+    22.9779687,
+    53.8434241
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a9d0b8",
+    "side": "#a9d0b8",
+    "trim": "#a9d0b8",
+    "plinth": "#8f8b84",
+    "roof": "#5a5a5d",
+    "gable": "#a9d0b8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.75,
+      8.25,
+      13.75,
+      19.25
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.75,
+     8.25,
+     13.75,
+     19.25,
+     24.76
+    ],
+    "doors": [
+     {
+      "t_m": 24.76,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.9
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 9.63,
+     "d_m": 7.01,
+     "top_m": 12.8,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 27.5 m to Rynek Zygmunta Augusta, depth 14.0 m, eave about 8.4 m, top 11.9 m, roof gable (parallel ridge). Seen and estimated: a pale green two-storey house with shops, behind lime trees. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, south side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244868322",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244868318",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 13",
+  "anchors": {
+   "front": [
+    22.9783939,
+    53.8432473
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 1.0,
+   "colors": {
+    "wall": "#ead78c",
+    "side": "#ead78c",
+    "trim": "#ead78c",
+    "plinth": "#a8553f",
+    "roof": "#5a5a5d",
+    "gable": "#ead78c",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.95,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.05,
+      10.26
+     ]
+    },
+    {
+     "sill_m": 5.53,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.05,
+     6.16,
+     10.26
+    ],
+    "doors": [
+     {
+      "t_m": 6.16,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 5
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.77
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.31,
+     "d_m": 7.26,
+     "top_m": 12.67,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.3 m to Rynek Zygmunta Augusta, depth 14.5 m, eave about 8.4 m, top 11.8 m, roof gable (parallel ridge). Seen and estimated: a yellow two-storey house with a middle door on red brick steps, behind lime trees. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, south side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244868318",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244870154",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 11",
+  "anchors": {
+   "front": [
+    22.9787103,
+    53.8430772
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.32,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#efefea",
+    "side": "#efefea",
+    "trim": "#2a4f9a",
+    "plinth": "#8f8b84",
+    "roof": "#5a5a5d",
+    "gable": "#efefea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#efefea"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      3.31
+     ]
+    },
+    {
+     "sill_m": 5.24,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     3.31,
+     9.94
+    ],
+    "doors": [
+     {
+      "t_m": 9.94,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.18
+     }
+    ]
+   },
+   "ground_m": 4.09,
+   "chimneys": [
+    {
+     "t_m": 4.64,
+     "d_m": 9.2,
+     "top_m": 12.08,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.3 m to Rynek Zygmunta Augusta, depth 18.4 m, eave about 8.3 m, top 11.2 m, roof gable (parallel ridge). Seen and estimated: a narrow white two-storey corner house with a blue shop fascia. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, south-east side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244870154",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244870155",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 10",
+  "anchors": {
+   "front": [
+    22.9788651,
+    53.8432142
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#ebe4cf",
+    "side": "#ebe4cf",
+    "trim": "#2a4f9a",
+    "plinth": "#8f8b84",
+    "roof": "#5a5a5d",
+    "gable": "#ebe4cf",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.34,
+      4.02,
+      9.38,
+      12.07
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.34,
+     4.02,
+     6.7,
+     9.38,
+     12.07
+    ],
+    "doors": [
+     {
+      "t_m": 6.7,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.27
+     }
+    ]
+   },
+   "string_courses_m": [
+    4.17
+   ],
+   "chimneys": [
+    {
+     "t_m": 4.69,
+     "d_m": 6.45,
+     "top_m": 12.17,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.4 m to Rynek Zygmunta Augusta, depth 12.9 m, eave about 8.4 m, top 11.3 m, roof gable (parallel ridge). Seen and estimated: a cream two-storey front of five windows with a blue fascia, shop windows and a gateway in the middle. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, east side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244870155",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244870152",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 10A",
+  "anchors": {
+   "front": [
+    22.9789903,
+    53.8433064
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f0eee8",
+    "side": "#f0eee8",
+    "trim": "#f0eee8",
+    "plinth": "#8f8b84",
+    "roof": "#5a5a5d",
+    "gable": "#f0eee8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      6.57,
+      10.95
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.19,
+     6.57,
+     10.95
+    ],
+    "doors": [
+     {
+      "t_m": 2.19,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.06
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.6,
+     "d_m": 6.46,
+     "top_m": 11.96,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.1 m to Rynek Zygmunta Augusta, depth 12.9 m, eave about 8.4 m, top 11.1 m, roof gable (parallel ridge). Seen and estimated: a white two-storey house with a shop on steps, hidden by lime trees; details estimated. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, east side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244870152",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244869487",
+  "recipe": "town_house",
+  "name": "Pawilon, Rynek Zygmunta Augusta 7",
+  "anchors": {
+   "front": [
+    22.9794372,
+    53.8436353
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.09,
+   "plinth_m": 0.9,
+   "colors": {
+    "wall": "#e2b49a",
+    "side": "#e2b49a",
+    "trim": "#e2b49a",
+    "plinth": "#8f8b84",
+    "roof": "#7a5a44",
+    "gable": "#e2b49a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.35,
+     "height_m": 2.09,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.31,
+      11.54
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.31,
+     6.92,
+     11.54
+    ],
+    "doors": [
+     {
+      "t_m": 6.92,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.75
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.84,
+     "d_m": 13.03,
+     "top_m": 8.65,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.8 m to Rynek Zygmunta Augusta, depth 26.1 m, eave about 4.1 m, top 7.7 m, roof gable (parallel ridge). Seen and estimated: a low peach pavilion with a brown tile roof and a wide stair to the door. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, east side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244869487",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244869342",
+  "recipe": "town_house",
+  "name": "Pawilon, Rynek Zygmunta Augusta 6",
+  "anchors": {
+   "front": [
+    22.9795877,
+    53.8437457
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 2.9,
+   "plinth_m": 0.9,
+   "colors": {
+    "wall": "#d9c9a8",
+    "side": "#d9c9a8",
+    "trim": "#d9c9a8",
+    "plinth": "#8f8b84",
+    "roof": "#7a5a44",
+    "gable": "#d9c9a8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.35,
+     "height_m": 1.6,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.52,
+      4.57
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.52,
+     4.57,
+     7.61
+    ],
+    "doors": [
+     {
+      "t_m": 7.61,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 8.38
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.2,
+     "d_m": 2.61,
+     "top_m": 9.28,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.1 m to Rynek Zygmunta Augusta, depth 5.2 m, eave about 2.9 m, top 8.4 m, roof gable (perpendicular ridge). Seen and estimated: a low pavilion with a painted wall, a brown tile roof and a stair at the right. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, east side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244869342",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244869345",
+  "recipe": "town_house",
+  "name": "Dom, Rynek Zygmunta Augusta 5",
+  "anchors": {
+   "front": [
+    22.9796575,
+    53.8437969
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 9.53,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#bdbdb8",
+    "side": "#bdbdb8",
+    "trim": "#d6d6d0",
+    "plinth": "#8f8b84",
+    "roof": "#55565a",
+    "gable": "#bdbdb8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.08,
+     "width_m": 1.44,
+     "bays_t_m": [
+      0.97,
+      4.84
+     ]
+    },
+    {
+     "sill_m": 4.38,
+     "height_m": 1.58,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 7.3,
+     "height_m": 1.58,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     0.97,
+     2.9,
+     4.84
+    ],
+    "doors": [
+     {
+      "t_m": 2.9,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 2.9,
+      "width_m": 2.3220385136467168,
+      "level_m": 3.33,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 1.45,
+      "t1_m": 4.35,
+      "eave_m": 9.53,
+      "peak_m": 10.83,
+      "kind": "gable"
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.76
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.03,
+     "d_m": 7.14,
+     "top_m": 12.66,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 5.8 m to Rynek Zygmunta Augusta, depth 14.3 m, eave about 9.5 m, top 11.8 m, roof gable (parallel ridge). Seen and estimated: a modern grey three-storey house with a restaurant below, balconies and a gabled attic bay. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Rynek Zygmunta Augusta, east side, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244869345",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244948048",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 4",
+  "anchors": {
+   "front": [
+    22.9806131,
+    53.8439659
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 12.23,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#8d8f92",
+    "side": "#8d8f92",
+    "trim": "#8d8f92",
+    "plinth": "#8f8b84",
+    "roof": "#55575a",
+    "gable": "#8d8f92",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#5f6164"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 2.21,
+     "bays_t_m": [
+      2.15,
+      6.46,
+      15.07
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.3,
+     "surround": false
+    },
+    {
+     "sill_m": 9.1,
+     "height_m": 1.75,
+     "width_m": 1.3,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.15,
+     6.46,
+     10.77,
+     15.07
+    ],
+    "doors": [
+     {
+      "t_m": 10.77,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 12.23
+     }
+    ]
+   },
+   "ground_m": 4.13
+  },
+  "evidence": "Measured from the GUGiK surface model: front 17.2 m to 3 Maja, depth 8.2 m, eave about 12.2 m, top 12.2 m, roof flat (parallel ridge). Seen and estimated: a grey three-storey commercial block with glazed shops below; a large banner covers much of the upper front. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244948048",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244948049",
+  "recipe": "town_house",
+  "name": "Dom handlowy, ul. 3 Maja 6",
+  "anchors": {
+   "front": [
+    22.9809515,
+    53.8438282
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 11.17,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#9a9c9f",
+    "side": "#9a9c9f",
+    "trim": "#9a9c9f",
+    "plinth": "#8f8b84",
+    "roof": "#55575a",
+    "gable": "#9a9c9f",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#77797c"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 2.21,
+     "bays_t_m": [
+      2.44,
+      7.33,
+      17.1,
+      21.98
+     ]
+    },
+    {
+     "sill_m": 4.92,
+     "height_m": 1.75,
+     "width_m": 1.3,
+     "surround": false
+    },
+    {
+     "sill_m": 8.4,
+     "height_m": 1.75,
+     "width_m": 1.3,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.44,
+     7.33,
+     12.21,
+     17.1,
+     21.98
+    ],
+    "doors": [
+     {
+      "t_m": 12.21,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "perpendicular",
+      "ridge_m": 11.17
+     }
+    ]
+   },
+   "ground_m": 3.77
+  },
+  "evidence": "Measured from the GUGiK surface model: front 24.4 m to 3 Maja, depth 10.0 m, eave about 11.2 m, top 11.2 m, roof flat (perpendicular ridge). Seen and estimated: a grey three-storey department store with five windows per floor, a glazed corner, shops below and a sign frame on the flat roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244948049",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244948453",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 1",
+  "anchors": {
+   "front": [
+    22.9806877,
+    53.8439356
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.27,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f1f0ea",
+    "side": "#f1f0ea",
+    "trim": "#4f8a6a",
+    "plinth": "#8f8b84",
+    "roof": "#5f6164",
+    "gable": "#f1f0ea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.93,
+     "bays_t_m": [
+      1.21,
+      3.64
+     ]
+    },
+    {
+     "sill_m": 5.21,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.21,
+     3.64,
+     6.07
+    ],
+    "doors": [
+     {
+      "t_m": 6.07,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 6.07,
+      "width_m": 2.912794015898989,
+      "level_m": 4.16,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.27
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 7.3 m to 3 Maja, depth 15.8 m, eave about 8.3 m, top 8.3 m, roof flat (parallel ridge). Seen and estimated: a white two-storey house with a green cornice, a small balcony, a shop and a gateway. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244948453",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244948454",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 3",
+  "anchors": {
+   "front": [
+    22.9807759,
+    53.8438997
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.89,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#efe3d0",
+    "side": "#efe3d0",
+    "trim": "#efe3d0",
+    "plinth": "#8f8b84",
+    "roof": "#8a4a3c",
+    "gable": "#efe3d0",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.22,
+     "width_m": 1.9,
+     "bays_t_m": [
+      1.2,
+      3.61
+     ]
+    },
+    {
+     "sill_m": 4.52,
+     "height_m": 1.72,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.2,
+     3.61,
+     6.01
+    ],
+    "doors": [
+     {
+      "t_m": 6.01,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 4
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 5.05,
+      "width_m": 2.8847921315983136,
+      "level_m": 3.47,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 8.99
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.52,
+     "d_m": 7.98,
+     "top_m": 9.89,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 7.2 m to 3 Maja, depth 16.0 m, eave about 6.9 m, top 9.0 m, roof gable (parallel ridge). Seen and estimated: a cream two-storey house with a shop on steps and a balcony on the first floor. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244948454",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244948451",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 5",
+  "anchors": {
+   "front": [
+    22.9808905,
+    53.8438531
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.18,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#ecebe8",
+    "side": "#ecebe8",
+    "trim": "#ecebe8",
+    "plinth": "#8f8b84",
+    "roof": "#4f5154",
+    "gable": "#ecebe8",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#77797c"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.47,
+      4.42,
+      10.32
+     ]
+    },
+    {
+     "sill_m": 5.16,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.47,
+     4.42,
+     7.37,
+     10.32
+    ],
+    "doors": [
+     {
+      "t_m": 7.37,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 3
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 8.18
+     }
+    ]
+   },
+   "ground_m": 4.01
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.8 m to 3 Maja, depth 11.4 m, eave about 8.2 m, top 8.2 m, roof flat (parallel ridge). Seen and estimated: a white two-storey block over a grey ground floor with a shop on steps and a dark flat eave. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244948451",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244948452",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 7",
+  "anchors": {
+   "front": [
+    22.9811082,
+    53.8437645
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.8,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f0ede6",
+    "side": "#f0ede6",
+    "trim": "#a8503a",
+    "plinth": "#8f8b84",
+    "roof": "#8a3f33",
+    "gable": "#f0ede6",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#a8503a"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.83,
+     "width_m": 1.95,
+     "bays_t_m": [
+      5.41,
+      9.01,
+      12.62
+     ]
+    },
+    {
+     "sill_m": 4.13,
+     "height_m": 1.33,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.82,
+     "height_m": 1.33,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.8,
+     5.41,
+     9.01,
+     12.62
+    ],
+    "doors": [
+     {
+      "t_m": 1.8,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 4.33,
+      "t1_m": 10.09,
+      "eave_m": 8.8,
+      "peak_m": 11.39,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 9.3,
+       "count": 2,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 12.26
+     }
+    ],
+    "dormers": []
+   },
+   "ground_m": 2.98,
+   "chimneys": [
+    {
+     "t_m": 5.05,
+     "d_m": 8.34,
+     "top_m": 13.16,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.4 m to 3 Maja, depth 16.7 m, eave about 8.8 m, top 12.3 m, roof gable (parallel ridge). Seen and estimated: red brick with white panels in three storeys, glazed bays at both ends, a restaurant below and gabled roof bays. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244948452",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949320",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 11",
+  "anchors": {
+   "front": [
+    22.9816931,
+    53.8435352
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 9.24,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#a89a78",
+    "side": "#a89a78",
+    "trim": "#a89a78",
+    "plinth": "#8f8b84",
+    "roof": "#5f5d5a",
+    "gable": "#a89a78",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#f0efea"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.42,
+      4.25,
+      9.92
+     ]
+    },
+    {
+     "sill_m": 5.7,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.42,
+     4.25,
+     7.08,
+     9.92
+    ],
+    "doors": [
+     {
+      "t_m": 7.08,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 3.4,
+      "width_m": 3.2,
+      "level_m": 4.65,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 9.24
+     }
+    ]
+   },
+   "ground_m": 4.55
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.3 m to 3 Maja, depth 12.9 m, eave about 9.2 m, top 9.2 m, roof flat (parallel ridge). Seen and estimated: an olive-brown two-storey house over a white ground floor of shops, with two iron balconies and small attic windows. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949320",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949308",
+  "recipe": "town_house",
+  "name": "Bank, ul. 3 Maja 13",
+  "anchors": {
+   "front": [
+    22.9818733,
+    53.8434647
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 14.62,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b9bcc0",
+    "side": "#b9bcc0",
+    "trim": "#3f9a5a",
+    "plinth": "#8f8b84",
+    "roof": "#5a5c60",
+    "gable": "#b9bcc0",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#8f9296"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 2.72,
+     "bays_t_m": [
+      2.02,
+      6.06,
+      10.1,
+      14.14
+     ]
+    },
+    {
+     "sill_m": 4.92,
+     "height_m": 1.75,
+     "width_m": 1.6,
+     "surround": false
+    },
+    {
+     "sill_m": 8.38,
+     "height_m": 1.75,
+     "width_m": 1.6,
+     "surround": false
+    },
+    {
+     "sill_m": 11.85,
+     "height_m": 1.75,
+     "width_m": 1.6,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.02,
+     6.06,
+     10.1,
+     14.14,
+     18.18
+    ],
+    "doors": [
+     {
+      "t_m": 18.18,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 2
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 14.62
+     }
+    ]
+   },
+   "ground_m": 3.77
+  },
+  "evidence": "Measured from the GUGiK surface model: front 20.2 m to 3 Maja, depth 47.4 m, eave about 14.6 m, top 14.6 m, roof flat (parallel ridge). Seen and estimated: a grey four-storey office block with bands of wide windows, a tiled ground floor, a green bank fascia and a glazed stair bay at the right. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949308",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949317",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 15",
+  "anchors": {
+   "front": [
+    22.98213,
+    53.8433645
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.98,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e6d79a",
+    "side": "#e6d79a",
+    "trim": "#e6d79a",
+    "plinth": "#8f8b84",
+    "roof": "#6a6a66",
+    "gable": "#e6d79a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.04,
+      3.11,
+      7.25
+     ]
+    },
+    {
+     "sill_m": 4.56,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.04,
+     3.11,
+     5.18,
+     7.25
+    ],
+    "doors": [
+     {
+      "t_m": 5.18,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 6.98
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.3 m to 3 Maja, depth 15.7 m, eave about 7.0 m, top 7.0 m, roof flat (parallel ridge). Seen and estimated: a small yellow two-storey house with four upper windows and a door in the middle. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949317",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949316",
+  "recipe": "town_house",
+  "name": "Apteka, ul. 3 Maja 17",
+  "anchors": {
+   "front": [
+    22.9822881,
+    53.8433028
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 12.85,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e6d9b4",
+    "side": "#e6d9b4",
+    "trim": "#55585c",
+    "plinth": "#8f8b84",
+    "roof": "#4a4d52",
+    "gable": "#e6d9b4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#4a4d52"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.18,
+     "width_m": 2.04,
+     "bays_t_m": [
+      1.27,
+      6.35
+     ]
+    },
+    {
+     "sill_m": 4.48,
+     "height_m": 1.68,
+     "width_m": 1.6,
+     "surround": false
+    },
+    {
+     "sill_m": 7.5,
+     "height_m": 1.68,
+     "width_m": 1.6,
+     "surround": false
+    },
+    {
+     "sill_m": 10.53,
+     "height_m": 1.68,
+     "width_m": 1.6,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.27,
+     3.81,
+     6.35
+    ],
+    "doors": [
+     {
+      "t_m": 3.81,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 3.81,
+      "width_m": 3.0461177643692996,
+      "level_m": 3.43,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 12.85
+     }
+    ]
+   },
+   "ground_m": 3.33
+  },
+  "evidence": "Measured from the GUGiK surface model: front 7.6 m to 3 Maja, depth 15.4 m, eave about 12.9 m, top 12.9 m, roof flat (parallel ridge). Seen and estimated: a modern cream four-storey house with a pharmacy below, wide balconies on each floor and a curved dark roof over a glazed top floor. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949316",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949318",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 19",
+  "anchors": {
+   "front": [
+    22.9825301,
+    53.8432083
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.7,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f2f2ef",
+    "side": "#f2f2ef",
+    "trim": "#f2f2ef",
+    "plinth": "#8f8b84",
+    "roof": "#3f4247",
+    "gable": "#f2f2ef",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#2f3236",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.12,
+     "width_m": 1.15,
+     "bays_t_m": [
+      2.17,
+      6.51,
+      10.85,
+      19.52,
+      23.86
+     ]
+    },
+    {
+     "sill_m": 3.92,
+     "height_m": 1.12,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.17,
+     6.51,
+     10.85,
+     15.18,
+     19.52,
+     23.86
+    ],
+    "doors": [
+     {
+      "t_m": 15.18,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 7.81,
+      "width_m": 3.2,
+      "level_m": 2.87,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 4.69,
+      "t1_m": 10.93,
+      "eave_m": 5.7,
+      "peak_m": 8.51,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 6.2,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.65
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 9.11,
+     "d_m": 6.8,
+     "top_m": 10.55,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 26.0 m to 3 Maja, depth 13.6 m, eave about 5.7 m, top 9.6 m, roof gable (parallel ridge). Seen and estimated: a new white two-storey house with dark window frames, two gabled bays with balconies and a dark standing-seam roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949318",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245162691",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 14",
+  "anchors": {
+   "front": [
+    22.9831069,
+    53.8429821
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#dfe6cf",
+    "side": "#dfe6cf",
+    "trim": "#f0f0e6",
+    "plinth": "#8f8b84",
+    "roof": "#5a4a46",
+    "gable": "#dfe6cf",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#bfd8b8"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      1.99,
+      9.96
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.99,
+     5.98,
+     9.96
+    ],
+    "doors": [
+     {
+      "t_m": 5.98,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 5.98,
+      "width_m": 3.2,
+      "level_m": 4.23,
+      "depth_m": 0.9
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 12.44
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 2.99,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#dfe6cf"
+     },
+     {
+      "t_m": 8.96,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#dfe6cf"
+     }
+    ]
+   },
+   "ground_m": 4.12,
+   "chimneys": [
+    {
+     "t_m": 4.18,
+     "d_m": 6.08,
+     "top_m": 13.34,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.0 m to 3 Maja, depth 12.2 m, eave about 8.4 m, top 12.4 m, roof gable (parallel ridge). Seen and estimated: a pale green and cream house with a shop, a flowered balcony in the middle and two gabled dormers with small balconies. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/245162691",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949309",
+  "recipe": "town_house",
+  "name": "Pawilon, ul. 3 Maja 21",
+  "anchors": {
+   "front": [
+    22.9828517,
+    53.8430821
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.2,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9dadb",
+    "side": "#d9dadb",
+    "trim": "#d9dadb",
+    "plinth": "#8f8b84",
+    "roof": "#55575c",
+    "gable": "#d9dadb",
+    "glass": "#4f5a60",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84",
+    "ground": "#d9dadb"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 2.25,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.33,
+      11.64
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.33,
+     6.99,
+     11.64
+    ],
+    "doors": [
+     {
+      "t_m": 6.99,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.8,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 5.2
+     }
+    ]
+   },
+   "ground_m": 4.75
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.0 m to 3 Maja, depth 24.8 m, eave about 5.2 m, top 5.2 m, roof flat (parallel ridge). Seen and estimated: a modern single-storey pavilion with a glazed front under a tall curved dark metal fascia. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949309",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-244949314",
+  "recipe": "town_house",
+  "name": "Dom, ul. 3 Maja 23",
+  "anchors": {
+   "front": [
+    22.9831909,
+    53.8429496
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#efe6d2",
+    "side": "#efe6d2",
+    "trim": "#b98a6a",
+    "plinth": "#8f8b84",
+    "roof": "#9a3f33",
+    "gable": "#efe6d2",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 0.95,
+     "height_m": 1.67,
+     "width_m": 1.95,
+     "bays_t_m": [
+      2.25,
+      6.76,
+      11.27,
+      20.28,
+      24.79
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     2.25,
+     6.76,
+     11.27,
+     15.77,
+     20.28,
+     24.79
+    ],
+    "doors": [
+     {
+      "t_m": 15.77,
+      "width_m": 1.6,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [
+     {
+      "t_m": 5.41,
+      "width_m": 3.2,
+      "level_m": 2.92,
+      "depth_m": 0.9
+     }
+    ],
+    "gables": [
+     {
+      "t0_m": 10.82,
+      "t1_m": 16.22,
+      "eave_m": 8.3,
+      "peak_m": 10.73,
+      "kind": "gable",
+      "window": {
+       "width_m": 0.9,
+       "height_m": 1.1,
+       "sill_m": 8.8,
+       "count": 1,
+       "spacing_m": 1.5,
+       "arched": false
+      }
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.8
+     }
+    ],
+    "dormers": [
+     {
+      "t_m": 6.76,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#efe6d2"
+     },
+     {
+      "t_m": 20.28,
+      "width_m": 1.5,
+      "height_m": 1.3,
+      "up": 0.2,
+      "kind": "gable",
+      "color": "#efe6d2"
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 9.46,
+     "d_m": 5.57,
+     "top_m": 12.7,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 27.0 m to 3 Maja, depth 11.1 m, eave about 8.3 m, top 11.8 m, roof gable (parallel ridge). Seen and estimated: a cream three-storey block with four gabled bays carrying small balconies, a gateway in the middle and a red tile roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/244949314",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
  }
 ]

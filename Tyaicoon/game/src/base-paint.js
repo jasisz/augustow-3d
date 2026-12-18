@@ -21,8 +21,7 @@ export const basePalette = {
   rail: '#5b5a5c',
 };
 
-// At gameplay distance, use estimated surface colours for road classes. The far overview
-// retains its lighter cartographic strokes for legibility.
+// Untagged roads use class estimates at gameplay distance and lighter strokes in the overview.
 export const localPalette = {...basePalette, water: '#4b584e',
   road: {major: '#54585c', primary: '#595d60', secondary: '#606467', tertiary: '#686b6d', local: '#777a79',
     service: '#878985', track: '#a1967f', path: '#b5ada0'},
@@ -90,6 +89,7 @@ export function paintBase(ctx, base, size, palette = basePalette, view = base.re
   for (const cls of ['tertiary', 'secondary', 'primary', 'major']) strokes(base.roads?.[cls], (base.road_width_m?.[cls] ?? 8) + 6, palette.casing);
   for (const cls of ROAD_ORDER) {
     const lines = base.roads?.[cls], tags = base.road_surfaces?.[cls];
+    if (!lines?.length) continue;
     const width = base.road_width_m?.[cls] ?? 5;
     if (!tags) {
       strokes(lines, width, palette.road[cls]);

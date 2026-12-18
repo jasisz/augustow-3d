@@ -105,11 +105,10 @@
     },
     "surfaces": {
       "label": "Street surface rendering",
-      "status": "active",
-      "progress": "0/2",
-      "note": "Matched Mostowa setts and the nearest tagged Młyńska asphalt in the local extract. The tiled district has no separate municipal base.",
-      "next_step": "Compare street and aerial renders and verify the municipal painter separately.",
-      "evidence": "district.osm"
+      "status": "done",
+      "progress": "2/2",
+      "note": "Compared offline street and aerial renders of Mostowa setts and tagged Młyńska asphalt. Audited all 905 road features and both loose-surface crossings. The original 937-tile district passed reconstruction and budgets, with 4833 facts and 8 stories. The cold and warm hashes match. Tested the municipal base separately. 289 Python and 447 viewer tests passed. Browser launch failed, so live WebGL filtering remains unverified. The study bounds expanded during review.",
+      "evidence": "views/surfaces/README.md"
     }
   },
   "history": [
@@ -232,6 +231,23 @@
       "note": "Matched Mostowa setts and the nearest tagged Młyńska asphalt in the local extract. The tiled district has no separate municipal base.",
       "next_step": "Compare street and aerial renders and verify the municipal painter separately.",
       "evidence": "district.osm"
+    },
+    {
+      "at": "2026-12-18T15:32:49+00:00",
+      "task": "surfaces",
+      "status": "active",
+      "progress": "1/2",
+      "note": "Original 937-tile build verified with 4833 facts, 8 stories and zero over-budget leaves. Checked packed surfaces in the municipal painter and varied the sett shading after comparing offline street views.",
+      "next_step": "Check final overhead and street comparisons and repeat regression tests.",
+      "evidence": "district.osm"
+    },
+    {
+      "at": "2026-12-18T15:37:15+00:00",
+      "task": "surfaces",
+      "status": "done",
+      "progress": "2/2",
+      "note": "Compared offline street and aerial renders of Mostowa setts and tagged Młyńska asphalt. Audited all 905 road features and both loose-surface crossings. The original 937-tile district passed reconstruction and budgets, with 4833 facts and 8 stories. The cold and warm hashes match. Tested the municipal base separately. 289 Python and 447 viewer tests passed. Browser launch failed, so live WebGL filtering remains unverified. The study bounds expanded during review.",
+      "evidence": "views/surfaces/README.md"
     }
   ]
 }

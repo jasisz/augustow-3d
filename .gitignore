@@ -17,3 +17,6 @@ augustow-study/.progress.lock
 augustow-study/district-new.osm
 augustow-study/references/**/*.html
 augustow-study/references/orto/
+site/
+.wrangler/
+docs/

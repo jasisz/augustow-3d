@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {buildStreetSpace} from '../src/street-space.js';
+import {buildStreetSpace, computeStreetSpace} from '../src/street-space.js';
 import {streetTexture} from '../src/terrain-palette.js';
 import {LinearMipmapLinearFilter, RepeatWrapping} from 'three';
 
@@ -54,6 +54,21 @@ test('loose surfaces omit lane paint, cycle symbols, transit strips and zebras b
     project, () => 0).getObjectByName('marking');
   assert.equal(isolated('dirt'), undefined);
   assert.ok(isolated('asphalt'));
+});
+
+test('paving stays aligned across tile origins, reversed ways and junction wedges', () => {
+  const ways = [
+    road('main', [[-10, 4], [0, 4], [10, 4]], {surface: 'sett'}),
+    road('side', [[0, 14], [0, 4]], {surface: 'sett'}),
+  ];
+  for (const [ox, oz] of [[0, 0], [125, -125]]) {
+    const out = computeStreetSpace(ways, ([x, z]) => [x - ox, z - oz], () => 0, new Map(), {uvOrigin: [ox, oz]});
+    const {position, uv} = out.surfaces.find(s => s.kind === 'roadSetts').geometry.attributes;
+    for (let i = 0; i < position.count; i++) {
+      assert.ok(Math.abs(uv.getX(i) * 1.5 - position.getX(i) - ox) < 1e-5);
+      assert.ok(Math.abs(uv.getY(i) * 1.5 - position.getZ(i) - oz) < 1e-5);
+    }
+  }
 });
 
 test('directed transit strip stays on the right and stops at a mapped junction', () => {

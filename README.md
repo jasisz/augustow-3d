@@ -4,7 +4,7 @@ Trójwymiarowy, klikalny model Augustowa w przeglądarce: ulice, Netta i Kanał 
 z pomiarów lotniczych oraz ręcznie opracowane zabytki (bazylika, kamienice przy Rynku i ul. 3 Maja, Stara Poczta,
 Dom Turka po przebudowie, restauracja Albatros i kolejne).
 
-**Zobacz:** https://jasisz.github.io/augustow-3d/
+**Zobacz:** https://augustow-3d.jasisz.workers.dev/ (wersja robocza, w budowie)
 
 Projekt jest w budowie. Obecny zasięg to śródmieście, port, Zarzecze, Lipowiec i Borki z dworcem (ok. 14 km², 4832 budynki); docelowo całe miasto.
 
@@ -14,7 +14,6 @@ Projekt jest w budowie. Obecny zasięg to śródmieście, port, Zarzecze, Lipowi
 |---|---|
 | `Tyaicoon/` | Silnik [Tyaicoon](https://github.com/shalenchanka/Tyaicoon) (GPL-3.0) w wersji z commita `721dc5d`, ze zmianami opisanymi niżej |
 | `augustow-study/` | Dane Augustowa: zasięg, opisy budynków, źródła, lista zabytków i kolejka prac, narzędzia pomiarowe |
-| `docs/` | Zbudowana strona serwowana przez GitHub Pages |
 
 Zmiany względem oryginalnego silnika (wszystkie w `Tyaicoon/harness/`):
 - `landmark_church.py` — nowy przepis `cross_church` (kościół z transeptem, wieżami i otwartym portykiem),
@@ -34,10 +33,11 @@ cd Tyaicoon
 ./city play ../augustow-study/area.json --port 8137
 ```
 
-Paczka dla GitHub Pages:
+Zbudowana strona nie jest w repozytorium. Paczka i wdrożenie na Cloudflare (statyczne pliki, `wrangler.jsonc`):
 
 ```sh
-TYAICOON_BASE=/augustow-3d/ ./Tyaicoon/city package augustow-rynek-tiles --engine --out "$PWD/docs"
+TYAICOON_BASE=/ ./Tyaicoon/city package augustow-rynek-tiles --engine --out "$PWD/site"
+npx wrangler deploy
 ```
 
 Surowe siatki wysokościowe GUGiK (ok. 5 GB) i wycinek mapy regionu nie są w repozytorium; `augustow-study/tools/`

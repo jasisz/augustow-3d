@@ -17,25 +17,35 @@ export const surface = {
 // A 1.5 m tile. The counts distinguish small granite setts from walking slabs.
 // A neutral grain modulates albedo; the surface swatch supplies the main colour.
 const courses = {stone: [8, 10], lightSetts: [8, 10], pavement: [3, 5], cyclePavers: [3, 5], platform: [3, 5]};
+const roadBlocks = {
+  roadSetts: {joint: 0.0055, contrast: 68, variation: 31, grain: 16, warmth: 9},
+  roadPavers: {joint: 0.004, contrast: 46, variation: 17, grain: 9, warmth: 4},
+  cobbles: {joint: 0.007, contrast: 78, variation: 44, grain: 24, warmth: 9},
+};
 
-// Two staggered rows of fans repeat in both directions. Each outer arc cuts off the
-// next fan, so its joints follow concentric courses without a straight tile boundary.
+// Four staggered rows in a 3 m repeat. Each outer arc cuts off the next fan,
+// so the joints follow concentric courses without a straight tile boundary.
 function fanStone(u, v) {
-  let fan = Math.floor(v * 2);
-  let x = u - 0.5 * fan;
-  x -= Math.round(x);
-  let y = v - 0.5 * fan + 0.5;
+  let band = Math.floor(v * 4);
+  let center = Math.round(2 * u - 0.5 * band);
+  let x = 2 * u - 0.5 * band - center;
+  let y = 2 * v - 0.5 * band + 0.5;
   const radius = Math.SQRT1_2;
-  if (x * x + y * y > radius * radius) {
+  const boundary = Math.sqrt(x * x + y * y) - radius;
+  if (boundary > 0) {
+    if (x < 0) center--;
     x += x < 0 ? 0.5 : -0.5;
     y -= 0.5;
-    fan = 1 - fan;
+    band++;
   }
+  const fan = 2 * (band % 4) + (center & 1);
   const pitch = radius / 8;
-  const radial = (radius - Math.hypot(x, y)) / pitch, row = Math.floor(radial);
+  const radial = (radius - Math.sqrt(x * x + y * y)) / pitch, row = Math.floor(radial);
+  // Use the middle radius of each course to keep the stone widths similar.
   const angular = Math.atan2(x, y) * (7.5 - row) + (row % 2) * 0.5;
   const col = Math.floor(angular);
-  return [row + fan * 8, col, pitch * Math.min(radial - row, 1 + row - radial, angular - col, 1 + col - angular)];
+  const joint = pitch * Math.min(radial - row, 1 + row - radial, angular - col, 1 + col - angular);
+  return [row + fan * 8, col, Math.min(joint, Math.abs(boundary))];
 }
 
 function roadBlock(kind, u, v) {
@@ -43,17 +53,20 @@ function roadBlock(kind, u, v) {
   const rough = kind === 'cobbles';
   const cols = 8, rows = rough ? 10 : 16;
   // Distort the rough courses periodically so the sides still meet on repeat.
-  const y = v * rows + (rough ? 0.09 * Math.sin(u * 8 * Math.PI) : 0);
+  const y = v * rows + (rough ? 0.05 * Math.sin(u * 6 * Math.PI + Math.cos(v * 12 * Math.PI)) : 0);
   const row = Math.floor(y);
-  const x = u * cols + (row & 1) * 0.5 + (rough ? 0.08 * Math.sin(v * 12 * Math.PI) : 0);
+  const x = u * cols + (row & 1) * 0.5 + (rough ? 0.09 * Math.sin(v * 8 * Math.PI + Math.cos(u * 10 * Math.PI)) : 0);
   const col = Math.floor(x);
-  const joint = Math.min(Math.min(x - col, 1 + col - x) / cols, Math.min(y - row, 1 + row - y) / rows);
+  const dx = Math.min(x - col, 1 + col - x) / cols, dy = Math.min(y - row, 1 + row - y) / rows;
+  // Round the corners of worn stones.
+  const joint = rough && dx < 0.018 && dy < 0.018
+    ? Math.max(0, 0.018 - Math.hypot(0.018 - dx, 0.018 - dy)) : Math.min(dx, dy);
   return [(row + rows) % rows, (col + cols) % cols, joint];
 }
 
 export function surfaceGrain(kind, size = 192) {
   const pattern = courses[kind];
-  const blocks = kind === 'roadSetts' || kind === 'cobbles' || kind === 'roadPavers';
+  const blocks = roadBlocks[kind];
   const pixels = new Uint8Array(size * size * 4);
   let seed = 134803;
   for (let y = 0; y < size; y++) {
@@ -66,11 +79,9 @@ export function surfaceGrain(kind, size = 192) {
         const [row, col, joint] = roadBlock(kind, (x + 0.5) / size, (y + 0.5) / size);
         const n = Math.sin((col + 7) * 83.3 + row * 17.7) * 421.9;
         const shade = n - Math.floor(n) - 0.5;
-        const rough = kind === 'cobbles', stone = kind !== 'roadPavers';
-        const edge = Math.max(0, 1 - joint / (rough ? 0.007 : stone ? 0.0055 : 0.004));
-        value = 237 + shade * (rough ? 44 : stone ? 36 : 17) +
-          (noise - 0.5) * (rough ? 24 : stone ? 16 : 9) - edge * (rough ? 78 : stone ? 68 : 46);
-        warmth = shade * (stone ? 13 : 4);
+        const edge = Math.max(0, 1 - joint / blocks.joint);
+        value = 237 + shade * blocks.variation + (noise - 0.5) * blocks.grain - edge * blocks.contrast;
+        warmth = shade * blocks.warmth;
       } else if (pattern) {
         const [cols, rows] = pattern;
         const cy = y / size * rows, row = Math.floor(cy);
@@ -98,8 +109,9 @@ export function surfaceGrain(kind, size = 192) {
 const surfaceTextures = new Map();
 export function streetTexture(kind) {
   if (surfaceTextures.has(kind)) return surfaceTextures.get(kind);
-  const size = 192;
+  const size = kind === 'roadSetts' ? 384 : 192;
   const map = new THREE.DataTexture(surfaceGrain(kind, size), size, size);
+  map.repeat.setScalar(192 / size);
   map.generateMipmaps = true;
   map.minFilter = THREE.LinearMipmapLinearFilter;
   map.magFilter = THREE.LinearFilter;
