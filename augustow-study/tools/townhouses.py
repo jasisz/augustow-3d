@@ -3324,6 +3324,281 @@ E.append(entry(245272682, "Dawne koszary (drewniano-ceglane), ul. 1 Pułku Ułan
     [{"name": "Google Street View inside the former barracks estate, 2012 (looked at in a browser; visual reference only, not copied)",
       "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": "2012", "status": "Estimated"}]))
 
+# Studzieniczna. Both footprints fall on the same sheet east of the town centre.
+_STUDZIENICZNA = _ne_sheet("N-34-83-A-c-4-2", 1696263)
+
+
+def _studzieniczna_church():
+    j = _Joinery()
+    block, face = j.block, j.face
+    boards, oak, trim, dark = "#a65d3e", "#703e2d", "#513329", "#321f1b"
+    sheet, joint, zinc = "#815358", "#633e40", "#57565a"
+    glass, lead, stone = "#41484a", "#c3baa5", "#88837a"
+    centre = 6.32
+
+    # The eave steps up at the chancel, with virtually no change of pitch or ridge level.
+    # Keep the tall prism on the actual three-sided east end. The broad nave and the two
+    # low rooms in its rear corners occupy the rest of the mapped outline.
+    annexes = [dict(rect_m=[-1, 14, -1, 15.94], height_m=5.48)]
+    parts = [dict(kind="gable", ridge="perpendicular", rect_m=[0.05, 12.69, 0, 15.94],
+                  eave_m=5.48, ridge_m=10.32, color=joint),
+             dict(kind="hip", ridge="perpendicular", rect_m=[2.65, 10.09, 12, 27.36],
+                  eave_m=7.46, ridge_m=10.32)]
+    _church_sheets(parts, 0.05, 12.69, -0.15, 16.09, 22, 5.48, 10.32, sheet)
+    _church_sheets(parts, 2.65, 10.09, 16.21, 23.54, 10, 7.46, 10.32, "#895a5c")
+    for side, line, end, mid, span, hip in (
+            ("left", 0, 19.93, 1.33, [-1, 2.65], [0.07, 5.23]),
+            ("right", 12.64, 19.72, 11.37, [10.09, 14], [7.64, 12.54])):
+        # Overlap the nave cut slightly so no sliver of full-height wall survives at the join.
+        annexes.append(dict(rect_m=[*span, 15.91, 20.05], height_m=3.63))
+        # Only the outer half of each hip shows below the high wall.
+        parts.append(dict(kind="hip", ridge="perpendicular", rect_m=[*hip, 12.9, end],
+                          eave_m=3.63, ridge_m=6.47, overhang_m=0.04))
+        face(side, line, end-1.98, 3.98, -0.4, 0.28, trim, 0.065, 0.09)
+        face(side, line, end-1.98, 3.98, 3.49, 3.63, joint, 0.14, 0.16)
+        j.window(side, line, 17.83, 0.91, 1.35, 2.55, trim, glass)
+        face("back", end, mid, 1.12, 0.23, 2.52, trim, 0.08, 0.15)
+        face("back", end, mid, 0.96, 0.23, 2.42, oak, 0.11)
+
+    # Dark cover boards, small hoods over the divided lights and a doorway in each long wall.
+    def light(side, line, at, sill, high, width):
+        j.window(side, line, at, width, sill, high, trim, glass, transom=None)
+        for s in (-1, 1):
+            face(side, line, at+s*width/4, 0.034, sill, high, lead, 0.15)
+        for k in range(1, 4):
+            y = sill + (high-sill)*k/4
+            face(side, line, at, width, y-0.017, y+0.017, lead, 0.155)
+        face(side, line, at, width+0.32, sill-0.12, sill-0.04, dark, 0.2, 0.21)
+        for k in range(3):
+            face(side, line, at, (width+0.34)*(1-0.32*k), high+0.06+0.06*k, high+0.12+0.06*k, trim, 0.19, 0.2)
+
+    for side, line in (("left", 0), ("right", 12.64)):
+        face(side, line, 7.97, 15.94, -0.45, 0.28, trim, 0.07, 0.1)
+        face(side, line, 7.97, 15.94, 5.32, 5.48, joint, 0.16, 0.19)
+        for d in (0.09, 3.92, 7.96, 11.96, 15.87, 19.61):
+            face(side, line, d, 0.15, 0.26, 5.36 if d < 16 else 3.54, oak, 0.095, 0.13)
+        for d in (5.72, 10.31):
+            light(side, line, d, 2.57, 4.52, 1.13)
+        face(side, line, 8.86, 1.41, 0.27, 2.61, trim, 0.1, 0.12)
+        face(side, line, 8.86, 1.19, 0.27, 2.49, dark, 0.13)
+        face(side, line, 8.86, 1.78, -0.28, 0.31, stone, 0.52, 0.56)
+    for t, d in ((2.69, 25.02), (5.14, 27.32), (7.85, 27.35), (10.08, 24.93)):
+        block(t-0.09, t+0.09, d-0.09, d+0.09, 0.24, 7.37, oak)
+
+    face("front", 0, centre, 12.64, -0.4, 0.27, trim, 0.07, 0.09)
+    face("front", 0, centre, 10.18, 6.36, 6.49, trim, 0.13, 0.14)
+    for t in (0.09, 3.18, 9.46, 12.55):
+        face("front", 0, t, 0.15, 0.26, 5.42 if abs(t-centre) > 5 else 6.39, oak, 0.09, 0.12)
+    for t in (4.02, 8.62):
+        light("front", 0, t, 4.07, 5.29, 1.02)
+    # The porch projects beyond the footprint. Panelled leaves and a broad stone landing.
+    face("front", -1.19, centre, 4.51, 3.15, 3.31, trim, 0.22, 0.29)
+    for s in (-1, 1):
+        face("front", -1.19, centre+s*2.08, 0.14, 0.24, 3.19, trim, 0.08, 0.12)
+        for k in range(2):
+            for h in range(4):
+                y = 0.48+0.62*h
+                face("front", -1.19, centre+s*(0.27+0.51*k), 0.42, y, y+0.51, "#563326", 0.12)
+    for k in range(2):
+        block(4.24-0.19*k, 8.4+0.19*k, -1.91-0.34*k, -1.17, -0.28, 0.35-0.15*k, stone)
+    # A handrail runs along the right side of the entrance landing.
+    for d in (-1.43, -2.13):
+        block(8.13, 8.19, d-0.03, d+0.03, 0.18, 1.17, lead, shape="column")
+    for y in (0.95, 1.16):
+        block(8.13, 8.19, -2.16, -1.4, y, y+0.055, lead)
+
+    # A square boarded base, low metal skirt and narrower drum under a grey pointed cap.
+    # The separate belfry visible to the right in the front view is outside this way.
+    t, d = centre, 1.86
+    block(t-1.44, t+1.44, 0.38, 3.34, 9.06, 10.59, oak, zinc)
+    j.blocks[-1]["pattern"] = "timber"
+    parts.append(dict(kind="hip", ridge="perpendicular", rect_m=[t-1.44, t+1.44, 0.38, 3.34],
+                      eave_m=10.59, ridge_m=11.38, overhang_m=0.11, color=zinc))
+    block(t-1.16, t+1.16, d-1.16, d+1.16, 10.66, 12.09, "#85503a", shape="column")
+    j.blocks[-1]["pattern"] = "timber"
+    parts.append(dict(kind="hip", rect_m=[t-1.36, t+1.36, d-1.34, d+1.34],
+                      eave_m=12.09, ridge_m=14.03, overhang_m=0, color=zinc))
+    block(t-0.095, t+0.095, d-0.095, d+0.095, 13.99, 14.19, trim, shape="sphere")
+    block(t-0.042, t+0.042, d-0.042, d+0.042, 14.12, 15.13, dark)
+    block(t-0.42, t+0.42, d-0.047, d+0.047, 14.67, 14.75, dark)
+    block(t-0.115, t+0.115, d-0.115, d+0.115, 14.6, 14.83, zinc, shape="sphere")
+
+    return dict(eave_m=7.46, plinth_m=0.27, walls="timber",
+        colors=dict(wall=boards, trim=trim, roof=sheet, plinth=trim, gable="#ae6748", glass=glass,
+                    frame=lead, door=dark, stone=stone),
+        cornice=dict(height_m=0.15), annexes=annexes,
+        storeys=[dict(sill_m=3.12, height_m=1.97, width_m=1.21)],
+        front=dict(bays_t_m=[], doors=[dict(t_m=centre, width_m=2.12, height_m=2.61, steps=2)],
+                   gables=[dict(t0_m=4.17, t1_m=8.47, projection_m=1.19, eave_m=3.29, peak_m=5.18,
+                                roof_color=joint, plain=True, trim=False)]),
+        facades=dict(left=dict(bays_m=[4.89]), right=dict(bays_m=[22.46])), blank=["back"],
+        corners=[dict(at="back-left", size_m=4.99), dict(at="back-right", size_m=4.73)],
+        roof=dict(overhang_m=0.29, parts=parts), blocks=j.blocks)
+
+
+E.append(entry(243385804, "Kościół pw. Matki Bożej Szkaplerznej, ul. Studzieniczna 10", [23.0935657, 53.8589768],
+    _studzieniczna_church(),
+    "About 12.6 × 27.4 m overall. Nave eaves about 5.5 m, ridge 10.1–10.5 m continuing over the narrower "
+    "chancel with eaves about 7.4 m. Two lower roofs from d=16 m with outer eaves about 3.6 m. Porch roof "
+    "about 3.3–5.1 m. Highest turret sample 14.03 m near (6.2, 1.9) m.",
+    "Reddish boards, dark uprights, two high front windows, gabled porch with panelled doors, muted red sheet "
+    "roof, timber drum and grey cap. The timber pattern simplifies the upright boards and diagonal gable boarding. "
+    "Estimated window and handrail positions, repeated far-side details, roof junctions, drum proportions and "
+    "iron cross to 15.13 m. A square hip approximates the faceted cap. The detached bell tower is a separate building.",
+    [photo("3 Studzieniczna 02.jpg", "Marek and Ewa Wojciechowscy", "CC BY-SA 3.0", "2003"),
+     photo("Augustów - Studzieniczna kościół M.B. Szkaplerznej.JPG", "Andwieczor", WITIA, "2012-08-22"),
+     *[photo(f"Kościół Matki Bożej Szkaplerznej w Studzienicznej ({n}).jpg", "Lesnydzban", "CC BY 4.0", "2024-09-12")
+       for n in (1, 6)]]))
+E[-1]["sources"][0] = _STUDZIENICZNA
+
+
+def _studzieniczna_chapel():
+    from math import sqrt
+
+    j = _Joinery()
+    block, face = j.block, j.face
+    pink, recess, ivory, shade = "#ecd4c7", "#d9bdae", "#f7f3e8", "#cfc9bd"
+    slate, zinc, glass, door = "#45494b", "#626869", "#596167", "#332922"
+    stone, base, bronze = "#958d81", "#ac9b86", "#493e32"
+    mid, front = 5.71, -0.08
+
+    # The long uninterrupted edge faces the SW forecourt. The nearest named road would
+    # put the entrance on the next face. Cut the four diagonals between the projecting
+    # piers, dress each as a facade, then put the eight square piers back on their returns.
+    def bay(at, width):
+        # A plastered blind arch occupies the lower opening. Only the upper one is glazed.
+        return dict(bays_m=[at], doors=[dict(t_m=at, width_m=width, height_m=4.53, arched=True, color=recess)],
+                    storeys=[dict(sill_m=0.68, width_m=width, height_m=3.85, arched=True),
+                             dict(sill_m=5.59, width_m=width, height_m=2.84, arched=True)])
+
+    corners = [dict(at=corner, size_m=size, **bay(at, 1.26)) for corner, size, at in (
+        ("front-left", 3.65, 2.57), ("front-right", 3.73, 2.57),
+        ("back-left", 3.69, 2.52), ("back-right", 3.64, 2.56))]
+    facades = dict(left=bay(5.74, 2.11), right=bay(5.74, 2.11), back=bay(5.76, 2.11))
+    for side, line, at, piers in (("front", front, mid, (2.86, 8.56)), ("back", 11.53, 5.76, (2.94, 8.57)),
+                                  ("left", 0.02, 5.78, (3.03, 8.55)), ("right", 11.52, 5.73, (2.96, 8.52))):
+        for x in piers:
+            face(side, line, x, 1.29, -1.5, 0.63, base, 0.04, 1.51)
+            face(side, line, x, 1.29, 0.63, 10.64, pink, 0.02, 1.49)
+            # Stepped plinth and impost, tall narrow shaft and paired scrolls on the capital.
+            for w, lo, hi, out in ((0.95, 0.63, 1.06, 0.19), (0.82, 1.06, 3.69, 0.14),
+                                   (0.91, 3.69, 3.86, 0.2), (0.79, 3.86, 4.03, 0.17),
+                                   (0.65, 4.03, 9.03, 0.13), (0.75, 9.03, 9.21, 0.16),
+                                   (0.93, 9.21, 9.49, 0.2), (0.76, 9.49, 10.22, 0.13)):
+                face(side, line, x, w, lo, hi, ivory, out, out+0.07)
+            for s in (-1, 1):
+                a = x+s*0.32
+                b = line + (-0.21 if side in ("left", "front") else 0.21)
+                t, d = (a, b) if side in ("front", "back") else (b, a)
+                block(t-0.13, t+0.13, d-0.13, d+0.13, 9.16, 9.45, shade, shape="sphere")
+        for w, lo, hi, out, tint in ((6.92, 10.12, 10.26, 0.16, ivory), (7.04, 10.26, 10.33, 0.21, shade),
+                                     (7.16, 10.33, 10.54, 0.25, ivory), (7.3, 10.54, 10.62, 0.28, slate)):
+            face(side, line, at, w, lo, hi, tint, out, out+1.23)
+
+    # A shallow octagonal tent intersected by four pediments. The broad overhang on
+    # each cross roof carries its slope past the clipping planes of the diagonal walls.
+    parts = [dict(kind="hip", rect_m=[0.02, 11.5, 0, 11.54], eave_m=10.63, ridge_m=13.43,
+                  overhang_m=0.18, color=zinc),
+             dict(kind="gable", rect_m=[0, 11.52, 4.53, 7.01], eave_m=11.71, ridge_m=12.28, overhang_m=2.36),
+             dict(kind="gable", ridge="perpendicular", rect_m=[4.51, 6.91, -0.07, 11.53],
+                  eave_m=11.73, ridge_m=12.28, overhang_m=2.41)]
+    for side, line, at in (("left", 0, 5.77), ("right", 11.52, 5.77), ("back", 11.53, mid)):
+        # Close the lower part of the pediment just under the slope. The gable triangle
+        # in the recipe covers only the part above its nominal eave.
+        for k in range(14):
+            high = 10.69+0.08*k
+            width = 2*(12.26-high)/0.46
+            face(side, line, at, width, high-0.08, high, ivory, 0.01, 1.52)
+            face(side, line, at, width-0.87, high-0.08, high, pink, 0.035, 0.06)
+    # Raking white moulding above the recessed pink field of the main pediment.
+    for s in (-1, 1):
+        for k in range(26):
+            x = 0.125*(k+0.5)
+            y = 12.17-0.46*x
+            face("front", front, mid+s*x, 0.126, y-0.27, y, ivory, 0.16, 0.19)
+    face("front", front, mid, 6.53, 10.61, 10.75, ivory, 0.17, 0.2)
+
+    # The centre has a smaller peak behind the bell gable. Its detail is hidden in the views.
+    for r, lo, hi in ((0.44, 13.11, 13.39), (0.29, 13.38, 13.62), (0.14, 13.61, 13.88)):
+        block(5.76-r, 5.76+r, 5.77-r, 5.77+r, lo, hi, slate, shape="column")
+    block(5.57, 5.95, 5.58, 5.96, 13.82, 14.2, zinc, shape="sphere")
+
+    # Large four-part glazed arch above the pair of round-headed entrances.
+    # The mullions and transoms stop at the curved head, leaving the white surround visible.
+    radius, spring = 2.09, 7.37
+    for k in range(-7, 8):
+        x = k*radius/8
+        top = spring+sqrt(radius**2-x**2)
+        face("front", front, mid+x, 0.089 if k % 4 == 0 else 0.033, 5.6, top, ivory, 0.14, 0.075)
+    for k in range(1, 11):
+        y = 5.59+0.35*k
+        w = 2*sqrt(radius**2-max(0, y-spring)**2)
+        face("front", front, mid, w, y-0.02, y+(0.075 if k in (5, 8) else 0.018), ivory, 0.15, 0.08)
+    for x, w, y in ((-0.94, 0.43, 9.39), (0, 0.54, 9.68), (0.94, 0.43, 9.39)):
+        face("front", front, mid+x, w, y, 10.09 if x == 0 else 9.84, ivory, 0.18, 0.21)
+    face("front", front, mid, 4.56, 5.41, 5.58, ivory, 0.23, 0.28)
+    face("front", front, mid, 0.4, 0.64, 3.79, ivory, 0.16, 0.22)
+    for s in (-1, 1):
+        x = mid+1.09*s
+        face("front", front, x, 1.85, 3.69, 3.79, ivory, 0.18, 0.17)
+        face("front", front, x, 0.19, 3.75, 3.88, ivory, 0.16, 0.09)
+        for sign in (-1, 1):
+            for k in range(6):
+                run = (k+0.5)/6
+                face("front", front, x+sign*0.29*run, 0.068, 3.77+0.13*k, 3.91+0.13*k, ivory, 0.14, 0.08)
+                face("front", front, x+sign*0.69*run, 0.122, 3.77+0.08*k, 3.86+0.08*k, ivory, 0.14, 0.08)
+    for k in range(4):
+        block(mid-2.37-0.36*k, mid+2.37+0.36*k, -0.86-0.34*k, -0.06, -0.45, 0.69-0.16*k, stone)
+
+    # Open bell gable on the entrance ridge. Two piers curve in above the suspended bell.
+    d = 0.85
+    block(mid-0.68, mid+0.68, d-0.45, d+0.45, 11.91, 12.51, ivory)
+    block(mid-0.74, mid+0.74, d-0.49, d+0.49, 12.51, 12.63, slate)
+    for s in (-1, 1):
+        a = mid+0.46*s
+        block(a-0.21, a+0.21, d-0.38, d+0.38, 12.63, 13.59, ivory)
+        block(a-0.26, a+0.26, d-0.42, d+0.42, 13.42, 13.51, shade)
+        for k, gap in enumerate((0.23, 0.18, 0.1)):
+            t0, t1 = sorted((mid+s*gap, mid+s*0.71))
+            block(t0, t1, d-0.4, d+0.4, 13.59+0.07*k, 13.66+0.07*k, ivory)
+    block(mid-0.71, mid+0.71, d-0.4, d+0.4, 13.8, 13.99, ivory)
+    parts.append(dict(kind="gable", ridge="perpendicular", rect_m=[mid-0.71, mid+0.71, d-0.4, d+0.4],
+                      eave_m=13.99, ridge_m=14.26, overhang_m=0.13))
+    for r, lo, hi, tint, shape in ((0.043, 13.31, 13.82, slate, "column"), (0.127, 13.08, 13.44, bronze, "sphere"),
+                                   (0.143, 13.01, 13.21, bronze, "column"), (0.19, 12.96, 13.03, bronze, "column"),
+                                   (0.052, 12.89, 12.99, bronze, "sphere"), (0.17, 14.16, 14.46, slate, "column"),
+                                   (0.119, 14.46, 14.65, base, "column"), (0.123, 14.64, 14.88, bronze, "sphere")):
+        block(mid-r, mid+r, d-r, d+r, lo, hi, tint, shape=shape)
+    block(mid-0.04, mid+0.04, d-0.04, d+0.04, 14.82, 15.78, slate)
+    block(mid-0.29, mid+0.29, d-0.04, d+0.04, 15.45, 15.53, slate)
+
+    return dict(eave_m=10.63, plinth_m=0.63, colors=dict(wall=pink, roof=slate, trim=ivory, frame=ivory,
+                glass=glass, door=door, plinth=base, stone=stone, gable=ivory),
+        cornice=dict(height_m=0.39), string_courses_m=[9.58], corners=corners, facades=facades,
+        storeys=facades["left"]["storeys"],
+        front=dict(bays_t_m=[], doors=[dict(t_m=mid+s*1.09, width_m=1.76, height_m=3.94, steps=4, arched=True)
+                                       for s in (-1, 1)],
+                   gables=[dict(t0_m=2.25, t1_m=9.17, eave_m=10.63, peak_m=12.22, projection_m=-front, plain=True,
+                                openings=[dict(width_m=4.18, height_m=3.87, sill_m=5.59, arched=True,
+                                               surround=True, bars=False)])]),
+        roof=dict(parts=parts), blocks=j.blocks)
+
+
+E.append(entry(243385803, "Kaplica Matki Bożej Studzienicznej", [23.09722, 53.85983],
+    _studzieniczna_chapel(),
+    "About 11.5 × 11.5 m across the piers. Roof edges around 10.6–10.9 m, transverse and rear ridges "
+    "12.1–12.3 m. Two distinct peaks, 14.20 m at the centre and 14.88 m at (5.9, 0.9) m over the SW entrance.",
+    "Pale pink render, white pilasters and scroll capitals, blind arches on the diagonals, twin entrances, "
+    "a large divided arched window, pediment and open bell gable with an orb and cross. Estimated steps, "
+    "glazing divisions, depth of the piers, stepped mouldings and bell profile. The front peak is taken as "
+    "the orb, with the cross estimated to 15.78 m. The low faceted sheet roof and small central cap are "
+    "inferred from the height field. Openings and pediments away from the entrance are conjectural.",
+    [photo("Augustów - Studzieniczna kaplica Matki Boskiej.JPG", "Andwieczor", WITIA, "2012-08-22"),
+     photo("Augustów, Sanktuarium Matki Bożej Studzieniczańskiej - fotopolska.eu (166892).jpg",
+           "Danuta B.", "CC BY-SA 3.0", "2004-06-05")]))
+E[-1]["sources"][0] = _STUDZIENICZNA
+
+
 # Whole streets recorded house by house (tools/street_auto.py); a hand-made entry above always wins.
 import os
 if os.path.exists("heritage/street_auto.json"):

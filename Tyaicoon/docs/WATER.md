@@ -38,6 +38,8 @@ Use `./city research review STUDY --area PROFILE` before building. Raw tag count
 
 The [water stage](../harness/area_pipeline.py) runs after ground corrections. Surface polygons preserve island holes. Channel lines carry direction where supported. Covered or underground parts remain in the data and the renderer hides them. Unknown direction stays uncertain. The [level estimator](../harness/hydrography.py) samples terrain inside the polygon, using a local fallback for sparse grids. Standing water uses a flat level. The fitted river slope is capped at 1.5 m per kilometre. A synthetic flat grid, simulated drift and shaded water cannot establish actual depth, discharge or safe clearance.
 
+The viewer cuts terrain triangles along the surface polygons, including islands. This keeps the bank in place at every land-cover resolution. Wet earth extends down from the cut edge and from the waterline where the ground lies lower. The same geometry is used in both seasons and at night.
+
 Add optional `water_checks` to the area JSON. This example uses a point inside [Alder Harbor](../examples/harbor/area.json). For your city choose your own WGS84 longitude and latitude strictly inside a verified water body, away from islands and bank edges.
 
 ```json

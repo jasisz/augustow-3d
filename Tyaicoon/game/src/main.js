@@ -6,7 +6,7 @@ import {prefetchService} from './transit-service.js';
 import {installFleet} from './fleet-demo.js';
 import {buildStreetLighting} from './street-lighting.js';
 import {installFountains} from './fountains.js';
-import {installWater, installWaterSliced, pointInRings, tileBankSkirt} from './hydrography.js';
+import {installWater, installWaterSliced, pointInRings} from './hydrography.js';
 import {EDGE_SKIRT_COLOR, edgeSkirtMesh, tileEdgeSkirt} from './edge-skirt.js';
 import {startClock, startLight} from './city-clock.js';
 import {hexColor} from './start-time.js';
@@ -1087,15 +1087,15 @@ async function loadViewer(data, baseUrl) {
     provisionalWater = new THREE.Group();
     provisionalWater.name = 'Provisional water';
     scene.add(provisionalWater);
-    water = installWater(hydro,model,provisionalWater,datum,summer,perfFlags.shots,{provisional:true});
+    water = installWater(hydro,model,provisionalWater,datum,summer,perfFlags.shots);
   }
   // Until the base is ready, elevation outside the opening tiles comes from the nearest
   // loaded edge, possibly kilometres away. Never freeze that estimate into permanent river banks.
-  const waterInstalled = openingTiles ? Promise.all([openingTiles, base?.ready.catch(() => false)]).then(async ([, baseReady]) => {
+  const waterInstalled = openingTiles ? Promise.all([openingTiles, base?.ready.catch(() => false)]).then(async () => {
     const started = performance.now();
     const ground = model.elevationSnapshot?.() ?? model.elevation;
     const staged = new THREE.Group();
-    const built = await installWaterSliced(hydro,model,staged,datum,summer,perfFlags.shots,{ground, provisional:baseReady === false});
+    const built = await installWaterSliced(hydro,model,staged,datum,summer,perfFlags.shots,{ground});
     if (provisionalWater) {
       provisionalWater.removeFromParent();
       provisionalWater.traverse(object => object.geometry?.dispose());
@@ -1109,34 +1109,9 @@ async function loadViewer(data, baseUrl) {
   }) : null;
   if (!openingTiles) {
     // The opening set can already be complete while the base worker is still loading.
-    const baseReady = hydro && base ? await base.ready.catch(() => false) : undefined;
-    water = installWater(hydro,model,scene,datum,summer,perfFlags.shots,{provisional:baseReady === false});
+    if (hydro && base) await base.ready.catch(() => false);
+    water = installWater(hydro,model,scene,datum,summer,perfFlags.shots);
     placeFountains();
-  }
-  // Wet-bank walls where a tile's ground stands above the water at a shoreline (hydrography.js tileBankSkirt,
-  // REPORT.md section 35); ?bankSkirt=0 leaves them out, to compare. Made when a tile is added, and for the tiles
-  // already in once the final water is built.
-  if (!streaming.v1Scene && hydro && params.get('bankSkirt') !== '0') {
-    // By record, dropped when the tile goes: the mesh's parent is the tile group, which must not outlive the tile.
-    const skirts = new Map();
-    const skirtFor = record => {
-      const group = record.result?.group;
-      if (!water?.surfaces || !group || skirts.has(record) || !record.square) return;
-      const started = performance.now();
-      const mesh = tileBankSkirt(water.surfaces, record.square, record.result.elevation, [group.position.x, group.position.z]);
-      measureStream(`bank ${record.key}`, {start: started, end: performance.now(), detail: {triangles: mesh ? mesh.geometry.attributes.position.count / 3 : 0}});
-      skirts.set(record, mesh);
-      if (mesh) group.add(mesh);
-    };
-    streaming.onChange(event => {
-      if (event.type === 'added') skirtFor(event.record);
-      if (event.type === 'removed' && skirts.has(event.record)) {
-        const mesh = skirts.get(event.record);
-        skirts.delete(event.record);
-        if (mesh) { mesh.removeFromParent(); mesh.geometry.dispose(); }
-      }
-    });
-    waterInstalled?.then(() => { for (const record of streaming.manager.loaded()) skirtFor(record); render(); });
   }
   // Tile edge skirts where a tile's ground and the base beside it differ in height (edge-skirt.js, REPORT.md
   // section 36): without them the sky shows through the step until the neighbour is drawn. ?edgeSkirt=0 leaves

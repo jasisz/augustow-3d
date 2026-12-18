@@ -7,6 +7,7 @@ import { addPier, addWaterBridge, waterBridge } from './water-structures.js';
 import { adDimensions } from './outdoor-advertising.js';
 import { computeVegetation, packVegetation } from './vegetation.js';
 import { surface } from './terrain-palette.js';
+import { cutShorelines } from './shoreline.js';
 import { plazaLayout } from './plaza-material.js';
 import { ordinaryBuilding, appendOrdinaryBuilding, createBuildingBatches } from './building-fabric.js';
 import { fabricLayers } from './fabric-materials.js';
@@ -328,6 +329,14 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
   }
   let landCover = null;
   const plazas = [];
+  function addGround(geometry) {
+    const refined = refineTerrain(geometry, localHeightDetail, project, elevation);
+    const {ground, bank} = cutShorelines(refined, tile.shorelines, project, (info.lowWater ?? datum) - datum - 10);
+    if (ground.attributes.position.count) {
+      out.mesh(ground, use('tile:landcover'), {receiveShadow: true, user: {lightingReceiver: 'ground'}});
+    } else landCover = null;
+    if (bank) out.mesh(bank, use('geo:bank'), {receiveShadow: true});
+  }
   function ground() {
     const g = frame.ground;
     if (!g) return;
@@ -364,7 +373,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     geometry.setIndex(indices);
     geometry.computeVertexNormals();
     landCover = {bbox: g.bbox, width: g.x1 - g.x0, depth: g.z1 - g.z0};
-    out.mesh(refineTerrain(geometry, localHeightDetail, project, elevation), use('tile:landcover'), {receiveShadow: true, user: {lightingReceiver: 'ground'}});
+    addGround(geometry);
   }
   // The tile's part of the manifest-wide ground (tile-build.js tileInfo): the same grid nodes, diagonals,
   // normals and texels as one scene-wide ground mesh, clipped exactly to the tile square. Cells crossing
@@ -519,7 +528,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     geometry.setAttribute('normal', new THREE.Float32BufferAttribute(outNormal, 3));
     geometry.setAttribute('uv', new THREE.Float32BufferAttribute(outUv, 2));
     landCover = {bbox: grid.bbox, size: grid.raster, crop: [left, top, cropWidth, cropHeight]};
-    out.mesh(refineTerrain(geometry, localHeightDetail, project, elevation), use('tile:landcover'), {receiveShadow: true, user: {lightingReceiver: 'ground'}});
+    addGround(geometry);
   }
   function polygons(geometry) {
     if (geometry?.type === 'Polygon') return [geometry.coordinates];
@@ -745,7 +754,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
   for (const f of geography) {
     if (!f.properties.water_spans || architecture.has(f.id)) continue;
     const members = f.properties.deck_axis ? geography.filter(m => m.properties.deck_outline_id === f.id) : [f];
-    const deck = waterBridge(f, members, project, elevation, datum, withClearance);
+    const deck = waterBridge(f, members, project, elevation, datum, withClearance, crossers);
     if (!deck) continue;
     waterBridges.set(f.id, deck);
     roadDecks.set(f.id, deck.height);

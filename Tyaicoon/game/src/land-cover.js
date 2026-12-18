@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {surface} from './terrain-palette.js';
 import {toneAtNight} from './building-light.js';
+import {bankMaterial} from './shoreline.js';
 import overlays from '../../configs/terrain/overlays.json' with {type: 'json'};
 
 const overlayTextures = new Map();
@@ -25,8 +26,6 @@ function localOverlay(frame, center, bounds) {
 
 // Summer material swatches. The second value selects the metre-scale surface detail.
 const materials = {
-  // The blue swatch is also a discriminator for antialiased class boundaries.
-  submerged: ['#315477', 6],
   unknown: [surface.unknown, 7], parking: [surface.parking, 0], asphalt: [surface.asphalt, 0],
   concrete: [surface.concrete, 0], hardstanding: [surface.hardstanding, 0], rubber: [surface.rubber, 0],
   earth: [surface.earth, 1], sand: [surface.sand, 1], gravel: [surface.gravel, 1],
@@ -108,7 +107,7 @@ export function rasterParcels(features, bbox, width, height, makeCanvas = defaul
 }
 
 export function terrainParcels(tile) {
-  return [...(tile.land_cover ?? []), ...(tile.shorelines ?? []).map(geometry => ({geometry,properties:{cover:'submerged'}}))];
+  return tile.land_cover ?? [];
 }
 
 // The pixels for a computeTile land-cover request ({bbox, size, crop}) or a whole scene ({bbox, width, depth}).
@@ -220,6 +219,13 @@ export const GROUND_DEBUG_OUTPUT = 'if (groundSource > 0.0) gl_FragColor = vec4(
 let nearGround = null;
 export function setNearGround(provider) { nearGround = provider; }
 
+// Bank tops and their matching ground vertices must receive the same base-layer blend.
+export function terrainBankMaterial() {
+  const material = bankMaterial();
+  groundPatch?.(material);
+  return material;
+}
+
 export function landCoverMaterial(cover, bbox, width, depth, options = {}) {
   const material = makeLandCoverMaterial(cover, bbox, width, depth, options);
   // The measured-relief and photo-overlay tiles use two more texture units: they keep production.
@@ -294,14 +300,10 @@ function makeLandCoverMaterial(cover, bbox, width, depth, {raster = null, grain 
       .replace('#include <map_fragment>', `
         #include <map_fragment>
         // The class is discrete. Reading the interpolated mip alpha invented other classes
-        // at boundaries (including submerged), producing holes and paving on grass.
+        // at boundaries, producing paving on grass.
         vec2 classUv = (floor(clamp(vMapUv, 0.0, 0.999999) * groundRasterSize) + 0.5) / groundRasterSize;
-        vec4 classSample = texture2D(map, classUv, -100.0);
-        float classAlpha = classSample.a;
+        float classAlpha = texture2D(map, classUv, -100.0).a;
         float surfaceId = classAlpha > 0.97 ? 7.0 : floor(classAlpha * (255.0 / 40.0) + 0.5);
-        // Canvas antialiasing can interpolate unknown (255) and a mapped class
-        // through 240. Only discard pixels whose colour also identifies water.
-        if (surfaceId == 6.0 && classSample.b > classSample.r * 1.35 && classSample.b > classSample.g * 1.25) discard;
         // Airfield paint (harness/airfield.py) keeps its own colour over the near-ground detail (near-ground.js).
         float groundPaint = ${PAINT_GLSL};
         ${GROUND_DEBUG ? 'groundSource = surfaceId == 7.0 ? 1.0 : 10.0 + surfaceId;' : ''}

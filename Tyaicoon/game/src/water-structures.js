@@ -10,7 +10,7 @@ const move = ([x, z, nx, nz], offset) => [x + nx * offset, z + nz * offset];
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 function alignment(coords, project) {
-  const raw = coords.map(project);
+  const raw = project ? coords.map(project) : coords;
   const pts = raw.filter((v, i) => !i || dist(v, raw[i - 1]) > .001);
   return pts.length > 1 ? streetProfile(pts) : null;
 }
@@ -186,7 +186,7 @@ export function addPier(feature, batches, {project, elevation, datum, dropBelow,
 
 // A road and any separately mapped footways share one longitudinal grade and one cross section.
 // Keep the road surface in street-space.js so materials, lane markings, picking and night lighting agree.
-export function waterBridge(leader, members, project, elevation, datum, withClearance) {
+export function waterBridge(leader, members, project, elevation, datum, withClearance, crossers = []) {
   const p = leader.properties;
   const road = members.find(f => !f.properties.deck_side);
   if (!road) return;
@@ -212,6 +212,26 @@ export function waterBridge(leader, members, project, elevation, datum, withClea
     const ground = Math.max(...[-sides.left.outer, 0, sides.right.outer].map(v => elevation(...move(row, v))));
     return Math.max(ground, water + .72 + Math.min(1.7, line.end * .05));
   });
+  // The last terrain cell at an abutment can slope down into the channel.
+  // Check the first few metres inland across the actual approach, allowing a
+  // 6% climb. Raise the shared grade so the ramp clears a crest behind the lip.
+  for (const {f, points} of crossers) {
+    if (f.properties.kind !== 'road') continue;
+    for (const [join, reverse] of [[f.properties.start_deck_join, false], [f.properties.end_deck_join, true]]) {
+      if (join?.target !== leader.id) continue;
+      const approach = alignment(points);
+      if (!approach) continue;
+      const start = approach.at(reverse ? approach.end : 0);
+      const end = dist(start, line.at(0)) < dist(start, line.at(line.end)) ? 0 : 1;
+      const width = widthOf(f.properties);
+      for (let d = 1; d <= Math.min(8, approach.end); d++) {
+        const row = approach.at(reverse ? approach.end - d : d);
+        for (const v of [-width / 2, 0, width / 2]) {
+          ends[end] = Math.max(ends[end], elevation(...move(row, v)) - .06 * d);
+        }
+      }
+    }
+  }
   const [x0, z0] = line.at(0), [x1, z1] = line.at(line.end);
   const dx = x1 - x0, dz = z1 - z0, length2 = dx * dx + dz * dz || 1;
   const grade = (x, z) => THREE.MathUtils.lerp(...ends, THREE.MathUtils.clamp(((x - x0) * dx + (z - z0) * dz) / length2, 0, 1));

@@ -94,7 +94,7 @@ test('landing overlaps dry ground and the fallback clears draped water', () => {
 
 const bridge = {kind: 'bridge', structure: 'centerline', layer: '1', bridge: true};
 const road = {highway: 'tertiary', surface: 'sett', width: 6};
-test('one continuous carriageway and two separate side finishes above a 90 m wet span', () => {
+test('a sett carriageway and two separately pickable paved sidewalks above a 90 m wet span', () => {
   const leader = {kind: 'bridge', structure: 'deck-outline', deck_axis: [at(-50, 0), at(50, 0)],
     deck_sides_m: [5, 7], water_spans: [[.05, .95]], water_level_m: 100.22};
   const walk = {...bridge, highway: 'footway', deck_outline_id: 'deck', width: 2};
@@ -117,12 +117,20 @@ test('one continuous carriageway and two separate side finishes above a 90 m wet
     const profile = roadDecks.get('deck');
     const ramp = roadDecks.get('approach');
     assert.ok(close(ramp(-50, 0), profile(-50, 0)) && close(ramp(-90, 2), elevation(-90, 2)));
+    const t = Math.hypot(10, .5) / 20;
     assert.ok(close(ramp(-60, .5), profile(-60, .5) +
-      (elevation(-60, .5) - profile(-60, .5)) * Math.hypot(10, .5) / 20));
+      (elevation(-60, .5) - profile(-60, .5)) * t * t * (3 - 2 * t)));
     assert.deepEqual(out.decks.map(d => d.id), ['deck']);
     const surfaces = out.decks[0].street.surfaces;
-    for (const [kind, lo, hi, rise] of [['roadSetts', -3, 3, .62], ['asphalt', -5, -3, .74], ['pavement', 3, 7, .74]]) {
-      const strip = points(surfaces.find(s => s.kind === kind));
+    assert.ok(!surfaces.some(s => s.kind === 'asphalt'));
+    const pavement = surfaces.find(s => s.kind === 'pavement');
+    assert.equal(pavement.features.length, 2);
+    assert.notEqual(pavement.features[0], pavement.features[1]);
+    const walks = points(pavement), split = 3 * pavement.ends[0];
+    for (const [strip, lo, hi, rise] of [
+      [points(surfaces.find(s => s.kind === 'roadSetts')), -3, 3, .62],
+      [walks.slice(0, split), -5, -3, .74], [walks.slice(split), 3, 7, .74],
+    ]) {
       assert.deepEqual(range(strip, 2), [lo, hi]);
       assert.ok(Math.abs(area(strip) - 100 * (hi - lo)) < .001);
       assert.ok(strip.every(([x, y, z]) => close(y, profile(x, z) + rise)));
@@ -147,4 +155,39 @@ test('a water crossing without an outline keeps its own id, sidewalk tags and cl
   assert.deepEqual(out.decks.map(d => d.id), ['bridge']);
   assert.deepEqual(range(points(out.decks[0].street.surfaces.find(s => s.kind === 'asphalt')), 2), [3, 5.5]);
   assert.ok(!points(batch(out, 'bridge')).some(([x, y]) => Math.abs(x) < 8 && y < .2));
+});
+
+test('the approach clears a terrain crest behind each abutment and meets the deck flush', () => {
+  const features = [
+    line('span', {...bridge, ...road, water_spans: [[.1, .9]], water_level_m: 100}, [-20, 0], [20, 0]),
+    line('west', {kind: 'road', ...road, end_deck_join: {target: 'span'}}, [-60, 0], [-20, 0]),
+    line('east', {kind: 'road', ...road, start_deck_join: {target: 'span'}}, [20, 0], [60, 0]),
+  ];
+  const {tile, info} = fixture(features, true);
+  // A low sample at the lip and a higher surveyed bank four metres inland.
+  const row = Array.from({length: 61}, (_, i) => {
+    const x = Math.abs(i * 4 - 120);
+    return x < 20 ? 100 : x === 20 ? 103 : 104.5;
+  });
+  tile.terrain = {bbox, columns: row.length, rows: 2, elevations: [...row, ...row]};
+  const {roadDecks, elevation} = computeTile(tile, info, {decksOnly: true});
+  const out = computeTile(tile, info);
+  const roadMesh = points(out.street.surfaces.find(s => s.kind === 'roadSetts'));
+  for (const [sign, id] of [[-1, 'west'], [1, 'east']]) {
+    const deck = roadDecks.get('span'), approach = roadDecks.get(id);
+    assert.ok(close(approach(sign * 20, 0), deck(sign * 20, 0)));
+    assert.ok(close(approach(sign * 40, 0), elevation(sign * 40, 0)));
+    const edge = roadMesh.filter(([x,,z]) => x * sign > 0 && z > 0)
+      .sort((a, b) => sign * (a[0] - b[0]));
+    assert.ok(close(edge[0][1], deck(sign * 20, 3) + .62));
+    for (let i = 1; i < edge.length; i++) {
+      const [x0, y0] = edge[i - 1], [x1, y1] = edge[i];
+      if (x0 === x1) continue;
+      for (let j = 0; j <= 10; j++) {
+        const x = x0 + (x1 - x0) * j / 10, y = y0 + (y1 - y0) * j / 10;
+        assert.ok(y > elevation(x, 0), 'ground cannot break through between stations');
+        assert.ok(Math.abs(y - (approach(x, 0) + .62)) < .05, 'vehicles follow the ramp');
+      }
+    }
+  }
 });

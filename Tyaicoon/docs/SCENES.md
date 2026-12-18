@@ -75,6 +75,8 @@ The district builder imports OSM `man_made=pier` ways as geography of kind `pier
 
 An unambiguous road crossing carries `water_spans`, pairs of start and end fractions along the axis over open water. The deck owner is the road centreline or its mapped outline. In the latter case `deck_axis` and `deck_outline_id` link the road and parallel footways, `deck_side` identifies each walkway and `deck_sides_m` gives left and right distances from the road axis to the deck edges. Approaches use `start_deck_join` or `end_deck_join`. These references keep the crossing together in tiles. The viewer estimates abutments and support spacing. Piers and bridges can carry `water_level_m`, sampled from the fitted water plane in the terrain datum. Rebuild existing districts to derive these fields.
 
+The viewer checks the ground just inland of each bridge end and eases the approach road and vehicle heights onto the deck. Separate pedestrian ways tagged `surface=asphalt` use the light sidewalk paving on the deck unless a pedestrian finish is specified. The carriageway keeps its mapped finish. The original tags remain available for inspection.
+
 ### Profiled rivers and short road seams
 
 A surface can supply `properties.level.profile` as ordered WGS 84 [longitude, latitude, absolute elevation in metres] points in the terrain datum. The nearest centreline segment sets the cross-section, with linear interpolation along it. Use a single reach per polygon and keep successive bends separated. Check both ends against adjacent water and sample the actual deck edges above the rendered mesh. Existing planes and terrain-relative surfaces still work.

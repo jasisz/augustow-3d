@@ -27,7 +27,8 @@ const colors = {
 };
 export const streetOffset = 0.62;
 const base = streetOffset;
-export const approachBlend = (distance, length, ends) => Math.max(0, 1 - distance / Math.min(20, length / ends));
+// Ease both ends of a ramp. Vehicle heights and the road strips share this blend.
+export const approachBlend = (distance, length, ends) => 1 - THREE.MathUtils.smoothstep(distance, 0, Math.min(20, length / ends));
 const key = (point, layer) => `${point[0].toFixed(2)},${point[1].toFixed(2)},${layer ?? 0}`;
 const length = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const normal = (a, b) => {
@@ -351,7 +352,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
         );
         // A raised landing has a visible retaining face where the bank drops away.
         if (joins.length && (kind === roadMaterial(f.properties.surface) ||
-            ['asphalt', 'pavement', 'roadPavers', 'cyclePavers'].includes(kind)))
+            ['asphalt', 'pavement', 'stone', 'lightSetts', 'roadPavers', 'cyclePavers'].includes(kind)))
           for (const side of [0, 1]) {
             const topA = a[side], topB = b[side];
             const low = ([x, y, z]) => [x, Math.min(y, elevation(x, z) + base - 0.10), z];
@@ -513,7 +514,12 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
         if (deckSides) {
           const {outer, walk, sidewalk} = deckSides[side];
           if (outer <= half) continue;
-          const finish = walk?.properties.footSurface ?? walk?.properties.surface ?? p.sidewalkSurface?.[side];
+          // Render a pedestrian band in the sidewalk palette even when its
+          // separate way has a generic asphalt surface. Preserve explicit
+          // pedestrian finishes and the original feature for inspection.
+          const path = walk?.properties;
+          const finish = path?.footSurface ?? p.sidewalkSurface?.[side] ??
+            (path?.surface === 'asphalt' && path.highway !== 'cycleway' ? 'paving_stones' : path?.surface);
           strip(line, walk ?? f, sidewalk ? surfaceMaterial(finish, 'pavement') : material,
             sign < 0 ? -outer : half, sign < 0 ? -half : outer, base + (sidewalk ? .12 : 0), a, b);
           if (sidewalk) {
