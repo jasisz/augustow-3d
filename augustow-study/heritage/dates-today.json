@@ -510,5 +510,20 @@
 "247029926": {"built": [1920, 2010], "how": "looks", "note": "siding and new tile roof, perhaps round an older house"},
 "245946319": {"built": [null, null], "gone": [null, 2024], "how": "looks", "note": "on the map, but an empty fenced lot in Street View of 2024 and in the survey"},
 "247017184": {"built": [null, null], "gone": [null, 2024], "how": "looks", "note": "on the map, but a garden in Street View of 2024 and no building in the survey"},
-"247029933": {"built": [null, null], "gone": [null, 2024], "how": "looks", "note": "on the map, but a garden in Street View of 2024 and no building in the survey"}
+"247029933": {"built": [null, null], "gone": [null, 2024], "how": "looks", "note": "on the map, but a garden in Street View of 2024 and no building in the survey"},
+"247159130": {"built": [1970, 1990], "how": "looks", "note": "one-slope roof and boarded strip"},
+"247159128": {"built": [1990, 2005], "how": "looks", "note": "unfinished shell; already stood so in Street View of July 2012"},
+"247159122": {"built": [1965, 1985], "how": "looks", "note": "tall cube house"},
+"247159131": {"built": [1965, 1985], "how": "looks", "note": "cube house on a high basement"},
+"247159133": {"built": [1965, 1985], "how": "looks", "note": "cube house of bare sand-lime brick"},
+"247159127": {"built": [1975, 1998], "how": "looks", "note": "gabled house with loggia balconies"},
+"247159125": {"built": [1965, 1985], "how": "looks", "note": "cube house, refaced later"},
+"247159124": {"built": [1980, 2000], "how": "looks", "note": "large house with steep gables"},
+"247159126": {"built": [1965, 1988], "how": "looks", "note": "cube house, recoloured later"},
+"247159135": {"built": [1980, 2000], "how": "looks", "note": "large house with a wide gable"},
+"247159134": {"built": [1965, 1985], "how": "looks", "note": "cube house, clad later"},
+"247159925": {"built": [1900, 1960], "how": "looks", "note": "half of a pair; in 2012 the upper floor was clad in boards over white brick, perhaps an older house raised"},
+"247159932": {"built": [1900, 2005], "how": "looks", "note": "half of the same pair, rebuilt with a garage wing before 2012"},
+"247159129": {"built": [1990, 2010], "how": "looks", "note": "steep sheet roof and cross gable"},
+"1126997540": {"built": [null, null], "how": "looks", "note": "blurred in Street View, not judged"}
 }

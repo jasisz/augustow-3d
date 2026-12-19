@@ -38986,7 +38986,7 @@
      }
     ],
     "seed": 9663,
-    "frame": "#303437",
+    "frame": "#efece1",
     "small_m": [
      8.26,
      0.25
@@ -130281,9 +130281,37 @@
      }
     ],
     "seed": 5387
-   }
+   },
+   "facades": {
+    "right": {
+     "openings": [
+      {
+       "at_m": 2.3,
+       "width_m": 1.2,
+       "sill_m": 1.0,
+       "height_m": 1.5,
+       "surround": true
+      },
+      {
+       "at_m": 7.6,
+       "width_m": 1.2,
+       "sill_m": 1.0,
+       "height_m": 1.5,
+       "surround": true
+      },
+      {
+       "at_m": 4.95,
+       "width_m": 1.2,
+       "sill_m": 4.1,
+       "height_m": 1.15,
+       "surround": true
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 14.3 m to Zygmuntowska, depth 11.0 m, eave about 3.2 m, top 6.7 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a long low house of narrow white boards right on the pavement, three white windows in brown frames, a panelled brown door under a small iron hood, a faded red sheet roof, a brick chimney. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1850 and 1925: long boarded house on a low foot.",
+  "evidence": "Measured from the GUGiK surface model: front 14.3 m to Zygmuntowska, depth 11.0 m, eave about 3.2 m, top 6.7 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a long low house of narrow white boards right on the pavement, three white windows in brown frames, a panelled brown door under a small iron hood, a faded red sheet roof, a brick chimney. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1850 and 1925: long boarded house on a low foot. The right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -130550,9 +130578,15 @@
      }
     ],
     "seed": 5378
-   }
+   },
+   "facades": {
+    "left": {
+     "openings": []
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 12.8 m to Zygmuntowska, depth 12.6 m, eave about 3.6 m, top 7.5 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a long house of grey-brown boards for two families: horizontal siding over a skirt of upright boards, white windows in thick frames, two brown doors under sloping hoods, a roof of grey asbestos tiles. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1850 and 1925: long boarded house for two families.",
+  "evidence": "Measured from the GUGiK surface model: front 12.8 m to Zygmuntowska, depth 12.6 m, eave about 3.6 m, top 7.5 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a long house of grey-brown boards for two families: horizontal siding over a skirt of upright boards, white windows in thick frames, two brown doors under sloping hoods, a roof of grey asbestos tiles. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1850 and 1925: long boarded house for two families. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -131198,9 +131232,22 @@
      }
     ],
     "seed": 5362
-   }
+   },
+   "facades": {
+    "right": {
+     "openings": [
+      {
+       "at_m": 3.1,
+       "width_m": 1.3,
+       "sill_m": 1.2,
+       "height_m": 1.4
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 12.2 m to Zygmuntowska, depth 9.6 m, eave about 4.5 m, top 7.3 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a house of yellow-grey brick, its roof half red tiles and half grey sheet, a flat brick attic with a deck in the middle, one window walled up, a red door, red brick in the end wall. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1939: yellow brick, attic added later.",
+  "evidence": "Measured from the GUGiK surface model: front 12.2 m to Zygmuntowska, depth 9.6 m, eave about 4.5 m, top 7.3 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a house of yellow-grey brick, its roof half red tiles and half grey sheet, a flat brick attic with a deck in the middle, one window walled up, a red door, red brick in the end wall. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1939: yellow brick, attic added later. The right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -132896,9 +132943,22 @@
     "seed": 5360,
     "door": true,
     "stairs": false
-   }
+   },
+   "facades": {
+    "left": {
+     "openings": [
+      {
+       "at_m": 3.2,
+       "width_m": 0.9,
+       "sill_m": 4.6,
+       "height_m": 1.2
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 8.6 m to Zygmuntowska, depth 10.4 m, eave about 4.0 m, top 7.8 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: the left half of a pair under one roof: bare yellow-brown brick, the roof brown at one end and bare grey sheet at the other, two wide windows behind shrubs, a black iron gate. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: half of a brick pair.",
+  "evidence": "Measured from the GUGiK surface model: front 8.6 m to Zygmuntowska, depth 10.4 m, eave about 4.0 m, top 7.8 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: the left half of a pair under one roof: bare yellow-brown brick, the roof brown at one end and bare grey sheet at the other, two wide windows behind shrubs, a black iron gate. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: half of a brick pair. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -133057,9 +133117,34 @@
      }
     ],
     "seed": 5361
-   }
+   },
+   "facades": {
+    "right": {
+     "openings": [
+      {
+       "at_m": 3.1,
+       "width_m": 0.9,
+       "sill_m": 1.3,
+       "height_m": 1.25
+      },
+      {
+       "at_m": 4.8,
+       "width_m": 0.75,
+       "sill_m": 4.4,
+       "height_m": 1.2
+      },
+      {
+       "at_m": 6.2,
+       "width_m": 0.75,
+       "sill_m": 4.4,
+       "height_m": 1.2
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 13.2 m to Zygmuntowska, depth 10.8 m, eave about 4.4 m, top 8.2 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a low cream house, one half repainted white, four windows and a brown door under a tiled hood on red steps, a brown tiled roof. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1935: low plastered house with a middle door.",
+  "evidence": "Measured from the GUGiK surface model: front 13.2 m to Zygmuntowska, depth 10.8 m, eave about 4.4 m, top 8.2 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a low cream house, one half repainted white, four windows and a brown door under a tiled hood on red steps, a brown tiled roof. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1935: low plastered house with a middle door. The right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -134278,10 +134363,20 @@
    "walls": "timber",
    "facades": {
     "left": {
-     "bays_m": [
-      5.5
-     ],
-     "color": "#5d4437"
+     "openings": [
+      {
+       "at_m": 1.7,
+       "width_m": 0.8,
+       "sill_m": 1.1,
+       "height_m": 1.45
+      },
+      {
+       "at_m": 4.7,
+       "width_m": 0.4,
+       "sill_m": 4.5,
+       "height_m": 0.65
+      }
+     ]
     }
    },
    "quiet_sides": {
@@ -134293,9 +134388,10 @@
      }
     ],
     "seed": 5394
-   }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 13.0 m to Zygmuntowska, depth 11.4 m, eave about 3.4 m, top 7.4 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a log house clad in dark brown boards at the corner of ul. Kwaśna: horizontal siding over a skirt of upright boards, white windows with decorated heads, a middle door under a small hood, a steep roof of asbestos tiles, a boarded gable. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1850 and 1920: log house with boarded walls at the corner of Kwaśna.",
+  "evidence": "Measured from the GUGiK surface model: front 13.0 m to Zygmuntowska, depth 11.4 m, eave about 3.4 m, top 7.4 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a log house clad in dark brown boards at the corner of ul. Kwaśna: horizontal siding over a skirt of upright boards, white windows with decorated heads, a middle door under a small hood, a steep roof of asbestos tiles, a boarded gable. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1850 and 1920: log house with boarded walls at the corner of Kwaśna. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -134775,9 +134871,31 @@
     "frame": "#b8b8b3",
     "door": true,
     "stairs": false
-   }
+   },
+   "facades": {
+    "left": {
+     "openings": []
+    },
+    "right": {
+     "openings": [
+      {
+       "at_m": 3.6,
+       "width_m": 1.1,
+       "sill_m": 1.0,
+       "height_m": 1.6
+      },
+      {
+       "at_m": 6.0,
+       "width_m": 0.95,
+       "sill_m": 4.3,
+       "height_m": 1.4
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 10.4 m to Zygmuntowska, depth 12.1 m, eave about 3.9 m, top 7.8 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a low white house under a steep roof of dark tiles, with a wide front bay whose flat top is the terrace of a broad attic. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low house, attic and bay later.",
+  "evidence": "Measured from the GUGiK surface model: front 10.4 m to Zygmuntowska, depth 12.1 m, eave about 3.9 m, top 7.8 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a low white house under a steep roof of dark tiles, with a wide front bay whose flat top is the terrace of a broad attic. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low house, attic and bay later. The left and right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -135321,10 +135439,43 @@
    ],
    "facades": {
     "right": {
-     "bays_m": [
-      3.5
-     ],
-     "color": "#e6e5e0"
+     "openings": [
+      {
+       "at_m": 2.3,
+       "width_m": 0.75,
+       "sill_m": 0.95,
+       "height_m": 1.25
+      },
+      {
+       "at_m": 7.0,
+       "width_m": 0.75,
+       "sill_m": 0.95,
+       "height_m": 1.25
+      },
+      {
+       "at_m": 4.4,
+       "width_m": 0.45,
+       "sill_m": 3.8,
+       "height_m": 0.8
+      }
+     ]
+    },
+    "left": {
+     "openings": [
+      {
+       "at_m": 5.4,
+       "width_m": 1.0,
+       "sill_m": 0.9,
+       "height_m": 1.35
+      },
+      {
+       "at_m": 2.6,
+       "width_m": 0.9,
+       "sill_m": 3.9,
+       "height_m": 0.9,
+       "frame": "#f1efe8"
+      }
+     ]
     }
    },
    "quiet_sides": {
@@ -135336,9 +135487,10 @@
      }
     ],
     "seed": 5280
-   }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 12.9 m to Zygmuntowska, depth 11.5 m, eave about 3.0 m, top 6.4 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a very low whitewashed house with flaking plaster, windows behind roller shutters, a brown plank door and a rusty red sheet roof; the gable is clad in old grey boards. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1860 and 1925: low house with a boarded gable.",
+  "evidence": "Measured from the GUGiK surface model: front 12.9 m to Zygmuntowska, depth 11.5 m, eave about 3.0 m, top 6.4 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a very low whitewashed house with flaking plaster, windows behind roller shutters, a brown plank door and a rusty red sheet roof; the gable is clad in old grey boards. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1860 and 1925: low house with a boarded gable. The left and right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -136678,9 +136830,37 @@
     "seed": 5367,
     "door": true,
     "stairs": false
-   }
+   },
+   "facades": {
+    "left": {
+     "openings": [
+      {
+       "at_m": 2.4,
+       "width_m": 1.1,
+       "sill_m": 1.3,
+       "height_m": 1.5
+      },
+      {
+       "at_m": 6.9,
+       "width_m": 1.1,
+       "sill_m": 1.3,
+       "height_m": 1.5
+      },
+      {
+       "at_m": 4.65,
+       "width_m": 1.3,
+       "sill_m": 4.5,
+       "height_m": 1.3
+      }
+     ]
+    },
+    "right": {
+     "openings": []
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 11.7 m to Zygmuntowska, depth 9.2 m, eave about 3.9 m, top 7.6 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a warm brown boarded house behind a tall clipped hedge, three white windows and a broad attic with a balcony door, a brown sheet roof clipped at the ends. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: boarded house with an attic.",
+  "evidence": "Measured from the GUGiK surface model: front 11.7 m to Zygmuntowska, depth 9.2 m, eave about 3.9 m, top 7.6 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a warm brown boarded house behind a tall clipped hedge, three white windows and a broad attic with a balcony door, a brown sheet roof clipped at the ends. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: boarded house with an attic. The left and right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -146764,9 +146944,28 @@
      }
     ],
     "seed": 5374
-   }
+   },
+   "facades": {
+    "left": {
+     "openings": [
+      {
+       "at_m": 3.3,
+       "width_m": 1.1,
+       "sill_m": 1.0,
+       "height_m": 1.5
+      },
+      {
+       "at_m": 6.4,
+       "width_m": 1.1,
+       "sill_m": 4.3,
+       "height_m": 1.3
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 12.0 m to Zygmuntowska, depth 13.8 m, eave about 3.2 m, top 7.5 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a low beige house under a brown corrugated roof, a gabled attic with three windows on an iron balcony, a white door on a railed terrace with steps at the side. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low house with a gabled attic.",
+  "evidence": "Measured from the GUGiK surface model: front 12.0 m to Zygmuntowska, depth 13.8 m, eave about 3.2 m, top 7.5 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a low beige house under a brown corrugated roof, a gabled attic with three windows on an iron balcony, a white door on a railed terrace with steps at the side. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low house with a gabled attic. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -146944,9 +147143,22 @@
      }
     ],
     "seed": 5295
-   }
+   },
+   "facades": {
+    "left": {
+     "openings": [
+      {
+       "at_m": 5.35,
+       "width_m": 0.95,
+       "sill_m": 4.5,
+       "height_m": 1.1
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 13.2 m to Zygmuntowska, depth 12.1 m, eave about 3.7 m, top 7.3 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a house clad in fresh mahogany boards under a brown profiled sheet roof: four windows with orange frames in dark surrounds and a light wooden door on concrete steps with a rail. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1935: boarded house with a middle door, renewed.",
+  "evidence": "Measured from the GUGiK surface model: front 13.2 m to Zygmuntowska, depth 12.1 m, eave about 3.7 m, top 7.3 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a house clad in fresh mahogany boards under a brown profiled sheet roof: four windows with orange frames in dark surrounds and a light wooden door on concrete steps with a rail. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1935: boarded house with a middle door, renewed. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -148497,9 +148709,28 @@
     "seed": 5385,
     "door": true,
     "stairs": false
-   }
+   },
+   "facades": {
+    "right": {
+     "openings": [
+      {
+       "at_m": 4.4,
+       "width_m": 0.4,
+       "sill_m": 4.3,
+       "height_m": 0.7
+      },
+      {
+       "at_m": 9.2,
+       "width_m": 0.4,
+       "sill_m": 4.3,
+       "height_m": 0.7
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 10.1 m to Zygmuntowska, depth 14.9 m, eave about 4.5 m, top 7.8 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a trim sand-grey house under shining brown tiles with a two-storey bay in front: a wide window below, a square attic room under its own hipped roof above; a side door on a railed terrace with petunias, a green iron fence. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1935 and 1970: low house, bay and attic renewed.",
+  "evidence": "Measured from the GUGiK surface model: front 10.1 m to Zygmuntowska, depth 14.9 m, eave about 4.5 m, top 7.8 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a trim sand-grey house under shining brown tiles with a two-storey bay in front: a wide window below, a square attic room under its own hipped roof above; a side door on a railed terrace with petunias, a green iron fence. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1935 and 1970: low house, bay and attic renewed. The right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -178389,7 +178620,7 @@
      }
     ],
     "seed": 497,
-    "frame": "#b4afa9"
+    "frame": "#e5e2dd"
    }
   },
   "evidence": "Measured from the GUGiK surface model: front 12.2 m to Nadrzeczna, depth 15.9 m, eave about 5.6 m, top 8.5 m, roof gable (parallel ridge). Street front read off Street View of 2024: a cream house with a front room thrust forward under its own red-brown gable: the gable boarded dark brown with one white window, below it a band of white-framed glazing; creepers on the left. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: house with a glazed front room.",
@@ -187870,7 +188101,7 @@
      }
     ],
     "seed": 4875,
-    "frame": "#b2ada7"
+    "frame": "#e5e2dd"
    }
   },
   "evidence": "Measured from the GUGiK surface model: front 10.6 m to Nadrzeczna, depth 14.5 m, eave about 4.3 m, top 8.6 m, roof gable (parallel ridge). Street front read off Street View of 2024: a house of sandy yellow brick under an orange tiled roof: a deep porch on dark wooden posts with curved braces, its balcony rail and the porch rail set with sunbursts of white boards, geraniums and petunias everywhere; blue spruces and a fence of wooden panels between stone piers. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1970: brick house, loft and porch added.",
@@ -317773,7 +318004,7 @@
      }
     ],
     "seed": 539,
-    "frame": "#c4bab0",
+    "frame": "#e4e2dc",
     "door": true,
     "stairs": false
    }
@@ -342764,126 +342995,6 @@
     },
     {
      "rect_m": [
-      -0.06,
-      0.02,
-      1.915,
-      3.085
-     ],
-     "from_m": 1.61,
-     "to_m": 3.39,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      2.0,
-      3.0
-     ],
-     "from_m": 1.7,
-     "to_m": 3.3,
-     "color": "#4a555b",
-     "top": "#4a555b"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      2.473,
-      2.527
-     ],
-     "from_m": 1.7,
-     "to_m": 3.3,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      2.0,
-      3.0
-     ],
-     "from_m": 2.82,
-     "to_m": 2.875,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      -0.15,
-      0,
-      1.9,
-      3.1
-     ],
-     "from_m": 1.55,
-     "to_m": 1.63,
-     "color": "#6d3630",
-     "top": "#6d3630"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      5.015,
-      6.185
-     ],
-     "from_m": 1.61,
-     "to_m": 3.39,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      5.1,
-      6.1
-     ],
-     "from_m": 1.7,
-     "to_m": 3.3,
-     "color": "#4a555b",
-     "top": "#4a555b"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      5.572,
-      5.627
-     ],
-     "from_m": 1.7,
-     "to_m": 3.3,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      5.1,
-      6.1
-     ],
-     "from_m": 2.82,
-     "to_m": 2.875,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      -0.15,
-      0,
-      5.0,
-      6.2
-     ],
-     "from_m": 1.55,
-     "to_m": 1.63,
-     "color": "#6d3630",
-     "top": "#6d3630"
-    },
-    {
-     "rect_m": [
       -0.08,
       0,
       0.3,
@@ -342905,90 +343016,6 @@
      "to_m": 3.97,
      "color": "#a39f94",
      "top": "#a39f94"
-    },
-    {
-     "rect_m": [
-      10.78,
-      10.86,
-      3.665,
-      4.635
-     ],
-     "from_m": 4.16,
-     "to_m": 5.09,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      10.84,
-      10.885,
-      3.75,
-      4.55
-     ],
-     "from_m": 4.25,
-     "to_m": 5.0,
-     "color": "#4a555b",
-     "top": "#4a555b"
-    },
-    {
-     "rect_m": [
-      10.865,
-      10.91,
-      4.123,
-      4.178
-     ],
-     "from_m": 4.25,
-     "to_m": 5.0,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      10.78,
-      10.86,
-      4.815,
-      6.035
-     ],
-     "from_m": 1.51,
-     "to_m": 3.39,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      10.84,
-      10.885,
-      4.9,
-      5.95
-     ],
-     "from_m": 1.6,
-     "to_m": 3.3,
-     "color": "#4a555b",
-     "top": "#4a555b"
-    },
-    {
-     "rect_m": [
-      10.865,
-      10.91,
-      5.398,
-      5.453
-     ],
-     "from_m": 1.6,
-     "to_m": 3.3,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      10.865,
-      10.91,
-      4.9,
-      5.95
-     ],
-     "from_m": 2.79,
-     "to_m": 2.845,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
     },
     {
      "rect_m": [
@@ -343075,6 +343102,150 @@
      "to_m": 3.99,
      "color": "#bdb9ae",
      "top": "#bdb9ae"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      1.8199999999999998,
+      2.98
+     ],
+     "from_m": 1.3199999999999998,
+     "to_m": 2.98,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      1.9,
+      2.9
+     ],
+     "from_m": 1.4,
+     "to_m": 2.9,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      -0.1,
+      -0.07,
+      2.3649999999999998,
+      2.435
+     ],
+     "from_m": 1.4,
+     "to_m": 2.9,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      5.32,
+      6.48
+     ],
+     "from_m": 1.3199999999999998,
+     "to_m": 2.98,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      5.4,
+      6.4
+     ],
+     "from_m": 1.4,
+     "to_m": 2.9,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      -0.1,
+      -0.07,
+      5.865,
+      5.9350000000000005
+     ],
+     "from_m": 1.4,
+     "to_m": 2.9,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      10.780000000000001,
+      10.860000000000001,
+      4.17,
+      5.23
+     ],
+     "from_m": 1.3199999999999998,
+     "to_m": 2.9299999999999997,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      10.84,
+      10.885000000000002,
+      4.25,
+      5.15
+     ],
+     "from_m": 1.4,
+     "to_m": 2.8499999999999996,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      10.870000000000001,
+      10.9,
+      4.665,
+      4.735
+     ],
+     "from_m": 1.4,
+     "to_m": 2.8499999999999996,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      10.780000000000001,
+      10.860000000000001,
+      3.57,
+      4.43
+     ],
+     "from_m": 4.32,
+     "to_m": 5.180000000000001,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      10.84,
+      10.885000000000002,
+      3.65,
+      4.35
+     ],
+     "from_m": 4.4,
+     "to_m": 5.1000000000000005,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      10.870000000000001,
+      10.9,
+      3.965,
+      4.035
+     ],
+     "from_m": 4.4,
+     "to_m": 5.1000000000000005,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
     }
    ],
    "outline_m": [
@@ -343086,7 +343257,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 10.8 x 7.7 m, eaves 4.0 m, ridge 6.2 m along the street, a porch 2.9 m wide standing 1.5 m before the wall. Read off the photograph(s) and estimated: a low plastered house right on the pavement: rough grey plaster with smooth sunk panels, three tall windows to the street, a porch on red-brown scroll-sawn posts over a whitewashed base, seamed silver sheet, a short yellow-brown brick chimney, a boarded lean-to on the south-west side. Seen: the front and both gables. The window left of the porch was only seen at a slant, the one inside the porch and the steps are estimates, and so is the whole rear, left blank. Age, estimated from the looks only: pre-1940 looks plausible. Storey-high house on the old building line, pilaster-and-panel plaster, carved porch posts. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 10.8 x 7.7 m, eaves 4.0 m, ridge 6.2 m along the street, a porch 2.9 m wide standing 1.5 m before the wall. Read off the photograph(s) and estimated: a low plastered house right on the pavement: rough grey plaster with smooth sunk panels, three tall windows to the street, a porch on red-brown scroll-sawn posts over a whitewashed base, seamed silver sheet, a short yellow-brown brick chimney, a boarded lean-to on the south-west side. Seen: the front and both gables. The window left of the porch was only seen at a slant, the one inside the porch and the steps are estimates, and so is the whole rear, left blank. Age, estimated from the looks only: pre-1940 looks plausible. Storey-high house on the old building line, pilaster-and-panel plaster, carved porch posts. The outline is the OpenStreetMap footprint. The left and right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -344620,30 +344791,6 @@
     },
     {
      "rect_m": [
-      10.38,
-      10.46,
-      4.115,
-      4.985
-     ],
-     "from_m": 5.31,
-     "to_m": 6.29,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
-      10.44,
-      10.485,
-      4.2,
-      4.9
-     ],
-     "from_m": 5.4,
-     "to_m": 6.2,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
       10.4,
       10.72,
       2.0,
@@ -344689,6 +344836,222 @@
      "to_m": 3.84,
      "color": "#e2e0db",
      "top": "#e2e0db"
+    },
+    {
+     "rect_m": [
+      0.74,
+      0.8200000000000001,
+      1.67,
+      2.9299999999999997
+     ],
+     "from_m": 1.42,
+     "to_m": 2.93,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      0.7150000000000001,
+      0.76,
+      1.7499999999999998,
+      2.8499999999999996
+     ],
+     "from_m": 1.5,
+     "to_m": 2.85,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      0.7000000000000001,
+      0.73,
+      2.2649999999999997,
+      2.335
+     ],
+     "from_m": 1.5,
+     "to_m": 2.85,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      0.74,
+      0.8200000000000001,
+      5.57,
+      6.83
+     ],
+     "from_m": 1.42,
+     "to_m": 2.93,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      0.7150000000000001,
+      0.76,
+      5.65,
+      6.75
+     ],
+     "from_m": 1.5,
+     "to_m": 2.85,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      0.7000000000000001,
+      0.73,
+      6.165,
+      6.235
+     ],
+     "from_m": 1.5,
+     "to_m": 2.85,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      0.74,
+      0.8200000000000001,
+      3.8200000000000003,
+      4.98
+     ],
+     "from_m": 4.42,
+     "to_m": 5.93,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      0.7150000000000001,
+      0.76,
+      3.9000000000000004,
+      4.9
+     ],
+     "from_m": 4.5,
+     "to_m": 5.85,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      0.7000000000000001,
+      0.73,
+      4.365,
+      4.4350000000000005
+     ],
+     "from_m": 4.5,
+     "to_m": 5.85,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      0.74,
+      0.8200000000000001,
+      1.92,
+      2.6799999999999997
+     ],
+     "from_m": 4.32,
+     "to_m": 5.180000000000001,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      0.7150000000000001,
+      0.76,
+      1.9999999999999998,
+      2.5999999999999996
+     ],
+     "from_m": 4.4,
+     "to_m": 5.1000000000000005,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      0.7000000000000001,
+      0.73,
+      2.2649999999999997,
+      2.335
+     ],
+     "from_m": 4.4,
+     "to_m": 5.1000000000000005,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      0.74,
+      0.8200000000000001,
+      6.22,
+      6.9799999999999995
+     ],
+     "from_m": 4.32,
+     "to_m": 5.180000000000001,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      0.7150000000000001,
+      0.76,
+      6.3,
+      6.8999999999999995
+     ],
+     "from_m": 4.4,
+     "to_m": 5.1000000000000005,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      0.7000000000000001,
+      0.73,
+      6.5649999999999995,
+      6.635
+     ],
+     "from_m": 4.4,
+     "to_m": 5.1000000000000005,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      10.38,
+      10.46,
+      4.47,
+      5.53
+     ],
+     "from_m": 4.72,
+     "to_m": 5.98,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
+    },
+    {
+     "rect_m": [
+      10.44,
+      10.485000000000001,
+      4.55,
+      5.45
+     ],
+     "from_m": 4.8,
+     "to_m": 5.9,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      10.47,
+      10.5,
+      4.965,
+      5.035
+     ],
+     "from_m": 4.8,
+     "to_m": 5.9,
+     "color": "#afaeaa",
+     "top": "#afaeaa"
     }
    ],
    "outline_m": [
@@ -344706,7 +345069,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): main part 9.6 x 9.2 m, eaves 3.9 m, ridge 7.8 m; the shop bay reaches 2.6 m towards the street beyond the mapped outline with a covered terrace on top, its roof 6.0 m high at the edge; low roofs on both sides of it, a wide rear dormer. Read off the photograph(s) and estimated: white plaster over a black stone plinth, anthracite tile-patterned roof, a covered corner terrace with a dark boarded parapet (its shop sign is left out on purpose), a wide shop window, an entrance porch on dark posts with side steps. Seen: the front and both gables. The terrace wall behind the parapet, the window under the right porch roof and the exact places of the gable windows are estimates; the rear was only seen from above (survey, orthophoto) and has no windows here. Age, estimated from the looks only: rebuilt lately; nothing old to see. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): main part 9.6 x 9.2 m, eaves 3.9 m, ridge 7.8 m; the shop bay reaches 2.6 m towards the street beyond the mapped outline with a covered terrace on top, its roof 6.0 m high at the edge; low roofs on both sides of it, a wide rear dormer. Read off the photograph(s) and estimated: white plaster over a black stone plinth, anthracite tile-patterned roof, a covered corner terrace with a dark boarded parapet (its shop sign is left out on purpose), a wide shop window, an entrance porch on dark posts with side steps. Seen: the front and both gables. The terrace wall behind the parapet, the window under the right porch roof and the exact places of the gable windows are estimates; the rear was only seen from above (survey, orthophoto) and has no windows here. Age, estimated from the looks only: rebuilt lately; nothing old to see. The outline is the OpenStreetMap footprint. The left and right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -347124,6 +347487,114 @@
      "to_m": 2.39,
      "color": "#b5c9c2",
      "top": "#b5c9c2"
+    },
+    {
+     "rect_m": [
+      0.6399999999999999,
+      0.72,
+      6.57,
+      7.83
+     ],
+     "from_m": 1.42,
+     "to_m": 2.7800000000000002,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      0.615,
+      0.6599999999999999,
+      6.65,
+      7.75
+     ],
+     "from_m": 1.5,
+     "to_m": 2.7,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      0.6,
+      0.6299999999999999,
+      7.165,
+      7.235
+     ],
+     "from_m": 1.5,
+     "to_m": 2.7,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      0.6399999999999999,
+      0.72,
+      4.27,
+      5.73
+     ],
+     "from_m": 4.62,
+     "to_m": 5.98,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      0.615,
+      0.6599999999999999,
+      4.35,
+      5.65
+     ],
+     "from_m": 4.7,
+     "to_m": 5.9,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      0.6,
+      0.6299999999999999,
+      4.965,
+      5.035
+     ],
+     "from_m": 4.7,
+     "to_m": 5.9,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      18.18,
+      18.259999999999998,
+      3.42,
+      4.779999999999999
+     ],
+     "from_m": 5.12,
+     "to_m": 6.380000000000001,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      18.24,
+      18.285,
+      3.4999999999999996,
+      4.699999999999999
+     ],
+     "from_m": 5.2,
+     "to_m": 6.300000000000001,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      18.27,
+      18.3,
+      4.0649999999999995,
+      4.135
+     ],
+     "from_m": 5.2,
+     "to_m": 6.300000000000001,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
     }
    ],
    "outline_m": [
@@ -347153,7 +347624,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): main part 14.8 x 8.5 m, eaves 4.2 m, ridge 7.9 m along the street, a lean-to 2.7 m wide at the right end that reaches 1 m beyond the mapped outline, rear additions 2.4 to 3.8 m high and a wide rear dormer. Read off the photograph(s) and estimated: a long low house in pale mint plaster on a ledged grey plinth, four tall windows with transoms in white surrounds, a gabled timber porch on brown posts with a blue board parapet, red corrugated sheet, two brick chimneys on the ridge, three roof windows. Seen: the front and the left gable. The rear windows and the window of the right gable are estimates. Age, estimated from the looks only: pre-1940 looks plausible. Long storey-high house with tall transomed windows, steep gable roof and a timber porch; the same type as the old houses of ul. Tartaczna. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): main part 14.8 x 8.5 m, eaves 4.2 m, ridge 7.9 m along the street, a lean-to 2.7 m wide at the right end that reaches 1 m beyond the mapped outline, rear additions 2.4 to 3.8 m high and a wide rear dormer. Read off the photograph(s) and estimated: a long low house in pale mint plaster on a ledged grey plinth, four tall windows with transoms in white surrounds, a gabled timber porch on brown posts with a blue board parapet, red corrugated sheet, two brick chimneys on the ridge, three roof windows. Seen: the front and the left gable. The rear windows and the window of the right gable are estimates. Age, estimated from the looks only: pre-1940 looks plausible. Long storey-high house with tall transomed windows, steep gable roof and a timber porch; the same type as the old houses of ul. Tartaczna. The outline is the OpenStreetMap footprint. The left and right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -349755,270 +350226,6 @@
     },
     {
      "rect_m": [
-      -0.07,
-      0,
-      0.0,
-      0.18
-     ],
-     "from_m": 0.45,
-     "to_m": 3.65,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      -0.07,
-      0,
-      7.72,
-      7.9
-     ],
-     "from_m": 0.45,
-     "to_m": 3.65,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      12.9,
-      12.97,
-      0.0,
-      0.18
-     ],
-     "from_m": 0.45,
-     "to_m": 3.65,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      12.9,
-      12.97,
-      7.72,
-      7.9
-     ],
-     "from_m": 0.45,
-     "to_m": 3.65,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      -0.05,
-      0.02,
-      1.47,
-      2.83
-     ],
-     "from_m": 1.02,
-     "to_m": 2.73,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      1.515,
-      2.785
-     ],
-     "from_m": 1.06,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      1.6,
-      2.7
-     ],
-     "from_m": 1.15,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      2.123,
-      2.178
-     ],
-     "from_m": 1.15,
-     "to_m": 2.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.05,
-      0.02,
-      4.67,
-      6.03
-     ],
-     "from_m": 1.02,
-     "to_m": 2.73,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      4.715,
-      5.985
-     ],
-     "from_m": 1.06,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      4.8,
-      5.9
-     ],
-     "from_m": 1.15,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      5.322,
-      5.377
-     ],
-     "from_m": 1.15,
-     "to_m": 2.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.05,
-      0.02,
-      3.17,
-      4.63
-     ],
-     "from_m": 4.27,
-     "to_m": 5.73,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      3.215,
-      4.585
-     ],
-     "from_m": 4.31,
-     "to_m": 5.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      3.3,
-      4.5
-     ],
-     "from_m": 4.4,
-     "to_m": 5.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      3.873,
-      3.927
-     ],
-     "from_m": 4.4,
-     "to_m": 5.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.07,
-      0,
-      5.2,
-      5.5
-     ],
-     "from_m": 4.6,
-     "to_m": 4.9,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      12.88,
-      12.97,
-      2.95,
-      4.05
-     ],
-     "from_m": 3.95,
-     "to_m": 6.0,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      12.9,
-      13.0,
-      3.05,
-      3.95
-     ],
-     "from_m": 3.95,
-     "to_m": 5.9,
-     "color": "#b8b8b3",
-     "top": "#b8b8b3"
-    },
-    {
-     "rect_m": [
-      12.88,
-      12.95,
-      4.0,
-      5.0
-     ],
-     "from_m": 4.3,
-     "to_m": 5.9,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      12.88,
-      12.96,
-      4.015,
-      4.985
-     ],
-     "from_m": 4.31,
-     "to_m": 5.89,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.94,
-      12.985,
-      4.1,
-      4.9
-     ],
-     "from_m": 4.4,
-     "to_m": 5.8,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
       12.9,
       14.1,
       2.0,
@@ -350367,102 +350574,6 @@
     },
     {
      "rect_m": [
-      12.88,
-      12.95,
-      2.27,
-      3.63
-     ],
-     "from_m": 1.02,
-     "to_m": 2.73,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      12.88,
-      12.96,
-      2.315,
-      3.585
-     ],
-     "from_m": 1.06,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.94,
-      12.985,
-      2.4,
-      3.5
-     ],
-     "from_m": 1.15,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      12.965,
-      13.01,
-      2.923,
-      2.978
-     ],
-     "from_m": 1.15,
-     "to_m": 2.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.88,
-      12.95,
-      4.47,
-      5.83
-     ],
-     "from_m": 1.02,
-     "to_m": 2.73,
-     "color": "#d4d1cd",
-     "top": "#d4d1cd"
-    },
-    {
-     "rect_m": [
-      12.88,
-      12.96,
-      4.515,
-      5.785
-     ],
-     "from_m": 1.06,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.94,
-      12.985,
-      4.6,
-      5.7
-     ],
-     "from_m": 1.15,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      12.965,
-      13.01,
-      5.122,
-      5.177
-     ],
-     "from_m": 1.15,
-     "to_m": 2.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
       1.07,
       2.33,
       7.88,
@@ -350724,6 +350835,78 @@
      "to_m": 2.79,
      "color": "#bdbeb6",
      "top": "#bdbeb6"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      3.0700000000000003,
+      4.33
+     ],
+     "from_m": 1.1199999999999999,
+     "to_m": 2.7800000000000002,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      3.1500000000000004,
+      4.25
+     ],
+     "from_m": 1.2,
+     "to_m": 2.7,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      -0.1,
+      -0.07,
+      3.665,
+      3.7350000000000003
+     ],
+     "from_m": 1.2,
+     "to_m": 2.7,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      12.88,
+      12.96,
+      6.07,
+      7.33
+     ],
+     "from_m": 1.1199999999999999,
+     "to_m": 2.7800000000000002,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      12.94,
+      12.985000000000001,
+      6.15,
+      7.25
+     ],
+     "from_m": 1.2,
+     "to_m": 2.7,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      12.97,
+      13.0,
+      6.665,
+      6.735
+     ],
+     "from_m": 1.2,
+     "to_m": 2.7,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
     }
    ],
    "outline_m": [
@@ -350741,7 +350924,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 12.9 x 7.9 m, eaves 3.9 m, clipped gables, ridge 7.1 m along the street, a low addition in the middle of the rear. Read off the photograph(s) and estimated: a long timber house in green horizontal boards with lilac-grey corner boards and casings, four tall windows and a small high one to the street, a dark grey corrugated roof with clipped ends and snow guards, a wooden balcony on the gable towards no. 16. Seen: the front and both gables. The rear and its addition are estimates. Age, estimated from the looks only: pre-1940 looks plausible, thoroughly renovated. Long storey-high log-house proportions, clipped gables, tall windows in broad casings. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 12.9 x 7.9 m, eaves 3.9 m, clipped gables, ridge 7.1 m along the street, a low addition in the middle of the rear. Read off the photograph(s) and estimated: a long timber house in green horizontal boards with lilac-grey corner boards and casings, four tall windows and a small high one to the street, a dark grey corrugated roof with clipped ends and snow guards, a wooden balcony on the gable towards no. 16. Seen: the front and both gables. The rear and its addition are estimates. Age, estimated from the looks only: pre-1940 looks plausible, thoroughly renovated. Long storey-high log-house proportions, clipped gables, tall windows in broad casings. The outline is the OpenStreetMap footprint. The left and right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -351110,114 +351293,6 @@
     },
     {
      "rect_m": [
-      -0.05,
-      0.02,
-      3.0,
-      4.0
-     ],
-     "from_m": 4.5,
-     "to_m": 5.6,
-     "color": "#3f281f",
-     "top": "#3f281f"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      3.015,
-      3.985
-     ],
-     "from_m": 4.51,
-     "to_m": 5.59,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      3.1,
-      3.9
-     ],
-     "from_m": 4.6,
-     "to_m": 5.5,
-     "color": "#4a555b",
-     "top": "#4a555b"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      3.473,
-      3.527
-     ],
-     "from_m": 4.6,
-     "to_m": 5.5,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      -0.05,
-      0.02,
-      2.5,
-      4.5
-     ],
-     "from_m": 1.2,
-     "to_m": 2.7,
-     "color": "#3f281f",
-     "top": "#3f281f"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      2.515,
-      4.485
-     ],
-     "from_m": 1.21,
-     "to_m": 2.69,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      2.6,
-      4.4
-     ],
-     "from_m": 1.3,
-     "to_m": 2.6,
-     "color": "#4a555b",
-     "top": "#4a555b"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      3.172,
-      3.227
-     ],
-     "from_m": 1.3,
-     "to_m": 2.6,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      3.772,
-      3.827
-     ],
-     "from_m": 1.3,
-     "to_m": 2.6,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
       7.115,
       8.485,
       10.48,
@@ -351468,6 +351543,78 @@
      "to_m": 3.19,
      "color": "#55382b",
      "top": "#55382b"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      3.0700000000000003,
+      4.33
+     ],
+     "from_m": 4.32,
+     "to_m": 5.680000000000001,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      3.1500000000000004,
+      4.25
+     ],
+     "from_m": 4.4,
+     "to_m": 5.6000000000000005,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      -0.1,
+      -0.07,
+      3.665,
+      3.7350000000000003
+     ],
+     "from_m": 4.4,
+     "to_m": 5.6000000000000005,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      1.02,
+      2.78
+     ],
+     "from_m": 1.1199999999999999,
+     "to_m": 2.63,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      1.0999999999999999,
+      2.7
+     ],
+     "from_m": 1.2,
+     "to_m": 2.55,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      -0.1,
+      -0.07,
+      1.865,
+      1.9349999999999998
+     ],
+     "from_m": 1.2,
+     "to_m": 2.55,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
     }
    ],
    "outline_m": [
@@ -351485,7 +351632,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 12.3 x 7.1 m, eaves 4.0 m, ridge 6.9 m along the street, one roof with no. 19; a rear wing 3.6 m wide with its own hipped roof up to 5.1 m. Read off the photograph(s) and estimated: the corner half of a long timber house: dark brown boards, upright below a belt and horizontal above, a stone-faced plinth, dark red tile-patterned sheet, a chimney clad in red, steps to a street door, a wide window near the party wall. Seen: the front and the corner gable. The front window left of the door, the rear and the wing's windows are estimates. Age, estimated from the looks only: pre-1940 looks plausible, with no. 19 perhaps one house once. Log-house proportions, belt with upright boards, entrance straight from the street. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 12.3 x 7.1 m, eaves 4.0 m, ridge 6.9 m along the street, one roof with no. 19; a rear wing 3.6 m wide with its own hipped roof up to 5.1 m. Read off the photograph(s) and estimated: the corner half of a long timber house: dark brown boards, upright below a belt and horizontal above, a stone-faced plinth, dark red tile-patterned sheet, a chimney clad in red, steps to a street door, a wide window near the party wall. Seen: the front and the corner gable. The front window left of the door, the rear and the wing's windows are estimates. Age, estimated from the looks only: pre-1940 looks plausible, with no. 19 perhaps one house once. Log-house proportions, belt with upright boards, entrance straight from the street. The outline is the OpenStreetMap footprint. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -352074,102 +352221,6 @@
     },
     {
      "rect_m": [
-      11.08,
-      11.16,
-      3.215,
-      4.485
-     ],
-     "from_m": 4.41,
-     "to_m": 5.69,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      11.14,
-      11.185,
-      3.3,
-      4.4
-     ],
-     "from_m": 4.5,
-     "to_m": 5.6,
-     "color": "#4a555b",
-     "top": "#4a555b"
-    },
-    {
-     "rect_m": [
-      11.165,
-      11.21,
-      3.823,
-      3.877
-     ],
-     "from_m": 4.5,
-     "to_m": 5.6,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      11.08,
-      11.16,
-      2.315,
-      3.685
-     ],
-     "from_m": 1.21,
-     "to_m": 2.79,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      11.14,
-      11.185,
-      2.4,
-      3.6
-     ],
-     "from_m": 1.3,
-     "to_m": 2.7,
-     "color": "#4a555b",
-     "top": "#4a555b"
-    },
-    {
-     "rect_m": [
-      11.165,
-      11.21,
-      2.973,
-      3.027
-     ],
-     "from_m": 1.3,
-     "to_m": 2.7,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      11.08,
-      11.17,
-      5.325,
-      6.475
-     ],
-     "from_m": 0.5,
-     "to_m": 2.65,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      11.1,
-      11.2,
-      5.425,
-      6.375
-     ],
-     "from_m": 0.5,
-     "to_m": 2.55,
-     "color": "#6a4a3a",
-     "top": "#6a4a3a"
-    },
-    {
-     "rect_m": [
       11.1,
       11.85,
       5.175,
@@ -352456,6 +352507,42 @@
      "to_m": 2.89,
      "color": "#b9c3ca",
      "top": "#b9c3ca"
+    },
+    {
+     "rect_m": [
+      11.08,
+      11.16,
+      2.92,
+      3.88
+     ],
+     "from_m": 4.22,
+     "to_m": 5.48,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
+    },
+    {
+     "rect_m": [
+      11.139999999999999,
+      11.185,
+      3.0,
+      3.8
+     ],
+     "from_m": 4.3,
+     "to_m": 5.4,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      11.17,
+      11.2,
+      3.3649999999999998,
+      3.435
+     ],
+     "from_m": 4.3,
+     "to_m": 5.4,
+     "color": "#f0efeb",
+     "top": "#f0efeb"
     }
    ],
    "outline_m": [
@@ -352473,7 +352560,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 11.1 x 7.6 m, eaves 3.8 m, ridge 6.8 m, one roof with no. 19A; on the right half the rear slope is raised to about 5 m. Read off the photograph(s) and estimated: the inner half of the long house it shares with no. 19A, clad in pale grey-blue siding on a stone plinth: one wide window, a brick pillar with the number, then a blank wall; brown corrugated roof with two roof windows and a brick chimney. Seen: the front and the upper part of the right gable. The other openings of that gable, the entrance and the rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible under the siding, because it shares its walls and roof line with no. 19A. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 11.1 x 7.6 m, eaves 3.8 m, ridge 6.8 m, one roof with no. 19A; on the right half the rear slope is raised to about 5 m. Read off the photograph(s) and estimated: the inner half of the long house it shares with no. 19A, clad in pale grey-blue siding on a stone plinth: one wide window, a brick pillar with the number, then a blank wall; brown corrugated roof with two roof windows and a brick chimney. Seen: the front and the upper part of the right gable. The other openings of that gable, the entrance and the rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible under the siding, because it shares its walls and roof line with no. 19A. The outline is the OpenStreetMap footprint. The right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -353255,150 +353342,6 @@
     },
     {
      "rect_m": [
-      18.58,
-      18.65,
-      2.3,
-      3.7
-     ],
-     "from_m": 1.1,
-     "to_m": 2.65,
-     "color": "#ada9a3",
-     "top": "#ada9a3"
-    },
-    {
-     "rect_m": [
-      18.58,
-      18.66,
-      2.315,
-      3.685
-     ],
-     "from_m": 1.11,
-     "to_m": 2.64,
-     "color": "#b7b0a9",
-     "top": "#b7b0a9"
-    },
-    {
-     "rect_m": [
-      18.64,
-      18.685,
-      2.4,
-      3.6
-     ],
-     "from_m": 1.2,
-     "to_m": 2.55,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      18.665,
-      18.71,
-      2.973,
-      3.027
-     ],
-     "from_m": 1.2,
-     "to_m": 2.55,
-     "color": "#b7b0a9",
-     "top": "#b7b0a9"
-    },
-    {
-     "rect_m": [
-      18.58,
-      18.65,
-      5.5,
-      6.9
-     ],
-     "from_m": 1.1,
-     "to_m": 2.65,
-     "color": "#ada9a3",
-     "top": "#ada9a3"
-    },
-    {
-     "rect_m": [
-      18.58,
-      18.66,
-      5.515,
-      6.885
-     ],
-     "from_m": 1.11,
-     "to_m": 2.64,
-     "color": "#b7b0a9",
-     "top": "#b7b0a9"
-    },
-    {
-     "rect_m": [
-      18.64,
-      18.685,
-      5.6,
-      6.8
-     ],
-     "from_m": 1.2,
-     "to_m": 2.55,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      18.665,
-      18.71,
-      6.172,
-      6.227
-     ],
-     "from_m": 1.2,
-     "to_m": 2.55,
-     "color": "#b7b0a9",
-     "top": "#b7b0a9"
-    },
-    {
-     "rect_m": [
-      18.58,
-      18.65,
-      4.1,
-      5.2
-     ],
-     "from_m": 4.5,
-     "to_m": 5.7,
-     "color": "#ada9a3",
-     "top": "#ada9a3"
-    },
-    {
-     "rect_m": [
-      18.58,
-      18.66,
-      4.115,
-      5.185
-     ],
-     "from_m": 4.51,
-     "to_m": 5.69,
-     "color": "#b7b0a9",
-     "top": "#b7b0a9"
-    },
-    {
-     "rect_m": [
-      18.64,
-      18.685,
-      4.2,
-      5.1
-     ],
-     "from_m": 4.6,
-     "to_m": 5.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      18.665,
-      18.71,
-      4.623,
-      4.678
-     ],
-     "from_m": 4.6,
-     "to_m": 5.6,
-     "color": "#b7b0a9",
-     "top": "#b7b0a9"
-    },
-    {
-     "rect_m": [
       4.05,
       4.12,
       3.7,
@@ -353985,6 +353928,150 @@
      "to_m": 5.79,
      "color": "#b4afa9",
      "top": "#b4afa9"
+    },
+    {
+     "rect_m": [
+      4.04,
+      4.119999999999999,
+      4.07,
+      5.33
+     ],
+     "from_m": 4.52,
+     "to_m": 5.9799999999999995,
+     "color": "#b7b0a9",
+     "top": "#b7b0a9"
+    },
+    {
+     "rect_m": [
+      4.015,
+      4.06,
+      4.15,
+      5.25
+     ],
+     "from_m": 4.6,
+     "to_m": 5.8999999999999995,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      3.9999999999999996,
+      4.029999999999999,
+      4.665,
+      4.735
+     ],
+     "from_m": 4.6,
+     "to_m": 5.8999999999999995,
+     "color": "#b7b0a9",
+     "top": "#b7b0a9"
+    },
+    {
+     "rect_m": [
+      18.580000000000002,
+      18.66,
+      4.32,
+      5.48
+     ],
+     "from_m": 4.52,
+     "to_m": 5.93,
+     "color": "#b7b0a9",
+     "top": "#b7b0a9"
+    },
+    {
+     "rect_m": [
+      18.64,
+      18.685000000000002,
+      4.4,
+      5.4
+     ],
+     "from_m": 4.6,
+     "to_m": 5.85,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      18.67,
+      18.700000000000003,
+      4.865,
+      4.9350000000000005
+     ],
+     "from_m": 4.6,
+     "to_m": 5.85,
+     "color": "#b7b0a9",
+     "top": "#b7b0a9"
+    },
+    {
+     "rect_m": [
+      18.580000000000002,
+      18.66,
+      2.12,
+      3.2800000000000002
+     ],
+     "from_m": 1.02,
+     "to_m": 2.7800000000000002,
+     "color": "#b7b0a9",
+     "top": "#b7b0a9"
+    },
+    {
+     "rect_m": [
+      18.64,
+      18.685000000000002,
+      2.2,
+      3.2
+     ],
+     "from_m": 1.1,
+     "to_m": 2.7,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      18.67,
+      18.700000000000003,
+      2.665,
+      2.7350000000000003
+     ],
+     "from_m": 1.1,
+     "to_m": 2.7,
+     "color": "#b7b0a9",
+     "top": "#b7b0a9"
+    },
+    {
+     "rect_m": [
+      18.580000000000002,
+      18.66,
+      6.12,
+      7.28
+     ],
+     "from_m": 1.02,
+     "to_m": 2.7800000000000002,
+     "color": "#b7b0a9",
+     "top": "#b7b0a9"
+    },
+    {
+     "rect_m": [
+      18.64,
+      18.685000000000002,
+      6.2,
+      7.2
+     ],
+     "from_m": 1.1,
+     "to_m": 2.7,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      18.67,
+      18.700000000000003,
+      6.665,
+      6.735
+     ],
+     "from_m": 1.1,
+     "to_m": 2.7,
+     "color": "#b7b0a9",
+     "top": "#b7b0a9"
     }
    ],
    "outline_m": [
@@ -354008,7 +354095,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 14.5 x 9.4 m, eaves 3.8 m, ridge 7.4 m along the street, two gabled dormers of 3.4 m width towards the garden, low rear buildings 2.8 to 3.6 m high. Read off the photograph(s) and estimated: a long dark brown boarded house on the corner, brown tile-patterned roof, windows and a small high one to the street, a door up two red steps in the middle, the number high on the right, three roof windows. Seen: the front and both gables. The dormers come from the survey and the orthophoto; their windows, the rear and the low buildings' openings are estimates. Age, estimated from the looks only: pre-1940 looks plausible for the timber core, the dormers and cladding are recent. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 14.5 x 9.4 m, eaves 3.8 m, ridge 7.4 m along the street, two gabled dormers of 3.4 m width towards the garden, low rear buildings 2.8 to 3.6 m high. Read off the photograph(s) and estimated: a long dark brown boarded house on the corner, brown tile-patterned roof, windows and a small high one to the street, a door up two red steps in the middle, the number high on the right, three roof windows. Seen: the front and both gables. The dormers come from the survey and the orthophoto; their windows, the rear and the low buildings' openings are estimates. Age, estimated from the looks only: pre-1940 looks plausible for the timber core, the dormers and cladding are recent. The outline is the OpenStreetMap footprint. The left and right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -454250,78 +454337,6 @@
     },
     {
      "rect_m": [
-      -0.06,
-      0.02,
-      2.815,
-      3.985
-     ],
-     "from_m": 1.01,
-     "to_m": 2.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      2.9,
-      3.9
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      3.373,
-      3.427
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      8.215,
-      9.385
-     ],
-     "from_m": 1.01,
-     "to_m": 2.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      8.3,
-      9.3
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      8.773,
-      8.828
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
       4.25,
       5.15,
       4.2,
@@ -454344,6 +454359,42 @@
      "to_m": 7.1,
      "color": "#bdbab4",
      "top": "#bdbab4"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      8.847,
+      10.017
+     ],
+     "from_m": 1.01,
+     "to_m": 2.59,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      8.932,
+      9.932
+     ],
+     "from_m": 1.1,
+     "to_m": 2.5,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      -0.11,
+      -0.065,
+      9.404,
+      9.459
+     ],
+     "from_m": 1.1,
+     "to_m": 2.5,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
     },
     {
      "rect_m": [
@@ -454403,7 +454454,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 8.2 x 13.1 m, eaves 3.5 m, gable roof to 5.9 m with its ridge at right angles to the street. Read off the photograph(s) and estimated: a low house standing end-on, peeling ochre plaster below and a board gable above, a lean sheet roof. Seen: the front and the right side; the repair-shop boards are left out. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 8.2 x 13.1 m, eaves 3.5 m, gable roof to 5.9 m with its ridge at right angles to the street. Read off the photograph(s) and estimated: a low house standing end-on, peeling ochre plaster below and a board gable above, a lean sheet roof. Seen: the front and the right side; the repair-shop boards are left out. The left side wall was looked at too; what trees and fences hide there, the other side and the rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -454738,102 +454789,6 @@
     },
     {
      "rect_m": [
-      -0.06,
-      0.02,
-      1.681,
-      2.851
-     ],
-     "from_m": 1.11,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      1.766,
-      2.766
-     ],
-     "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      2.239,
-      2.293
-     ],
-     "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      7.449,
-      8.619
-     ],
-     "from_m": 1.11,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      7.534,
-      8.534
-     ],
-     "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      8.007,
-      8.062
-     ],
-     "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      4.74,
-      5.56
-     ],
-     "from_m": 1.67,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      4.825,
-      5.475
-     ],
-     "from_m": 1.76,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
       12.78,
       12.86,
       6.831,
@@ -454987,42 +454942,6 @@
      "to_m": 2.6,
      "color": "#b5b4af",
      "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      4.315,
-      5.485
-     ],
-     "from_m": 4.11,
-     "to_m": 5.29,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      4.4,
-      5.4
-     ],
-     "from_m": 4.2,
-     "to_m": 5.2,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      4.873,
-      4.928
-     ],
-     "from_m": 4.2,
-     "to_m": 5.2,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
     },
     {
      "rect_m": [
@@ -455435,6 +455354,78 @@
     },
     {
      "rect_m": [
+      -0.06,
+      0.02,
+      3.741,
+      4.911
+     ],
+     "from_m": 1.11,
+     "to_m": 2.69,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      3.826,
+      4.826
+     ],
+     "from_m": 1.2,
+     "to_m": 2.6,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      -0.11,
+      -0.065,
+      4.299,
+      4.354
+     ],
+     "from_m": 1.2,
+     "to_m": 2.6,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      4.615,
+      5.685
+     ],
+     "from_m": 4.11,
+     "to_m": 5.29,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      4.7,
+      5.6
+     ],
+     "from_m": 4.2,
+     "to_m": 5.2,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      -0.11,
+      -0.065,
+      5.123,
+      5.178
+     ],
+     "from_m": 4.2,
+     "to_m": 5.2,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
       12.78,
       12.86,
       4.59,
@@ -455497,7 +455488,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 12.8 x 10.3 m, eaves 3.4 m, gable roof to 6.5 m with its ridge along the street. Read off the photograph(s) and estimated: a low weathered timber house with two pairs of white windows, a closed-up middle where the door was, and a tall red sheet roof. Seen: the front and the left gable. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 12.8 x 10.3 m, eaves 3.4 m, gable roof to 6.5 m with its ridge along the street. Read off the photograph(s) and estimated: a low weathered timber house with two pairs of white windows, a closed-up middle where the door was, and a tall red sheet roof. Seen: the front and the left gable. The left side wall was looked at too; what trees and fences hide there, the other side and the rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -456196,150 +456187,6 @@
     },
     {
      "rect_m": [
-      15.68,
-      15.76,
-      1.915,
-      3.085
-     ],
-     "from_m": 1.11,
-     "to_m": 2.89,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      15.74,
-      15.785,
-      2.0,
-      3.0
-     ],
-     "from_m": 1.2,
-     "to_m": 2.8,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      15.765,
-      15.81,
-      2.473,
-      2.527
-     ],
-     "from_m": 1.2,
-     "to_m": 2.8,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      15.68,
-      15.76,
-      6.315,
-      7.485
-     ],
-     "from_m": 1.11,
-     "to_m": 2.89,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      15.74,
-      15.785,
-      6.4,
-      7.4
-     ],
-     "from_m": 1.2,
-     "to_m": 2.8,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      15.765,
-      15.81,
-      6.873,
-      6.928
-     ],
-     "from_m": 1.2,
-     "to_m": 2.8,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      15.68,
-      15.76,
-      3.515,
-      4.685
-     ],
-     "from_m": 4.71,
-     "to_m": 6.29,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      15.74,
-      15.785,
-      3.6,
-      4.6
-     ],
-     "from_m": 4.8,
-     "to_m": 6.2,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      15.765,
-      15.81,
-      4.072,
-      4.127
-     ],
-     "from_m": 4.8,
-     "to_m": 6.2,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      15.68,
-      15.76,
-      5.715,
-      6.885
-     ],
-     "from_m": 4.71,
-     "to_m": 6.29,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      15.74,
-      15.785,
-      5.8,
-      6.8
-     ],
-     "from_m": 4.8,
-     "to_m": 6.2,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      15.765,
-      15.81,
-      6.272,
-      6.327
-     ],
-     "from_m": 4.8,
-     "to_m": 6.2,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
       -0.06,
       0.02,
       2.565,
@@ -456846,6 +456693,150 @@
     },
     {
      "rect_m": [
+      15.68,
+      15.76,
+      2.065,
+      3.235
+     ],
+     "from_m": 1.11,
+     "to_m": 2.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      15.74,
+      15.785,
+      2.15,
+      3.15
+     ],
+     "from_m": 1.2,
+     "to_m": 2.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      15.765,
+      15.81,
+      2.623,
+      2.677
+     ],
+     "from_m": 1.2,
+     "to_m": 2.8,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      15.68,
+      15.76,
+      7.471,
+      8.641
+     ],
+     "from_m": 1.11,
+     "to_m": 2.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      15.74,
+      15.785,
+      7.556,
+      8.556
+     ],
+     "from_m": 1.2,
+     "to_m": 2.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      15.765,
+      15.81,
+      8.028,
+      8.083
+     ],
+     "from_m": 1.2,
+     "to_m": 2.8,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      15.68,
+      15.76,
+      3.549,
+      4.719
+     ],
+     "from_m": 4.71,
+     "to_m": 6.29,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      15.74,
+      15.785,
+      3.634,
+      4.634
+     ],
+     "from_m": 4.8,
+     "to_m": 6.2,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      15.765,
+      15.81,
+      4.107,
+      4.162
+     ],
+     "from_m": 4.8,
+     "to_m": 6.2,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      15.68,
+      15.76,
+      5.775,
+      6.945
+     ],
+     "from_m": 4.71,
+     "to_m": 6.29,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      15.74,
+      15.785,
+      5.86,
+      6.86
+     ],
+     "from_m": 4.8,
+     "to_m": 6.2,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      15.765,
+      15.81,
+      6.332,
+      6.387
+     ],
+     "from_m": 4.8,
+     "to_m": 6.2,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
       -0.06,
       0.02,
       4.74,
@@ -456908,7 +456899,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 15.7 x 10.6 m, eaves 3.9 m, half hip roof to 9.0 m with its ridge along the street. Read off the photograph(s) and estimated: a long timber house of two owners: the right half dark and unpainted with a wide upper room under its own gable and a boarded-up door, the left half clad in red-brown boards with solar panels and a timber porch. Seen: the front and both ends. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 15.7 x 10.6 m, eaves 3.9 m, half hip roof to 9.0 m with its ridge along the street. Read off the photograph(s) and estimated: a long timber house of two owners: the right half dark and unpainted with a wide upper room under its own gable and a boarded-up door, the left half clad in red-brown boards with solar panels and a timber porch. Seen: the front and both ends. The right side wall was looked at too; what trees and fences hide there, the other side and the rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -463121,66 +463112,6 @@
     },
     {
      "rect_m": [
-      12.18,
-      12.26,
-      7.535,
-      8.705
-     ],
-     "from_m": 1.11,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.24,
-      12.285,
-      7.62,
-      8.62
-     ],
-     "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      12.265,
-      12.31,
-      8.093,
-      8.148
-     ],
-     "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.18,
-      12.26,
-      3.97,
-      4.79
-     ],
-     "from_m": 1.67,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.24,
-      12.285,
-      4.055,
-      4.705
-     ],
-     "from_m": 1.76,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
       5.35,
       6.25,
       5.65,
@@ -463203,6 +463134,78 @@
      "to_m": 8.3,
      "color": "#bdbab4",
      "top": "#bdbab4"
+    },
+    {
+     "rect_m": [
+      12.18,
+      12.26,
+      3.915,
+      5.185
+     ],
+     "from_m": 1.11,
+     "to_m": 2.79,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      12.24,
+      12.285,
+      4.0,
+      5.1
+     ],
+     "from_m": 1.2,
+     "to_m": 2.7,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      12.265,
+      12.31,
+      4.522,
+      4.577
+     ],
+     "from_m": 1.2,
+     "to_m": 2.7,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      12.18,
+      12.26,
+      7.995,
+      9.265
+     ],
+     "from_m": 1.11,
+     "to_m": 2.79,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      12.24,
+      12.285,
+      8.08,
+      9.18
+     ],
+     "from_m": 1.2,
+     "to_m": 2.7,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      12.265,
+      12.31,
+      8.602,
+      8.657
+     ],
+     "from_m": 1.2,
+     "to_m": 2.7,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
     },
     {
      "rect_m": [
@@ -463232,42 +463235,6 @@
      "rect_m": [
       -0.11,
       -0.065,
-      6.223,
-      6.277
-     ],
-     "from_m": 4.56,
-     "to_m": 5.76,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.18,
-      12.26,
-      5.69,
-      6.81
-     ],
-     "from_m": 4.47,
-     "to_m": 5.85,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.24,
-      12.285,
-      5.775,
-      6.725
-     ],
-     "from_m": 4.56,
-     "to_m": 5.76,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      12.265,
-      12.31,
       6.223,
       6.277
      ],
@@ -463310,7 +463277,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 12.2 x 8.5 m, eaves 4.2 m, half hip roof to 7.2 m with its ridge along the street. Read off the photograph(s) and estimated: a low timber house in brown boards with a closed veranda in front, a panelled door with a fan of glass and a red sheet roof. Seen: the whole front. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 12.2 x 8.5 m, eaves 4.2 m, half hip roof to 7.2 m with its ridge along the street. Read off the photograph(s) and estimated: a low timber house in brown boards with a closed veranda in front, a panelled door with a fan of glass and a red sheet roof. Seen: the whole front. The right side wall was looked at too; what trees and fences hide there, the other side and the rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -463534,66 +463501,6 @@
      "to_m": 0.7,
      "color": "#cac7c2",
      "top": "#cac7c2"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      3.715,
-      4.985
-     ],
-     "from_m": 4.51,
-     "to_m": 5.99,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      3.8,
-      4.9
-     ],
-     "from_m": 4.6,
-     "to_m": 5.9,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      4.322,
-      4.377
-     ],
-     "from_m": 4.6,
-     "to_m": 5.9,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      6.515,
-      7.185
-     ],
-     "from_m": 4.81,
-     "to_m": 5.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      6.6,
-      7.1
-     ],
-     "from_m": 4.9,
-     "to_m": 5.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
     },
     {
      "rect_m": [
@@ -464066,6 +463973,90 @@
     },
     {
      "rect_m": [
+      -0.06,
+      0.02,
+      3.915,
+      5.185
+     ],
+     "from_m": 4.51,
+     "to_m": 5.99,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      4.0,
+      5.1
+     ],
+     "from_m": 4.6,
+     "to_m": 5.9,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      -0.11,
+      -0.065,
+      4.522,
+      4.577
+     ],
+     "from_m": 4.6,
+     "to_m": 5.9,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      2.031,
+      2.701
+     ],
+     "from_m": 4.91,
+     "to_m": 5.69,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      2.116,
+      2.616
+     ],
+     "from_m": 5,
+     "to_m": 5.6,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      4.67,
+      5.34
+     ],
+     "from_m": 2.11,
+     "to_m": 2.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      4.755,
+      5.255
+     ],
+     "from_m": 2.2,
+     "to_m": 2.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
       10.08,
       10.16,
       3.99,
@@ -464128,7 +464119,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 10.1 x 9.1 m, eaves 5.5 m, half hip roof to 8.2 m with its ridge along the street. Read off the photograph(s) and estimated: a low rendered house under a wide grey roof with cut-off gable tops. Seen: the left gable and the left end of the front; the rest of the front is an estimate. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 10.1 x 9.1 m, eaves 5.5 m, half hip roof to 8.2 m with its ridge along the street. Read off the photograph(s) and estimated: a low rendered house under a wide grey roof with cut-off gable tops. Seen: the left gable and the left end of the front; the rest of the front is an estimate. The left side wall was looked at too; what trees and fences hide there, the other side and the rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -466256,66 +466247,6 @@
     },
     {
      "rect_m": [
-      9.38,
-      9.46,
-      3.263,
-      4.433
-     ],
-     "from_m": 1.01,
-     "to_m": 2.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      9.44,
-      9.485,
-      3.348,
-      4.348
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      9.465,
-      9.51,
-      3.821,
-      3.875
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      9.38,
-      9.46,
-      6.342,
-      7.162
-     ],
-     "from_m": 1.57,
-     "to_m": 2.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      9.44,
-      9.485,
-      6.427,
-      7.077
-     ],
-     "from_m": 1.66,
-     "to_m": 2.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
       3.35,
       4.45,
       4.8,
@@ -466338,6 +466269,78 @@
      "to_m": 7.6,
      "color": "#bdbab4",
      "top": "#bdbab4"
+    },
+    {
+     "rect_m": [
+      9.38,
+      9.46,
+      4.401,
+      5.671
+     ],
+     "from_m": 4.11,
+     "to_m": 5.39,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      9.44,
+      9.485,
+      4.486,
+      5.586
+     ],
+     "from_m": 4.2,
+     "to_m": 5.3,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      9.465,
+      9.51,
+      5.008,
+      5.063
+     ],
+     "from_m": 4.2,
+     "to_m": 5.3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      9.38,
+      9.46,
+      6.167,
+      7.337
+     ],
+     "from_m": 1.01,
+     "to_m": 2.59,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      9.44,
+      9.485,
+      6.252,
+      7.252
+     ],
+     "from_m": 1.1,
+     "to_m": 2.5,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      9.465,
+      9.51,
+      6.724,
+      6.779
+     ],
+     "from_m": 1.1,
+     "to_m": 2.5,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
     },
     {
      "rect_m": [
@@ -466367,42 +466370,6 @@
      "rect_m": [
       0.09,
       0.135,
-      5.272,
-      5.327
-     ],
-     "from_m": 4.16,
-     "to_m": 5.28,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      9.38,
-      9.46,
-      4.74,
-      5.86
-     ],
-     "from_m": 4.07,
-     "to_m": 5.37,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      9.44,
-      9.485,
-      4.825,
-      5.775
-     ],
-     "from_m": 4.16,
-     "to_m": 5.28,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      9.465,
-      9.51,
       5.272,
       5.327
      ],
@@ -466451,7 +466418,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 9.2 x 6.6 m, eaves 3.6 m, gable roof to 6.4 m with its ridge along the street. Read off the photograph(s) and estimated: a low house in pale grey siding with a graphite roof, a timber-faced dormer between solar panels and a canopy along the front. Seen: the front. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: 1945 to 1970 or older: a low house in the old form, rendered or clad later. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 9.2 x 6.6 m, eaves 3.6 m, gable roof to 6.4 m with its ridge along the street. Read off the photograph(s) and estimated: a low house in pale grey siding with a graphite roof, a timber-faced dormer between solar panels and a canopy along the front. Seen: the front. The right side wall was looked at too; what trees and fences hide there, the other side and the rear are estimates. Age, estimated from the looks only: 1945 to 1970 or older: a low house in the old form, rendered or clad later. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -467218,186 +467185,6 @@
     },
     {
      "rect_m": [
-      10.38,
-      10.46,
-      4.115,
-      5.285
-     ],
-     "from_m": 4.41,
-     "to_m": 5.89,
-     "color": "#c2b7b0",
-     "top": "#c2b7b0"
-    },
-    {
-     "rect_m": [
-      10.44,
-      10.485,
-      4.2,
-      5.2
-     ],
-     "from_m": 4.5,
-     "to_m": 5.8,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      10.465,
-      10.51,
-      4.673,
-      4.728
-     ],
-     "from_m": 4.5,
-     "to_m": 5.8,
-     "color": "#c2b7b0",
-     "top": "#c2b7b0"
-    },
-    {
-     "rect_m": [
-      10.38,
-      10.46,
-      2.365,
-      3.635
-     ],
-     "from_m": 1.11,
-     "to_m": 2.79,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      10.44,
-      10.485,
-      2.45,
-      3.55
-     ],
-     "from_m": 1.2,
-     "to_m": 2.7,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      10.465,
-      10.51,
-      2.973,
-      3.027
-     ],
-     "from_m": 1.2,
-     "to_m": 2.7,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      10.38,
-      10.46,
-      6.365,
-      7.635
-     ],
-     "from_m": 1.11,
-     "to_m": 2.79,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      10.44,
-      10.485,
-      6.45,
-      7.55
-     ],
-     "from_m": 1.2,
-     "to_m": 2.7,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      10.465,
-      10.51,
-      6.973,
-      7.027
-     ],
-     "from_m": 1.2,
-     "to_m": 2.7,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      2.365,
-      3.635
-     ],
-     "from_m": 1.11,
-     "to_m": 2.79,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      2.45,
-      3.55
-     ],
-     "from_m": 1.2,
-     "to_m": 2.7,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      2.973,
-      3.027
-     ],
-     "from_m": 1.2,
-     "to_m": 2.7,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      6.365,
-      7.635
-     ],
-     "from_m": 1.11,
-     "to_m": 2.79,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      6.45,
-      7.55
-     ],
-     "from_m": 1.2,
-     "to_m": 2.7,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      6.973,
-      7.027
-     ],
-     "from_m": 1.2,
-     "to_m": 2.7,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
       5.6,
       7.2,
       4.3,
@@ -467423,39 +467210,75 @@
     },
     {
      "rect_m": [
-      -0.06,
-      0.02,
-      4.14,
-      5.26
+      10.38,
+      10.46,
+      5.995,
+      7.165
      ],
-     "from_m": 4.49,
-     "to_m": 5.92,
+     "from_m": 1.11,
+     "to_m": 2.79,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
     {
      "rect_m": [
-      -0.085,
-      -0.04,
-      4.225,
-      5.175
+      10.44,
+      10.485,
+      6.08,
+      7.08
      ],
-     "from_m": 4.58,
-     "to_m": 5.83,
+     "from_m": 1.2,
+     "to_m": 2.7,
      "color": "#b5b4af",
      "top": "#b5b4af"
     },
     {
      "rect_m": [
-      -0.11,
-      -0.065,
-      4.673,
-      4.728
+      10.465,
+      10.51,
+      6.553,
+      6.607
      ],
-     "from_m": 4.58,
-     "to_m": 5.83,
+     "from_m": 1.2,
+     "to_m": 2.7,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      10.38,
+      10.46,
+      4.253,
+      5.523
+     ],
+     "from_m": 4.41,
+     "to_m": 5.99,
+     "color": "#c2b7b0",
+     "top": "#c2b7b0"
+    },
+    {
+     "rect_m": [
+      10.44,
+      10.485,
+      4.338,
+      5.438
+     ],
+     "from_m": 4.5,
+     "to_m": 5.9,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      10.465,
+      10.51,
+      4.861,
+      4.916
+     ],
+     "from_m": 4.5,
+     "to_m": 5.9,
+     "color": "#c2b7b0",
+     "top": "#c2b7b0"
     },
     {
      "rect_m": [
@@ -467485,7 +467308,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 10.4 x 9.4 m, eaves 3.9 m, gable roof to 7.3 m with its ridge along the street. Read off the photograph(s) and estimated: a low house in cream-grey siding with a graphite roof, a timber-faced dormer and a broad dark chimney. Seen: the right part of the front and the right gable; the left part of the front is an estimate. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: 1945 to 1970 or older: a low house in the old form, rendered or clad later. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 10.4 x 9.4 m, eaves 3.9 m, gable roof to 7.3 m with its ridge along the street. Read off the photograph(s) and estimated: a low house in cream-grey siding with a graphite roof, a timber-faced dormer and a broad dark chimney. Seen: the right part of the front and the right gable; the left part of the front is an estimate. Both side walls were looked at too; what trees and fences hide there and the whole rear are estimates. Age, estimated from the looks only: 1945 to 1970 or older: a low house in the old form, rendered or clad later. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -467655,78 +467478,6 @@
      "to_m": 0.4,
      "color": "#cac7c2",
      "top": "#cac7c2"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      2.215,
-      3.385
-     ],
-     "from_m": 1.01,
-     "to_m": 2.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      2.3,
-      3.3
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      2.772,
-      2.827
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      5.615,
-      6.785
-     ],
-     "from_m": 1.01,
-     "to_m": 2.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      5.7,
-      6.7
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      6.173,
-      6.228
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
     },
     {
      "rect_m": [
@@ -468152,11 +467903,11 @@
      "rect_m": [
       -0.06,
       0.02,
-      3.99,
-      5.11
+      6.695,
+      7.865
      ],
-     "from_m": 4.07,
-     "to_m": 5.5,
+     "from_m": 1.01,
+     "to_m": 2.59,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -468164,11 +467915,47 @@
      "rect_m": [
       -0.085,
       -0.04,
-      4.075,
-      5.025
+      6.78,
+      7.78
      ],
-     "from_m": 4.16,
-     "to_m": 5.41,
+     "from_m": 1.1,
+     "to_m": 2.5,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      -0.11,
+      -0.065,
+      7.253,
+      7.308
+     ],
+     "from_m": 1.1,
+     "to_m": 2.5,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      3.965,
+      5.135
+     ],
+     "from_m": 4.11,
+     "to_m": 5.39,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      4.05,
+      5.05
+     ],
+     "from_m": 4.2,
+     "to_m": 5.3,
      "color": "#b5b4af",
      "top": "#b5b4af"
     },
@@ -468179,8 +467966,8 @@
       4.522,
       4.577
      ],
-     "from_m": 4.16,
-     "to_m": 5.41,
+     "from_m": 4.2,
+     "to_m": 5.3,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -468206,7 +467993,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 8.1 x 9.1 m, eaves 3.5 m, gable roof to 6.8 m with its ridge along the street. Read off the photograph(s) and estimated: half of a long low house in orange-brown boards under one brown tile roof. Seen: the front behind shrubs; some windows are estimates. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 8.1 x 9.1 m, eaves 3.5 m, gable roof to 6.8 m with its ridge along the street. Read off the photograph(s) and estimated: half of a long low house in orange-brown boards under one brown tile roof. Seen: the front behind shrubs; some windows are estimates. The left side wall was looked at too; what trees and fences hide there, the other side and the rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -471425,162 +471212,6 @@
     },
     {
      "rect_m": [
-      -0.06,
-      0.02,
-      1.599,
-      2.769
-     ],
-     "from_m": 1.01,
-     "to_m": 2.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      1.684,
-      2.684
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      2.157,
-      2.212
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      5.206,
-      6.026
-     ],
-     "from_m": 1.57,
-     "to_m": 2.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      5.291,
-      5.941
-     ],
-     "from_m": 1.66,
-     "to_m": 2.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      11.08,
-      11.16,
-      5.031,
-      6.201
-     ],
-     "from_m": 1.01,
-     "to_m": 2.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      11.14,
-      11.185,
-      5.116,
-      6.116
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      11.165,
-      11.21,
-      5.588,
-      5.643
-     ],
-     "from_m": 1.1,
-     "to_m": 2.5,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      11.08,
-      11.16,
-      1.774,
-      2.594
-     ],
-     "from_m": 1.57,
-     "to_m": 2.59,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      11.14,
-      11.185,
-      1.859,
-      2.509
-     ],
-     "from_m": 1.66,
-     "to_m": 2.5,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      11.08,
-      11.16,
-      3.315,
-      4.485
-     ],
-     "from_m": 3.91,
-     "to_m": 5.09,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      11.14,
-      11.185,
-      3.4,
-      4.4
-     ],
-     "from_m": 4.0,
-     "to_m": 5.0,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      11.165,
-      11.21,
-      3.873,
-      3.928
-     ],
-     "from_m": 4.0,
-     "to_m": 5.0,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
       5.2,
       6.4,
       3.6,
@@ -471608,11 +471239,11 @@
      "rect_m": [
       -0.06,
       0.02,
-      3.34,
-      4.46
+      3.365,
+      4.435
      ],
      "from_m": 3.91,
-     "to_m": 5.29,
+     "to_m": 5.19,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -471620,11 +471251,11 @@
      "rect_m": [
       -0.085,
       -0.04,
-      3.425,
-      4.375
+      3.45,
+      4.35
      ],
-     "from_m": 4.0,
-     "to_m": 5.2,
+     "from_m": 4,
+     "to_m": 5.1,
      "color": "#b5b4af",
      "top": "#b5b4af"
     },
@@ -471632,11 +471263,83 @@
      "rect_m": [
       -0.11,
       -0.065,
-      3.873,
+      3.872,
       3.927
      ],
-     "from_m": 4.0,
-     "to_m": 5.2,
+     "from_m": 4,
+     "to_m": 5.1,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      11.08,
+      11.16,
+      2.691,
+      3.861
+     ],
+     "from_m": 1.01,
+     "to_m": 2.59,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      11.14,
+      11.185,
+      2.776,
+      3.776
+     ],
+     "from_m": 1.1,
+     "to_m": 2.5,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      11.165,
+      11.21,
+      3.248,
+      3.303
+     ],
+     "from_m": 1.1,
+     "to_m": 2.5,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      11.08,
+      11.16,
+      3.315,
+      4.485
+     ],
+     "from_m": 3.91,
+     "to_m": 5.09,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      11.14,
+      11.185,
+      3.4,
+      4.4
+     ],
+     "from_m": 4,
+     "to_m": 5,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      11.165,
+      11.21,
+      3.873,
+      3.928
+     ],
+     "from_m": 4,
+     "to_m": 5,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -471668,7 +471371,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 11.1 x 7.8 m, eaves 3.4 m, gable roof to 6.4 m with its ridge along the street. Read off the photograph(s) and estimated: a low timber house painted greyish blue with white corner boards, a small gabled porch and a green roof. Seen: the front between shrubs and the right gable (July 2012). The rear and every side that the street does not show are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 11.1 x 7.8 m, eaves 3.4 m, gable roof to 6.4 m with its ridge along the street. Read off the photograph(s) and estimated: a low timber house painted greyish blue with white corner boards, a small gabled porch and a green roof. Seen: the front between shrubs and the right gable (July 2012). Both side walls were looked at too; what trees and fences hide there and the whole rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -472543,174 +472246,6 @@
     },
     {
      "rect_m": [
-      -0.05,
-      0.02,
-      1.626,
-      2.966
-     ],
-     "from_m": 1.28,
-     "to_m": 3.12,
-     "color": "#bbb0aa",
-     "top": "#bbb0aa"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      1.661,
-      2.931
-     ],
-     "from_m": 1.31,
-     "to_m": 3.09,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      1.746,
-      2.846
-     ],
-     "from_m": 1.4,
-     "to_m": 3.0,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      2.268,
-      2.323
-     ],
-     "from_m": 1.4,
-     "to_m": 3.0,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.05,
-      0.02,
-      5.459,
-      6.349
-     ],
-     "from_m": 1.92,
-     "to_m": 3.12,
-     "color": "#bbb0aa",
-     "top": "#bbb0aa"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      5.494,
-      6.314
-     ],
-     "from_m": 1.95,
-     "to_m": 3.09,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      5.579,
-      6.229
-     ],
-     "from_m": 2.04,
-     "to_m": 3.0,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      12.88,
-      12.95,
-      5.234,
-      6.574
-     ],
-     "from_m": 1.28,
-     "to_m": 3.12,
-     "color": "#bbb0aa",
-     "top": "#bbb0aa"
-    },
-    {
-     "rect_m": [
-      12.88,
-      12.96,
-      5.269,
-      6.539
-     ],
-     "from_m": 1.31,
-     "to_m": 3.09,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.94,
-      12.985,
-      5.354,
-      6.454
-     ],
-     "from_m": 1.4,
-     "to_m": 3.0,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      12.965,
-      13.01,
-      5.876,
-      5.931
-     ],
-     "from_m": 1.4,
-     "to_m": 3.0,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.88,
-      12.95,
-      1.851,
-      2.741
-     ],
-     "from_m": 1.92,
-     "to_m": 3.12,
-     "color": "#bbb0aa",
-     "top": "#bbb0aa"
-    },
-    {
-     "rect_m": [
-      12.88,
-      12.96,
-      1.886,
-      2.706
-     ],
-     "from_m": 1.95,
-     "to_m": 3.09,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      12.94,
-      12.985,
-      1.971,
-      2.621
-     ],
-     "from_m": 2.04,
-     "to_m": 3.0,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
       5.45,
       6.55,
       3.9,
@@ -472738,11 +472273,11 @@
      "rect_m": [
       -0.06,
       0.02,
-      3.54,
-      4.66
+      1.661,
+      2.931
      ],
-     "from_m": 4.17,
-     "to_m": 5.55,
+     "from_m": 1.31,
+     "to_m": 3.09,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -472750,11 +472285,47 @@
      "rect_m": [
       -0.085,
       -0.04,
-      3.625,
-      4.575
+      1.746,
+      2.846
      ],
-     "from_m": 4.26,
-     "to_m": 5.46,
+     "from_m": 1.4,
+     "to_m": 3,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      -0.11,
+      -0.065,
+      2.268,
+      2.323
+     ],
+     "from_m": 1.4,
+     "to_m": 3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      3.515,
+      4.685
+     ],
+     "from_m": 4.41,
+     "to_m": 5.69,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      3.6,
+      4.6
+     ],
+     "from_m": 4.5,
+     "to_m": 5.6,
      "color": "#b5b4af",
      "top": "#b5b4af"
     },
@@ -472765,8 +472336,8 @@
       4.072,
       4.127
      ],
-     "from_m": 4.26,
-     "to_m": 5.46,
+     "from_m": 4.5,
+     "to_m": 5.6,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -472774,11 +472345,11 @@
      "rect_m": [
       12.88,
       12.96,
-      3.54,
-      4.66
+      3.465,
+      4.735
      ],
-     "from_m": 4.17,
-     "to_m": 5.55,
+     "from_m": 4.41,
+     "to_m": 5.69,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -472786,11 +472357,11 @@
      "rect_m": [
       12.94,
       12.985,
-      3.625,
-      4.575
+      3.55,
+      4.65
      ],
-     "from_m": 4.26,
-     "to_m": 5.46,
+     "from_m": 4.5,
+     "to_m": 5.6,
      "color": "#b5b4af",
      "top": "#b5b4af"
     },
@@ -472801,8 +472372,8 @@
       4.072,
       4.127
      ],
-     "from_m": 4.26,
-     "to_m": 5.46,
+     "from_m": 4.5,
+     "to_m": 5.6,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -472834,7 +472405,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 12.9 x 8.2 m, eaves 3.9 m, half hip roof to 6.9 m with its ridge along the street. Read off the photograph(s) and estimated: a low timber house in honey-yellow upright boards with red-brown trim, a gabled porch entered from the side and a purple-brown tile roof. Seen: the whole front. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 12.9 x 8.2 m, eaves 3.9 m, half hip roof to 6.9 m with its ridge along the street. Read off the photograph(s) and estimated: a low timber house in honey-yellow upright boards with red-brown trim, a gabled porch entered from the side and a purple-brown tile roof. Seen: the whole front. Both side walls were looked at too; what trees and fences hide there and the whole rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -476106,78 +475677,6 @@
     },
     {
      "rect_m": [
-      9.88,
-      9.96,
-      3.365,
-      4.635
-     ],
-     "from_m": 1.41,
-     "to_m": 2.99,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      9.94,
-      9.985,
-      3.45,
-      4.55
-     ],
-     "from_m": 1.5,
-     "to_m": 2.9,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      9.965,
-      10.01,
-      3.973,
-      4.027
-     ],
-     "from_m": 1.5,
-     "to_m": 2.9,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      9.88,
-      9.96,
-      8.965,
-      10.235
-     ],
-     "from_m": 1.41,
-     "to_m": 2.99,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      9.94,
-      9.985,
-      9.05,
-      10.15
-     ],
-     "from_m": 1.5,
-     "to_m": 2.9,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      9.965,
-      10.01,
-      9.572,
-      9.627
-     ],
-     "from_m": 1.5,
-     "to_m": 2.9,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
       3.6,
       6.4,
       12.6,
@@ -476312,6 +475811,78 @@
     },
     {
      "rect_m": [
+      9.88,
+      9.96,
+      5.931,
+      6.701
+     ],
+     "from_m": 4.51,
+     "to_m": 5.59,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      9.94,
+      9.985,
+      6.016,
+      6.616
+     ],
+     "from_m": 4.6,
+     "to_m": 5.5,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      9.88,
+      9.96,
+      7.499,
+      8.269
+     ],
+     "from_m": 4.51,
+     "to_m": 5.59,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      9.94,
+      9.985,
+      7.584,
+      8.184
+     ],
+     "from_m": 4.6,
+     "to_m": 5.5,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      9.88,
+      9.96,
+      6.155,
+      6.925
+     ],
+     "from_m": 1.71,
+     "to_m": 2.69,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      9.94,
+      9.985,
+      6.24,
+      6.84
+     ],
+     "from_m": 1.8,
+     "to_m": 2.6,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
       -0.06,
       0.02,
       6.54,
@@ -476338,42 +475909,6 @@
      "rect_m": [
       -0.11,
       -0.065,
-      7.072,
-      7.127
-     ],
-     "from_m": 4.6,
-     "to_m": 5.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      9.88,
-      9.96,
-      6.54,
-      7.66
-     ],
-     "from_m": 4.51,
-     "to_m": 5.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      9.94,
-      9.985,
-      6.625,
-      7.575
-     ],
-     "from_m": 4.6,
-     "to_m": 5.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      9.965,
-      10.01,
       7.072,
       7.127
      ],
@@ -476416,7 +475951,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 9.9 x 11.2 m, eaves 4.1 m, gable roof to 6.6 m with its ridge along the street. Read off the photograph(s) and estimated: a low cream house with a patched brownish roof, two dark chimneys and a flat-topped front room on the street. Seen: the front and the left side. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: 1945 to 1970 or older: a low house in the old form, rendered or clad later. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 9.9 x 11.2 m, eaves 4.1 m, gable roof to 6.6 m with its ridge along the street. Read off the photograph(s) and estimated: a low cream house with a patched brownish roof, two dark chimneys and a flat-topped front room on the street. Seen: the front and the left side. The right side wall was looked at too; what trees and fences hide there, the other side and the rear are estimates. Age, estimated from the looks only: 1945 to 1970 or older: a low house in the old form, rendered or clad later. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -476737,109 +476272,13 @@
     },
     {
      "rect_m": [
-      -0.06,
-      0.02,
-      3.905,
-      5.075
-     ],
-     "from_m": 1.11,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      3.99,
-      4.99
-     ],
-     "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      4.463,
-      4.518
-     ],
-     "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      9.225,
-      10.395
-     ],
-     "from_m": 1.11,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      9.31,
-      10.31
-     ],
-     "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      9.783,
-      9.838
-     ],
-     "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      6.74,
-      7.56
-     ],
-     "from_m": 1.67,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      6.825,
-      7.475
-     ],
-     "from_m": 1.76,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
       10.18,
       10.26,
-      8.655,
-      9.825
+      9.94,
+      11.01
      ],
      "from_m": 1.11,
-     "to_m": 2.69,
+     "to_m": 2.49,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -476847,11 +476286,11 @@
      "rect_m": [
       10.24,
       10.285,
-      8.74,
-      9.74
+      10.025,
+      10.925
      ],
      "from_m": 1.2,
-     "to_m": 2.6,
+     "to_m": 2.4,
      "color": "#b5b4af",
      "top": "#b5b4af"
     },
@@ -476859,107 +476298,11 @@
      "rect_m": [
       10.265,
       10.31,
-      9.213,
-      9.268
+      10.447,
+      10.502
      ],
      "from_m": 1.2,
-     "to_m": 2.6,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      10.18,
-      10.26,
-      4.65,
-      5.47
-     ],
-     "from_m": 1.67,
-     "to_m": 2.69,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      10.24,
-      10.285,
-      4.735,
-      5.385
-     ],
-     "from_m": 1.76,
-     "to_m": 2.6,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      10.18,
-      10.26,
-      6.415,
-      7.585
-     ],
-     "from_m": 3.91,
-     "to_m": 5.29,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      10.24,
-      10.285,
-      6.5,
-      7.5
-     ],
-     "from_m": 4.0,
-     "to_m": 5.2,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      10.265,
-      10.31,
-      6.973,
-      7.027
-     ],
-     "from_m": 4.0,
-     "to_m": 5.2,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.06,
-      0.02,
-      6.59,
-      7.71
-     ],
-     "from_m": 3.95,
-     "to_m": 5.38,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      -0.085,
-      -0.04,
-      6.675,
-      7.625
-     ],
-     "from_m": 4.04,
-     "to_m": 5.29,
-     "color": "#b5b4af",
-     "top": "#b5b4af"
-    },
-    {
-     "rect_m": [
-      -0.11,
-      -0.065,
-      7.123,
-      7.178
-     ],
-     "from_m": 4.04,
-     "to_m": 5.29,
+     "to_m": 2.4,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -477009,7 +476352,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 10.2 x 9.5 m, eaves 3.2 m, gable roof to 7.4 m with its ridge along the street. Read off the photograph(s) and estimated: a low timber house almost hidden by its thuja hedge: a large grey corrugated roof and a glazed porch with a small gable of its own. Seen: the roof, the porch and the right gable. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 10.2 x 9.5 m, eaves 3.2 m, gable roof to 7.4 m with its ridge along the street. Read off the photograph(s) and estimated: a low timber house almost hidden by its thuja hedge: a large grey corrugated roof and a glazed porch with a small gable of its own. Seen: the roof, the porch and the right gable. Both side walls were looked at too; what trees and fences hide there and the whole rear are estimates. Age, estimated from the looks only: pre-1940 looks plausible: a low house in the old form on the old line. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",

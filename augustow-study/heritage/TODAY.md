@@ -362,10 +362,12 @@ Street View of September 2024 and October 2023, visitors' pictures of 2019 and 2
 
 ## Ul. Nowomiejska (batch 11)
 
-Street View of August and September 2024; of July 2012 for 55, 57, 59, 70, 74, 76 and 80; of October 2023 for 98B from ul. Złota. Heights from the national surface model. The street lies west of the aerial photograph of 30 October 1944, so nothing is dated by it.
+Street View of August and September 2024; of July 2012 for 57, 59, 63, 70, 74, the right side of 80, the left of 84 and the right of 88, and for a part of 76; of October 2023 for 98B from ul. Złota. Heights from the national surface model. The street lies west of the aerial photograph of 30 October 1944, so nothing is dated by it.
 
 - Left out on purpose: the company boards and banners of 1, 3A to 3C, 11, 23, 107 and 117, the pictogram strip on the gable of 107 and the old school name on the end wall of 41 (the school may have changed it). House numbers painted on the walls of 81, 93 and 95 are kept.
-- Estimates: every rear wall and every side the street does not show (windows after those of the front, one stack of small ones to a side, an attic window in a gable). Also fronts that trees hide in part: 34, 48, 52, 54, 58A, 61, 87, 88, 98B, 110, 112, 117A, 119 and the left half of 15.
+- Side walls: looked at one by one in Street View wherever the street shows them well; sides seen only at a narrow angle keep their estimates. For 71 houses the windows of one or both sides follow the pictures, and many sides turned out blank or with a single small window; the table SEEN in tools/today.py holds them (positions read by eye, about half a metre).
+- 80 was refaced between July 2012 and August 2024 and is drawn as it is now, white with grey bands. 81 has a steep roof to the street and a flat one to the yard. 82 has its own entrance with steps on the side along ul. Cicha.
+- Estimates: every rear wall, and every side or part of a side that stays hidden by trees, fences or neighbours (windows after those of the front, one stack of small ones to a side, an attic window in a gable). Also fronts that trees hide in part: 34, 48, 52, 54, 58A, 61, 87, 88, 98B, 110, 112, 117A, 119 and the left half of 15.
 - 41, the school, stands behind a row of spruces: the number of window bays, the entrance and the whole yard side are estimates.
 - 29 and 37: trees disturb the surface model, their heights are read off the pictures.
 - The porches of 13, 25, 33, 66, 89, 100 and 126 stand partly outside the mapped outlines. 107 is drawn straight where its outline is slanted.
@@ -373,3 +375,16 @@ Street View of August and September 2024; of July 2012 for 55, 57, 59, 70, 74, 7
 - 117B is a working label for the unnumbered half of the double house 117; the hipped roof of both halves belongs to 117.
 - Not modelled: 68 is blurred in Street View; 72, 75, 78, 98C, 98D, 108A and 109 stand behind other houses and were not seen; 53 and 114 are on the map only, with gardens in the pictures and no building in the survey.
 - Houses that look pre-1940, by a low timber body, cut-off gables or a porch on the old building line: 8, 13, 16, 19, 24A, 25, 26, 32, 33, 47, 50, 62 and 62A, 66, 74, 85, 90, 91, 98, 99 and 126. Less certain, because plaster, siding or creeper covers them: 29, 52, 54, 64, 102, 112, 120 and 128. No source confirms any of them.
+
+## Ul. Złota (batch 12)
+
+Street View of October 2023, August 2024 and August 2025; of July 2012 for the left side of 2 and the left side of 14. Heights from the national surface model. The street lies west of the aerial photograph of 30 October 1944, so nothing is dated by it. The windows are placed by eye, to about half a metre.
+
+- Left out on purpose: the company board of 9.
+- Side walls were looked at for all 14 houses. Seen and drawn: both sides of 2, 3, 7, 8 and 9, the left of 14 and 17, the right of 4, 5, 6 and 11. The right sides of 5, 6, 9 and 11 are blank. Trees hide the other sides, which are estimates, as are all rear walls.
+- 2 is an unfinished shell of bare blocks with a concrete frame; it looked the same in 2012 and 2023.
+- 14 is drawn with the light plaster of 2024. Its left side is known from 2012 only, when boards covered the upper floor; the wall colour there is taken from the front.
+- Estimates on fronts behind trees: the left window column of 11, the right end of 17, the ground floor of 8 and the garden door of 3.
+- By eye, outside the mapped outlines: the carport of 6 and the low annexe of 9.
+- Not modelled: 21 (way 1126997540) is partly blurred in Street View and keeps the generic recipe.
+- Looks older than its neighbours: the pair 14 and 14A, by its steep old gables and the board cladding of 2012. No source confirms it.

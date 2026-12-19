@@ -50,7 +50,9 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                   "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
      "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
      "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?, "pattern"?: as `walls`,
-                 "shape"?: "box" | "column" | "sphere" | "gable" | "bush" | "cone"}],  # box by default, top colour applies to
+                 "shape"?: "box" | "column" | "sphere" | "gable" | "bush" | "cone" | "prism",
+                 "plan_m"?: [[t, d], ...]}],  # a prism stands on its own convex plan inside rect_m, e.g. an oblique bay;
+                                                           # box by default, top colour applies to
                                                            # boxes, gables and bushes; a block of the wall colour takes `walls`,
                                                            # `pattern` sets its own
      "chimneys": [{"t_m", "d_m", "top_m", "size_m"?: [0.9, 0.6]}]}
@@ -1078,6 +1080,13 @@ def _extras(st):
             raise ValueError(f"{st.where}: unknown block pattern {pattern!r}")
         if shape == "box":
             ring = [st.xz(t0, d0), st.xz(t1, d0), st.xz(t1, d1), st.xz(t0, d1)]
+            st.surfaces.prism(ring, low, high, color, block.get("top", st.roof), pattern=pattern)
+        elif shape == "prism":
+            plan = [(float(t), float(d)) for t, d in block.get("plan_m") or []]
+            turn = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(plan, plan[1:] + plan[:1]))
+            if len(plan) < 3 or abs(turn) < 1e-6:
+                raise ValueError(f"{st.where}: a prism needs a plan_m of at least three points with an area")
+            ring = [st.xz(t, d) for t, d in (plan if turn > 0 else plan[::-1])]
             st.surfaces.prism(ring, low, high, color, block.get("top", st.roof), pattern=pattern)
         elif shape == "gable":
             _little_gable(st, (t0, t1, d0, d1), low, high, color, block.get("top", st.roof), pattern)

@@ -15,6 +15,7 @@ const colors = {
   stone: surface.setts,
   pavement: surface.paving,
   wire: '#454944',
+  verge: surface.kerb ?? surface.paving,  // the closed sides of raised streets and paths
   pole: '#6d7575',
   poleBlack: '#2b2c2e',  // signal supports in RAL 9004 (signal_supports.py colour)
   stopSign: '#526b7a',
@@ -358,6 +359,15 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
             const low = ([x, y, z]) => [x, Math.min(y, elevation(x, z) + base - 0.10), z];
             if (Math.max(topA[1] - low(topA)[1], topB[1] - low(topB)[1]) > 0.22)
               face('kerb', f, [topA, low(topA), topB, topB, low(topA), low(topB)]);
+          }
+        // Streets and paths are drawn well above the terrain. Seen from eye level an open strip looks like a sheet
+        // hanging in the air, so its outer edges are closed down to the ground; far (HLOD) tiles do without.
+        if (!dropBelow && !thinKinds.has(kind) && height >= base - 0.1 && height < base + 0.2)
+          for (const side of [0, 1]) {
+            const topA = a[side], topB = b[side];
+            const foot = ([x, y, z]) => [x, Math.min(y, elevation(x, z) - 0.05), z];
+            face('verge', f, side ? [topA, foot(topA), topB, topB, foot(topA), foot(topB)]
+              : [topA, topB, foot(topA), topB, foot(topB), foot(topA)]);
           }
         if (kind === 'kerb')
           for (const side of [0, 1]) {

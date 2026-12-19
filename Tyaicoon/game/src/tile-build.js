@@ -197,7 +197,7 @@ export function createSharedResources(manifest = {}, options = {}) {
 
 const STREET_KINDS = ['pavement', 'marking', 'kerb', 'asphalt', 'transit', 'wire', 'gravel', 'stone', 'cycle',
   'concrete', 'earth', 'sand', 'lawn', 'plazaWalk', 'cyclePavers', 'lightSetts', 'platform', 'pole', 'poleBlack', 'stopSign',
-  'shelterRoof', 'signBack', 'signalCase', 'signalLens', 'roadSetts', 'roadPavers', 'cobbles'];
+  'shelterRoof', 'signBack', 'signalCase', 'signalLens', 'roadSetts', 'roadPavers', 'cobbles', 'verge'];
 export const CANONICAL_MATERIALS = [
   'landmark', ...STREET_KINDS.map(kind => `street|main|${kind}`),
   'veg:resources', ...['lime', 'broadleaf', 'birch', 'columnar', 'conifer', 'dead'].map(form => `veg:recipe:${form}`),
