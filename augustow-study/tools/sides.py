@@ -199,7 +199,11 @@ SIDES = {
     "245946820": dict(left=dict(openings=[*row(4.7, 1.45, 1.15, 2.3, 4.95), *row(1.6, 1.4, 1.1, 4.95)])),
     "245948032": dict(left=dict(openings=[*row(2.6, 1.4, 1.3, 7.4, frame="#895e48"), *row(.85, .45, .7, 4.0, frame="#895e48")])),
     # ---- Nadrzeczna
-    "244854904": dict(right=dict(openings=row(3.8, 1.4, .85, 4.5, color="#6b3a35", frame="#54302c"))),
+    "244854904": dict(left=dict(openings=[*row(3.8, 1.4, .85, 3.8, frame="#54302c"), *row(1.1, 1.0, 1.6, 3.8, color="#5d8a3f", frame="#54302c")]), right=dict(openings=row(3.8, 1.4, .85, 4.5, color="#6b3a35", frame="#54302c"))),
+    "244854891": dict(left=dict(openings=row(4.0, .8, .6, 11.2))),
+    "244854870": dict(left=dict(openings=[*row(4.6, 1.25, 1.4, 4.3, frame="#543930"), *row(4.6, .55, .45, 7.1, frame="#543930"), *row(1.25, 2.1, .9, 6.2, color="#543930"), *row(1.9, 1.4, .5, 2.3, frame="#543930")],
+                                blocks=[left(3.9, 6.1, -.1, 3.6, "#cfccc4", out=1.3), dict(rect_m=[-1.34, -1.3, 4.2, 5.8], from_m=1.9, to_m=3.35, color="#543930", top="#543930"), dict(rect_m=[-1.37, -1.34, 4.3, 4.96], from_m=2.0, to_m=3.25, color="#4a555b", top="#4a555b"), dict(rect_m=[-1.37, -1.34, 5.04, 5.7], from_m=2.0, to_m=3.25, color="#4a555b", top="#4a555b")])),   # a small bay beside the porch
+    "244854869": dict(left=dict(openings=[*row(3.9, 1.9, .9, 3.3, frame="#684437"), *row(.4, 2.3, 2.7, 2.8, frame="#684437")], blocks=ledge(0, 4.2, 2.6, 3.85, out=.5))),
     "244854922": dict(left=dict(roof="gable", openings=[*row(4.1, 1.15, .95, 3.8, 5.7), *row(1.5, 1.2, .95, 3.0)])),
     "1085184686": dict(left=dict(openings=[*row(4.3, 1.3, 1.9, 7.3, frame="#2f3033"), *row(1.2, 1.4, 1.9, 7.3, frame="#2f3033")])),
     "244854902": dict(left=dict(openings=[])),
@@ -210,7 +214,6 @@ SIDES = {
     # ---- Portowa, Wierzbna
     "247401204": dict(right=dict(openings=[*row(6.2, .7, 1.2, 5.6, frame="#6a423b"), *row(3.9, 1.3, .9, 5.6, frame="#6a423b"), *row(3.9, 1.3, 1.8, 8.6, frame="#6a423b"), *row(3.9, 1.3, 2.4, 2.4, frame="#6a423b"), *row(1.3, 1.3, 1.8, 2.4, frame="#6a423b")])),
     "247401270": dict(right=dict(openings=row(6.1, .45, .75, 2.5, 5.3, frame="#6a423b"))),
-    "247012521": dict(right=dict(clear=True, stacks=pane("right", 7.0, 1.05, .6, 4.2) + pane("right", 4.15, 1.4, 1.25, 2.0) + pane("right", 4.15, 1.4, .65, 4.25) + pane("right", 1.1, 1.5, 1.3, 2.0) + pane("right", 1.1, 1.5, .6, 4.25))),
     # ---- Kilinskiego
     "245884134": dict(left=dict(stacks=pane("left", 1.4, 1.5, 1.0, 2.4, 5.9)), right=dict(stacks=pane("right", 1.4, 1.45, .9, 4.7) + pane("right", 4.4, .7, .7, 4.0))),
     "245936021": dict(right=dict(stacks=pane("right", 4.8, 1.1, .9, 5.0))),

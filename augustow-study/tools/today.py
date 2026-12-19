@@ -16814,6 +16814,8 @@ def _wilcza(h):
                     _arched(o, side, line, u0 + m0, u0 + m1, y0, y1, "#6a4634", rise=0.9, bars=n[0])
                 elif kind == "door":
                     leaf(o, side, line, u0 + (m0 + m1) / 2, m1 - m0, y0, y1, "#4a322c", "#4a322c")
+                elif kind == "bar":
+                    o.box(side, line, u0 + m0, u0 + m1, 0, 0.14, y0, y1, white)
                 else:
                     pane(o, side, line + (0.07 if side == "right" else 0), u0 + m0, u0 + m1, y0, y1, kind, panes=n[0] if n else 2, out=0.02 if side == "right" else 0.08)
             a, b = u0 + deck[0], u0 + deck[1]
@@ -16835,7 +16837,7 @@ def _wilcza(h):
         "the right one of three coloured houses in a row: green walls, a green roof whose eave stops at a wide gabled dormer flush with the front, a tripartite balcony window behind an iron rail, the balcony on two dark posts over a brown entrance.", row22, "1995 to 2011 by its shape; standing in 2012.",
         "gable", plinth=0.4, flat=[(1.5, 7.5, 11.0, 15.2, 4.6)], chim=[], lows=[1.1], side="rb", verge_m=[0.0, 0.4],
         more=front22("front", 0.2, 0, (2.1, 7.1), (2.3, 6.95, 3.55), "#4a4a48", "#a9cf9a", "#3f6a52",
-                     [(2.9, 4.15, 4.55, 6.0, white, 1), (4.15, 5.05, 3.6, 6.0, white, 1), (5.05, 6.25, 4.55, 6.0, white, 1), (4.1, 4.16, 3.6, 6.0, white, 1), (5.04, 5.1, 3.6, 6.0, white, 1), (0.9, 2.2, 1.05, 2.5, white), (4.15, 5.1, 0.3, 2.35, "door")],
+                     [(2.9, 4.15, 4.55, 6.0, white, 1), (4.15, 5.05, 3.6, 6.0, white, 1), (5.05, 6.25, 4.55, 6.0, white, 1), (4.08, 4.18, 3.6, 6.0, "bar"), (5.02, 5.12, 3.6, 6.0, "bar"), (0.9, 2.2, 1.05, 2.5, white), (4.15, 5.1, 0.3, 2.35, "door")],
                      (2.7, 6.55), [(3.35, 5.85, 0.1, 2.65, "#7a4a3c")], (0.25, 8.85)))
     dom("22D", "Pomarańczowy segment pod czerwonym dachem", "#dba273", "#9a2f3a", "#a5948a", (1.6, 12.6, 0, 10.1, 4.9, 9.1),
         "the middle one of three coloured houses in a row: orange walls, a dark red tiled roof whose eave stops at a wide gabled dormer flush with the front, two French windows on a balcony with an iron rail over dark posts, flower boxes by the entrance.", row22, "1995 to 2011 by its shape; standing in 2012.",
