@@ -560,7 +560,7 @@ def main():
     (HERE / "city/terrain-dawny.json").write_text(json.dumps(ground))
     yards = [Polygon([plan1944.metres(*p) for p in ring]) for ring in (
         *(g["ring"] for g in ghosts), *([nodes[n.get("ref")] for n in w.findall("nd")] for w, _, _ in ways if w.get("id") in inside))]
-    (HERE / "city/cover-dawny.json").write_text(json.dumps(plan1944.cover(json.loads((HERE / area["surveyed_cover_file"]).read_text()), bbox, yards)))
+    (HERE / "city/cover-dawny.json").write_text(json.dumps(plan1944.cover(json.loads((HERE / area["surveyed_cover_file"]).read_text()), bbox, yards, plan1944.sides(root))))
     # Today's trees that stand in or right beside a lost building go.
     plans = [Polygon(metres(g["ring"])).buffer(13) for g in ghosts]
     church = next(w for w in root.iter("way") if w.get("id") == garrison.WAY)      # stood on an open square on both photographs
@@ -568,7 +568,9 @@ def main():
     plans += [Polygon(metres([nadnetta.lonlat(*p) for p in c])) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR)]
     plans.append(Polygon(metres([plywalnia.lonlat(*p) for p in plywalnia.SAND])))
     plans.append(Polygon(metres([kasyno.lonlat(*p) for p in kasyno.YARD])))
-    near = lambda lon, lat: any(p.covers(Point(*metres([(lon, lat)])[0])) for p in plans)  # noqa: E731
+    plans += [Polygon(metres([plan1944.lonlat(*p) for p in part.exterior.coords])) for part in plan1944.pieces(plan1944.treeless(), "Polygon")]
+    bare = STRtree(plans)
+    near = lambda lon, lat: len(bare.query(Point(*metres([(lon, lat)])[0]), predicate="intersects")) > 0  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())
     trees["trees"] = [t for t in trees["trees"] if bbox[0] < t[0] < bbox[2] and bbox[1] < t[1] < bbox[3] and not near(*t[:2])] + rozebrane.POPLARS
     (HERE / "city/trees-dawny.json").write_text(json.dumps(trees))

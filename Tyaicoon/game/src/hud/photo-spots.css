@@ -20,4 +20,10 @@
 .game-view .hud .photo-card button[data-kind="more"] { background: #ffffff22; color: #f4efe2; }
 .game-view .hud .photo-card :is(a, button):focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
 .game-view .hud:has(.photo-card:not([hidden])) .entry-hint { display: none; }
+.photo-frame img { display: block; width: 100%; height: 100%; object-fit: fill; animation: photo-print .9s ease-out; }
+.photo-frame img[hidden] { display: none; }
+@keyframes photo-print { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .photo-frame img { animation: none; } }
+.game-view .hud .photo-fade { display: flex; align-items: center; gap: 10px; font-size: 14px; white-space: nowrap; }
+.game-view .hud .photo-fade input { width: clamp(110px, 20vw, 200px); min-height: 38px; margin: 0; accent-color: #f4efe2; cursor: pointer; }
 @media (min-width: 900px) { .game-view .hud .photo-card:not([hidden]) { flex-wrap: nowrap; } }

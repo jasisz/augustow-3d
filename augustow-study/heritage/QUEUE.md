@@ -304,3 +304,5 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [x] Dziewięć zdjęć lotniczych z października 1944 dopasowanych do planu; wynik dla każdego budynku w `heritage/dates-aerial.json`, zniknione domy w `tools/z_lotu.py`
 - [x] Ulice, brzegi Netty, port i wyspy z 1944 (`tools/plan1944.py`, `heritage/plan-1944.json`); poza zasięgiem zdjęć zostaje plan dzisiejszy
 - [ ] Brzeg Necka, pola i sady z 1944; drzewa na dzisiejszych osiedlach, których wtedy nie było
+
+**PRL odłożone (2026-12-19):** robimy tylko „Dziś” i „Dawniej”. Motel, stodoła nad Neckiem i rynek z czasów PRL czekają. Spartak jest przedwojenny: robimy do „Dawniej”.

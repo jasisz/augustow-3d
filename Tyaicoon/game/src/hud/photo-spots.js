@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The places from which known photographs were taken (experience.photos: [{title, credit, url, aspect, camera:
-// [lon, lat, height_m, heading_deg, tilt_deg, fov_deg, roll_deg]}]). A marker stands at each place; choosing it puts the
-// camera there with the photographer's own lens (camera-rig.js hold). The photographs themselves are never shown: the
-// card names them and links to their page. The view travels with a switch to another version of the city.
+// [lon, lat, height_m, heading_deg, tilt_deg, fov_deg, roll_deg], image}]). A marker stands at each place; choosing it puts the
+// camera there with the photographer's own lens (camera-rig.js hold). The card names the photograph and links to its page.
+// An entry with `image`, a file name in the site's photos/ folder, also lays the picture over the view, and a slider fades
+// between the two: give it only to pictures that may be published. The view travels with a switch to another version of the city.
 import {tr} from '../locale.js';
 import {decodePhoto} from './share.js';
 import './photo-spots.css';
@@ -49,6 +50,10 @@ export function installPhotoSpots(hud, {photos, controls, model, canvas, standin
   card.setAttribute('role', 'status');
   outline.hidden = card.hidden = true;
   hud.append(outline, card);
+  const print = document.createElement('img');
+  print.hidden = true;
+  print.addEventListener('error', () => { print.hidden = true; });
+  outline.append(print);
   let shown = null, turn = 0;
 
   const screenAspect = () => canvas.clientWidth / Math.max(1, canvas.clientHeight);
@@ -81,6 +86,21 @@ export function installPhotoSpots(hud, {photos, controls, model, canvas, standin
       return b;
     };
     card.replaceChildren(text);
+    print.hidden = !(photo.image && photo.aspect);
+    if (!print.hidden) {
+      Object.assign(print, {src: `${import.meta.env?.BASE_URL ?? '/'}photos/${photo.image}`, alt: photo.title});
+      const fade = document.createElement('label'), slider = document.createElement('input');
+      fade.className = 'photo-fade';
+      Object.assign(slider, {type: 'range', min: 0, max: 100, value: 100, ariaLabel: tr('Fade between the city and the photograph')});
+      const show = () => { print.style.opacity = slider.value / 100; };
+      slider.addEventListener('input', () => {
+        if (outline.hidden) stand(photo);                         // somebody looked around: back to the photographer's view
+        show();
+      });
+      show();
+      fade.append(tr('City'), slider, tr('Photograph'));
+      card.append(fade);
+    }
     if (place.length > 1) card.append(button(tr('Another picture from here'), 'more', () => open(place[(place.indexOf(photo) + 1) % place.length], false)));
     card.append(button(tr('Back to the map'), 'back', () => controls.release()));
   }
@@ -93,11 +113,21 @@ export function installPhotoSpots(hud, {photos, controls, model, canvas, standin
     if (shown && near(shown)) return shown;                     // looking around keeps the card
     return places.flat().filter(near).sort((a, b) => turned(a) - turned(b) || Math.abs(a.camera.fov - now.fov) - Math.abs(b.camera.fov - now.fov))[0] ?? null;
   }
-  const same = (photo, now) => Math.abs(photo.camera.tilt - now.tilt) < .004 && Math.abs(Math.sin(photo.camera.heading - now.heading)) < .004 &&
-    Math.abs(now.fov / fittingFov(photo.camera.fov, photo.aspect, screenAspect()) - 1) < .02;
+  const towards = (photo, now) => Math.abs(photo.camera.tilt - now.tilt) < .004 && Math.abs(Math.sin(photo.camera.heading - now.heading)) < .004;
+  const same = (photo, now) => towards(photo, now) && Math.abs(now.fov / fittingFov(photo.camera.fov, photo.aspect, screenAspect()) - 1) < .02;
 
+  let screen = 0;
   return function frame() {
-    const photo = present(), now = photo && standing();
+    const photo = present();
+    let now = photo && standing();
+    // A link carries the photographer's lens, and a phone may be turned: fit the whole print again, unless somebody zoomed.
+    const fresh = photo && (photo !== shown || screen !== screenAspect()), before = screen || screenAspect();
+    screen = screenAspect();
+    if (fresh && photo.aspect && towards(photo, now) && !same(photo, now) &&
+        [photo.camera.fov, fittingFov(photo.camera.fov, photo.aspect, before)].some(fov => Math.abs(now.fov / fov - 1) < .02)) {
+      stand(photo);
+      now = standing();
+    }
     if (photo !== shown) {
       shown = photo;
       card.hidden = !photo;

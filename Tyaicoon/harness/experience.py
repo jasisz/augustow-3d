@@ -352,7 +352,7 @@ def derive(scene, overrides=None, districts=None):
     if overrides.get("views"):          # versions of this city as sibling scenes: [{"label", "scene": folder, "bbox"?}]
         block["views"] = overrides["views"]
         origin["views"] = "configured"
-    if overrides.get("photos"):         # where known photographs were taken (game/src/hud/photo-spots.js): [{"title", "credit"?, "url"?, "aspect"?, "camera": [lon, lat, height_m, heading_deg, tilt_deg, fov_deg, roll_deg?]}]
+    if overrides.get("photos"):         # where known photographs were taken (game/src/hud/photo-spots.js): [{"title", "credit"?, "url"?, "aspect"?, "camera": [lon, lat, height_m, heading_deg, tilt_deg, fov_deg, roll_deg?], "image"?}]
         block["photos"] = overrides["photos"]
         origin["photos"] = "configured"
     if overrides.get("seasons"):        # a switch between spring, summer, autumn and winter (game/src/season.js)
@@ -404,6 +404,8 @@ def validate(block, scene):
             raise ValueError("experience.photos entries need a title and a camera of six or seven numbers")
         if not str(photo.get("url", "https://")).startswith("https://"):
             raise ValueError("experience.photos: a link must begin with https://")
+        if "image" in photo and not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.(jpg|webp)", str(photo["image"])):
+            raise ValueError("experience.photos: an image is the name of a .jpg or .webp file in the site's photos folder")
     zoom = block.get("zoom") or {}
     low = zoom.get("min_distance_m", 6)
     high = zoom.get("max_distance_m", math.inf)

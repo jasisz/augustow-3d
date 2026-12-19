@@ -129591,6 +129591,7 @@
   "photos": [
    {
     "title": "Widok ogólny znad Netty, około 1935",
+    "image": "widok-znad-netty-1935.jpg",
     "credit": "Pocztówka, autor nieznany",
     "aspect": 1.561,
     "camera": [
@@ -129619,6 +129620,7 @@
    },
    {
     "title": "Rynek z wieży kościoła, przed 1915",
+    "image": "rynek-z-wiezy-przed-1915.jpg",
     "credit": "Pocztówka, autor nieznany",
     "aspect": 1.56,
     "camera": [
@@ -129678,6 +129680,7 @@
    },
    {
     "title": "Ulica Długa w stronę kościoła, około 1914",
+    "image": "dluga-w-strone-kosciola-1914.jpg",
     "credit": "Pocztówka, autor nieznany",
     "aspect": 1.509,
     "camera": [
@@ -129692,6 +129695,7 @@
    },
    {
     "title": "Ulica Długa sprzed kościoła, lata 1919–1939",
+    "image": "dluga-sprzed-kosciola.jpg",
     "credit": "Pocztówka, autor nieznany",
     "aspect": 1.547,
     "camera": [
@@ -129706,6 +129710,7 @@
    },
    {
     "title": "Pływalnia na Necku, po 1929",
+    "image": "plywalnia-na-necku.jpg",
     "credit": "Judel Rotsztejn, zbiory Mieczysława Orłowicza, Biblioteka Narodowa (Polona)",
     "aspect": 1.394,
     "camera": [

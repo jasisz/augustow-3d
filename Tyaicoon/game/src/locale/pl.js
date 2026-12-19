@@ -53,6 +53,8 @@ export default {
   'Stand where the photographer stood': 'Stań tam, gdzie stał fotograf',
   'See the photograph': 'Zobacz zdjęcie w archiwum',
   'Another picture from here': 'Drugie ujęcie stąd',
+  'Fade between the city and the photograph': 'Przejście między miastem a zdjęciem',
+  'Photograph': 'Zdjęcie',
   'Back to the map': 'Wróć na mapę',
   'Date and season': 'Data i pora roku',
   'Spring': 'Wiosna',

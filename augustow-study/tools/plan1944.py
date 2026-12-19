@@ -23,7 +23,7 @@ ROADS = ("trunk", "primary", "secondary", "tertiary", "residential", "unclassifi
 # Where the shore is taken from 1944: the Netta from the lake's mouth to the lock and to the start of Kanal Bystry. The cuts run across the channels.
 REACH = Polygon([(-225, -145), (860, -145), (940, -40), (1040, 60), (1040, 230), (860, 330), (400, 1060), (-225, 1060)])
 RIVER, BASINS = ("217432127", "r3314863", "198268628"), {"247409691", "299798346", "229425997"}
-TOWN = Polygon([(-420, 60), (-130, -190), (60, -110), (230, 150), (330, 330), (150, 480), (-80, 420)])        # closely built: hardly a garden between the houses
+TOWN = Polygon([(-420, 60), (-130, -190), (60, -110), (270, -150), (330, -60), (230, 150), (330, 330), (150, 480), (-80, 420)])        # closely built: hardly a garden between the houses
 CELL = 125
 number = count(9_800_000_000)
 frange = lambda a, b: [a + CELL * k for k in range(int((b - a) // CELL) + 1)]  # noqa: E731
@@ -190,7 +190,18 @@ def ground(terrain, dug, filled):
     print("water level", round(level, 2), "ground bent to the old shore at", changed, "points")
 
 
-def cover(document, bbox, houses):
+def treeless():
+    """Fields, meadows and sand of 1944, in metres: today's trees there came later."""
+    return unary_union([Polygon(outer, holes).buffer(0) for outer, *holes in PLAN["open"]])
+
+
+def sides(root):
+    """The strips along the streets of the old centre, where today's lawns lie and only trodden earth did."""
+    roads = [LineString(line) for way, line in lines(root).values() if tags(way).get("highway") in ROADS[:7] and len(line) > 1]
+    return unary_union([r.intersection(TOWN).buffer(13) for r in roads if r.intersects(TOWN)])
+
+
+def cover(document, bbox, houses, strip):
     """Today's lawns, the woods and sands of 1944, trodden yards round the houses and gardens everywhere else."""
     west, south = document["origin"]
     step = document["step"]
@@ -201,6 +212,13 @@ def cover(document, bbox, houses):
             out += [x - x0, y - y0]
             x0, y0 = x, y
         return out
+    def on_strip(row):  # noqa: E306
+        points, x, y = [], 0, 0
+        for dx, dy in zip(row[1][::2], row[1][1::2]):
+            x, y = x + dx, y + dy
+            points.append(metres(west + x * step, south + y * step))
+        lawn = Polygon(points).buffer(0)
+        return lawn.intersects(TOWN) and lawn.intersection(strip).area > .5 * lawn.area
     flat = lambda rings: [ring([lonlat(*p) for p in r]) for r in rings]  # noqa: E731
     a, b, c, d = bbox
     (x0, y0), (x1, y1) = metres(a, b), metres(c, d)
@@ -215,9 +233,10 @@ def cover(document, bbox, houses):
     for kind, outer, *holes in PLAN["cover"]:
         lay(kind, Polygon(outer, holes).buffer(0))
     lay("earth", unary_union([h.buffer(24, quad_segs=2) for h in houses if TOWN.contains(h.centroid)]).buffer(-20, quad_segs=2).simplify(.6))
+    lay("earth", strip)
     lay("earth", unary_union([h.buffer(12, quad_segs=2) for h in houses]).buffer(-9, quad_segs=2).simplify(.6))     # yards between houses that stand close, a narrow strip round one that stands alone
     lay("meadow", box(x0, y0, x1, y1).buffer(1))
-    return dict(document, areas=[*document["areas"], *extra])
+    return dict(document, areas=[*(row for row in document["areas"] if not on_strip(row)), *extra])
 
 
 GONE = set(PLAN["streets_gone"])
