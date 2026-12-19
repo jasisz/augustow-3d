@@ -27,7 +27,7 @@ REPLACED = {"244830641", "244830639", "241440042"}
 OPEN = {"R10"}
 # No trees on the pictures: the cobbled market before the row with the striped house, and the wide street along the other row.
 CLEAR = [((-296, 78), (-318, 150), (-243, 243), (-222, 222), (-262, 78)), ((-60, 138), (-218, 244), (-235, 221), (-76, 114)),
-         ((-342, 124), (-312, 160), (-284, 165), (-284, 108), (-312, 98)), ((-74, 130), (-158, 26), (-172, 38), (-92, 142))]
+         ((-342, 124), (-312, 160), (-284, 165), (-284, 108), (-312, 98)), ((-74, 130), (-158, 26), (-172, 38), (-92, 142)), ((-176, 12), (-325, 116), (-310, 141), (-163, 39))]
 NAMES = dict(R03="Jasna kamienica z balkonem, Rynek 40", R04="Niski dom z podestem, Rynek 39", R05="Niski dom ze schodami, Rynek 38", R06="Niski jasny dom, Rynek 36", R07="Dom z wysokim szczytem, Rynek 34",
              R08="Mały biały domek, Rynek 33", R09="Budka przy rynku", F02="Ciemny dom ze szczytem, Rynek przy Wierzbnej", M="Młyn parowy", C01="Narożny dom ze ściętym rogiem, Rynek 24",
              C02="Niski sklep pod drzewem, Rynek 25", C04="Dom ze szczytem, Rynek 27", C05="Dom z balkonem pod szczytem, Rynek 27", C07="Druga kamienica w paski, w podwórzu",
@@ -373,7 +373,7 @@ def market21(m):
     m.update(params=p, evidence="Its right half is seen on the photograph of Market 22 of before the war: white, with three small windows and a balcony under a pediment. The left half and the colours are estimated. " + m["evidence"])
 
 
-BESIDE = {"244869341"}
+BESIDE = {"244869341", "244869345", "244870156"}
 
 
 def market1(ghost):
@@ -415,7 +415,192 @@ def market1(ghost):
         "photograph of a draper's shop that is most likely, not surely, the same house. It leans on the wall of no. 2, which still stands and gave the scale. Today a department store stands here.")
 
 
-BEFORE = {"241440037": market22, "241440043": market21, "241440046": striped26, "244830640": striped_corner, "244913031": lodge}
+SHOTS = "photographs of the south-east side of the market of about 1915 and from between the wars"
+
+
+SOUTH_WEST = "a postcard of 1914-1918 along the south-west side of the market, with the tower of the town hall at its end, and a photograph of about 1915 from the other end"
+
+
+def old_look(m, told, shots=SHOTS, **new):
+    p = dict(m["params"])
+    p.update({k: v for k, v in new.items() if k != "colors"}, colors=dict(p["colors"], **new.get("colors", {})))
+    m.update(params=p, evidence=f"Seen, not copied, on {shots}: {told} The colours are estimated. " + m["evidence"])
+
+
+def market2(m):
+    blocks = [b for b in m["params"]["blocks"] if b["from_m"] > 4]
+    P = Pen()
+    P.on((0, 0), (7, 0), 3.35, 4.45, .3, 3.0, "#4b423b", .06)
+    for t in (1.5, 6.2):
+        P.on((0, 0), (7, 0), t - 1.2, t - .75, .9, 3.1, "#5f4a3c", .08)
+        P.on((0, 0), (7, 0), t + .75, t + 1.2, .9, 3.1, "#5f4a3c", .08)
+    old_look(m, "white, three windows above, an iron balcony, shop windows behind shutters, a sheet roof with a small eyebrow light.",
+             colors=dict(wall="#efe9dc", side="#e2dccf", gable="#e2dccf", trim="#f8f4ea", plinth="#b7ad9b", roof="#8b847a", stone="#b7ad9b", frame="#efece2", door="#4b423b"),
+             blocks=[dict(b, color={"#4b8f8a": GLASS}.get(b["color"], b["color"])) for b in blocks] + P.blocks,
+             roof=dict(m["params"]["roof"], dormers=[dict(t_m=3.9, width_m=1.1, height_m=.6, up=.3, color="#8b847a")]), chimneys=[dict(t_m=5.4, d_m=7.2, top_m=12.0, size_m=[2.0, .9])])
+
+
+def market3(m):
+    roof = dict(m["params"]["roof"])
+    roof.pop("dormers", None)
+    p = m["params"]
+    front = dict(p["front"], doors=[dict(t_m=t, width_m=1.35, height_m=3.0, steps=0) for t in (1.9, 5.6, 8.8, 12.0, 15.7)])
+    storeys = [dict(p["storeys"][0], bays_t_m=[7.2, 10.4, 13.4], sill_m=1.0, height_m=2.3), p["storeys"][1]]
+    old_look(m, "pale brick from the ground up with dark brick patterns round seven windows, iron urns over both ends, five shop doors and no dormers.", ground_walls="brick", roof=roof, front=front, storeys=storeys,
+             colors=dict(wall="#c4a77a", ground="#c4a77a", roof="#4c443f", door="#463a33", surround="#85503f", plinth="#85796a"), blocks=[b for b in p["blocks"] if b["from_m"] > 4.3])
+
+
+def market4(m):
+    p = m["params"]
+    old_look(m, "two floors with four windows, and over them a room under a pediment with a balcony of its own.", eave_m=8.6,
+             storeys=[dict(sill_m=.9, height_m=2.4, width_m=1.2, bays_t_m=[3.4, 5.9]), dict(sill_m=4.9, height_m=2.0, width_m=1.0, lintel=True, bays_t_m=[.9, 2.7, 4.5, 6.3])],
+             front=dict(doors=[dict(t_m=1.4, width_m=1.2, height_m=2.7, steps=1), dict(t_m=4.7, width_m=1.0, height_m=2.7, steps=1)], balconies=[dict(t_m=3.6, width_m=3.4, level_m=4.6), dict(t_m=3.6, width_m=2.6, level_m=8.7, depth_m=.8)]),
+             colors=dict(wall="#d9cfb8", trim="#f3eee0", roof="#7a746b", frame="#efece2", plinth="#a49a88"),
+             roof=dict(overhang_m=.3, parts=[dict(rect_m=[0, 7.2, 0, 14.3], kind="gable", ridge_m=12.2)]), chimneys=[dict(t_m=6.2, d_m=7.4, top_m=13.2, size_m=[1.2, .8])],
+             blocks=[*p.get("blocks", []), *_room()])
+
+
+def _room():
+    P, white, sheet = Pen(), "#ece5d3", "#7a746b"
+    P.box(1.0, 6.2, -.04, 5.4, 8.5, 11.0, white)
+    P.solid("tent", [(.7, -.35), (6.5, -.35), (6.5, 6.6), (.7, 6.6)], 11.0, 12.2, sheet, sheet, ridge_m=[[3.6, -.35], [3.6, 6.6]])
+    P.blocks.append(dict(rect_m=[-.5, 8, -.5, 1], from_m=0, to_m=12.2, color=white, top=white, shape="panel", line_m=[[0, 0], [7.2, 0]], outline_m=[[.85, 11.0], [6.35, 11.0], [3.6, 12.1]], reach_m=[.1, .41]))
+    P.on((0, 0), (7.2, 0), .8, 6.4, 10.9, 11.05, "#f8f4ea", .3)
+    for t in (2.1, 3.6, 5.1):
+        P.window((0, 0), (7.2, 0), t, .95, 8.85 if t == 3.6 else 9.2, 10.65, 2, 2, "#efece2", GLASS, "#f8f4ea")
+    return P.blocks
+
+
+def market5(m):
+    p = m["params"]
+    old_look(m, "two floors, three windows under small pediments, a long balcony, shop doors below; the narrow house of today was built anew on the same plot.", eave_m=8.6, string_courses_m=[4.2],
+             storeys=[dict(sill_m=1.0, height_m=2.1, width_m=1.1, bays_t_m=[1.1, 4.7]), dict(sill_m=5.0, height_m=2.0, width_m=1.05, surround=True, pediment=True, bays_t_m=[1.0, 2.9, 4.8])],
+             front=dict(doors=[dict(t_m=2.9, width_m=1.3, height_m=2.8, steps=1)], balconies=[dict(t_m=2.9, width_m=3.6, level_m=4.6)]),
+             colors=dict(wall="#e3d6bb", trim="#f3ecdb", roof="#6f665d", frame="#efece2", door="#4b423b", plinth="#a49a88"), roof=dict(overhang_m=.3, parts=[dict(kind="gable", ridge="parallel", ridge_m=12.0)]),
+             chimneys=[dict(t_m=3.6, d_m=6.6, top_m=13.0, size_m=[1.8, .8])], blocks=[])
+
+
+def market8(m):
+    old_look(m, "the house with the chemist's shop, its brick not yet painted, corner stones and cornices pale, two small gables, steps up to the door in the left bay.", walls="brick",
+             colors=dict(wall="#b0745a", trim="#e0d5bf", plinth="#8c8172", roof="#5d554d", frame="#efece2", side="#e6dfd0", gable="#b3aa9a", door="#463a33"),
+             facades=dict(left=dict(bays_m=[], color="#e6dfd0")))
+
+
+def shop_doors(points, low, high):
+    """Doors of shops between folded shutters, on the front."""
+    P = Pen()
+    for t in points:
+        P.on((0, 0), (40, 0), t - .6, t + .6, low, high, "#463a33", .06)
+    return P.blocks + shutters(points, low + .05, high - low - .05, 1.2, "#4f4238")
+
+
+ROW = "a postcard of about 1910 along the south-east side of the market and a photograph of the same row from between the wars"
+PLASTER = dict(wall="#e8e1cf", side="#dcd4c1", gable="#cfc6b3", trim="#f6f1e4", surround="#f6f1e4", ground="#e8e1cf", roof="#665d55", frame="#efece2", door="#463a33", plinth="#b0a591", stone="#b0a591")
+
+
+def market9(m):
+    old_look(m, "pale plaster, six windows above, a long iron balcony, shop doors behind shutters.", ROW, colors=PLASTER, front=dict(doors=[], bays_t_m=[1.6, 4.2, 6.9, 9.5, 12.2, 14.8], balconies=[dict(t_m=5.6, width_m=7.0, level_m=4.75)]),
+             storeys=[dict(sill_m=1.0, height_m=2.0, width_m=1.05, bays_t_m=[4.2, 9.5, 14.8]), dict(sill_m=5.3, height_m=1.8, width_m=1.05)], blocks=shop_doors([1.6, 6.9, 12.2], .4, 3.1))
+
+
+def market9a(m):
+    old_look(m, "grey plaster, four windows above, shop doors and shutters.", ROW, colors=dict(PLASTER, wall="#cfc7b6", ground="#cfc7b6"), front=dict(doors=[]),
+             storeys=[dict(sill_m=1.0, height_m=1.9, width_m=1.05, bays_t_m=[5.2, 11.3]), dict(sill_m=5.4, height_m=1.75, width_m=1.05, surround=True, bays_t_m=[2.3, 5.2, 8.3, 11.3])], blocks=shop_doors([2.3, 8.3], .4, 3.1))
+
+
+def market10(m):
+    p = m["params"]
+    old_look(m, "white plaster, six windows above, an iron balcony, shop doors up a step and a gateway at the right.", ROW, colors=PLASTER, front=dict(doors=[], gate=p["front"]["gate"], balconies=[dict(t_m=6.6, width_m=3.6, level_m=4.9)]),
+             storeys=[dict(sill_m=1.1, height_m=1.9, width_m=1.05, bays_t_m=[3.4, 9.6]), p["storeys"][1]], blocks=shop_doors([1.2, 6.6], .4, 3.1))
+
+
+def market11(m):
+    p = m["params"]
+    old_look(m, "the end of the pale row at the corner, a balcony over the shop door.", ROW, colors=PLASTER, blocks=[b for b in p.get("blocks", []) if not (b["rect_m"][2] < -.4 and b["from_m"] < 2)],
+             storeys=[dict(sill_m=1.1, height_m=1.9, width_m=1.05, bays_t_m=[2.0, 4.4, 9.3, 11.7]), p["storeys"][1]], front=dict(doors=[dict(t_m=6.8, width_m=1.3, height_m=2.8, steps=2)], balconies=p["front"]["balconies"]))
+
+
+def market12(m):
+    old_look(m, "pale plaster, five windows above, shop doors at both ends and a dark roof.", SOUTH_WEST, chimneys=[dict(t_m=6.0, d_m=6.0, top_m=10.4, size_m=[.6, .6])],
+             storeys=[dict(sill_m=1.2, height_m=1.8, width_m=1.0, bays_t_m=[3.9, 6.1, 8.3]), dict(sill_m=4.6, height_m=1.6, width_m=.9, bays_t_m=[1.7, 3.9, 6.1, 8.3, 10.5])], front=dict(doors=[]), blocks=shop_doors([1.6, 10.8], .3, 2.9),
+             colors=dict(wall="#e9e2d0", trim="#f3eee0", roof="#57504a", frame="#efece2", plinth="#b7ad9b"))
+
+
+def market13(m):
+    old_look(m, "pale plaster, five windows above, a balcony in the middle, shop doors behind shutters.", SOUTH_WEST, string_courses_m=[4.4, 5.2],
+             storeys=[dict(sill_m=1.4, height_m=1.9, width_m=1.05, bays_t_m=[6.0, 8.2]), dict(sill_m=5.5, height_m=1.75, width_m=1.0, bays_t_m=[1.5, 3.7, 5.9, 8.1, 10.4])],
+             front=dict(doors=[], balconies=[dict(t_m=5.9, width_m=2.9, level_m=4.9)]), blocks=shop_doors([3.4, 10.5], .5, 3.3),
+             colors=dict(wall="#ebe4d2", side="#d9d1be", gable="#8d8375", trim="#f6f1e4", surround="#f6f1e4", roof="#4f4842", frame="#efece2", plinth="#b7ad9b"), facades={})
+
+
+def market14(m):
+    p = m["params"]
+    old_look(m, "pale plaster with the same toothed cornice, panels and gateway as today, and an iron balcony under the fourth and fifth window.", SOUTH_WEST,
+             front=dict(p["front"], balconies=[dict(t_m=9.5, width_m=3.8, level_m=4.6)]), blocks=[],
+             colors=dict(wall="#d9ceb7", trim="#efe8d6", plinth="#a79c89", roof="#6a5a50", frame="#efece2", door="#463a33", stone="#a79c89"))
+
+
+def market15(m):
+    """The hotel of 1915 in one pale colour."""
+    tint = {"#86cdb3": "#e6dec9", "#ddcdbd": "#ece5d3", "#8f8378": "#f6f1e4", "#b7a797": "#f6f1e4", "#855346": "#b0a591"}
+    def wash(x):  # noqa: E306
+        return {k: wash(v) for k, v in x.items()} if isinstance(x, dict) else [wash(v) for v in x] if isinstance(x, list) else tint.get(x, x) if isinstance(x, str) else x
+    p = wash(m["params"])
+    p["blocks"] = [b for b in p.get("blocks", []) if not (b["rect_m"][2] < -.4 and b["from_m"] < 2)]                   # today's terrace and its rails
+    m.update(params=p, evidence=f"Seen, not copied, on {SOUTH_WEST}: two pale houses under one sheet roof, then a hotel, each with its iron balcony. The openings are today's; the colours are estimated. " + m["evidence"])
+
+
+def market16(m):
+    old_look(m, "pale plaster, two balconies, windows as today.", SOUTH_WEST, colors=dict(wall="#e4dcc7", trim="#f3eee0", roof="#6f665d", frame="#efece2", plinth="#b0a591", door="#463a33"))
+
+
+def row6(ghost):
+    """What stood between no. 5 and the chemist's at no. 8: a white house of two floors and a low house with shops, then a timber gate."""
+    f, u = (-.788, .614), (-.614, -.788)                                                       # towards the square; along the front, left to right
+    start = (-105.05, 89.35)
+    def at(t, d):  # noqa: E306
+        return (O[0] + (start[0] + u[0] * t - f[0] * d) / KX, O[1] + (start[1] + u[1] * t - f[1] * d) / KY)
+    white, sheet = "#f0eadc", "#77706a"
+    P, w, d, e = Pen(), 11.8, 11.5, 8.6
+    a, b = (0, 0), (w, 0)
+    for t in (1.2, 3.1, 5.6, 8.0, 10.3):
+        P.window(a, b, t, 1.0, 4.75 if t == 8.0 else 5.1, 7.0, 2, 3, "#efece2", GLASS, "#f8f4ea")
+    for t, shop in ((1.3, True), (3.4, False), (5.4, True), (7.6, False), (10.4, True)):
+        if shop:
+            P.on(a, b, t - .55, t + .55, .55, 3.2, "#463a33", .06)
+            P.blocks += steps(t, .55, .8)
+        else:
+            P.window(a, b, t, 1.0, 1.2, 3.1, 2, 3, "#efece2", GLASS, "#f8f4ea")
+        P.blocks += shutters([t], 1.2 if not shop else .6, 1.9 if not shop else 2.6, 1.1)
+    P.on(a, b, 0, w, 4.2, 4.34, "#f8f4ea", .1)
+    P.on(a, b, 0, w, e - .25, e, "#f8f4ea", .24)
+    P.blocks += balcony(8.4, 2.6, 4.65)
+    P.solid("tent", [(0, -.4), (w + .3, -.4), (w + .3, d + .3), (0, d + .3)], e, 11.9, sheet, sheet, ridge_m=[[0, 5.6], [w - 4.5, 5.6]])
+    P.box(4.6, 6.4, 5.2, 6.0, 11.0, 12.9, "#8d5a48", "#5a4a42")
+    told = f"Seen, not copied, on {SHOTS}, between no. 5 and the house with the chemist's shop, both of which still stand and gave the place and the scale: "
+    one = ghost(285, "Biały dom z długim balkonem, Rynek 6 (nie istnieje)", at(w / 2, d / 2), f, w, d, dict(colors=colors(white, sheet, plinth="#b7ad9b"), bodies=[dict(rect_m=[0, w, 0, d], height_m=e, plinth_m=.55, color=white)],
+                roofs=[], stacks=[], blocks=P.blocks), told + "two floors, a long iron balcony, shop doors behind shutters, the roof sloping down to its lower neighbour.")
+    P, gap, w, d, e = Pen(), 11.9, 14.2, 10.5, 4.4
+    a, b = (0, 0), (w, 0)
+    for k, t in enumerate((1.2, 3.1, 5.0, 7.0, 8.9, 10.9, 12.8)):
+        if k in (0, 3, 6):
+            P.on(a, b, t - .55, t + .55, .45, 3.0, "#4b423b", .06)
+            P.blocks += steps(t, .4, .8)
+        else:
+            P.window(a, b, t, 1.0, 1.1, 2.95, 2, 3, "#efece2", GLASS, "#f8f4ea")
+        P.blocks += shutters([t], 1.1 if k not in (0, 3, 6) else .5, 1.85 if k not in (0, 3, 6) else 2.45, 1.05)
+    P.on(a, b, 0, w, e - .22, e, "#f8f4ea", .22)
+    P.solid("tent", [(0, -.4), (w + .3, -.4), (w + .3, d + .3), (0, d + .3)], e, 8.1, "#4f4842", "#4f4842", ridge_m=[[0, 5.1], [w - .2, 5.1]])
+    P.box(9.5, 10.6, 4.8, 5.5, 7.4, 9.2, "#8d5a48", "#5a4a42")
+    P.box(w + .1, w + 4.6, .3, .42, 0, 2.9, "#8b7866")                                          # the boarded gate to the yard
+    for x in (w + 1.6, w + 3.1):
+        P.box(x, x + .12, .2, .5, 0, 3.1, "#6e5d4e")
+    two = ghost(286, "Niski dom ze sklepami, Rynek 7 (nie istnieje)", at(gap + w / 2, d / 2), f, w, d, dict(colors=colors(white, "#4f4842", plinth="#b7ad9b"), bodies=[dict(rect_m=[0, w, 0, d], height_m=e, plinth_m=.45, color=white)],
+                roofs=[], stacks=[], blocks=P.blocks), told + "one storey under a steep dark roof, shop doors and shutters, beside it the boarded gate of the yard.")
+    return [one, two]
+
+
+BEFORE = {"244869341": market2, "244869344": market3, "244869343": market4, "244869345": market5, "244870156": market8, "244870153": market9, "244870152": market9a, "244870155": market10, "244870154": market11, "244868317": market12, "244868318": market13, "244868320": market14, "244868322": market15, "244868319": market16, "241440037": market22, "241440043": market21, "241440046": striped26, "244830640": striped_corner, "244913031": lodge}
 
 # What lay on the streets before asphalt: setts and cobbles where the pictures show them, the state road, and bare ground elsewhere (estimated).
 PAVED = re.compile(r"Rynek Zygmunta|Mostowa|Maja|Długa|Kościelna|Kościuszki|Kopernika|Wojska Polskiego|29 Listopada|Wierzbna")

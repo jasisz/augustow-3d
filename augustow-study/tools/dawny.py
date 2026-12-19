@@ -489,7 +489,7 @@ def main():
     still = [
         (w.get("id"), Polygon([nodes[n.get("ref")] for n in w.iter("nd")])) for w, t, plan in ways
         if w.get("id") not in z_wiezy.REPLACED and (w.get("id") in old or w.get("id") in built and dates.stood(built[w.get("id")], YEAR))]
-    ghosts.append(z_wiezy.market1(ghost))
+    ghosts += [z_wiezy.market1(ghost), *z_wiezy.row6(ghost)]
     ghosts += z_wiezy.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
     gone = set()
     for g in ghosts:
@@ -506,7 +506,7 @@ def main():
     print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
     old -= {way for way, there in dated.items() if there is False}
     old |= timber | set(z_wiezy.BEFORE)
-    later = {way for way, there in dated.items() if there is False and way in everything} - timber
+    later = {way for way, there in dated.items() if there is False and way in everything} - timber - set(z_wiezy.BEFORE)
     later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and surely_later(
         w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), modelled.get(w.get("id")))}
     print(len(later), "buildings of after the war left out")
