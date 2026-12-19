@@ -4299,7 +4299,7 @@ E += [_sienkiewicza7(), _parsonage(), _wojska13(), _rynek7()]
 # Streets walked house by house in Street View; each file holds its fronts and the date range of every house.
 import importlib.util
 import sys
-for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego"):
+for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa"):
     _spec = importlib.util.spec_from_file_location(_street, f"tools/{_street}.py")
     _module = sys.modules[_street] = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_module)

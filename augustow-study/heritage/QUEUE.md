@@ -223,9 +223,9 @@ z maja 2025; sprawdzać pojedynczo, nie usuwać hurtem. Hale tartaku do widoku �
 ## Noc 2026-12-18/19: ulice dom po domu (Street View + pomiar + arkusz zrzutów)
 ZROBIONE: Rynek, 3 Maja, Mostowa, Wojska Polskiego, Żabia, Polna, Kilińskiego, Sienkiewicza, Wierzbna, Zygmuntowska,
 Jonkajtysa, Rybacka (bez kilku), Łazienna (cała poza 75 – dom zamazany w Street View, zostaje schemat), Kościuszki
-(bez 58 i 18a), Raginisa, Kwaśna, Nadrzeczna 1-97 (bez 13A, 15A, 16, 30, 79, 82, 99, 101), Portowa, Wybickiego 2-54,
+(bez 58 i 18a), Raginisa, Kwaśna, Nadrzeczna 1-142 (bez 13A, 15A, 16, 30, 54, 65B, 68, 79, 82, 101, 106, 111, 113, 143, 145, 147A), Zarzecze 2-27, Partyzantów 1-42, Kasztanowa 1-46 (bez niewidocznych 3, 12, 16, 27, 31a, 32, 32a, 33, 35, 35A, 21), Portowa, Wybickiego 2-54,
 Młyńska, Kościelna, ks. Skorupki, Hoża. W toku (agent): Kopernika, Nowomiejska, Mickiewicza, Młodości, Wilcza.
-DALEJ: Nadrzeczna 99-145, Zarzecze, Partyzantów, Kasztanowa, Wiejska, Dąbrowskiego, Garncarska, Żytnia, Ogrodowa.
+DALEJ: Dąbrowskiego, Garncarska, Ogrodowa, Wiejska, Żytnia, Cicha, Licealna, Storczykowa, Jarzębinowa.
 TYPY: `tools/plain.py` – `low` (niski dom), `cube` (kostka), `twins` (połówka bliźniaka z lat 70.; `back` = cofnięty
 kawałek frontu, `sills` = poziomy okien). Każda ulica ma `tools/<ulica>.py` i przedziały lat w `heritage/dates-<ulica>.json`.
 Kościuszki 10 we wrześniu 2024 było w budowie – wygląd zgadywany, do sprawdzenia na miejscu.

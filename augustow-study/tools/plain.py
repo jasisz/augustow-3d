@@ -2,9 +2,19 @@
 
 
 def pitched(t, half, low, rise, d0, d1, color, top, layers=12):
-    """A little gable roof over a porch, its ridge running back from the street, laid up in thin layers."""
+    """A little gable roof over a porch, its ridge running back from the street: thin layers in the roof's colour, the wall's colour only in the gable face."""
     step = rise / layers
-    return [dict(rect_m=[round(t - w, 3), round(t + w, 3), d0, d1], from_m=round(low + step * k, 3), to_m=round(low + step * (k + 1) + .01, 3), color=color if k % 12 else top, top=top) for k in range(layers) for w in [half * (1 - k / layers) + .02]]
+    out = []
+    for k in range(layers):
+        w, y0, y1 = half * (1 - k / layers) + .02, round(low + step * k, 3), round(low + step * (k + 1) + .01, 3)
+        if color == top:
+            out.append(dict(rect_m=[round(t - w, 3), round(t + w, 3), d0, d1], from_m=y0, to_m=y1, color=color, top=top))
+            continue
+        out.append(dict(rect_m=[round(t - w, 3), round(t + w, 3), round(d0 + .03, 3), d1], from_m=y0, to_m=y1, color=top, top=top))
+        face = w - .16 - .5 * half / layers
+        if face > .06:
+            out.append(dict(rect_m=[round(t - face, 3), round(t + face, 3), d0, round(d0 + .04, 3)], from_m=y0, to_m=y1, color=color, top=color))
+    return out
 
 
 def deeper(d, blocks):
@@ -103,3 +113,56 @@ def twins(town, street):
              blocks=shapes_, **more)
 
     return half
+
+
+def kit():
+    """Colours and the small parts most streets share: windows, lofts, loggias, rails, fences and steps."""
+    from maja import flat_opening
+    from market import rail
+
+    G, W, B = "#4d5a62", "#f1efe8", "#2f3033"
+    vine = ("#4f7a2f", "#5f8a35", "#6f9a42", "#456b2a")
+
+    def ridge(top, w, d0, d1, over=.45, **more):
+        return dict(kind="gable", ridge="parallel", ridge_m=top, rect_m=[0, w, d0, d1], overhang_m=over, **more)
+
+    def loft(t0, t1, y0, y1, wall, roof, wins, frame=W, d=.5, deep=3.6, pattern=None):
+        """A flat-topped room standing in the roof, its windows as (t, width, from, to)."""
+        box = dict(rect_m=[t0, t1, d, d + deep], from_m=y0, to_m=y1, color=wall, top=roof)
+        if pattern:
+            box["pattern"] = pattern
+        return [box, dict(rect_m=[t0 - .25, t1 + .25, d - .35, d + deep], from_m=y1, to_m=y1 + .16, color=roof, top=roof)] + deeper(d, [x for t, w, a, b in wins for x in flat_opening(t, w, a, b, G, frame)])
+
+    def terrace(t0, t1, level, deep, slab, bars, d=0, step=.16, planks=False):
+        """A balcony or a terrace rail in front of a loft."""
+        out_ = [dict(rect_m=[t0, t1, d - deep, d + .1], from_m=level - .18, to_m=level, color=slab, top=slab)]
+        if planks:
+            return out_ + [dict(rect_m=r, from_m=level + .1 + .3 * k, to_m=level + .3 + .3 * k, color=bars, top=bars) for k in range(3) for r in ([t0, t1, d - deep, d - deep + .05], [t0, t0 + .05, d - deep, d], [t1 - .05, t1, d - deep, d])]
+        return out_ + rail(t0, t1, d - deep + .05, level, .95, bars, step, ends=deep - .1)
+
+    def pickets(t0, t1, d, color, high=1.3, step=.2):
+        return [dict(rect_m=[round(t0 + step * k, 2), round(t0 + step * k + step * .7, 2), d - .05, d], from_m=0, to_m=high, color=color, top=color) for k in range(int((t1 - t0) / step))]
+
+    def steps(t0, t1, top, n, color, d=0.0):
+        return [dict(rect_m=[t0, t1, d - .3 * (k + 1), d], from_m=-.1, to_m=round(top * (1 - k / n), 2), color=color, top=color) for k in range(n)]
+
+    def wins(*spec, frame=W, d=0.0):
+        out_ = [x for t, w, a, b in spec for x in flat_opening(t, w, a, b, G, frame)]
+        return deeper(d, out_) if d else out_
+
+    def hip(top, w, d0, d1, over=.5, way="parallel"):
+        return dict(kind="hip", ridge=way, ridge_m=top, rect_m=[0, w, d0, d1], overhang_m=over)
+
+    def loggia(t0, t1, y, high, back, slab, bars, frame=W, deep=.9, planks=False, pane=.55):
+        """A recess in the upper wall: a darker field with a French window behind a rail."""
+        m, w = (t0 + t1) / 2, (t1 - t0) * pane
+        return [dict(rect_m=[t0, t1, -.03, 0], from_m=y, to_m=y + high, color=back, top=back), *deeper(-.03, flat_opening(m, w, y + .05, y + high - .35, G, frame)), *terrace(t0 - .1, t1 + .1, y, deep, slab, bars, planks=planks)]
+
+    def piers(t0, t1, d, gap, color, cap, panel, high=1.5, slats=6):
+        """A street wall: square piers with slatted panels between them."""
+        n = max(1, round((t1 - t0) / gap)); s = (t1 - t0) / n
+        return [x for k in range(n + 1) for x in [dict(rect_m=[round(t0 + s * k - .2, 2), round(t0 + s * k + .2, 2), d - .2, d + .2], from_m=-.1, to_m=high, color=color, top=cap), dict(rect_m=[round(t0 + s * k - .25, 2), round(t0 + s * k + .25, 2), d - .25, d + .25], from_m=high, to_m=high + .1, color=cap, top=cap)]] \
+            + [dict(rect_m=[round(t0 + s * k + .2, 2), round(t0 + s * (k + 1) - .2, 2), d - .12, d + .12], from_m=-.1, to_m=.35, color=color, top=color) for k in range(n)] \
+            + [dict(rect_m=[round(t0 + s * k + .2, 2), round(t0 + s * (k + 1) - .2, 2), d - .03, d + .03], from_m=round(.42 + (high - .5) / slats * j, 2), to_m=round(.42 + (high - .5) / slats * (j + .78), 2), color=panel, top=panel) for k in range(n) for j in range(slats)]
+
+    return G, W, B, vine, ridge, loft, terrace, pickets, steps, wins, hip, loggia, piers

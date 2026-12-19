@@ -329,3 +329,33 @@ Street View of September 2024; numbers 1, 2, 2A, 2B and 3 only from visitors' pi
 
 The aerial photograph of 30 October 1944 begins at about 22.9845 E on ul. Młyńska and 22.9855 E on ul. Hoża; ul. Kościelna and ul. ks. Skorupki lie outside it. No house of the two streets fits a lit roof well enough for a yes.
 Clear no: Młyńska 29, 30, 42, 44, 46, 49, 50, 55, 57, 59, 60, 62 and Hoża 8, 23. A bright roof lies about 8 m from Hoża 25 and another about 6 m from Hoża 29; the photograph is shifted by about that much elsewhere, so these two may be the same houses.
+
+## Ul. Kopernika (batch 10)
+
+Street View of August and September 2024; heights from the national surface model. Rear walls are estimates everywhere. The whole street lies west of the aerial photograph of 30 October 1944, so there are no records from it.
+
+- Number 56 (250101349) is gone: the survey shows bare ground and Street View shows greenhouses. It has no entry.
+- Number 2A (241440038) is twice as wide in the survey and on pictures as on the map, so its entry goes 5 m beyond the outline.
+- The front stands 2 to 3 m behind the mapped line at 10B, 12B, 18A, 18B, 20 and 30.
+- Number 7 (250098897) is drawn as seen in September 2024, with the right half of its roof burnt.
+- Wholly or mostly hidden: 34 (only the top of the roof), 25A, 31, 36, 47, 52, 60; most of their windows and doors are estimates. Partly hidden: 10, 12A, 13, 16, 27, 48.
+- The old log cottage against the right end of 32 is in none of the outlines listed for this street.
+- Shop boards, banners and awnings of 2, 2A, 2B, 2C, 3, 4 and 5 are left out.
+- Loggias of 30, 40, 42, 48, 53, 54 and 55 are drawn flat with a darker field, because a wall has no recess.
+- Pre-1940 looks plausible, by appearance only: 7, 10, 14, 21, 25, 26, 28, 35 and 61; possible for 13, 18, 32 and 47.
+
+## Ul. Nowomiejska 7 and the rear half of ul. Wierzbna 9 (batch 10)
+
+- 247012528: the roofed terrace on the side of ul. Wierzbna lies outside the mapped outline; its depth comes from the survey.
+- 247012530: the order of the shop windows along the square of ul. Raginisa is simplified.
+
+## Ul. Mickiewicza (batch 11)
+
+Street View of September 2024 and October 2023, visitors' pictures of 2019 and 2020 for the courtyards; heights from the national surface model. The street lies west of the aerial photograph of 30 October 1944.
+
+- Painted addresses on the ends of the blocks are kept, because they belong to the buildings. Shop boards of 1A, 21 and 33 are left out.
+- Blocks: the order of windows and loggias follows the pictures, but is drawn regularly; colours of parapets and the glazed loggias are a mix and not flat by flat.
+- Estimates: the rear of 4; balcony side of 6; entrance side of 9; ends and entrance side of 8; the balconies of 7A and the rear wing of 13A (drawn after each other); outer side of the middle wings of 2A and its blank ends; front of 4A to the street; rear of 21.
+- 27A to 27D and 29A to 29C face the side arm of the street, so their anchors lie on that arm and not on the nearest point of the main street.
+- The shared roofs of the terraced houses sweep about 5.5 m beyond the mapped outlines to piers at the pavement.
+- Nothing here looks pre-1940.
