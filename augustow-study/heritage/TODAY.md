@@ -609,3 +609,20 @@ Street fences or hedges stand at 41 of the houses; gates are gaps. All runs were
 ### Old houses, for the old view
 
 No house of this street looks like an old timber house under newer skins; all belong to the years after about 1975. In the old view the street should be fields.
+
+## Ul. Studzieniczna and a barn (batch 23)
+
+The street beyond the church, together with `tools/studzieniczna.py` and `tools/wskazane.py` (presbytery, organist's house, 8a, 12, 14, 16, 4D). Street View of August 2024 and July 2012; heights and roofs from the national surface model.
+
+- Seen from the street: 4, 4A, 4B, 5, 9a, 12a, 18, 20, 26, the tavern by the bay (544485891), the grey shed (440044860) and the gable of the long red-brown house (440044863).
+- Seen in part or from afar: 1, 4C (spruces), 6, 6A, 8, the house behind 9a (1492635372), the home 2 and its brick house (440042677). The yard of the home was read off photographs on the web, looked at and not copied.
+- Read only from the surface model, with every wall and opening an estimate: 1a, 1B, 8b (a piece of its roof in 2012), the outbuilding behind the presbytery (440044866). These have no date range.
+- The mapped outlines of 4, 4A and 4B stand about three metres west of the measured roofs, those of 5, 12a and 18 one to three metres off; the outlines were kept.
+- 18 is drawn with its middle wing set at an angle between the two others.
+- 12a: its fence stands about 32 m before the house, at the street, and is left out. 9a: the paling along the lane is drawn only for the southern third, where the mapped lane leaves room.
+- Signs, parasols, stalls, a plaque on the long house, and the relief and inscription on the gable of the home are left out.
+- The barn 1106005748 at the corner of ul. Łazienna and ul. Wiejska still stood in 2024 and belongs to both views.
+
+### Old houses, for the old view
+
+5 replaced a dark timber cottage under rusty sheet after 2012. 12a and the long house 440044863 may be older houses in later skins. All other houses of this batch belong to the years after about 1960.

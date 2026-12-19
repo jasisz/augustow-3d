@@ -102,10 +102,10 @@ STREET_VIEW = [dict(name="Google Street View, ul. Studzieniczna, July 2012 and A
 def organist_before(p):
     """Studzieniczna 9 as it stood until 2023: dark boards under galvanised sheet."""
     from rozebrane_ulice import Timber
-    dark, sheet, gold, grey = "#86604c", "#a7adaf", "#c8994f", "#9a8f83"
+    dark, sheet, gold, grey = "#6b5145", "#949b9e", "#b98f50", "#9a8f83"
     h = Timber((0, 21.0, 1.2, 8.2), 3.35, 7.4, dark, sheet, "half_hip", trim=gold, plinth=.35, hip=.72)
-    h.skirt(1.1, "#a87d58", ("front", "left", "right"), "#85735f")
-    h.corners("#6d4e3e")
+    h.skirt(1.1, "#8d6c50", ("front", "left", "right"), "#85735f")
+    h.corners("#54413a")
     for t in (2.1, 4.6, 10.0, 16.7, 19.3):
         h.window("front", t, 1.25, 2.8, 1.0, gold, gold, rows=(.7,), border=.16)
     d0 = 1.2

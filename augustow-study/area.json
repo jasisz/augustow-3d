@@ -128963,7 +128963,7 @@
   },
   "building-osm-way-245867437": {
    "absent": true,
-   "evidence": "Pulled down: bare sand behind a hoarding on Street View of September 2024 and 0-1 m above ground over the whole outline in the GUGiK survey of 2025-05-13, though the map still has it."
+   "evidence": "Pulled down: the old house stands on Street View of 2012 to 2020 and is gone on the newest one, though the map still has it (heritage/ROZEBRANE.md)."
   },
   "building-osm-way-245946319": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129286,12 +129286,8 @@
    }
   },
   "building-osm-way-440236345": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#8f8c88",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Pulled down: the old house stands on Street View of 2012 to 2020 and is gone on the newest one, though the map still has it (heritage/ROZEBRANE.md)."
   },
   "building-osm-way-440236464": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
