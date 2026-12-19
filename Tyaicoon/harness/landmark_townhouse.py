@@ -41,7 +41,9 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
               "dormers": [{"t_m", "width_m", "height_m", "up"?: 0.12, "side"?: "front" | "back", "part"?: 0,
                            "color"?, "kind"?: "gable" | "shed"}]},
      "facades": {"left" | "right" | "back": {"bays_m": [...] | "bays": 3, "storeys"?: [...], "doors"?: [...],
-                 "balconies"?: [...], "parapets"?: [...], "color"?: "#..."}},   # another dressed side; metres from its left end, seen from outside
+                 "balconies"?: [...], "parapets"?: [...], "color"?: "#...",   # another dressed side; metres from its left end, seen from outside
+                 "openings"?: [{"at_m", "width_m", "sill_m", "height_m", "blind"?, "frame"?, "color"?, "steps"?, ...dressings}]}},
+                                                           # openings read one by one, also above the eave, in the gable
      "corners": [{"at": "front-left" | "front-right" | "back-left" | "back-right", "kind"?: "chamfer" | "round",
                   "size_m"?: 2.0,                                         # cut or rounded corners of the outline
                   "bays_m"?: [...], "storeys"?: [...], "doors"?: [...], "balconies"?: [...],   # a cut corner's own face,
@@ -60,13 +62,20 @@ and stretches vertically to fill the given height. For example a 3 m column on a
 eaves at `from_m` to its ridge at `to_m`: the ridge runs back from the street, the slopes take `top`, the faces `color`.
 A bush is a faceted tuft of leaves filling its
 rectangle, lighter above if `top` is given; a cone stands on the rectangle's inscribed ellipse, good for tiers of a spruce.
+Blocks standing in the garden, clear of the walls, follow the slope of the ground and are drawn back from a carriageway
+that they would otherwise stand in.
+`quiet_sides` furnishes the walls the photographs do not show in the manner of the front instead of by an even row of bays:
+    {"levels": [{"sill_m", "height_m", "width_m", ...storey dressings}], "small_m"?: [sill, height], "attic"?: true,
+     "stairs"?: false, "cellar_m"?: [sill, height], "door"?: false, "frame"?: "#...", "seed"?: 0}
+Windows stand one above another, the stairs are lit between the floors, a door opens at one side, a gable has an attic
+window; nothing faces a wall of a neighbour closer than a metre and a half. `colors.panes` lists further colours used for glass.
 The model declares its body for the far city.
 """
 
 from math import atan2, cos, hypot, pi, sin
 
 from shapely.affinity import rotate
-from shapely.geometry import Point, Polygon
+from shapely.geometry import LineString, Point, Polygon
 
 from .architecture import SURFACE_PATTERNS
 from .landmark_generic import SINK_M, _declare_body, _require
@@ -105,6 +114,11 @@ class _Street:
         self.width, self.depth = hypot(b[0] - a[0], b[1] - a[1]), 2 * length
         self.yaw = atan2(-self.tz, self.tx)
         self.surfaces = _Surfaces()
+        yard = frame.get("yard") or {}
+        self.grade = yard.get("grade")
+        self.ways = [Polygon(ring).buffer(0) for ring in yard.get("ways", [])]
+        self.houses = [Polygon(ring).buffer(0) for ring in yard.get("houses", [])]
+        self.kerbs = {}
         self.pattern = params.get("walls")
         if "walls" in params and self.pattern not in SURFACE_PATTERNS:
             raise ValueError(f"{where}: unknown walls pattern {self.pattern!r}")
@@ -159,6 +173,29 @@ class _Street:
     def td(self, point):
         x, z = point[0] - self.ox, point[1] - self.oz
         return (x * self.tx + z * self.tz, x * self.nx + z * self.nz)
+
+    def rise(self, x, z):
+        """How much the ground lies above (or below) the level the house stands at."""
+        if not self.grade:
+            return 0.0
+        g = self.grade
+        rows = len(g["cm"]) // g["columns"]
+        u, v = min(max((x - g["x0"]) / g["step"], 0), g["columns"] - 1.001), min(max((z - g["z0"]) / g["step"], 0), rows - 1.001)
+        c, r = int(u), int(v)
+        u, v, at = u - c, v - r, r * g["columns"] + c
+        cm, below = g["cm"], at + g["columns"]
+        return ((cm[at] * (1 - u) + cm[at + 1] * u) * (1 - v) + (cm[below] * (1 - u) + cm[below + 1] * u) * v) / 100
+
+    def kerb(self, t):
+        """How far in front of the house its garden can reach at t before it meets a carriageway."""
+        key = round(t * 2) / 2
+        if key not in self.kerbs:
+            # Start behind the front line: a house on a corner has a road across its own side garden as well.
+            ray = LineString([self.xz(key, 0), self.xz(key, -40)])
+            start = Point(self.xz(key, 0))
+            hits = [start.distance(way.intersection(ray)) for way in self.ways if way.intersects(ray)]
+            self.kerbs[key] = min(hits, default=40.0) - 0.9
+        return self.kerbs[key]
 
     def facing(self, a, b, away_from):
         """The side a-b with its normal pointing away from `away_from`."""
@@ -326,12 +363,17 @@ def _walls(st):
                         continue
                     if (along := _on_facade(st, side, kind, m)) is not None:
                         st.opening(side, along, own["width_m"], own["sill_m"], own["height_m"], own)
-            elif side.length >= 2.6:
+            elif side.length >= 2.6 and "quiet_sides" not in params:
                 count = max(1, round(side.length / float(params.get("bay_m", 3.2))))
                 plain = dict(storey, surround=False, pediment=False, apron=False)
                 for k in range(count):
                     st.opening(side, side.length * (k + 0.5) / count, min(width, 1.3), sill, min(height, 2.0), plain)
+        if params.get("quiet_sides") and kind != "front" and kind not in facades:
+            _quiet_side(st, side, kind, params["quiet_sides"], plinth)
         if kind in facades and kind != "front":
+            for item in facades[kind].get("openings") or []:
+                if item["sill_m"] + item["height_m"] <= eave and (along := _on_facade(st, side, kind, item["at_m"])) is not None:
+                    _seen_opening(st, side, along, item)
             for door in facades[kind].get("doors") or []:
                 if (along := _on_facade(st, side, kind, door["t_m"])) is not None:
                     _door(st, side, along, door, 0.0)
@@ -365,6 +407,151 @@ def _walls(st):
                     centre = min(max(abs(t - t_a) / side.length, half), 1 - half)
                     surfaces.wall(side, centre - half, centre + half, float(pilasters.get("from_m", 0)), eave - band,
                                   pilasters.get("color", st.trim), 0.08)
+
+
+def _free(st, side, along, width, low, high, reach=1.5):
+    """Whether an opening would look out: no neighbour before it and none of the house's own blocks over it."""
+    out = Point(side.at(along / side.length, reach * 0.6))
+    if any(house.distance(out) < reach * 0.6 for house in st.houses):
+        return False
+    (ta, da), (tb, db) = (st.td(side.at((along + s * width / 2) / side.length, 0.1)) for s in (-1, 1))
+    (tc, dc), (te, de) = (st.td(side.at((along + s * width / 2) / side.length, 0.45)) for s in (-1, 1))
+    t0, t1, d0, d1 = min(ta, tb, tc, te), max(ta, tb, tc, te), min(da, db, dc, de), max(da, db, dc, de)
+    for block in st.params.get("blocks") or []:
+        a, b, c, d = block["rect_m"]
+        if block.get("shape") in ("bush", "cone"):
+            continue
+        if a < t1 and b > t0 and c < d1 and d > d0 and block["from_m"] < high and block["to_m"] > low:
+            return False
+    for piece, annex in st.annexes:
+        if low < float(annex["height_m"]) + 0.3 and piece.distance(Point(side.at(along / side.length, 0.3))) < width / 2:
+            return False
+    return True
+
+
+def _plain_window(st, side, along, width, sill, height, spec, offset=0.0, seen=False):
+    """A window in the manner of the front: its storey's own dressings, or a flat frame with a bar when it has none.
+    One that was `seen` is drawn where it is; an invented one gives way to whatever else stands there."""
+    if not seen and (along - width / 2 < 0.35 or along + width / 2 > side.length - 0.35
+                     or not _free(st, side, along, width, sill, sill + height)):
+        return
+    if "frame" not in spec:
+        st.opening(side, along, width, sill, height, spec, offset=offset)
+        return
+    f = lambda m: (along + m) / side.length  # noqa: E731
+    wall = st.surfaces.wall
+    wall(side, f(-width / 2 - 0.07), f(width / 2 + 0.07), sill - 0.07, sill + height + 0.07, spec["frame"], offset + 0.07)
+    wall(side, f(-width / 2), f(width / 2), sill, sill + height,
+         spec.get("color", (st.params["colors"].get("panes") or [st.glass])[0]), offset + 0.1)
+    if "color" in spec:
+        return
+    if width > 1.15 and height > 0.8:
+        wall(side, f(width * 0.14 - 0.035), f(width * 0.14 + 0.035), sill, sill + height, spec["frame"], offset + 0.12)
+    if sill > 0.5:
+        x, z = side.at(f(0), offset + 0.1)
+        st.model.box((x, sill - 0.12, z), (width + 0.3, 0.06, 0.2), st.trim, yaw=side.yaw)
+
+
+def _seen_opening(st, side, along, item):
+    """One opening of a dressed side: a window, a door down to its steps, or (`blind`) a walled-up frame."""
+    spec = {k: v for k, v in item.items() if k not in ("at_m", "width_m", "sill_m", "height_m", "blind", "steps")}
+    if item.get("blind"):
+        spec["color"] = st.side or st.wall
+    if "frame" not in spec and "color" in spec:
+        color = spec.pop("color")
+        st.opening(side, along, item["width_m"], item["sill_m"], item["height_m"], dict(spec, no_sill=item["sill_m"] < 0.9), color=color)
+    else:
+        _plain_window(st, side, along, item["width_m"], item["sill_m"], item["height_m"], spec, seen=True)
+    for k in range(int(item.get("steps", 0))):
+        top = item["sill_m"] * (1 - k / item["steps"])
+        x, z = side.at(along / side.length, 0.15 + (k + 0.5) * 0.3)
+        st.model.box((x, (top - SINK_M) / 2, z), (item["width_m"] + 0.7, top + SINK_M, 0.3), st.stone, yaw=side.yaw)
+
+
+def _seen_gables(st):
+    """Openings of a dressed side that lie above the eave, in the gable wall."""
+    rect = {"left": ((0, 0), (0, st.depth)), "right": ((st.width, 0), (st.width, st.depth)), "back": ((0, st.depth), (st.width, st.depth))}
+    for kind, facade in (st.params.get("facades") or {}).items():
+        for item in facade.get("openings") or []:
+            if kind not in rect or item["sill_m"] + item["height_m"] <= st.eave:
+                continue
+            a, b = rect[kind]
+            side = st.facing(st.xz(*a), st.xz(*b), st.xz(st.width / 2, st.depth / 2))
+            if (along := _on_facade(st, side, kind, item["at_m"])) is not None:
+                _seen_opening(st, side, along, item)
+
+
+def _quiet_side(st, side, kind, quiet, plinth):
+    """One wall the street does not see. The same house always gets the same wall."""
+    length, eave = side.length, st.eave
+    if length < 2.4:
+        return
+    seed = int(quiet.get("seed", 0)) + {"left": 0, "right": 3, "back": 5}[kind]
+    door_side = "left" if int(quiet.get("seed", 0)) % 2 else "right"
+    levels = [level for level in quiet.get("levels") or [] if level["sill_m"] + level["height_m"] < eave - 0.15]
+    slots = {1: [(0.5, 0.36, 0.62)[seed % 3]], 2: [(0.27, 0.74), (0.22, 0.66), (0.33, 0.78)][seed % 3],
+             3: [(0.17, 0.5, 0.82), (0.2, 0.46, 0.8)][seed % 2], 4: [0.12, 0.37, 0.63, 0.88]}[
+                 1 if length < 4.6 else 2 if length < 9.5 else 3 if length < 14 else 4]
+    entrance = None
+    if quiet.get("door") and kind == door_side and length >= 4.6:
+        entrance = min(slots, key=lambda s: abs(s - 0.55))
+        if _free(st, side, entrance * length, 1.3, 0.2, 2.6, reach=2.4):
+            steps = min(6, max(1, round(plinth / 0.17)))
+            along = entrance * length
+            _door(st, side, along, dict(width_m=0.95, height_m=2.05, steps=steps), 0.0)
+            x, z = side.at(entrance, 0.55)
+            st.model.box((x, 0.17 * steps + 2.45, z), (1.7, 0.1, 1.1), st.roof, yaw=side.yaw)
+        else:
+            entrance = None
+    for at in slots:
+        # A bathroom or a pantry needs less of a window than a room does: one stack of small ones to a wall.
+        small = len(slots) > 1 and at == slots[seed % len(slots)] and at != entrance
+        for n, level in enumerate(levels):
+            width, height, sill = min(level["width_m"], 1.5), min(level["height_m"], 1.7), level["sill_m"]
+            if at == entrance:
+                if n == 0:
+                    continue
+                if quiet.get("stairs"):  # the landing lies half a floor below the rooms
+                    width, height, sill = 0.8, min(height, 1.2), sill - 1.1
+            elif small:
+                sill, width = sill + height * 0.35, min(width, 0.75)
+                height *= 0.65
+            _plain_window(st, side, at * length, width, sill, height, level)
+        if quiet.get("small_m") and at != entrance:
+            low, high = quiet["small_m"]
+            if low + high < eave:
+                _plain_window(st, side, at * length, 0.6, low, high, dict(frame=quiet.get("frame", st.frame)))
+        if quiet.get("cellar_m") and at != entrance:
+            low, high = quiet["cellar_m"]
+            _plain_window(st, side, at * length, 0.75, low, high, dict(frame=quiet.get("frame", st.frame)))
+
+
+def _quiet_gables(st, quiet):
+    """An attic window in each gable end away from the street, two where the gable is wide."""
+    facades, blank = st.params.get("facades") or {}, set(st.params.get("blank") or [])
+    level = next(iter(quiet.get("levels") or []), None)
+    for part in (st.params.get("roof") or {}).get("parts") or []:
+        if part.get("kind") not in ("gable", "half_hip") or not part.get("ridge_m"):
+            continue
+        t0, t1, d0, d1 = part.get("rect_m", (0.0, st.width, 0.0, st.depth))
+        eave, parallel = float(part.get("eave_m", st.eave)), part.get("ridge", "parallel") == "parallel"
+        rise, half = part["ridge_m"] - eave, ((d1 - d0) if parallel else (t1 - t0)) / 2
+        if part["kind"] == "half_hip":
+            rise *= float(part.get("hip_from", 0.55)) + 0.25
+        if rise < 2.0:
+            continue
+        ends = (("left", (t0, d0), (t0, d1)), ("right", (t1, d0), (t1, d1))) if parallel else (("back", (t0, d1), (t1, d1)),)
+        for kind, a, b in ends:
+            if kind in facades or kind in blank:
+                continue
+            side = st.facing(st.xz(*a), st.xz(*b), st.xz((t0 + t1) / 2, (d0 + d1) / 2))
+            height, sill = min(1.25, rise * 0.36), eave + max(0.35, rise * 0.16)
+            room = half * (1 - (sill + height - eave + 0.35) / (part["ridge_m"] - eave))
+            if room < 0.5:
+                continue
+            spec = dict(level or {}, frame=quiet["frame"]) if "frame" in quiet else dict(level or {}, pediment=False, apron=False)
+            for at, width in ((-room * 0.5, 0.9), (room * 0.5, 0.9)) if room > 2.1 else ((0, min(1.1, room * 1.3)),):
+                _plain_window(st, side, side.length / 2 + at, width, sill, height, spec)
 
 
 def _pieces(geometry):
@@ -827,10 +1014,64 @@ def _plant(st, shape, rect, low, high, color, top):
     add(color, shaded)
 
 
+def _in_garden(st, rect, low, shape):
+    """The share of the ground's slope a block takes: none on the house, all of it a few steps away from the walls."""
+    t0, t1, d0, d1 = rect
+    if not (st.grade or st.ways) or (low > 2.8 and shape not in ("bush", "cone")):
+        return 0.0
+    if d0 > -1.4 and d1 < st.depth + 1.4 and t0 > -1.4 and t1 < st.width + 1.4:
+        return 0.0
+    away = st.polygon.distance(Point(st.xz((t0 + t1) / 2, (d0 + d1) / 2)))
+    return min(1.0, max(0.0, (away - 1.3) / 1.2))
+
+
+def _draped(st, rect, low, high, color, top, pattern, share):
+    """A box on sloping ground, in lengths short enough to follow it."""
+    t0, t1, d0, d1 = rect
+    along_t = t1 - t0 >= d1 - d0
+    n = max(1, round(max(t1 - t0, d1 - d0) / 2.5))
+    sink = 0.2 if low <= 0.05 else 0.0
+    cuts = []
+    for k in range(n + 1):
+        ends = ((t0 + (t1 - t0) * k / n, d0), (t0 + (t1 - t0) * k / n, d1)) if along_t else ((t0, d0 + (d1 - d0) * k / n), (t1, d0 + (d1 - d0) * k / n))
+        middle = ((ends[0][0] + ends[1][0]) / 2, (ends[0][1] + ends[1][1]) / 2)
+        back = max(0.0, -middle[1] - st.kerb(middle[0])) if middle[1] < 0 else 0.0
+        lift = share * st.rise(*st.xz(middle[0], middle[1] + back))
+        cuts.append([(*st.xz(t, d + back), lift) for t, d in ends] + [back])
+    face = st.surfaces.face
+
+    def quad(a, b, ya, yb, paint):  # an upright side between two ground points with their own lifts
+        face(paint, [(a[0], ya[0] + a[2], a[1]), (b[0], ya[0] + b[2], b[1]), (b[0], yb + b[2], b[1]), (a[0], yb + a[2], a[1])], pattern=pattern)
+
+    for first, second in zip(cuts, cuts[1:]):
+        (a, b, _), (c, d, _) = first, second
+        quad(a, c, (low - sink,), high, color)
+        quad(d, b, (low - sink,), high, color)
+        for level, paint in ((high, top), (low - sink, color)):
+            if level == high or low > 0.05:
+                face(paint, [(p[0], level + p[2], p[1]) for p in (a, c, d, b)], pattern=pattern if paint == color else None)
+    for a, b, _ in (cuts[0], cuts[-1]):
+        quad(a, b, (low - sink,), high, color)
+
+
 def _extras(st):
     for block in st.params.get("blocks") or []:
         t0, t1, d0, d1 = block["rect_m"]
         low, high = float(block["from_m"]), float(block["to_m"])
+        share = _in_garden(st, (t0, t1, d0, d1), low, block.get("shape", "box"))
+        if share:
+            middle_t, middle_d = (t0 + t1) / 2, (d0 + d1) / 2
+            room = st.kerb(middle_t) if middle_d < 0 else 40.0
+            if room < 0.4:
+                continue  # the carriageway comes up to the wall: there is no garden
+            if block.get("shape", "box") == "box":
+                color = block.get("color", st.wall)
+                _draped(st, (t0, t1, d0, d1), low, high, color, block.get("top", st.roof),
+                        block.get("pattern", st.matching_pattern(color)), share)
+                continue
+            back = max(0.0, -middle_d - room) if middle_d < 0 else 0.0
+            lift = share * st.rise(*st.xz(middle_t, middle_d + back))
+            d0, d1, low, high = d0 + back, d1 + back, low + lift, high + lift
         color, shape = block.get("color", st.wall), block.get("shape", "box")
         pattern = block.get("pattern", st.matching_pattern(color))
         if pattern is not None and pattern not in SURFACE_PATTERNS:
@@ -899,12 +1140,16 @@ def town_house(model, frame):
     parts = [_roof_part(st, part, index) for index, part in enumerate(roof.get("parts") or [dict(kind="flat")])]
     _dormers(st, parts)
     _front_gables(st, parts)
+    if params.get("quiet_sides"):
+        _quiet_gables(st, params["quiet_sides"])
+    _seen_gables(st)
     _extras(st)
     st.surfaces.finish(model)
     # Glass lights up at night like the windows of ordinary buildings; `lit: false` keeps a house dark.
     if params.get("lit", True):
+        panes = {color.lower() for color in [st.glass, *(params["colors"].get("panes") or [])]}
         for part in model.parts:
-            if "pattern" not in part and part.get("color", "").lower() == st.glass.lower():
+            if "pattern" not in part and part.get("color", "").lower() in panes:
                 part["illumination"] = "window"
                 if part.get("kind") == "mesh":
                     part["samples"] = _pane_samples(part)

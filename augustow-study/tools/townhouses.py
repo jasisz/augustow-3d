@@ -4344,6 +4344,17 @@ for _e in E:
             if _b.get("pattern") == "timber":
                 _b["pattern"] = "timber_upright"
 
+from market import mellow, quiet  # noqa: E402
+import sides  # noqa: E402
+
+sides.SIDES = mellow(sides.SIDES)
+sides.apply(E)
+
+for _e in E:                                       # walls out of sight: furnished like the front, not by an even row of bays
+    _p = _e["params"]
+    if _e["recipe"] == "town_house" and "quiet_sides" not in _p and _p.get("eave_m", 0) < 14 and (_q := quiet(_p, _e["target"].rsplit("-", 1)[-1])):
+        _p["quiet_sides"] = _q
+
 path = "architecture.json"
 old = json.load(open(path))
 keep = [e for e in old if e["recipe"] not in ("town_house", "estate_block")]

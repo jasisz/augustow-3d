@@ -114,6 +114,42 @@ def mellow(value):
     return "#" + "".join(f"{round(c + (grey - c) * share):02x}" for c in rgb)
 
 
+PANE = "#4d5a62"                                              # the glass of plain.kit and of balconies' French windows
+
+
+def quiet(p, way):
+    """How the walls out of sight are furnished, read off the front: the same windows, frames and levels."""
+    blocks, plinth, eave = p.get("blocks") or [], p.get("plinth_m", .5), p["eave_m"]
+    glass = {PANE, "#4d575c", p["colors"].get("glass")}
+    flat = [(a, b) for a, b in zip(blocks, blocks[1:]) if b.get("color") in glass and a["from_m"] <= b["from_m"] and a["to_m"] >= b["to_m"] and 0 < b["rect_m"][3] - b["rect_m"][2] < .25]
+    panes = [(b["from_m"], b["to_m"] - b["from_m"], b["rect_m"][1] - b["rect_m"][0], a["color"]) for a, b in flat]
+    rooms = [x for x in panes if .8 <= x[1] < 1.9 and x[2] >= .7 and x[0] > .6]
+    levels = []
+    for s in sorted(p.get("storeys") or [], key=lambda s: (s["sill_m"], -abs(s["width_m"] - 1.2) < 0, abs(s["width_m"] - 1.2))):
+        if s["height_m"] >= .8 and not any(abs(s["sill_m"] - x["sill_m"]) < 1.9 for x in levels):
+            levels.append({k: v for k, v in s.items() if k not in ("bays_t_m", "pediment", "apron", "arched")} | dict(height_m=min(s["height_m"], 1.8)))
+    for sill, high, wide, frame in sorted(rooms, key=lambda x: abs(x[2] - 1.35)):
+        if not any(abs(sill - x["sill_m"]) < 1.9 for x in levels) and sill + high < eave - .1:
+            levels.append(dict(sill_m=round(sill, 2), height_m=round(high, 2), width_m=round(min(wide, 1.5), 2), frame=frame))
+    if not levels:
+        return None
+    levels.sort(key=lambda x: x["sill_m"])
+    out, frames = dict(levels=levels, seed=int(way[-4:])), [x[3] for x in panes]
+    if frames:
+        out["frame"] = max(set(frames), key=frames.count)
+    small = [x for x in panes if x[1] < .7 and x[0] > levels[-1]["sill_m"] + levels[-1]["height_m"]]
+    if small:
+        out["small_m"] = [round(small[0][0], 2), round(small[0][1], 2)]
+    if plinth >= 1.2 and levels[0]["sill_m"] > plinth:
+        out["cellar_m"] = [round(plinth - .75, 2), .45]
+    front = p.get("front") or {}
+    doors = front.get("doors") or front.get("gate") or [a for a, b in zip(blocks, blocks[1:]) if b["from_m"] <= plinth + .6 and 1.8 <= b["to_m"] - b["from_m"] <= 2.7 and .7 <= b["rect_m"][1] - b["rect_m"][0] <= 1.6 and b["rect_m"][3] - b["rect_m"][2] < .25 and b["rect_m"][2] > -1.6]
+    if not doors:
+        out["door"] = True
+        out["stairs"] = len(levels) > 1
+    return out
+
+
 def writers(out, dates, view, note="Street front read off panoramas of 2018 and 2024"):
     """The two ways to write a house: `town` keeps the measured house and gives it a front, `block` composes it."""
     auto = {e["target"].rsplit("-", 1)[1]: e for e in json.load(open("heritage/street_auto.json"))}
@@ -148,6 +184,9 @@ def writers(out, dates, view, note="Street front read off panoramas of 2018 and 
         if ridges and "chimneys" not in changes:  # the surveyed top is often the chimney's own, or an aerial's
             for c in p.get("chimneys") or []:
                 c["top_m"] = round(min(c["top_m"], max(ridges) + .9), 2)
+        p["colors"].setdefault("panes", [PANE])
+        if "quiet_sides" not in p and (furnished := quiet(p, way)):
+            p["quiet_sides"] = furnished
         keep(way, name, seen, p, "town_house")
 
     def block(way, name, seen, **p):

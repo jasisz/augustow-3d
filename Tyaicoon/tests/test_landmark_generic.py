@@ -129,6 +129,50 @@ class TownHouseTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "bush"):
             garden("bush", 2)
 
+    def test_gardens_follow_the_ground_and_stay_off_the_carriageway(self):
+        params = dict(front_at="street", eave_m=6, colors=dict(wall="#ba7351", roof="#553333"),
+                      blocks=[dict(rect_m=[2, 12, -8.1, -8], from_m=0, to_m=1, color="#123456", top="#123456")])
+        frame = dict(width=24, depth=16, height=10, floors=2, id="test", params=params, anchors={"street": [0, 20]},
+                     ring=[(-10, -6), (10, -6), (10, 6), (-10, 6), (-10, -6)])
+
+        def fence(yard):
+            model = Model()
+            town_house(model, frame | ({"yard": yard} if yard else {}))
+            return [v for p in model.parts if p["color"] == "#123456" for v in p["vertices"]]
+
+        self.assertEqual({round(v[1], 3) for v in fence(None)}, {0, 1})
+        slope = dict(x0=-40, z0=-40, step=10, columns=9, cm=[-10 * (c - 4) for _ in range(9) for c in range(9)])
+        tops = [v[1] + v[0] / 100 for v in fence(dict(grade=slope)) if v[1] > .5]
+        self.assertTrue(all(abs(y - 1) < .02 for y in tops))
+        self.assertGreater(min(v[2] for v in fence(None)), 13.9)
+        road = [[-30, 12], [30, 12], [30, 18], [-30, 18]]
+        self.assertLess(max(v[2] for v in fence(dict(ways=[road]))), 11.3)
+
+    def test_quiet_sides_borrow_the_front_windows_but_not_towards_a_neighbour(self):
+        def glass(yard=None, **more):
+            model = Model()
+            frame = dict(width=24, depth=16, height=10, floors=2, id="test", anchors={"street": [0, 20]}, yard=yard or {},
+                         ring=[(-10, -6), (10, -6), (10, 6), (-10, 6), (-10, -6)],
+                         params=dict(front_at="street", eave_m=6, colors=dict(wall="#ba7351", roof="#553333", glass="#445566"),
+                                     quiet_sides=dict(levels=[dict(sill_m=1, height_m=1.4, width_m=1.2, frame="#ffffff")], **more)))
+            town_house(model, frame)
+            return [v for p in model.parts if p["color"] == "#445566" for v in p["vertices"]]
+
+        self.assertTrue({-1, 1} <= {round(v[0] / 10.1) for v in glass()})
+        wall = [[10.3, -8], [16, -8], [16, 8], [10.3, 8]]
+        self.assertFalse([v for v in glass(dict(houses=[wall])) if v[0] > 10])
+
+    def test_openings_seen_on_a_side_stand_where_they_were_read(self):
+        item = dict(at_m=3, width_m=1, sill_m=2, height_m=1, frame="#ffffff", color="#445567")
+        model = build(town_house, dict(
+            front_at="street", eave_m=6, colors=dict(wall="#ba7351", roof="#553333"),
+            roof=dict(parts=[dict(kind="gable", ridge="parallel", ridge_m=10)]),
+            facades=dict(left=dict(openings=[item, dict(item, sill_m=6.5)])),
+        ), {"street": [0, 10]})
+        panes = [v for p in model if p["color"] == "#445567" and p["kind"] == "mesh" for v in p["vertices"]]
+        self.assertEqual({round(v[1], 1) for v in panes}, {2, 3, 6.5, 7.5})
+        self.assertEqual(len({round(v[2], 1) for v in panes}), 2)
+
     def test_plain_by_default_and_unknown_pattern_rejected(self):
         self.assertTrue(all("pattern" not in p for p in self.house()))
         with self.assertRaisesRegex(ValueError, "walls"):

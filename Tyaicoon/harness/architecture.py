@@ -118,7 +118,61 @@ def architecture_catalogs(config, reference):
         yield path, entries
 
 
-def compile_architecture(context, buildings, geography):
+YARD_REACH_M, YARD_STEP_M = 27, 3
+
+
+def _yards(buildings, geography, terrain, metres_lon):
+    """What lies round a house, for recipes that also model its garden: the slope of the ground against the height
+    the model stands at (cm, on a square grid), the carriageways in reach and the neighbours' walls."""
+    from shapely.geometry import LineString, box
+    from shapely.strtree import STRtree
+
+    from .scene_tiles import elevation
+
+    def flat(geometry):
+        return [(x * metres_lon, y * 111132) for x, y in geometry]
+
+    ways = []
+    for feature in geography["features"]:
+        kind, p = feature["properties"].get("kind"), feature["properties"]
+        line = feature["geometry"]
+        if kind == "road" and line["type"] == "LineString" and len(line["coordinates"]) > 1 and not p.get("bridge"):
+            width = p.get("width") or p.get("width_m") or (p["lanes"] * 3.1 if p.get("lanes") else 4.5)
+            ways.append(LineString(flat(line["coordinates"])).buffer(float(width) / 2, cap_style="flat"))
+    houses = [(f["id"], Polygon(flat(f["geometry"]["coordinates"][0]))) for f in buildings["features"]
+              if f["geometry"]["type"] == "Polygon"]
+    way_tree, house_tree = STRtree(ways), STRtree([h for _, h in houses])
+
+    def yard(target, lon, lat, ring):
+        ox, oy = lon * metres_lon, lat * 111132
+        xs, zs = zip(*ring)
+        x0, x1 = min(xs) - YARD_REACH_M, max(xs) + YARD_REACH_M
+        z0, z1 = min(zs) - YARD_REACH_M, max(zs) + YARD_REACH_M
+
+        def local(polygon):
+            return [[round(x - ox, 2), round(oy - y, 2)] for x, y in polygon.simplify(0.05).exterior.coords]
+
+        window = box(ox + x0, oy - z1, ox + x1, oy - z0)
+        near = box(ox + min(xs) - 4, oy - max(zs) - 4, ox + max(xs) + 4, oy - min(zs) + 4)
+        result = dict(
+            ways=[local(ways[i]) for i in sorted(way_tree.query(window, "intersects"))],
+            houses=[local(houses[i][1]) for i in sorted(house_tree.query(near, "intersects")) if houses[i][0] != target],
+        )
+        if terrain:
+            base = elevation(terrain, 0, lon, lat)
+            columns, rows = int((x1 - x0) / YARD_STEP_M) + 2, int((z1 - z0) / YARD_STEP_M) + 2
+            result["grade"] = dict(
+                x0=round(x0, 2), z0=round(z0, 2), step=YARD_STEP_M, columns=columns,
+                cm=[round(100 * (elevation(terrain, 0, lon + (x0 + c * YARD_STEP_M) / metres_lon,
+                                           lat - (z0 + r * YARD_STEP_M) / 111132) - base))
+                    for r in range(rows) for c in range(columns)],
+            )
+        return result
+
+    return yard
+
+
+def compile_architecture(context, buildings, geography, terrain=None):
     """Resolve recipes against stable geographic IDs before the game loads."""
     if not (context.config.get("architecture_file") or context.config.get("architecture_imports")):
         return []
@@ -138,6 +192,7 @@ def compile_architecture(context, buildings, geography):
     targets = set()
     osm = None
     catalogs = architecture_catalogs(context.config, context.reference)
+    yard = None
     for spec in (entry for _, entries in catalogs for entry in entries):
         target = spec["target"]
         if target in targets or target not in features:
@@ -169,6 +224,9 @@ def compile_architecture(context, buildings, geography):
         frame["anchors"] = {name: local([coords])[0] for name, coords in spec.get("anchors", {}).items()}
         if "params" in spec:
             frame["params"] = spec["params"]
+        if spec["recipe"] == "town_house" and not spec.get("ground_anchor"):
+            yard = yard or _yards(buildings, geography, terrain, metres_lon)
+            frame["yard"] = yard(target, lon, lat, ring)
         if spec.get("mapped_paths"):
             frame["mapped_paths"] = {}
             for name, feature_id in spec["mapped_paths"].items():

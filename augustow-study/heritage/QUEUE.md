@@ -230,3 +230,7 @@ DALEJ: Storczykowa, Licealna.
 TYPY: `tools/plain.py` – `low` (niski dom), `cube` (kostka), `twins` (połówka bliźniaka z lat 70.; `back` = cofnięty
 kawałek frontu, `sills` = poziomy okien). Każda ulica ma `tools/<ulica>.py` i przedziały lat w `heritage/dates-<ulica>.json`.
 Kościuszki 10 we wrześniu 2024 było w budowie – wygląd zgadywany, do sprawdzenia na miejscu.
+
+## Boki domów (życzenie: sprawdzać każdy dom, o ile widać bok)
+Punkty widokowe: 309 ścian w centrum (Rynek, 3 Maja, Mostowa, Wojska Polskiego, Skorupki, Kościelna, Hoża). Zmierzone wpisy w `tools/sides.py`; reszta ma boki z automatu (`quiet_sides`).
+Zrobione: Rynek 11, 12, 20, 28.
