@@ -21,6 +21,7 @@ import garrison
 import rozebrane
 import nadnetta
 import widok
+import z_lotu
 import z_wiezy
 import rozebrane_ulice
 import willa
@@ -446,6 +447,7 @@ def main():
         if w.get("id") not in z_wiezy.REPLACED and (w.get("id") in old or w.get("id") in built and dates.stood(built[w.get("id")], YEAR))]
     ghosts += [z_wiezy.market1(ghost), *z_wiezy.row6(ghost), *z_wiezy.stalls(ghost), *dluga.houses(ghost), plywalnia.pool(ghost), *kasyno.houses(ghost)]
     ghosts += z_wiezy.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
+    ghosts += z_lotu.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
     gone = set()
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)
@@ -462,7 +464,7 @@ def main():
     old -= {way for way, there in dated.items() if there is False}
     old |= timber | set(z_wiezy.BEFORE)
     later = {way for way, there in dated.items() if there is False and way in everything} - timber - set(z_wiezy.BEFORE)
-    later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and surely_later(
+    later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and known.get(w.get("id"), {}).get("built", [None, None])[1] != 1944 and surely_later(
         w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), modelled.get(w.get("id")))}
     print(len(later), "buildings of after the war left out")
     later |= kasyno.built_later(ways, metres) - old

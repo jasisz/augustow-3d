@@ -1,0 +1,146 @@
+"""Houses that stand on the aerial photographs of 26 and 30 October 1944 (NARA, RG 373, GX 12391) and are gone today.
+
+Only the sunlit slope and the shadow can be read: the place within a few metres, the length, sometimes the height. So they are all white, and the far slope is guessed.
+"""
+import math
+
+from shapely.geometry import Polygon
+
+from dluga import colors
+from kasyno import lonlat
+from rajgrodzka import Pen
+
+# key of the survey, corners in metres east and north of the basilica's origin, height from the shadow (None: not readable), district
+ROOFS = [
+    ('G001', [(-239.4, 416.3), (-221.7, 407.0), (-217.5, 415.3), (-235.2, 424.5)], 5, 'north of Rynek'),
+    ('G002', [(-204.5, 413.5), (-190.9, 407.5), (-188.3, 413.3), (-201.9, 419.4)], None, 'north of Rynek'),
+    ('G003', [(-11.1, 398.5), (-1.5, 395.3), (0.7, 401.7), (-8.9, 404.9)], 3, 'north of Rynek'),
+    ('G004', [(85.3, 394.8), (96.5, 389.6), (99.3, 395.8), (88.1, 401.0)], 3, 'north of Rynek'),
+    ('G005', [(145.4, 422.5), (154.3, 434.6), (148.1, 439.0), (139.2, 427.0)], None, 'north of Rynek'),
+    ('G006', [(-11.6, 381.5), (-2.8, 376.4), (0.0, 381.4), (-8.8, 386.4)], 3, 'Mostowa / Kilińskiego'),
+    ('G007', [(-23.1, 259.7), (-7.8, 250.3), (-3.4, 257.5), (-18.8, 266.8)], 5, 'Mostowa / Kilińskiego'),
+    ('G008', [(-40.2, 283.9), (-26.2, 275.5), (-23.7, 279.8), (-37.7, 288.2)], None, 'Mostowa / Kilińskiego'),
+    ('G009', [(26.2, 183.5), (48.9, 172.2), (51.3, 177.0), (28.6, 188.3)], None, 'Mostowa / Kilińskiego'),
+    ('G010', [(98.4, 269.3), (113.0, 261.0), (115.4, 265.1), (100.7, 273.5)], None, 'Mostowa / Kilińskiego'),
+    ('G011', [(244.2, 425.5), (253.4, 418.3), (258.0, 424.3), (248.8, 431.5)], 4, 'Netta / Sienkiewicza'),
+    ('G012', [(216.3, 412.0), (225.9, 406.4), (229.1, 412.0), (219.6, 417.6)], 3, 'Netta / Sienkiewicza'),
+    ('G013', [(285.7, 165.4), (298.1, 157.0), (302.9, 164.0), (290.5, 172.4)], 3, 'Netta / Sienkiewicza'),
+    ('G015', [(409.0, 2.7), (421.8, -2.1), (424.2, 4.3), (411.4, 9.1)], None, 'Netta / Sienkiewicza'),
+    ('G016', [(1084.3, 519.3), (1096.3, 516.0), (1097.5, 520.2), (1085.5, 523.5)], 2, 'Partyzantów east'),
+    ('G017', [(1027.9, 520.4), (1045.2, 515.4), (1047.3, 522.7), (1030.1, 527.7)], 4, 'Partyzantów east'),
+    ('G018', [(1077.1, 440.9), (1083.1, 448.2), (1078.0, 452.4), (1072.0, 445.1)], None, 'Partyzantów east'),
+    ('G019', [(708.2, 73.3), (731.8, 76.9), (730.8, 83.7), (707.2, 80.1)], 3, 'island and east bank'),
+    ('G020', [(709.8, 41.5), (728.6, 28.6), (734.0, 36.6), (715.2, 49.5)], 6, 'island and east bank'),
+    ('G021', [(782.3, 15.6), (795.5, 8.0), (799.3, 14.6), (786.1, 22.2)], None, 'island and east bank'),
+    ('G022', [(932.8, 99.8), (956.3, 84.1), (964.3, 96.1), (940.8, 111.8)], 6, 'island and east bank'),
+    ('G023', [(977.3, 66.1), (986.9, 79.7), (980.7, 84.1), (971.1, 70.5)], 4, 'island and east bank'),
+    ('G024', [(967.3, 120.5), (978.9, 134.9), (971.7, 140.7), (960.1, 126.3)], None, 'island and east bank'),
+    ('G026', [(1089.6, 147.7), (1100.8, 142.5), (1104.6, 150.5), (1093.4, 155.7)], 6, 'Portowa / port'),
+    ('G027', [(353.1, -175.8), (366.4, -182.9), (370.7, -174.8), (357.4, -167.7)], 4, 'Młyńska / canal and lock'),
+    ('G028', [(373.5, -182.5), (390.2, -190.0), (393.5, -182.8), (376.9, -175.2)], 3, 'Młyńska / canal and lock'),
+    ('G029', [(384.7, -213.7), (398.5, -220.8), (402.9, -212.3), (389.1, -205.2)], 5, 'Młyńska / canal and lock'),
+    ('G030', [(419.1, -215.1), (436.5, -224.3), (441.4, -215.1), (423.9, -205.9)], 6, 'Młyńska / canal and lock'),
+    ('G031', [(583.0, -210.4), (637.6, -236.7), (642.9, -225.8), (588.3, -199.5)], 6, 'Młyńska / canal and lock'),
+    ('G032', [(602.9, -323.3), (615.8, -330.5), (621.1, -321.0), (608.2, -313.8)], 5, 'Młyńska / canal and lock'),
+    ('G033', [(398.1, -335.3), (410.5, -342.0), (413.9, -335.7), (401.4, -329.0)], 3, 'Młyńska / canal and lock'),
+    ('G034', [(1137.1, -259.6), (1147.5, -245.7), (1142.0, -241.5), (1131.5, -255.4)], None, 'canal suburbs'),
+    ('G035', [(1332.5, -375.9), (1343.0, -382.9), (1347.3, -376.3), (1336.9, -369.3)], None, 'canal suburbs'),
+    ('G036', [(1382.5, -423.9), (1393.8, -432.7), (1399.1, -425.7), (1387.8, -417.0)], None, 'canal suburbs'),
+    ('G041', [(2318.3, 1637.7), (2337.0, 1629.6), (2341.8, 1640.4), (2323.0, 1648.6)], 5, 'lake shore / railway'),
+    ('G042', [(-365.0, 51.1), (-346.0, 42.8), (-342.4, 51.1), (-361.4, 59.4)], 5, 'west Rynek'),
+    ('G043', [(-343.7, 32.4), (-326.7, 23.1), (-323.1, 29.5), (-340.1, 38.8)], 4, 'west Rynek'),
+    ('G044', [(108.7, -100.7), (121.4, -109.0), (126.0, -102.1), (113.3, -93.7)], 3, '3 Maja / church'),
+    ('G045', [(0.0, -200.0), (11.4, -206.3), (14.4, -200.8), (3.1, -194.4)], 3, '3 Maja / church'),
+    ('G046', [(-362.9, -173.0), (-340.3, -186.7), (-335.1, -178.1), (-357.8, -164.5)], 5, 'Wojska Polskiego'),
+    ('G047', [(-301.3, -201.3), (-287.7, -207.8), (-285.2, -202.9), (-298.8, -196.2)], None, 'Wojska Polskiego'),
+    ('G048', [(-258.3, -174.4), (-233.9, -183.7), (-230.4, -174.4), (-254.7, -165.1)], None, 'Wojska Polskiego'),
+    ('G049', [(-101.1, -65.7), (-82.5, -75.0), (-78.7, -67.6), (-97.4, -58.2)], 5, 'Wojska Polskiego'),
+    ('G050', [(-486.3, 497.9), (-462.7, 484.3), (-458.7, 491.4), (-482.3, 505.0)], 4, 'western frontage'),
+    ('G051', [(-826.1, 396.4), (-812.6, 387.9), (-808.4, 394.7), (-822.0, 403.2)], None, 'western frontage'),
+    ('G052', [(-611.2, 413.3), (-587.7, 397.7), (-583.9, 403.6), (-607.5, 419.1)], None, 'western frontage'),
+    ('G053', [(-564.5, 319.2), (-549.0, 308.2), (-544.0, 315.2), (-559.5, 326.3)], None, 'western frontage'),
+    ('G054', [(-190.5, 623.6), (-180.5, 615.9), (-176.0, 621.6), (-186.0, 629.4)], 4, 'Nadrzeczna'),
+    ('G055', [(-146.4, 628.0), (-130.6, 608.5), (-126.4, 612.0), (-142.1, 631.5)], None, 'Nadrzeczna'),
+    ('G056', [(-126.7, 618.0), (-117.7, 605.3), (-112.8, 608.7), (-121.8, 621.5)], None, 'Nadrzeczna'),
+    ('G057', [(-140.1, 600.3), (-131.4, 588.8), (-127.6, 591.7), (-136.4, 603.2)], None, 'Nadrzeczna'),
+    ('G058', [(-123.2, 584.9), (-113.0, 578.4), (-110.0, 583.0), (-120.3, 589.5)], 3, 'Nadrzeczna'),
+    ('G059', [(-159.8, 520.0), (-151.1, 514.0), (-147.9, 518.5), (-156.7, 524.5)], 4, 'Nadrzeczna'),
+    ('G060', [(-108.1, 490.9), (-97.1, 483.4), (-93.2, 489.1), (-104.2, 496.6)], 4, 'Nadrzeczna'),
+    ('G062', [(516.8, -297.4), (523.8, -287.0), (518.2, -283.3), (511.2, -293.6)], None, 'canal / west bank'),
+    ('G063', [(-805.6, -231.3), (-795.0, -236.3), (-792.3, -230.7), (-802.9, -225.7)], 4, 'southwest gardens'),
+    ('G064', [(-625.3, -239.8), (-614.7, -244.2), (-611.8, -237.3), (-622.4, -232.9)], 6, 'southwest gardens'),
+    ('G065', [(-557.9, -507.8), (-545.4, -512.8), (-543.1, -507.0), (-555.6, -502.0)], 4, 'southwest gardens'),
+    ('G066', [(-594.4, -562.2), (-578.8, -569.7), (-574.7, -561.3), (-590.3, -553.8)], 4, 'southwest gardens'),
+    ('G067', [(-468.6, -488.1), (-453.0, -495.0), (-449.2, -486.4), (-464.9, -479.5)], 7, 'southwest gardens'),
+    ('G068', [(-493.7, -497.8), (-480.0, -506.0), (-476.5, -500.0), (-490.2, -491.9)], 4, 'southwest gardens'),
+    ('G069', [(-503.2, -525.5), (-489.4, -531.1), (-487.1, -525.4), (-500.8, -519.7)], 4, 'southwest gardens'),
+    ('G070', [(-714.6, -567.4), (-691.4, -579.9), (-687.6, -572.8), (-710.7, -560.3)], 4, 'southwest gardens'),
+    ('G071', [(466.1, -371.4), (478.8, -377.4), (482.2, -370.2), (469.5, -364.2)], 5, 'south of canal'),
+    ('G072', [(486.2, -383.7), (500.9, -391.0), (504.8, -383.3), (490.1, -375.9)], 4, 'south of canal'),
+    ('G073', [(645.3, -378.1), (662.6, -386.8), (666.0, -379.9), (648.7, -371.2)], 5, 'south of canal'),
+    ('G074', [(884.3, -411.6), (897.9, -424.3), (903.4, -418.4), (889.7, -405.7)], 4, 'south of canal'),
+    ('G075', [(900.7, -485.2), (911.0, -475.5), (907.0, -471.1), (896.6, -480.8)], None, 'south of canal'),
+    ('G078', [(1073.4, -912.9), (1083.8, -920.8), (1088.1, -915.1), (1077.7, -907.2)], 5, 'southern crossings'),
+    ('G079', [(928.3, -850.2), (938.3, -846.9), (936.4, -841.3), (926.4, -844.6)], 4, 'southern crossings'),
+    ('G082', [(2900.8, 1074.8), (2916.9, 1066.3), (2921.3, 1074.7), (2905.2, 1083.2)], None, 'railway station'),
+    ('G084', [(469.4, -410.1), (485.9, -419.8), (489.7, -413.3), (473.2, -403.6)], 5, 'south of canal'),
+    ('G085', [(192.8, 406.1), (205.6, 400.8), (207.6, 405.7), (194.8, 411.0)], None, 'Mostowa / Netta'),
+    ('G086', [(531.3, -164.8), (547.5, -173.3), (550.9, -166.9), (534.6, -158.4)], None, 'Młyńska / canal and lock'),
+    ('G087', [(546.2, -181.0), (561.5, -188.3), (564.5, -182.0), (549.2, -174.7)], None, 'Młyńska / canal and lock'),
+    ('G088', [(147.1, -299.5), (164.4, -309.5), (167.7, -303.6), (150.5, -293.6)], 4, 'Hoża'),
+    ('G089', [(-393.6, -421.4), (-380.1, -428.9), (-376.9, -423.2), (-390.4, -415.7)], None, 'Wojska Polskiego'),
+]
+
+
+def lost(ghost, number, key, plan, high, where):
+    (ax, ay), (bx, by), w, d, face, mid = plan
+    rise = max(1.4, min(3.4, d * .38))
+    eave = max(2.6, (high or 5) - rise)
+    floors = 2 if eave > 5 else 1
+    white, sheet = "#eceae4", "#d3d0c8"
+    P, count = Pen(), max(2, round(w / 3.6))
+    for a, b in (((0, 0), (w, 0)), ((w, d), (0, d))):
+        for k in range(count):
+            for f in range(floors):
+                low = eave / floors * f + .9
+                P.window(a, b, w * (k + .5) / count, 1, low, low + min(1.5, eave / floors - 1.2), 2, 2, "#dcd9d1", "#8d9499", "#f6f4ef")
+    return ghost(number, "Dawny dom (nie istnieje)", lonlat(*mid), face, w, d,
+                 dict(colors=colors(white, sheet, plinth="#d9d6cf"), bodies=[dict(rect_m=[0, w, 0, d], height_m=eave, plinth_m=.3, color=white)],
+                      roofs=[dict(rect_m=[0, w, 0, d], kind="gable", ridge="parallel", eave_m=eave, ridge_m=eave + rise, overhang_m=.3, color=sheet, verge_m=.2, gable=white)],
+                      stacks=[], blocks=P.blocks),
+                 f"Roof {key} of the survey of the aerial photographs of October 1944 ({where}): the place within a few metres and the length are read, "
+                 + ("the height comes from the shadow, " if high else "the height is guessed, ") + "the far slope, walls and windows are guessed.")
+
+
+def frame(ring):
+    """The long front turned to the sun (south), the depth grown northwards: the slope in shadow does not show."""
+    ring = list(ring)
+    if math.dist(ring[0], ring[1]) < math.dist(ring[1], ring[2]):
+        ring = ring[1:] + ring[:1]
+    a, b, c, d = ring
+    if (a[1] + b[1]) > (c[1] + d[1]):
+        a, b, c, d = c, d, a, b
+    w, deep = math.dist(a, b), math.dist(b, c)
+    inward = ((c[0] - b[0]) / deep, (c[1] - b[1]) / deep)
+    return a, b, w, deep, inward
+
+
+def houses(ghost, taken=(), kept=()):
+    """`taken`: plans of lost houses known better; `kept`: (way, plan) of old houses that still stand. Those come first."""
+    known = [(n, p) for n, p in (*taken, *kept)]
+    out = []
+    for number, (key, ring, high, where) in enumerate(ROOFS, 314):
+        a, b, w, deep, inward = frame(ring)
+        for d in (max(deep, min(9, deep * 1.5)), deep):
+            corners = [a, b, (b[0] + inward[0] * d, b[1] + inward[1] * d), (a[0] + inward[0] * d, a[1] + inward[1] * d)]
+            plan = Polygon([lonlat(*p) for p in corners])
+            clash = [n for n, p in known if p.intersection(plan).area > .08 * plan.area]
+            if not clash:
+                break
+        if clash:
+            print("from the air:", key, "gives way to", clash[:3])
+            continue
+        mid = (sum(p[0] for p in corners) / 4, sum(p[1] for p in corners) / 4)
+        out.append(lost(ghost, number, key, (a, b, w, d, (-inward[0], -inward[1]), mid), high, where))
+        known.append((key, plan))
+    return out

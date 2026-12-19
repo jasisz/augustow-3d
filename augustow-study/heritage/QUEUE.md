@@ -301,4 +301,5 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [x] Długa z dwóch zdjęć: dawny sąd w miejscu kina Iskra, trzy nieistniejące domy, ceglana ściana Domu Turka, wazony na 3 Maja 12 (`tools/dluga.py`)
 - [x] Drewniana pływalnia na Necku i Biała Góra jako goły piasek (`tools/plywalnia.py`); położenie pływalni z dokładnością do kilkudziesięciu metrów
 - [x] Kasyno oficerskie i 19 nieistniejących bloków koszar (`tools/kasyno.py`); kasyno z dokładnością do ok. 20 m, obok dzisiejszej bieżni
-- [ ] Ekspozycje 151, 640 i 641 z 1944 są dopasowywalne do planu tak jak 639: sprawdzić Lipowiec, port, Zarzecze
+- [x] Dziewięć zdjęć lotniczych z października 1944 dopasowanych do planu; wynik dla każdego budynku w `heritage/dates-aerial.json`, zniknione domy w `tools/z_lotu.py`
+- [ ] Ulice, brzegi, port, wyspa i zieleń z 1944: rondo przy śluzie i baseny portowe są w „Dawniej” dzisiejsze
