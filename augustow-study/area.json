@@ -60854,6 +60854,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-252115466": {
+   "absent": true,
+   "evidence": "Pulled down: an empty plot behind a fence on Street View of 2024, though the map still has it.",
    "height_m": 4.3,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
@@ -112537,6 +112539,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-440237307": {
+   "absent": true,
+   "evidence": "The old house is gone; an unfinished house on another plan stands here on Street View of 2024, not yet mapped.",
    "height_m": 6.9,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
@@ -129174,6 +129178,8 @@
    }
   },
   "building-osm-way-439610476": {
+   "absent": true,
+   "evidence": "Pulled down: not standing on Street View of 2024, though the map still has it.",
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
    "finish": {
     "roof_color": "#7b7b77",
@@ -129634,7 +129640,7 @@
    "heading_deg": 20,
    "tilt_deg": 55
   },
-  "views": [
+  "seasons": true, "views": [
    {
     "label": "Dziś",
     "scene": "augustow-rynek-tiles"
@@ -129652,5 +129658,5 @@
   ]
  },
  "terrain_file": "terrain.json",
- "surveyed_trees_file": "trees.json"
+ "surveyed_trees_file": "trees.json", "surveyed_cover_file": "lawns.json"
 }

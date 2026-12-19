@@ -42,7 +42,7 @@ export const clockStorageKey = (timeZone, date) => 'city-clock-v2:' + timeZone +
 // - search: the page's query string; saved: the parsed session storage entry or null;
 // - openAt: the scene's opening hour (experience.default_hour, game view only); transit: the scene has a timetable;
 // - now: Date.now().
-// Order: ?time= (and the fixed instants of ?shots=1, ?bench=1, ?season=summer), then the saved session, then the
+// Order: ?time= or ?date= (and the fixed instants of ?shots=1, ?bench=1, ?season=summer), then the saved session, then the
 // present. The opening hour on the clock's date is only the fallback for a clock without a time zone, where "now"
 // cannot be told in the city's time.
 export function startInstant({spec, search = '', saved = null, openAt = null, transit = false, now = Date.now()}) {
@@ -53,19 +53,20 @@ export function startInstant({spec, search = '', saved = null, openAt = null, tr
   const scenario = params.get('season') === 'summer';
   // time=HH:MM or HH:MM:SS (checks that need a given second, such as a pedestrian phase).
   const timeMatch = /^((?:[01]\d|2[0-3]):[0-5]\d)(?::([0-5]\d))?$/.exec(params.get('time') ?? '');
-  const forced = timeMatch ? timeMatch[1] : fixedRun || scenario ? (transit ? '08:00' : '12:00') : null;
+  const dated = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') ?? '') ? params.get('date') : null;
+  const forced = timeMatch ? timeMatch[1] : dated && !fixedRun && !scenario ? civilParts(now, formatter).time : fixedRun || scenario ? (transit ? '08:00' : '12:00') : null;
   const hasSaved = Number.isFinite(saved?.instant);
   const opening = !forced && !hasSaved && !spec.timeZone && Boolean(openAt && spec.date && HHMM.test(openAt));
-  // Review aid: ?date=YYYY-MM-DD with ?time= moves the forced instant to another day (a summer evening against the
-  // scene's winter date); without ?time= it does nothing.
-  const forcedDate = timeMatch && /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') ?? '') ? params.get('date') : spec.date;
+  // ?date=YYYY-MM-DD is another day of the calendar (hud/versions.js): at the hour of ?time=, else at the present hour,
+  // with the clock running on from there.
+  const forcedDate = timeMatch || !fixedRun && !scenario ? dated ?? spec.date : spec.date;
   let instant = forced ? civilInstant(forcedDate, forced, formatter) + Number(timeMatch?.[2] ?? 0) * 1000
     : hasSaved ? saved.instant
       : opening ? civilInstant(spec.date, openAt, formatter)
         : now;
   // A check that needs moving traffic at a given hour passes speed= with time= (check-far-traffic.mjs): the clock then
   // runs from that instant at that speed and never goes live, which choosing 1x in the menu would do.
-  const forcedSpeed = [0, 1, 60, 600].includes(Number(params.get('speed'))) ? Number(params.get('speed')) : 0;
+  const forcedSpeed = params.has('speed') && [0, 1, 60, 600].includes(Number(params.get('speed'))) ? Number(params.get('speed')) : dated && !timeMatch && !fixedRun && !scenario ? 1 : 0;
   const speed = forced ? forcedSpeed : [0, 1, 60, 600].includes(saved?.speed) ? saved.speed : 1;
   if (!forced && hasSaved && Number.isFinite(saved?.savedAt)) instant += Math.max(0, now - saved.savedAt) * speed;
   const source = forced ? (timeMatch ? 'time parameter' : 'fixed run') : hasSaved ? 'saved session' : opening ? 'opening hour' : 'present';

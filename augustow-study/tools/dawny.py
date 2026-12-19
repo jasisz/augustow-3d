@@ -211,6 +211,9 @@ def river_church():
         "today's skatepark, as remembered locally (the points on maps differ by some 50 m); which way the belfry faced is assumed.")
 
 
+SW_WING = (-.573, -.819)                  # its gable in today's outline (way 250102563): 11 m between two mapped corners
+
+
 def butchers_prayer_house():
     W, L = 11, 17.3
     brick, dark = "#8f5a48", "#6b3f34"
@@ -219,12 +222,12 @@ def butchers_prayer_house():
         st += S(s, "window", 2.6, 6.6, 10.6, 14.6, sill_m=3.2, height_m=2.3, width_m=1.1, arched=True)
     band = [dict(side=s, from_m=.02, to_m=m, low_m=y, high_m=y + h, color=dark, pattern="brick", offset_m=.07)
             for s, m in (("front", W - .02), ("left", L - .02), ("right", L - .02)) for y, h in ((2.5, .2), (6.7, .45))]
-    return ghost(5, "Synagoga Jatke Klojz (1925–1928, dziś tył Urzędu Skarbowego)", (22.97645, 53.84288), minus(NE), W, L, dict(
+    return ghost(5, "Synagoga Jatke Klojz (1925–1928, dziś tył Urzędu Skarbowego)", (22.976283, 53.842836), SW_WING, W, L, dict(
         colors=colors(brick, "#6b5f57", "#c08a70", plinth="#7a5446"), bodies=[dict(rect_m=[0, W, 0, L], height_m=7.2, pattern="brick")],
         roofs=[dict(rect_m=[0, W, 0, L], kind="gable", ridge="perpendicular", eave_m=7.2, ridge_m=10.4, overhang_m=.4, gable=brick, pattern="brick")],
         stacks=st, paint=band),
         "From photographs of 1945 in the memorial book: a bare brick gable with four round-headed windows and a round one above. The rear wing of "
-        "today's tax office.")
+        "today's tax office, and it stands on that wing's mapped outline.")
 
 
 def evangelical_church():

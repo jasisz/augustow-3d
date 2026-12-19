@@ -64,7 +64,8 @@ export function wrapV1(scene) {
 // tiles reproduce the version 1 ground texel for texel: grid nodes as geometryFor placed them (lattice
 // rows x columns over the bbox, now without the 256 cap) and the raster at the version 1 density
 // min(1.6, 2048 / extent) px/m. A merged bundle (city lattice or several districts) uses its lattice step
-// and 1.6 px/m, the plan's per-tile density; `{parcels: 'fine'}` asks for 1.6 px/m everywhere.
+// and 1.6 px/m, the plan's per-tile density, and so does a scene wider than 4 km; `{parcels: 'fine'}` asks for
+// 1.6 px/m everywhere.
 export function tileInfo(manifest = {}, {parcels = 'scene'} = {}) {
   const origin = manifest.wrapped ? null : manifest.origin ?? null;
   let center = [0, 0], ground = null;
@@ -81,7 +82,9 @@ export function tileInfo(manifest = {}, {parcels = 'scene'} = {}) {
     const merged = Boolean(step) || lattices.length > 1;
     const [columns, rows] = step ? [Math.round(width / step) + 1, Math.round(depth / step) + 1]
       : lattices.length ? [lattices[0].columns, lattices[0].rows] : [2, 2];
-    const scale = parcels === 'fine' || merged ? 1.6 : Math.min(1.6, 2048 / Math.max(width, depth));
+    // One raster of 2048 px over a wide scene leaves texels of several metres: no lawn or yard survives that.
+    const wide = Math.max(width, depth) > 4096;
+    const scale = parcels === 'fine' || merged || wide ? 1.6 : Math.min(1.6, 2048 / Math.max(width, depth));
     ground = {x0, z0, x1, z1, columns: Math.max(2, columns), rows: Math.max(2, rows), bbox: manifest.bbox,
       raster: [Math.max(2, Math.ceil(width * scale)), Math.max(2, Math.ceil(depth * scale))]};
   }

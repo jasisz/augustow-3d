@@ -2,7 +2,7 @@
 """Repair polygonal parts while retaining courtyards."""
 import math
 
-from shapely import make_valid
+from shapely import GEOSException, make_valid
 from shapely.geometry import MultiPolygon
 
 
@@ -17,7 +17,11 @@ def _polygon_parts(geometry):
 
 
 def _as_polygon(geometry):
-    parts = _polygon_parts(make_valid(geometry))
+    try:
+        repaired = make_valid(geometry)
+    except GEOSException:  # GEOS's line-based repair gives up on some rings that collapse to a line
+        repaired = make_valid(geometry, method="structure", keep_collapsed=False)
+    parts = _polygon_parts(repaired)
     if not parts:
         return None
     if len(parts) == 1:

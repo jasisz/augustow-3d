@@ -20,6 +20,7 @@ import {TREE_CASCADE_LAYERS, TREE_LAYERS, treeOptions} from './vegetation.js';
 import {platformPicker} from './transport-stops.js';
 import {familyNames} from './fabric-materials.js';
 import * as THREE from 'three';
+import {dressTheSeason} from './season.js';
 import { createCameraRig } from './camera-rig.js';
 import {formatTag, language, tr, trData, trn} from './locale.js';
 import { resolveExperience } from './experience.js';
@@ -64,6 +65,7 @@ import { fadePartner } from './hlod-fade.js';
 import { deferCreatives } from './outdoor-advertising.js';
 import './style.css';
 import {citySettings} from './city-settings.js';
+dressTheSeason();
 
 const element = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);

@@ -101,9 +101,27 @@ export function rasterParcels(features, bbox, width, height, makeCanvas = defaul
     }
     return paint.getImageData(0, 0, canvas.width, canvas.height).data;
   }
-  const pixels = draw(0), classes = draw(1);
+  const pixels = draw(0), classes = settleClasses(draw(1), canvas.width, canvas.height);
   for (let i = 0; i < pixels.length; i += 4) pixels[i + 3] = classes[i];
   return new Uint8Array(pixels.buffer);
+}
+
+// The canvas smooths the edges of a fill, and a class is a name, not an amount: half way between lawn and unknown
+// ground lies paving. A blended texel takes the class of a neighbour that has one.
+export function settleClasses(data, width, height) {
+  const known = new Uint8Array(256);
+  for (const [, detail] of Object.values(materials)) known[Math.min(255, detail * 40)] = 1;
+  known[PAINT_CLASS] = 1;
+  const row = width * 4;
+  for (let y = 0, i = 0; y < height; y++) {
+    for (let x = 0; x < width; x++, i += 4) {
+      if (known[data[i]]) continue;
+      if (x > 0) data[i] = data[i - 4];  // settled already
+      else if (y > 0) data[i] = data[i - row];
+      else data[i] = Math.min(255, materials.unknown[1] * 40);
+    }
+  }
+  return data;
 }
 
 export function terrainParcels(tile) {

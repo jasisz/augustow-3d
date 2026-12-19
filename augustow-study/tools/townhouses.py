@@ -4107,7 +4107,7 @@ def _tax_office():
     e = _estate(250102563, "Urząd Skarbowy, ul. Żabia 7 (w tylnym skrzydle dawna synagoga Jatke Klojz)", [22.9764577, 53.8431164], -36, red, bodies, S,
         "office ridge 15.2 m and eaves 8.3 m, low wing 9.4 m, the two rear wings with ridges of 10.4 m and eaves of 7-8 m.",
         "yellow brick with red and cream accents and a projecting entrance on Zabia; plastered rear wings under red sheet, with an old "
-        "brick cornice. The rear wing with the gable towards Jonkajtysa is taken for the prayer house of 1925-1928, after the project author, "
+        "brick cornice. The rear wing with the gable towards Jonkajtysa is taken for the prayer house of 1925-1928, after local knowledge, "
         "Wikipedia and the 1966 memorial book; how the two rear wings split between old and new is an estimate.",
         base=4.4, paint=P, wall=white, niches=[[20.4, 25.7, -1, 1.0]],
         signs=[dict(side="front", at_m=21.8, base_m=b, height_m=.36, text=t, color="#f2f0ea", out_m=1.97) for t, b in (("URZĄD", 4.85), ("SKARBOWY", 4.2))])

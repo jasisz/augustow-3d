@@ -49,7 +49,7 @@ export function createHud({data, params, element, controls, camera, canvas, mode
   // --- Places, and the time arc: only one of them is open at a time.
   let time = null;
   if (graphics) installGraphics(element('hud'), graphics, motion, currentUrl);
-  installVersions(element('hud'), {views: data.experience?.views, sceneUrl, defaultScene: import.meta.env?.VITE_DEFAULT_SCENE || citySettings.scene,
+  installVersions(element('hud'), {views: data.experience?.views, seasons: data.experience?.seasons, clock, sceneUrl, defaultScene: import.meta.env?.VITE_DEFAULT_SCENE || citySettings.scene,
     currentUrl, currentCamera, frame});
   const search = createPlaceSearch({
     addresses, index: indexLoader(data.search, sceneUrl), root: element('place-search'), form: element('place-form'), input: element('place-input'), openButton: element('place-open'),

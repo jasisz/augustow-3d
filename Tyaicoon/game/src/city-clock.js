@@ -1,5 +1,6 @@
 import {tr} from './locale.js';
 import * as THREE from 'three';
+import {season, seasonOf} from './season.js';
 import {setBuildingTime} from './building-light.js';
 import {skyLook, skyState, sunDirection} from './sun.js';
 import {buildingTime, civilInstant, civilParts, clockStorageKey, lightAt, startInstant} from './start-time.js';
@@ -198,6 +199,15 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
   paint();
   // "Now": back to the city's live time, the clock running at real speed (seek pauses it at a chosen hour).
   function goLive() {
+    const here = new URL(location.href);
+    if (here.searchParams.has('date')) {
+      // Back from another day: the season is drawn when the page opens, so a different one needs a new start.
+      const today = civilParts(Date.now(), formatter).date;
+      here.searchParams.delete('date');
+      here.searchParams.delete('time');
+      if (seasonOf(today) !== season) { location.assign(here); return; }
+      history.replaceState(history.state, '', here);
+    }
     instant = Date.now();
     live = true;
     speed = 1;

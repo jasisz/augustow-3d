@@ -460,8 +460,39 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     // Refine boundary blocks to the leaf lattice and join the coarse interior with a
     // transition fan. Only blocks next to the perimeter need additional triangles.
     const renderStride = grid.renderStride ?? 1;
+    // A coarse block that would rise through a street lying on it keeps the leaf lattice too: streets are laid on the
+    // full terrain at every level, so on a bank the simplified ground would cover them from afar.
+    const streetBlocks = new Set(), buried = new Map();
+    if (renderStride > 1) for (const f of tile.geography ?? []) {
+      if (!['road', 'path'].includes(f.properties.kind) || f.geometry.type !== 'LineString') continue;
+      const line = f.geometry.coordinates.map(project);
+      for (let k = 1; k < line.length; k++) {
+        const [x0, z0] = line[k - 1], [x1, z1] = line[k], steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 4));
+        for (let n = 0; n <= steps; n++) for (const [ax, az] of [[0, 0], [4, 4], [-4, 4], [4, -4], [-4, -4]]) {
+          const i = Math.floor((x0 + (x1 - x0) * n / steps + ax + ox - grid.x0) / dx / renderStride);
+          const j = Math.floor((z0 + (z1 - z0) * n / steps + az + oz - grid.z0) / dz / renderStride);
+          streetBlocks.add(i * renderStride + ',' + j * renderStride);
+        }
+      }
+    }
+    const buries = (i, j) => {
+      const key = i + ',' + j;
+      if (!streetBlocks.has(key)) return false;
+      if (!buried.has(key)) {
+        const ei = Math.min(i + renderStride, nColumns - 1), ej = Math.min(j + renderStride, nRows - 1);
+        const a = point(i, j)[1], b = point(i, ej)[1], c = point(ei, j)[1], d = point(ei, ej)[1];
+        let over = false;
+        for (let y = j; y <= ej && !over; y++) for (let x = i; x <= ei && !over; x++) {
+          const u = (x - i) / (ei - i), v = (y - j) / (ej - j);
+          const coarse = u + v <= 1 ? a + u * (c - a) + v * (b - a) : d + (1 - u) * (b - d) + (1 - v) * (c - d);
+          over = coarse - point(x, y)[1] > streetOffset * 0.6;
+        }
+        buried.set(key, over);
+      }
+      return buried.get(key);
+    };
     const edgeBlock = (i, j) => i <= i0 || j <= j0 ||
-      Math.min(i + renderStride, nColumns - 1) > i1 || Math.min(j + renderStride, nRows - 1) > j1;
+      Math.min(i + renderStride, nColumns - 1) > i1 || Math.min(j + renderStride, nRows - 1) > j1 || buries(i, j);
     const emit = triangle => {
       let polygon = triangle;
       if (!polygon.every(p => p[0] >= g.x0 && p[0] <= g.x1 && p[2] >= g.z0 && p[2] <= g.z1)) {

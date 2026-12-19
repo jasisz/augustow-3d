@@ -16,7 +16,7 @@ DATES = {
     "245869278": (1900, 1939, "plain two-storey house"), "245868497": (1920, 1960, "low house, attic later"), "245868498": (1965, 1985, "brick shop house with a passage"),
     "245868353": (1994, 2006, "house with a gabled bay"), "245867438": (1920, 1960, "low house, attic later"), "245867439": (1925, 1965, "low house, attic later"), "245272662": (2010, 2022, "new villa"),
     "245868354": (1996, 2008, "grey house with curved attics"), "245865943": (1965, 1985, "left half of a pair of cube houses"), "245852698": (1965, 1985, "cube house with a terrace"),
-    "245852699": (1880, 1930, "low brick house, asbestos roof later"), "245852381": (1992, 2004, "brick house with a stair tower"), "245852382": (1992, 2004, "brick house with a stair tower"), "245851909": (1995, 2008, "shop house with three dormers, newly faced"),
+    "245852699": (1880, 1935, "low timber house, asbestos roof later"), "245852381": (1992, 2004, "brick house with a stair tower"), "245852382": (1992, 2004, "brick house with a stair tower"), "245851909": (1995, 2008, "shop house with three dormers, newly faced"),
 }
 
 
@@ -167,9 +167,9 @@ def entries(h):
          dict(wall="#d9bd85", trim="#c2a66d", plinth="#a5947a", roof="#5f5a55", frame="#f5f4ef", door="#6d4a38", glass="#55626a", rail="#8a4038"), anchors=at(22.9754771, 53.8402675), eave_m=6.9, plinth_m=.8, roof=dict(overhang_m=.4, parts=[dict(kind="hip", ridge="perpendicular", ridge_m=9.4, rect_m=[0, 8.1, 0, 10.3])]),
          annexes=[dict(rect_m=[8.1, 11, 2, 13], height_m=3.9, color="#d9bd85", top="#a5947a")], storeys=[dict(sill_m=1.6, height_m=1.5, width_m=1.7, bays_t_m=[2.2, 5.9]), dict(sill_m=4.6, height_m=1.5, width_m=1.7, bays_t_m=[2.2, 5.9])], front=dict(doors=[]),
          blocks=[*deeper(2.55, rail(8.15, 10.7, 0, 3.9, 1.0, color="#8a4038", step=.18)), *rail(-2, 13, -7.5, 0, 1.2, color="#2d2e2f", step=.22)])
-    town("245852699", "Dom z cegły, ul. Wojska Polskiego 38", "a low old house of dark red brick with two white windows under a steep roof of grey asbestos tiles, one chimney.",
-         dict(wall="#7d4a40", gable="#7d4a40", trim="#6b3d35", plinth="#8d857a", roof="#77797a", frame="#f3f2ec", door="#5a3a2c", glass="#55626a", chimney="#8a5548"), anchors=at(22.9753226, 53.8401263), walls="brick", eave_m=3.7, plinth_m=.4, roof=dict(parts=[dict(kind="gable", ridge="parallel", ridge_m=7.4, rect_m=[0, 8, 0, 6.1])]),
-         storeys=[dict(sill_m=1.2, height_m=1.5, width_m=1.0, bays_t_m=[1.9, 3.6, 6.2])], front=dict(doors=[]), chimneys=[dict(t_m=4.2, d_m=3.2, top_m=8.4)])
+    town("245852699", "Drewniany dom, ul. Wojska Polskiego 38", "a low old timber house of dark red-brown boards with white windows either side of the door, upright boards in the gables, under a steep roof of grey corrugated asbestos, one brick chimney.",
+         dict(wall="#6f4034", gable="#7a4537", trim="#5f352b", plinth="#62382e", roof="#77797a", frame="#f3f2ec", door="#5e3328", glass="#55626a", chimney="#8a5548"), anchors=at(22.9753226, 53.8401263), walls="timber", eave_m=3.7, plinth_m=.7, roof=dict(parts=[dict(kind="gable", ridge="parallel", ridge_m=7.4, rect_m=[0, 8, 0, 6.1])]),
+         storeys=[dict(sill_m=1.3, height_m=1.5, width_m=1.4, bays_t_m=[1.6, 6.4])], front=dict(doors=[dict(t_m=4.3, width_m=1.0, height_m=2.1, steps=2)]), chimneys=[dict(t_m=4.2, d_m=3.2, top_m=8.4)])
     rb3 = "#a3553f"
     brick4 = dict(wall=rb3, gable=rb3, trim="#8a4636", plinth="#7d4234", roof="#4d5357", frame="#5a3527", door="#3f3430", glass="#4a565c", chimney=rb3)
     half = lambda t: [dict(sill_m=y, height_m=1.35, width_m=2.0, bays_t_m=[t]) for y in (1.0, 4.0, 6.8)]  # noqa: E731

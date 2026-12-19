@@ -488,3 +488,55 @@ Street View of August 2024. Heights and plans from the national surface model.
 - 11 stands behind pines and was not seen from ul. Sosnowa nor from ul. Zacisze: only its shape is measured, every opening is an estimate.
 - Estimates: the left sides of 3 and 5, the left half of 8, the left part of 7, the upper floor of 9a, parts of 10 and 10a behind trees, the garage doors in the base of 6, all rears.
 - Advertising boards on fences are left out.
+
+## Ul. Rajgrodzka, 14B to 41b (batch 18)
+
+Street View of September 2024 (14B to 37) and August 2024 (36 to 41b). Heights and plans from the national surface model.
+
+- Drawn piece by piece: 35 with its immense triangular roof, 34 with a turquoise glazed porch, 40a with twin gables, 41b with slanting attic windows and an arched entrance, 26 with a sheltered balcony, 23 with a gable rising from the front wall.
+- 27 and 29 are an unequal pair: 27 is dark and has three levels, 29 is olive green and lower. 41 and 41a are a low double house; 41a still has its old plaster, many-paned windows and slates.
+- 14B is one outline 107 m long: workshops, garages and sheds behind the houses of the north side. Only its garage end was seen, from ul. Kwaśna; heights are measured, all other openings are estimates.
+- 15a, 18A, 27A and 38 stand in the yards. Of 18A nothing was seen; of the others a part of one side.
+- Behind trees and hedges: the fronts of 21a, 32 and 36, the ground floors of 38a and 40. Their openings are estimates.
+- 20 carries the number 20B in the map, the house itself shows 20.
+- Estimates: the left sides of 15a, 21, 26, 30, 34, 40a and 41b, the right side of 40, both sides of 18A, 36 and 38, all rears. The colour of the right side of 28 is known only from a sharp angle.
+- Sale banners on 27 and the banner and flag at 40a are left out.
+- Most houses of this street carry their number on a separate point in the map, not on the outline.
+
+## Ul. Rajgrodzka, 42 to 76 (batch 19)
+
+Street View of August and September 2024. Heights and plans from the national surface model.
+
+- Drawn piece by piece: 74 with its giant pointed gable lined in red, 57 with a glazed porch on the pavement and a half ruined end, 58 in honey-coloured boards, the barn 58b with a raised roof, 60 with a humpbacked bridge in the garden, 61 with a round bay and a vast timber roof, 48 and 76 as old log houses in their first shape, 62 with a long roof over the entrance, 49b with a glazed gable.
+- 49 and 49A are one old timber house: the left half in grey boards, the right half rendered white. 47, 55/55a and 67/67A are double houses too.
+- Map outlines without a house: 53 (way 440237307, replaced by an unfinished house on another plan), 63 (way 439610476, demolished), 68a (way 252115466, empty plot behind a fence). No entry was made.
+- 62a, 58b and 74a are names given here: the house west of 62, the barn behind 58 and the garage beside 74 carry no number.
+- Mostly estimates: 58a (only its roof was seen), the fronts of 45 and 50 in part, the left half of 72. Estimated sides: 42 both, 43 both, 44 right, 46 left, 43a left, 45 left, 60 both, 62a both, 67A right, 69 left; all rears.
+- Boards, banners and adverts at 43, 51, 53, 69 and 70 are left out.
+
+### Fences and hedges on ul. Rajgrodzka
+
+Street fences, clipped hedges and rows of thujas stand on the plot edge, read from Street View and the orthophoto: for 27 plots of this batch and 18 of batch 18 (21, 21a, 22, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 38a, 40a, 40, 41b). Gates are left open as gaps. Patterns of ironwork are simplified to plain bars. All runs were checked against the mapped carriageways and footways.
+
+### Old timber houses under newer skins on ul. Rajgrodzka
+
+What still shows of the old house, for the old view. By looks only; no old photograph was found.
+
+- 20: low plastered house under a grey corrugated roof; its height, roof pitch and the two windows to the street follow the old form.
+- 20a, 25, 39: log or boarded houses in their old shape; 25 and 39 have newer varnished boards. Before: bare weathered boards, the same gable roof and window rhythm.
+- 21: low house with a half-hipped roof and a closed porch left of the middle, now in siding. The roof shape and the porch are old.
+- 22: low gabled house right on the pavement with two windows to the street, now plastered.
+- 23: timber house at the pavement in new siding; the tall front gable was added. Before: a plain ridge along the street.
+- 31: low house along the street; the lean-to and the dormer were added.
+- 32: low plastered house, overgrown; line and height are old.
+- 34: boarded house with a glazed porch, close to its old state.
+- 37: low gabled house, now plastered, with a dormer added.
+- 41 and 41a: one low double house; 41a keeps the old plaster, many-paned windows and slates and shows how 41 looked.
+- 45: small house with a steep roof, in newer boards; size and pitch are old, the red sheet roof is new.
+- 48: log house with its gable to the street, in its old state. Only the tile-sheet roof is new.
+- 49 and 49A: one long house with its ridge along the street; 49 keeps the boarded walls, 49A was rendered and roofed anew. Before: both halves in boards under one roof.
+- 57: low log house in boards with a glazed porch towards the street; the bare old boards show at the damaged right end.
+- 58: log house with four small windows in wide surrounds and corner boards, close to its old state, now varnished; rear porch with a gable.
+- 60: low house with a steep roof and three openings to the street, in newer blue-grey boards.
+- 76: log house in its first shape, with a gabled glazed porch in the middle and many-paned windows.
+- 58b: the barn can stand in the old view as it is.

@@ -142,22 +142,21 @@ def manor(block):
 def garage(block):
     white, tile, door = "#efece4", "#c2452f", "#7d3f31"
     P = Pen()
-    wall = ((10.0, .6), (10.0, 21.2))                                          # the gates look onto the yard
-    for m in (3.6, 10.3, 17.0):
-        P.on(*wall, m - 1.95, m + 1.95, 0, 2.6, "#e0dbd0", .05)
-        P.on(*wall, m - 1.75, m + 1.75, 0, 2.45, door, .08)
+    wall = ((0, 0), (19.1, 0))                                                 # the long side with the gates looks onto the yard and the fountain
+    for m in (2.55, 6.05, 9.55, 13.05, 16.55):                                 # two seen between the spruces, 3.4-3.5 m apart; the rest by the same step
+        P.on(*wall, m - 1.25, m + 1.25, 0, 2.45, door, .06)
         for k in range(1, 5):
-            P.on(*wall, m - 1.75, m + 1.75, .49 * k - .02, .49 * k + .02, "#5f2e24", .1)
-    ring = [(18.5 + 2.3 * c, -4.0 + 2.3 * s) for c, s in ((1, 0), (.7, .7), (0, 1), (-.7, .7), (-1, 0), (-.7, -.7), (0, -1), (.7, -.7))]
+            P.on(*wall, m - 1.25, m + 1.25, .49 * k - .02, .49 * k + .02, "#5f2e24", .08)
+    ring = [(12.5 + 2.3 * c, -12.8 + 2.3 * s) for c, s in ((1, 0), (.7, .7), (0, 1), (-.7, .7), (-1, 0), (-.7, -.7), (0, -1), (.7, -.7))]
     P.solid("prism", ring, 0, .5, "#d9d5cb", "#6f93a3")                        # the fountain on the round lawn
-    P.box(18.2, 18.8, -4.3, -3.7, .4, 1.3, "#e6e2d8", shape="column")
-    P.box(17.7, 19.3, -4.8, -3.2, 1.3, 1.5, "#e6e2d8", shape="column")
+    P.box(12.2, 12.8, -13.1, -12.5, .4, 1.3, "#e6e2d8", shape="column")
+    P.box(11.7, 13.3, -13.6, -12.0, 1.3, 1.5, "#e6e2d8", shape="column")
     block("1223695373", "Garaże pałacu, ul. Rajgrodzka 186",
-          "a low white row of three brown-red gates under a hipped red roof, with a small fountain on the drive beside it. Seen from the road and on aerial pictures.",
+          "a low white row of five brown-red gates under a hipped red roof, with a small fountain on the drive beside it. Seen from the road and on aerial pictures.",
           anchors={"front": [22.92932, 53.86008]}, base_m=.1,
           colors=dict(wall=white, roof=tile, gable=white, trim=white, frame=white, glass="#4a5660", plinth="#8a4a3b", base="#8a4a3b", sheet=tile, accent=door),
-          outline_m=[[1.3, 10.0, .6, 21.2]], bodies=[dict(rect_m=[1.3, 10.0, .6, 21.2], height_m=3.2, plinth_m=.1, color=white)], stacks=[], paint=[],
-          roofs=[dict(kind="hip", ridge="perpendicular", rect_m=[1.3, 10.0, .6, 21.2], eave_m=3.2, ridge_m=6.0, overhang_m=.5, color=tile)], chimneys=[], blocks=P.blocks)
+          outline_m=[[0, 19.1, 0, 8.6]], bodies=[dict(rect_m=[0, 19.1, 0, 8.6], height_m=3.2, plinth_m=.1, color=white)], stacks=[], paint=[],
+          roofs=[dict(kind="hip", ridge="parallel", rect_m=[0, 19.1, 0, 8.6], eave_m=3.2, ridge_m=6.0, overhang_m=.5, color=tile)], chimneys=[], blocks=P.blocks)
 
 
 def entries(h):

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {bareInWinter, paintLeaves} from './season.js';
 import {
   addDitherFade,
   bakeImpostorAtlasAsync,
@@ -263,6 +264,14 @@ function scaffold(form) {
         Math.sin(angle + side * 0.45) * endRadius * 0.82,
       );
       limb(elbow.clone().lerp(end, 0.35), tip, 0.006, 0.0013);
+      if (!bareInWinter(form) || form === 'dead') continue;
+      // A living crown without its leaves: a spray of fine twigs along each bough, out to the leaves' outline.
+      for (let k = 0; k < 5; k++) {
+        const from = elbow.clone().lerp(k % 2 ? tip : end, 0.25 + 0.17 * k), turn = angle + side * (0.2 + 0.22 * k) + next() * 0.3;
+        const height = Math.min(0.99, from.y + 0.05 + 0.09 * next());
+        const reach = silhouette(form, THREE.MathUtils.clamp((height - spec.bottom) / (1 - spec.bottom), 0.05, 0.96), turn) * (0.7 + 0.3 * next());
+        limb(from, vector(Math.cos(turn) * reach, height, Math.sin(turn) * reach), 0.0042, 0.0012);
+      }
     }
   }
   return geometry(vertices, indices);
@@ -809,6 +818,7 @@ export function unpackVegetation(packed, resolve) {
 function* readCells(packed, resolve, views) {
   const cells = [];
   for (const cell of packed) {
+    paintLeaves(cell, formNames);
     const entries = [];
     // Dense legacy and baked cells keep their original indexing.
     const sparseStems = cell.stem.length < cell.n * 16;
@@ -856,7 +866,7 @@ export function vegetationResources() {
   const pitShape = new THREE.BoxGeometry(1, 0.018, 1);
   function recipe(form) {
     if (!recipes.has(form)) {
-      const live = Boolean(forms[form].foliage);
+      const live = Boolean(forms[form].foliage) && !bareInWinter(form);
       const needles = form === 'conifer';
       if (live && !maps.has(needles)) {
         const material = new THREE.MeshStandardMaterial({
@@ -954,7 +964,7 @@ export function vegetationResources() {
         mid: dithered(live ? model.material : wood, 'mid', form, live),
         nearSprays: live ? dithered(model.material, 'near', form) : null,
         nearBranches: live ? dithered(wood, 'near', form) : null,
-        impostor: createImpostorMaterial(atlas, form, {fade: {shared: fade}, alphaToCoverage: trees.coverage ?? form === 'dead'}),
+        impostor: createImpostorMaterial(atlas, form, {fade: {shared: fade}, alphaToCoverage: trees.coverage ?? !live}),
       });
     }
     const impostors = {atlas, fade, perForm, renderer, bakeMs: performance.now() - started, rampStart: Infinity, ready: false};

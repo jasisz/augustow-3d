@@ -47,7 +47,7 @@ stały przed 1940, i pięć odtworzonych duchów; blado wszystko późniejsze al
 na końcu zwykła budowa i pakowanie `area.json` (druga scena dołącza się sama).
 
 Ustalenia:
-- Jatke Klojz (Jatke Kalniz) stoi do dziś jako tylne skrzydło Urzędu Skarbowego, Żabia 7: potwierdza to właściciel projektu, pl.wikipedia
+- Jatke Klojz (Jatke Kalniz) stoi do dziś jako tylne skrzydło Urzędu Skarbowego, Żabia 7: potwierdza to wiedza miejscowa, pl.wikipedia
   i księga pamięci. Dzisiejszy kształt jest w `_tax_office`, dawny (goła cegła) w `butchers_prayer_house`.
 - Cerkiew na rynku: dziś stoi tam kolumna Zygmunta Augusta (pl.wikipedia). Drzwi na płd.-wsch., do dzisiejszej poczty: na pocztówce „Marktplatz in Augustowo. Rechts Feldpost" (polska-org.pl) stojąca do dziś stróżówka pokazuje długi bok i płn.-wsch. szczyt, więc fotograf stał na wschodzie i widział front; zgadza się z ujęciami od płd.-zach. (augustow.pl, OneBid).
 - Cerkiew nad Nettą: w miejscu dzisiejszego skateparku (właściciel projektu); kierunek dzwonnicy niepewny.

@@ -252,3 +252,19 @@ Zrobione (tools/sides.py): Rynek, 3 Maja, Mostowa, Wojska Polskiego, Kościelna,
 - Śródmieście 31/31, Osiedlowa 10/10, Chwalczewskiego 11/12 gotowe. Dalej: Licealna, Norwida, Orzeszkowej, Sosnowa.
 - Pałac nad Neckiem, Rajgrodzka 186, z garażami i fontanną (`tools/rajgrodzka.py`; lata 90., wiedza miejscowa). Strona od jeziora to szacunek ze zdjęć lotniczych. Brak białego ogrodzenia przy drodze.
 - Rajgrodzka do końca: 105 adresów, od miasta na zewnątrz, po Orzeszkowej i Sosnowej.
+
+## Stare drewniane, dziś przebudowane → „Dawniej” (19 grudnia 2026)
+
+Domy, w których widać starą drewnianą bryłę pod nowym tynkiem, sidingiem czy blachą, dostają w „Dawniej” wygląd sprzed przebudowy:
+deski, małe okna ze szprosami i okiennicami, ganek, gont lub dachówka, bez nowych lukarn, balkonów i dobudówek. Bryła i miejsce prawdziwe,
+wykończenie „odtworzone według typu” (Estimated), chyba że jest stare zdjęcie. Kandydaci (na oko):
+Kopernika 7, 10, 14, 21, 25, 26, 28, 35, 61 (może 13, 18, 32, 47); Młyńska 10, 17, 18, 31, 32, 36, 39, 45, 51, 53; Kościelna 20, 22, 26;
+Skorupki 7, 20, 21, 23, 24, 26 (może 15, 22, 28); Hoża 13, 17 (może 6, 25, 29); Partyzantów 5, 10, 14, 24, 26, 28, 32, 36; Kasztanowa 5, 8A, 26, 31, 37;
+Dąbrowskiego 1, 2, 15 (może 4, 8, 11); Wiejska 6, 12, 20, 29, 31 (może 25); Nowomiejska 8, 13, 16, 19, 24A, 25, 26, 32, 33, 47, 50, 62, 62A, 66, 74, 85, 90, 91, 98, 99, 126;
+Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6, 12, 18); Orzeszkowej 1 (może).
+
+## Pory roku i trawa (19 grudnia 2026)
+
+- Pora roku wynika z daty zegara miasta (`game/src/season.js`): zima 1.12–14.03, wiosna 15.03–31.05, lato 1.06–14.09, jesień 15.09–30.11; `?date=RRRR-MM-DD`. Liściaste zimą gołe.
+- Trawa z ortofotomapy GUGiK (`tools/lawns.py` → `lawns.json`, `surveyed_cover_file`); grunt 60 cm zamiast 7 m na piksel.
+- Rajgrodzka partia 1 (Kwaśna – 41b, 31 domów) w `tools/today.py`; do końca ulicy jeszcze ok. 150–200 domów.

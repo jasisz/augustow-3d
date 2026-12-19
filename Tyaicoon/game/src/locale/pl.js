@@ -50,6 +50,11 @@ export default {
   'Follow {route}': 'Przejedź się: {route}',
   'Stop following · {route}': 'Wysiądź · {route}',
   'Version of the city': 'Wersja miasta',
+  'Date and season': 'Data i pora roku',
+  'Spring': 'Wiosna',
+  'Summer': 'Lato',
+  'Autumn': 'Jesień',
+  'Winter': 'Zima',
 
   // --- Share, names, search
   'Share this view': 'Udostępnij ten widok',

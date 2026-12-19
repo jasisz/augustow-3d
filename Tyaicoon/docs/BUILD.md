@@ -80,6 +80,8 @@ To populate unobserved woodland, set `"woodland_fill": true` and `"woodland_orig
 
 A canopy survey (surface model minus ground model) can supply real trees. Set `surveyed_trees_file` to a JSON file with `source_url`, `method`, `columns` and `trees` rows. `lon`, `lat` and `height_m` are required; `crown_diameter_m` and `form` are optional estimates. A survey top within 4 m of a mapped tree is skipped. Thin dense forest before writing the file.
 
+Lawns and gardens are often missing from the map. Set `surveyed_cover_file` to a JSON file with `source_url`, `method` and `areas`, rows of `[cover, outer ring, hole, ...]` with rings as flat `lon, lat` lists, for example read off open aerial pictures. To save space, add `step` (degrees) and `origin` and write each point in whole steps from the one before. Covers are `lawn`, `meadow`, `woodland`, `scrub`, `earth`, `sand` and `gravel`. Buildings, streets and mapped surfaces cut these areas; they cover estimated parks.
+
 Use `tree_clearance` for reviewed conflicts, for example `{"street-id":["tree-id"]}`. Only trunks that still intersect that ground street are withheld. Bridge and tunnel reviews require separate evidence. These optional passes exclude points inside building and water polygons. Inspect `metrics.vegetation` and the game, including both banks and neighbouring tiles. Keep observed locations in the inventory.
 
 ### Buildings

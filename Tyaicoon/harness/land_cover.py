@@ -2,7 +2,9 @@
 """Resolve mapped land cover and the space already owned by other scene layers."""
 
 from . import city_defaults as defaults
+import json
 from collections import Counter
+from itertools import accumulate
 from math import ceil, dist
 
 from shapely import STRtree, transform, unary_union
@@ -46,6 +48,8 @@ COVERS = {
     "sand": "sand",
     "shingle": "gravel",
 }
+
+SURVEYED = {"lawn", "meadow", "woodland", "scrub", "earth", "sand", "gravel"}
 
 
 def _classification(tags, *, farmland=False):
@@ -220,6 +224,34 @@ def disjoint_cover(candidates, masks):
     return out
 
 
+def _ring(flat, document):
+    if step := document.get("step"):
+        west, south = document["origin"]
+        return [(west + x * step, south + y * step) for x, y in zip(accumulate(flat[::2]), accumulate(flat[1::2]))]
+    return list(zip(flat[::2], flat[1::2]))
+
+
+def surveyed_cover(document):
+    """(id, properties, WGS84 polygon) of each area in a cover survey, e.g. lawns read off open aerial pictures.
+
+    `areas` rows are [cover, outer ring, hole, ...] with rings as flat lon, lat lists, or with `step` (degrees) and
+    `origin` as whole steps, each point relative to the one before and the first to the origin. Mapped surfaces take precedence
+    over them, and they take precedence over estimated green land uses; a smaller area lies on top of a larger one."""
+    for index, (cover, *rings) in enumerate(document["areas"]):
+        if cover not in SURVEYED:
+            raise ValueError(f"Unknown surveyed cover: {cover}")
+        shell, *holes = (_ring(ring, document) for ring in rings)
+        polygon = _as_polygon(Polygon(shell, holes))
+        if polygon is not None:
+            yield f"surveyed-cover-{index}", dict(
+                cover=cover,
+                materialStatus="Derived",
+                geometryStatus="Derived",
+                sourceTag=document["method"],
+                sourceUrl=document["source_url"],
+            ), polygon
+
+
 def build_land_cover(context, buildings, geography):
     """Return disjoint WGS84 surfaces and an exclusive metric area budget."""
     bounds = box(*context.bbox)
@@ -271,6 +303,15 @@ def build_land_cover(context, buildings, geography):
             if clipped is not None:
                 provider_names[parcel["id"]] = label
                 candidates.append((3, projected.area, parcel["id"], parcel["properties"], clipped))
+    if path := context.config.get("surveyed_cover_file"):
+        for feature_id, properties, polygon in surveyed_cover(json.loads(context.reference(path).read_text())):
+            if not polygon.intersects(bounds):
+                continue
+            projected = _as_polygon(transform(polygon, metres, interleaved=False))
+            clipped = projected and _as_polygon(projected.intersection(window))
+            if clipped is not None:
+                provider_names[feature_id] = "Surveyed cover"
+                candidates.append((3, projected.area, feature_id, properties, clipped))
     candidates.sort(key=lambda c: c[:3])
     masks = _occupied(buildings, geography, window, metres)
     features, areas, source_areas = [], Counter(), Counter()

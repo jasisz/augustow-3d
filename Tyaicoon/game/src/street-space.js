@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {clearSnow} from './season.js';
 import {curbFrame, drawStop, stopGeometry, stopMaterial} from './transport-stops.js';
 import {surface, streetTexture} from './terrain-palette.js';
 import {roadMaterial, unpaved} from './road-surface.js';
@@ -126,6 +127,7 @@ export function createStreetMaterials() {
           map: kind.startsWith('face:') ? signTexture(kind.slice(5)) : texturedKinds.has(kind) ? streetTexture(kind) : null,
         }),
       );
+    clearSnow(kind, materials.get(kind));
     const layer = surfaceLayers[kind];
     if (layer && !materials.get(kind).polygonOffset) {
       const surface = materials.get(kind);
@@ -299,9 +301,9 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       if (mouth && (mouth[1][0] - mouth[0][0]) * nx + (mouth[1][1] - mouth[0][1]) * nz < 0) mouth.reverse();
       joins.push({at, join, deck, mouth, x, z, nx, nz});
     }
-    function edge(distance) {
+    function edge(distance, offsets = [left, right]) {
       const [x, z, nx, nz] = line.at(distance);
-      return [left, right].map(v => {
+      return offsets.map(v => {
         let xx = x + v * nx, zz = z + v * nz;
         let y = elevation(xx, zz) + height;
         for (const end of joins) {
@@ -345,7 +347,19 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
           v = right / 1.5,
           s = previous / 1.5,
           t = distance / 1.5;
-        face(
+        // On the crown of a bank the ground between the two edges can stand above the flat strip: there it is laid in
+        // narrower lanes across.
+        const middle = right - left > 2.5 ? edge((previous + distance) / 2, [(left + right) / 2])[0][1] : -Infinity;
+        const lanes = middle - (a[0][1] + a[1][1] + b[0][1] + b[1][1]) / 4 > 0.12 ? Math.ceil((right - left) / 1.5) : 1;
+        if (lanes > 1) {
+          const offsets = Array.from({length: lanes + 1}, (_, k) => lerp(left, right, k / lanes));
+          const near = edge(previous, offsets), far = edge(distance, offsets);
+          for (let k = 0; k < lanes; k++) {
+            const p = offsets[k] / 1.5, q = offsets[k + 1] / 1.5;
+            face(kind, f, [near[k], near[k + 1], far[k], near[k + 1], far[k + 1], far[k]],
+              textured ? [p, s, q, s, p, t, q, s, q, t, p, t] : null);
+          }
+        } else face(
           kind,
           f,
           [a[0], a[1], b[0], a[1], b[1], b[0]],

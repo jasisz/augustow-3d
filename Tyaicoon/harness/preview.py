@@ -66,7 +66,14 @@ def draw(scene):
     def surface(poly, color):
         paths = []
         for loop in [poly.exterior, *poly.interiors]:
-            paths.append("M" + " ".join(point(frame.project(*p)) for p in loop.coords) + "Z")
+            kept = []
+            for x, y in (project(frame.project(*p)) for p in loop.coords):  # detail below a third of a pixel only adds bytes
+                if not kept or abs(x - kept[-1][0]) + abs(y - kept[-1][1]) > 0.35:
+                    kept.append((x, y))
+            if len(kept) > 2:
+                paths.append("M" + " ".join(f"{x:.2f},{y:.2f}" for x, y in kept) + "Z")
+        if not paths:
+            return ""
         return '<path fill-rule="evenodd" d="' + "".join(paths) + '" fill="' + color + '"/>'
 
     ground = [(-w, -h), (w, -h), (w, h), (-w, h)]

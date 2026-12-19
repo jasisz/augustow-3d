@@ -352,6 +352,9 @@ def derive(scene, overrides=None, districts=None):
     if overrides.get("views"):          # versions of this city as sibling scenes: [{"label", "scene": folder, "bbox"?}]
         block["views"] = overrides["views"]
         origin["views"] = "configured"
+    if overrides.get("seasons"):        # a switch between spring, summer, autumn and winter (game/src/season.js)
+        block["seasons"] = True
+        origin["seasons"] = "configured"
     if "default_hour" in overrides:
         block["default_hour"] = overrides["default_hour"]
         block["default_hour_source"] = "configured"

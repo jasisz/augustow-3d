@@ -1,3 +1,4 @@
+import {freeze} from './season.js';
 import * as THREE from 'three';
 import {subdivideTriangle} from './roofs.js';
 import {bankMaterial} from './shoreline.js';
@@ -75,6 +76,7 @@ function nearestSegment(edges) {
 function waterMaterial(style, clock) {
   const material = new THREE.MeshStandardMaterial({color: style?.base ?? '#48574a', side: THREE.DoubleSide,
     roughness: .47, metalness: .06});
+  freeze(material);
   material.onBeforeCompile = shader => {
     shader.uniforms.waterTime = clock;
     shader.uniforms.skyTint = {value: new THREE.Color(style?.sky ?? '#82969a')};

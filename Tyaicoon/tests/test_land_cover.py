@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+import json
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -36,6 +37,62 @@ class LandCoverTests(unittest.TestCase):
             cover, metrics = build_land_cover(context, {"features": []}, {"features": []})
             self.assertEqual(cover["features"], [])
             self.assertEqual(metrics["missingRelationIds"], ["123"])
+
+    def test_a_ring_the_line_based_repair_refuses_is_repaired_by_structure(self):
+        from shapely import GEOSException, make_valid
+
+        from harness import footprint_geometry
+
+        def refuse(geometry, **how):
+            if not how:
+                raise GEOSException("Overlay input is mixed-dimension")
+            return make_valid(geometry, **how)
+
+        with patch.object(footprint_geometry, "make_valid", refuse):
+            self.assertAlmostEqual(footprint_geometry._as_polygon(box(0, 0, 2, 3)).area, 6)
+
+    def test_surveyed_cover_yields_to_the_map_and_lies_over_estimated_parks(self):
+        bbox = (5.27, 53.68, 5.275, 53.685)
+        ring = lambda w, south, e, n: [w, south, e, south, e, n, w, n, w, south]
+        document = {
+            "source_url": "https://example.org/aerial",
+            "method": "Greenness",
+            "areas": [
+                ["meadow", ring(5.2705, 53.6805, 5.2745, 53.6845), ring(5.2711, 53.6811, 5.2715, 53.6815)],
+                ["lawn", ring(5.272, 53.682, 5.273, 53.683)],
+            ],
+        }
+        nodes, ways = {}, {}
+        for key, bounds, tags in ((1, (5.2735, 53.6835, 5.274, 53.684), {"surface": "gravel"}), (2, bbox, {"leisure": "park"})):
+            way = ET.Element("way", id=str(key))
+            for index, coord in enumerate(box(*bounds).exterior.coords):
+                nodes[f"{key}-{index % 4}"] = coord
+                ET.SubElement(way, "nd", ref=f"{key}-{index % 4}")
+            for k, v in tags.items():
+                ET.SubElement(way, "tag", k=k, v=v)
+            ways[str(key)] = way
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch("harness.land_cover.area_document", return_value=(nodes, ways, {})),
+        ):
+            (Path(folder) / "lawns.json").write_text(json.dumps(document))
+            config = {"bbox": bbox, "surveyed_cover_file": "lawns.json", "_directory": folder}
+            cover, metrics = build_land_cover(BuildContext(config, Path(folder)), {"features": []}, {"features": []})
+
+        def at(lon, lat):
+            return [f["properties"]["sourceUrl"].split("/")[-1] + " " + f["properties"]["cover"]
+                    for f in cover["features"] if shape(f["geometry"]).covers(Point(lon, lat))]
+
+        self.assertEqual(at(5.2707, 53.6807), ["aerial meadow"])
+        self.assertEqual(at(5.2725, 53.6825), ["aerial lawn"])
+        self.assertEqual(at(5.2713, 53.6813), ["2 meadow"])
+        self.assertEqual(at(5.2737, 53.6837), ["1 gravel"])
+        from harness.land_cover import surveyed_cover
+
+        short = dict(document, step=0.001, origin=[5.27, 53.68], areas=[["lawn", [1, 1, 2, 0, 0, 2, -2, 0, 0, -2]]])
+        (_, _, polygon), = surveyed_cover(short)
+        self.assertEqual([round(v, 6) for v in polygon.bounds], [5.271, 53.681, 5.273, 53.683])
+        self.assertIn("Surveyed cover", metrics["areaBySourceM2"])
 
     def test_overlap_holes_reservations_and_area_budget(self):
         bbox = (5.27, 53.68, 5.275, 53.685)
