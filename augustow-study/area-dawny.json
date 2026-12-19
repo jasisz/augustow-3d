@@ -48082,7 +48082,7 @@
  },
  "terrain_file": "city/terrain-dawny.json",
  "surveyed_trees_file": "city/trees-dawny.json",
- "surveyed_cover_file": "lawns.json",
+ "surveyed_cover_file": "city/cover-dawny.json",
  "gone_ways": [
   {
    "way": "70995179",

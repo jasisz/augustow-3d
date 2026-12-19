@@ -302,4 +302,5 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [x] Drewniana pływalnia na Necku i Biała Góra jako goły piasek (`tools/plywalnia.py`); położenie pływalni z dokładnością do kilkudziesięciu metrów
 - [x] Kasyno oficerskie i 19 nieistniejących bloków koszar (`tools/kasyno.py`); kasyno z dokładnością do ok. 20 m, obok dzisiejszej bieżni
 - [x] Dziewięć zdjęć lotniczych z października 1944 dopasowanych do planu; wynik dla każdego budynku w `heritage/dates-aerial.json`, zniknione domy w `tools/z_lotu.py`
-- [ ] Ulice, brzegi, port, wyspa i zieleń z 1944: rondo przy śluzie i baseny portowe są w „Dawniej” dzisiejsze
+- [x] Ulice, brzegi Netty, port i wyspy z 1944 (`tools/plan1944.py`, `heritage/plan-1944.json`); poza zasięgiem zdjęć zostaje plan dzisiejszy
+- [ ] Brzeg Necka, pola i sady z 1944; drzewa na dzisiejszych osiedlach, których wtedy nie było

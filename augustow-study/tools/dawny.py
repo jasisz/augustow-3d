@@ -14,6 +14,7 @@ from pathlib import Path
 import bialy_domek
 import dluga
 import kasyno
+import plan1944
 import plywalnia
 import dates
 import drewniane
@@ -472,6 +473,9 @@ def main():
     for way in root.iter("way"):
         if way.get("id") in nadnetta.UNPAVED:
             next(x for x in way.findall("tag") if x.get("k") == "surface").set("v", "ground")
+    plan1944.modern(root)
+    water, dug, filled = plan1944.shores(root)
+    plan1944.streets(root, water)
     for way in root.iter("way"):
         z_wiezy.old_street(way)
     root[:] = [e for e in root if not (e.tag == "way" and z_wiezy.old_walk(e))]
@@ -552,7 +556,11 @@ def main():
             overrides[target] = record if way in old else dict(record, finish=dict(PALE, **faded(record.get("finish") or {})))
     ground.update(bbox=bbox, columns=c1 - c0 + 1, rows=r1 - r0 + 1,
                   elevations=[v for r in range(r0, r1 + 1) for v in ground["elevations"][r * cols + c0:r * cols + c1 + 1]])
+    plan1944.ground(ground, dug, filled)
     (HERE / "city/terrain-dawny.json").write_text(json.dumps(ground))
+    yards = [Polygon([plan1944.metres(*p) for p in ring]) for ring in (
+        *(g["ring"] for g in ghosts), *([nodes[n.get("ref")] for n in w.findall("nd")] for w, _, _ in ways if w.get("id") in inside))]
+    (HERE / "city/cover-dawny.json").write_text(json.dumps(plan1944.cover(json.loads((HERE / area["surveyed_cover_file"]).read_text()), bbox, yards)))
     # Today's trees that stand in or right beside a lost building go.
     plans = [Polygon(metres(g["ring"])).buffer(13) for g in ghosts]
     church = next(w for w in root.iter("way") if w.get("id") == garrison.WAY)      # stood on an open square on both photographs
@@ -570,7 +578,7 @@ def main():
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
     for name in ("stories_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file"):
         area.pop(name, None)
-    area.update(id="augustow-dawny", title="Dawny Augustów", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
+    area.update(id="augustow-dawny", title="Dawny Augustów", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
                 water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides)
     (HERE / "area-dawny.json").write_text(json.dumps(area, ensure_ascii=False, indent=1))
     print(len(inside), "buildings today,", len(old & inside), "known from before 1940,", len(kept), "of them modelled; no building found for:",
