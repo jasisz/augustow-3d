@@ -284,8 +284,18 @@ def turek(today):
     left["bays_m"] = [2.6, 5.2, *left["bays_m"]]
     p["facades"] = facades
     p["colors"] = dict(p["colors"], roof="#8d9391", rail="#2f2d2b", door="#5a4030")
+    brick, pale, w, d = "#97604c", "#cbb79a", 15.2, 12.4                           # the blind gable towards the basilica: bare brick, a ledge and pale courses along the verge
+    def gable(outline, color, reach):  # noqa: E306
+        xs, ys = [q[0] for q in outline], [q[1] for q in outline]
+        p["blocks"].append(dict(shape="panel", rect_m=[w, w + reach, min(xs), max(xs)], line_m=[[w, 0], [w, d]], outline_m=[list(q) for q in outline], reach_m=[0, reach], from_m=min(ys), to_m=max(ys), color=color, top=color))
+    gable([(0, .9), (d, .9), (d, 9.25), (d / 2, 12.3), (0, 9.25)], brick, .05)
+    p["blocks"][-1]["pattern"] = "brick"
+    for a, b in ((0, d / 2), (d, d / 2)):
+        for low in (.18, .5):
+            gable([(a, 9.2 - low), (b, 12.3 - low), (b, 12.12 - low), (a, 9.02 - low)], pale, .09)
+    gable([(0, 8.2), (d, 8.2), (d, 8.42), (0, 8.42)], pale, .14)
     return p
 
 
 TUREK = ("The house before the museum: the same walls and front as the conservators uncovered in 2023-2025 (yellow brick with red dentils, probably its look before the war; from at least 2012 to 2019 Street View shows it under brown render, "
-         "without the balcony and with a door at the left end). The zinc-clad end of the wing, the fins, the new pavilion and the memorial wall are left out; the windows at the wing's end are estimates. ")
+         "without the balcony and with a door at the left end). The bare brick gable towards the basilica follows a photograph from between the wars, seen and not copied. The zinc-clad end of the wing, the fins, the new pavilion and the memorial wall are left out; the windows at the wing's end are estimates. ")

@@ -296,3 +296,9 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [ ] 3 Maja 37 on both views: two storeys with roof terraces; today it looks different.
 - [ ] 41 photographs of 1915 by Alfred Kuehlewindt on jzi.org.pl: the market, its church, the streets, the canal bridge, the town from across the river.
 - [ ] The market from the basilica tower before 1915: the whole south-east row, the steam mill with its chimney, the lodge with stepped gables.
+
+## 2026-12-19: Długa, Necko, koszary
+- [x] Długa z dwóch zdjęć: dawny sąd w miejscu kina Iskra, trzy nieistniejące domy, ceglana ściana Domu Turka, wazony na 3 Maja 12 (`tools/dluga.py`)
+- [x] Drewniana pływalnia na Necku i Biała Góra jako goły piasek (`tools/plywalnia.py`); położenie pływalni z dokładnością do kilkudziesięciu metrów
+- [x] Kasyno oficerskie i 19 nieistniejących bloków koszar (`tools/kasyno.py`); kasyno z dokładnością do ok. 20 m, obok dzisiejszej bieżni
+- [ ] Ekspozycje 151, 640 i 641 z 1944 są dopasowywalne do planu tak jak 639: sprawdzić Lipowiec, port, Zarzecze

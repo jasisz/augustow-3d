@@ -29,7 +29,8 @@ OPEN = {"R10"}
 CLEAR = [((-296, 78), (-318, 150), (-243, 243), (-222, 222), (-262, 78)), ((-60, 138), (-218, 244), (-235, 221), (-76, 114)),
          ((-342, 124), (-312, 160), (-284, 165), (-284, 108), (-312, 98)), ((-74, 130), (-158, 26), (-172, 38), (-92, 142)), ((-176, 12), (-325, 116), (-310, 141), (-163, 39)),
          ((1127, 408), (1200, 388), (1222, 486), (1142, 505)),                                                      # the bare slope before the seminary
-         ((2812, 1192), (2862, 1166), (2888, 1215), (2868, 1256), (2838, 1248))]                                     # the clearing before the villa with the turret
+         ((2812, 1192), (2862, 1166), (2888, 1215), (2868, 1256), (2838, 1248)),
+         ((204, -70), (290, -126), (304, -105), (218, -48))]                                                          # Długa before the three lost houses                                     # the clearing before the villa with the turret
 NAMES = dict(R03="Jasna kamienica z balkonem, Rynek 40", R04="Niski dom z podestem, Rynek 39", R05="Niski dom ze schodami, Rynek 38", R06="Niski jasny dom, Rynek 36", R07="Dom z wysokim szczytem, Rynek 34",
              R08="Mały biały domek, Rynek 33", R09="Budka przy rynku", F02="Ciemny dom ze szczytem, Rynek przy Wierzbnej", M="Młyn parowy", C01="Narożny dom ze ściętym rogiem, Rynek 24",
              C02="Niski sklep pod drzewem, Rynek 25", C04="Dom ze szczytem, Rynek 27", C05="Dom z balkonem pod szczytem, Rynek 27", C07="Druga kamienica w paski, w podwórzu",
@@ -375,7 +376,7 @@ def market21(m):
     m.update(params=p, evidence="Its right half is seen on the photograph of Market 22 of before the war: white, with three small windows and a balcony under a pediment. The left half and the colours are estimated. " + m["evidence"])
 
 
-BESIDE = {"244869341", "244869345", "244870156"}
+BESIDE = {"244869341", "244869345", "244870156", "245162694", "245162697"}
 
 
 def market1(ghost):
@@ -740,6 +741,22 @@ def old_street(way):
     for key, t in tag.items():
         if key.startswith(("cycleway", "turn:", "lanes:", "bicycle:lanes", "lane_markings")):
             way.remove(t)
+
+
+def old_walk(way):
+    """True for a cycle path of today, which goes; a walk shared with cycles stays as a plain trodden one."""
+    tag = {t.get("k"): t for t in way.findall("tag")}
+    value = lambda key: tag[key].get("v") if key in tag else None  # noqa: E731
+    if value("highway") not in ("cycleway", "path", "footway") or not (value("highway") == "cycleway" or value("bicycle") == "designated"):
+        return False
+    if value("highway") == "cycleway" and value("foot") not in ("yes", "designated"):
+        return True
+    for key in list(tag):
+        if key in ("bicycle", "segregated", "surface", "width") or key.startswith(("cycleway", "footway")):
+            way.remove(tag[key])
+    tag["highway"].set("v", "footway")
+    ET.SubElement(way, "tag", k="surface", v="ground")
+    return False
 
 
 def houses(ghost, taken=(), kept=()):

@@ -12,6 +12,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bialy_domek
+import dluga
+import kasyno
+import plywalnia
 import dates
 import drewniane
 import garrison
@@ -300,56 +303,6 @@ def evangelical_church():
         "stone follows a photograph of July 1915 (fotopolska.eu b319981).")
 
 
-def court_house():
-    """The former court in Dluga (today 3 Maja): two storeys between two end bays under round gables, a balcony over the middle door."""
-    W, D, E = 25, 12, 5.2                                        # E: how wide the end bays are
-    wall, trim, tin, iron = "#c9ad78", "#ece2c8", "#6f4a3e", "#2f2d2b"
-    bays = [6.6 + 1.967 * k for k in range(7)]
-    up, low = dict(sill_m=5.75, height_m=2.15, width_m=1.0, surround=True, lintel=True), dict(sill_m=1.65, height_m=2.1, width_m=1.0, surround=True)
-    st = S("front", "window", *(b for k, b in enumerate(bays) if k != 3), **up) + S("front", "window", *(b for k, b in enumerate(bays) if k != 3), **low)
-    st += S("front", "window", 12.5, sill_m=4.98, height_m=2.9, width_m=1.2, surround=True, lintel=True)
-    st += S("front", "door", 12.5, width_m=1.5, height_m=2.7, sill_m=.75, steps=4)
-    for c in (E / 2, W - E / 2):                                 # the paired windows of the end bays and the round light in each gable
-        st += S("front", "window", c - .75, c + .75, **dict(up, width_m=.95)) + S("front", "roundel", c, sill_m=10.35, width_m=.8, wall_m=8.5, out_m=.04, color="#4a453d")
-    st += S("front", "window", E / 2 - .75, E / 2 + .75, **dict(low, width_m=.95))
-    st += S("front", "window", W - E / 2, sill_m=.8, height_m=3.0, width_m=1.5, arched=True, surround=True)
-    for s in ("left", "right"):
-        st += S(s, "window", 3.2, 8.6, **up) + S(s, "window", 3.2, 8.6, **low)
-    st += S("back", "window", 3, 7, 11, 14, 18, 22, **dict(up, lintel=False)) + S("back", "window", 3, 7, 11, 18, 22, **low) + S("back", "door", 14, width_m=1.2, height_m=2.3, sill_m=.6, steps=3)
-    blocks, roofs, paint = [], [dict(rect_m=[0, W, 0, D], kind="hip", eave_m=8.8, ridge_m=12.6, overhang_m=.4)], []
-    for t in (0, W - E):
-        blocks += [dict(rect_m=[t, t + E, -.3, .25], from_m=8.8, to_m=9.75, color=wall, top=trim),
-                   dict(rect_m=[t - .12, t + E + .12, -.48, .25], from_m=8.62, to_m=8.82, color=trim, top=trim),
-                   dict(rect_m=[t - .06, t + E + .06, -.4, .3], from_m=9.75, to_m=9.9, color=trim, top=trim)]
-        for x in (t + .3, t + E - .3):                           # piers with urns beside the gable
-            blocks += [dict(rect_m=[x - .25, x + .25, -.32, .2], from_m=9.9, to_m=10.5, color=wall, top=trim),
-                       dict(rect_m=[x - .14, x + .14, -.2, .08], from_m=10.5, to_m=11.0, color=trim, top=trim)]
-        for x in (t + .28, t + E / 2, t + E - .28):              # pilasters of the upper floor
-            blocks += [dict(rect_m=[x - .16, x + .16, -.42, -.3], from_m=4.95, to_m=8.62, color=trim, top=trim)]
-        roofs += [dict(rect_m=[t + 1.0, t + E - 1.0, -.3, .25], kind="barrel", ridge="perpendicular", eave_m=9.9, ridge_m=11.5, overhang_m=.08, verge_m=.1, gable=wall, color=trim)]
-    for a, b in ((0, E), (E, W - E), (W - E, W)):                # string courses and the grooves of the ground floor
-        paint += [dict(side="front", from_m=a + .02, to_m=b - .02, low_m=4.55, high_m=4.85, color=trim, offset_m=.09)]
-        paint += [dict(side="front", from_m=a + .02, to_m=b - .02, low_m=y, high_m=y + .05, color="#a98f60", offset_m=.02) for y in (1.4, 2.1, 2.8, 3.5, 4.1)]
-    paint += [dict(side="front", from_m=E, to_m=W - E, low_m=8.4, high_m=8.75, color=trim, offset_m=.14)]
-    blocks += [dict(rect_m=[10.9, 14.1, -1.15, 0], from_m=4.78, to_m=4.96, color=trim, top=trim)]
-    blocks += [dict(rect_m=[t, t + .22, -.8, 0], from_m=4.2, to_m=4.78, color=trim, top=trim) for t in (11.15, 13.63)]
-    for y in (5.05, 5.9):
-        blocks += [dict(rect_m=r, from_m=y, to_m=y + .05, color=iron, top=iron) for r in ([10.93, 14.07, -1.12, -1.07], [10.93, 10.98, -1.12, 0], [14.02, 14.07, -1.12, 0])]
-    blocks += [dict(rect_m=[10.93 + .19 * k, 10.96 + .19 * k, -1.11, -1.08], from_m=4.96, to_m=5.95, color=iron, top=iron) for k in range(17)]
-    for a, b in ((0, 11.4), (13.6, W)):                          # the iron fence of the front garden
-        blocks += [dict(rect_m=[a, b, -3.02, -2.98], from_m=y, to_m=y + .05, color=iron, top=iron) for y in (.45, 1.25)]
-        blocks += [dict(rect_m=[a + .25 * k, a + .25 * k + .03, -3.02, -2.98], from_m=-.3, to_m=1.45, color=iron, top=iron) for k in range(int((b - a) / .25) + 1)]
-    blocks += [dict(rect_m=[t, t + .6, 5.7, 6.3], from_m=11, to_m=13.6, color="#8a5340", top="#6b665d") for t in (6.5, 18)]
-    return ghost(13, "Dawny sąd, ul. Długa (dziś 3 Maja), miejsce przybliżone", (22.984922, 53.842123), (.55, .835), W, D, dict(
-        outline_m=[[0, W, 0, D], [0, E, -.3, 0], [W - E, W, -.3, 0]], colors=colors(wall, tin, trim, "#8f887b"),
-        bodies=[dict(rect_m=[0, W, 0, D], height_m=8.8, plinth_m=.8), dict(rect_m=[0, E, -.3, D], height_m=8.8, plinth_m=.8),
-                dict(rect_m=[W - E, W, -.3, D], height_m=8.8, plinth_m=.8)],
-        roofs=roofs, blocks=blocks, stacks=st, paint=paint),
-        "Facade after postcards of 1907, about 1910 and 1915 (fotopolska.eu and jzi.org.pl, looked at, not copied). That it was the court is local knowledge, told to this "
-        "project. It stood on the even side of the street: the basilica shows behind it on the left. The spot, about 250 m from the towers, is worked out from the perspective "
-        "of one postcard and may be some fifty metres off. The number of windows is read from a slanted view.")
-
-
 def sawmill():
     """The sawmill in Lipowiec, measured on the GUGiK orthophotos of 2012-2020; walls and windows from press photographs."""
     place = lambda x, y: (23.0372 + x / KX, 53.8549 + y / KY)  # noqa: E731
@@ -469,7 +422,7 @@ def main():
     # Today's street furniture and car parks go; three streets get the old names that the sources state.
     modern = ({"highway": ("crossing", "traffic_signals", "bus_stop", "street_lamp", "give_way", "stop")}, {"amenity": (
         "parking", "parking_space", "bicycle_parking", "shelter", "charging_station", "parcel_locker", "vending_machine", "fountain")},
-        {"building": ("roof", "carport")}, {"service": ("parking_aisle",)}, {"advertising": None}, {"power": None}, {"footway": ("crossing",)}, {"leisure": ("pitch", "playground", "fitness_station")})
+        {"building": ("roof", "carport")}, {"service": ("parking_aisle",)}, {"advertising": None}, {"power": None}, {"footway": ("crossing",)}, {"leisure": ("pitch", "track", "playground", "fitness_station")})
     for element in list(root):
         t = tags(element)
         if element.tag != "relation" and any(k in t and (v is None or t[k] in v) for m in modern for k, v in m.items()):
@@ -485,13 +438,13 @@ def main():
     root[:] = [e for e in root if not (e.tag == "node" and tags(e).get("historic") in ("monument", "memorial"))]
     ways = [w for w in ways if w[1].get("building") not in ("roof", "carport")]
     tree = STRtree([w[2] for w in ways])
-    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill(), *widok.houses(ghost), *nadnetta.houses(ghost), *rozebrane.houses(ghost), *rozebrane_ulice.houses(ghost), wskazane.tobacco_barn(ghost, colors)]
+    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), *sawmill(), *widok.houses(ghost), *nadnetta.houses(ghost), *rozebrane.houses(ghost), *rozebrane_ulice.houses(ghost), wskazane.tobacco_barn(ghost, colors)]
     # What the views from the tower add: never on top of a lost house known better, or of an old one that still stands.
     built = dates.load()
     still = [
         (w.get("id"), Polygon([nodes[n.get("ref")] for n in w.iter("nd")])) for w, t, plan in ways
         if w.get("id") not in z_wiezy.REPLACED and (w.get("id") in old or w.get("id") in built and dates.stood(built[w.get("id")], YEAR))]
-    ghosts += [z_wiezy.market1(ghost), *z_wiezy.row6(ghost), *z_wiezy.stalls(ghost)]
+    ghosts += [z_wiezy.market1(ghost), *z_wiezy.row6(ghost), *z_wiezy.stalls(ghost), *dluga.houses(ghost), plywalnia.pool(ghost), *kasyno.houses(ghost)]
     ghosts += z_wiezy.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
     gone = set()
     for g in ghosts:
@@ -512,12 +465,14 @@ def main():
     later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and surely_later(
         w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), modelled.get(w.get("id")))}
     print(len(later), "buildings of after the war left out")
+    later |= kasyno.built_later(ways, metres) - old
     gone |= later | nadnetta.ABSENT | nadnetta.PATHS
     for way in root.iter("way"):
         if way.get("id") in nadnetta.UNPAVED:
             next(x for x in way.findall("tag") if x.get("k") == "surface").set("v", "ground")
     for way in root.iter("way"):
         z_wiezy.old_street(way)
+    root[:] = [e for e in root if not (e.tag == "way" and z_wiezy.old_walk(e))]
     z_wiezy.pave(root)
     # Shops, offices and other places of today say nothing about the old town; house numbers and streets stay.
     for node in root.iter("node"):
@@ -541,6 +496,17 @@ def main():
         ET.SubElement(way, "tag", k="building", v="yes")
         ET.SubElement(way, "tag", k="name", v=g["name"])
         root.append(way)
+    for number, (ring, cover) in enumerate(((plywalnia.SAND, "sand"), (kasyno.PARADE, "bare_soil"))):
+        patch = ET.Element("way", id=f"90009{number}0000", version="1", timestamp="2026-12-19T00:00:00Z")
+        for k, (x, y) in enumerate([*ring, ring[0]]):
+            ref = f"90009{number}00001{k % len(ring):02}"
+            if k < len(ring):
+                lon, lat = plywalnia.lonlat(x, y)
+                root.insert(place, ET.Element("node", id=ref, version="1", timestamp="2026-12-19T00:00:00Z", lat=f"{lat:.7f}", lon=f"{lon:.7f}"))
+                place += 1
+            ET.SubElement(patch, "nd", ref=ref)
+        ET.SubElement(patch, "tag", k="natural", v=cover)
+        root.append(patch)
     (HERE / "city").mkdir(exist_ok=True)
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
 
@@ -563,6 +529,8 @@ def main():
             m.update(params=params, evidence=known + m["evidence"], **(dict(name=name) if name else {}), **(dict(recipe="estate_block") if "bodies" in params else {}))
         elif way in drewniane.REBUILT and way not in rozebrane_ulice.SAME_IN_2012 and way != rozebrane_ulice.BRICK or way in (drewniane.CHERRY, drewniane.PORCH):
             drewniane.dress(m)
+        elif way == "245162697":
+            m.update(params=dluga.halicki(m["params"]), evidence=dluga.HALICKI + m["evidence"])
         elif way == "245162694":
             m.update(name="Dom Turka, ul. 3 Maja 16", params=rozebrane.turek(m["params"]), evidence=rozebrane.TUREK + m["evidence"])
         elif way == str(bialy_domek.WAY):
@@ -588,6 +556,8 @@ def main():
     church = next(w for w in root.iter("way") if w.get("id") == garrison.WAY)      # stood on an open square on both photographs
     plans.append(Polygon(metres([nodes[n.get("ref")] for n in church.iter("nd")])).buffer(42))
     plans += [Polygon(metres([nadnetta.lonlat(*p) for p in c])) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR)]
+    plans.append(Polygon(metres([plywalnia.lonlat(*p) for p in plywalnia.SAND])))
+    plans.append(Polygon(metres([kasyno.lonlat(*p) for p in kasyno.YARD])))
     near = lambda lon, lat: any(p.covers(Point(*metres([(lon, lat)])[0])) for p in plans)  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())
     trees["trees"] = [t for t in trees["trees"] if bbox[0] < t[0] < bbox[2] and bbox[1] < t[1] < bbox[3] and not near(*t[:2])] + rozebrane.POPLARS
