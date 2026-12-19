@@ -4977,7 +4977,7 @@ def _zabia(h):
     stack(o, 8.0, 6.4, 15.5, 17.2, (1.3, 0.6), "#b99a78")
     for t in (2.2, 6.75):
         o.box("front", 0, t - 0.05, t + 0.05, 0.2, 0.3, 0.2, 9.8, dark)
-    o.text("front", 0, 0.3, 3.42, 0.3, "ŻABIA 1", "#2f3336", out=0.18, bold=2)
+    o.text("front", -0.1, 0.4, 3.42, 0.22, "ŻABIA 1", "#2f3336", out=0.05, bold=2)
     add(o, 250102559, "Dom z podcieniem, ul. Żabia 1", [22.9773841, 53.8427429], [[-1.2, 9.8, 0, 12.8]],
         dict(wall=olive, roof=slate, plinth=base),
         "11 x 12.8 m (1.3 m to the left of the map), eaves 10 m, ridge 16.4 m along the street, the middle part 3.9 m wide with a round top at 14.6 m.",
@@ -18299,9 +18299,9 @@ def _licealna(h):
             for k in range(int((b - a) / 1.7)):
                 t = a + 1.7 * (k + 0.5)
                 o.box(side, line, t - 0.09, t + 0.09, 0, 0.04, 12.9, 13.08, "#5f5f5a" if k % 3 else "#d9d8d0")
-        o.text("front", 2.4, 19.2, 4.75, 0.8, "LICEALNA", "#8b8a84", out=0.05)
-        o.text("front", 2.4, 23.6, 4.75, 1.5, "2", "#6f6e6a", out=0.05)
-        o.text("front", 2.4, 24.7, 5.7, 0.6, "A", "#6f6e6a", out=0.05)
+        o.text("front", 2.4, 19.0, 4.55, 0.65, "LICEALNA", "#8b8a84", out=0.05)
+        o.text("front", 2.4, 22.2, 4.5, 0.85, "2", "#6f6e6a", out=0.05)
+        o.text("front", 2.4, 22.95, 4.9, 0.42, "A", "#6f6e6a", out=0.05)
     block(245768763, "2a", "Szarooliwkowy blok z daszkami nad wejściami", [22.9838123, 53.8391009], [(0, 15.1, 0, 10.4, high), (15.0, 26.4, 2.4, 33.0, high)],
           [("front", 0, 0, 15.0, "W W S W W", 0), ("front", 2.4, 15.0, 26.4, "W W W .", 1), ("right", 26.4, 2.4, 33.0, "P S W W W W S W W", 1),
            ("back", 10.4, 0, 15.0, "P w P w", 0), ("left", 15.0, 10.5, 33.0, ". P P P P .", 1)],

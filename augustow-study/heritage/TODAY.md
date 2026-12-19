@@ -448,3 +448,22 @@ Street View of May 2013, the only drive through the lane, and of August 2024 fro
 - Way 1135268094 is Wilcza 71 by the number on its porch, way 1491859828 is Wilcza 40, a shell in bare blocks in September 2024 and drawn so. Way 377719037 is a double house between Młodości 40B and 42B; its outline on the map lies about 3.5 m too far to the north-west and the house is drawn where the surface model shows it.
 - Not modelled: way 1080097053. The yellow corner house taken for it before is Kwaśna 39A (way 250100619); this one stands behind it and no picture shows it.
 - None of the houses of this batch looks pre-1940. The 1944 photograph was not searched for the estate, whose blocks are post-war.
+
+## Ul. Licealna (batch 16)
+
+Street View of September 2024 and visitors' panoramas of 2017 and 2019. Heights and plans from the national surface model.
+
+- 2 and 4 are one design with the blocks of ul. Osiedlowa: bands of windows behind small sheet balconies on one side, coloured fields and porches on the other.
+- 2a and 3 are drawn singly. The balconies of 3 are broken on plan; how far the middle stands out (0.6 m) is read by eye.
+- 4a, a low house with an open brick-lined porch, a terrace with an ornamented iron railing on its roof and a small upper room, is drawn piece by piece.
+- Estimates: the far ends of 2 and 2a, the west end of 3, the north-west end of 4; both gables and the rear of 4a; the rear of 1, 6 and 8, the ground floor of 8 behind its hedge.
+
+## Ul. Norwida (batch 16)
+
+Street View of September 2024 and visitors' panoramas of 2019. All sixteen blocks are of one system of large slabs; wide bays of balconies stand between side walls that project from the house. They are told apart by plan, number of storeys, colours and painted ends.
+
+- 1 and 1a are grey. 2 and 3 are one L-shaped design, 3 is 2 turned by half a turn in other colours. 4 and 6 have a colour for every storey. 5, 9, 15, 17 and 19 have five storeys, 7, 11, 13, 21 and 23 four.
+- Painted addresses on the ends are the houses' own and are kept; nothing else is written on them.
+- Seen in full: the entrance sides of 2, 3, 6, 7, 15, 19 and 23, the car park side of 4, the balcony sides of 5, 15 and 21, most ends.
+- Known only from pictures of 2019, before the last painting: the inner sides of 3 and 4 and the garden side of 6. They are drawn in the present colours of the other sides.
+- Estimates: both ends of 4, the left end of 1, the ends of 7, the entrance sides of 11 and 21, the street side of 19 behind trees, one end each of 5, 9, 11, 13 and 23; everywhere which balconies are glazed and the order of rails.

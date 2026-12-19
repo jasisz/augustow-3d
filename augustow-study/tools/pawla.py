@@ -78,7 +78,7 @@ def entries(h):
     # ---- a gallery on posts along the right side, under its own lean-to roof
     box(13.1, 14.9, 3.2, 12.3, 2.15, 2.3, dark)
     for d in (3.25, 6.2, 9.2, 12.2):
-        box(14.76, 14.9, d, d + .14, -.1, 5.0, dark)
+        box(14.76, 14.9, d, d + .14, -.1, 4.8, dark)
     for k in range(46):
         d = 3.25 + k * .2
         box(14.86, 14.9, d, d + .13, 2.35, 3.2, log)
@@ -97,6 +97,38 @@ def entries(h):
     for k in range(14):                                                     # the yellow flowers by the fence
         t, c = 2.6 + .62 * k, ("#d9b42c", "#c9a526", "#7d8a3a")[k % 3]
         B.append(dict(rect_m=[t, t + .95, -2.6 - .25 * (k % 2), -1.7], from_m=0, to_m=1.0 + .15 * (k % 3), shape="bush", color="#6f7f38", top=c))
+
+    for k in range(15):                                                     # to the right a green hedge with white blossom
+        t = 11.6 + .72 * k
+        B.append(dict(rect_m=[t, t + 1.1, -2.9 + .2 * (k % 2), -1.7], from_m=0, to_m=1.35 + .2 * (k % 3), shape="bush", color="#4f6a34", top="#6d8548" if k % 3 else "#c9cfb4"))
+    for k in range(12):                                                     # wooden posts of the wire fence
+        box(1.6 + 1.9 * k, 1.68 + 1.9 * k, -3.1, -3.02, -.1, 1.25, "#8d8270")
+    for y in (.45, .8, 1.15):
+        box(1.6, 22.6, -3.07, -3.05, y, y + .02, "#7d7f7c")
+
+    # ---- the ground floor is faced with broken stone: flat pieces of uneven size and tone in wavering courses
+    tones = ("#8d8780", "#b3aca3", "#7f7972", "#a89a88", "#99948e", "#bcb4a8")
+
+    def stones(a, b, holes=(), low=.12, high=2.2, seed=0):
+        long = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5
+        u = ((b[0] - a[0]) / long, (b[1] - a[1]) / long)
+        n, rows = (u[1], -u[0]), 5
+        for r in range(rows):
+            y0, y1, s, k = low + (high - low) * r / rows, low + (high - low) * (r + 1) / rows, .05, 0
+            while s < long - .25:
+                mix = (seed * 31 + r * 17 + k * 29 + r * k * 7) % 23
+                wide, trim, k = .42 + .03 * mix, .02 + .012 * (mix % 5), k + 1
+                e = min(s + wide, long - .04)
+                if not any(h0 < e and s < h1 and g0 < y1 and y0 < g1 for h0, h1, g0, g1 in holes):
+                    prism([(a[0] + u[0] * q + n[0] * o, a[1] + u[1] * q + n[1] * o) for q, o in ((s, 0), (e - .05, 0), (e - .05, .045), (s, .045))], y0 + trim, y1 - .03 - trim / 2, tones[mix % 6])
+                s = e
+    stones((0, 2.78), (4.4, 2.78), seed=1)
+    stones((8.9, 2.78), (13.1, 2.78), [(1.15, 2.55, .7, 1.8)], seed=2)
+    stones((4.4, 1.3), (5.4, .05), seed=3)
+    stones((5.4, .05), (7.9, .05), [(.25, 2.25, .75, 1.8)], seed=4)
+    stones((7.9, .05), (8.9, 1.3), seed=5)
+    stones((-.02, 12.3), (-.02, 2.8), [(6.8, 7.6, .8, 1.7), (8.3, 9.0, .8, 1.7)], seed=6)
+    stones((13.12, 2.8), (13.12, 12.3), [(1.3, 2.2, .7, 1.9)], seed=7)
 
     block("439609775", "Dom z wieżyczką, al. Jana Pawła II 6",
           "a house of dark logs over a ground floor faced with stone, under a steep sheet-metal roof hipped on every side with small gables at the ridge. A turret broken on plan stands in the middle of the front, "
