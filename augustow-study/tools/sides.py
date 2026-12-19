@@ -191,6 +191,26 @@ SIDES = {
     "250105370": dict(right=dict(openings=row(4.4, 1.25, 1.25, 4.6))),
     # ---- Wybickiego (most side walls there stand behind trees)
     "246273488": dict(right=dict(openings=row(5.0, 1.2, 2.5, 5.6))),
+    "246273829": dict(right=dict(openings=row(4.3, .6, .7, 4.3))),
+    "246275412": dict(left=dict(openings=[*row(4.1, 1.3, 1.3, 3.3, 7.0, 10.7, frame="#6a423b"), *row(.4, 1.8, 2.5, 6.9, 10.5, frame="#6a423b"), *row(.1, 2.2, 1.6, 3.2, color="#6a4a3c", frame="#6a423b")])),
+    "246131085": dict(right=dict(openings=[])),
+    # ---- Rybacka
+    "245946815": dict(left=dict(openings=[*row(4.5, 1.4, 1.15, 5.4, frame="#664035"), *row(1.1, 1.5, 1.05, 7.4, frame="#664035")]), right=dict(openings=[], color="#e3cf9f")),
+    "245946820": dict(left=dict(openings=[*row(4.7, 1.45, 1.15, 2.3, 4.95), *row(1.6, 1.4, 1.1, 4.95)])),
+    "245948032": dict(left=dict(openings=[*row(2.6, 1.4, 1.3, 7.4, frame="#895e48"), *row(.85, .45, .7, 4.0, frame="#895e48")])),
+    # ---- Nadrzeczna
+    "244854904": dict(right=dict(openings=row(3.8, 1.4, .85, 4.5, color="#6b3a35", frame="#54302c"))),
+    "244854922": dict(left=dict(roof="gable", openings=[*row(4.1, 1.15, .95, 3.8, 5.7), *row(1.5, 1.2, .95, 3.0)])),
+    "1085184686": dict(left=dict(openings=[*row(4.3, 1.3, 1.9, 7.3, frame="#2f3033"), *row(1.2, 1.4, 1.9, 7.3, frame="#2f3033")])),
+    "244854902": dict(left=dict(openings=[])),
+    "246793165": dict(left=dict(openings=row(2.2, 1.1, .6, 3.25, 4.7, frame="#54302c"))),
+    "246795341": dict(right=dict(openings=[*row(5.2, 1.15, 1.4, 10.7), *row(2.9, 1.25, 1.5, 10.7), *row(.5, 1.1, 1.4, 10.7)])),
+    "244856037": dict(left=dict(openings=[*row(4.4, 1.45, 1.2, 5.2), *row(4.6, .6, .5, 7.0), *row(1.5, 1.4, 1.1, 7.3)])),
+    "244856015": dict(left=dict(openings=row(1.4, .8, 1.1, 2.3))),
+    # ---- Portowa, Wierzbna
+    "247401204": dict(right=dict(openings=[*row(6.2, .7, 1.2, 5.6, frame="#6a423b"), *row(3.9, 1.3, .9, 5.6, frame="#6a423b"), *row(3.9, 1.3, 1.8, 8.6, frame="#6a423b"), *row(3.9, 1.3, 2.4, 2.4, frame="#6a423b"), *row(1.3, 1.3, 1.8, 2.4, frame="#6a423b")])),
+    "247401270": dict(right=dict(openings=row(6.1, .45, .75, 2.5, 5.3, frame="#6a423b"))),
+    "247012521": dict(right=dict(clear=True, stacks=pane("right", 7.0, 1.05, .6, 4.2) + pane("right", 4.15, 1.4, 1.25, 2.0) + pane("right", 4.15, 1.4, .65, 4.25) + pane("right", 1.1, 1.5, 1.3, 2.0) + pane("right", 1.1, 1.5, .6, 4.25))),
     # ---- Kilinskiego
     "245884134": dict(left=dict(stacks=pane("left", 1.4, 1.5, 1.0, 2.4, 5.9)), right=dict(stacks=pane("right", 1.4, 1.45, .9, 4.7) + pane("right", 4.4, .7, .7, 4.0))),
     "245936021": dict(right=dict(stacks=pane("right", 4.8, 1.1, .9, 5.0))),
@@ -287,12 +307,15 @@ def apply(entries):
         for side in seen.values():
             p["colors"] = p["colors"] | side.get("colors", {})
             if "roof" in side:                                      # the main roof ends in a gable here, not in a hip
-                p["roofs"] = [p["roofs"][0] | dict(kind=side["roof"]), *p["roofs"][1:]]
+                if "roofs" in p:
+                    p["roofs"] = [p["roofs"][0] | dict(kind=side["roof"]), *p["roofs"][1:]]
+                else:
+                    p["roof"] = p["roof"] | dict(parts=[p["roof"]["parts"][0] | dict(kind=side["roof"]), *p["roof"]["parts"][1:]])
         p["blocks"] = [*(p.get("blocks") or []), *(b for side in seen.values() for b in side.get("blocks", []))]
         if e["recipe"] == "estate_block":
             p["stacks"] = [s for s in p.get("stacks") or [] if s.get("side", "front") not in seen] + [s for side in seen.values() for s in side.get("stacks", []) if "flat" not in s]
             p["blocks"] += [b for side in seen.values() for s in side.get("stacks", []) if "flat" in s for b in _flat(p, s)]
         else:
-            p["facades"] = dict(p.get("facades") or {}) | {k: {a: b for a, b in v.items() if a not in ("blocks", "colors")} for k, v in seen.items()}
+            p["facades"] = dict(p.get("facades") or {}) | {k: {a: b for a, b in v.items() if a not in ("blocks", "colors", "roof", "clear")} for k, v in seen.items()}
             p["blank"] = [b for b in p.get("blank") or [] if b not in seen]
         e["evidence"] += f" The {' and '.join(sorted(seen))} side: openings measured off Street View."

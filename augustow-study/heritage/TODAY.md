@@ -388,3 +388,27 @@ Street View of October 2023, August 2024 and August 2025; of July 2012 for the l
 - By eye, outside the mapped outlines: the carport of 6 and the low annexe of 9.
 - Not modelled: 21 (way 1126997540) is partly blurred in Street View and keeps the generic recipe.
 - Looks older than its neighbours: the pair 14 and 14A, by its steep old gables and the board cladding of 2012. No source confirms it.
+
+## Ul. Młodości (batch 13)
+
+Street View of July 2012, 2017 and 2024, the newest picture that shows each house; heights from the national surface model. The street lies west of the aerial photograph of 30 October 1944, so nothing is dated by it. The windows are placed by eye, to about half a metre.
+
+- Left out on purpose: company plates, the board at the fence of 40, the house name on 72 and the cloth over the balcony of 26.
+- Side walls were looked at from both ends of the street; those seen are in the table SEEN of `_mlodosci`, an empty list there is a wall without windows. Rear walls and everything behind trees are estimates.
+- Partly seen: the door of 17, 38A (its gable from a distance), 34A (behind a garden), 42B (from a distance), the ground floor of 47A. The stairs of 34 and of the pair 32A and 37 follow pictures of 2012. The left half of 38 is drawn after its right half.
+- The garage of 72 stands outside the mapped outline and is left out.
+- Not modelled: 14, 16 and 36 are blurred in Street View. 1B, 2B, 2C, 4C, 5, 7a, 11B, 11C, 11D, 25, 26A, 37A, 37B, 41A and 45A stand behind other houses or are outbuildings and were not properly seen.
+- Houses that look pre-1940, by a low timber body on the old line: 12, 23 and 8C. No source confirms any of them.
+
+## Ul. Wilcza (batch 14)
+
+Street View of August and September 2024 for 2 and for everything beyond ul. Kwaśna, of August 2025 for the crossing with ul. Kwaśna; of July 2012 and 2017 for 5 to 22E, which no newer picture shows. Heights from the national surface model. The street lies west of the aerial photograph of 30 October 1944, so nothing is dated by it. The windows are placed by eye, to about half a metre.
+
+- Left out on purpose: the signs of the ground-floor rooms of 2.
+- 8: the bay is broken on plan and is drawn with oblique blocks. The other balconies and bays were looked at from both ends of the street and are straight.
+- 22D and 22E show their fronts to ul. Wilcza, but their frames follow the side lane, so the front is their right side in the code.
+- 22A, 22B, 36A, 37, 37A and 82A were seen across gardens only: their roofs and gables are drawn as seen, the lower floors are estimates. 10 and 12 stand behind trees and are mostly estimates. The ground floor of 19 is hidden by thujas, that of 50 by a fence.
+- 73: the front third of the mapped outline is a paved yard in the surface model and in the pictures, the house stands behind it.
+- 36, 36A and 45 were being finished in September 2024 and are drawn as finished. The carport of 82 is a separate object and is left out.
+- Not modelled: 28, 32A, 32B and 73A stand behind other houses or trees and were not properly seen.
+- Houses that look pre-1940, by a low timber body and an old roof form: 25 and 27. Less certain, because of later cladding: 21. No source confirms any of them.

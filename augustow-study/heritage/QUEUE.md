@@ -233,7 +233,7 @@ Kościuszki 10 we wrześniu 2024 było w budowie – wygląd zgadywany, do spraw
 
 ## Boki domów (życzenie: sprawdzać każdy dom, o ile widać bok)
 Punkty widokowe: 309 ścian w centrum (Rynek, 3 Maja, Mostowa, Wojska Polskiego, Skorupki, Kościelna, Hoża). Zmierzone wpisy w `tools/sides.py`; reszta ma boki z automatu (`quiet_sides`).
-Zrobione (tools/sides.py): Rynek, 3 Maja, Mostowa, Wojska Polskiego, Kościelna, ks. Skorupki, Hoża, Zygmuntowska, Kilińskiego, Sienkiewicza, Młyńska, na ile widać boki. W toku: Wybickiego (tam większość boków za drzewami). DALEJ: pozostałe ulice, od centrum na zewnątrz.
+Zrobione (tools/sides.py): Rynek, 3 Maja, Mostowa, Wojska Polskiego, Kościelna, ks. Skorupki, Hoża, Zygmuntowska, Kilińskiego, Sienkiewicza, Młyńska, Wybickiego (większość boków za drzewami), Rybacka, na ile widać boki. W toku: Nadrzeczna, Portowa, Wierzbna (zmierzone najlepiej widoczne ściany; zostały ukośne widoki). DALEJ: pozostałe ulice, od centrum na zewnątrz.
 
 ## Dawniej: do odtworzenia z pamięci mieszkańca
 - **Spartak** – przypomniany dwa razy; miejsce i wygląd do ustalenia.

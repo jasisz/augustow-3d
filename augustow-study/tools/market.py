@@ -136,7 +136,7 @@ def quiet(p, way):
     levels.sort(key=lambda x: x["sill_m"])
     out, frames = dict(levels=levels, seed=int(way[-4:])), [x[3] for x in panes]
     if frames:
-        out["frame"] = max(set(frames), key=frames.count)
+        out["frame"] = max(frames, key=frames.count)
     small = [x for x in panes if x[1] < .7 and x[0] > levels[-1]["sill_m"] + levels[-1]["height_m"]]
     if small:
         out["small_m"] = [round(small[0][0], 2), round(small[0][1], 2)]
