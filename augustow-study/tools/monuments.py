@@ -1,5 +1,6 @@
 """Write the monument and grave-field entries of architecture.json (run from the study folder)."""
 import json
+import os
 
 OSM = lambda kind, ref: {"name": "OpenStreetMap contributors", "url": f"https://www.openstreetmap.org/{kind}/{ref}",
                          "license": "ODbL 1.0", "date": "2026-12-18", "status": "Observed"}
@@ -36,5 +37,7 @@ E = [
 ]
 path = "architecture.json"
 keep = [e for e in json.load(open(path)) if e["recipe"] not in ("stacked_shapes", "grave_field")]
-json.dump(keep + E, open(path, "w"), ensure_ascii=False, indent=1)
+with open(f"{path}.{os.getpid()}.tmp", "w") as _out:  # a build may be reading the old file
+    json.dump(keep + E, _out, ensure_ascii=False, indent=1)
+os.replace(_out.name, path)
 print(len(keep), "kept,", len(E), "monument entries written")

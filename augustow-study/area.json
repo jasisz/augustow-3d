@@ -59156,21 +59156,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-250105369": {
-   "height_m": 3.3,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e8cf8a",
-    "roof_color": "#757572",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "absent": true,
+   "evidence": "Pulled down: an empty yard behind a white wall with a blue coping on Street View of September 2024 and 0-1 m above ground over the whole outline in the GUGiK survey of 2025-05-13, though the map still has it."
   },
   "building-osm-way-250105370": {
    "height_m": 7.3,
@@ -72458,21 +72445,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-439567061": {
-   "height_m": 4.8,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#b98a4e",
-    "roof_color": "#838483",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "absent": true,
+   "evidence": "Not standing: an open yard with parked cars on Street View of September 2024 and 0-1 m above ground over nearly the whole outline in the GUGiK survey of 2025-05-13; the house with this number stands further back (way 439567078)."
   },
   "building-osm-way-439567062": {
    "height_m": 9.7,
@@ -128984,12 +128958,8 @@
    }
   },
   "building-osm-way-245867437": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#94928e",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Pulled down: bare sand behind a hoarding on Street View of September 2024 and 0-1 m above ground over the whole outline in the GUGiK survey of 2025-05-13, though the map still has it."
   },
   "building-osm-way-245946319": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129024,12 +128994,8 @@
    }
   },
   "building-osm-way-250115299": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#73746e",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Pulled down: a garden with flower beds at the corner of ul. Kwaśna on Street View of August 2024 and 0-1 m above ground over the whole outline in the GUGiK survey of 2025-05-13, though the map still has it."
   },
   "building-osm-way-252115463": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",

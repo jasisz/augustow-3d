@@ -2,6 +2,7 @@
 from maja import canopy, flat_opening
 from market import balcony, foliage, rail, stairs, writers
 from market import dates as _dates
+from plain import deeper
 
 VIEW = {"name": "Google Street View, ulica Wojska Polskiego, September 2017 and 2024 (looked at in a browser; visual reference only, not copied)",
         "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": "2024-09", "status": "Observed"}
@@ -14,14 +15,9 @@ DATES = {
     "440236919": (2012, 2020, "new house with recessed balconies"), "1085184675": (1890, 1930, "two-storey town house, renewed"), "245870128": (1890, 1935, "low house, attic renewed"),
     "245869278": (1900, 1939, "plain two-storey house"), "245868497": (1920, 1960, "low house, attic later"), "245868498": (1965, 1985, "brick shop house with a passage"),
     "245868353": (1994, 2006, "house with a gabled bay"), "245867438": (1920, 1960, "low house, attic later"), "245867439": (1925, 1965, "low house, attic later"), "245272662": (2010, 2022, "new villa"),
-    "245868354": (1996, 2008, "grey house with curved attics"), "245865943": (1965, 1985, "left half of a pair of cube houses"), "245867437": (1900, 1960, "house pulled down before 2024"), "245852698": (1965, 1985, "cube house with a terrace"),
+    "245868354": (1996, 2008, "grey house with curved attics"), "245865943": (1965, 1985, "left half of a pair of cube houses"), "245852698": (1965, 1985, "cube house with a terrace"),
     "245852699": (1880, 1930, "low brick house, asbestos roof later"), "245852381": (1992, 2004, "brick house with a stair tower"), "245852382": (1992, 2004, "brick house with a stair tower"), "245851909": (1995, 2008, "shop house with three dormers, newly faced"),
 }
-
-
-def deeper(d, blocks):
-    """The same blocks on a wall that stands d metres behind the front."""
-    return [dict(b, rect_m=[*b["rect_m"][:2], b["rect_m"][2] + d, b["rect_m"][3] + d]) for b in blocks]
 
 
 def entries(h):
@@ -167,8 +163,6 @@ def entries(h):
     town("245865943", "Dom ze sklepem, ul. Wojska Polskiego 30A", "the slate-grey left half of a pair of cube houses: two display windows, two double windows upstairs with a French window between them behind a small rail, a foot faced with brown brick.",
          dict(wall="#a3a5b0", trim="#8d8f9a", plinth="#7a4538", roof="#5a4a42", frame="#f3f2ec", door="#4f5d64", glass="#55626a"), anchors=at(22.9761280, 53.8408654), eave_m=8.6, plinth_m=.95, roof=dict(parts=[dict(kind="hip", ridge="parallel", ridge_m=10.8)]),
          storeys=[dict(sill_m=2.1, height_m=1.8, width_m=1.8, bays_t_m=[3.0, 7.7]), dict(sill_m=5.7, height_m=1.4, width_m=1.7, bays_t_m=[3.1, 7.5])], front=dict(doors=[]), blocks=[*flat_opening(4.75, .85, 5.1, 7.1, "#55626a"), *balcony(4.1, 5.4, 5.05, .25, slab="#8d8f9a", color="#b5b7b9", step=.22), dict(rect_m=[9.1, 9.5, -2.6, 0], from_m=-.2, to_m=.95, color="#7a4538", top="#8d5a48", pattern="brick")])
-    block("245867437", "Pusta działka, ul. Wojska Polskiego 31 (dom rozebrany)", "nothing stands here any more: bare sand behind a hoarding, and level ground in the survey, though the map still has the house. Drawn as a flat patch.", anchors=at(22.9763339, 53.8410604), base_m=.05, colors=dict(wall="#c2b394", roof="#c2b394", base="#c2b394", trim="#c2b394"),
-          bodies=[dict(rect_m=[0, 12.3, 0, 10.0], height_m=.06)], sills_m=[1.0], stacks=[])
     town("245852698", "Dom, ul. Wojska Polskiego 36", "an ochre house with a low hipped roof behind an old maple and an iron fence, wide white windows, a terrace with a red railing over the lower wing.",
          dict(wall="#d9bd85", trim="#c2a66d", plinth="#a5947a", roof="#5f5a55", frame="#f5f4ef", door="#6d4a38", glass="#55626a", rail="#8a4038"), anchors=at(22.9754771, 53.8402675), eave_m=6.9, plinth_m=.8, roof=dict(overhang_m=.4, parts=[dict(kind="hip", ridge="perpendicular", ridge_m=9.4, rect_m=[0, 8.1, 0, 10.3])]),
          annexes=[dict(rect_m=[8.1, 11, 2, 13], height_m=3.9, color="#d9bd85", top="#a5947a")], storeys=[dict(sill_m=1.6, height_m=1.5, width_m=1.7, bays_t_m=[2.2, 5.9]), dict(sill_m=4.6, height_m=1.5, width_m=1.7, bays_t_m=[2.2, 5.9])], front=dict(doors=[]),

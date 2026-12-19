@@ -4299,7 +4299,7 @@ E += [_sienkiewicza7(), _parsonage(), _wojska13(), _rynek7()]
 # Streets walked house by house in Street View; each file holds its fronts and the date range of every house.
 import importlib.util
 import sys
-for _street in ("market", "maja", "mostowa", "wojska"):
+for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna"):
     _spec = importlib.util.spec_from_file_location(_street, f"tools/{_street}.py")
     _module = sys.modules[_street] = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_module)
@@ -4347,5 +4347,7 @@ for _e in E:
 path = "architecture.json"
 old = json.load(open(path))
 keep = [e for e in old if e["recipe"] not in ("town_house", "estate_block")]
-json.dump(keep + E, open(path, "w"), ensure_ascii=False, indent=1)
+with open(f"{path}.{os.getpid()}.tmp", "w") as _out:  # a build may be reading the old file
+    json.dump(keep + E, _out, ensure_ascii=False, indent=1)
+os.replace(_out.name, path)
 print(len(keep), "kept,", len(E), "town houses written")

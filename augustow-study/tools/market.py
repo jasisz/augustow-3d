@@ -78,7 +78,7 @@ def foliage(boxes, d=0.0, size=.42, colors=("#5d7040", "#6b7d48", "#50643a", "#7
                     continue
                 t, y, r = a + (i + .5) * (b - a) / n, low + (j + .5) * (high - low) / m, size * (.5 + .3 * _noise("size", a, low, i, j))
                 t, y, k = t + .16 * (_noise("t", a, low, i, j) - .5), y + .16 * (_noise("y", a, low, i, j) - .5), int(4 * _noise("leaf", a, low, i, j))
-                out.append(dict(rect_m=[round(v, 3) for v in (t - r, t + r, d - .08 - .2 * _noise("deep", a, low, i, j), d + .05)], from_m=round(y - r, 3), to_m=round(y + r, 3), color=colors[k], top=colors[(k + 1) % 4]))
+                out.append(dict(rect_m=[round(v, 3) for v in (t - r, t + r, d - .08 - .2 * _noise("deep", a, low, i, j), d + .05)], from_m=round(y - r, 3), to_m=round(y + r, 3), color=colors[k % len(colors)], top=colors[(k + 1) % len(colors)]))
     return out
 
 
@@ -137,6 +137,15 @@ def writers(out, dates, view, note="Street front read off panoramas of 2018 and 
         p.update(changes)
         if roof:
             p["roof"].update(roof)
+        if roof and "parts" in roof and "annexes" not in changes:  # a lower roof means lower walls under it
+            lows = [q for q in roof["parts"] if q.get("rect_m") and q.get("eave_m", 99) < p["eave_m"] - .6]
+            if lows:
+                p["annexes"] = [dict(rect_m=[a - .3, b + .3, c - .3 if c <= .1 else c, d], height_m=q["eave_m"]) for q in lows for a, b, c, d in [q["rect_m"]]]  # outlines are never quite square
+                p["roof"]["parts"] = [q for q in roof["parts"] if not (q in lows and q["kind"] == "flat")]
+        ridges = [q["ridge_m"] for q in p["roof"].get("parts", []) if q.get("ridge_m")]
+        if ridges and "chimneys" not in changes:  # the surveyed top is often the chimney's own, or an aerial's
+            for c in p.get("chimneys") or []:
+                c["top_m"] = round(min(c["top_m"], max(ridges) + .9), 2)
         keep(way, name, seen, p, "town_house")
 
     def block(way, name, seen, **p):

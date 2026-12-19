@@ -240,3 +240,35 @@ about 8 m south-east; the streets show the same shift, so this is the fit of the
 - Kilińskiego 2-15B and Sienkiewicza 1 lie outside the photograph; exposure 957 of 26 October may cover them but is not fitted to the map.
 
 `dates-today.json` holds a range of building years for every house in this file.
+
+## Ul. Wierzbna (batch 8)
+
+Seen in Street View of August and September 2024 (number 5 also in a 2019 panorama); heights from the national surface model, roofs from the orthophoto. The whole street lies outside the fitted aerial photograph of 30 October 1944, so nothing is claimed about 1944 here.
+
+| No. | way | main estimates |
+|---|---|---|
+| 1 | 247012532 | left gable windows, rear |
+| 2 | 247011864 | door and most windows (bushes), rear block |
+| 3 | 247012519 | right gable windows behind a tree, rear |
+| 4 | 247011862 | outside stairs simplified, rear |
+| 5 | 247012526 | terrace parapet under advertising, right gable, rear |
+| 6 | 247011863 | attic window of the street gable, rear; rust streaks averaged into one colour |
+| 7 | 247012525 | everything below the site fence, rear |
+| 9 | 247012531 | places of the windows on the left side |
+| 11 | 247012520 | right side, rear |
+| 13 | 247012527 | left side, rear |
+| 15 | 247012529 | rear windows; the carriage passage is drawn as a dark gate, not as a hole |
+| 17 | 247012521 | rear |
+| 19 | 247012523 | entrances behind shrubs, right side, rear |
+| 23 | 247012524 | places of the side windows, rear |
+| 23A | 247012522 | left side, rear (the plate reads 23) |
+| 23B | 439609774 | nearly everything but the front of the mustard part |
+
+Outlines against the survey:
+
+- Number 15 is mapped only as its left 9 m. The survey, the orthophoto and Street View show one house about 15 m wide reaching number 17, so the entry goes beyond the outline.
+- Number 9 is the front half of a house; its rear half is way 247012530, without an address and not modelled.
+- Way 247012528, the corner house right of number 17 (loggia on the upper floor, the same brick facing), belongs to ul. Nowomiejska and is not modelled.
+- Way 439609774 holds two houses of different age and colour; it uses `frame_turn_deg` -18.4.
+
+Pre-1940 looks plausible, by appearance only: numbers 3, 5, 6 and 23 (low houses on the old building line, timber or boarded). Number 1 may keep an old core under new plaster.

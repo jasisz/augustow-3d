@@ -2559,5 +2559,2435 @@
   "roof_kind": "flat",
   "window_m": 0.9,
   "seen": "a long orange-pink plastered building with buttress-like piers and a row of small high windows, with a taller two-storey end."
+ },
+ {
+  "way": 250105380,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105359,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105387,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105378,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105362,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105395,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105386,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105360,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105361,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105365,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105394,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115298,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439609685,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115293,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115280,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115287,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439610337,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115309,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105367,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105384,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105377,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105373,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105375,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105389,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105370,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105392,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105372,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105393,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105366,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105363,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105374,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115286,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115295,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115307,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115291,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115279,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115300,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115288,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115303,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115289,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115283,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115281,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115304,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115306,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115308,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115296,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115285,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115297,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250115284,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105385,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105391,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105383,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105364,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105358,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105379,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105390,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105368,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105376,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105388,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105371,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105356,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105381,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105382,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105357,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105484,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105483,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105485,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250105486,
+  "street": "Zygmuntowska",
+  "name": "Dom, ul. Zygmuntowska",
+  "where": "Zygmuntowska",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245946819,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245946815,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245946817,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245946820,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245946816,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245946818,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245946821,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245948035,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245948023,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245948026,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245948025,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245948028,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245948034,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245948032,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245948030,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245948018,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245946555,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 1067357609,
+  "street": "Rybacka",
+  "name": "Dom, ul. Rybacka",
+  "where": "Rybacka",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080264,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080274,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080254,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080269,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080282,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080280,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080260,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080272,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080275,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080283,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080262,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080256,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080514,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080279,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080512,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080249,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080509,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080281,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080508,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080278,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080513,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080251,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080510,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080267,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080507,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081597,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081569,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250080511,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081601,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081591,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081570,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081573,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081586,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081602,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081605,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081572,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081599,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081578,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081593,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081588,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081576,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081600,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081584,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081581,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081603,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081577,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085196,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081579,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085193,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086543,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085199,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086555,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085203,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086556,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085201,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086542,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085200,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086554,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085197,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086549,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085191,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086548,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085202,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086546,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086539,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085192,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086552,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085194,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086538,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086541,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086955,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085198,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085204,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250085195,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086957,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086958,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086960,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086545,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250087447,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250086551,
+  "street": "Łazienna",
+  "name": "Dom, ul. Łazienna",
+  "where": "Łazienna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250088280,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250088281,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250088277,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091691,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250088275,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091695,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091719,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250088276,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250088274,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250088279,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091709,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250088278,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081595,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091706,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091725,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091698,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091688,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091727,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091707,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091716,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091708,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091726,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091693,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091712,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091723,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091718,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091694,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091713,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091702,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091686,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091715,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091700,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091724,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091711,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091687,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091690,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091714,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091722,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091710,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091697,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091720,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091721,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091692,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091704,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091689,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091696,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250091717,
+  "street": "Kościuszki",
+  "name": "Dom, ul. Kościuszki",
+  "where": "Kościuszki",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213772,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248212765,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248212762,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213773,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213780,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213788,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248212767,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248212763,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213775,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213776,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248212761,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248212764,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213774,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213784,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248212760,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213778,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248212759,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248212766,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213782,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248212758,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 248213790,
+  "street": "Raginisa",
+  "name": "Dom, ul. Raginisa",
+  "where": "Raginisa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081582,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081596,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081592,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081590,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081598,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081604,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081589,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081580,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081594,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081571,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081575,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081574,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081587,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250081585,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098905,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098888,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098920,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098889,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098899,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098908,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098903,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098909,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098918,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098898,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098906,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098904,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250098916,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250100617,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250100616,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250100615,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250100618,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250100614,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250100619,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250099900,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250099901,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 250100620,
+  "street": "Kwaśna",
+  "name": "Dom, ul. Kwaśna",
+  "where": "Kwaśna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
  }
 ]

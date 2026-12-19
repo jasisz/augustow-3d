@@ -219,3 +219,12 @@ zachowane stare domy (w tym Tartaczna 24/26 z listy zabytków) - do zrobienia te
 Puste obrysy: 4 hale tartaku usunięte (`absent` w `building_overrides`, zawsze z dowodem). Bez zmierzonej wysokości jest jeszcze 130
 budynków, 65 z nich większych niż 60 m2 (największe: 440042684, 1529402830, 1563108059). Każdy jest albo rozebrany, albo nowszy niż pomiar
 z maja 2025; sprawdzać pojedynczo, nie usuwać hurtem. Hale tartaku do widoku „Dawniej": opis w TODAY.md.
+
+## Noc 2026-12-18/19: ulice dom po domu (Street View + pomiar + arkusz zrzutów)
+ZROBIONE: Rynek, 3 Maja, Mostowa, Wojska Polskiego, Żabia, Polna, Kilińskiego, Sienkiewicza, Wierzbna, Zygmuntowska,
+Jonkajtysa, Rybacka (bez kilku), Łazienna (cała poza 75 – dom zamazany w Street View, zostaje schemat), Kościuszki
+(bez 58 i 18a), Raginisa, Kwaśna od Łaziennej do Kościuszki. W toku (agent): Młyńska, Kościelna, ks. Skorupki, Hoża,
+Kopernika, Nowomiejska. DALEJ: reszta Kwaśnej (11, 22–55), Portowa, Wybickiego, Mickiewicza, Wiejska, Zarzecze.
+TYPY: `tools/plain.py` – `low` (niski dom), `cube` (kostka), `twins` (połówka bliźniaka z lat 70.; `back` = cofnięty
+kawałek frontu, `sills` = poziomy okien). Każda ulica ma `tools/<ulica>.py` i przedziały lat w `heritage/dates-<ulica>.json`.
+Kościuszki 10 we wrześniu 2024 było w budowie – wygląd zgadywany, do sprawdzenia na miejscu.
