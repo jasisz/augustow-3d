@@ -211,6 +211,13 @@ SIDES = {
     "246795341": dict(right=dict(openings=[*row(5.2, 1.15, 1.4, 10.7), *row(2.9, 1.25, 1.5, 10.7), *row(.5, 1.1, 1.4, 10.7)])),
     "244856037": dict(left=dict(openings=[*row(4.4, 1.45, 1.2, 5.2), *row(4.6, .6, .5, 7.0), *row(1.5, 1.4, 1.1, 7.3)])),
     "244856015": dict(left=dict(openings=row(1.4, .8, 1.1, 2.3))),
+    "244854897": dict(left=dict(openings=[*row(4.9, .75, .55, 6.3, frame="#4d3630"), *row(1.4, 1.3, 1.6, 1.4, frame="#4d3630")])),
+    "244854896": dict(left=dict(openings=[*row(4.7, 1.5, .9, 3.0), *row(1.85, 1.4, .75, 2.05, 2.95), *row(1.7, 1.5, 1.5, 6.5)])),
+    "244854918": dict(left=dict(roof="gable", openings=[*row(4.1, .9, .6, 4.3), *row(1.2, 1.3, 1.0, 2.8, 5.8)])),
+    "244854905": dict(left=dict(openings=row(2.3, .9, 1.2, 8.6))),
+    "244854925": dict(right=dict(openings=[])),
+    "244854923": dict(right=dict(openings=[*row(4.2, 1.45, 1.5, 5.2, 9.7), *row(1.5, 1.4, 1.5, 5.2, 9.7)])),
+    "244854915": dict(right=dict(openings=[*row(4.6, 1.35, 1.4, 7.0, 11.2), *row(1.9, 1.4, 1.4, 7.0)])),
     # ---- Portowa, Wierzbna
     "247401204": dict(right=dict(openings=[*row(6.2, .7, 1.2, 5.6, frame="#6a423b"), *row(3.9, 1.3, .9, 5.6, frame="#6a423b"), *row(3.9, 1.3, 1.8, 8.6, frame="#6a423b"), *row(3.9, 1.3, 2.4, 2.4, frame="#6a423b"), *row(1.3, 1.3, 1.8, 2.4, frame="#6a423b")])),
     "247401270": dict(right=dict(openings=row(6.1, .45, .75, 2.5, 5.3, frame="#6a423b"))),
@@ -262,7 +269,7 @@ SIDES = {
     "245891481": dict(left=dict(clear=True, stacks=pane("left", 5.5, .95, .65, 7.0, 5.5) + pane("left", 3.0, .95, .65, 7.0))),
     "245946325": dict(right=dict(stacks=pane("right", 4.3, 1.1, .8, 3.4))),
     "245946324": dict(left=dict(stacks=pane("left", 4.6, 1.3, 1.1, 4.7)), right=dict(stacks=pane("right", 4.6, 1.25, 1.0, 4.9) + pane("right", 1.1, 1.6, 1.0, 2.7, 6.7))),
-    "245877674": dict(left=dict(openings=[])), "245877676": dict(right=dict(openings=[])), "245877215": dict(right=dict(openings=[])),                        # blind walls
+    "245877674": dict(left=dict(openings=[])), "245877676": dict(right=dict(openings=[])), "245877215": dict(left=dict(plain=True, openings=row(10.25, 1.1, .8, 5.1, 7.1)), right=dict(plain=True, openings=row(10.25, 1.1, .8, 5.2, 7.1))),                        # blind walls
     "245166446": dict(left=dict(openings=row(1.3, 1.5, 1.2, 3.0, frame=W)), right=dict(openings=row(.1, 2.1, 1.1, 8.1, frame="#b9b4a8", color="#7a6c5c"))),
 }
 

@@ -40,7 +40,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                          "gable_windows": {"count", "width_m", "height_m", "sill_m", "arched"?}?}],
               "dormers": [{"t_m", "width_m", "height_m", "up"?: 0.12, "side"?: "front" | "back", "part"?: 0,
                            "color"?, "kind"?: "gable" | "shed"}]},
-     "facades": {"left" | "right" | "back": {"bays_m": [...] | "bays": 3, "storeys"?: [...], "doors"?: [...],
+     "facades": {"left" | "right" | "back": {"plain"?: true (no cornice or string courses on this side), "bays_m": [...] | "bays": 3, "storeys"?: [...], "doors"?: [...],
                  "balconies"?: [...], "parapets"?: [...], "color"?: "#...",   # another dressed side; metres from its left end, seen from outside
                  "openings"?: [{"at_m", "width_m", "sill_m", "height_m", "blind"?, "frame"?, "color"?, "steps"?, ...dressings}]}},
                                                            # openings read one by one, also above the eave, in the gable
@@ -50,8 +50,12 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                   "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
      "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
      "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?, "pattern"?: as `walls`,
-                 "shape"?: "box" | "column" | "sphere" | "gable" | "bush" | "cone" | "prism",
-                 "plan_m"?: [[t, d], ...]}],  # a prism stands on its own convex plan inside rect_m, e.g. an oblique bay;
+                 "shape"?: "box" | "column" | "sphere" | "gable" | "bush" | "cone" | "prism" | "tent" | "loft",
+                 "plan_m"?: [[t, d], ...],  # a prism stands on its own convex plan inside rect_m, e.g. an oblique bay;
+                 "ridge_m"?: [[t, d], ...],  # a tent rises from such a plan to one point or a ridge of two: a turret, a lean-to;
+                 "axis"?: "t" | "d" | "y", "ends_m"?: [[a0, a1, b0, b1], [...]], "caps"?: [true, true]}],  # a loft runs along
+                                                           # its axis between two rectangles in the other two coordinates
+                                                           # (t, d, y in this order): a slice of a bowed wall or of an arch;
                                                            # box by default, top colour applies to
                                                            # boxes, gables and bushes; a block of the wall colour takes `walls`,
                                                            # `pattern` sets its own
@@ -333,13 +337,15 @@ def _walls(st):
         if ground and st.ground and (kind == "front" or kind in facades or not st.side):
             surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03, pattern=st.ground_pattern)
         surfaces.wall(side, 0, 1, -SINK_M, plinth, st.plinth, 0.06)
+        plain = (facades.get(kind) or {}).get("plain")
         band = float(cornice.get("height_m", 0.4))
-        surfaces.wall(side, 0, 1, eave - band, eave, st.trim, 0.13)
-        if cornice.get("dentils") and kind not in blank:
+        if not plain:
+            surfaces.wall(side, 0, 1, eave - band, eave, st.trim, 0.13)
+        if cornice.get("dentils") and kind not in blank and not plain:
             for k in range(int(side.length / 0.7)):
                 f0 = (0.2 + k * 0.7) / side.length
                 surfaces.wall(side, f0, f0 + 0.32 / side.length, eave - band - 0.24, eave - band, st.trim, 0.1)
-        for level in params.get("string_courses_m") or []:
+        for level in [] if plain else params.get("string_courses_m") or []:
             surfaces.wall(side, 0, 1, level - 0.12, level + 0.12, st.trim, 0.1)
         if kind in blank:
             continue
@@ -679,6 +685,7 @@ def _roof_part(st, part, index):
         return st.p(along, centre + across, y) if parallel else st.p(centre + across, along, y)
 
     face = _corner_clipped(st, st.surfaces.face, slope, low, over, color)
+    wall, pattern = part.get("gable", st.gable), part["pattern"] if "pattern" in part else None if "gable" in part else st.pattern
     blank = set(st.params.get("blank") or [])
     ends = (("left", "right") if parallel else ("front", "back"))
     if kind == "gable":
@@ -686,7 +693,7 @@ def _roof_part(st, part, index):
             face(color, [at(l0 - near, sign * edge, low), at(l1 + far, sign * edge, low), at(l1 + far, 0, ridge),
                          at(l0 - near, 0, ridge)])
         for along in (l0, l1):
-            face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, 0, ridge)], pattern=st.pattern)
+            face(wall, [at(along, -half, eave), at(along, half, eave), at(along, 0, ridge)], pattern=pattern)
     elif kind == "hip":
         inset = min(half, (l1 - l0) / 2)
         for sign in (-1, 1):
@@ -703,8 +710,8 @@ def _roof_part(st, part, index):
                          at(l1 - inset, 0, ridge), at(l0 + inset, 0, ridge), at(l0 - near, sign * narrow, level)])
         for along, tip, out in ((l0, l0 + inset, l0 - near), (l1, l1 - inset, l1 + far)):
             face(color, [at(out, -narrow, level), at(out, narrow, level), at(tip, 0, ridge)])
-            face(st.gable, [at(along, -half, eave), at(along, half, eave), at(along, narrow, level),
-                            at(along, -narrow, level)], pattern=st.pattern)
+            face(wall, [at(along, -half, eave), at(along, half, eave), at(along, narrow, level),
+                            at(along, -narrow, level)], pattern=pattern)
     elif kind == "barrel":
         # An arc through both eaves and the crown, in flat strips; the sheet ends at the eaves' overhang on the arc's tangent.
         rise, count = ridge - eave, 14
@@ -718,7 +725,7 @@ def _roof_part(st, part, index):
         for along in (l0, l1):
             for (u0, y0), (u1, y1) in zip(arc, arc[1:]):
                 points = [at(along, u0, eave), at(along, u1, eave), at(along, u1, y1), at(along, u0, y0)]
-                face(st.gable, [p for p, y in zip(points, (None, None, y1, y0)) if y is None or y - eave > 1e-6], pattern=st.pattern)
+                face(wall, [p for p, y in zip(points, (None, None, y1, y0)) if y is None or y - eave > 1e-6], pattern=pattern)
     else:
         raise ValueError(f"{st.where}: unknown roof kind '{kind}'")
     face.close()
@@ -1056,6 +1063,38 @@ def _draped(st, rect, low, high, color, top, pattern, share):
         quad(a, b, (low - sink,), high, color)
 
 
+def _loft(st, block, rect, levels, lift, back, color, pattern):
+    """A straight-sided solid between two rectangles that stand across the axis."""
+    axis, ends = block.get("axis"), block.get("ends_m") or []
+    if axis not in ("t", "d", "y") or len(ends) != 2 or any(len(end) != 4 for end in ends):
+        raise ValueError(f"{st.where}: a loft needs an axis t, d or y and two ends_m of four numbers")
+    span = dict(t=rect[:2], d=rect[2:], y=levels)[axis]
+    corners = []
+    for at, (a0, a1, b0, b1) in zip(span, ends):
+        ring = ((a0, b0), (a1, b0), (a1, b1), (a0, b1))
+        corners.append([st.p(*((at, a + back, b + lift) if axis == "t" else (a, at, b + lift) if axis == "d" else (a, b + back, at))) for a, b in ring])
+    middle = [sum(point[k] for ring in corners for point in ring) / 8 for k in range(3)]
+    caps = block.get("caps", (True, True))
+    faces = [list(ring) for ring, shown in zip(corners, caps) if shown]
+    faces += [[corners[0][k], corners[0][(k + 1) % 4], corners[1][(k + 1) % 4], corners[1][k]] for k in range(4)]
+    for points in faces:
+        u, v = ([points[j][k] - points[0][k] for k in range(3)] for j in (1, 2))
+        w = [points[3][k] - points[0][k] for k in range(3)]
+        normal = [sum(x) for x in zip(_cross(u, v), _cross(v, w))]
+        size = sum(n * n for n in normal) ** 0.5
+        if size < 1e-9:
+            continue
+        if sum(n * (sum(p[k] for p in points) / 4 - middle[k]) for k, n in enumerate(normal)) < 0:
+            points = points[::-1]
+            normal = [-n for n in normal]
+        upward = normal[1] / size > 0.35
+        st.surfaces.face(block.get("top", color) if upward else color, points, pattern=None if upward else pattern)
+
+
+def _cross(u, v):
+    return u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]
+
+
 def _extras(st):
     for block in st.params.get("blocks") or []:
         t0, t1, d0, d1 = block["rect_m"]
@@ -1088,6 +1127,17 @@ def _extras(st):
                 raise ValueError(f"{st.where}: a prism needs a plan_m of at least three points with an area")
             ring = [st.xz(t, d) for t, d in (plan if turn > 0 else plan[::-1])]
             st.surfaces.prism(ring, low, high, color, block.get("top", st.roof), pattern=pattern)
+        elif shape == "tent":
+            plan, ridge = ([(float(t), float(d)) for t, d in block.get(key) or []] for key in ("plan_m", "ridge_m"))
+            if len(plan) < 3 or len(ridge) not in (1, 2):
+                raise ValueError(f"{st.where}: a tent needs a plan_m of at least three points and a ridge_m of one or two")
+            tips = [min(ridge, key=lambda r: (r[0] - t) ** 2 + (r[1] - d) ** 2) for t, d in plan]
+            for a, b, above_a, above_b in zip(plan, plan[1:] + plan[:1], tips, tips[1:] + tips[:1]):
+                st.surfaces.face(block.get("top", st.roof), [st.p(*a, low), st.p(*b, low), st.p(*above_b, high)]
+                                 + ([st.p(*above_a, high)] if above_a != above_b else []), pattern=pattern)
+            st.surfaces.face(color, [st.p(*corner, low) for corner in plan])
+        elif shape == "loft":
+            _loft(st, block, (t0, t1, d0, d1), (low, high), low - float(block["from_m"]), d0 - float(block["rect_m"][2]), color, pattern)
         elif shape == "gable":
             _little_gable(st, (t0, t1, d0, d1), low, high, color, block.get("top", st.roof), pattern)
         elif shape in ("bush", "cone"):

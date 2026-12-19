@@ -239,3 +239,14 @@ Zrobione (tools/sides.py): Rynek, 3 Maja, Mostowa, Wojska Polskiego, Kościelna,
 - **Spartak** – przypomniany dwa razy; miejsce i wygląd do ustalenia.
 - **Stodoła nad Neckiem** – PRL (podane przez mieszkańca); miejsce, lata i wygląd do ustalenia.
 - **Motel** – powojenny, dziś go nie ma; miejsce i lata do ustalenia. Powojenny, więc nie pasuje do widoku przedwojennego: osobna decyzja, jak pokazywać budynki PRL-u.
+
+## Wskazane przez mieszkańca
+- **„Dom Muminków”** – aleja Jana Pawła II; do obejrzenia w Street View i zrobienia ręcznie (bez nazwy na ścianie, jeśli to szyld).
+- **Perełki**: przy obchodzeniu ulic wypatrywać nietypowych domów (wieżyczki, dziwne dachy, własnoręczne detale) i robić je ręcznie, jak zabytki.
+
+## Wygładzanie (19 grudnia 2026)
+
+- `tools/smooth.py` zamienia rzędy cienkich plasterków (wykusze, łuki, skośne dachy, poręcze) na gładkie bryły `loft`; prawdziwe schody zostają. 394 budynki.
+- `_cut` w `tools/today.py` rysuje skośną ścianę jako jeden `prism`; `out` przesuwa prostopadle do ściany, więc szyby trafiają w ramy (Młyńska 20).
+- 3 Maja 57 to dom zakonny Franciszkanek Rodziny Maryi: pełne ceglane szczyty o zaokrąglonym obrysie (wskazane przez mieszkańca).
+- Śródmieście 31/31, Osiedlowa 10/10, Chwalczewskiego 11/12 gotowe. Dalej: Licealna, Norwida, Orzeszkowej, Sosnowa.

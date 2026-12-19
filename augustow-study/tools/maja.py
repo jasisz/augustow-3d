@@ -205,14 +205,25 @@ def entries(h):
     dorm = [2.7, 5.0, 7.0, 8.8, 10.8, 14.1, 15.8, 18.9, 21.3, 23.2, 25.1, 27.4]
     zinc = "#8f9190"
     W, D, EA = 29.78, 12.33, 7.0
-    town("245877215", "Kamienica, ul. 3 Maja 57", "yellow brick with grooved piers and red-brown arches, a sheet-metal mansard with twelve round-headed dormers, two balconies and a tall carved gateway under an arch with a round window.",
-         dict(wall="#d9c79b", trim="#b98f66", surround="#c08b66", plinth="#b7a98c", roof=zinc, frame="#f6f5f0", door="#7a4026", glass="#56636a", rail="#c9b27c", chimney="#c9a878"), walls="brick", eave_m=EA, plinth_m=.4, string_courses_m=[3.75], cornice=dict(height_m=.4, dentils=True),
-         roof=dict(overhang_m=.25, dormers=[], parts=[dict(kind="hip", ridge="parallel", eave_m=9.9, ridge_m=12.2, rect_m=[1.25, W - 1.25, 1.25, D - 1.25]), dict(kind="gable", ridge="parallel", rect_m=[11.85, 17.75, 12.33, 16.53], ridge_m=9.2)]),
+    brick, KN = "#d9c79b", 9.9
+    curve = [(-.4, 6.95), (-.05, 7.15), (.25, 7.5), (.5, 8.0), (.72, 8.65), (.92, 9.3), (1.1, KN)]           # the roof's profile: distance behind the front, height
+
+    def at(y):
+        return next((p + (q - p) * (y - u) / (v - u) for (p, u), (q, v) in zip(curve, curve[1:]) if u <= y <= v), 1.1)
+
+    town("245877215", "Dom zakonny Franciszkanek Rodziny Maryi, ul. 3 Maja 57", "yellow brick with grooved piers and red-brown arches, a sheet-metal mansard that curves out over the eaves between two full brick end walls cut to the same rounded outline, twelve round-headed dormers, two balconies and a tall carved gateway under an arch with a round window.",
+         dict(wall="#d9c79b", trim="#b98f66", surround="#c08b66", plinth="#b7a98c", roof=zinc, frame="#f6f5f0", door="#7a4026", glass="#56636a", rail="#efeeea", chimney="#c9a878"), walls="brick", eave_m=EA, plinth_m=.4, string_courses_m=[3.75], cornice=dict(height_m=.4, dentils=True),
+         roof=dict(overhang_m=.25, dormers=[], parts=[dict(kind="gable", ridge="parallel", eave_m=KN, ridge_m=12.7, rect_m=[0, W, 1.1, D - 1.1], overhang_m=.12, verge_m=.16, gable=brick, pattern="brick"), dict(kind="gable", ridge="parallel", rect_m=[11.85, 17.75, 12.33, 16.53], ridge_m=9.2),
+                                                      *(dict(kind="barrel", ridge="perpendicular", rect_m=[t - .6, t + .6, .0, 2.4], eave_m=9.2, ridge_m=9.5, overhang_m=.1, verge_m=[.1, 0], gable="#efeee9") for t in dorm)]),
          storeys=[dict(sill_m=1.2, height_m=1.7, width_m=1.05, surround=True, lintel=True, bays_t_m=[t for t in up if not 13 < t < 16]), dict(sill_m=4.45, height_m=1.65, width_m=1.05, surround=True, lintel=True, bays_t_m=up)],
          front=dict(doors=[], balconies=[dict(t_m=6.3, width_m=3.4, level_m=4.1, depth_m=.9), dict(t_m=23.4, width_m=2.8, level_m=4.1, depth_m=.9)]),
-         blocks=[*(dict(rect_m=[.12 * k - .15, W + .15 - .12 * k, .12 * k - .15, D + .15 - .12 * k], from_m=EA + .25 * k, to_m=EA + .25 * (k + 1), color=zinc, top=zinc) for k in range(12)),
-                 *(b for t in dorm for b in (dict(rect_m=[t - .62, t + .62, .05, 1.6], from_m=EA + .55, to_m=EA + 2.25, color="#efeee9", top=zinc), dict(rect_m=[t - .5, t + .5, .0, 1.6], from_m=EA + 2.25, to_m=EA + 2.42, color="#efeee9", top=zinc),
-                                            dict(rect_m=[t - .7, t + .7, -.08, 1.6], from_m=EA + 2.42, to_m=EA + 2.5, color=zinc, top=zinc), dict(rect_m=[t - .42, t + .42, .01, .05], from_m=EA + .7, to_m=EA + 2.1, color="#56636a", top="#56636a"), dict(rect_m=[t - .03, t + .03, -.02, .05], from_m=EA + .7, to_m=EA + 2.1, color="#f6f5f0", top="#f6f5f0"))),
+         blocks=[*(dict(rect_m=[.05, W - .05, d, e], from_m=y, to_m=z, shape="tent", plan_m=[[.05, d], [W - .05, d], [W - .05, e], [.05, e]], ridge_m=[[.05, r], [W - .05, r]], color=zinc, top=zinc)
+                   for (p, y), (q, z) in zip(curve, curve[1:]) for d, e, r in ((p, q, q), (D - q, D - p, D - q))),                    # the curved skirt of the roof, front and back
+                 *(dict(rect_m=[a, a + .22, min(u[0], v[0]), max(u[1], v[1])], from_m=y, to_m=z, shape="loft", axis="y", ends_m=[[a, a + .22, *u], [a, a + .22, *v]], color=zinc, top=zinc)
+                   for (p, y), (q, z) in zip(curve, curve[1:]) for u, v in (((p - .04, p + .12), (q - .04, q + .12)), ((D - p - .12, D - p + .04), (D - q - .12, D - q + .04))) for a in (-.14, W - .08)),   # its metal edge along the gables
+                 *(dict(rect_m=[a, a + .3, at(y + .13) + .03, D - at(y + .13) - .03], from_m=y, to_m=y + .131, color=brick, top=brick, pattern="brick") for a in (0, W - .3) for y in [EA + .13 * k for k in range(round((KN - EA) / .13))]),
+                 *(b for t in dorm for b in (dict(rect_m=[t - .6, t + .6, .02, 1.6], from_m=EA + .6, to_m=EA + 2.2, color="#efeee9", top=zinc), dict(rect_m=[t - .42, t + .42, -.02, .05], from_m=EA + .75, to_m=EA + 2.1, color="#56636a", top="#56636a"),
+                                            dict(rect_m=[t - .03, t + .03, -.05, .05], from_m=EA + .75, to_m=EA + 2.1, color="#f6f5f0", top="#f6f5f0"), dict(rect_m=[t - .42, t + .42, -.05, .05], from_m=EA + 1.55, to_m=EA + 1.6, color="#f6f5f0", top="#f6f5f0"))),
                  *(dict(rect_m=[t, t + .75, -.07, 0], from_m=.45 + .55 * k, to_m=.9 + .55 * k, color="#cdb888", top="#cdb888") for t in (0, 11.6, 17.0, W - .75) for k in range(6)),
                  *(dict(rect_m=[14.8 - w, 14.8 + w, -.1, 0], from_m=3.0 + .16 * k, to_m=3.17 + .16 * k, color="#efe8d4", top="#efe8d4") for k, w in enumerate((1.65, 1.6, 1.5, 1.36, 1.15, .85, .45))), dict(rect_m=[13.15, 16.45, -.1, 0], from_m=0, to_m=3.0, color="#efe8d4", top="#efe8d4"),
                  dict(rect_m=[13.35, 16.25, -.15, 0], from_m=0, to_m=2.85, color="#7a4026", top="#7a4026"), *(dict(rect_m=[t, t + .04, -.18, 0], from_m=.1, to_m=2.75, color="#5a2c1a", top="#5a2c1a") for t in (14.1, 14.78, 15.5)), dict(rect_m=[14.4, 15.2, -.2, .6], from_m=3.1, to_m=3.9, color="#8f9ba0", top="#8f9ba0", shape="sphere")],

@@ -83,6 +83,25 @@ class EstateBlockTest(unittest.TestCase):
         self.assertAlmostEqual(max(v[1] for p in model.parts for v in p.get("vertices", [])), 18, delta=0.2)
         self.assertIn("brick", {p.get("pattern") for p in model.parts if p.get("color") == "#aa5544"})
 
+    def _block(self, **block):
+        plain, model = build(), build(blocks=[dict(dict(color="#123456", top="#654321"), **block)])
+        return [p for p in model.parts if p.get("color") in ("#123456", "#654321")], plain
+
+    def test_a_loft_keeps_both_its_ends(self):
+        parts, _ = self._block(shape="loft", axis="t", rect_m=[2, 4, -1, 0], from_m=6, to_m=8, ends_m=[[-1, 0, 6, 7], [-.5, 0, 6, 8]])
+        heights = sorted({round(v[1], 2) for p in parts for v in p["vertices"]})
+        self.assertEqual(len(heights), 3)
+        self.assertAlmostEqual(heights[1] - heights[0], 1, delta=.01)
+        self.assertAlmostEqual(heights[2] - heights[0], 2, delta=.01)
+
+    def test_a_loft_needs_two_ends(self):
+        with self.assertRaises(ValueError):
+            self._block(shape="loft", axis="t", rect_m=[2, 4, -1, 0], from_m=6, to_m=8, ends_m=[[-1, 0, 6, 7]])
+
+    def test_a_tent_rises_to_its_point(self):
+        parts, _ = self._block(shape="tent", rect_m=[2, 4, -2, 0], plan_m=[[2, 0], [2, -2], [4, -2], [4, 0]], ridge_m=[[3, -1]], from_m=6, to_m=9)
+        heights = [v[1] for p in parts for v in p["vertices"]]
+        self.assertAlmostEqual(max(heights) - min(heights), 3, delta=.01)
 
 if __name__ == "__main__":
     unittest.main()

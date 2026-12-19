@@ -3803,15 +3803,23 @@ def _pillar(o, t, d, r, low, high, color):
 
 
 def _cut(o, p, q, a, b, low, high, color, out=0.0, deep=0.5, step=0.2, pattern=None):
-    """Part of a wall standing at an angle, from `a` to `b` metres along the line p-q, in fine steps; `out` moves it towards the street."""
+    """Part of a wall standing at an angle, from `a` to `b` metres along the line p-q; `out` moves it square to the line, towards the street."""
     (t0, d0), (t1, d1) = p, q
     long = ((t1 - t0) ** 2 + (d1 - d0) ** 2) ** 0.5
     u, v = (t1 - t0) / long, (d1 - d0) / long
-    n = max(1, round((b - a) / step))
+    at = lambda s, away: (round(t0 + u * s + v * away, 4), round(d0 + v * s - u * away, 4))
+    n = max(1, round((b - a) / step)) if callable(high) else 1
     for k in range(n):
         s, e = a + (b - a) * k / n, a + (b - a) * (k + 1) / n
-        d = d0 + v * (s + e) / 2 - out / max(u, 0.3)
-        o.block(t0 + u * s, t0 + u * e, d, d + deep, low, high(s, e) if callable(high) else high, color)
+        if callable(high):                                      # a curved or pointed top: slices with slanting tops
+            (x, y), (z, w) = at(s, out), at(e, out)
+            tops = high(s, s), high(e, e)
+            o.block(x, z, min(y, w), max(y, w) + deep, low, max(tops), color)
+            o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[y, y + deep, low, tops[0]], [w, w + deep, low, tops[1]]], caps=[k == 0, k == n - 1])
+        else:
+            plan = [at(s, out), at(e, out), at(e, out - deep * max(u, 0.3)), at(s, out - deep * max(u, 0.3))]
+            o.block(min(t for t, _ in plan), max(t for t, _ in plan), min(d for _, d in plan), max(d for _, d in plan), low, high, color)
+            o.j.blocks[-1].update(shape="prism", plan_m=[list(c) for c in plan])
         if pattern:
             o.j.blocks[-1]["pattern"] = pattern
 
@@ -4969,7 +4977,7 @@ def _zabia(h):
     stack(o, 8.0, 6.4, 15.5, 17.2, (1.3, 0.6), "#b99a78")
     for t in (2.2, 6.75):
         o.box("front", 0, t - 0.05, t + 0.05, 0.2, 0.3, 0.2, 9.8, dark)
-    o.text("front", 0, -0.75, 3.42, 0.3, "ŻABIA 1", "#2f3336", out=0.14, bold=2)
+    o.text("front", 0, 0.3, 3.42, 0.3, "ŻABIA 1", "#2f3336", out=0.18, bold=2)
     add(o, 250102559, "Dom z podcieniem, ul. Żabia 1", [22.9773841, 53.8427429], [[-1.2, 9.8, 0, 12.8]],
         dict(wall=olive, roof=slate, plinth=base),
         "11 x 12.8 m (1.3 m to the left of the map), eaves 10 m, ridge 16.4 m along the street, the middle part 3.9 m wide with a round top at 14.6 m.",
@@ -17202,6 +17210,1573 @@ def _wilcza(h):
     return E
 
 
+def _blocks(h, street):
+    """Helpers for estates of flats: a wall is written as a row of cells, read from left to right by somebody who stands before it.
+    W window, w narrow window, T wide window; L open loggia cut into the wall, l narrow loggia, B double loggia; P projecting balcony, p the same without a window;
+    S stairwell with half-landing windows over its entrance, s stairwell without a door; E two windows over an open entrance, D narrow windows over a door; _ blank, . half as wide, | a rain pipe.
+    After the letter: G, g two or one balcony in a bay of side walls that stands before the wall, N, n the same with fronts broken on plan; Q a band of windows behind a small balcony, q a small balcony on a post between two windows.
+    After the letter: - sets the cell a loggia deep behind the wall, + paints a field beside the window, :n paints the cell in colour n of the palette, * gives each storey of the cell the colour of look["rows"]."""
+    import re
+    E, add, pane, leaf, stack, lean, slope, skylight, flight, many, balcony, stairs, tilt = _kit(h, street)
+    white, glass, stone = "#f0efeb", "#8fa3ad", "#a39d93"
+    wide = {"W": 2.9, "w": 2.1, "T": 3.3, "L": 3.0, "l": 1.7, "B": 6.2, "P": 4.2, "p": 2.6, "S": 2.9, "s": 2.6, "E": 5.6, "D": 2.2, "_": 2.0, ".": 1.0, "|": 0.0, "G": 8.4, "g": 4.2, "N": 7.2, "n": 3.6, "Q": 4.6, "q": 4.2}
+    opening = {"W": 1.5, "w": 0.95, "T": 2.2, "D": 0.95}
+
+    def levels(top, n=5, step=2.82, foot=None):
+        return dict(top=top, n=n, step=step, foot=foot if foot is not None else round(top - 0.55 - step * n, 2))
+
+    def place(side, u0, u1, a, b):
+        """From metres along the wall as seen to the frame of the house: the rear and the left side run the other way."""
+        return (a + u0, a + u1) if side in ("front", "right") else (b - u1, b - u0)
+
+    def plate(o, side, line, points, low, high, color, top=None):
+        """A flat slab or an upright board of any plan, its corners given as (along, out from the wall)."""
+        plan = [(x, line - y) if side == "front" else (x, line + y) if side == "back" else (line - y, x) if side == "left" else (line + y, x) for x, y in points]
+        ts, ds = [p[0] for p in plan], [p[1] for p in plan]
+        o.block(min(ts), max(ts), min(ds), max(ds), low, high, color, top)
+        o.j.blocks[-1].update(shape="prism", plan_m=[[round(v, 3) for v in p] for p in plan])
+
+    def sheet(o, side, line, a, b, first, last, color, out=0.03, inner=0.0):
+        """A field on a wall, or a board before it, from (low, high) at `a` to (low, high) at `b`."""
+        o.box(side, line, a, b, inner, out, min(first[0], last[0]), max(first[1], last[1]), color)
+        box = o.j.blocks[-1]
+        lie = box["rect_m"][2:] if side in ("front", "back") else box["rect_m"][:2]
+        box.update(shape="loft", axis="t" if side in ("front", "back") else "d", ends_m=[[*lie, *first], [*lie, *last]], caps=[True, True])
+
+    def bays(o, side, line, x0, x1, kind, high, look, seed):
+        """One or two stacks of balconies between walls that stand before the house."""
+        foot, step, n, top = high["foot"], high["step"], high["n"], high["top"]
+        fin, rails, slab = look.get("fin", look["wall"]), look.get("rails", ["#d9d4c8"]), look.get("slab", "#b9b4a8")
+        parts, broken, w = 2 if kind in "GN" else 1, kind in "Nn", 0.18
+        out = look.get("bay", 0.75 if broken else 1.15)
+        if look.get("inner"):
+            o.box(side, line, x0, x1, 0, 0.02, foot, top - 0.2, look["inner"])
+        o.box(side, line, x0, x1, 0, 0.03, -0.5, foot - 0.2, look.get("under", look["plinth"]))
+        for k in range(parts + 1):
+            x = x0 + (x1 - x0 - w) * k / parts
+            o.box(side, line, x, x + w, 0, out, foot - 0.2, top, fin)
+            o.box(side, line, x, x + w, 0, out - 0.02, -0.5, foot - 0.2, look.get("post_foot", look["plinth"]))
+        for part in range(parts):
+            p, q = x0 + w + (x1 - x0 - w) * part / parts, x0 + (x1 - x0 - w) * (part + 1) / parts
+            line_out = [(p, out), (p + (q - p) * 0.27, out + 0.6), (q - (q - p) * 0.27, out + 0.6), (q, out)] if broken else [(p, out), (q, out)]
+            for k in range(n + 1):
+                y = foot + step * k if k < n else top - 0.06
+                if broken:
+                    plate(o, side, line, [(p, 0), *line_out, (q, 0)], y - 0.18, y, slab if k < n else fin, "#8a8884")
+                else:
+                    o.box(side, line, p - 0.05, q + 0.05, 0, out + 0.07, y - 0.18, y, slab if k < n else look.get("rim", "#6a6866"))
+                if k == n:
+                    break
+                rail = rails[(seed * 2 + part + k * 3 + seed * k) % len(rails)]
+                for (a, c), (b, d) in zip(line_out, line_out[1:]):
+                    long = ((b - a) ** 2 + (d - c) ** 2) ** 0.5
+                    u, v = (d - c) / long * 0.05, -(b - a) / long * 0.05
+                    cut = 0.0
+                    if look.get("bars") and not broken:                                  # part of the front is an open railing
+                        cut, left = (b - a) * 0.3, (seed + part) % 2 == 0
+                        lo, hi = (a, a + cut) if left else (b - cut, b)
+                        for i in range(7):
+                            o.box(side, line, lo + cut * i / 7 + 0.05, lo + cut * i / 7 + 0.08, out - 0.05, out - 0.01, y + 0.04, y + 1.0, look["bars"])
+                        a, b = (a + cut, b) if left else (a, b - cut)
+                    plate(o, side, line, [(a, c), (b, d), (b + u, d + v), (a + u, c + v)], y + 0.08, y + 1.0, rail)
+                    if broken or k % 2:
+                        o.box(side, line, *((p, q) if not broken else (a, b)), *((out - 0.07, out + 0.01) if not broken else (min(c, d) - 0.05, min(c, d))), y + 1.0, y + 1.05, look.get("cap", "#4a4d50"))
+                c = (p + q) / 2
+                pane(o, side, line, c - 1.35, c - 0.02, y + 0.82, y + 2.25, white, panes=2)
+                pane(o, side, line, c + 0.04, c + 0.82, y + 0.06, y + 2.25, white, panes=1)
+                if q - p > 3.3 and not broken:
+                    pane(o, side, line, c + 0.88, c + 1.42, y + 0.82, y + 2.25, white, panes=1)
+                if look.get("glazed") and (seed * 3 + part * 2 + k * 5 + seed * k) % look["glazed"] == 1 and not broken:
+                    o.box(side, line, p, q, out - 0.05, out - 0.02, y + 1.05, y + step - 0.2, glass)
+                    for i in range(5):
+                        x = p + (q - p - 0.05) * i / 4
+                        o.box(side, line, x, x + 0.05, out - 0.06, out + 0.01, y + 1.05, y + step - 0.2, white)
+            if broken:                                                                  # the tall closed parapet over the highest balcony
+                for (a, c), (b, d) in zip(line_out, line_out[1:]):
+                    long = ((b - a) ** 2 + (d - c) ** 2) ** 0.5
+                    u, v = (d - c) / long * 0.1, -(b - a) / long * 0.1
+                    plate(o, side, line, [(a, c), (b, d), (b + u, d + v), (a + u, c + v)], top - 0.55, top + 0.35, fin)
+                o.box(side, line, p - 0.15, p, 0, out, top, top + 0.35, fin)
+                o.box(side, line, q, q + 0.15, 0, out, top, top + 0.35, fin)
+
+    def face(o, side, line, a, b, spec, high, look, niches):
+        foot, step, n, top = high["foot"], high["step"], high["n"], high["top"]
+        colors, rails = look.get("colors", ["#e8c890"]), look.get("rails", ["#d9d4c8"])
+        frame, slab, deep = look.get("frame", white), look.get("slab", "#b9b4a8"), look.get("deep", 1.2)
+        door, canopy, post = look.get("door", "#6a3a30"), look.get("canopy", "#5f3a32"), look.get("post", "#5f3a32")
+        accent = look.get("accent", colors[0])
+        accent = accent if isinstance(accent, (list, tuple)) else [accent]
+        cells = re.findall(r"([A-Za-z_.|])(-?)(\+?)(\*?)(?::(\d))?", spec)
+        scale, u, inward = (b - a) / sum(wide[c[0]] for c in cells), 0.0, 1 if side in ("front", "left") else -1
+        for j, (kind, back, beside, rows, tint) in enumerate(cells):
+            u0, u1 = u, u + wide[kind] * scale
+            u = u1
+            x0, x1 = place(side, u0, u1, a, b)
+            mid, w = (x0 + x1) / 2, x1 - x0
+            if kind == "|":
+                o.box(side, line, x0 - 0.07, x0 + 0.07, 0.02, 0.16, 0.2, top, look.get("pipe", "#5f3a32"))
+                continue
+            if tint and kind in "LlB":
+                o.box(side, line + inward * deep, x0 + 0.15, x1 - 0.15, 0, 0.02, foot, top - 0.3, colors[int(tint)])
+            elif tint:
+                o.box(side, line, x0, x1, 0, 0.02, max(foot - 0.35, 0.3), top - 0.02, colors[int(tint)])
+            for k, color in enumerate(look["rows"] if rows else ()):
+                if color and k < n:
+                    o.box(side, line, x0, x1, 0, 0.02, foot + 0.12 + step * k, foot + 2.42 + step * k, color)
+            at = line
+            if kind in "GgNn":
+                bays(o, side, line, x0, x1, kind, high, look, j)
+            if kind in "Qq":
+                out, big = look.get("small", 0.95 if kind == "Q" else 1.15), kind == "Q"
+                for k in range(n):
+                    y, rail = foot + step * k, rails[(j + k * 2 + j * k) % len(rails)]
+                    half = 1.05 if big else 1.15
+                    o.box(side, line, mid - half, mid + half, 0, out, y - 0.16, y, slab)
+                    o.box(side, line, mid - half, mid + half, out - 0.06, out, y + 0.08, y + 1.0, rail)
+                    for x in (mid - half, mid + half - 0.05):
+                        o.box(side, line, x, x + 0.05, 0.02, out - 0.06, y + 0.08, y + 1.0, rail if big else "#4a4d50")
+                    pane(o, side, line, mid - 0.4, mid + 0.4, y + 0.06, y + 2.28, frame, panes=1)
+                    for s in (-1, 1):
+                        c, half_w = mid + s * (1.15 if big else 1.4), 0.72 if big else 0.5
+                        pane(o, side, line, c - half_w, c + half_w, y + 0.85, y + 2.28, frame, panes=2 if big else 1)
+                    if not big:
+                        o.box(side, line, mid - 0.13, mid + 0.13, out - 0.5, out - 0.24, y - step if k else -0.5, y - 0.16, look.get("fin", look["wall"]) if k else look["plinth"])
+                y = foot + step * n - 0.22
+                if big and look.get("hood"):
+                    for i in range(4):
+                        x = mid - half + (2 * half - 0.05) * i / 3
+                        sheet(o, side, line, x, x + 0.05, (y, y + 0.05), (y, y + 0.05), look["hood"], out)
+                    for c in (0.02, out - 0.06):
+                        o.box(side, line, mid - half, mid + half, c, c + 0.05, y, y + 0.05, look["hood"])
+            if back or kind in "LlB":
+                m = 0.0 if back else look.get("jamb", 0.14)
+                at = line + inward * deep
+                p, q = max(x0 + m, a + 0.25 if back else a), min(x1 - m, b - 0.25 if back else b)
+                i, cut = 0 if side in ("front", "back") else 2, sorted((line - inward * 0.2, at))   # a little beyond the wall, or a film of it remains
+                near = [c for c in niches if back and c[2 - i:4 - i] == cut and (abs(c[i + 1] - p) < 0.01 or abs(c[i] - q) < 0.01)]
+                if near:                                                                # cells behind the wall side by side make one recess
+                    near[0][i:i + 2] = [min(near[0][i], p), max(near[0][i + 1], q)]
+                else:
+                    niches.append([p, q, *cut] if i == 0 else [*cut, p, q])
+                if not back:
+                    o.box(side, line, x0 + m, x1 - m, -deep, 0, -0.5, foot, look["plinth"])
+                    o.box(side, line, x0 + m, x1 - m, -deep, 0, top - 0.3, top, look["wall"])
+            if kind in "WwTD":
+                size = min(opening[kind], w - 0.3)
+                for k in range(n):
+                    if kind == "D" and k == 0:
+                        continue
+                    y = foot + 0.85 + step * k
+                    pane(o, side, at, mid - size / 2, mid + size / 2, y, y + 1.45, frame, panes=1 if size < 1.1 else 3 if size > 1.9 else 2)
+                    if beside and (not look.get("alternate") or (k + j) % 2):
+                        c, d = place(side, u0 + w / 2 + size / 2 + 0.08, u0 + w / 2 + size / 2 + 0.08 + look.get("beside", 0.9), a, b)
+                        o.box(side, at, c, d, 0, 0.03, y - 0.02, y + 1.47, accent[k % len(accent)])
+            if kind == "D":
+                leaf(o, side, line, mid, 1.2, max(0.25, foot - 0.1), max(0.25, foot - 0.1) + 2.1, door, "#4a3a34", steps=max(2, round(foot / 0.22)))
+                o.box(side, line, x0 - 0.3, x1 + 0.3, 0, 1.3, max(2.85, foot + 2.25), max(3.05, foot + 2.45), canopy)
+            if kind == "E":
+                for q in (0.27, 0.73):
+                    for k in range(1, n):
+                        pane(o, side, line, x0 + w * q - 0.72, x0 + w * q + 0.72, foot + 0.85 + step * k, foot + 2.3 + step * k, frame)
+                o.box(side, line, x0 + 0.2, x1 - 0.2, 0, 0.04, 0.0, 2.75, "#3f3a38")
+                o.box(side, line, x0 + 0.2, x1 - 0.2, 0, 0.5, -0.5, 0.18, "#8f8b84")
+                for t in (x0 + 0.2, x0 + w * 0.5, x1 - 0.2):
+                    o.box(side, line, t - 0.15, t + 0.15, 0, 0.12, 0.18, 2.8, look["wall"] if not tint else colors[int(tint)])
+                leaf(o, side, line, x0 + w * 0.27, 1.5, 0.18, 2.3, door, "#6f6a64")
+                pane(o, side, line, x0 + w * 0.58, x0 + w * 0.9, 0.9, 2.3, "#6f6a64", out=0.08)
+            if kind in "Ss":
+                if look.get("strip"):
+                    o.box(side, line, mid - look["strip"][0] / 2, mid + look["strip"][0] / 2, 0, 0.02, 2.6, top - 0.02, look["strip"][1])
+                for k in range(1, n if look.get("bands") else 0):
+                    y = foot + 0.85 + step * k
+                    o.box(side, line, x0, x1, 0, 0.025, y, y + 1.45, look["bands"][(k + j) % len(look["bands"])])
+                for k, color in enumerate(look.get("squares", ())[:n - 1]):              # a square behind each landing window, up and to the left of it
+                    y = foot + step * (k + 0.5) + 0.6
+                    c, d = place(side, u0 + w / 2 - 1.55, u0 + w / 2 + 0.66, a, b)
+                    o.box(side, line, c, d, 0, 0.03, y, y + 2.1, color)
+                for k in range(n - 1):
+                    y = foot + step * (k + 0.5) + 0.65
+                    pane(o, side, line, mid - 0.62, mid + 0.62, y, y + 0.62, frame, panes=1)
+                if kind == "S" and look.get("gabled"):                                  # a small closed porch under a roof of its own
+                    roof, wall = look["gabled"]
+                    c, d = sorted((line, line - 2.0 * inward))
+                    along = side in ("front", "back")
+                    o.block(*((mid - 1.7, mid + 1.7, c, d) if along else (c, d, mid - 1.7, mid + 1.7)), -0.5, 2.7, wall)
+                    o.roof("gable", "perpendicular" if along else "parallel", (mid - 1.7, mid + 1.7, c, d) if along else (c, d, mid - 1.7, mid + 1.7), 2.7, 3.75, 0.3, color=roof, gable=wall, verge_m=0.3)
+                    front = line - 2.0 * inward
+                    p, q = place(side, u0 + w / 2 - 0.75, u0 + w / 2 + 0.25, a, b)
+                    leaf(o, side, front, (p + q) / 2, 0.95, 0.15, 2.3, "#f4f3ef", "#e2e0da", steps=1)
+                    for k in range(4):
+                        o.box(side, front, (p + q) / 2 - 0.34 + 0.18 * k, (p + q) / 2 - 0.2 + 0.18 * k, 0.1, 0.12, 1.15, 2.1, "#8fa3ad")
+                    p, q = place(side, u0 + w / 2 + 0.5, u0 + w / 2 + 1.3, a, b)
+                    o.box(side, front, p, q, 0, 0.05, 1.1, 2.25, "#b9c4c4")
+                    for k in range(1, 4):
+                        o.box(side, front, p + (q - p) * k / 4 - 0.015, p + (q - p) * k / 4 + 0.015, 0.05, 0.06, 1.1, 2.25, "#7f8888")
+                        o.box(side, front, p, q, 0.05, 0.06, 1.1 + 1.15 * k / 4 - 0.015, 1.1 + 1.15 * k / 4 + 0.015, "#7f8888")
+                elif kind == "S":
+                    low = 0.35
+                    leaf(o, side, line, mid, 1.4, low, low + 2.1, door, "#4a3a34", steps=2)
+                    o.box(side, line, mid - 1.7, mid + 1.7, 0, 1.6, 2.75, 2.95, canopy)
+                    for t in (mid - 1.6, mid + 1.6):
+                        o.box(side, line, t - 0.04, t + 0.04, 1.45, 1.53, 0, 2.75, post)
+                    if look.get("porch"):
+                        p, q = place(side, u0 + w / 2 + 0.85, u0 + w / 2 + 1.65, a, b)
+                        o.box(side, line, p, q, 0, 1.5, 0, 2.75, look["porch"])
+            if kind in "LlB":
+                m = look.get("jamb", 0.14)
+                parts = 2 if kind == "B" else 1
+                for part in range(parts):
+                    p, q = x0 + m + (w - 2 * m) * part / parts, x0 + m + (w - 2 * m) * (part + 1) / parts
+                    if part:
+                        o.box(side, line, p - 0.08, p + 0.08, -deep, 0.02, foot, top - 0.3, look["wall"])
+                    for k in range(n):
+                        y = foot + step * k
+                        rail = rails[(j * 2 + part + k * 3 + j * k) % len(rails)]
+                        o.box(side, line, p, q, -deep, 0.04, y - 0.18, y + 0.02, slab)
+                        o.box(side, line, p, q, -0.06, 0.03, y + 0.02, y + 1.02, rail)
+                        o.box(side, line, p, q, -0.08, 0.05, y + 1.02, y + 1.08, look.get("cap", "#8a857c"))
+                        c = (p + q) / 2
+                        if q - p > 2.2:
+                            pane(o, side, at, c - 1.15, c - 0.05, y + 0.85, y + 2.25, frame, panes=1)
+                            pane(o, side, at, c + 0.05, c + 0.85, y + 0.08, y + 2.25, frame, panes=1)
+                        else:
+                            pane(o, side, at, c - 0.4, c + 0.4, y + 0.08, y + 2.25, frame, panes=1)
+                        if look.get("glazed", 4) and (j * 3 + part * 2 + k * 5 + j * k) % look.get("glazed", 4) == 1:
+                            o.box(side, line, p, q, -0.04, 0.0, y + 1.08, y + step - 0.2, glass)
+                            for i in range(4):
+                                t = p + (q - p) * i / 3
+                                o.box(side, line, max(p, t - 0.03), min(q, t + 0.03), -0.05, 0.02, y + 1.08, y + step - 0.2, white)
+            if kind in "Pp":
+                out = look.get("out", 1.25)
+                p, q = x0 + 0.12, x1 - 0.12
+                for k in range(n):
+                    y = foot + step * k
+                    rail = rails[(j * 2 + k * 3 + j * k) % len(rails)]
+                    o.box(side, at, p, q, 0, out, y - 0.18, y, slab)
+                    if look.get("slats"):
+                        for i in range(4):
+                            o.box(side, at, p, q, out - 0.07, out - 0.02, y + 0.12 + 0.24 * i, y + 0.3 + 0.24 * i, rail)
+                    else:
+                        o.box(side, at, p, q, out - 0.07, out - 0.02, y + 0.08, y + 1.02, rail)
+                    for t in (p, q - 0.05):
+                        o.box(side, at, t, t + 0.05, 0.02, out - 0.03, y + 0.08, y + 1.02, rail)
+                    c = (p + q) / 2
+                    pane(o, side, at, c + 0.1, c + 0.95, y + 0.06, y + 2.25, frame, panes=1)
+                    if kind == "P":
+                        pane(o, side, at, c - 1.45, c + 0.02, y + 0.85, y + 2.25, frame)
+                if look.get("arch"):                                                    # posts at the corners and a bent sheet on top
+                    from math import sin, pi
+                    y, color = foot + step * n - 0.35, look["arch"]
+                    for t in (p, q - 0.06):
+                        o.box(side, at, t, t + 0.06, out - 0.08, out - 0.02, foot, y + 0.05, color)
+                    for i in range(8):
+                        s, e = i / 8, (i + 1) / 8
+                        g, k = y + 0.75 * sin(pi * s), y + 0.75 * sin(pi * e)
+                        sheet(o, side, at, p + (q - p) * s, p + (q - p) * e, (g, g + 0.06), (k, k + 0.06), color, out + 0.1)
+                if look.get("hood"):                                                    # the open frame or roof over the highest balcony
+                    y = foot + step * n - 0.25
+                    for i in range(5):
+                        t = p + (q - p - 0.08) * i / 4
+                        o.box(side, at, t, t + 0.08, 0, out, y, y + 0.08, look["hood"])
+                    o.box(side, at, p, q, out - 0.1, out, y - 0.02, y + 0.12, look["hood"])
+        for k in range(int((b - a) / 5)):                                               # basement windows
+            t = a + 5 * (k + 0.5)
+            if foot > 1.2 and not any((c[0] < t < c[1] and c[2] - 0.1 < line < c[3] + 0.1) if side in ("front", "back") else (c[2] < t < c[3] and c[0] - 0.1 < line < c[1] + 0.1) for c in niches):
+                pane(o, side, line, t - 0.4, t + 0.4, foot - 0.95, foot - 0.5, white, panes=1)
+
+    def disc(x, y, r, s=None, n=18):
+        from math import cos, sin, pi
+        return [(x + r * cos(2 * pi * k / n), y + (s or r) * sin(2 * pi * k / n)) for k in range(n)]
+
+    def gable_mark(o, side, line, a, b, text, number, color, ink, y=6.0):
+        """The outline of a house with a roof painted on the end wall, number and name of the estate in it."""
+        c, r = (a + b) / 2, (b - a) * 0.36
+        o.shape(side, line, [(c - r, y - 2.2), (c + r, y - 2.2), (c + r, y + 1.6), (c, y + 4.0), (c - r, y + 1.6)], color, out=0.035, rows=16)
+        o.text(side, line, c, y - 0.2, 1.5, number, ink, out=0.07)
+        o.text(side, line, c, y - 1.5, min(0.6, 2 * r / 11.5), text, ink, out=0.07)
+
+    def put(way, name, anchor, parts, faces, look, measured, seen, age, more=None, heads=(), stacks=()):
+        """parts: (t0, t1, d0, d1, levels). faces: (side, line, from, to, cells, number of the part[, changes of the look])."""
+        o, niches = _School(h), []
+        rects = [list(p[:4]) for p in parts]
+        for t0, t1, d0, d1, high in parts:
+            o.body(t0, t1, d0, d1, high["top"], plinth_m=max(0.4, high["foot"] - 0.35))
+        for side, line, a, b, spec, part, *own in faces:
+            face(o, side, line, a, b, spec, parts[part][4], dict(look, **(own[0] if own else {})), niches)
+        for t0, t1, d0, d1, high in parts:
+            o.block(t0 - 0.12, t1 + 0.12, d0 - 0.12, d1 + 0.12, high["top"], high["top"] + 0.25, look.get("rim", "#6a6866"), "#6f6d6a")
+        for t0, t1, d0, d1, high in heads:
+            o.block(t0, t1, d0, d1, 12, high, look.get("head", look["wall"]), "#6f6d6a")
+            o.block(t0 - 0.1, t1 + 0.1, d0 - 0.1, d1 + 0.1, high, high + 0.15, look.get("rim", "#6a6866"), "#6f6d6a")
+        for t, d, low in stacks:
+            stack(o, t, d, low, low + 1.0, (1.1, 0.6), "#a59f95")
+        if more:
+            more(o)
+        add(o, way, name, anchor, rects, dict(wall=look["wall"], roof="#6a6866", plinth=look["plinth"]), measured, seen, age, base=0.0, **({"niches": [[round(v, 3) for v in r] for r in niches]} if niches else {}))
+        return o
+
+    put.plate, put.sheet = plate, sheet
+    return E, add, pane, leaf, stack, many, balcony, levels, place, face, disc, gable_mark, put
+
+
+def _srodmiescie(h):
+    """The estate between ul. Licealna, ul. Hoża, ul. 3 Maja and ul. Brzostowskiego: eleven long blocks, seventeen point blocks of two halves and two new blocks."""
+    E, add, pane, leaf, stack, many, balcony, levels, place, face, disc, gable_mark, put = _blocks(h, "os. Śródmieście, Augustów")
+    prefab = "1970s to 1980s block of prefabricated slabs by its shape; insulated and painted after 2000."
+    regular = " The order of the cells follows the pictures where the wall was seen and is drawn regularly elsewhere; which loggias are glazed is a mix, not flat by flat."
+    white, wine = "#eeece6", "#5f3a36"
+
+    def slab(way, nr, name, anchor, size, doors, loggias, look, ends, seen, entrance, cells_in, cells_out, top=16.4, more=None):
+        """A long block: `doors` and `loggias` are the sides with the entrances and with the loggias, `ends` the painting of each blank end."""
+        w, d = size
+        high = levels(top)
+        line = dict(front=0, back=d, left=0, right=w)
+        span = lambda side: (0, w) if side in ("front", "back") else (0, d)
+        faces = [(doors, line[doors], *span(doors), cells_in, 0, dict(entrance)), (loggias, line[loggias], *span(loggias), cells_out, 0)]
+
+        def paint(o):
+            for side, act in ends.items():
+                act(o, side, line[side], *span(side))
+            if more:
+                more(o)
+        long = max(w, d)
+        stacks = [((w / 2, long * q) if d > w else (long * q, d / 2)) + (top + 0.2,) for q in (0.12, 0.3, 0.5, 0.7, 0.88)]
+        put(way, f"{name}, Śródmieście {nr}", anchor, [(0, w, 0, d, high)], faces, look, f"{w} x {d} m, five storeys on a high basement, {top} m to the edge of the flat roof.", seen + regular, prefab, paint, stacks=stacks)
+
+    def field(color, *bands):
+        """A plain end wall with level bands (low, high, colour) and perhaps the painted address."""
+        def act(o, side, line, a, b):
+            o.box(side, line, a, b, 0, 0.02, 1.4, 16.38, color)
+            for low, high, tint, *text in bands:
+                o.box(side, line, a, b, 0, 0.03, low, high, tint)
+                if text:
+                    o.text(side, line, (a + b) / 2, (low + high) / 2 - 0.28, 0.56, text[0], text[1], out=0.06)
+        return act
+
+    def sign(color, ink, *lines):
+        def act(o, side, line, a, b):
+            o.box(side, line, a, b, 0, 0.02, 1.4, 16.38, color)
+            for text, y, size in lines:
+                o.text(side, line, (a + b) / 2, y, size, text, ink, out=0.06)
+        return act
+
+    def house(color, tint, ink, nr):
+        def act(o, side, line, a, b):
+            o.box(side, line, a, b, 0, 0.02, 1.4, 16.38, color)
+            gable_mark(o, side, line, a, b, "ŚRÓDMIEŚCIE", nr, tint, ink)
+        return act
+
+    def drawn(o, side, line, a, b, middle, base, scale):
+        """For the paintings read off the pictures: figures and strokes given in points of the picture, put on the wall."""
+        at = lambda x, y: ((a + b) / 2 + (x - middle) / scale, 1.4 + (base - y) / scale)
+
+        def figure(points, color, out, rows=16):
+            o.shape(side, line, [at(*p) for p in points], color, out=out, rows=rows)
+
+        def bar(points, weight, color, out):
+            o.stroke(side, line, [at(*p) for p in points], weight, color, 0.0, out)
+        return at, figure, bar
+
+    def film(o, side, line, a, b):                                                      # a man in profile, a band of film wound round his head
+        o.box(side, line, a, b, 0, 0.02, 1.4, 16.38, "#dcd8cc")
+        at, figure, bar = drawn(o, side, line, a, b, 368, 388, 22.8)
+        figure([(293, 245), (340, 220), (385, 208), (449, 250), (449, 285), (370, 316), (293, 262)], "#23263a", 0.035)
+        figure([(338, 200), (392, 180), (393, 222), (352, 252), (334, 226)], "#978f8c", 0.045, 12)
+        figure([(336, 222), (352, 240), (384, 206), (394, 222), (352, 262), (328, 236)], "#4a5070", 0.055, 12)
+        figure([(325, 146), (314, 188), (322, 197), (336, 200), (346, 212), (380, 205), (393, 178), (372, 160)], "#b0a7a2", 0.06, 14)
+        bar([(318, 193), (333, 190)], 0.1, "#5a4a4a", 0.075)
+        figure([(288, 126), (318, 94), (370, 98), (425, 125), (458, 165), (435, 214), (398, 212), (370, 178), (325, 148), (300, 153)], "#8fb2cf", 0.08, 24)
+        for k, (points, color) in enumerate(([[(294, 128), (320, 104), (370, 108), (421, 134), (449, 168)], "#26324f"], [[(300, 142), (325, 124), (370, 138), (410, 168), (428, 203)], "#26324f"])):
+            bar(points, 0.55, color, 0.095)
+            for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                for q in (0.2, 0.5, 0.8):
+                    o.shape(side, line, disc(*at(x0 + (x1 - x0) * q, y0 + (y1 - y0) * q), 0.15, n=8), "#e6ecf0", out=0.11, rows=3)
+        for text, y, size in (("AUGUSTÓW", 295, 0.42), ("WKRĘCONY", 307, 0.42), ("W KINO", 326, 0.6)):
+            o.text(side, line, at(289, 0)[0], at(0, y)[1], size, text, "#2b3a66", out=0.06)
+        o.text(side, line, at(398, 0)[0], at(0, 70)[1], 0.32, "ŚRÓDMIEŚCIE 1", "#4a5a86", out=0.06)
+
+    def general(o, side, line, a, b):                                                   # Ignacy Prądzyński, who built the canal
+        o.box(side, line, a, b, 0, 0.02, 1.4, 16.38, "#3f9aa6")
+        at, figure, bar = drawn(o, side, line, a, b, 462, 365, 21.2)
+        for x, low in ((366, 318), (380, 334), (394, 326), (408, 345), (424, 338), (438, 352), (456, 358), (472, 346), (488, 355), (504, 338), (520, 344), (536, 330), (550, 318)):
+            bar([(x, 280), (x, low)], 0.3, "#262b3a", 0.03)                             # the paint runs down
+        figure([(425, 205), (395, 222), (365, 240), (360, 285), (392, 312), (430, 330), (470, 334), (518, 320), (562, 288), (558, 240), (525, 218), (492, 203)], "#2c4a86", 0.045, 20)
+        for s in (1, -1):
+            turn = lambda points: [(462 + s * (x - 462), y) for x, y in points]
+            figure(turn([(358, 238), (420, 208), (426, 221), (402, 238), (358, 252)]), "#dca58a", 0.06, 8)
+            figure(turn([(358, 250), (404, 236), (402, 262), (374, 279), (358, 264)]), "#d9d3c4", 0.065, 8)
+        bar([(462, 232), (470, 260), (470, 328)], 0.16, "#b5453f", 0.06)
+        for points in ([(485, 235), (472, 270), (440, 318)], [(492, 240), (480, 285), (478, 312)]):
+            bar(points, 0.2, "#dccfa8", 0.07)
+        figure([(413, 178), (409, 125), (428, 92), (456, 83), (488, 90), (508, 125), (506, 178), (490, 192), (425, 192)], "#39313a", 0.055, 18)
+        figure([(420, 178), (420, 128), (436, 110), (462, 103), (488, 112), (497, 135), (494, 172), (478, 194), (460, 199), (438, 195)], "#e6c6ab", 0.07, 18)
+        figure([(462, 103), (488, 112), (497, 135), (494, 172), (478, 194), (460, 199)], "#cf9f82", 0.078, 14)
+        for x in (439, 478):
+            bar([(x - 9, 138), (x + 9, 137)], 0.12, "#4a3a38", 0.09)
+            o.shape(side, line, disc(*at(x, 147), 0.24, 0.13, 10), "#3a5a72", out=0.09, rows=4)
+        bar([(459, 146), (457, 166)], 0.1, "#b07a64", 0.09)
+        bar([(448, 181), (472, 181)], 0.16, "#a8544a", 0.09)
+        figure([(426, 196), (428, 224), (462, 236), (496, 224), (498, 196), (462, 205)], "#ddd0a8", 0.085, 8)
+
+    def wreath(o, side, line, a, b):                                                    # a girl in a wreath of flowers, a white shirt and a dark bodice
+        o.box(side, line, a, b, 0, 0.02, 1.4, 16.38, "#c3dce2")
+        at, figure, bar = drawn(o, side, line, a, b, 508, 355, 15.4)
+        o.box(side, line, a, b, 0, 0.026, at(0, 243)[1], at(0, 230)[1], "#7ba5c2")
+        o.box(side, line, a, b, 0, 0.026, 1.4, at(0, 243)[1], "#dfa28a")
+        figure([(484, 168), (545, 172), (549, 240), (520, 262), (470, 305), (461, 255), (482, 205)], "#a05c4c", 0.035, 18)
+        figure([(470, 260), (505, 248), (540, 250), (576, 272), (590, 310), (590, 354), (440, 354), (448, 300)], "#e6e9ee", 0.05, 16)
+        figure([(470, 258), (490, 254), (500, 300), (528, 300), (537, 252), (558, 268), (568, 325), (560, 354), (458, 354), (455, 310)], "#353842", 0.06, 16)
+        bar([(505, 262), (510, 350)], 0.12, "#c9cdd4", 0.07)
+        figure([(499, 222), (534, 212), (532, 250), (514, 257), (496, 250)], "#dfae90", 0.065, 8)
+        figure([(489, 170), (530, 166), (541, 192), (532, 222), (511, 238), (493, 224), (486, 196)], "#f2ccb4", 0.075, 16)
+        for k, (x, y) in enumerate(((480, 166), (489, 158), (499, 154), (510, 153), (521, 155), (532, 161), (541, 170), (546, 182), (545, 195), (494, 164), (515, 162), (534, 171))):
+            o.shape(side, line, disc(*at(x, y), 0.55, 0.5, 10), ("#c24a50", "#dfa0aa", "#7f6aa0", "#e8dcd8", "#b53a44")[k % 5], out=0.09 + 0.004 * k, rows=6)
+
+    s4, s3 = "W W S:0 |W W W S:0 |W W W S:0 |W W W S:0 |W W W", "W W S:0 |W W W W S:1 |W W W S:0 |W W W W S:1 |W W"
+    slab(217424508, "1", "Biały blok z muralem filmowym", [22.9900610, 53.8396668], (11.0, 65.2), "right", "left",
+         dict(wall="#ecebe4", plinth="#80524a", rails=["#e6e2d6", "#d9d4c8", "#e6e2d6", "#b9c4c0"]), dict(front=film, back=field("#ecebe4")),
+         "a long white block, its end to ul. Brzostowskiego painted with the head of a man in profile, a band of film wound round it like a hat, over a slogan about the cinema; the entrance side in pale green and yellow with pink stairwells. Seen: the painted end, the loggia side, the entrance side in a picture of 2020. The painting is simplified and the names of its makers are left out.",
+         dict(colors=["#dfa79e", "#e8dca0", "#cfdcb4"]), "W:1 W:1 S:0 |W:2 W:2 W:1 S:0 |W:1 W:2 W:2 S:0 |W:1 W:1 W:2 S:0 |W:2 W:1 W:1", "W L W L T L T L W W L T L W L W")
+    slab(217424552, "2", "Blok z portretem generała Prądzyńskiego", [22.9897238, 53.8393328], (10.7, 50.6), "right", "left",
+         dict(wall="#d9d4c6", plinth="#a97276", rails=["#f0eee8", "#e4e1d8"], slab="#f0eee8"), dict(front=general, back=house("#8fb5a4", "#7a5a48", "#f0eee8", "2")),
+         "a grey-beige block with white loggias; on its end to ul. Brzostowskiego a large portrait of Ignacy Prądzyński, the builder of the canal, on a teal ground, on the other end a painted house. Seen: both ends and the loggia side; the entrance side is drawn after its neighbours. The portrait is simplified; its right part hides behind a tree and is drawn after the left.",
+         dict(colors=["#8fb5a4", "#cfc6b0"]), s3, "W L W W L T L W W L T L W W L W")
+    slab(217424497, "3", "Biały blok z dziewczyną w wianku", [22.9884234, 53.8390864], (65.3, 11.4), "back", "front",
+         dict(wall="#f0eee8", plinth="#8a5448", colors=["#dd9c90"], rails=["#dd9c90", "#d9908a", "#e8d2b4", "#dd9c90"], slab="#e6e2d8", rim="#b5625a"),
+         dict(right=wreath, left=field("#e6cf9a")),
+         "a white block with salmon loggias under a salmon edge; a girl in a wreath of flowers is painted on the end to the roundabout. Seen: the whole loggia side, the painted end, the west end of the entrance side in yellow with pink stairwells (a visitor's picture of 2019). The painting is simplified; its lettering, an anniversary of an ensemble, is left out.",
+         dict(colors=["#dba28c", "#ead39a"], canopy="#5f3a32"), "W:1 W:1 S:0 |W:1 W:1 W:1 S:0 |W:1 W:1 W:1 S:0 |W:1 W:1 W:1 S:0 |W:1 W:1", "W L W L T L L T L W L W W L W W L W",
+         more=lambda o: o.box("front", 0, 0, 65.3, 0, 0.04, 15.6, 16.4, "#dd9c90"))
+    slab(217424486, "16", "Blok w żółtych i liliowych pasach", [22.9871428, 53.8393968], (11.2, 65.9), "right", "left",
+         dict(wall="#e6dfc8", plinth=wine, rails=["#e8d9a8", "#cdbfd0", "#e6dfc8"], slab="#d9d4c8"),
+         {s: field("#e2cfa0", (4.2, 5.4, "#d9a898", "ŚRÓDMIEŚCIE 16", "#6a4038")) for s in ("front", "back")},
+         "a long block with ochre ends, a pink band with the address low on each; the entrance side in stripes of yellow, lilac and pale green. Seen: both ends, the entrance side; the loggia side only through trees.",
+         dict(colors=["#c9b6cc", "#ead98a", "#cfd8b0", "#dcb860"], door="#4f8a4c"), "W:1 W:1 S:0 W:0 |W:1 W:1 S:3 W:3 W:3 |W:2 W:2 S:2 W:1 |W:1 W:0 S:0 W:1 W:1", "W L W W L T L W W L T L W W L T L W W L W")
+    slab(217424544, "17", "Biały blok z pomarańczowymi polami", [22.9852447, 53.8397906], (49.9, 10.8), "back", "front",
+         dict(wall="#eef0ee", plinth=wine, colors=["#f0c684"], rails=["#e4e6df", "#d3dccb", "#eef0ee", "#e4e6df"], slab="#d9dad4"),
+         {s: field("#dfbd7c", (4.0, 5.3, "#c99a82", "ŚRÓDMIEŚCIE 17", "#5f3a32")) for s in ("left", "right")},
+         "a white block with two fields of pale orange between its loggias; the entrance side pale green and grey with orange stairwells, the ends ochre with the address in a brown-pink band. Seen: both long sides in full and both ends.",
+         dict(colors=["#d9dfc0", "#e8bd66", "#dcdcd2"], wall="#d9dfc0"), "W:0 W:0 S:0 |W:0 W:0 W:0 W:1 S:1 |W:1 W:0 W:2 S:2 |W:0 W:2 W:0 W:1 S:1 |W:1 W:0", "W W:0 W:0 T L W W T L W:0 W:0 T L T W L W")
+    slab(217424477, "18", "Jasny blok z ochrowymi klatkami", [22.9851407, 53.8399745], (10.9, 61.0), "right", "left",
+         dict(wall="#e8e0bc", plinth=wine, rails=["#f0eee6", "#e8e0bc", "#f0eee6"], slab="#dcd8cc"),
+         dict(front=field("#d2bd96", (3.9, 6.6, "#a98060")), back=field("#cfa468", (4.0, 5.3, "#a87850", "ŚRÓDMIEŚCIE 18", "#4a3028"))),
+         "a pale yellow block; the entrance side in stripes of ochre, yellow and pale grey, brown canopies. Seen: the entrance side, both ends and the loggia side from its corner.",
+         dict(colors=["#dfb865", "#e6dfae", "#dcdccb"]), "W:0 W:0 S:0 |W:1 W:1 W:2 S:2 |W:1 W:2 W:2 S:1 |W:1 W:1 W:2 S:2 |W:0 W:0 W:1", "W L W W L T L W W L T L W W L T L W")
+    slab(217424445, "19", "Blok z narysowanym domkiem", [22.9847080, 53.8394320], (11.7, 75.8), "right", "left",
+         dict(wall="#ece2c4", plinth=wine, colors=["#e8bd66", "#ead98a"], rails=["#e8bd66", "#ead98a", "#e8bd66", "#ece2c4"], slab="#dcd8cc"),
+         {s: house("#d5d8be", "#d9a94e", "#4a4038", "19") for s in ("front", "back")},
+         "the longest block of its row, cream with orange and yellow loggias, a painted ochre house with the number on both ends; the entrance side in stripes of white, pale green and pink-brown. Seen: both ends, the entrance side and the loggia side slantwise.",
+         dict(colors=["#cfa898", "#cfdcb8", "#eceae2"]), "W:2 W:2 S:0 |W:2 W:1 W:1 S:0 |W:2 W:2 W:1 S:0 |W:2 W:1 W:1 S:0 |W:1 W:2 W:2 S:0 |W:2 W:1", "W L W W:0 L T L W W:0 L T L W W:1 L T L W W:0 L T L W")
+    slab(217424509, "26", "Blok w brzoskwiniowych i zielonych pasach", [22.9867795, 53.8410266], (59.6, 11.5), "front", "back",
+         dict(wall="#b9cfa4", plinth=wine, rails=["#dfe6cc", "#b9cfa4", "#f0eee6"], slab="#dcd8cc"),
+         {s: house("#d9dfa8", "#dba28c", "#5f3a32", "26") for s in ("left", "right")},
+         "a block painted in upright stripes of peach, pale green and cream, with four entrances under brown canopies; a pink house with the number on the end. Seen: the entrance side in full, the north-east end and the loggia side slantwise; the south-west end is drawn like the other.",
+         dict(colors=["#e2b392", "#c3dbb0", "#e4ddae"]), "W:1 W:1 S:0 |W:2 W:1 W:0 S:2 |W:0 W:1 W:0 S:0 |W:1 W:1 W:0 S:2 |W:0 W:1 W:1", "W L W W L T L W W L T L W W L T L W", top=16.3)
+    for way, nr, anchor, size, name, wall, tint, text in (
+            (217424449, "27", [22.9879287, 53.8411334], (11.9, 38.3), "Zielono-biały blok", "#eeeee6", "#b9d2ac", "a short block in white and pale green"),
+            (217424524, "28", [22.9883455, 53.8409865], (12.5, 37.0), "Biały blok z ochrowymi polami", "#e9e8e4", "#dfb865", "a short white-grey block with ochre fields beside its loggias")):
+        slab(way, nr, name, anchor, size, "right", "left", dict(wall=wall, plinth="#4f3a36", colors=[tint], rails=["#f0eee8", tint, "#e4e1d8"], slab="#dcd8cc"),
+             dict(back=sign("#f0efec", "#5f4a42", (nr, 11.5, 2.2), ("ŚRÓDMIEŚCIE", 10.0, 0.72)), front=sign("#f0efec", "#5f4a42", (nr, 11.5, 2.2), ("ŚRÓDMIEŚCIE", 10.0, 0.72))),
+             text + ", number and name of the estate large on the white end. Seen: the south-west end and the loggia side; the entrance side from afar, the end to ul. 3 Maja not.",
+             dict(colors=[tint, "#eeeee6"]), "W W:0 S:0 |W W W:0 W S:0 |W:0 W W", "L W:0 W L W W:0 L W W:0 L W W:0 L W", top=16.3)
+
+    # --- 19a: two lengths, the western one 3.5 m further out
+    high, low = levels(16.9), levels(16.5)
+    look = dict(wall="#f0efec", plinth="#cf9c90", rails=["#8a5a42", "#7a4e3c", "#8a5a42"], slats=True, out=1.35, slab="#dedbd2", hood="#8a7a6c", glazed=0)
+    stairs_look = dict(colors=["#ead98a", "#e8e0bc"], rails=["#e6e2d6"], canopy="#5f3a32")
+
+    def porch(o):
+        o.box("right", 13.1, 1.0, 5.0, 0, 1.6, -0.3, 3.2, "#8a5a42")
+        pane(o, "right", 14.7, 1.5, 4.5, 0.4, 2.8, "#5f3a32", panes=4)
+    put(217424492, "Biały blok z brązowymi balkonami, Śródmieście 19a", [22.9843667, 53.8391425], [(3.4, 13.1, 0, 40.0, high), (0, 9.6, 39.7, 77.5, low)],
+        [("left", 3.4, 0, 39.7, "W W l:0 W P W P W w", 0), ("left", 0, 39.7, 77.5, "W w P W l W P", 1),
+         ("right", 13.1, 5.0, 40.0, "W W S:0 |W W W S:0 |W W W", 0, stairs_look), ("right", 9.6, 40.0, 77.5, "W S:0 |W W W S:0 |W W W W S:0 |W", 1, stairs_look)],
+        dict(look, colors=["#f0efec"]), "two lengths of 40 and 37.8 m, 9.7 m deep and set off by 3.4 m, 16.9 and 16.5 m high.",
+        "a white block with wide balconies in brown boards under open frames and narrow loggias between them, on a pink plinth; the entrance side pale yellow. Seen: the whole side to ul. Licealna, parts of the entrance side, a glazed brown porch at its end." + regular, prefab, porch, stacks=[(8, 8, 17.1), (8, 24, 17.1), (5, 50, 16.7), (5, 66, 16.7)])
+
+    # --- the point blocks of two halves: the north one stands on a high basement, the south one has the entrances
+    def point(way, nr, name, anchor, front, north, south, tops, look, seen, colors, west="L:0 W w", east=("_ _:2 w:1 D:1", ". L:0 W W W:0 T"), yard=("E:1 w:1 W:1 _", None), end_n="_ _ w:1 W:1 _ _", end_s="W B:0 W", address=("east", "#5f4a42"), age=prefab):
+        """front: the side of the world that the frame looks to. north, south: the rectangles of the halves."""
+        turn = ["N", "E", "S", "W"]
+        sides = dict(zip((turn[(turn.index(front) + k) % 4] for k in range(4)), ("front", "left", "back", "right")))
+        halves = [north, south]
+        number = dict(front=2, back=3, left=0, right=1)
+        parts = [(*north, levels(tops[0])), (*south, levels(tops[1]))]
+
+        def seen_part(world, i):
+            side, r, q = sides[world], halves[i], halves[1 - i]
+            k, along = number[side], (0, 2) if sides[world] in ("front", "back") else (2, 0)
+            a, b = r[along[0]], r[along[0] + 1]
+            if (q[k] < r[k]) == (side in ("front", "left")):                             # the other half stands further out and covers this end
+                c, d = q[along[0]], q[along[0] + 1]
+                a, b = (a, c) if c > a + 1 else (d, b)
+            return side, r[k], a, b
+        n_end, s_end = sides["N"], sides["S"]
+        faces = [(*seen_part("W", 0), west, 0), (*seen_part("W", 1), yard[0], 1), (*seen_part("E", 1), east[0], 1), (*seen_part("E", 0), east[1], 0)]
+        for world, i, cells in (("N", 0, end_n), ("S", 1, end_s)):
+            side, r = sides[world], halves[i]
+            faces.append((side, r[number[side]], *(r[:2] if side in ("front", "back") else r[2:]), cells, i))
+        t0, t1, d0, d1 = (max(north[0], south[0]), min(north[1], south[1]), max(north[2], south[2]), min(north[3], south[3]))
+        if t1 - t0 < d1 - d0:
+            t0, t1, d0, d1 = t0 - 1.0, max(t1, t0 + 4.5), d0 + 2.5, d1 - 2.5
+        else:
+            t0, t1, d0, d1 = t0 + 2.5, t1 - 2.5, d0 - 1.0, max(d1, d0 + 4.5)
+
+        def paint(o):
+            for world in address[0].split():
+                side, line, a, b = seen_part(world[0].upper(), 1)
+                p, q = place(side, 0.3, 4.6, a, b) if world == "east" else place(side, b - a - 4.6, b - a - 0.3, a, b)
+                o.text(side, line, (p + q) / 2, 10.3, 0.36, f"ŚRÓDMIEŚCIE {nr}", address[1], out=0.06)
+            for tint, world, i, u0, u1, low, high in look.get("fields", ()):
+                side, line, a, b = seen_part(world, i)
+                o.box(side, line, *place(side, (b - a) * u0, (b - a) * u1, a, b), 0, 0.015, low, high, tint)
+        look = dict(look, colors=colors)
+        put(way, f"{name}, Śródmieście {nr}", anchor, parts, faces, look, f"two halves of about {north[1] - north[0]:.1f} x {north[3] - north[2]:.1f} and {south[1] - south[0]:.1f} x {south[3] - south[2]:.1f} m set off against each other, five storeys, {tops[0]} and {tops[1]} m to the flat roofs, a lift and stair head in the middle.",
+            seen + " All the point blocks of the estate share one plan, so what trees hide is drawn after the others." + regular, age, paint, heads=[(t0, t1, d0, d1, tops[0] + 1.6)])
+
+    point(217424550, "4", "Biały punktowiec z turkusowym polem", [22.9888978, 53.8384969], "E", (9.8, 26.1, 0, 14.4), (0, 15.9, 3.3, 15.8), (16.6, 15.2),
+          dict(wall="#e8e6d4", plinth="#c98a78", rails=["#e8e6d4", "#8fc0d0", "#e8e6d4"]), "a point block in cream and white, its half with the passage turquoise to the yard. Seen: the west side, the east side through trees.", ["#e8e6d4", "#86c4c2", "#eeece4"])
+    point(217424491, "5", "Ochrowy punktowiec z koralowymi loggiami", [22.9881041, 53.8391131], "N", (0, 13.7, 0, 15.7), (2.5, 15.2, 15.6, 26.0), (16.8, 15.5),
+          dict(wall="#e6d6a4", plinth="#c97a68", rails=["#d98a74", "#e0a08c"]), "a point block in pale yellow and ochre with coral loggias on a coral plinth. Seen: the west and south sides between trees.", ["#e6d6a4", "#dcb865", "#e6d6a4"])
+    point(217424529, "7", "Biały punktowiec", [22.9873932, 53.8387198], "W", (0, 16.2, 1.5, 15.9), (9.7, 25.8, 0, 12.5), (16.5, 14.8),
+          dict(wall="#eeece6", plinth="#8a5a50", rails=["#eeece6", "#dcd8cc"]), "a white point block, seen from a distance only.", ["#eeece6", "#e2e0d4", "#eeece6"], address=("", ""))
+    point(217424514, "10", "Kremowy punktowiec z zielonymi pasami", [22.9857448, 53.8383796], "S", (1.6, 16.4, 9.7, 26.5), (0, 13.3, 0, 16.2), (16.7, 15.0),
+          dict(wall="#e8dcb4", plinth="#a5605a", rails=["#dfb0a4", "#e0b8ac", "#dfb0a4"]), "a cream-yellow point block with pale green strips and pink parapets; the north end has two columns of windows on a grey-green strip. Seen: the north end, the east side in full, the south end between trees.",
+          ["#e8dcb4", "#b5c4a4", "#e8dcb4"], east=("_ _:2 w:1 D:1", "L:1 w:0 W w:0 L:1"))
+    point(217424460, "11", "Zielony punktowiec", [22.9864818, 53.8390919], "N", (0, 14.4, 0, 16.1), (3.1, 15.9, 9.8, 26.0), (16.4, 14.9),
+          dict(wall="#a9cc86", plinth=wine, rails=["#a5604c", "#8f5040", "#a5604c"]), "a point block in two fresh greens with brown-red loggias on a dark red plinth. Seen: the west side in full from afar, the east side between trees.", ["#a9cc86", "#c9d89a", "#a3d070"],
+          address=("west", "#7a4038"))
+    point(217424469, "12", "Punktowiec z oliwkowym polem", [22.9852037, 53.8385852], "S", (1.8, 16.1, 9.2, 25.3), (0, 13.5, 0, 15.3), (16.6, 15.1),
+          dict(wall="#e2e1da", plinth=wine, rails=["#d9c07a", "#dcc88a", "#d9c07a"]), "a grey-white point block with ochre parapets, its half with the passage pale green, the address on the white part to ul. Licealna. Seen: the west side in full, the south end.",
+          ["#e2e1da", "#c3cda4", "#d9d5cc"], end_s="_ W:1 w:1 W:1 _", address=("west", "#6a4038"))
+    point(217424523, "13", "Kremowy punktowiec z białymi loggiami", [22.9860086, 53.8392827], "N", (0, 14.8, 0, 15.5), (2.7, 16.1, 9.4, 25.1), (16.5, 15.0),
+          dict(wall="#eae6d2", plinth="#8a5a50", rails=["#ecdcb0", "#f0eee6", "#ecdcb0"]), "a white and cream point block with pale parapets. Seen: the south end and the west side.", ["#eae6d2", "#e2dcbc", "#eae6d2"], address=("", ""))
+    point(217424555, "14", "Miętowobiały punktowiec", [22.9845531, 53.8388291], "S", (1.6, 15.6, 10.9, 25.8), (0, 13.7, 0, 16.1), (16.5, 15.0),
+          dict(wall="#e0e6e0", plinth="#6a4a46", rails=["#c9705c", "#8a5a4c", "#c9705c"]), "a pale point block in white and mint grey with coral and brown loggias. Seen: the east side slantwise and the south end.", ["#e0e6e0", "#c4d6cc", "#e9ebe6"], address=("", ""))
+    point(217424484, "15", "Kremowy punktowiec z pomarańczowym pasem", [22.9850475, 53.8395800], "N", (0, 14.2, 0, 16.3), (3.0, 16.0, 8.9, 26.1), (16.2, 14.7),
+          dict(wall="#ece8da", plinth=wine, rails=["#b5d2c0", "#a9cab6"]), "a cream-white point block with orange strips beside the stairs and mint parapets. Seen: the south end, the east and the west side between trees.", ["#ece8da", "#e6b87a", "#ece8da"])
+    point(225005378, "20", "Biały punktowiec z koralowymi loggiami", [22.9846060, 53.8415347], "N", (0, 14.4, 0, 16.1), (3.2, 16.0, 9.6, 25.8), (16.4, 15.2),
+          dict(wall="#ece6d0", plinth="#c98f84", rails=["#d9c07a", "#cfa060", "#e2cf98"]), "a point block in cream, pale yellow and pink; green doors in the passage. Seen: the west side in full in a visitor's picture of 2020, the address on its wall.", ["#ece6d0", "#e6ddaa", "#e2bfa8"],
+          yard=("E:2 w:1 W:1 _", None), address=("west", "#7a5a4c"))
+    point(225005375, "21", "Różowobiały punktowiec", [22.9842343, 53.8411979], "W", (0, 14.9, 2.0, 16.7), (9.5, 24.7, 0, 13.1), (16.4, 15.2),
+          dict(wall="#ede9e2", plinth="#c98f84", rails=["#dfb0a4", "#ede9e2"]), "a white point block with pink fields. Seen: parts of the east and the south side.", ["#ede9e2", "#e0b4a8", "#ede9e2"], address=("", ""))
+    point(225005373, "22", "Różowy punktowiec z zielonymi polami", [22.9863020, 53.8417433], "N", (0, 14.5, 0, 16.2), (3.0, 15.7, 10.0, 26.0), (16.2, 14.9),
+          dict(wall="#dcb8a8", plinth="#7a5450", rails=["#dcb8a8", "#e4c8b8"], fields=[("#b9d8b4", "E", 1, 0.3, 0.62, 1.2, 8.5), ("#e2d096", "E", 1, 0.0, 0.3, 0.6, 14.8)]),
+          "a point block in pink, sand and pale green with a lilac-brown basement. Seen: the east side in full in a visitor's picture of 2020.", ["#dcb8a8", "#d9a894", "#b9dcae", "#e2d096"], east=("_ _ w:1 W:3", "_ L W:0 W:2 W:3 T:0"), address=("", ""))
+    point(225005379, "23", "Żółty punktowiec z łososiowym pasem", [22.9864028, 53.8406917], "E", (9.8, 25.8, 0, 14.2), (0, 16.5, 3.1, 15.8), (16.5, 15.2),
+          dict(wall="#e6e2c2", plinth="#7f6474", rails=["#ddd79a", "#e6e2a8"], fields=[("#dba99a", "E", 1, 0.0, 1.0, 13.8, 15.15), ("#e6c4b0", "E", 1, 0.0, 0.28, 1.6, 6.4)]),
+          "a pale yellow point block with a salmon strip and a salmon edge, yellow parapets, a purple-brown basement and the address high on the blank wall. Seen: the east side in full (a visitor's picture), the west side from afar.", ["#e6e2c2", "#e6e2c2", "#dba99a"], east=("_ _ w:0 D:2", "_ L W W T L"))
+    point(225005376, "24", "Szarobiały punktowiec z łososiowym polem", [22.9868480, 53.8410875], "E", (9.8, 24.7, 0, 14.7), (0, 15.2, 3.7, 16.7), (16.3, 15.1),
+          dict(wall="#e2e1da", plinth="#8a6a64", rails=["#f0eee8", "#e2e1da"], fields=[("#dba890", "E", 1, 0.0, 0.6, 0.6, 6.2)]),
+          "a grey-white point block with white loggias and a salmon field under the address. Seen: the east side.", ["#e2e1da", "#e2e1da", "#e2e1da"])
+    point(225005374, "25", "Punktowiec w zieleni i brudnym różu", [22.9864506, 53.8407343], "E", (9.8, 24.7, 0, 14.7), (0, 15.2, 3.7, 16.7), (16.2, 15.1),
+          dict(wall="#dfe0c0", plinth="#8a6258", rails=["#c9d8a8", "#b9cf98"]), "a pale green and cream point block, brown-pink on the half with the passage, two window columns between green, pink and yellow fields on the north end. Seen: the west side and the north end (visitors' pictures of 2019), the south end.",
+          ["#dfe0c0", "#d2a898", "#e4d79a"], end_n="_:2 _ w:1 W:1 _ _:2", address=("", ""))
+
+    # --- the smaller point blocks
+    small = " The sides that trees hide are estimates after the other two blocks of this plan."
+    def trio(way, nr, name, anchor, parts, faces, look, seen, head, more=None):
+        high = levels(16.15)
+        put(way, f"{name}, Śródmieście {nr}", anchor, [(*p, high) for p in parts], faces, look, "about 22 x 15.4 m with a shallow step in two walls, five storeys, 16.1 m to the edge of the flat roof, a stair head to 18.4 m.", seen + small + regular, prefab, more, heads=[head])
+    trio(217424507, "6", "Biały punktowiec na bordowym cokole", [22.9885276, 53.8381212], [(0, 22.5, 0, 6.5), (1.7, 22.5, 6.4, 15.3)],
+         [("front", 0, 0, 22.5, "P W w W w W P", 0), ("back", 15.3, 1.7, 22.5, "P W D w W P", 1), ("left", 0, 0, 6.5, "W W", 0), ("left", 1.7, 6.5, 15.3, "L W w", 1), ("right", 22.5, 0, 15.3, "_ W w W _", 0)],
+         dict(wall="#efede6", plinth="#6a3438", rails=["#e4e1d8", "#c9c4b8", "#8a5a4c"]), "a white point block on a burgundy basement. Seen: parts of the east and the south side through the trees of ul. Brzostowskiego.", (7.2, 16.5, 6.2, 9.4, 18.35))
+    trio(217424447, "8", "Różowobrązowy punktowiec z miętową kratą", [22.9873520, 53.8377924], [(9.2, 15.5, 0, 22.4), (0.2, 9.3, 1.6, 22.4)],
+         [("front", 1.6, 0.2, 9.2, "P W w", 1), ("front", 0, 9.2, 15.5, ". L:1 W:1 .", 0), ("left", 0.2, 1.6, 22.4, "P W w:1 W:1 D:1 w", 1, dict(door="#3f8a5c")), ("right", 15.5, 0, 22.4, "W:1 W w L W W P", 0), ("back", 22.4, 0.2, 15.5, "_ W w _", 1)],
+         dict(wall="#cfa998", plinth="#7a4a48", colors=["#cfa998", "#f0eee8"], rails=["#f0eee8", "#cfe0d4"]), "a brown-pink point block with a white part divided by mint lines and a green door. Seen: the south end and the west side.", (5.8, 10.0, 7.5, 16.0, 18.4),
+         lambda o: [o.box("front", 0, 9.2, 15.5, 0, 0.035, y, y + 0.12, "#8fc4ae") for y in (1.6, 4.4, 7.2, 10.1, 12.9, 15.9)])
+    trio(217424478, "9", "Zielono-biały punktowiec", [22.9868359, 53.8379779], [(9.1, 15.4, 0, 22.0), (0, 9.2, 1.5, 22.0)],
+         [("front", 1.5, 0, 9.1, "P W w", 1), ("front", 0, 9.1, 15.4, ". L:1 W:1 .", 0), ("left", 0, 1.5, 22.0, "P W w:1 W:1 D:1 w", 1), ("right", 15.4, 0, 22.0, "W W:1 w L W:1 W P", 0)],
+         dict(wall="#a9d0b4", plinth="#5f4a46", colors=["#a9d0b4", "#f0eee8"], rails=["#f0eee8", "#86b896"]), "a point block in mint green and white, its north end a blank green wall. Seen: the north end, the west side and parts of the south end.", (5.5, 9.8, 7.5, 15.5, 18.4))
+
+    # --- 17A, 18A: the new blocks
+    graphite, brick = "#4a4440", "#8f4436"
+    new = "2012 to 2020 by its shape and finish."
+    high = levels(14.6, 4, 2.8, 2.75)
+
+    def garages(o):
+        for d0, d1, top in ((6.4, 10.1, 14.95), (22.4, 26.2, 15.0), (38.4, 41.9, 14.85)):
+            o.block(11.8, 15.3, d0, d1, -0.5, top, "#a3a29e", "#6f6d6a")
+            o.box("right", 15.3, d0, d1, 0, 0.04, 0, 2.6, brick)
+            m = (d0 + d1) / 2
+            leaf(o, "right", 15.3, m, 1.6, 0.5, 2.5, "#4f5a4c", "#3a3634")
+            for k in range(4):
+                o.box("right", 15.3, d0 - 0.2 - 0.3 * k, d1 + 0.2, 0, 1.2 + 0.3 * (3 - k), -0.5, 0.13 * (k + 1), brick, "#a39d93")
+            o.box("right", 15.3, d0 - 0.4, d1 + 0.4, 0, 1.5, 2.75, 2.95, "#4a4440")
+            o.box("right", 15.3, d0 + 0.7, d1 - 0.7, 0, 0.04, 3.0, 13.9, brick)
+            for y in (3.7, 6.6, 9.5, 11.9):
+                pane(o, "right", 15.3, d0 + 0.75, d1 - 0.75, y, y + 1.7, graphite, panes=3, transom=0.6)
+            o.rail("right", 15.3, d1 + 0.2, d1 + 6.5, 1.3, 0.3, "#8f9396", 0.9, 0.8)
+            o.box("right", 15.3, d1 + 0.2, d1 + 6.5, 0.1, 1.35, -0.5, 0.35, "#a39d93")
+        for a, b in ((0.4, 6.2), (10.4, 22.2), (26.4, 38.2), (42.2, 48.2)):
+            n = max(2, round((b - a) / 2.9))
+            for k in range(n):
+                t = a + (b - a) * k / n
+                o.box("right", 11.9, t + 0.15, t + (b - a) / n - 0.15, 0, 0.05, 0.0, 2.3, "#4a3c38")
+            o.box("right", 11.9, a, b, 0, 0.03, 2.3, 2.7, "#5c5a58")
+        for a, b in ((0.3, 16.4), (32.2, 47.8)):
+            o.box("left", 0, a, b, 0, 0.03, 0.2, 2.5, "#4f4c4a")
+    frames = dict(frame=graphite, rails=["#9fb0b5", "#a9b8bc"], slab="#dcdad4", glazed=0, jamb=0.1)
+    put(917403015, "Nowy blok z trzema wieżami klatek, Śródmieście 17A", [22.9863345, 53.8405899], [(0, 11.95, 0, 16.7, high), (1.8, 11.95, 16.6, 32.1, high), (0, 11.95, 32.0, 48.5, high)],
+        [("right", 11.95, 0, 6.4, "W W", 0), ("right", 11.95, 10.1, 22.4, "W W . W W", 0), ("right", 11.95, 26.2, 38.4, "W W . W W", 1), ("right", 11.95, 41.9, 48.5, "W W", 2),
+         ("left", 0, 0, 16.7, "B W B", 0), ("left", 1.8, 16.7, 32.0, "W P W P W", 1), ("left", 0, 32.0, 48.5, "B W B", 2), ("front", 0, 0, 11.95, "_ W _ W _", 0), ("back", 48.5, 0, 11.95, "_ W _ W _", 2)],
+        dict(wall="#e9e8e5", plinth="#4f4c4a", **frames), "48.5 x 12 m with three stair towers 3.4 m deep, four storeys over garages, 13.7 to 14.8 m high.",
+        "a pale grey block on a dark ground floor of garages, with three grey stair towers glazed over brown-red panels on brick-red stone bases, ramps with steel rails. Seen: the whole north-west side slantwise; the balcony side and the ends are estimates after its neighbour 18A.", new, garages)
+    high = levels(13.9, 4, 3.0, 1.5)
+
+    def decks(o):
+        wood, dark = "#8a5238", "#45484c"
+        for a, b in ((0.2, 16.6), (32.0, 42.1)):
+            for k in range(4):
+                y = 1.5 + 3.0 * k
+                o.box("left", 1.2, a, b, 0, 1.35, y - 0.25, y, "#f0efec")
+                o.box("left", 1.2, a, b, 1.25, 1.3, y + 0.1, y + 1.05, "#a9b8bc")
+                for t in range(int((b - a) / 1.5) + 1):
+                    o.box("left", 1.2, a + 1.5 * t, a + 1.5 * t + 0.05, 1.22, 1.33, y, y + 1.1, "#8f9396")
+                o.box("left", 1.2, a, b, 0, 0.03, y, y + 2.7, wood)
+                n = round((b - a) / 5.2)
+                for i in range(n):
+                    m = a + (b - a) * (i + 0.5) / n
+                    pane(o, "left", 1.2, m - 1.9, m + 0.6, y + 0.08, y + 2.3, graphite, panes=3)
+                    pane(o, "left", 1.2, m + 1.1, m + 2.1, y + 0.8, y + 2.3, graphite)
+            o.box("left", 1.2, a, b, 0, 1.4, 13.3, 13.55, "#8f8d88")
+            for t in (a - 0.1, (a + b) / 2, b - 0.1):
+                o.box("left", 1.2, t, t + 0.2, 0, 1.35, 1.3, 13.4, "#f0efec")
+        o.box("left", 1.2, 0, 48.3, 0, 0.05, 0.2, 1.2, dark)
+    put(1085184685, "Nowy blok z długimi balkonami, Śródmieście 18A", [22.9853491, 53.8402130], [(1.2, 12.1, 0, 35.8, high), (1.2, 11.0, 35.7, 48.4, high), (10.9, 18.3, 35.7, 46.9, high)],
+        [("left", 1.2, 16.9, 31.8, "W p W W p W", 0), ("left", 1.2, 42.4, 48.4, "W W", 1), ("right", 12.1, 0, 35.7, "W W S |W W W S |W W W", 0), ("front", 0, 1.2, 12.1, "_ W W _", 0),
+         ("right", 18.3, 35.7, 46.9, "W P W", 2), ("back", 46.9, 11.0, 18.3, "_ W _", 2), ("front", 35.7, 12.1, 18.3, "_ w _", 2), ("back", 48.4, 1.2, 11.0, "_ W _", 1)],
+        dict(wall="#ebeae6", plinth="#45484c", canopy="#4a4440", post="#8f9396", door="#4f5a4c", **frames), "48.4 x 12 m with a wing of 7.3 x 11.2 m, four storeys, 13.4 to 14.6 m high.",
+        "a white block on a dark clinker basement, with long balconies behind glass on its south side, timber-brown boards and graphite windows in their depth. Seen: the whole south side slantwise; the entrance side, the wing and the ends are estimates.", new, decks)
+    return E
+def _osiedlowa(h):
+    """Ul. Osiedlowa: the blocks between ul. Mickiewicza and ul. Licealna."""
+    E, add, pane, leaf, stack, many, balcony, levels, place, face, disc, gable_mark, put = _blocks(h, "ul. Osiedlowa, Augustów")
+    prefab = "1970s to 1980s block of prefabricated slabs by its shape; insulated and painted after 2000."
+    regular = " The order of the cells follows the pictures where the wall was seen and is drawn regularly elsewhere; which loggias are glazed is a mix, not flat by flat."
+    white = "#efeeea"
+
+    def label(nr, ink, color=None, squares=(), y=6.8, size=0.62, number_only=False):
+        def act(o, side, line, a, b, top):
+            if color:
+                o.box(side, line, a, b, 0, 0.02, 1.2, top, color)
+            c = (a + b) / 2
+            o.text(side, line, c, y, size, nr if number_only else f"OSIEDLOWA {nr.upper()}", ink, out=0.06)
+            u = (b - a) / 2 - 3.4
+            for k, wide in enumerate((1.6, 1.2, 0.9, 0.6, 0.35) if squares else ()):
+                o.box(side, line, *place(side, u, u + wide, a, b), 0, 0.04, y - 1.3, y - 0.5, squares[k % len(squares)])
+                u += wide + 0.45
+        return act
+
+    def block(way, nr, name, anchor, parts, faces, look, ends, measured, seen, age=prefab, more=None, stacks=(), heads=()):
+        def paint(o):
+            for side, (line, a, b, top, act) in ends.items():
+                act(o, side, line, a, b, top)
+            if more:
+                more(o)
+        put(way, f"{name}, ul. Osiedlowa {nr}", anchor, parts, faces, look, measured, seen + regular, age, paint, heads, stacks)
+
+    # --- 1, 1a, 2: one design, the same as the five-storey blocks at right angles to ul. Mickiewicza
+    plain = ["#5a4a46", "#7a7672", "#4f4f52", "#a59f95", "#6a4a44"]
+    for way, nr, anchor, name, wall, bands, strip, ink, squares, text in (
+            (217424540, "1", [22.9832598, 53.8390420], "Biały blok z liliowymi i żółtymi polami", "#f0efec", "#bcb6c6", "#ecd27c", "#6a4034", ("#ecd27c", "#bcb6c6"), "lilac-grey fields between the windows, yellow stairwells and porches"),
+            (217424485, "1a", [22.9829188, 53.8387265], "Biały blok z zielonymi polami", "#f0efec", "#b9cfa8", "#8fbf6a", "#6a4034", ("#8fbf6a", "#b9cfa8"), "green fields between the windows, green stairwells and porches"),
+            (217424501, "2", [22.9826016, 53.8384370], "Biały blok z brzoskwiniowymi polami", "#f0eee8", "#e8c4a4", "#e6a15c", "#8a4034", ("#e6a15c", "#e8c4a4"), "peach fields between the windows, orange stairwells and porches")):
+        high = levels(15.7)
+        block(way, nr, name, anchor, [(0, 10.0, 0, 30.0, high)],
+              [("right", 10.0, 0, 30.0, "W+ W+ W S:0 W+ W+ W+ W S:0 W+ W", 0, dict(colors=[strip], accent=bands, alternate=True, porch=strip)),
+               ("left", 0, 0, 30.0, "w- L L L P- w- L", 0)],
+              dict(wall=wall, plinth="#4f3f3c", rails=plain, colors=[strip], out=1.1, jamb=0.1, canopy="#5f3a32"),
+              dict(front=(0, 0, 10.0, 15.7, label(nr, ink, None, squares)), back=(30.0, 0, 10.0, 15.7, label(nr, ink, None, squares))),
+              "10 x 30 m, five storeys, 15.7 m to the edge of the flat roof.",
+              f"a white block at right angles to the street with {text}; the side away from the entrances has a bank of three loggias, a column of balconies and one more loggia behind dark parapets. Its end to the street is blank, with the address over a row of shrinking squares. "
+              "Seen: the end to the street, the entrance side and the balcony side slantwise; the far end is drawn like the other.", stacks=((5, 8, 15.9), (5, 22, 15.9)))
+
+    # --- 2a: two wings with paired balcony bays
+    four, five = levels(13.4, 4), levels(16.4)
+    cream, peach, rail, dark = "#efe3c4", "#ecc49c", "#6a3f34", "#5a3a34"
+
+    def bays(o):
+        def plate(points, low, high, color, top=None):
+            o.j.blocks.append(dict(shape="prism", plan_m=[[round(a, 3), round(b, 3)] for a, b in points], from_m=low, to_m=high, color=color, top=top or color,
+                                   rect_m=[min(a for a, _ in points), max(a for a, _ in points), min(b for _, b in points), max(b for _, b in points)]))
+
+        def bay(a, b, high):
+            foot, n, top = high["foot"], high["n"], high["top"]
+            corner = [(a, 0.15), (a + 1.0, -0.75), (b - 1.0, -0.75), (b, 0.15)]
+            for t in (a, b - 0.28):
+                o.block(t, t + 0.28, 0.0, 1.2, -0.3, top + 0.2, "#f2ece0", "#6f6d6a")
+            o.block(a, b, 0.6, 1.2, -0.5, foot - 0.2, dark)
+            for k in range(n + 1):
+                y = foot + 2.82 * k
+                plate([(a, 1.2), *corner, (b, 1.2)], y - 0.2, y, "#d9d0bc" if k < n else rail, "#a39d93")
+                if k == n:
+                    continue
+                for (p, q), (r, s) in zip(corner, corner[1:]):
+                    long = ((r - p) ** 2 + (s - q) ** 2) ** 0.5
+                    u, v = -(s - q) / long * 0.07, (r - p) / long * 0.07
+                    plate([(p, q), (r, s), (r + u, s + v), (p + u, q + v)], y + 0.1, y + 1.05, ("#6a3f34", "#7a4a3a", "#5a4a44")[(k + int(a)) % 3])
+                m = (a + b) / 2
+                pane(o, "front", 1.2, m - 1.7, m + 0.2, y + 0.06, y + 2.2, "#f0efeb")
+                pane(o, "front", 1.2, m + 0.6, m + 1.7, y + 0.8, y + 2.2, "#f0efeb")
+        for start, high in ((0.5, four), (14.8, four), (29.1, five)):
+            foot, n, top = high["foot"], high["n"], high["top"]
+            bay(start, start + 4.9, high)
+            bay(start + 8.4, start + 13.3, high)
+            a, b = start + 4.9, start + 8.4
+            o.box("front", 1.2, a, b, 0, 0.02, 0.2, top, peach)
+            for k in range(1, n):
+                for t in (a + 0.6, b - 0.6):
+                    y = foot + 2.82 * k
+                    pane(o, "front", 1.2, t - 0.28, t + 0.28, y + 0.5, y + 1.7, "#f0efeb", panes=1)
+            m = (a + b) / 2
+            o.box("front", 1.2, a + 0.5, b - 0.5, 0, 1.4, 2.9, 3.1, dark)
+            for t in (a + 0.55, b - 0.75):
+                o.box("front", 1.2, t, t + 0.2, 0, 1.3, 0.2, 2.9, peach)
+            leaf(o, "front", 1.2, m, 1.4, 0.75, 2.85, dark, "#4a3a34", steps=4)
+    block(225005377, "2a", "Blok z łamanymi balkonami", [22.9820398, 53.8379089], [(0, 29.0, 1.2, 10.7, four), (28.9, 42.7, 1.2, 10.7, five), (37.9, 48.4, 10.6, 38.0, levels(16.2)), (42.6, 48.4, 11.9, 12.2, levels(16.2))],
+          [("left", 0, 1.2, 10.7, "_:0 W:0 _:0", 0), ("back", 10.7, 0, 29.0, "W:0 W:0 W:0 W:0 W:0 W:0 W:0 W:0", 0), ("back", 10.7, 29.0, 37.9, "W:0 W:0 W:0", 1),
+           ("right", 48.4, 11.9, 38.0, "W:0 T:0 W W T W W:0 T:0", 2), ("left", 37.9, 10.9, 38.0, "W P W S W P W", 2), ("back", 38.0, 37.9, 48.4, "_:0 W:0 W:0 _:0", 2)],
+          dict(wall=cream, plinth=dark, colors=[peach], rails=["#6a3f34", "#7a4a3a"], glazed=0), {},
+          "two wings at right angles: 42.7 x 10.7 m along the street and 10.5 x 27 m to ul. Mickiewicza, four storeys (13.4 m) on the left and five (16.4 m) on the right.",
+          "a cream and peach block of two wings. Along the street stand six bays in pairs: cream walls step out beside balconies whose fronts are broken on plan, behind brown boards; between the two bays of a pair lies a narrow peach strip with small windows over the entrance. "
+          "Seen: the front from both ends of the street, the left end, the side to ul. Mickiewicza. The yard side of both wings is an estimate.", "1990 to 2002 by its broken balconies and stepped walls.", bays)
+
+    # --- 3: single balconies under open steel frames, one third a storey lower
+    low, high = levels(12.35, 4, 2.75), levels(15.05, 5, 2.75)
+    look = dict(wall="#e2ddd0", plinth="#5a4a46", rails=["#4f5560", "#5f6670", "#4f5560"], out=1.0, hood="#6f6f70", accent="#ecd070", slab="#b9b4a8", glazed=0)
+    block(217424499, "3", "Jasny blok z pojedynczymi balkonami", [22.9829898, 53.8379299], [(0, 18.0, 1.0, 9.2, low), (17.9, 49.5, 1.0, 9.2, high)],
+          [("front", 1.0, 0, 18.0, "W P W w P W", 0, dict(wall="#eeede8")), ("front", 1.0, 18.0, 49.5, "W P W+ W P W |W P W+ W P W", 1),
+           ("back", 9.2, 0, 18.0, "W W S W W W", 0), ("back", 9.2, 18.0, 49.5, "W W S W W W |W W S W W W", 1)], look,
+          dict(right=(49.5, 1.0, 9.2, 15.05, label("3", "#5a4a44", size=0.5))),
+          "49.5 x 9.2 m, the left 18 m four storeys (12.35 m), the rest five (15.05 m).", "a long pale block along the street, its left third white and a storey lower; single balconies behind dark parapets under open steel frames, yellow fields beside some windows. Seen: the balcony side between trees and its right part in full; the entrance side is an estimate.",
+          stacks=((6, 5, 12.5), (26, 5, 15.2), (40, 5, 15.2)))
+
+    # --- 3a
+    high = levels(13.35, 4)
+
+    def eaves3(o):
+        for a, b in ((0, 12.9),):
+            o.block(a, b - 1.3, -0.15, 40.6, 12.95, 13.1, "#8a8a5a")
+        for side, line in (("front", 0), ("back", 40.5)):
+            o.box(side, line, 0, 11.5, 0, 0.03, 4.35, 4.5, "#7a8a4a")
+            o.box(side, line, 0, 11.5, 0, 0.03, 12.2, 13.0, "#bfc292")
+    block(217424461, "3a", "Seledynowy blok z parami balkonów", [22.9835414, 53.8377014], [(0, 11.5, 0, 40.5, high)],
+          [("right", 11.5, 0, 40.5, "W P P W W P P W W P P W", 0), ("left", 0, 0, 40.5, "W W S W W W W S W W W W S W W", 0)],
+          dict(wall="#cfd2a8", plinth="#8f4a3c", rails=["#ddd9ae", "#d3cf9c", "#ddd9ae"], out=1.35, hood="#8a8a5a", glazed=0, door="#5a4a34", canopy="#6a6a44", post="#6a6a44"),
+          dict(front=(0, 0, 11.5, 13.0, label("3A", "#4a4a34", y=8.6, size=0.7))), "12.9 x 40.5 m with the balconies, four storeys, 13.4 m to the edge of the flat roof.",
+          "a pale green block on a brick-red basement, pairs of balconies with cream parapets along one side, the address on its blank end over a thin green line. Seen: the end to the street and the balcony side; the entrance side and the far end are estimates.", stacks=((6, 10, 13.5), (6, 30, 13.5)))
+
+    # --- 4
+    high = levels(15.3)
+    grey, pale = "#c6bfc0", "#d9ddd4"
+    block(217424493, "4", "Szary blok z pomarańczowymi polami", [22.9820237, 53.8375053], [(0, 48.5, 0, 9.4, high)],
+          [("front", 0, 0, 48.5, "W+ W W+ W S w+ w W+:0 W:0 W+:0 W:0 S:0 w+:0 w:0 W+ W W+ W S W+ W", 0, dict(porch="#e39a3c", canopy="#a9aaa6", post="#3f4042")), ("back", 9.4, 0, 48.5, "W P W W P |W P W W P |W P W W P", 0)],
+          dict(wall=grey, plinth="#4a4648", colors=[pale], accent="#e6a24a", beside=0.85, alternate=True, rails=["#d9d4c8", "#b9b4b0", "#8a8580"], out=1.45, glazed=0),
+          dict(left=(0, 0, 9.4, 15.3, label("4", "#3f3c3c", "#d3cacb", ("#e6a24a",))), right=(48.5, 0, 9.4, 15.3, label("4", "#3f3c3c", "#d3cacb", ("#e6a24a",)))),
+          "48.5 x 9.4 m, balconies 1.5 m deep behind, five storeys, 15.3 m to the edge of the flat roof.",
+          "a grey block along the street with a paler length in the middle and orange fields beside the windows, orange porches under pale canopies, the address over shrinking orange squares on the end. Seen: the entrance side in full and the end to ul. Mickiewicza; the balconies behind are known from the surface model only, their look is an estimate.", stacks=((8, 5, 15.5), (24, 5, 15.5), (40, 5, 15.5)))
+
+    # --- 5, 6: the same kind at right angles to the street
+    red = "#a8443c"
+    high = levels(15.4)
+    block(245275336, "5", "Szary blok z czerwonymi polami", [22.9821000, 53.8379696], [(0, 10.2, 0, 49.3, high)],
+          [("left", 0, 0, 49.3, "W+:0 W:0 S:0 W+:0 W:0 W+:0 W:0 W+ W S W+ W W+ W W+ W S W+ W", 0, dict(porch=red, canopy="#5a4a48")), ("right", 10.2, 0, 49.3, "W P W+ W P W |W P W+ W P W |W P W+ W P W", 0, dict(accent="#e2a68c", wall="#b3a89e"))],
+          dict(wall="#cfcccb", plinth="#4a4648", colors=["#bdb4bf"], accent=red, alternate=True, beside=0.8, rails=["#f0efec", "#e4e1d8", "#f0efec"], out=1.25, hood="#d98a5a", glazed=0),
+          {"front": (0, 0, 10.2, 15.4, label("5", "#3f3c3c", "#c3c0bf", (red,))), "back": (49.3, 0, 10.2, 15.4, label("5", "#3f3c3c", "#c3c0bf", (red,))), "right": (10.2, 0, 49.3, 15.4, lambda o, side, line, a, b, top: None)},
+          "10.2 x 49.3 m, five storeys, 15.4 m to the edge of the flat roof.", "a grey block at right angles to the street, red fields beside the windows and red porches on one side, white single balconies and orange-pink fields on the other, the address over shrinking red squares on the end. Seen: both long sides slantwise and the end to the street; the far end is drawn like it.",
+          stacks=((5, 8, 15.6), (5, 25, 15.6), (5, 41, 15.6)))
+    block(237779562, "6", "Jasnoszary blok z pomarańczowymi polami", [22.9826108, 53.8372491], [(0, 10.4, 0, 33.9, high)],
+          [("right", 10.4, 0, 33.9, "W+ W S W+ W W+ W W+ W S W+ W", 0, dict(porch="#e39a3c", canopy="#6a5a54")), ("left", 0, 0, 33.9, "W P W W P W |W P W W P W", 0)],
+          dict(wall="#dcdad6", plinth="#4a4648", accent="#e6a24a", alternate=True, beside=0.8, rails=["#7f92a3", "#8fa0ae", "#7f92a3"], out=1.2, glazed=0),
+          {}, "10.4 x 33.9 m, five storeys, 15.4 m to the edge of the flat roof.", "a pale grey block at right angles to the street with orange fields and orange porches on the entrance side and blue-grey balconies on the other. Seen: both long sides slantwise; both ends are drawn blank.", stacks=((5, 8, 15.6), (5, 26, 15.6)))
+
+    # --- 7
+    high = levels(16.2)
+    block(217424510, "7", "Biały blok z pełną ścianą loggii", [22.9846990, 53.8382509], [(0, 64.8, 0, 12.0, high)],
+          [("front", 0, 0, 64.8, "T S:0 |W+ W W+ W T |S:1 W+ W W+ W T |S:0 W+ W W+ W T |S:1 W W", 0, dict(canopy="#5a4038", colors=["#c3d0ae", "#e6d68c"], accent="#c9d6b4", alternate=True, porch="#cfdab8")),
+           ("back", 12.0, 0, 64.8, "L L L L L L L L L L L L L L L", 0, dict(jamb=0.16)), ("right", 64.8, 0, 12.0, "_ _ _ W", 0)],
+          dict(wall="#f2f1ee", plinth="#6a4038", rails=["#8f6a5c", "#a98278", "#8f6a5c", "#b9948a"], slab="#f2f1ee", glazed=7, deep=1.35),
+          dict(right=(64.8, 0, 8.0, 16.2, label("7", "#7a4a3a", None, y=10.6, size=2.4, number_only=True))),
+          "64.8 x 12 m, five storeys, 16.2 m to the edge of the flat roof.", "a long white block whose whole south-west side is a wall of loggias in white frames with brown-pink parapets; the entrance side has pale green and yellow stairwells with porches, the end to the street a large brown 7. Seen: the painted end, the loggias from both ends, the entrance side slantwise; the far end is drawn blank.",
+          stacks=((8, 6, 16.4), (24, 6, 16.4), (40, 6, 16.4), (56, 6, 16.4)))
+    return E
+
+
+def _chwalczewskiego(h):
+    """Ul. Chwalczewskiego, a short lane of double houses off ul. Kwaśna."""
+    brown, steel, white = "#7a4a34", "#4a4e52", "#f0efeb"
+    spots = {"1": (247013879, 22.9775896, 53.8483137), "2": (247013861, 22.9776385, 53.8482902), "3": (247013887, 22.9776859, 53.8482675), "4": (247013869, 22.9777306, 53.8482460),
+             "5": (247013833, 22.9778409, 53.8481839), "6": (247013863, 22.9779275, 53.8481303), "7": (247013874, 22.9779193, 53.8481354), "8": (247013882, 22.9780116, 53.8480782),
+             "9": (247013806, 22.9780843, 53.8480332), "10": (247013843, 22.9781262, 53.8480073), "11": (247013822, 22.9781262, 53.8480073)}
+    SEEN = {
+        "1": dict(left=[(0.8, 0.9, 6.4, 6.9, brown), (0.52, 0.5, 5.7, 7.0, brown), (0.8, 0.9, 3.7, 4.2, brown), (0.52, 0.5, 2.9, 4.2, brown), (0.85, 0.7, 0.9, 1.5, brown), (0.6, 0.7, 0.9, 1.5, brown), (0.28, 1.2, 0.6, 1.6, brown)]),
+        "2": dict(right=[(0.5, 0.8, 6.0, 6.7)]),
+        "3": dict(right=[(0.35, 0.8, 5.7, 6.9), (0.62, 0.8, 5.7, 6.9), (0.35, 0.8, 3.0, 4.2), (0.3, 0.8, 1.0, 1.6), (0.6, 0.8, 1.0, 1.6)]),
+        "5": dict(left=[]),
+        "6": dict(right=[(0.45, 1.0, 8.2, 9.0), (0.3, 0.9, 5.7, 7.0)]),
+        "7": dict(right=[(0.45, 0.8, 5.9, 6.9), (0.8, 0.8, 3.0, 4.2)]),
+        "8": dict(left=[]),
+        "9": dict(left=[(0.5, 1.0, 7.9, 8.7, brown)]),
+        "11": dict(left=[]),
+    }
+    (_School, E, add, pane, leaf, stack, lean, slope, skylight, flight, many, balcony, stairs, tilt, white, _b, red_brick, steel, black, door_wood, cube, log, low_age, late, new, shell, wing, wins, rest, attic, creeper, panels, slots, terrace, put, unseen, dom) = _row_kit(h, "ul. Chwalczewskiego", spots, SEEN)
+    age = "1970 to 1988 by its shape: double houses on high basements."
+    rim, wine = "#5f4038", "#8f5f5c"
+
+    def skirt(o, t0, t1, d0, d1, high, color, sides="flrb"):
+        """The coloured basement storey."""
+        for side, line, a, b in (("front", d0, t0, t1), ("left", t0, d0, d1), ("right", t1, d0, d1), ("back", d1, t0, t1)):
+            if side[0] in sides:
+                o.box(side, line, a, b, 0, 0.03, -0.3, high, color)
+
+    def one(o):
+        skirt(o, 0, 8.6, 0, 10.1, 2.1, wine, "flb")
+        o.box("left", 0, 0, 10.1, 0, 0.02, 2.1, 8.9, "#b9b7b0")
+        for k in range(8):
+            o.box("front", 0, 5.2 + 0.28 * k, 5.2 + 0.28 * (k + 1), 0, 1.15, -0.4, 0.25 * (8 - k), "#a59f95")
+        o.rail("front", 0, 3.4, 5.2, 1.1, 2.1, brown, 0.95, 0.2)
+        o.box("front", 0, 3.4, 5.2, 0, 1.15, 1.9, 2.1, "#a59f95")
+        balcony(o, "back", 10.1, 5.4, 8.4, 1.2, 5.0, brown, step=0.2)
+    dom("1", "Połowa bliźniaka z bordowym cokołem", "#ebe6dc", rim, wine, (0, 8.6, 0, 10.1, 8.8, 10.9), "the half of a double house at the corner of ul. Kwaśna: white front, grey side, a wine-red basement storey; a balcony along the whole front and brown windows.",
+        "the front and the left side (2013 and 2024).", age, "gable", plinth=0.4, frame=brown, over=0.35, win=[(2.4, 2.0, 5.2, 7.0), (6.2, 2.0, 5.2, 7.0), (2.4, 2.0, 2.8, 4.3), (6.4, 1.9, 2.8, 4.3), (1.9, 1.0, 0.9, 1.5)],
+        slot=[(2.4, 7.9), (6.3, 7.9)], deck=[(0.3, 8.6, 1.2, 4.95, brown)], chim=[(6.9, 5.6, 11.9)], lows=[2.9, 5.6], side="b", more=one)
+
+    def three(o):
+        skirt(o, 0, 7.7, 0, 10.1, 2.1, "#5f6862", "frb")
+        o.box("front", 0, 0, 4.6, 0, 1.5, 1.9, 2.1, "#a59f95")
+        o.rail("front", 0, 0.1, 4.6, 1.45, 2.1, brown, 0.95, 0.2)
+        for k in range(8):
+            o.box("front", 0, 4.6 + 0.3 * k, 4.6 + 0.3 * (k + 1), 0.2, 1.5, -0.4, 0.25 * (8 - k), "#c9b8a8")
+        for k in range(4):
+            o.box("front", 0, 4.6 + 0.6 * k, 4.6 + 0.6 * k + 0.05, 1.42, 1.48, 2.0 - 0.5 * k, 3.0 - 0.5 * k, brown)
+    dom("3", "Ochrowa połowa bliźniaka", "#dcc088", rim, "#5f6862", (0, 7.7, 0, 10.1, 8.8, 10.9), "the ochre half of a double house on a grey-green basement storey, the long balcony of number 1 carried on across its front, below it a terrace with steps.",
+        "the front and the right side at an angle (2013).", age, "gable", plinth=0.4, over=0.35, win=[(2.5, 1.9, 5.1, 7.0), (5.7, 1.9, 5.1, 7.0), (1.7, 2.0, 2.3, 4.3), (5.4, 1.9, 2.9, 4.3), (2.4, 1.5, 0.7, 1.6)],
+        slot=[(2.6, 7.9), (5.7, 7.9)], deck=[(0, 7.6, 1.2, 4.95, brown)], chim=[(1.0, 5.6, 11.9), (5.6, 5.0, 11.6)], lows=[2.9, 5.6], side="b", more=three)
+
+    def five(o):
+        skirt(o, 0, 6.5, 0, 11.6, 2.3, wine, "flb")
+        o.box("front", 0, 2.2, 4.2, 0, 0.06, 0.0, 2.1, "#4a3430")
+        pane(o, "front", 0, 5.0, 6.2, 1.0, 1.8, white)
+        o.box("left", 0, -1.15, 4.6, 0, 1.2, 4.85, 5.05, "#9a958c")
+        o.rail("left", 0, -1.1, 4.6, 1.15, 5.05, brown, 0.95, 0.2)
+        leaf(o, "left", 0, 2.4, 1.0, 2.5, 4.6, brown, brown)
+        o.box("left", 0, 1.6, 3.4, 0, 1.2, 2.3, 2.5, "#a59f95")
+        for k in range(8):
+            o.box("left", 0, 0.1 - 0.28 * k + 1.2, 0.38 - 0.28 * k + 1.2, 0.05, 1.15, -0.4, 2.45 - 0.29 * k, "#a59f95")
+        for k in range(6):                                                              # solar heater standing on the front slope
+            o.block(2.6, 5.4, 2.9 + 0.2 * k, 3.1 + 0.2 * k, 10.0, 10.3 + 0.2 * k, "#3a4656", "#2b3644")
+    dom("5", "Kremowa połowa bliźniaka z balkonem na rogu", "#dcc98e", rim, wine, (0, 6.5, 0, 11.6, 9.0, 11.4), "the cream-yellow half of a double house: a balcony runs across the front and round the corner over the side stairs, a garage stands in the wine-red basement storey, a solar heater on the roof.",
+        "the front and the left side at an angle (2013).", age, "gable", plinth=0.4, over=0.35, win=[(1.6, 1.9, 5.2, 7.1), (4.9, 1.9, 5.2, 7.1), (1.8, 2.0, 2.9, 4.5), (5.1, 1.2, 3.1, 4.4)], slot=[(1.6, 8.0), (4.9, 8.0)],
+        deck=[(-1.15, 6.5, 1.2, 5.05, brown)], chim=[(5.6, 6.4, 12.4)], lows=[3.0, 5.7], side="b", more=five)
+
+    def seven(o):
+        skirt(o, 0, 8.7, 0, 11.6, 2.3, "#6f3a38", "frb")
+        o.box("right", 8.7, 0, 11.6, 0, 0.02, 2.3, 9.2, "#e6e8dc")
+        o.box("right", 8.7, 6.2, 8.4, 0, 1.2, 2.3, 2.5, "#8a8780")
+        leaf(o, "right", 8.7, 7.3, 1.0, 2.5, 4.6, white, white)
+        o.box("right", 8.7, 6.4, 8.2, 0, 1.2, 4.9, 5.0, "#4a4644")
+        for k in range(9):
+            o.box("right", 8.7, 6.2 - 0.28 * (k + 1), 6.2 - 0.28 * k, 0.05, 1.1, 2.2 - 0.27 * k, 2.4 - 0.27 * k, "#8a8780")
+        o.rail("right", 8.7, 6.2, 8.4, 1.15, 2.5, steel, 0.95, 0.25)
+        pane(o, "front", 0, 5.6, 6.6, 1.0, 1.8, white)
+    dom("7", "Seledynowa połowa bliźniaka", "#c3d8a4", rim, "#6f3a38", (0, 8.7, 0, 11.6, 9.2, 11.6), "the pale green half of a double house on a dark red basement storey, with one small balcony and a steel stair to the door on its side.",
+        "the front and the right side (2013).", age, "gable", plinth=0.4, over=0.35, win=[(2.4, 2.1, 5.7, 7.2), (6.3, 2.1, 5.15, 7.2), (2.4, 2.1, 2.9, 4.5), (6.3, 2.1, 3.0, 4.4)], slot=[(2.4, 8.2), (6.3, 8.2)],
+        deck=[(4.6, 8.5, 1.1, 5.1, "#4a3a34")], chim=[(0.8, 5.6, 12.4), (2.0, 5.2, 12.6)], lows=[3.0, 5.7], side="b", more=seven)
+
+    def nine(o):
+        skirt(o, 0, 11.4, 0, 10.5, 1.1, "#b0603f", "flrb")
+        _gablet(o, 5.5, 10.9, 0, 6.0, 1.1, 7.2, 10.4, "#b9aa94", rim, 0.45)
+        o.shape("front", 0, [(7.6, 8.7), (8.8, 8.7), (8.2, 9.6)], "#4a3430", out=0.07, rows=8)
+        balcony(o, "front", 0, 5.8, 8.8, 1.1, 4.0, "#3f3a38", step=0.16)
+        balcony(o, "front", 0, 5.8, 8.8, 1.3, 1.3, "#3f3a38", step=0.16)
+        for k in range(5):
+            o.box("front", 0, 8.8 + 0.3 * k, 8.8 + 0.3 * (k + 1), 0, 1.2, -0.4, 1.1 - 0.22 * k, "#a5664a")
+    dom("9", "Szarobeżowy dom z wysokim szczytem", "#b9aa94", rim, "#b0603f", (0, 11.4, 0, 10.5, 7.0, 10.0), "a grey-beige house on a brick basement: a tall gable with a three-cornered window and two balconies over each other stands in the right half of the front.",
+        "the front, partly behind a tree, and the left side (2013).", "1978 to 1995 by its size and gable.", "gable", plinth=0.4, over=0.4, win=[(2.6, 1.8, 4.4, 6.1), (2.6, 1.8, 1.6, 3.3), (7.0, 1.7, 4.1, 6.2), (9.8, 1.6, 4.6, 6.1), (7.0, 1.7, 1.4, 3.4), (9.8, 1.5, 1.7, 3.2), (2.6, 1.2, 0.3, 0.9)],
+        chim=[(4.9, 5.4, 11.2)], lows=[1.6, 4.5], side="b", more=nine)
+
+    def eleven(o):
+        tan = "#c9bfac"
+        skirt(o, 0, 8.2, 0, 9.7, 0.9, "#7a4a44")
+        line = 8.2
+        for d in (2.3, 6.6):
+            pane(o, "right", line, d - 1.0, d + 1.0, 4.4, 6.5, white, panes=3)
+            pane(o, "right", line, d - 0.9, d + 0.9, 1.6, 3.1, white, panes=3)
+            pane(o, "right", line, d - 0.35, d + 0.35, 7.3, 7.7, "#8a5a44", panes=1)
+        balcony(o, "right", line, 0.3, 8.6, 1.35, 4.2, "#5f3a32", step=0.2)
+        for d in (0.4, 4.4, 8.5):
+            o.box("right", line, d - 0.04, d + 0.04, 1.25, 1.33, 0, 4.1, "#5f3a32")
+        o.box("right", line, 1.0, 5.4, 0, 1.6, -0.4, 0.9, "#8f5a50", "#a59f95")
+        o.box("right", line, 1.2, 3.2, 1.4, 1.6, 0.9, 1.15, "#c0453f", "#5f8f4c")
+        leaf(o, "right", line, 4.4, 1.0, 0.9, 3.0, "#6a4634", white)
+    dom("11", "Beżowy dom ze ślepą ścianą od ulicy", "#c9bfac", "#9a4a40", "#7a4a44", (0, 8.2, 0, 9.7, 8.4, 9.7), "a plain beige house under a low red sheet roof: its blank side looks to the lane, the front with a long wrought-iron balcony on thin posts and a terrace with flower boxes looks south-west.",
+        "the blank side to the lane and the balcony front at an angle (2013).", age, "hip", "perpendicular", plinth=0.4, over=0.3, chim=[(4.1, 6.5, 10.6)], lows=[1.6, 4.5], side="lb", extra=" The balcony stands 1.4 m before the south-west wall.", more=eleven)
+
+    # --- even numbers
+    tan, grey = "#a8744a", "#aaa398"
+
+    def striped(gable_side):
+        def more(o):
+            t0, t1, d0, d1 = o.main
+            for side, line, a, b in (("front", d0, t0, t1), ("back", d1, t0, t1), (gable_side, t0 if gable_side == "left" else t1, d0, d1)):
+                for low, high, color in ((7.0, 8.5, tan), (4.3, 5.5, tan), (2.0, 2.85, tan), (-0.3, 2.0, "#8f8b84")):
+                    o.box(side, line, a, b, 0, 0.025, low, high, color)
+            if gable_side == "right":                                                   # to ul. Kwaśna
+                leaf(o, "right", t1, 6.6, 1.0, 1.9, 3.9, "#6a4634", white)
+                o.box("right", t1, 5.6, 8.0, 0, 1.4, -0.4, 1.9, "#8f8b84")
+                for k in range(6):
+                    o.box("right", t1, 5.6 - 0.3 * (k + 1), 5.6 - 0.3 * k, 0, 1.4, -0.4, 1.6 - 0.3 * k, "#8f8b84")
+                o.box("right", t1, 5.2, 8.2, 0, 1.5, 4.3, 4.45, "#5f4038")
+                pane(o, "right", t1, 6.2, 7.1, 4.75, 6.8, white, panes=1)
+                o.rail("right", t1, 5.2, 8.2, 1.45, 4.45, "#5f4038", 0.95, 0.2)
+            else:
+                for y in (2.6, 5.2):
+                    balcony(o, "left", t0, 5.0, 8.0, 1.3, y, "#c98a4c", step=0.25)
+                    pane(o, "left", t0, 6.0, 7.0, y + 0.05, y + 2.1, white, panes=1)
+        return more
+    dom("2", "Pasiasta połowa bliźniaka przy Kwaśnej", grey, rim, "#8f8b84", (0, 8.1, 0, 8.7, 8.6, 9.9), "the half of a double house at the corner of ul. Kwaśna, its rough plaster in level stripes of brown and grey, tall brick chimneys; the door is on the side to ul. Kwaśna.", "the front and the right side (2013 and 2024).", age, "gable", plinth=0.4, over=0.3,
+        win=[(2.3, 1.5, 5.6, 6.95), (6.0, 1.0, 5.6, 6.95), (2.3, 1.5, 2.9, 4.2), (6.0, 1.0, 2.9, 4.2), (2.3, 1.2, 0.9, 1.6), (6.0, 1.0, 0.9, 1.6)], slot=[(2.3, 7.7), (6.0, 7.7)], chim=[(1.2, 4.4, 11.4), (6.6, 5.0, 10.9)], lows=[2.9, 5.6], side="b", more=striped("right"))
+    dom("4", "Pasiasta połowa bliźniaka z balkonami z boku", grey, rim, "#8f8b84", (0, 8.0, 0, 8.7, 8.6, 9.9), "the other half of the striped double house, with two balconies on its left side.", "the front and the edge of the left side (2013).", age, "gable", plinth=0.4, over=0.3,
+        win=[(1.9, 0.95, 5.6, 6.95), (5.4, 1.5, 5.6, 6.95), (1.9, 0.95, 2.9, 4.2), (5.4, 1.5, 2.9, 4.2), (1.9, 1.3, 0.9, 1.6), (5.4, 1.3, 0.9, 1.6)], slot=[(1.9, 7.7), (5.4, 7.7)], chim=[(4.6, 4.8, 11.6)], lows=[2.9, 5.6], side="b", more=striped("left"))
+
+    def six(o):
+        o.box("right", 7.8, 4.2, 6.4, 0, 0.03, 0.4, 1.0, "#8f8b84")
+        balcony(o, "right", 7.8, 3.2, 5.6, 1.1, 5.6, "#4a4644", step=0.2)
+        pane(o, "right", 7.8, 4.0, 4.9, 5.65, 7.7, white, panes=1)
+        leaf(o, "right", 7.8, 4.6, 1.0, 0.4, 2.5, brown, white)
+        o.block(7.8, 11.0, 1.8, 7.4, 2.75, 2.95, "#6a4634", "#6a4634")                  # roof over the side entrance and the drive
+        for d in (2.0, 7.2):
+            o.block(10.7, 10.85, d - 0.07, d + 0.07, -0.3, 2.75, "#6a4634")
+    dom("6", "Żółta połowa bliźniaka", "#e4d596", rim, "#b9a878", (0, 7.8, 0, 8.6, 8.9, 10.6), "the pale yellow half of a double house, with a balcony in its right gable and a brown roof on posts over the side door and the drive.", "the front above a hedge and the right gable (2013).", age, "gable", plinth=0.4, over=0.35,
+        win=[(2.2, 1.1, 5.9, 7.3), (5.2, 1.3, 5.9, 7.3), (2.2, 1.1, 3.0, 4.4), (5.2, 1.3, 3.0, 4.4), (6.8, 0.9, 4.4, 5.5)], chim=[(5.4, 4.8, 11.8)], lows=[2.9, 5.7], side="b", more=six)
+
+    def eight(o):
+        for k in range(22):
+            y = 2.4 + 0.3 * k
+            o.box("front", 0, 0, 7.9, 0, 0.012, y, y + 0.025, "#a9a69e")
+        o.box("front", 0, 0, 7.9, 0, 0.03, -0.3, 2.3, "#8a8881")
+        o.block(0.7, 3.4, -5.4, -5.2, 2.35, 2.55, "#5f3a32")                            # timber frame over the gate
+        for t in (0.8, 3.2):
+            o.block(t, t + 0.16, -5.38, -5.22, -0.3, 2.35, "#5f3a32")
+    dom("8", "Nietynkowana połowa bliźniaka", "#c9c7c0", rim, "#8a8881", (0, 7.9, 0, 10.0, 9.1, 10.6), "the half of a double house in bare pale blocks on a grey basement storey, with white windows.", "the front, its right third behind a spruce, and the edge of the left side (2013).", age, "gable", plinth=0.4, over=0.3,
+        win=[(1.9, 1.4, 6.3, 7.7), (4.9, 1.2, 6.3, 7.7), (2.0, 1.5, 3.4, 4.9), (5.0, 1.3, 3.4, 4.9), (7.0, 0.9, 3.4, 4.9), (7.0, 0.9, 6.3, 7.7), (2.3, 1.1, 0.8, 2.0)], chim=[(3.0, 5.4, 11.6)], lows=[3.4, 6.2], side="b", more=eight)
+
+    def ten(o):
+        timber = "#8a4a2c"
+        o.block(5.5, 10.4, -0.2, 8.7, 2.75, 2.95, "#4f4038", "#54443c")
+        for t in (5.7, 10.1):
+            for d in (0.1, 2.9, 5.7):
+                o.block(t, t + 0.15, d, d + 0.15, -0.3, 2.75, timber)
+        o.box("left", 5.85, 2.9, 8.6, 0, 0.08, 0.0, 2.1, timber, pattern="timber_upright")
+        o.box("front", 6.6, 5.9, 10.2, 0, 0.08, 0.0, 2.1, timber, pattern="timber")
+        for t in (2.4, 4.1):
+            stack(o, t, 13.2, 6.2, 8.5, (0.7, 0.6), "#3a3634")
+        for t in (1.4, 5.4, 7.6):
+            skylight(o, "front", 8.6, t, 1.6, 2.9, 4.0, 0.59)
+        for side, line in (("left", 0), ("right", 10.3)):
+            o.box(side, line, 8.6, 19.9, 0, 0.04, 0.1, 0.5, "#8a5a44")
+    dom("10", "Biały niski dom z drewnianą wiatą", "#eeece6", "#6f665a", "#8a5a44", (0, 10.3, 8.6, 19.9, 4.0, 7.35), "a low white house under a grey-brown tiled roof with two dark chimneys and roof windows; before it a drive roofed over in dark timber with boarded walls.", "the roof, the right gable and the timber shelter (2013); trees and fences hide the rest.", "1995 to 2010 by its shape.", "gable", plinth=0.4, over=0.5,
+        win=[(1.6, 1.5, 1.1, 2.6), (4.2, 1.2, 1.1, 2.6)], lows=[1.1], side="lrb", more=ten)
+    return E
+
+
+def _wilcza_more(h):
+    """Two houses of ul. Wilcza and the double house on ul. Młodości that carry no address on the map."""
+    brown, steel = "#6a4634", "#4a4e52"
+    spots = {"71": (1135268094, 22.9610810, 53.8446809), "40": (1491859828, 22.9663042, 53.8426390)}
+    SEEN = {"40": dict(right=[])}
+    kit = _row_kit(h, "ul. Wilcza", spots, SEEN)
+    E, pane, leaf, stack, skylight, balcony, steel, dom = kit[1], kit[3], kit[4], kit[5], kit[8], kit[11], "#3f4347", kit[-1]
+
+    def manor(o):
+        cream, tile, dark = "#e8dec6", "#7f4a3a", "#4a2c26"
+        o.body(10.9, 19.2, 2.3, 9.4, 3.2, plinth_m=0.4, color=cream)
+        o.roof("hip", "parallel", (9.0, 19.2, 2.3, 9.4), 3.3, 6.5, 0.45, color=tile)
+        _arched(o, "front", 2.3, 11.4, 14.2, 0.0, 2.9, "#f0e8d4", glass="#3a3430", bars=0)
+        _arched(o, "front", 2.3, 15.2, 18.0, 0.0, 2.9, "#f0e8d4", glass="#6a2f2a", bars=0)
+        o.block(12.9, 16.2, 3.9, 6.0, 4.4, 5.2, cream)
+        o.roof("hip", "parallel", (12.9, 16.2, 3.9, 6.4), 5.2, 6.3, 0.3, color=tile)
+        pane(o, "front", 3.9, 13.6, 15.5, 4.45, 5.1, "#8fa3b0")
+        _gablet(o, 3.6, 9.0, -0.3, 5.0, 3.0, 3.4, 6.3, cream, tile, 0.5)
+        _arched(o, "front", -0.3, 5.6, 7.0, 4.3, 5.1, "#8a5a44", bars=0)
+        o.box("front", -0.3, 3.9, 8.7, -1.8, 0.0, -0.3, 0.3, "#a59f95")
+        o.box("front", -0.3, 3.7, 8.9, -0.1, 0.0, 3.0, 3.4, cream)
+        for t in (4.1, 5.2, 7.2, 8.3):
+            o.block(t - 0.17, t + 0.17, -0.1, 0.24, 0.3, 3.0, dark)
+        leaf(o, "front", 1.6, 6.3, 1.7, 0.35, 2.7, dark, dark)
+        o.body(0.1, 4.0, 9.6, 13.8, 3.6, plinth_m=0.4, color=cream)
+        o.roof("hip", "parallel", (0.1, 4.0, 9.6, 13.8), 3.7, 6.1, 0.35, color=tile)
+        for t in (4.4, 9.6):
+            skylight(o, "front", 1.6, t, 2.6, 3.6, 3.3, 0.95)
+    dom("71", "Kremowa rezydencja pod brązowoczerwoną dachówką", "#e8dec6", "#7f4a3a", "#a59f95", (2.2, 11.1, 1.6, 11.6, 3.3, 8.4),
+        "a large cream house under hipped roofs of brown-red tiles: a gabled porch on dark columns with an arched attic window, on the right a wing with two wide arches, one an open passage and one a dark red gate, and a small hipped dormer above.",
+        "the whole front (2024), with the house name and number on the porch, which is left out.", "2000 to 2015 by its shape and finish.", "hip", plinth=0.4, frame="#4a5a6a", over=0.5, win=[(3.0, 1.1, 0.9, 2.5), (10.0, 1.3, 0.9, 2.5)], chim=[(8.4, 6.4, 9.6)], lows=[0.9], side="lb", flue="#4a3230", more=manor)
+
+    def raw(o):
+        tile, block = "#3a3f45", "#cfcdc6"
+        o.body(0.3, 8.0, 0.3, 4.6, 3.6, plinth_m=0.2, color=block)
+        o.roof("hip", "parallel", (0.3, 8.0, 0.3, 7.6), 3.7, 6.4, 0.55, color=tile)
+        o.box("front", 0.3, 1.2, 6.6, 0, 0.06, 0.0, 2.75, "#b0763a", pattern="timber")
+        o.box("front", 0.3, 0.9, 6.9, 0, 0.04, 2.75, 3.1, "#a5a39c")
+        _gablet(o, 8.6, 11.8, 0.6, 5.0, 3.2, 5.6, 7.3, "#d9d7d0", tile, 0.45)
+        o.box("front", 0.6, 9.3, 11.2, 0, 0.07, 3.5, 5.5, "#8a5230")
+        leaf(o, "front", 2.4, 9.2, 1.5, 0.1, 2.4, "#a5682f", "#4a3a30")
+        o.box("front", 2.4, 8.0, 10.2, 0, 1.6, 2.7, 2.9, "#a5a39c")
+        o.box("front", 2.4, 12.7, 14.9, 0, 0.07, 1.0, 2.7, "#8a5230")
+        for low in (2.9, 3.3):
+            o.box("front", 2.4, 8.0, 15.4, 0, 0.02, low, low + 0.06, "#a5a39c")
+    dom("40", "Nowy dom z białych bloczków", "#d9d7d0", "#3a3f45", "#b9b7b0", (0.3, 15.4, 2.4, 11.9, 4.3, 9.2),
+        "a new house under an anthracite tiled roof, in 2024 still in bare white blocks: a wide brown garage door under its own hipped roof, a flush gabled dormer with a brown shutter over the recessed door.", "the whole front and the edge of the right gable (September 2024); it is drawn as it stood then.", "2022 to 2024, under construction in the picture.",
+        "gable", plinth=0.2, over=0.5, frame=steel, chim=[(4.6, 5.6, 10.2)], lows=[1.0], side="lb", flue="#3a3f45", more=raw)
+
+    kit = _row_kit(h, "ul. Młodości", {"(między 40B a 42B)": (377719037, 22.9651235, 53.8448667)},
+                   {"(między 40B a 42B)": dict(left=[], right=[(0.35, 1.0, 5.8, 7.0)])})
+    F, pane, balcony, creeper, dom = kit[1], kit[3], kit[11], kit[30], kit[-1]
+
+    def pair(o):
+        pale, tan, black = "#eceae4", "#cdbfa6", "#34373a"
+        o.box("front", 1.0, 3.8, 12.0, 0, 0.025, 2.3, 8.45, pale)
+        o.box("left", 3.8, 1.0, 10.6, 0, 0.025, 2.3, 8.45, pale)
+        o.box("front", 1.0, 3.8, 12.0, 0, 0.035, -0.3, 2.3, black)
+        o.box("left", 3.8, 1.0, 10.6, 0, 0.035, -0.3, 2.3, black)
+        o.roof("hip", "parallel", (3.8, 12.1, 1.0, 10.6), 8.6, 10.2, 0.6, color=black)
+        for y in (2.35, 5.25):
+            balcony(o, "front", 1.0, 7.4, 12.0, 1.3, y, black, step=0.2)
+            pane(o, "front", 1.0, 9.2, 11.2, y + 0.05, y + 2.05, black, panes=3)
+            pane(o, "front", 1.0, 5.4, 6.9, y + 0.65, y + 2.05, black)
+        for k in range(8):
+            o.box("front", 1.0, 5.6 + 0.24 * k, 5.6 + 0.24 * (k + 1), 0.1, 1.25, -0.4, 0.28 * (k + 1), "#8a8a88")
+        pane(o, "front", 1.0, 5.6, 6.9, 0.9, 1.6, black)
+        o.box("front", 1.0, 8.6, 11.4, 0, 0.06, 0, 2.0, "#4a4c4e")
+        for y in (2.35, 5.25):
+            balcony(o, "front", 1.0, 12.1, 16.2, 1.2, y, "#6a4634", step=0.2)
+            pane(o, "front", 1.0, 13.0, 15.2, y + 0.05, y + 2.05, panes=3)
+            pane(o, "front", 1.0, 17.2, 18.9, y + 0.65, y + 2.05)
+        for t in (14.0, 18.0):
+            pane(o, "front", 1.0, t - 0.45, t + 0.45, 7.7, 8.1, "#8a5a44", panes=1)
+        creeper(o, 16.4, 20.2, 0.9, 4.6)
+    dom("(między 40B a 42B)", "Bliźniak, jedna połowa biała, druga beżowa", "#cdbfa6", "#7a5044", "#8a8378", (3.8, 20.4, 1.0, 10.6, 8.5, 10.0),
+        "a double house of two unlike halves: the left one refaced in white on a dark grey basement under a black hipped roof, with black rails; the right one beige with brown rails and creeper on its wall.", "the front and the right side (September 2024). The mapped outline lies about 3.5 m too far north-west; the house is drawn where the surface model shows it.", "1970 to 1988 by its shape; the left half refaced after 2012.",
+        "hip", plinth=0.4, over=0.4, chim=[(7.2, 5.8, 10.9), (18.4, 5.8, 11.0)], lows=[2.9, 5.8], side="b", more=pair)
+    return E + F
+
+
+def _licealna(h):
+    """Ul. Licealna: four blocks of flats and the older houses between them."""
+    E, add, pane, leaf, stack, many, balcony, levels, place, face, disc, gable_mark, put = _blocks(h, "ul. Licealna, Augustów")
+    regular = " The order of the cells follows the pictures where the wall was seen and is drawn regularly elsewhere; which balconies have which rail is a mix, not flat by flat."
+    prefab = "1970s to 1980s block of prefabricated slabs by its shape; insulated and painted after 2000."
+
+    def block(way, nr, name, anchor, parts, faces, look, measured, seen, age, more=None, stacks=()):
+        put(way, f"{name}, ul. Licealna {nr}", anchor, parts, faces, look, measured, seen + regular, age, more, (), stacks)
+
+    # --- 2
+    grey, lime = "#f1f1ef", "#a9c21e"
+    tall, low = levels(15.5, 5, 2.8, 1.0), levels(12.8, 4, 2.8, 1.1)
+    balconies = dict(rails=["#75808c", "#6b7682", "#7d8894"], hood="#6a6d70", accent=["#b9bf45", "#c6ca58"], beside=0.75)
+
+    def two(o):
+        o.box("front", 0, 7.3, 9.6, 0, 1.6, -0.5, 2.3, grey)
+        o.roof("gable", "perpendicular", (7.3, 9.6, -1.6, 0), 2.3, 3.1, 0.2, color="#2f7a4a", gable=grey, verge_m=0.2)
+        leaf(o, "front", -1.6, 8.45, 0.95, 0.15, 2.2, "#6f7478", steps=1)
+    block(245768764, "2", "Biały blok z limonkowymi polami", [22.9837504, 53.8391236], [(0, 10.0, 0, 17.1, low), (0, 10.0, 17.0, 49.5, tall)],
+          [("right", 10.0, 0, 17.0, "Q+ Q w+ W+ Q", 0, balconies), ("right", 10.0, 17.0, 49.5, "Q+ Q+ Q+ Q+ W+ Q W", 1, balconies),
+           ("left", 0, 17.0, 49.5, "W+ W+ W S |W+ W+ W+ W S |W W+", 1), ("left", 0, 0.1, 17.0, "W+ W w W S W w", 0)],
+          dict(wall=grey, plinth="#c3c5c4", accent=lime, beside=0.95, bands=[lime], porch=lime, canopy="#34373a", post="#34373a", door="#7f8c98", pipe="#4a4d50"),
+          "10 x 49.5 m, the first 17 m four storeys (12.8 m), the rest five (15.5 m).",
+          "a white block at right angles to the street. On the courtyard side broad lime fields lie beside the windows and round the landing windows, the porches are lime boxes under black canopies; on the other side bands of windows stand behind small balconies of grey corrugated sheet, under open steel frames. "
+          "Seen: both long sides in full, the blank end to the street with a small green-roofed porch. The far end stands behind trees and is drawn blank.", prefab, two, ((5, 8, 12.9), (5, 24, 15.6), (5, 40, 15.6)))
+
+    # --- 2a
+    stone, olive, band, dark = "#b1aea2", "#a79f68", "#a39c62", "#3a3c3c"
+    high = levels(13.5, 4, 2.8, 1.75)
+
+    def two_a(o):
+        for side, line, a, b in (("front", 0, 0, 15.0), ("front", 2.4, 15.0, 26.4), ("right", 26.4, 2.4, 33.0), ("back", 33.0, 15.0, 26.4), ("left", 15.0, 10.4, 33.0), ("back", 10.4, 0, 15.0), ("left", 0, 0, 10.4)):
+            o.box(side, line, a, b, 0, 0.02, 1.3, 4.35, olive)
+            o.box(side, line, a, b, 0, 0.02, 12.5, 13.5, band)
+            for k in range(int((b - a) / 1.7)):
+                t = a + 1.7 * (k + 0.5)
+                o.box(side, line, t - 0.09, t + 0.09, 0, 0.04, 12.9, 13.08, "#5f5f5a" if k % 3 else "#d9d8d0")
+        o.text("front", 2.4, 19.2, 4.75, 0.8, "LICEALNA", "#8b8a84", out=0.05)
+        o.text("front", 2.4, 23.6, 4.75, 1.5, "2", "#6f6e6a", out=0.05)
+        o.text("front", 2.4, 24.7, 5.7, 0.6, "A", "#6f6e6a", out=0.05)
+    block(245768763, "2a", "Szarooliwkowy blok z daszkami nad wejściami", [22.9838123, 53.8391009], [(0, 15.1, 0, 10.4, high), (15.0, 26.4, 2.4, 33.0, high)],
+          [("front", 0, 0, 15.0, "W W S W W", 0), ("front", 2.4, 15.0, 26.4, "W W W .", 1), ("right", 26.4, 2.4, 33.0, "P S W W W W S W W", 1),
+           ("back", 10.4, 0, 15.0, "P w P w", 0), ("left", 15.0, 10.5, 33.0, ". P P P P .", 1)],
+          dict(wall=stone, plinth="#8f8d84", rails=["#55565a", "#4a4b4f"], slab="#a8a79e", arch=dark, slats=True, gabled=("#5f3a38", "#b9ab6c"), out=1.25),
+          "two arms at right angles, 15 x 10.4 m and 11.4 x 30.6 m, four storeys, 13.5 m to the edge of the flat roof.",
+          "a bare grey block of two arms with a pale olive ground floor and an olive band under the roof. Each entrance is a small yellow porch with a brown tiled gable, a white door and a glass-block window; columns of balconies with dark rails and a bent canopy over the highest one fill the inner corner, one more stands on the corner to ul. Osiedlowa. The address is painted on the wall to the street. "
+          "Seen: both sides to the streets, the inner sides from across the playground; the far end is drawn blank.", "1985 to 2000 by its plan, porches and bent balcony canopies.", two_a, ((7, 5, 13.6), (20, 12, 13.6), (20, 26, 13.6)))
+
+    # --- 3: balconies whose fronts are broken on plan
+    white, sage, base = "#e9e8e2", "#93a488", "#7f858c"
+    high = levels(13.5, 4, 2.8, 1.75)
+    step = dict(squares=(), strip=(2.3, "#a5b59b"), porch="#dfe8d6", canopy="#e6e8e2", post="#dfe8d6", door="#3f6a55")
+
+    def three(o):
+        for side, line, a, b in (("front", 0, 0, 30.6), ("front", 1.8, 30.6, 35.7), ("left", 0, 0, 11.3), ("back", 11.3, 0, 30.0), ("left", 30.0, 13.0, 50.9), ("back", 50.9, 30.0, 41.0), ("right", 41.0, 13.5, 50.9), ("right", 35.7, 1.8, 13.5), ("front", 13.5, 35.7, 41.0)):
+            o.box(side, line, a, b, 0, 0.018, 12.45, 13.5, sage)
+            for k in range(int((b - a) / 1.9)):
+                t = a + 1.9 * (k + 0.5)
+                o.box(side, line, t - 0.09, t + 0.09, 0, 0.04, 12.85, 13.03, "#c9cdc6")
+        o.text("back", 50.9, 33.3, 5.2, 1.5, "3", "#5f615f")
+        o.text("back", 50.9, 33.3, 3.9, 0.7, "LICEALNA", "#5f615f")
+    block(217424560, "3", "Biały blok z łamanymi balkonami", [22.9863013, 53.8381744], [(0, 30.7, 0, 11.3, high), (30.0, 35.7, 1.8, 13.6, high), (30.0, 41.0, 13.4, 50.9, high)],
+          [("front", 0, 0, 30.6, "W N W N w n", 0), ("front", 1.8, 30.7, 35.7, "n .", 1), ("back", 11.3, 0, 30.0, "W S W W W S W W W S", 0, step),
+           ("left", 30.0, 13.4, 50.9, "W N W N W N W N", 2), ("right", 41.0, 13.5, 50.9, "W S W w w W S W W W S W", 2, step), ("right", 35.7, 1.8, 13.5, "_ _ _ W w .", 1), ("front", 13.5, 35.7, 41.0, "_ _", 2)],
+          dict(wall=white, plinth=base, rails=["#8b928f", "#9aa19c", "#b5ab90", "#7f8783"], slab="#d9d8d0", cap="#3f4446", under="#6f757c", post_foot=white, inner="#d5ddc6"),
+          "two arms at right angles, 35.7 x 11.5 m along the street and 11 x 37.5 m behind, four storeys, 13.5 m to the edge of the flat roof.",
+          "a white block with a sage green band under the roof and a blue-grey basement. Its balconies stand in pairs between white side walls; every front is broken on plan, bulging in the middle, and the highest ones carry a tall white parapet of the same shape. Entrances sit in green stairwell strips. "
+          "Seen: the street side, the courtyard with both its walls, the entrance side to the east and the far blank end with the address (2017). The end to the west stands behind birches and is drawn blank.",
+          "1988 to 2002 by its broken balconies and plan.", three, ((8, 6, 13.6), (24, 6, 13.6), (35.5, 22, 13.6), (35.5, 40, 13.6)))
+
+    # --- 4
+    wall, green, yellow = "#e6e6e3", "#7cb82f", "#ecd04e"
+    one, two_, three_ = levels(15.9, 5, 2.82, 1.2), levels(15.2, 5, 2.82, 0.6), levels(14.7, 5, 2.82, 0.3)
+    back = dict(rails=["#77828e", "#6d7884", "#7f8a96"], hood="#6a6d70", accent=[yellow, green, yellow, yellow, green], beside=0.8)
+
+    def four(o):
+        for side, line in (("left", 0), ("right", 63.5)):
+            c = 4.4 if side == "left" else 7.2
+            o.text(side, line, c, 7.6, 0.85, "LICEALNA 4", "#8f9194")
+            for at, wide, color in ((8.6, 0.25, green), (7.1, 0.35, yellow), (5.4, 0.65, yellow), (3.8, 0.9, green), (2.2, 1.4, yellow)):
+                o.box(side, line, at - wide / 2, at + wide / 2, 0, 0.04, 6.0, 7.0, color)
+    block(217424450, "4", "Jasny blok z zielonymi i żółtymi polami", [22.9844871, 53.8388533], [(0, 31.4, 0, 10.2, one), (31.3, 51.1, 0, 10.2, two_), (51.0, 63.5, 0, 10.2, three_)],
+          [("front", 0, 0, 31.4, "W W+ W S W W+ W W W+ S W W", 0), ("front", 0, 31.4, 51.0, "W+ W W S W+ W W", 1), ("front", 0, 51.0, 63.5, "W W+ S W+ W", 2),
+           ("back", 10.2, 0, 31.3, "Q+ Q+ Q+ Q+ W+ Q", 0, back), ("back", 10.2, 31.4, 51.0, "Q+ Q+ W+ Q", 1, back), ("back", 10.2, 51.0, 63.5, "W+ Q+ Q+", 2, back)],
+          dict(wall=wall, plinth="#6b6764", accent=[yellow, green], beside=0.9, bands=[yellow, green], porch=green, canopy="#34373a", post="#34373a", door="#5d6a72", pipe="#8d9093"),
+          "63.5 x 10.2 m (balconies to 11.7 m), five storeys in three lengths that step down with the ground, 15 to 16 m to the edge of the flat roof.",
+          "a long pale block behind a lawn. The entrance side has green and yellow fields that alternate storey by storey, broad ones round the landing windows, and green porches; the other side has bands of windows behind small balconies of grey corrugated sheet under open steel frames, with green and yellow fields between them. The address stands on the end over five shrinking fields. "
+          "Seen: the balcony side in full (2019), the entrance side between trees, the end with the address; the other end is drawn like it.", prefab, four, ((6, 5, 16.0), (22, 5, 16.0), (41, 5, 15.3), (57, 5, 14.8)))
+
+    # --- 1
+    o = _School(h)
+    siding, roof, brown = "#dfe1e0", "#a9b3bb", "#7a4a3c"
+    o.body(0, 8.2, 1.7, 12.2, 4.5, plinth_m=0.55)
+    o.roof("gable", "parallel", (0, 8.2, 1.7, 12.2), 4.5, 8.0, 0.4, color=roof, gable=siding, verge_m=0.15)
+    for k in range(14):                                                                # laths of the cladding
+        for side, line, a, b in (("front", 1.7, 0, 8.2), ("right", 8.2, 1.7, 12.2)):
+            o.box(side, line, a, b, 0, 0.012, 0.7 + 0.28 * k, 0.715 + 0.28 * k, "#c3c6c6")
+    for k in range(9):
+        o.block(0.5 + 0.9 * k, 0.53 + 0.9 * k, 1.6, 1.62, 4.5, 4.52, roof)
+    pane(o, "front", 1.7, 1.3, 2.7, 1.5, 3.0)
+    pane(o, "front", 1.7, 5.0, 6.3, 0.8, 3.0)
+    o.block(4.5, 8.2, 0, 1.7, -0.5, 0.7, "#a59f95", "#b0aaa0")
+    for k in range(3):
+        o.block(5.0, 6.4, -0.35 * (3 - k), 0, -0.5, 0.175 * (k + 1), "#a59f95")
+    pane(o, "right", 8.2, 3.2, 4.3, 1.5, 3.0)
+    for d in (6.0, 7.7):
+        pane(o, "right", 8.2, d, d + 0.9, 4.9, 6.2, brown)
+    stack(o, 4.2, 7.4, 7.6, 9.0, (0.9, 0.5), "#8f8a86")
+    o.block(2.4, 6.6, 12.2, 14.2, -0.5, 2.9, siding, roof)
+    add(o, 245152097, "Dom za blokami, ul. Licealna 1", [22.9848686, 53.8387128], [[0, 8.2, 1.7, 12.2]], dict(wall=siding, roof=roof, plinth="#8f9091"),
+        "8.2 x 10.5 m, eaves 4.5 m, ridge 8.0 m along the street, a low addition behind.",
+        "a low house in white cladding under a grey sheet roof between the blocks, one window and a garden door to the street, two small brown-framed windows in the gable. Seen: the street side and the right gable; the left gable is drawn blank, the addition is known from the surface model.",
+        "1945 to 1970 by its shape, clad and roofed later.")
+
+    # --- 4a: the house with the porch terrace
+    o = _School(h)
+    rough, rust, maroon, trim, brick = "#dcdee2", "#8f6f62", "#6a343a", "#f2f1ee", "#7c3a30"
+    o.body(0.7, 13.2, 1.2, 10.9, 4.2, plinth_m=0.85)
+    o.roof("gable", "parallel", (0.7, 13.2, 1.2, 10.9), 4.2, 7.75, 0.3, color=rust, gable=rough, verge_m=0.2)
+    for k in range(26):                                                                # seams of the sheet, up to the ridge
+        t = 0.75 + 0.5 * k
+        if not 4.8 < t < 10.2:
+            o.block(t, t + 0.04, 1.0, 6.05, 4.1, 4.2, rust)
+            o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[t, t + 0.04, 4.02, 4.14], [t, t + 0.04, 7.71, 7.83]], caps=[True, True])
+    # the upper room, a box under a nearly flat roof that runs into the slope
+    o.block(4.9, 10.1, 1.25, 5.4, 4.1, 6.85, rough, rust)
+    o.block(4.7, 10.3, 1.0, 5.8, 6.8, 7.0, maroon, rust)
+    o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[4.7, 10.3, 6.8, 6.95], [4.7, 10.3, 7.35, 7.5]], caps=[True, True])
+    o.j.blocks[-1]["to_m"] = 7.5
+    for a, b, low, n in ((5.5, 6.2, 5.2, 1), (6.9, 7.7, 4.75, 1), (8.3, 9.0, 5.2, 1)):
+        pane(o, "front", 1.25, a, b, low, 6.4, panes=n)
+    # the porch: thin walls round an open room with a brick back
+    p0, p1, q0 = 5.0, 10.4, -1.6
+    o.block(p0, p1, q0, 1.2, -0.5, 1.0, "#857674")
+    for rect, a, b in (((p0, p1, q0, q0 + 0.25), 1.0, 2.0), ((p0, p1, q0, q0 + 0.25), 3.55, 4.25), ((p0, p0 + 1.0, q0, q0 + 0.25), 2.0, 3.55), ((p1 - 0.65, p1, q0, q0 + 0.25), 2.0, 3.55),
+                       ((p1 - 0.25, p1, q0, 1.2), 1.0, 4.25), ((p0, p0 + 0.25, q0, -0.2), 1.0, 4.25), ((p0, p0 + 0.25, -0.2, 1.2), 3.3, 4.25)):
+        o.block(*rect, a, b, rough)
+    o.block(p0 - 0.15, p1 + 0.15, q0 - 0.15, 1.25, 4.25, 4.45, maroon, "#8a8580")
+    o.box("front", 1.2, p0 + 0.25, p1 - 0.25, 0, 0.03, 1.0, 4.2, brick)
+    o.j.blocks[-1]["pattern"] = "brick"
+    leaf(o, "front", 1.17, 7.0, 1.0, 1.0, 3.0, "#5a3226", trim)
+    pane(o, "front", 1.17, 8.9, 9.8, 1.9, 3.1)
+    for t in (p0 + 1.0, 7.55, p1 - 0.75):
+        o.block(t, t + 0.12, q0 - 0.03, q0 + 0.2, 2.0, 3.55, trim)
+    for y in (1.98, 3.5):
+        o.block(p0 + 1.0, p1 - 0.63, q0 - 0.05, q0 + 0.25, y, y + 0.1, maroon if y < 3 else trim)
+    for k in range(6):                                                                 # the toothed brick edge of the inner arch
+        o.block(9.0 + 0.1 * k, 9.4 + 0.1 * k, -0.3, 0.0, 2.2 + 0.22 * k, 2.42 + 0.22 * k, brick)
+    # the railing of the terrace with its iron leaves
+    for a, b, c, d in ((p0, p1, q0, q0 + 0.05), (p0, p0 + 0.05, q0, 1.2), (p1 - 0.05, p1, q0, 1.2)):
+        for y in (4.6, 5.4):
+            o.block(a, b, c, d, y, y + 0.05, maroon)
+    for k in range(28):
+        o.block(p0 + 0.2 * k, p0 + 0.2 * k + 0.02, q0, q0 + 0.03, 4.45, 5.4, maroon)
+    for k in range(14):
+        for t in (p0, p1 - 0.03):
+            o.block(t, t + 0.03, q0 + 0.2 * k, q0 + 0.2 * k + 0.02, 4.45, 5.4, maroon)
+    for k in range(9):
+        t = p0 + 0.35 + 0.58 * k
+        for s in (-1, 1):
+            for y in (4.75, 5.05):
+                o.block(t + s * 0.07 - 0.06, t + s * 0.07 + 0.06, q0 - 0.03, q0 - 0.01, y, y + 0.14, maroon)
+    # the stair along the wall, up to the side door of the porch
+    for k in range(5):
+        o.block(2.7 + 0.32 * k, 4.4, -0.9, 0.4, -0.5, 0.2 * (k + 1), "#8d7f7c", "#a08f8a")
+    o.block(4.0, 5.05, -0.9, 1.2, -0.5, 1.0, "#8d7f7c", "#a08f8a")
+    for d in (-0.9,):
+        o.block(2.6, 4.2, d, d + 0.05, 0.9, 1.95, maroon)
+        o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[d, d + 0.05, 1.0, 1.06], [d, d + 0.05, 1.9, 1.96]], caps=[True, True])
+        o.block(4.2, 5.0, d, d + 0.05, 1.9, 1.96, maroon)
+        for k in range(12):
+            t = 2.6 + 0.21 * k
+            foot = min(1.0, max(0.0, 0.2 * (int((t - 2.7) / 0.32) + 1)))
+            o.block(t, t + 0.025, d, d + 0.03, foot, min(1.92, 1.02 + 0.56 * max(0, t - 2.6)), maroon)
+    o.box("front", 1.2, 2.2, 4.2, 0, 0.07, 1.65, 3.55, trim)
+    pane(o, "front", 1.2, 2.4, 4.0, 1.8, 3.4, out=0.1)
+    pane(o, "front", 1.2, 11.2, 12.5, 1.8, 3.3)
+    for t in (0.75, 13.1):
+        o.block(t - 0.05, t + 0.05, 1.05, 1.15, 0.1, 4.1, maroon)
+    o.block(p0 - 0.12, p0 - 0.02, q0 - 0.12, q0 - 0.02, 0.1, 4.3, maroon)
+    o.box("front", 1.2, 0.7, p0, 0.25, 0.35, 4.05, 4.2, maroon)
+    o.box("front", 1.2, p1, 13.2, 0.25, 0.35, 4.05, 4.2, maroon)
+    for d in (3.6, 6.4):
+        pane(o, "right", 13.2, d, d + 1.2, 1.7, 3.1)
+    pane(o, "right", 13.2, 5.4, 6.6, 4.8, 6.1)
+    for t in (2.4, 6.0, 9.6):
+        pane(o, "back", 10.9, t, t + 1.4, 1.4, 2.8)
+    stack(o, 8.4, 5.9, 7.3, 8.6, (0.9, 0.5))
+    add(o, 237779585, "Dom z werandą i tarasem, ul. Licealna 4a", [22.9849961, 53.8386642], [[0.7, 13.2, 1.2, 10.9], [5.0, 10.4, -1.6, 1.2]], dict(wall=rough, roof=rust, plinth="#857674"),
+        "12.5 x 9.7 m, eaves 4.2 m, ridge 7.75 m along the street, the porch 5.4 x 2.8 m and 4.4 m high, the upper room 7 m.",
+        "a low white roughcast house under a faded red-brown sheet roof that has grown a porch on its front: two wide openings on thin white posts, a wine-red brick wall and a carved door inside, a stair along the wall, and on its roof a terrace whose railing is set with small iron leaves, before an upper room with a nearly flat roof. Maroon gutters and pipes. "
+        "Seen: the front in full, the right end behind a tree; both gables and the rear are estimates.", "1945 to 1970 by its body, the porch and upper room look like the 1970s or 1980s.")
+
+    # --- 6
+    o = _School(h)
+    yellow_, slate, clinker, shutter = "#e6cb72", "#3c4048", "#7a3436", "#7a4a2c"
+    o.body(0.3, 12.5, 0.4, 11.0, 4.0, plinth_m=0.45)
+    o.body(0.3, 8.0, 10.9, 13.3, 2.6, plinth_m=0.45)
+    o.roof("gable", "parallel", (0.3, 12.5, 0.4, 11.0), 4.1, 8.35, 1.0, color=slate, gable=yellow_, verge_m=0.55)
+    o.block(0.0, 8.2, 11.0, 13.8, 2.3, 2.5, slate, slate)
+    o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[0.0, 8.2, 4.0, 4.15], [0.0, 8.2, 2.35, 2.5]], caps=[True, True], from_m=2.35, to_m=4.15)
+    for t in (0.35, 8.0 - 0.05):
+        o.block(t - 0.05, t + 0.05, 11.0, 13.3, 2.5, 4.0, yellow_)
+        o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[t - 0.05, t + 0.05, 2.5, 4.05], [t - 0.05, t + 0.05, 2.5, 2.65]], caps=[True, True])
+    _gablet(o, 4.7, 8.0, 1.9, 5.0, 4.2, 6.0, 7.15, yellow_, slate, 0.45)
+    pane(o, "front", 1.9, 5.6, 7.1, 5.1, 6.05, panes=3)
+    o.box("front", 0.4, 4.1, 8.4, 0, 0.04, 0.0, 3.9, clinker)
+    o.j.blocks[-1]["pattern"] = "brick"
+    for t in (4.1, 8.0):
+        o.block(t, t + 0.4, -0.75, -0.35, 0, 1.1, clinker, "#5f2a2c")
+        o.block(t + 0.08, t + 0.32, -0.67, -0.43, 1.1, 3.3, "#5f2a2c")
+    o.block(4.0, 8.5, -0.8, 0.4, -0.5, 0.35, "#9a6a5a", "#a87a68")
+    for k in range(2):
+        o.block(6.2, 8.0, -1.5 + 0.35 * k, -0.8, -0.5, 0.12 * (k + 1), "#9a6a5a", "#a87a68")
+    leaf(o, "front", 0.36, 7.0, 1.05, 0.4, 2.65, "#4a2a22", "#5a3428")
+    pane(o, "front", 0.36, 4.9, 5.7, 1.0, 2.6)
+    for at in (2.2, 10.4):
+        pane(o, "front", 0.4, at - 0.75, at + 0.75, 1.1, 2.6)
+        for s in (-1, 1):
+            o.box("front", 0.4, at + s * 1.05 - 0.25, at + s * 1.05 + 0.25, 0, 0.07, 1.05, 2.65, shutter)
+            for k in range(6):
+                o.box("front", 0.4, at + s * 1.05 - 0.2, at + s * 1.05 + 0.2, 0.07, 0.085, 1.15 + 0.25 * k, 1.25 + 0.25 * k, "#5f3720")
+    for t in (2.6, 9.6):                                                               # roof windows
+        rise = 4.25 / 5.3
+        o.block(t - 0.4, t + 0.4, 2.3, 3.3, 5.6, 5.7, "#cfd8dc")
+        o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[t - 0.4, t + 0.4, 4.1 + 1.9 * rise, 4.2 + 1.9 * rise], [t - 0.4, t + 0.4, 4.1 + 2.9 * rise, 4.2 + 2.9 * rise]], caps=[True, True])
+    for side, line in (("left", 0.3), ("right", 12.5)):
+        for d in (3.9, 6.3):
+            pane(o, side, line, d, d + 1.1, 4.7, 6.0)
+        pane(o, side, line, 4.9, 6.3, 1.1, 2.5)
+    for t in (1.5, 4.8, 9.6):
+        pane(o, "back", 13.3 if t < 8 else 11.0, t, t + 1.4, 1.0, 2.3)
+    o.block(4.5, 5.4, 4.9, 5.5, 7.0, 9.2, "#b99a62")
+    o.block(4.42, 5.48, 4.82, 5.58, 9.2, 9.35, "#6f5a3a")
+    add(o, 237779621, "Żółty dom z okiennicami, ul. Licealna 6", [22.9852606, 53.8385636], [[0.3, 12.5, 0.4, 11.0], [0.3, 8.0, 10.9, 13.3]], dict(wall=yellow_, roof=slate, plinth="#6a4a44"),
+        "12.2 x 10.6 m, eaves 4.1 m, ridge 8.35 m along the street, the rear roof runs lower over an addition.",
+        "a yellow house under a dark tiled roof, brown shutters at the front windows, a recessed entrance faced with wine-red clinker under the long roof edge, a small gabled dormer between two roof windows, a chimney of yellow stone. Seen: the front and the left gable from the side; the right gable is drawn like it, the rear is an estimate.", "1998 to 2012 by its shape and materials.")
+
+    # --- 8
+    o = _School(h)
+    plaster, red = "#dfe1dc", "#9c3d3c"
+    o.body(0.8, 11.6, 0, 9.4, 4.1, plinth_m=0.6)
+    o.roof("gable", "parallel", (0.8, 11.6, 0, 9.4), 4.1, 8.6, 0.35, color=red, gable=plaster, verge_m=0.2)
+    o.block(4.6, 8.4, 0, 4.2, 4.0, 6.5, plaster, red)
+    o.roof("hip", "perpendicular", (4.6, 8.4, 0, 5.6), 6.5, 7.45, 0.25, color=red)
+    pane(o, "front", 0, 5.7, 7.2, 4.75, 6.1)
+    for a, b in ((1.7, 3.3), (9.1, 10.7)):
+        pane(o, "front", 0, a, b, 1.5, 3.0)
+    leaf(o, "front", 0, 6.4, 1.0, 0.6, 2.7, "#6a4a38", steps=3)
+    for side, line in (("left", 0.8), ("right", 11.6)):
+        pane(o, side, line, 4.3, 5.4, 4.9, 6.3)
+        pane(o, side, line, 2.2, 3.5, 1.5, 2.9, "#7a5a44" if side == "left" else "#f0efeb")
+    for t in (2.0, 9.4):
+        pane(o, "back", 9.4, t, t + 1.4, 1.4, 2.8)
+    o.block(4.8, 8.2, 9.4, 11.0, -0.5, 3.0, plaster, red)
+    stack(o, 6.2, 4.9, 8.0, 9.4, (0.8, 0.5))
+    add(o, 237779644, "Biały dom z czerwonym dachem, ul. Licealna 8", [22.9855081, 53.8384694], [[0.8, 11.6, 0, 9.4]], dict(wall=plaster, roof=red, plinth="#8f8d88"),
+        "10.8 x 9.4 m, eaves 4.1 m, ridge 8.6 m along the street, a wall dormer 3.8 m wide up to 7.4 m.",
+        "a white house under a steep red sheet roof with a hipped dormer flush with the front, behind a high hedge. Seen: the dormer, the right gable and, from ul. Śródmieście, the left one; the ground floor of the front and the rear are estimates.", "1950 to 1980 by its shape, roofed later.")
+    return E
+
+
+def _norwida(h):
+    """Ul. Norwida: sixteen blocks of one system of large slabs with balconies in bays, told apart by plan, colour and painted ends."""
+    E, add, pane, leaf, stack, many, balcony, levels, place, face, disc, gable_mark, put = _blocks(h, "ul. Norwida, Augustów")
+    sheet = put.sheet
+    regular = " The order of the cells follows the pictures where the wall was seen and is drawn regularly elsewhere; rails and glazed balconies are a mix, not flat by flat."
+    prefab = "1975 to 1990, blocks of large prefabricated slabs by their shape; insulated and painted between 2000 and 2022."
+    five, four = levels(15.7, 5, 2.82, 1.1), levels(12.8, 4, 2.78, 1.2)
+
+    def block(way, nr, name, anchor, parts, faces, look, measured, seen, more=None, stacks=()):
+        put(way, f"{name}, ul. Norwida {nr}", anchor, parts, faces, look, measured, seen + regular, prefab, more, (), stacks)
+
+    vents = lambda o, side, line, a, b, y: [o.box(side, line, (a + b) / 2 - 1.2 + 0.45 * k, (a + b) / 2 - 0.95 + 0.45 * k, 0, 0.05, y - 0.55, y - 0.42, "#5f5c58") for k in range(6)]
+
+    # --- 1 and 1a: grey with white end panels
+    grey, dark, pale = "#c6c8ca", "#858b92", "#eff0ef"
+    high = levels(16.1, 5, 2.82, 1.45)
+    look1 = dict(wall=grey, plinth="#73787d", rails=["#eef0ef", "#e6e9e8", "#f2f3f2"], bars="#4a4d50", cap="#8a8f94", fin=dark, slab="#a9adb1", glazed=5, strip=(1.0, "#6d747c"), porch="#6d747c", canopy="#a9adb1", post="#9ba0a5", door="#6f7880")
+
+    def panel(o, side, line, a, b, top, nr):
+        """The white field of an end wall with a dark upright slot and the address in thin letters."""
+        slot = place(side, (b - a) * 0.74, (b - a) * 0.74 + 0.25, a, b)
+        o.box(side, line, a + 0.9, b - 0.9, 0, 0.02, 2.0, top - 1.2, pale)
+        o.box(side, line, *slot, 0, 0.03, 2.0, top - 0.6, "#8f959b")
+        o.text(side, line, (a + b) / 2, top - 4.4, 0.7, "NORWIDA", "#9a9ea3")
+        o.text(side, line, (a + b) / 2, top - 5.7, 0.8, nr, "#8a8f94")
+
+    def one(o):
+        panel(o, "right", 43.9, 0, 10, 16.1, "1")
+        panel(o, "left", 0, 2, 12, 16.1, "1")
+    block(245272712, "1", "Szary blok z białymi balkonami", [22.9746047, 53.8380503], [(0, 16.8, 2, 12, high), (16.7, 43.9, 0, 10, high)],
+          [("front", 2, 0, 16.6, "W G W w", 0), ("front", 0, 16.7, 43.9, "w G W G W", 1), ("back", 10, 16.8, 43.9, "W S W W W W S W W", 1), ("back", 12, 0, 16.7, "W W W S W W", 0)], look1,
+          "two lengths, 16.7 and 27.2 m, shifted by 2 m, 10 m deep, five storeys, 16.1 m to the edge of the flat roof.",
+          "a grey block whose balconies stand in bays between dark side walls, with white parapets and a stretch of open railing in each; narrow dark strips mark the stairwells on the other side, over porches on thin posts. A white field with a dark slot and the address fills the end. Seen: the street side between trees, its right part in full, the entrance side from the estate road, the right end; the left end is drawn like it.",
+          one, ((8, 7, 16.2), (25, 5, 16.2), (36, 5, 16.2)))
+
+    def one_a(o):
+        panel(o, "back", 32.2, 0.8, 10.5, 15.9, "1A")
+    high = levels(15.9, 5, 2.82, 1.25)
+    block(245272590, "1a", "Szary blok szczytem do ulicy", [22.9750491, 53.8379045], [(0, 11.2, 0, 5.4, high), (0.7, 10.5, 5.3, 32.2, high)],
+          [("front", 0, 0, 11.2, "W w g", 0), ("left", 0.7, 5.4, 32.2, "T W w S W W W W S W", 1), ("left", 0, 0, 5.4, "W _", 0), ("right", 10.5, 5.4, 32.2, "G W W G W", 1)], look1,
+          "11.2 x 32.2 m, five storeys, 15.9 m to the edge of the flat roof.",
+          "the twin of number 1, turned with its end to the street; that end has two columns of windows and a bay of balconies with white parapets. Seen: the end to the street, the entrance side and the far end with the address in full; the balcony side from one end only.", one_a, ((5, 10, 16.0), (5, 24, 16.0)))
+
+    # --- 2 and 3: one design, two arms with the entrances on the outer side
+    def angle(way, nr, name, anchor, turned, tones, rim, accent, seen):
+        """Drawn in the frame of number 2; number 3 has its front on the other side, so it is turned by half a turn."""
+        wide, deep = 55.8, 43.7
+        high = levels(15.9, 5, 2.82, 1.25)
+        turn = dict(front="back", back="front", left="right", right="left")
+        side_of = lambda side: turn[side] if turned else side
+        def rect(t0, t1, d0, d1):
+            return (round(wide - t1, 2), round(wide - t0, 2), round(deep - d1, 2), round(deep - d0, 2)) if turned else (t0, t1, d0, d1)
+        def at(side, line, a, b):
+            if not turned:
+                return side, line, a, b
+            full, run = (deep, wide) if side in ("front", "back") else (wide, deep)
+            return turn[side], round(full - line, 2), round(run - b, 2), round(run - a, 2)
+        parts = [(*rect(*r), high) for r in ((0, 5.7, 1.3, 12.3), (5.6, 15.9, 2, 11.9), (15.8, 46.1, 0.4, 10.4), (46, 51, 0, 11.4), (45.8, 55.5, 10.3, 38.2), (44.7, 55.8, 38, 43.6))]
+        faces = [(*at("front", 2, 5.7, 15.8), "W S W W", 1), (*at("front", 0.4, 15.9, 46.0), "W W W S W W W W W S W", 2), (*at("right", 55.5, 11.4, 38.0), "W W W S W W W W S W", 4),
+                 (*at("left", 45.8, 10.6, 38.0), "W g W W G W", 4), (*at("back", 10.4, 15.9, 45.7), "W G W q W W G", 2), (*at("back", 11.9, 5.7, 15.8), "w g W", 1), (*at("left", 0, 1.3, 12.3), "g W .", 0), (*at("right", 51, 0, 10.3), "_ _ _ _", 3)]
+        wall = "#eceded"
+
+        def paint(o):
+            def words(side, line, a, b, left=True):
+                side, line, a, b = at(side, line, a, b)
+                o.text(side, line, (a + b) / 2, 13.3, 0.72, f"NORWIDA {nr}", "#8a8c8e")
+                for k, color in enumerate(tones):
+                    u = (b - a) * (0.12 if left else 0.62)
+                    o.box(side, line, *place(side, u, u + 1.7, a, b), 0, 0.03, 3.3 + 2.82 * k, 4.4 + 2.82 * k, color)
+            words("front", 1.3, 0, 5.7)
+            words("front", 0, 46, 51, False)
+            words("back", 43.6, 44.7, 55.8)
+            words("back", 12.3, 0, 5.7, False)
+            side, line, a, b = at("left", 0, 1.3, 12.3)
+            o.box(side, line, *place(side, 0, 0.5, a, b), 0, 1.16, 1.0, 15.9, accent)
+            side, line, a, b = at("right", 55.8, 38, 43.6)
+            for k, color in enumerate(tones[:3]):
+                o.box(side, line, *place(side, 0.8, 2.6, a, b), 0, 0.03, 3.3 + 2.82 * k, 4.4 + 2.82 * k, color)
+            for side, line, a, b in (("front", 2, 5.7, 15.8), ("front", 0.4, 15.9, 46), ("right", 55.5, 11.4, 38), ("front", 1.3, 0, 5.7), ("front", 0, 46, 51)):
+                side, line, a, b = at(side, line, a, b)
+                o.box(side, line, a, b, 0, 0.018, 14.75, 15.9, rim)
+                o.box(side, line, a, b, 0, 0.018, 0.75, 1.85, "#b9bbbd")
+        put(way, f"{name}, ul. Norwida {nr}", anchor, parts, faces,
+            dict(wall=wall, plinth="#5f6367", rails=["#b7bfc3", "#c3cacd", "#aeb6ba"], bars="#43474b", cap="#43474b", fin=accent, slab="#c9ccce", glazed=7, squares=tones, porch="#d5d6d4", canopy="#33373b", post="#33373b", door="#5f6a73"),
+            "two arms at right angles, 51 x 12 m and 11 x 43.6 m, five storeys, 15.9 m to the edge of the flat roof.", seen + regular, prefab, paint, (), ((8, 7, 16.0) if not turned else (47, 36, 16.0), (30, 5, 16.0) if not turned else (25, 38, 16.0), (50.5, 26, 16.0) if not turned else (5.3, 17, 16.0)))
+    angle(244143001, "2", "Biały blok z pomarańczowymi kwadratami", [22.9747737, 53.8379957], False, ["#d5673c", "#dd8f68", "#e6ad88", "#efcdb2"], "#a5a8ab", "#e88a64",
+          "a white block of two arms. On the outer sides a square stands behind every landing window, burnt orange at the bottom and paler from floor to floor; the inner sides have balconies in bays with orange side walls and grey parapets. The ends of the arms carry the address and the same row of fading fields. "
+          "Seen: both outer sides, the inner sides from across the playground and the end to the south-east. The end to ul. Norwida behind birches and the order of some inner windows are estimates.")
+    angle(245272728, "3", "Biały blok z zielonymi kwadratami", [22.9747639, 53.8379988], True, ["#5c7f30", "#8ba33e", "#a3b64e", "#bccb66"], "#9a9da1", "#b5c93e",
+          "the sister of number 2 across the street: a white block of two arms with squares behind the landing windows, dark green at the bottom and lighter from floor to floor, and black canopies over the entrances. "
+          "Seen: both entrance sides in full, the ends of both arms, the inner sides between trees and before the last painting (2019).")
+
+    # --- 4: an angle with storeys in shades of red
+    high = levels(16.1, 5, 2.82, 1.45)
+    flame = ["#ee5f35", "#ef7350", "#f08f6e", "#f0bd92"]
+    wall4 = "#c5cacb"
+
+    def four_(o):
+        for k, color in enumerate(flame):
+            y = 1.57 + 2.82 * k
+            for side, line, a, b in (("front", 0, 33.4, 34.8), ("right", 34.8, 0.0, 0.5)):
+                o.box(side, line, a, b, 0, 0.03, y + 0.2, y + 2.1, color)
+            o.box("left", 0, 1.0, 2.6, 0, 0.03, y + 0.2, y + 2.1, color)
+        o.text("left", 0, 5.9, 12.9, 0.75, "NORWIDA 4", "#7a5a50")
+        o.text("back", 27.2, 34.7, 12.9, 0.75, "NORWIDA 4", "#7a5a50")
+    block(244143003, "4", "Blok w odcieniach czerwieni", [22.9758320, 53.8376418], [(0, 29.7, 0.8, 11.0, high), (29.6, 34.8, 0, 11.2, high), (29.6, 39.8, 11.1, 27.2, high)],
+          [("front", 0.8, 0, 29.6, "W* W* W* S W* W* W* W* W* S W*", 0), ("right", 34.8, 0.5, 11.1, "W* w* g", 1), ("right", 39.8, 11.2, 27.2, "W* W* W* S W* W*", 2),
+           ("back", 11.0, 0, 29.5, "W* G W* q W* W* g", 0), ("left", 29.6, 11.2, 27.2, "W* G W*", 2)],
+          dict(wall=wall4, plinth="#4f3f42", rows=flame, rails=["#b3bbbe", "#bfc6c8", "#a9b1b5"], bars="#3f4347", cap="#3f4347", slab="#b9bec0", glazed=6, porch="#ee5f35", canopy="#5a3f42", post="#4a3a3c", door="#d9dcdc"),
+          "two arms at right angles, 34.8 x 11 m along the street and 10.2 x 16 m behind, five storeys, 16.1 m to the edge of the flat roof.",
+          "a pale grey block whose storeys are painted between the windows, from flame red at the ground over salmon to apricot, the highest one left plain; red porches with steps, balconies with grey parapets in bays. Seen: the street side between rowans, the whole side to the car park; the inner sides only before the painting, in 2019, so their colours follow the outer ones. The ends are estimates.",
+          four_, ((8, 6, 16.2), (22, 6, 16.2), (34.5, 18, 16.2)))
+
+    # --- 6: the same paint in honey and orange
+    high = levels(15.8, 5, 2.82, 1.15)
+    honey = ["#f08a34", "#eebf68", "#eebf68", "#efcb84"]
+
+    def six(o):
+        for a, b, x in ((0, 5.6, 0.25), (45.8, 51.4, 49.75)):
+            o.text("front", 1.0, (a + b) / 2, 13.1, 0.62, "NORWIDA 6", "#b5695a", bold=2)
+            for k, color in enumerate(honey):
+                o.box("front", 1.0, x, x + 1.4, 0, 0.03, 1.5 + 2.82 * k, 3.75 + 2.82 * k, color)
+    block(222699682, "6", "Blok w odcieniach miodu i pomarańczu", [22.9768505, 53.8373057], [(0, 5.6, 1.0, 11.8, high), (5.5, 16.6, 1.7, 11.0, high), (16.5, 45.9, 0.2, 10.0, high), (45.8, 51.4, 0.9, 12.0, high)],
+          [("front", 1.7, 5.6, 16.5, "W* S W* W*", 1), ("front", 0.2, 16.5, 45.8, "W* W* W* S W* W* W* W* W* S W*", 2), ("back", 12.0, 45.8, 51.4, "g .", 3), ("back", 10.0, 16.6, 45.8, "G q W* W* G W", 2),
+           ("back", 11.0, 5.6, 16.5, "W* g W*", 1), ("back", 11.8, 0, 5.6, "g .", 0)],
+          dict(wall="#d3d8da", plinth="#4f3a3c", rows=honey, rails=["#b3bcc0", "#bfc8cb", "#a9b3b7"], bars="#3a3d40", cap="#2f3234", slab="#cfd2d3", porch="#f08a34", canopy="#4a4046", post="#2f3234", door="#3a3d42"),
+          "51.4 x 12 m in four lengths shifted by up to 2 m, five storeys, 15.8 m to the edge of the flat roof.",
+          "a pale grey block along the street, orange fields between the windows of the ground floor and honey-yellow ones above, the highest storey plain; orange porches under dark canopies, on both projecting ends the address over a column of the same fields. The garden side has balconies in bays with silver parapets and one column of small balconies on a post. Seen: the street side in full, the garden side near its middle (2019); both blank ends slantwise.",
+          six, ((3, 6, 15.9), (24, 5, 15.9), (38, 5, 15.9)))
+
+    # --- 5 and 9: insulated five-storey blocks with their end to the street
+    high = levels(15.5, 5, 2.82, 0.95)
+    block(217424471, "5", "Biały blok z limonkowymi bokami balkonów", [22.9757776, 53.8376597], [(0, 9.9, 0, 27.4, high)],
+          [("left", 0, 0, 27.4, "W+ W S W+ W W+ W S w W+", 0, dict(accent=["#a3c94a", "#bcd873"])), ("right", 9.9, 0, 27.4, "W G W G .", 0)],
+          dict(wall="#eeefed", plinth="#6a4a46", beside=0.75, alternate=True, fin="#93c34c", inner="#ecebc4", rails=["#4f5358", "#5f6368", "#565a5f", "#d5d3cc", "#4f5358"], cap="#3f4347", slab="#d6d6cf", glazed=8, porch="#cfdc7c", canopy="#3f3a3c", post="#3f3a3c", door="#6f7a5a"),
+          "9.9 x 27.4 m, five storeys, 15.5 m to the edge of the flat roof.",
+          "a white block with its end to the street: lime fields beside some windows and lime porches on one side, on the other two wide bays of balconies, cream inside between bright green side walls, behind dark railings. Seen: the balcony side in full (2019), the entrance side behind a maple, the blank end to the street; the far end is drawn blank.", None, ((5, 8, 15.6), (5, 20, 15.6)))
+
+    cream, sand, brown = "#e9e4d8", "#c9ac90", "#6a4a42"
+
+    def nine(o):
+        for side, line in (("front", 0), ("back", 32.6)):
+            for u in (0.0, 4.2):
+                o.box(side, line, *place(side, u + 0.6, u + 2.2, 0, 9.9), 0, 0.03, 1.0, 15.3, sand)
+            o.text(side, line, 4.95, 8.6, 0.8, "NORWIDA 9", "#6f5f55", out=0.07)
+            vents(o, side, line, 0, 9.9, 15.5)
+    block(217424525, "9", "Kremowy blok z żółtymi polami", [22.9760594, 53.8375670], [(0, 9.9, 0, 32.6, high)],
+          [("left", 0, 0, 32.6, "W+ W S W+ W W W+ W S W W+", 0, dict(accent=["#e6c66a", "#dcdfa0", "#e3b56a"])), ("right", 9.9, 0, 32.6, "w g W G q W g", 0)],
+          dict(wall=cream, plinth="#8a5a50", beside=0.8, alternate=True, inner="#efdfa6", rails=["#8f8a80", "#7a5f52", "#b9b5aa", "#a59a88"], cap="#5f4a42", slab="#cbb9a0", glazed=6, porch="#ecd98a", canopy="#4a2f30", post="#3f3235", door="#7a5a48"),
+          "9.9 x 32.6 m, five storeys, 15.5 m to the edge of the flat roof.",
+          "a cream block inside the estate, with yellow and pale lime fields beside the windows and yellow porches up a flight of steps; the other side has balconies in bays with yellow walls inside and one column of small balconies on a post. Two sand-coloured stripes and the address mark the end. Seen: the entrance side from its corner, the balcony side from across the car park, the end to the street in part; the far end is drawn like it.",
+          nine, ((5, 8, 15.6), (5, 24, 15.6)))
+
+    # --- 7, 11, 13, 21, 23: four storeys
+    mixed = ["#b9b4a8", "#8f8a80", "#d9d6cc", "#7a5a4a", "#5f8a66", "#c9c4b8"]
+
+    def seven(o):
+        for side, line in (("left", 0), ("right", 32.8)):
+            o.box(side, line, *place(side, 5.6, 9.2, 0, 10), 0, 0.03, 1.0, 12.6, sand)
+            o.text(side, line, 5.0, 4.6, 0.8, "NORWIDA 7", "#7a6a60", out=0.07)
+            vents(o, side, line, 0, 10, 12.7)
+    block(217424511, "7", "Kremowy blok przy przystanku", [22.9760473, 53.8375710], [(0, 32.8, 0, 10, four)],
+          [("front", 0, 0, 32.8, "W G W W G W", 0), ("back", 10, 0, 32.8, "W W W S:0 W W W W W S:0 W W", 0)],
+          dict(wall="#efede4", plinth="#7a4a42", colors=[sand], rails=["#4f7f62", "#c9c6bc", "#8f5a44", "#b9b4a8", "#a08a6a"], cap="#5f5048", slab="#d0c4b0", glazed=6, canopy="#3f3235", post="#3f3235", door="#7a5a48", porch=sand),
+          "32.8 x 10 m, four storeys, 12.7 m to the edge of the flat roof.",
+          "a cream block along the street behind a bus stop and rowans, two bays of balconies with green, brown and grey parapets; the far side has sand-coloured stairwells over dark porches. Seen: the right half of the street side, the entrance side in full (2019); the ends are estimates after number 11.", seven, ((7, 5, 12.9), (24, 5, 12.9)))
+
+    def low(way, nr, name, anchor, t1, d0, d1, entrance, loggias, look, end, seen, measured):
+        def more(o):
+            for side, line in (("front", d0), ("back", d1)):
+                end(o, side, line, t1)
+                vents(o, side, line, 0, t1, 12.8)
+        block(way, nr, name, anchor, [(0, t1, d0, d1, four)], [("left", 0, d0, d1, entrance, 0), ("right", t1, d0, d1, loggias, 0)], look, measured, seen, more, ((t1 / 2, d0 + 8, 12.9), (t1 / 2, d1 - 8, 12.9)))
+    base = dict(wall=cream, plinth="#5f4440", colors=[sand], rails=mixed, cap="#5f5048", slab="#cdbfa8", glazed=7, canopy="#3f3034", post="#3f3034", door="#6a4436", porch=sand)
+
+    def stripe(nr, u, v, y=5.2, corner=True):
+        def act(o, side, line, t1):
+            o.box(side, line, *place(side, t1 * u, t1 * v, 0, t1), 0, 0.03, 1.0, 12.7, sand)
+            if corner:
+                o.box(side, line, *place(side, 0, 0.9, 0, t1), 0, 0.03, 1.0, 12.7, sand)
+            o.text(side, line, t1 / 2, y, 0.8, f"NORWIDA {nr}", "#8a8078", out=0.07)
+        return act
+    low(217424456, "11", "Kremowy blok z piaskowymi klatkami", [22.9764620, 53.8374344], 10.0, 0, 32.7, "W W w S:0 W W W W S:0 W W", "W G W G W", base, stripe("11", 0.5, 0.94, corner=False),
+        "a cream block with its end to the street, half of that end sand-coloured under the address; sand-coloured stairwells over dark porches on one side, on the other two bays of balconies with parapets of every colour. Seen: the end to the street, the balcony side from the car park, the entrance side behind trees; the far end is drawn like the near one.", "10 x 32.7 m, four storeys, 12.8 m to the edge of the flat roof.")
+    low(217424494, "13", "Kremowy blok z piaskowym narożem", [22.9767446, 53.8373412], 10.3, 0.8, 33.0, "T:0 W w S:0 W W W W S:0 w W", "W G W G W", base, stripe("13", 0.55, 0.78),
+        "a cream block inside the estate with sand-coloured stairwells and corner, two bays of balconies on the other side. Seen: the entrance side and one end slantwise (2019), the balcony side between trees; the other end is drawn like the first.", "10.3 x 32.2 m, four storeys, 12.8 m to the edge of the flat roof.")
+    rust = "#9a6350"
+
+    def bands21(o, side, line, t1):
+        for a, b in ((12.1, 12.8), (10.2, 11.3), (8.2, 9.3)):
+            o.box(side, line, 0, t1, 0, 0.03, a, b, rust)
+        o.text(side, line, t1 / 2, 6.1, 0.85, "NORWIDA 21", rust, out=0.07, bold=2)
+    low(217424504, "21", "Biały blok w brązowe pasy", [22.9778093, 53.8369805], 10.6, 0.9, 34.0, "W W S:0 W W W W S:0 W w W", "G W W G W", dict(base, wall="#edeae0", plinth="#9a5f4a", colors=[rust], fin=rust, inner="#efe0ae", rails=["#a9a59a", "#b9b5ab", "#8f8a80", "#d9d6cc"], rim=rust, porch=rust), bands21,
+        "a white block whose ends are crossed by brown bands near the top, with the address in brown below; the balconies stand in bays between brown side walls and are cream inside. Seen: the balcony side and both ends; the entrance side only from afar, its brown stairwells follow number 15.", "10.6 x 33.1 m, four storeys, 12.8 m to the edge of the flat roof.")
+    low(217424547, "23", "Kremowy blok przy ulicy Mickiewicza", [22.9780499, 53.8368985], 9.3, 1.5, 34.3, "W W w S:0 W W W W W S:0 w W:0", "W G W G w", base, stripe("23", 0.2, 0.36),
+        "a cream block beside ul. Mickiewicza with sand-coloured stairwells, corner and an upright stripe on the end, two bays of balconies full of flower boxes towards the birches. Seen: the entrance side and the end to ul. Norwida in full, the balcony side in part; the far end is drawn like the near one.", "9.3 x 32.8 m, four storeys, 12.8 m to the edge of the flat roof.")
+
+    # --- 15, 17, 19: long five-storey blocks
+    high = levels(15.6, 5, 2.82, 1.05)
+
+    def fifteen(o):
+        for side, line, a, b in (("left", 0, 0, 9.9), ("right", 63.1, 0, 9.9)):
+            for p, q in ((15.0, 15.6), (13.4, 14.4), (11.4, 12.5)):
+                o.box(side, line, a, b, 0, 0.03, p, q, rust)
+            o.text(side, line, (a + b) / 2, 8.2, 0.85, "NORWIDA 15", rust, out=0.07, bold=2)
+            vents(o, side, line, a, b, 15.0)
+        for p, q in ((15.0, 15.6), (14.0, 14.9), (11.2, 12.1)):                       # the bands turn the corner as far as the first window
+            o.box("back", 9.9, 0, 0.9, 0, 0.03, p, q, rust)
+        for side, line, a, b in (("front", 0, 0, 30.3), ("front", 2.1, 30.3, 46.7), ("front", 0, 46.7, 63.1), ("back", 9.9, 0, 30.3), ("back", 12.0, 30.3, 46.7), ("back", 9.9, 46.7, 63.1)):
+            o.box(side, line, a, b, 0, 0.02, 15.15, 15.6, rust)
+    block(245272694, "15", "Długi biały blok w brązowe pasy", [22.9772277, 53.8371785], [(0, 30.4, 0, 9.9, high), (30.3, 46.8, 2.1, 12.0, high), (46.7, 63.1, 0, 9.9, high)],
+          [("front", 0, 0, 30.3, "G g q W w g .", 0), ("front", 2.1, 30.4, 46.6, "W G W", 1), ("front", 0, 46.7, 63.1, "W G W", 2), ("back", 9.9, 46.8, 63.1, "T W S:0 W W", 2), ("back", 12.0, 30.4, 46.7, "W W w S:0 W W", 1), ("back", 9.9, 0, 30.2, "W W W S:0 W W W W S:0 W T", 0)],
+          dict(wall="#eeece4", plinth="#7a4a40", colors=[rust], fin=rust, inner="#efe3c0", rails=["#dcd9cf", "#8f6f60", "#cfcbc0", "#6a4a40", "#e6e4dc"], cap="#6a5a50", slab="#cdbfa8", glazed=6, rim=rust, porch=rust, canopy="#4a2f30", post="#3a2f32", door="#4f3028"),
+          "63.1 m long in three lengths shifted by 2 m, 9.9 m deep, five storeys, 15.6 m to the edge of the flat roof.",
+          "the longest block of the street: white with a brown rim, brown stairwells over brown porches on the side to the car park, on the sunny side nine columns of balconies between brown side walls and one of small balconies on a post. Brown bands and the address cross the ends. Seen: both long sides and the right end in full; the left end is drawn like it.", fifteen, ((8, 5, 15.7), (24, 5, 15.7), (38, 7, 15.7), (55, 5, 15.7)))
+
+    def seventeen(o):
+        for side, line, a, b in (("front", 1.8, 0, 11.5), ("back", 50.5, 1.9, 12.0)):
+            o.box(side, line, *place(side, (b - a) * 0.38, (b - a) * 0.62, a, b), 0, 0.02, 1.0, 15.5, sand) if side == "back" else None
+            if side == "back":
+                o.text(side, line, (a + b) / 2, 6.3, 0.95, "NORWIDA 17", "#7a6a60", out=0.07, bold=2)
+                vents(o, side, line, a, b, 15.6)
+        o.box("left", 0, 1.8, 2.7, 0, 0.03, 1.0, 15.6, sand)
+    block(245272702, "17", "Kremowy blok z trzema pionami balkonów od ulicy", [22.9771612, 53.8372009], [(0, 11.5, 1.8, 19.2, high), (1.9, 12.0, 19.1, 50.5, high)],
+          [("front", 1.8, 0, 11.5, "g q W g", 0), ("right", 11.5, 1.9, 19.1, "G W G", 0), ("right", 12.0, 19.2, 50.5, "G G q W W g", 1), ("left", 0, 2.6, 19.0, "W W W S:0 W W T", 0), ("left", 1.9, 19.2, 50.5, "W W S:0 W W W W S:0 W W", 1)],
+          dict(base, plinth="#7a4a40", fin="#b99a82", rails=["#b9b5ab", "#8f7a68", "#d9d6cc", "#5f8a6c", "#a59a88", "#c9c4b8"], bay=1.1),
+          "11.5 x 17.3 m and 10.1 x 31.4 m, one behind the other, five storeys, 15.6 m to the edge of the flat roof.",
+          "a cream block with its end to the street; that end is not blank but carries two bays of balconies and, between them, a column of small balconies on a post. Sand-coloured stairwells and corners, a sand stripe with the address on the far end. Seen: the end to the street, the near half of the entrance side and the far half of the balcony side in full; the rest slantwise.", seventeen, ((6, 8, 15.7), (7, 27, 15.7), (7, 42, 15.7)))
+
+    def nineteen(o):
+        for side, line, a, b, turn in (("left", 0, 0, 10, False), ("right", 50, 2.4, 12.3, True)):
+            for k, deep in enumerate((8.2, 5.6, 3.0)):                                 # three stripes cut off aslant, each shorter than the last
+                u0 = 1.1 + 2.9 * k
+                u1 = u0 + 1.5
+                lows = (15.4 - deep, 15.4 - deep + 1.1)
+                if turn:
+                    u0, u1, lows = (b - a) - u1, (b - a) - u0, lows[::-1]
+                p, q = place(side, u0, u1, a, b)
+                if side == "left":
+                    lows = lows[::-1]
+                sheet(o, side, line, p, q, (lows[0], 15.4), (lows[1], 15.4), sand)
+            o.text(side, line, (a + b) / 2, 4.9, 0.95, "NORWIDA 19", "#7a6a60", out=0.07, bold=2)
+            vents(o, side, line, a, b, 15.6)
+        o.box("left", 0, 0, 0.7, 0, 0.03, 1.0, 15.6, sand)
+        o.box("right", 50, 2.4, 3.1, 0, 0.03, 1.0, 15.6, sand)
+    block(245274495, "19", "Kremowy blok ze skośnie ściętymi pasami", [22.9776652, 53.8370295], [(0, 20.3, 0, 10, high), (20.2, 50, 2.4, 12.3, high)],
+          [("front", 0, 0, 20.2, "G W w g", 0), ("front", 2.4, 20.3, 50, "W G W q w G", 1), ("back", 12.3, 20.2, 50, "w W W S:0 W W W W S:0 W W", 1), ("back", 10, 0, 20.1, "W W W S:0 W W W", 0)],
+          dict(base, plinth="#7a4a40", fin="#b99a82", rails=["#8f8378", "#a59a88", "#6a5248", "#b9b0a2", "#8f7a68"]),
+          "two lengths, 20.2 and 29.8 m, shifted by 2.4 m, 10 m deep, five storeys, 15.6 m to the edge of the flat roof.",
+          "a cream block along the street behind maples; both ends are painted with three sand-coloured stripes that hang from the roof and are cut off aslant, each shorter than the last, over the address. Sand-coloured stairwells on the car park side, balconies in bays to the street. Seen: both ends and the entrance side in full; the street side only between the trees, so the order of its bays is an estimate.", nineteen, ((10, 5, 15.7), (28, 7, 15.7), (42, 7, 15.7)))
+    return E
+
+
 # A front gable that stands flush with the wall interrupts the eave: way id -> (roof, from, to[, how far up the slope]) along the front.
 FLUSH_GABLES = {
     245895265: [(0, 3.3, 7.7)], 440236489: [(1, 0.7, 10.3)], 247012532: [(0, 3.5, 9.25)], 440237286: [(0, 1.95, 6.6)], 244877273: [(0, 3.2, 6.8)],
@@ -17247,4 +18822,4 @@ def _clear_eaves(E):
 
 
 def entries(h):
-    return _clear_eaves(_tartaczna(h) + _chreptowicza(h) + _rajgrodzka(h) + _szkoly(h) + _kilinskiego(h) + _sienkiewicza(h) + _zabia(h) + _polna(h) + _wierzbna(h) + _mlynska(h) + _koscielna(h) + _skorupki(h) + _hoza(h) + _kopernika(h) + _mickiewicza(h) + _nowomiejska(h) + _zlota(h) + _mlodosci(h) + _wilcza(h))
+    return _clear_eaves(_tartaczna(h) + _chreptowicza(h) + _rajgrodzka(h) + _szkoly(h) + _kilinskiego(h) + _sienkiewicza(h) + _zabia(h) + _polna(h) + _wierzbna(h) + _mlynska(h) + _koscielna(h) + _skorupki(h) + _hoza(h) + _kopernika(h) + _mickiewicza(h) + _nowomiejska(h) + _zlota(h) + _mlodosci(h) + _wilcza(h) + _srodmiescie(h) + _osiedlowa(h) + _chwalczewskiego(h) + _wilcza_more(h) + _licealna(h) + _norwida(h))

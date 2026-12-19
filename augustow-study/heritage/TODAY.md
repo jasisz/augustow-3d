@@ -412,3 +412,39 @@ Street View of August and September 2024 for 2 and for everything beyond ul. Kwa
 - 36, 36A and 45 were being finished in September 2024 and are drawn as finished. The carport of 82 is a separate object and is left out.
 - Not modelled: 28, 32A, 32B and 73A stand behind other houses or trees and were not properly seen.
 - Houses that look pre-1940, by a low timber body and an old roof form: 25 and 27. Less certain, because of later cladding: 21. No source confirms any of them.
+
+## Eaves behind flush gables (repair)
+
+A main roof used to run its eave strip across doors and windows of gables and dormers that stand flush with the front wall. `_clear_eaves` in `tools/today.py` now splits such a roof round the gable; the table `FLUSH_GABLES` names the houses: Sienkiewicza 27, Żabia 20, Wierzbna 1, Młyńska 1, Kościelna 20, Kopernika 30 and 50, Nowomiejska 107, Złota 14A, Młodości 24 and 45, Wilcza 22C, 22D, 22E and 47. Wierzbna 9, Kopernika 5 and Nowomiejska 83 were put right by hand. Wilcza 22C to 22E follow the picture of July 2012 closer now: French windows under the dormers, balcony slabs on posts.
+
+## Os. Śródmieście (batch 15)
+
+Street View of 2023, September 2024 and May 2026, and visitors' panoramas of 2019 and 2020 between the blocks. Heights from the national surface model. Every wall is written as a row of cells (window, loggia, balcony, stairwell), see `_blocks` in `tools/today.py`.
+
+- Three designs: long blocks (1, 2, 3, 16, 17, 18, 19, 26, 27, 28), point blocks of two halves with floors half a storey apart (4, 5, 7, 10 to 15, 20 to 25) and smaller point blocks (6, 8, 9). 19a, 17A and 18A are drawn singly.
+- Loggias are recessed into the wall, checked from both ends of the blocks; the balconies of 19a, 6, 8 and 9 project and are straight.
+- Wall paintings on the ends of 1, 2 and 3 are simplified figures read off pictures of May 2026. Names and marks of sponsors and makers are left out, so are shop signs; painted addresses are kept.
+- Seen in full: both long sides of 17, the loggia side of 3, the entrance side of 26, the west side of 12 and 20, the east side of 10, 22 and 23. The others were seen slantwise or between trees.
+- Estimates: the entrance side of 2 and, in part, of 27 and 28; the loggia side of 16; most of 6 and 7; the balcony side of 17A; the entrance side, the wing and the ends of 18A. Which loggias are glazed is a regular mix everywhere.
+
+## Ul. Osiedlowa (batch 15)
+
+Street View of September 2024 and October 2023.
+
+- 1, 1a and 2 are one design, the same as the five-storey blocks of ul. Mickiewicza. 2a has balconies broken on plan, drawn with oblique blocks (the cut of about one metre at both corners is read by eye).
+- Estimates: the yard side of 2a, the entrance side of 3 and 3a, the balcony side of 4 (places from the surface model, look taken from 5), the ends of 6, the south-east end of 7.
+
+## Ul. Chwalczewskiego (batch 15)
+
+Street View of May 2013, the only drive through the lane, and of August 2024 from ul. Kwaśna for 1 and 2. Newer colours of 3 to 11 are therefore unknown.
+
+- Side walls seen: left of 1 and 9, right of 2, 3, 6 and 7, partly the left of 4, 5 and 8, the blank lane side and the balcony side of 11.
+- The roofs of the double houses are drawn with equal slopes; the surface model shows the ridge of 1, 3 and 5 up to one and a half metres further back.
+- 10 stands behind its timber shelter, its ground floor is an estimate.
+- Not modelled: 15 (way 244854881), of which only the edge of one wall shows behind 11.
+
+## Houses without an address, ul. Wilcza and ul. Młodości (batch 15)
+
+- Way 1135268094 is Wilcza 71 by the number on its porch, way 1491859828 is Wilcza 40, a shell in bare blocks in September 2024 and drawn so. Way 377719037 is a double house between Młodości 40B and 42B; its outline on the map lies about 3.5 m too far to the north-west and the house is drawn where the surface model shows it.
+- Not modelled: way 1080097053. The yellow corner house taken for it before is Kwaśna 39A (way 250100619); this one stands behind it and no picture shows it.
+- None of the houses of this batch looks pre-1940. The 1944 photograph was not searched for the estate, whose blocks are post-war.

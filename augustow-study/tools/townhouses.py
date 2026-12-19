@@ -4299,7 +4299,7 @@ E += [_sienkiewicza7(), _parsonage(), _wojska13(), _rynek7()]
 # Streets walked house by house in Street View; each file holds its fronts and the date range of every house.
 import importlib.util
 import sys
-for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha"):
+for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla"):
     _spec = importlib.util.spec_from_file_location(_street, f"tools/{_street}.py")
     _module = sys.modules[_street] = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_module)
@@ -4354,6 +4354,11 @@ for _e in E:                                       # walls out of sight: furnish
     _p = _e["params"]
     if _e["recipe"] == "town_house" and "quiet_sides" not in _p and _p.get("eave_m", 0) < 14 and (_q := quiet(_p, _e["target"].rsplit("-", 1)[-1])):
         _p["quiet_sides"] = _q
+
+import smooth  # noqa: E402
+
+_smoothed = smooth.apply(E)
+print(sum(_smoothed.values()), "slices smoothed on", len(_smoothed), "houses")
 
 path = "architecture.json"
 old = json.load(open(path))
