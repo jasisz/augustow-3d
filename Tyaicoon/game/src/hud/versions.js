@@ -4,6 +4,7 @@
 import {tr} from '../locale.js';
 import {folderOf, versionUrl} from './version-url.js';
 import {SEASONS, season, seasonDay, seasonOf} from '../season.js';
+import {installTwin, isTwin, navigate} from './twin.js';
 import './versions.css';
 
 const PICTURE_WIDTH = 1920, WAIT_MS = 12000;
@@ -35,7 +36,7 @@ function leave(url, label, frame) {
       sessionStorage.setItem('version-fade', JSON.stringify({at: Date.now(), label, image: picture(frame)}));
     } catch {}                                        // no room or no store: switch without the dissolve
   }
-  location.assign(url);
+  navigate(url);
 }
 
 const SIGNS = {spring: '🌱', summer: '☀️', autumn: '🍂', winter: '❄️'};
@@ -80,7 +81,7 @@ function installSeasons(hud, {today, sceneUrl, defaultScene, currentUrl, current
   hud.append(group);
 }
 
-export function installVersions(hud, {views, seasons, clock, sceneUrl, defaultScene, currentUrl, currentCamera, frame}) {
+export function installVersions(hud, {views, seasons, clock, sceneUrl, defaultScene, currentUrl, currentCamera, frame, twinView, profile}) {
   arrive();
   if (seasons && clock) installSeasons(hud, {today: () => clock.day().date, sceneUrl, defaultScene, currentUrl, currentCamera, frame});
   if (!(views?.length > 1)) return;
@@ -88,6 +89,11 @@ export function installVersions(hud, {views, seasons, clock, sceneUrl, defaultSc
   group.className = 'hud-versions';
   group.setAttribute('role', 'group');
   group.setAttribute('aria-label', tr('Version of the city'));
+  // Two versions: the other one is kept open, or its files near by (twin.js).
+  const far = views.length === 2 ? views.find(view => folderOf(sceneUrl) !== view.scene) : null;
+  const away = view => versionUrl(String(currentUrl()), sceneUrl, defaultScene, view, currentCamera());
+  const switchOver = far && twinView && (isTwin() || window.parent === window) ? installTwin({view: twinView, profile, address: () => away(far),
+    sceneAddress: sceneUrl.replace(/[^/]+(?=\/scene\.json)/, far.scene)}) : () => false;
   for (const view of views) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -98,9 +104,12 @@ export function installVersions(hud, {views, seasons, clock, sceneUrl, defaultSc
       const address = versionUrl(location.href, sceneUrl, defaultScene, view).searchParams.get('scene') ?? defaultScene;
       button.addEventListener('pointerenter', () => { fetch(address).catch(() => {}); }, {once: true});
       button.addEventListener('click', () => {
-        const url = versionUrl(String(currentUrl()), sceneUrl, defaultScene, view, currentCamera());
-        for (const other of group.children) other.setAttribute('aria-pressed', String(other === button));
-        leave(url, view.label, frame);  // a jump to the other scene's home opens plainly
+        const open = () => {
+          const url = away(view);
+          for (const other of group.children) other.setAttribute('aria-pressed', String(other === button));
+          leave(url, view.label, frame);
+        };
+        if (!switchOver(button, open)) open();  // a jump to the other scene's home opens plainly
       });
     }
     group.append(button);

@@ -24,8 +24,8 @@ export function shownDay({search, now = Date.now()}) {
   const today = new Date(now);
   return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 }
-const day = typeof document === 'undefined' ? null : shownDay({search: location.search});  // workers draw no season
-export const season = day ? seasonOf(day) : 'summer';
+export const openedDay = typeof document === 'undefined' ? null : shownDay({search: location.search});  // workers draw no season
+export const season = openedDay ? seasonOf(openedDay) : 'summer';
 export const winter = season === 'winter';
 
 // Leaf colours (sRGB) that a tree of each form may take.

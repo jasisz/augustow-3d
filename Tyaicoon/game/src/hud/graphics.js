@@ -1,3 +1,4 @@
+import {navigate} from './twin.js';
 import {canApplyGraphics, graphicsUrl, presets, suggestedPreset} from '../graphics.js';
 import {tr} from '../locale.js';
 import './graphics.css';
@@ -64,7 +65,6 @@ export function installGraphics(hud, settings, motion, currentUrl) {
     event.preventDefault();
     if (apply.disabled) return;
     const url = graphicsUrl(currentUrl(), form.elements.quality.value);
-    if (url.href === location.href) location.reload();
-    else location.replace(url);
+    navigate(url);
   });
 }

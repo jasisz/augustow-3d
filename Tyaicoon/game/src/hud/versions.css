@@ -33,3 +33,6 @@
 .map:has(#version-fade) .status { visibility: hidden; }
 @keyframes version-wait { from { opacity: 1; } to { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { #version-fade { transition-duration: .3s; } #version-fade span { animation: none; } }
+#twin { position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; transition: opacity .35s ease-in-out; }
+#twin.shown { opacity: 1; pointer-events: auto; }
+.game-view .hud .hud-versions button.waiting { background: #f4efe2; color: #15212b; text-shadow: none !important; animation: version-wait .7s ease-in-out infinite alternate; }

@@ -14,7 +14,16 @@ from zipfile import BadZipFile
 from . import build_cache, experience, research, scene_tiles, stages
 from .area_pipeline import AREA, scene_of
 from .bundle_io import store
-from .context import DEFAULT_CACHE, ROOT, BuildContext, area, digest, write_json
+from .context import (
+    DEFAULT_CACHE,
+    ROOT,
+    BuildContext,
+    area,
+    digest,
+    recording_profile_reads,
+    unread_profile_keys,
+    write_json,
+)
 from .geography_osm import OSM_SOURCE
 from .package import package
 from .validation import validate_scene, verify, verify_manifest
@@ -53,6 +62,22 @@ def export(path, out, city=None):
 
 
 def build(args):
+    with recording_profile_reads() as reads:
+        config, rows = _build(args)
+    # Only a --tiles build runs every builder (the tile export reads keys such as tile_size_m and stories_file),
+    # so a shorter build would report keys that are in use. Other commands (export, refine, facts, package)
+    # read their own keys; the message says what the build did not read rather than what has no effect.
+    if not args.tiles:
+        return
+    # Stages restored from the cache did not run, so add the keys each stage recorded when it last did.
+    for row in rows:
+        reads.update(row.get("dependencies", {}).get("config", {}))
+    for key, close in unread_profile_keys(config, reads):
+        hint = f" Did you mean {close!r}?" if close else ""
+        print(f"Warning: build --tiles did not read the profile key {key!r}.{hint}", file=sys.stderr)
+
+
+def _build(args):
     config = load_area(args.config)
     directory = args.output / config["id"]
     directory.mkdir(exist_ok=True, parents=True)
@@ -60,12 +85,12 @@ def build(args):
     lock = os.open(directory, os.O_RDONLY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        _build(args, config, directory)
+        return _build_locked(args, config, directory)
     finally:
         os.close(lock)
 
 
-def _build(args, config, directory):
+def _build_locked(args, config, directory):
     if args.tiles:
         scene_tiles.city_frame(args.config)
     context = BuildContext(config, args.cache, offline=True)
@@ -151,7 +176,8 @@ def _build(args, config, directory):
         inputs["transit"] = schedule["source"]["sha256"]
         if config.get("live_transit_fleet"):
             inputs["transit_fleet"] = digest(context.reference(config["live_transit_fleet"]))
-    for label, name in config.items():
+    # Bookkeeping, not a read: hash every *_file the profile names without marking the whole profile read.
+    for label, name in dict.items(config):
         if label.endswith("_file") and isinstance(name, str):
             inputs[label] = digest(context.reference(name))
     scene_hash, shared = build_cache.write_scene(path, scene)
@@ -196,6 +222,7 @@ def _build(args, config, directory):
         print(f"Verified {bundle / 'scene.json'}")
     if args.preview:
         preview(path)
+    return config, rows
 
 
 def preview(path):
@@ -245,6 +272,9 @@ def main():
                          help="Recompute all stages, models, tiles and facts without the build cache.")
     builder.add_argument("--offline", action="store_true", help="Local inputs only (the default).")
     commands.add_parser("stages", help="List stages, versions and their dependencies.")
+    from . import fabric_review
+
+    fabric_review.add_command(commands)
     for command, help_text in [
         ("export-tiles", "Tile a version 1 scene and verify the feature round trip."),
         ("water", "Report open and buried water features in a built district or tiled scene."),
@@ -280,6 +310,8 @@ def main():
             return
         if args.command == "qa":
             parser.exit(quality.command(args))
+        if args.command == "fabric-review":
+            parser.exit(fabric_review.command(args))
         if args.command in {"intro", "credits"}:
             presentation.create(args)
         elif args.command == "track":

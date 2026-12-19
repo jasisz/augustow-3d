@@ -24,6 +24,8 @@ import {sharedUploads, needsTextureUpload, requestFrame, setUploadRenderer, SLIC
 import {compileTile, tileGeometryUploader, tileTextures} from './gpu-streaming.js';
 import {buildQuadtree, nodeKey, pixelScale, selectNodes} from './hlod.js';
 import {startScan} from './building-scan.js';
+import {applyThinVisibility, thinMeshesOf} from './thin-visibility.js';
+import {applyLandmarkDetail} from './landmark-tiers.js';
 import {FADE_SECONDS, installFade, setFading} from './hlod-fade.js';
 
 export const METRES_LAT = 111132;
@@ -283,6 +285,7 @@ async function defaultFetchJson(url, signal) {
 // A long street belongs to one tile and can run far beyond its square. Within this distance of the eye, a tile is
 // wanted for what it reaches as well; from farther away the missing end of a street is too small to load a tile for.
 const REACH_M = 250;
+const FAILED_TRIES = 6;         // a weak connection drops the same tile more than once
 
 function parentContentBox(leaves, frame) {
   const box = new THREE.Box3();
@@ -365,7 +368,7 @@ export function createTileManager(options) {
   const keepPostedMerges = options.keepPostedMerges ?? true;
   const prefetchHeldParents = options.prefetchHeldParents ?? false;
   // retryFailedMs: a tile whose fetch or build failed (a worker killed for memory, a dropped connection) is tried
-  // once more after this long; a second failure leaves it to the base layer for the rest of the load.
+  // again after this long, then after twice as long each time, at most FAILED_TRIES times.
   const retryFailedMs = options.retryFailedMs ?? 3000;
   // onEvent({type, key, ...}): tile starts, builds, unloads and ceiling holds, for the flight recorder.
   const onEvent = options.onEvent ?? null;
@@ -855,14 +858,14 @@ export function createTileManager(options) {
         record.state = 'failed';
         stats.failed++;
         console.error(error);
-        if (!record.retried) {
-          record.retried = true;
+        record.retries = (record.retries ?? 0) + 1;
+        if (record.retries <= FAILED_TRIES) {
           setTimeout(() => {
             if (record.state !== 'failed') return;
             record.state = 'idle';
             stats.retried++;
             pump();
-          }, retryFailedMs).unref?.();
+          }, retryFailedMs * 2 ** (record.retries - 1)).unref?.();
         }
       }
     } finally {
@@ -1523,6 +1526,13 @@ export function createTileModel(manager, manifest) {
   // Picking, selection outlines and feature lists use drawn leaves only (HLOD parents carry feature stubs).
   const leaves = () => manager.pickable().map(record => record.result);
   let night = false, blind = false, vegetationVisible = true, baseElevation = null, blendElevation = null;
+  // The thin street meshes of a tile (kerb, marking, wire; its decks' too), found once per tile result.
+  const thinMeshes = new WeakMap();
+  const thinMeshesFor = result => {
+    if (!thinMeshes.has(result)) thinMeshes.set(result, thinMeshesOf(result.streetSpace));
+    return thinMeshes.get(result);
+  };
+  let thinActive = false, landmarkDetailActive = false;
   // Loaded squares by tile-grid cell (numeric column/row key -> records in loaded() order), rebuilt when
   // loaded() changes. Every vehicle asks for its ground height several times a frame: string keys and pairs made
   // here were a large share of the main thread's allocation (REPORT.md section 18).
@@ -1644,6 +1654,46 @@ export function createTileModel(manager, manifest) {
       get visible() { return vegetationVisible; },
       set visible(value) { vegetationVisible = value; for (const result of results()) if (result.vegetation) result.vegetation.visible = value; },
       get children() { return results().flatMap(result => result.vegetation?.children ?? []); },
+    },
+    // Device profile thinStreetMinPixels (thin-visibility.js): a drawn leaf's kerb, marking and wire meshes are hidden
+    // while their width projects to fewer than `minPixels` at the nearest point of the leaf's bounds. 0 restores them.
+    // `viewportHeight` is the drawing buffer's height. Returns how many meshes changed.
+    updateThinStreet(camera, minPixels, viewportHeight = camera.userData.viewportHeight) {
+      const records = manager.loaded().filter(record => !record.entry.parent && record.result);
+      if (!(minPixels > 0)) {
+        if (thinActive) for (const record of records) for (const mesh of thinMeshesFor(record.result)) mesh.visible = true;
+        thinActive = false;
+        return 0;
+      }
+      thinActive = true;
+      let changed = 0;
+      for (const record of records) {
+        changed += applyThinVisibility(thinMeshesFor(record.result), {
+          distance: record.box.distanceToPoint(camera.position), viewportHeight, fovDegrees: camera.fov, minPixels,
+        });
+      }
+      return changed;
+    },
+    // Device profile landmarkDetailMinPixels (landmark-tiers.js): a drawn leaf's tiered landmark batches draw only the tiers whose
+    // elements can still project to `minPixels`, by the distance to the nearest point of the leaf's bounds. 0 restores the whole
+    // index. `viewportHeight` is the drawing buffer's height. Returns how many batches changed.
+    updateLandmarkDetail(camera, minPixels, viewportHeight = camera.userData.viewportHeight) {
+      const records = manager.loaded().filter(record => !record.entry.parent && record.result?.tieredLandmarks?.length);
+      if (!(minPixels > 0)) {
+        if (landmarkDetailActive) for (const record of manager.loaded()) {
+          if (!record.entry.parent && record.result?.tieredLandmarks) applyLandmarkDetail(record.result.tieredLandmarks, {minPixels: 0});
+        }
+        landmarkDetailActive = false;
+        return 0;
+      }
+      landmarkDetailActive = true;
+      let changed = 0;
+      for (const record of records) {
+        changed += applyLandmarkDetail(record.result.tieredLandmarks, {
+          distance: record.box.distanceToPoint(camera.position), viewportHeight, fovDegrees: camera.fov, minPixels,
+        });
+      }
+      return changed;
     },
     // makeVegetation brings the camera into each vegetation group's frame itself.
     updateVegetation(camera) {

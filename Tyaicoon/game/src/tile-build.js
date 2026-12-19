@@ -1,5 +1,7 @@
 import * as THREE from 'three';
-import {tileFrame, computeTile, statuses, courtMaterial, deckWay, streetBlind} from './geometry.js';
+import {tileFrame, computeTile, indexOutput, statuses, courtMaterial, deckWay, streetBlind} from './geometry.js';
+import {geometryReady} from './geometry-optimize.js';
+import {ROOF_DETAILS} from './fabric-roofs.js';
 import {makeStreetSpace, createStreetMaterials, streetInstanceGeometry} from './street-space.js';
 import {streamedVegetation, vegetationResources} from './vegetation.js';
 import {terrainBankMaterial, landCoverMaterial, landCoverGrain, terrainParcels, parcelRaster} from './land-cover.js';
@@ -95,12 +97,24 @@ export function tileInfo(manifest = {}, {parcels = 'scene'} = {}) {
     if (Number.isFinite(p.level?.elevation)) lowWater = Math.min(lowWater, p.level.elevation);
     for (const point of p.level?.profile ?? []) lowWater = Math.min(lowWater, point[2]);
   }
+  // Optional simplification of leaf roofs (geometry-optimize.js): metres of position error, absent or 0 = off.
+  const roofTolerance = manifest.geometry?.roof_tolerance_m;
+  // Optional cheaper roof surface of leaf tiles (fabric-roofs.js ROOF_DETAILS): `exact`; absent or unknown = full.
+  const roofDetail = ROOF_DETAILS.includes(manifest.geometry?.roof_detail) ? manifest.geometry.roof_detail : null;
+  // Optional merging of collinear points in leaf kerbs, markings and wires (street-space.js thinKeep): metres, absent or 0 = off.
+  const stripTolerance = typeof manifest.geometry?.strip_tolerance_m === 'number' ? manifest.geometry.strip_tolerance_m : 0;
+  // Optional detail tiers of leaf landmarks (landmark-tiers.js): only `true` turns them on.
+  const landmarkTiers = manifest.geometry?.landmark_tiers === true;
   return {
     origin, center, ground, lowWater: Number.isFinite(lowWater) ? lowWater : null,
     tile_size_m: manifest.tile_size_m ?? 500,
     bbox: manifest.bbox ?? null,
     datum_m: manifest.terrain?.datum_m ?? null,
     land_cover: manifest.totals ? (manifest.totals.land_cover ?? 0) > 0 : undefined,
+    ...(roofTolerance > 0 ? {roofTolerance} : {}),
+    ...(roofDetail ? {roofDetail} : {}),
+    ...(stripTolerance > 0 ? {stripTolerance} : {}),
+    ...(landmarkTiers ? {landmarkTiers} : {}),
   };
 }
 
@@ -394,6 +408,7 @@ function* makeTileSteps(computed, tile, shared, {info = tile.v1 ? tileInfo(tile.
     return {feature: resolve(ref), architecture: spec >= 0 ? tile.architecture[spec] : undefined, modeledRoof: roof < 0 ? undefined : Boolean(roof)};
   }) : [];
   const lists = {buildings: [], detailed: [], blind: []};
+  const tieredLandmarks = [];
   const lightingDecks = [], surfaces = [];
   let streetSpace = null, vegetation = null;
   const geometry = pack => {
@@ -449,11 +464,11 @@ function* makeTileSteps(computed, tile, shared, {info = tile.v1 ? tileInfo(tile.
         geometry: made, material: material(item.material), heightMaterial: item.heightMaterial ? material(item.heightMaterial) : null,
         heightColors: item.heightColors && !leanTiles ? new THREE.BufferAttribute(item.heightColors, 3) : null, onUpload: tile.v1 ? null : releaseArray,
         assumed: item.assumed, receiveShadow: item.receiveShadow, role: item.role,
-        entries: Array.from(item.entries, index => entries[index]), ends: item.ends,
+        entries: Array.from(item.entries, index => entries[index]), ends: item.ends, vertexEnds: item.vertexEnds,
       });
       if (item.material === 'fabric:wall') {
         if (nightLook.profiles) noteHousing(mesh.userData.entries.map(entry => entry.feature));
-        addWindowAttributes(made,mesh.userData.entries,item.ends);
+        addWindowAttributes(made,mesh.userData.entries,item.ends,item.vertexEnds);
       }
       group.add(mesh);
       lists.buildings.push(mesh);
@@ -465,6 +480,8 @@ function* makeTileSteps(computed, tile, shared, {info = tile.v1 ? tileInfo(tile.
       const mesh = landmarkBatchMesh({...item, geometry: made, material: material(item.material),
         entries: Array.from(item.entries, index => landmarkEntries[index])});
       group.add(mesh);
+      // Tiered batches draw a prefix of their index far away (tiles.js updateLandmarkDetail).
+      if (item.tierEnds) tieredLandmarks.push(mesh);
       lists[item.list]?.push(mesh);
     } else if (item.type === 'street') {
       const street = unpackStreet(computed.street, resolve);
@@ -532,7 +549,7 @@ function* makeTileSteps(computed, tile, shared, {info = tile.v1 ? tileInfo(tile.
     group, origin: [ox, oz], frame: computed.frame,
     trafficRoads: tile.parent ? [] : (tile.geography??[]).filter(f=>f.properties.kind==='signal' || f.properties.motorDirections?.some(Boolean)),
     selectables: [...buildings, ...detailedGeography, ...surfaces],
-    buildingBatches: buildings, buildingFeatures,
+    buildingBatches: buildings, buildingFeatures, tieredLandmarks,
     counts: computed.counts, bounds,
     elevation: ox || oz ? local(decks.elevation) : decks.elevation,
     localElevation: decks.elevation,
@@ -888,7 +905,8 @@ export function createTileBuilder({manifest = {}, shared = createSharedResources
     const info = tile?.v1 ? tileInfo(tile.manifest) : leanTiles ? {...shared.info, lean: true} : shared.info;
     if (signal?.aborted) return Promise.reject(abortError());
     if (!useWorkers) {
-      return new Promise(resolve => setTimeout(resolve, 0)).then(() => {
+      return new Promise(resolve => setTimeout(resolve, 0)).then(async () => {
+        if (info.roofTolerance > 0) await geometryReady();
         if (signal?.aborted) throw abortError();
         return buildTileSync(tile, shared, info);
       });
@@ -963,6 +981,7 @@ export function createTileBuilder({manifest = {}, shared = createSharedResources
     }
     if (signal?.aborted) throw abortError();
     if (output.result.landCover && typeof document !== 'undefined') output.result.landCover.raster = parcelRaster(output.parcels, output.result.landCover);
+    indexOutput(output.result, info);
     return makeParent(output.result, output.slim, shared, info, {compute: performance.now() - t0});
   }
   // HLOD parents wanted now, nearest first ([{urls, baked}], as for buildParent): download the inputs of the

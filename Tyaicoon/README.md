@@ -112,12 +112,13 @@ Install the extra survey, point cloud and city-scale tools with `.venv/bin/pytho
 | Recreate local cars, buses, routes and liveries | [Vehicle research](docs/FIELDWORK.md#5-research-the-vehicles) and [traffic configuration](game/README.md#traffic-and-public-transport) |
 | Write sourced stories for a house or stop | [Facts and cards](docs/MUNICIPAL.md#facts-and-cards) |
 | Change the camera, interface or simulation | [Engine guide](game/README.md) and [JavaScript source](game/src/main.js) |
+| Find where the triangles go and what is wasted | [Geometry audit](docs/GEOMETRY-AUDIT.md) |
 | Build a city in layers and test it | [Municipal commands and input contracts](docs/MUNICIPAL.md) |
 | Create a camera opening or credit reel | [Presentation guide](docs/PRESENTATION.md) |
 | Resume a project and review the backlog | [Tracker commands](docs/TRACKING.md) |
 | Host my own interactive build | [Package and deploy](docs/DEPLOY.md) |
 
-Inspect [terrain coverage and gaps](docs/BUILD.md#terrain) before judging a skyline. Run [the shared quality checks](docs/QUALITY.md) with `./city qa harbor-tiles --against harbor --transport --expect-surface harbour`. Add the preview URL to check the camera, roofs and moving vehicles on desktop and phone. For a joined city, [update a reviewed building or mural](docs/REFINE.md) without replacing the original atlas.
+Inspect [terrain coverage and gaps](docs/BUILD.md#terrain) before judging a skyline. Run [the shared quality checks](docs/QUALITY.md) with `./city qa harbor-tiles --against harbor --transport --expect-surface harbour`. Add the preview URL to check the camera, roofs and moving vehicles on desktop and phone. For a joined city, [update a reviewed building or mural, or decide ordinary buildings again with new fabric rules](docs/REFINE.md#decide-ordinary-buildings-again) without replacing the original atlas.
 
 For a Python-only preview, run `./city build harbor --tiles --preview` and `./city verify harbor-tiles --against harbor`. Open `generated/harbor/preview.svg`. Use `./city stages` to inspect the pipeline and `./city --help` for all commands.
 

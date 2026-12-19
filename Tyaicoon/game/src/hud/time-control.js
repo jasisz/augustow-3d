@@ -347,6 +347,7 @@ export function createTimeControl({clock, elements, reducedMotion = false, onUse
     close: () => setOpen(false),
     get isOpen() { return open; },
     live: isLive,
+    follow: live => { chosen = !live; },   // the hour was set from outside (hud/twin.js)
     timeZone: () => day.timeZone,
   };
 }

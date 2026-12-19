@@ -21,7 +21,7 @@ const vertices = (out, key) => out.items.find(m => m.material === key)?.geometry
 const close = (x, y) => Math.abs(x - y) < 1e-4;
 
 test('a diagonal shore and island cut the exact dry area across tiles and overlapping parent halos', () => {
-  const info = tileInfo(manifest);
+  const info = {...tileInfo(manifest), indexed: false};
   info.ground.raster = [2, 2];  // A single texel spans the island and both its banks.
   const leaves = [leaf(0), leaf(1)];
   assert.deepEqual(terrainParcels(leaves[0]), []);
@@ -51,7 +51,7 @@ test('a diagonal shore and island cut the exact dry area across tiles and overla
 
 test('a bank on a shared edge belongs to the dry tile and the submerged tile has no ground', () => {
   const water = polygon([[-1,-1],[16,-1],[16,18],[-1,18],[-1,-1]]);
-  const info = tileInfo(manifest);
+  const info = {...tileInfo(manifest), indexed: false};
   const wet = computeTile(leaf(0, water), info), dry = computeTile(leaf(1, water), info);
   assert.equal(vertices(wet, 'tile:landcover'), undefined);
   assert.equal(vertices(wet, 'geo:bank'), undefined);

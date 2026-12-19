@@ -54,7 +54,7 @@ Najważniejsze zmiany w silniku:
 - pamięć podręczna budowania (`harness/build_cache.py`).
 
 Rzeczy przydatne innym miastom zgłaszamy do oryginału:
-[tryb fotografa](https://github.com/shalenchanka/Tyaicoon/pull/29) i [szybsze budowanie](https://github.com/shalenchanka/Tyaicoon/pull/30).
+[tryb fotografa](https://github.com/shalenchanka/Tyaicoon/pull/29) i szybsze budowanie ([42](https://github.com/shalenchanka/Tyaicoon/pull/42), [43](https://github.com/shalenchanka/Tyaicoon/pull/43)).
 
 ## Jak zbudować lokalnie
 
@@ -74,8 +74,8 @@ nie ma w repozytorium, tak samo jak surowych siatek wysokościowych GUGiK (okoł
 - **Mapa:** © autorzy [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0.
 - **Teren i wysokości:** GUGiK, numeryczne modele terenu i pokrycia terenu (skaning laserowy 2025).
 - **Wygląd budynków:** odczytany z Wikimedia Commons, Google Street View, zdjęć własnych, publikacji prasowych oraz starych pocztówek
-  i fotografii, między innymi z Narodowego Archiwum Cyfrowego i Podlaskiej Biblioteki Cyfrowej. Służyły tylko do obejrzenia.
-  **Żadnego z tych zdjęć nie ma w repozytorium ani na stronie.**
+  i fotografii, między innymi z Narodowego Archiwum Cyfrowego i Podlaskiej Biblioteki Cyfrowej. Służyły do obejrzenia i **nie ma ich
+  w repozytorium**. Strona pokazuje osiem starych pocztówek i zdjęć, do których prawa wygasły, nałożonych na miasto.
 - **Zabytki:** rejestr i gminna ewidencja zabytków oraz Wikipedia, źródła w `augustow-study/heritage/list.json`.
 - **Kod:** GPL-3.0, jak oryginalny silnik (`Tyaicoon/LICENSE`).
 

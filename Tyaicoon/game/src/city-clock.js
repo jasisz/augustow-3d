@@ -1,3 +1,4 @@
+import {navigate} from './hud/twin.js';
 import {tr} from './locale.js';
 import * as THREE from 'three';
 import {season, seasonOf} from './season.js';
@@ -205,7 +206,7 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
       const today = civilParts(Date.now(), formatter).date;
       here.searchParams.delete('date');
       here.searchParams.delete('time');
-      if (seasonOf(today) !== season) { location.assign(here); return; }
+      if (seasonOf(today) !== season) { navigate(here); return; }
       history.replaceState(history.state, '', here);
     }
     instant = Date.now();

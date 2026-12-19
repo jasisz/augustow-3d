@@ -1,6 +1,6 @@
 # Old photographs shown over the model
 
-Only pictures whose copyright has run out. The other spots of `experience.photos` in `area.json` name their picture and show no image.
+Only pictures whose copyright has run out. Every spot of `experience.photos` in `area.json` has one.
 
 | File | Picture | Why it may be shown |
 |---|---|---|
@@ -9,8 +9,10 @@ Only pictures whose copyright has run out. The other spots of `experience.photos
 | `dluga-w-strone-kosciola-1914.jpg` | Postcard, about 1914, photographer not named | Anonymous, published more than 70 years ago |
 | `dluga-sprzed-kosciola.jpg` | Postcard, 1919–1939, photographer not named | Anonymous, published more than 70 years ago |
 | `plywalnia-na-necku.jpg` | Judel Rotsztejn, after 1929; collection of Mieczysław Orłowicz, National Library of Poland (Polona) | The photographer died in 1942; the library marks it as public domain |
+| `mostowa-z-wiezy.jpg`, `mlynska-z-wiezy.jpg` | Prints of 1919–1939, photographer not named; reproduced in the Władysław Paszkowski collection, Podlaska Biblioteka Cyfrowa | Anonymous, more than 70 years old; he collected and copied them, he did not take them |
+| `rynek-znad-dachow.jpg` | Postcard of 1914–1918 with the caption "Augustów", photographer not named; same collection | Anonymous, published more than 70 years ago |
 
-Not shown: three negatives of the Władysław Paszkowski collection (Podlaska Biblioteka Cyfrowa gives them for fair use only) and Bundesarchiv Bild 183-R04337 (licensed by the archive).
+Waiting without a marker on the map (`waiting.json`): the panorama of 1935 by Henryk Poddębski (died 1945, so free to show; a scan is missing) and Bundesarchiv Bild 183-R04337 (licensed by the archive).
 If you know who took one of the postcards, please say so: the credit will be corrected, or the picture taken down.
 
 The pictures themselves are not in this repository, only on the published site. Without them the spots work as before, with a caption and no picture.

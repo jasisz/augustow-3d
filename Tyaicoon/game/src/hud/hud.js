@@ -2,6 +2,8 @@
 // the present view, and names on the map. main.js builds it once the viewer exists and calls `frame()` from the
 // frames it renders anyway; the interface itself never asks for one. No game controls here: money, goals, speed
 // and building belong to the game that comes later.
+import {openedDay} from '../season.js';
+import {showAddress} from './twin.js';
 import './hud.css';
 import {tr} from '../locale.js';
 import {buildPlaces} from './places.js';
@@ -13,14 +15,14 @@ import {installGraphics} from './graphics.js';
 import {installVersions} from './versions.js';
 import {installPhotoSpots} from './photo-spots.js';
 import {createLabelLayer, streetAnchors} from './labels.js';
-import {shareUrl, shareView} from './share.js';
+import {photoOf, shareUrl, shareView} from './share.js';
 import {citySettings} from '../city-settings.js';
 import {anchorFor, footprintsOf} from './landmark-anchor.js';
 
 const SHARE_DEBOUNCE_MS = 450;
 const SHARE_MAX_WAIT_MS = 2000;
 
-export function createHud({data, params, element, controls, camera, canvas, model, streaming, clock, goTo, sceneUrl,
+export function createHud({view = null, profileName, data, params, element, controls, camera, canvas, model, streaming, clock, goTo, sceneUrl,
   graphics, motion, requestRender = () => {}, frame = () => canvas, reducedMotion = false}) {
   let namesOn = false;
   const places = buildPlaces(data);
@@ -51,7 +53,7 @@ export function createHud({data, params, element, controls, camera, canvas, mode
   let time = null;
   if (graphics) installGraphics(element('hud'), graphics, motion, currentUrl);
   installVersions(element('hud'), {views: data.experience?.views, seasons: data.experience?.seasons, clock, sceneUrl, defaultScene: import.meta.env?.VITE_DEFAULT_SCENE || citySettings.scene,
-    currentUrl, currentCamera, frame});
+    currentUrl, currentCamera, frame, profile: profileName, twinView: view && {...view, state, apply}});
   const search = createPlaceSearch({
     addresses, index: indexLoader(data.search, sceneUrl), root: element('place-search'), form: element('place-form'), input: element('place-input'), openButton: element('place-open'),
     panel: element('place-panel'), list: element('place-list'), clear: element('place-clear'), places, onChoose: place => { time?.close(); goTo(place); },
@@ -96,25 +98,49 @@ export function createHud({data, params, element, controls, camera, canvas, mode
     return {lon, lat, distance: pose.distance, azimuth: pose.azimuth, polar: pose.polar};
   }
   // A camera on a tripod (camera-rig.js hold) travels as `photo`; null in the ordinary map view.
-  function currentPhoto() {
-    const held = controls.held?.();
-    if (!held) return null;
-    const {position: {x, y, z}, ...look} = held, [lon, lat] = model.unproject(x, z);
-    return {lon, lat, height: Math.max(0, y - model.elevation(x, z)), ...look};
-  }
+  const currentPhoto = () => photoOf(controls.held?.(), model);
   const photoFrame = installPhotoSpots(element('hud'), {photos: data.experience?.photos, controls, model, canvas, standing: currentPhoto, reducedMotion});
+  const ownScene = params.get('scene');
   // The hour travels only when it is a chosen hour; a link made while the city is live opens live.
   function currentUrl() {
     const url = shareUrl(location.href, {camera: currentCamera(), photo: currentPhoto(), time: !clock ? undefined : time?.live() ? null : clock.time(), names: namesOn});
+    // The address bar may still name the other version (twin.js): this page is its own scene.
+    if (ownScene) url.searchParams.set('scene', ownScene); else url.searchParams.delete('scene');
+    // A chosen hour without a date opens on the scene's own summer day: name the day, or the season is lost on the way.
+    if (clock && openedDay) {
+      const {date} = clock.day();
+      if (!time?.live()) url.searchParams.set('date', date);
+      else if (url.searchParams.get('date') === date) url.searchParams.delete('date');
+    }
     citySettings.refreshShare?.(url, document.body.dataset.night === '1');
     return url;
+  }
+  // What the other version of the city takes over at a switch (twin.js).
+  function state() {
+    const camera = currentCamera(), photo = currentPhoto(), time_ = time?.live() ? null : clock?.time() ?? null;
+    return {url: currentUrl().href, camera: {...camera, above: controls.pose().target.y - model.elevation(controls.pose().target.x, controls.pose().target.z)},
+      photo, time: time_, names: namesOn, key: JSON.stringify([camera, photo, time_, namesOn])};
+  }
+  function apply({camera, photo, time: hour, names}) {
+    if (photo) view.stand(photo);
+    else {
+      const [x, z] = model.project([camera.lon, camera.lat]);
+      controls.flyTo({target: {x, y: model.elevation(x, z) + camera.above, z}, distance: camera.distance, azimuth: camera.azimuth, polar: camera.polar}, {instant: true});
+    }
+    if (clock) {
+      time?.follow(hour === null);
+      if (hour !== null) { if (clock.time() !== hour || clock.live) clock.seek(hour); }
+      else if (!clock.live) clock.goLive();
+    }
+    if (names !== namesOn) setNames(names);
+    requestRender();
   }
   let urlTimer = 0, urlFirst = 0;
   function writeUrl(url = currentUrl()) {
     clearTimeout(urlTimer);
     urlTimer = 0;
     urlFirst = 0;
-    try { history.replaceState(history.state, '', url); } catch { /* a sandboxed frame may refuse */ }
+    try { showAddress(url); } catch { /* a sandboxed frame may refuse */ }
   }
   function scheduleUrl() {
     const now = performance.now();

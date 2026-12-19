@@ -18,19 +18,22 @@ import {createNightStructures} from './night-structures.js';
 import {createCascades} from './cascades.js';
 import {TREE_CASCADE_LAYERS, TREE_LAYERS, treeOptions} from './vegetation.js';
 import {platformPicker} from './transport-stops.js';
-import {familyNames} from './fabric-materials.js';
+import {facadeName, factRows} from './fabric-materials.js';
+import {entryColors} from './building-fabric.js';
 import * as THREE from 'three';
 import {dressTheSeason} from './season.js';
 import { createCameraRig } from './camera-rig.js';
 import {formatTag, language, tr, trData, trn} from './locale.js';
 import { resolveExperience } from './experience.js';
+import { resolveBenchStops, STOP_TIMEOUT_MS } from './bench-route.js';
 import {createRide, nearbyTransit} from './hud/ride.js';
 import { installEntryHint } from './hud/entry-hint.js';
 import { createSelectionName } from './hud/selection-name.js';
 import { selectableType, describe as describeSelection, nearestOnLine, isClick } from './hud/selectable.js';
 import { footprintsOf, roofCentre, tallestPart } from './hud/landmark-anchor.js';
 import { createHud } from './hud/hud.js';
-import { decodeCamera, decodePhoto } from './hud/share.js';
+import { isTwin } from './hud/twin.js';
+import { decodeCamera, decodePhoto, photoOf } from './hud/share.js';
 import { createBaseLayer, releaseBaseWorker, warmBaseWorker } from './base-layer.js';
 import { setGroundPatch, setNearGround } from './land-cover.js';
 import { createNearGround } from './near-ground.js';
@@ -56,7 +59,7 @@ import { startWalk } from './walk-autopilot.js';
 import { installWarmup, registerWarmup, warmObjects } from './warmup.js';
 import { installShaderCompile } from './shader-compile.js';
 import { ensurePickBVH as queuePickBVH, releasePickBVH } from './pick-bvh.js';
-import { GUARD_KEY, PROFILES, crashGuard, onPageDiscard, drawingHeight, hazeFor, loadRadiusFor, readSignals, trafficMode } from './device-profile.js';
+import { GUARD_KEY, PROFILES, crashGuard, onPageDiscard, drawingHeight, hazeFor, loadRadiusFor, parentLevelFor, readSignals, trafficMode } from './device-profile.js';
 import { graphicsSettings, motionMeter, readGraphics, withoutMassing } from './graphics.js';
 import { BUILD, buildLabel } from './build-id.js';
 import { carryOver, decide, fetchLatest, reloadUrl, restoreHop } from './version-check.js';
@@ -68,6 +71,10 @@ import {citySettings} from './city-settings.js';
 dressTheSeason();
 
 const element = id => document.getElementById(id);
+// 'Color by facade evidence': the evidence status colours of the height mode; a rule that was a fallback stands out.
+const evidenceColors = Object.fromEntries(Object.entries(statuses).map(([status, {color}]) => [status, new THREE.Color(color)]));
+const reviewColor = new THREE.Color('#d6336c');
+const facadeEvidenceColor = fabric => fabric?.review ? reviewColor : evidenceColors[fabric?.evidence] ?? evidenceColors.Estimated;
 const params = new URLSearchParams(location.search);
 const sceneUrl = params.get('scene') || import.meta.env.VITE_DEFAULT_SCENE || citySettings.scene;
 const mapStatus = element('scene-status');
@@ -160,7 +167,7 @@ if (new URLSearchParams(location.search).has('v')) {
   clean.searchParams.delete('t');
   history.replaceState(history.state, '', clean);
 }
-const loadGuard = surveyMode ? null : crashGuard();
+const loadGuard = surveyMode || isTwin() ? null : crashGuard();   // the twin shares the tab's store: its start is no crash
 // Short-range presets rely on city massing beyond the detailed tiles.
 // The full High preset keeps distant lit windows and street lights at night.
 const massingOn = !surveyMode && params.get('massing') !== '0';
@@ -168,6 +175,7 @@ const graphics = graphicsSettings({params, survey: surveyMode, signals: readSign
   saved: surveyMode ? null : readGraphics(), massing: massingOn});
 const {profile} = graphics;
 loadGuard?.arm(profile.name);
+if (isTwin()) profile.tileBudgetMb = Math.min(profile.tileBudgetMb, 512);
 window.__deviceProfile = profile;
 // ?bisect=a,b,…: switch features off one at a time to find what grows WebKit's heap over a walk (REPORT.md section 33):
 // noDraw (no draws, no uploads), noScene (tile results never added to the scene), noLabels, noVegetation, noFade,
@@ -186,6 +194,12 @@ if (params.get('traffic') === '0') Object.assign(profile, {traffic: false, trans
 // farther out. Keep the two older modes as explicit comparisons.
 // ?cars=0 (phones) still turns road traffic off altogether.
 if (params.get('cars') === '0' && profile.leanTiles) Object.assign(profile, {traffic: false});
+// Kerbs, markings and wires narrower than this many pixels are hidden per leaf (thin-visibility.js); the profile decides,
+// ?thinStreet=<pixels> overrides it for review (0: off).
+const thinStreetPixels = params.has('thinStreet') ? Math.max(0, Number(params.get('thinStreet')) || 0) : profile.thinStreetMinPixels ?? 0;
+// The small elements of landmarks in tiered leaves (scene setting geometry.landmark_tiers) are not drawn while they project to
+// fewer than this many pixels (landmark-tiers.js); the profile decides, ?landmarkDetail=<pixels> overrides it for review (0: off).
+const landmarkDetailPixels = params.has('landmarkDetail') ? Math.max(0, Number(params.get('landmarkDetail')) || 0) : profile.landmarkDetailMinPixels ?? 0;
 
 // Flight recorder (flight-recorder.js): phones keep their last tile events in sessionStorage; after a kill the
 // next load shows them in ?perf=1. The desktop profile records nothing.
@@ -281,7 +295,7 @@ fetchLatest().then(latest => {
     staleUrl = fresh.toString();
     showDeviceNotice('stale');
   }
-  if (verdict !== 'reload') return;
+  if (verdict !== 'reload' || isTwin()) return;
   console.warn(`Build ${buildLabel()} is older than the served ${buildLabel(latest)}; reloading once.`);
   carryOver({latest, carried: {
     [GUARD_KEY]: loadGuard?.previous ? JSON.stringify(loadGuard.previous) : null,
@@ -580,7 +594,10 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
     row('Education footprint', knownSource(properties.education.footprint));
   }
   if (properties.fabric) {
-    row('Facade model', familyNames[properties.fabric.family]);
+    row('Facade model', facadeName(properties.fabric));
+    const {rule, evidence: ruleEvidence, review} = properties.fabric;
+    if (rule) row('Facade rule', `${rule}${ruleEvidence ? ` (${ruleEvidence})` : ''}${review ? ', needs review' : ''}`);
+    for (const [label, value] of factRows(properties)) row(label, value);
     row('Appearance', 'Openings and unrecorded finishes are illustrative.');
     if (properties.finish) {
       row('Mapped wall color', properties.finish.wall_color);
@@ -1071,7 +1088,14 @@ async function loadViewer(data, baseUrl) {
   }
   // Tiles to load: a radius from the camera distance (never from the fog). Survey views without haze keep
   // every tile in the frustum, as before.
-  const loadRadius = () => surveyMode && !fogOn ? null : viewRadius(camera.position.distanceTo(controls.target));
+  // The bench route's stops on a tiled scene (bench-route.js) load by radius in survey mode too: no stop looks at the whole city.
+  let benchRadius = false;
+  const loadRadius = () => {
+    if (surveyMode && !fogOn && !benchRadius) return null;
+    const distance = camera.position.distanceTo(controls.target);
+    streaming.manager.setMaxParentLevel(parentLevelFor(profile, distance));
+    return viewRadius(distance);
+  };
   function resizeCanvas() {
     if (!viewport.clientWidth || !viewport.clientHeight) return;
     camera.aspect = viewport.clientWidth / viewport.clientHeight;
@@ -1345,7 +1369,28 @@ async function loadViewer(data, baseUrl) {
       else renderer.render(yard ?? scene,camera);
     } finally { openingShot?.after(camera); }
   }
+  // The covered version of two (hud/twin.js): no clock, traffic or water, and a picture only when tiles or the camera changed.
+  const ASLEEP_FRAME_MS = 250;
+  let asleep = false, lastAsleep = 0;
+  function drawAsleep(time) {
+    if (time - lastAsleep < ASLEEP_FRAME_MS || !shadersReady) return;
+    lastAsleep = time;
+    controls.update();
+    if (streaming.animating?.() || cascades.pending()) dirty = true;
+    if (!dirty && !streaming.manager.releaseDue()) return;
+    streaming.frame(camera, controls.target, loadRadius());
+    base?.frame(camera, camera.position.distanceTo(controls.target), {target: controls.target});
+    nearGround?.update(camera.position);
+    massing?.frame(camera, controls.target);
+    sky?.update(scene.background, sunVector);
+    model.updateVegetation(camera);
+    cascades.update(camera);
+    drawGame();
+    framesDrawn++;
+    dirty = false;
+  }
   renderer.setAnimationLoop(time => {
+    if (asleep) { drawAsleep(time); return; }
     clock?.tick(time);
     if (water?.tick(time,camera)) render();
     if (fountains?.tick(time, camera)) render();
@@ -1409,6 +1454,8 @@ async function loadViewer(data, baseUrl) {
       introRun?.frame();
       sky?.update(scene.background, sunVector);
       model.updateVegetation(camera);
+      model.updateThinStreet(camera, thinStreetPixels, renderer.domElement.height);
+      model.updateLandmarkDetail(camera, landmarkDetailPixels, renderer.domElement.height);
       cascades.update(camera);
     }
     secrets?.update(controls.target, yard || introRun?.active() || !showBuildings.checked);
@@ -1620,7 +1667,9 @@ async function loadViewer(data, baseUrl) {
   // ?hud=0 leaves the interface out (comparisons and budgets): the city alone, as the HUD finds it.
   if (!surveyMode && params.get('hud') !== '0') {
     hud = createHud({data, params, element, controls, camera, canvas: renderer.domElement, model, streaming, clock, graphics, motion,
-      goTo: goToPlace, sceneUrl, frame: () => { drawGame(); return renderer.domElement; }, requestRender: () => render(), reducedMotion: reducedMotion || perfFlags.shots || perfFlags.bench});
+      goTo: goToPlace, sceneUrl, profileName: profile.name,
+      view: perfFlags.shots || perfFlags.bench ? null : {bbox: data.bbox, sleep: on => { asleep = on; render(); }, settled: () => window.__viewer.camera.settle(),
+        stand: photo => window.__viewer.camera.stand(photo)}, frame: () => { drawGame(); return renderer.domElement; }, requestRender: () => render(), reducedMotion: reducedMotion || perfFlags.shots || perfFlags.bench});
   }
   if (hud && streaming.sceneFrame?.tileSize && citySettings.visitEffect) {
     firstPlayable.then(() => {
@@ -2373,20 +2422,28 @@ async function loadViewer(data, baseUrl) {
 
   const fabricMeshes = model.buildings.filter(mesh => mesh.userData.fabricMaterials);
   // Height colours apply to the fabric batches of every loaded tile, including tiles that arrive later.
+  // 'Color by facade evidence' wins over height evidence; both swap in the vertex colour material.
   function applyHeightColors(buildings = model.buildings) {
-    const checked = element('height-colors').checked;
+    const facade = element('facade-colors')?.checked, checked = facade || element('height-colors').checked;
     for (const mesh of buildings) {
       if (!mesh.userData.fabricMaterials) continue;
       mesh.material = checked ? mesh.userData.heightMaterial : mesh.userData.fabricMaterials;
       const colors = mesh.userData.colorAttributes;
-      if (colors) mesh.geometry.setAttribute('color', checked ? colors.height : colors.fabric);
+      if (facade) mesh.geometry.setAttribute('color', mesh.userData.facadeColors ??= entryColors(mesh, feature => facadeEvidenceColor(feature.properties.fabric)));
+      else if (colors) mesh.geometry.setAttribute('color', checked ? colors.height : colors.fabric);
     }
   }
-  element('height-colors').addEventListener('change', () => {
+  // A host page may leave out the facade evidence control; the mode then stays off.
+  for (const id of ['height-colors', 'facade-colors']) element(id)?.addEventListener('change', () => {
     applyHeightColors();
     render();
   });
-  if (fabricMeshes.length) element('height-colors-label').hidden = false;
+  const showEvidenceLabels = () => {
+    element('height-colors-label').hidden = false;
+    const facadeLabel = element('facade-colors-label');
+    if (facadeLabel) facadeLabel.hidden = false;
+  };
+  if (fabricMeshes.length) showEvidenceLabels();
   const legend = element('legend');
   // Legend counts: manifest metrics for tiled scenes, the loaded features for a wrapped version 1 scene.
   const counts = Object.fromEntries(Object.keys(statuses).map(status => [status, 0]));
@@ -2439,7 +2496,7 @@ async function loadViewer(data, baseUrl) {
       selectMesh(null);
       element('inspection').textContent = tr('The selected object’s tile has unloaded.');
     }
-    if (event.type === 'added' && event.record.result.buildingBatches?.some(mesh => mesh.userData.fabricMaterials)) element('height-colors-label').hidden = false;
+    if (event.type === 'added' && event.record.result.buildingBatches?.some(mesh => mesh.userData.fabricMaterials)) showEvidenceLabels();
     // A removed record has its box reset to the nominal tile box; use the built bounds kept on arrival.
     const box = event.type === 'added' ? event.record.box?.clone() : tileShadowBoxes.get(event.record) ?? event.record.box;
     if (event.type === 'added') tileShadowBoxes.set(event.record, box); else tileShadowBoxes.delete(event.record);
@@ -2697,16 +2754,13 @@ async function loadViewer(data, baseUrl) {
     const [x, z] = model.project([lon, lat]);
     controls.hold({position: {x, y: model.elevation(x, z) + height, z}, ...look});
   };
-  const standingAt = () => {
-    const held = controls.held();
-    if (!held) return null;
-    const {position: {x, y, z}, ...look} = held, [lon, lat] = model.unproject(x, z);
-    return {lon, lat, height: Math.max(0, y - model.elevation(x, z)), ...look};
-  };
+  const standingAt = () => photoOf(controls.held(), model);
   if (sharedPhoto) standAt(sharedPhoto);
   // Camera hooks for scripted input tests and camera-path captures (game/scripts/check-camera.mjs,
   // camera-path.mjs). Coordinates are CSS pixels of the page and scene metres.
   window.__viewer.camera = {
+    stand: photo => standAt(photo),
+    standing: () => photoOf(controls.held(), model),
     mode: surveyMode ? 'survey' : 'game',
     hud,
     experience: {...experience, manifest: data.experience ?? null},
@@ -2861,7 +2915,46 @@ async function loadViewer(data, baseUrl) {
     drawDistance:kind=>kind==='car' ? traffic?.drawDistance?.() ?? profile.vehicleDrawMetres : Math.min(profile.vehicleDrawMetres,scene.fog?.far ?? Infinity)}};
 
   const benchData = streaming.v1Scene ?? {...data, buildings: {features: model.buildingFeatures()}};
-  if (perfFlags.bench) runBench(perf, {renderer, camera, controls, model, data: benchData, roads, setView, cascades});
+  // The bench route's own stops (bench-route.js): a list in the manifest, or the route derived from the home view of a tiled scene.
+  const benchRoute = perfFlags.bench || perfFlags.report ? resolveBenchStops(data, experience, model.project, {tiled: !streaming.v1Scene}) : null;
+  for (const problem of benchRoute?.problems ?? []) console.warn(`bench route: ${problem}`);
+  const benchStops = benchRoute ? {
+    stops: benchRoute.stops, stopsSource: benchRoute.source, stopTimeoutMs: Number(params.get('benchTimeout')) > 0 ? Number(params.get('benchTimeout')) * 1000 : STOP_TIMEOUT_MS,
+    // The camera on the stop, on the ground the tiles loaded so far give; the load radius follows its distance.
+    placeStop(stop) {
+      benchRadius = true;
+      setFog(false);
+      controls.flyTo({target: {x: stop.target.x, y: model.elevation(stop.target.x, stop.target.z), z: stop.target.z},
+        distance: stop.distance, azimuth: stop.azimuth, polar: stop.polar}, {instant: true});
+      controls.update();
+      render();
+    },
+    settled: () => streaming.settled(),
+    hour: () => document.getElementById('city-time')?.value || null,
+    // The city clock (city-clock.js seeks on the field's change event); false where the scene has no clock.
+    setHour(time) {
+      const field = document.getElementById('city-time');
+      if (!field || !clock) return false;
+      field.value = time;
+      field.dispatchEvent(new Event('change'));
+      return true;
+    },
+  } : {};
+  if (perfFlags.bench) runBench(perf, {renderer, camera, controls, model, data: benchData, roads, setView, cascades, ...benchStops});
+  // ?perf=report: the same route in the game view, then the on-device report (perf-report.js). The view presets
+  // jump instead of flying, as they do in the benchmark; the device profile stays the one chosen for this device.
+  // Loaded on demand so that ordinary visits do not download the report panel.
+  if (perfFlags.report) import('./perf-report.js').then(({runReport}) => runReport(perf, {renderer, camera, controls, model, data: benchData, roads, cascades, ...benchStops,
+    setView: (key, useApproach) => setView(key, useApproach, true)}, () => {
+    const tileStats = streaming.manager.stats();
+    return {
+      build: BUILD, label: buildLabel(), profile,
+      scene: {url: new URL(sceneUrl, location.href).pathname, version: data.version ?? null, hash: data.sha256 ?? data.hash ?? null},
+      tiles: {mb: Math.round(streaming.manager.totalBytes() / 1048576), built: tileStats.loaded, pending: tileStats.inFlight,
+        held: tileStats.limited, failed: tileStats.failed, retried: tileStats.retried},
+      clock: document.getElementById('city-time')?.value || null,
+    };
+  }));
 }
 
 // Scene format v3 streaming (game/src/tiles.js); tiles are built by tile-build.js in workers.

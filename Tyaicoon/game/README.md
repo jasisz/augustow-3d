@@ -89,7 +89,7 @@ To check smoothness, repeat a sideways pan at the same camera distance and viewp
 
 Drag the ground or use WASD and arrow keys. Scroll or pinch to zoom. Alt+drag or the middle mouse button rotates and tilts. Q and E rotate, R and F tilt, N points north and Home returns to the opening view. Double-click to fly to a point.
 
-Use `?cam=longitude,latitude,distance_m,heading_deg,tilt_deg` to share a view. Use `?photo=longitude,latitude,height_m,heading_deg,tilt_deg,fov_deg,roll_deg` to stand at a point with any lens, as a photographer does: the height is above the ground, the tilt is above the horizon (negative looks down), `fov` is the vertical angle of view and the roll is optional. In that view dragging turns the head, the wheel changes the lens, WASD walk, Page Up and Page Down change the height, and Escape returns to the map view. Combine `cam` with `names=1` or `survey=1`. Use `time=13:30` to pause at a fixed instant or `time=13:30&speed=1` to watch vehicles move from that time. Use `traffic=0` for a comparison without traffic and `perf=1` to inspect rendering costs. Enable `ground=2` only when a near-ground index has been built and installed.
+Use `?cam=longitude,latitude,distance_m,heading_deg,tilt_deg` to share a view. Use `?photo=longitude,latitude,height_m,heading_deg,tilt_deg,fov_deg,roll_deg` to stand at a point with any lens, as a photographer does, for example to compare the city with an old photograph. The height is above the ground, the tilt is above the horizon (negative looks down), `fov_deg` is the vertical angle of view and the roll is optional. In that view dragging turns the head, the wheel or a pinch changes the lens, WASD walk, Page Up and Page Down change the height, and Escape returns to the map view above the same place. The camera stays at least 0.4 m above the ground. Without configured photographs (`experience.photos`) this is a service mode with no button in the interface; on a phone, which has no Escape, leave it with Home or the compass. Combine `cam` with `names=1` or `survey=1`. Use `time=13:30` to pause at a fixed instant or `time=13:30&speed=1` to watch vehicles move from that time. Use `traffic=0` for a comparison without traffic and `perf=1` to inspect rendering costs ([Measure performance](#measure-performance)). Enable `ground=2` only when a near-ground index has been built and installed.
 
 ## Traffic and public transport
 
@@ -100,6 +100,47 @@ A district with `traffic: true` supplies the lane network. To run cars, add an a
 3. [Shuttle generator](../examples/harbor/timetable.py) reproduces the checked-in fictional GTFS ZIP. The `transit` object supplies `file`, `url`, `terms` and `date`. Match the clock date to the service date. A schedule is a planned trip. Record actual positions separately if you build a live adapter.
 
 At city scale, [estimate trip origins and destinations](../docs/MUNICIPAL.md#where-trips-start-and-end) for the distant traffic layer. For another city, follow [fleet research](../docs/FIELDWORK.md#5-research-the-vehicles) before assigning models. If there are no dependable counts, label the traffic scenario as an estimate. Without schedule data leave scheduled service off.
+
+## Measure performance
+
+Without a `perf` parameter the page runs no instruments and renders exactly as before. All of these are opt-in:
+
+| Parameter | What it does |
+| --- | --- |
+| `?perf=1` | Overlay and `window.__perf.snapshot()`. Renders on demand as usual. |
+| `?perf=loop` | As `perf=1`, but draws every frame, so the CPU render time and GPU time are measured on every frame. |
+| `?bench=1` | Scripted camera route in Survey mode (use `./city municipal bench`, or `node game/scripts/bench.mjs --url …`). The JSON result has per-segment figures and an `overall` block. |
+| `?perf=report` | The route flown by itself in the game view on this device, then a full-screen report with **Copy** and **Share**. |
+| `&benchTimeout=20` | With `bench=1` or `perf=report` on a tiled scene: seconds to wait for the tiles at each stop (default 20). |
+
+What the overlay and the snapshot show:
+
+- **Frame interval** (median / p95 / worst of the last 120 animation frames). A display locked to 60 Hz hides headroom in this figure.
+- **`frameCostMs`**: the CPU time of `renderer.render` plus the GPU time of the same frame, per frame, with median and p95. It is not capped by vsync. Where GPU time is unavailable it is the CPU time alone and `basis` says `cpu`.
+- **`gpu`**: the GPU time of the main pass (`gpuMainMs`) and of the shadow pass (`gpuShadowMs`), measured with `EXT_disjoint_timer_query_webgl2` queries. Results arrive a few frames late; a disjoint GPU event discards the queries in flight. The shadow pass only counts frames in which a cascade was drawn. **Caveat:** Safari, most phones and some headless or software GPUs do not offer the extension. Then `gpu` is the string `'unavailable'`, never zero, and the frame cost is CPU only. Browsers may also round the timer.
+- **`long_tasks`**: long tasks (`longtask`, Chromium) and long animation frames (`long-animation-frame`, Chromium 123 and later) from page start: count, total, worst, and the last 20 entries with start and duration. A long animation frame names its slowest scripts. A browser without these entry types reports `'unsupported'`.
+
+The bench keeps the GPU and frame-cost figures per segment (`gpu`, `frame_cost_median_ms`, `frame_cost_p95_ms`, `frames_over_50_ms`) and for the whole route (`overall`). `bench.mjs` prints a one-line summary on stderr and writes the whole result to its JSON.
+
+`?perf=report` is for a phone without a debugger. After the scene is ready it flies the bench route (about 30 s; the screen is kept awake where the browser allows it), keeps the device profile that was chosen for this device (add `&profile=low` only to test another one) and shows a compact JSON summary: build, scene, user agent, device profile and the signals that chose it, canvas size and pixel ratio, per-segment frame intervals, frame cost, GPU time, draw calls and triangles, long tasks, tile memory, JS heap where the browser has one, and the first-frame, playable and scene-ready times. Add `&time=12:00` for a comparable sun. Nothing is uploaded: the report leaves the device only if the person copies or shares it. The same object is in `window.__perf.report` once `window.__perf.reportDone` is true.
+
+### Bench stops on a tiled scene
+
+The overview route above suits a small single-file scene. A tiled city of tens of kilometres cannot be viewed from above in one piece, so a **tiled** scene flies a list of stops instead, for `?perf=report`, `?bench=1` and `scripts/bench.mjs` alike (`game/src/bench-route.js`). A scene that is not tiled keeps the overview route unchanged.
+
+The scene manifest may list its own stops. Each uses the experience block's home-view fields, which are also the parts of the `cam=` URL parameter (`lon,lat,distance,heading,tilt`):
+
+```json
+"bench": {"stops": [
+  {"name": "market square", "lon": 10.0123, "lat": 20.0456, "distance_m": 300, "heading_deg": 90, "tilt_deg": 65},
+  {"name": "harbor", "cam": "10.0300,20.0400,2500,0,55"},
+  {"name": "square at night", "lon": 10.0123, "lat": 20.0456, "distance_m": 300, "heading_deg": 90, "tilt_deg": 65, "hour": "22:00"}
+]}
+```
+
+`name` is required and unique; `lon`, `lat` and `distance_m` (or `cam`) place the camera on the target ground point; `heading_deg` defaults to 0 and `tilt_deg` to 55; `hour` (`HH:MM`, the city's local time) is optional and sets the clock for that stop, a stop without it uses the hour the route started at. There are at most 12 stops, and an invalid entry is dropped with a console warning. Without a list, a tiled scene gets: `home` (the home view), `street` (300 m, looking lower), `district` (2.5 km), `far` (6 km, the cap for any derived stop, over the home target) and `home-night` (the home view at 22:00). The zoom range of the scene can drop stops it squeezes together.
+
+Each stop is placed, waits until the wanted tiles are built (at most 20 s; the terrain that arrives moves the camera back onto the ground once), is held for 3 s and sampled. A stop whose wait ran out is marked `timeout` and still measured, so a slow connection or an oversized view cannot hang the report. The report lists `stops` by name with `status` (`settled` or `timeout`), `settle_ms`, `distance_m` and `hour`; every segment carries the same fields, and `bench.mjs` prints them on stderr. The manifest field is read as written: the build does not generate it.
 
 ## Check a change
 

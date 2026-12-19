@@ -476,6 +476,7 @@ def main():
     plan1944.modern(root)
     water, dug, filled = plan1944.shores(root)
     plan1944.streets(root, water)
+    plan1944.suburbs(root, [plan.centroid for w, _, plan in ways if w.get("id") not in gone and not (known.get(w.get("id"), {}).get("built", [None])[0] or 0) > 1944], metres)
     for way in root.iter("way"):
         z_wiezy.old_street(way)
     root[:] = [e for e in root if not (e.tag == "way" and z_wiezy.old_walk(e))]
@@ -569,6 +570,7 @@ def main():
     plans.append(Polygon(metres([plywalnia.lonlat(*p) for p in plywalnia.SAND])))
     plans.append(Polygon(metres([kasyno.lonlat(*p) for p in kasyno.YARD])))
     plans += [Polygon(metres([plan1944.lonlat(*p) for p in part.exterior.coords])) for part in plan1944.pieces(plan1944.treeless(), "Polygon")]
+    plans.append(Polygon(metres([plan1944.lonlat(*p) for p in [(67.7, 40.7), (90.1, 19.3), (77.3, 5.2), (54.5, 27.0)]])))     # tall trees of today before no. 12: the postcard shows its gable clear
     bare = STRtree(plans)
     near = lambda lon, lat: len(bare.query(Point(*metres([(lon, lat)])[0]), predicate="intersects")) > 0  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())

@@ -20,7 +20,7 @@ function fixture(features, tiled = false) {
     tile.v1 = false;
     tile.manifest = {origin: [0, 0], bbox, tile_size_m: 125, terrain: {datum_m: 100}};
   }
-  return {tile, info: tileInfo(tile.manifest)};
+  return {tile, info: {...tileInfo(tile.manifest), indexed: false}};   // plain triangles: the tests read them in threes
 }
 function points(mesh) {
   const a = mesh.geometry.attributes.position.array;

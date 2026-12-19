@@ -173,6 +173,28 @@ def streets(root, water):
                 add(root, part.coords, dict(tag, bridge="yes", layer="1"))
 
 
+THROUGH = {"Rajgrodzka", "Nowomiejska", "Nadrzeczna", "Wojska Polskiego", "Sajenek", "Studzieniczna", "Wojciech", "Przewięź", "Tartaczna", "29 Listopada", "Turystyczna", "Zarzecze"}
+
+
+def suburbs(root, houses, project):
+    """Where no photograph of 1944 reaches, a street without a single house of that time left along it was laid out later, and goes; so do its paths and drives.
+    `houses`: the middles of the buildings that stay, in the metres of `project`."""
+    tree, dropped = STRtree(houses), 0
+    nodes = {n.get("id"): (float(n.get("lon")), float(n.get("lat"))) for n in root.iter("node")}
+    for way in list(root.iter("way")):
+        tag = tags(way)
+        kind = tag.get("highway")
+        if kind not in ("residential", "living_street", "service", "unclassified", "footway", "path", "cycleway", "pedestrian", "steps") or tag.get("name") in THROUGH:
+            continue
+        points = [nodes[n.get("ref")] for n in way.findall("nd")]
+        if len(points) < 2 or REACH.buffer(350).contains(LineString([metres(*p) for p in points])):
+            continue
+        if not len(tree.query(LineString(project(points)).buffer(45), predicate="intersects")):
+            root.remove(way)
+            dropped += 1
+    print(dropped, "streets and paths of later suburbs left out")
+
+
 def ground(terrain, dug, filled):
     """The survey's heights of today bent to the old shore: a hand's breadth under the river, half a metre above it on land."""
     (w, s, e, n), cols, rows, z = terrain["bbox"], terrain["columns"], terrain["rows"], terrain["elevations"]

@@ -7,7 +7,8 @@
 // With `parent.baked` ({url, generator}, docs/MUNICIPAL.md) the same output is read from the file
 // game/scripts/bake-parents.mjs wrote at build time instead; when that fails (missing file, another generator)
 // the answer is {id, bakedFailed: reason} and the builder asks again without `baked`.
-import {computeTile, transferables} from './geometry.js';
+import {computeTile, indexOutput, transferables} from './geometry.js';
+import {geometryReady} from './geometry-optimize.js';
 import {parcelRaster, terrainParcels} from './land-cover.js';
 import {parentOutput, decodeBaked} from './hlod-bake.js';
 import {compactNormals, packTreeStubs, wrapV1} from './tile-build.js';
@@ -89,8 +90,12 @@ self.onmessage = async ({data}) => {
       }
       const t1 = performance.now();
       raster(output.result, output.parcels);
+      // Built or decoded, a parent is triangle soup here; the leaves' indexed form goes to the GPU (geometry.js
+      // indexOutput). Before compact(): the new arrays are the ones narrowed and transferred.
+      const t2 = performance.now();
+      indexOutput(output.result, info);
       if (info.lean) compact(output.result);
-      const timings = {...output.timings, raster: performance.now() - t1, baked: Boolean(baked)};
+      const timings = {...output.timings, raster: t2 - t1, index: performance.now() - t2, baked: Boolean(baked)};
       const transfers = transferables(output.result);
       output.slim.ids.vegetation = packTreeStubs(output.slim.ids.vegetation, transfers);
       self.postMessage({id, result: output.result, slim: output.slim, timings}, [...transfers]);
@@ -113,6 +118,8 @@ self.onmessage = async ({data}) => {
       tile = wrapV1(scene);
       fetchMs = performance.now() - t0;
     }
+    // A scene that sets info.roofTolerance loads the roof simplifier (meshoptimizer wasm) here, once per worker.
+    if (info.roofTolerance > 0) await geometryReady();
     const t1 = performance.now();
     const result = computeTile(tile, info);
     const t2 = performance.now();
