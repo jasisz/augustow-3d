@@ -588,3 +588,24 @@ Street fences stand at 21 of the 44 buildings, and garden walls, a paling or hed
 ### Old houses, for the old view
 
 No house of this batch looks like an old timber house under newer skins; all of them belong to the years after about 1975. In the old view this stretch should be fields.
+
+## Ul. Storczykowa (batch 22)
+
+The whole street, 1 to 67 and 2 to 28. Street View of August 2024, and of July 2012 for 9, 11, 12a, 13, 16 to 28 and the house east of 21. Heights and plans from the national surface model, roof colours of hidden slopes from the orthophoto. Rear walls are estimates throughout.
+
+- The type of this street is the tall house with a needle gable at one end of the front, loggias cut into it and a lower roof beside it: 5, 6, 8, 13, 21, 31, 35a, 37, 39, 59, 61, 65. It is drawn by one recipe (`tall`) with measured ridges and slopes. Double houses under one shared roof have recipes of their own: 16 and 18, 20 and 22, 23a and 25, 24 and 26, 25c and 25D, 51 and 53, 55 and 57.
+- Drawn piece by piece: 1, 3, 7, 9, 10, 11, 12, 12a, 23, 25a, 25b, 27, 28, 29, 45, 63 and the house with the fan of steps east of 21 (no number on the map).
+- Two houses are split into two outlines on the map: 29 (439564852 and 439564886) and the presbytery 45 (439564670 and 439564836). Each is drawn whole under its eastern outline; the western one holds only a hidden core.
+- 33 is the garage wing of 35, not a house of its own.
+- 3 was still bare brick and 31 bare blocks with boarded windows in August 2024; both are drawn so.
+- 1: spruces hide the left half of the front; 55: shrubs hide most of the ground floor; 24: a spruce stands before the door.
+- Number plates, the plates at the door of the presbytery and cars are left out.
+- Left to the generic recipe: 15, 17, 17a and 19 (blurred in Street View), and the sheds and houses in the second row.
+
+### Fences and hedges
+
+Street fences or hedges stand at 41 of the houses; gates are gaps. All runs were checked against the mapped carriageways, paths and drives. The greenhouse of old windows at 9 and the long tarred garage before 11 are drawn with their houses.
+
+### Old houses, for the old view
+
+No house of this street looks like an old timber house under newer skins; all belong to the years after about 1975. In the old view the street should be fields.

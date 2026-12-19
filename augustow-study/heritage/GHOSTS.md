@@ -81,3 +81,20 @@ Z pięciu stojących do dziś narożników wyliczono, gdzie stał aparat (błąd
 - Młyńska 31 i 39 na pocztówce najpewniej te same co dziś, więc w kolorze.
 - Cerkiew garnizonowa (`tools/garrison.py`): obrys dzisiejszego kościoła, reszta z trzech zdjęć: negatyw z 1916, niemiecka pocztówka, msza polowa z 1922.
 - Jatke Klojz: stoi dokładnie na obrysie dzisiejszego tylnego skrzydła Żabiej 7.
+
+## Domy rozebrane lub przebudowane, widoczne na starszym Street View (19.12.2026)
+
+Pomysł właściciela projektu. Street View tylko do wglądu, nic z niego nie trafia do repozytorium. Kod: `tools/rozebrane.py`, `tools/drewniane.py`.
+
+- Rajgrodzka 63 (obrys 439610476): dom z grubych bali, stał jeszcze w październiku 2023, w sierpniu 2024 było tam gruzowisko. Okna zabite deskami narysowane jako oszklone.
+- Rajgrodzka 73 i 57: według zdjęć z 2012 i 2017.
+- Dom Turka: mury odsłonięte przy remoncie z lat 2023–2025 (żółta cegła), bez cynku, pawilonu i Muru Pamięci. W latach 2012–2019 był pod brązowym tynkiem, bez balkonu, z drzwiami po lewej.
+- Kaplica Klęczącego Pana Jezusa: dzisiejsza jest z lat 1950–1954. Wcześniej stała tu drewniana (około lat 30. XIX w., naprawiana w 1872, spalona w 1944, ogrodzona i obsadzona topolami). Zdjęcia nie znaleziono, więc prosta biała bryła według typu.
+- Metoda dalej: działki puste i domy po 2000 na miejscu starych, dla każdego najstarszy rok Street View.
+- Młyńska 15 (obrys 245882892): czerwony dom z facjatą z gołych bali, stał jeszcze we wrześniu 2017; dziś betonowy szkielet.
+- Kościuszki 10 (obrys 250088276): szara chata szczytem do ulicy, 2012; dziś nowy dom w budowie.
+- Kościelna 18: złocisty dom z oszklonym gankiem, 2012; dziś nowy biały budynek. Miejsce wyliczone z trzech punktów Street View (do ok. 1 m).
+- Kościelna 16 (obrys 244877281): dom z facjatą, balkonem i oszklonym gankiem, cały w 2012–2013; dziś ruina w pnączach.
+- Sprawdzone, bez starego domu: Rajgrodzka 53, Kościelna 10 i 32, Rybacka 17, Mostowa 15, Wojska Polskiego 2A (wcześniej „kostka"), Kopernika 30, Kwaśna 5, Wierzbna 7.
+- Do rozważenia (wiek niepewny): Wojska Polskiego 37 (dom z pięterkiem i tarasem, do ok. 2019), Zygmuntowska 19 (mały dom pod zardzewiałą blachą, 2012).
+- Do sprawdzenia: Kościelna 36, Rybacka 18, Sienkiewicza 16, Wiejska 1, Nadrzeczna 48a, 51A, 86, 91, 125, Wilcza 19–57, Rynek 1 i 27, 3 Maja 6, 21, 54A, Wojska Polskiego 3, 32, Żabia 20, puste działki 250105369, 245867437, 250115299, 439567061.

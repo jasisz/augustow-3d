@@ -11,13 +11,15 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import dates
+import drewniane
 import garrison
+import rozebrane
 import widok
 from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
 
 HERE = Path(__file__).resolve().parent.parent
-BBOX = [22.9715, 53.8395, 23.0425, 53.8645]        # from the market to the sawmill in Lipowiec, north to the barracks and the yacht club
+BBOX = [22.9595, 53.8395, 23.0425, 53.8645]        # from the old houses of Rajgrodzka west of the market to the sawmill in Lipowiec, north to the barracks and the yacht club
 YEAR = 1939
 KX, KY = 111320 * math.cos(math.radians(53.844)), 111132
 SE, NE = (.819, -.574), (.574, .819)              # the two directions of the town's old grid
@@ -460,7 +462,7 @@ def main():
     root[:] = [e for e in root if not (e.tag == "node" and tags(e).get("historic") in ("monument", "memorial"))]
     ways = [w for w in ways if w[1].get("building") not in ("roof", "carport")]
     tree = STRtree([w[2] for w in ways])
-    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill(), *widok.houses(ghost)]
+    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill(), *widok.houses(ghost), *rozebrane.houses(ghost)]
     gone = set()
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)
@@ -471,8 +473,11 @@ def main():
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
     old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL
+    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH}) & everything
+    print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
     old -= {way for way, there in dated.items() if there is False}
-    later = {way for way, there in dated.items() if there is False and way in everything}
+    old |= timber
+    later = {way for way, there in dated.items() if there is False and way in everything} - timber
     later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and surely_later(
         w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), modelled.get(w.get("id")))}
     print(len(later), "buildings of after the war left out")
@@ -515,6 +520,10 @@ def main():
         way = m["target"][17:]
         if way == garrison.WAY:
             m.update(recipe="estate_block", name=garrison.NAME, params=garrison.church(), evidence=garrison.EVIDENCE, sources=garrison.SOURCES)
+        elif way in drewniane.REBUILT or way in (drewniane.CHERRY, drewniane.PORCH):
+            drewniane.dress(m)
+        elif way == "245162694":
+            m.update(name="Dom Turka, ul. 3 Maja 16", params=rozebrane.turek(m["params"]), evidence=rozebrane.TUREK + m["evidence"])
         elif way in widok.BEFORE:
             form, known = widok.BEFORE[way]
             m.update(params=form(m["params"]), evidence=known + m["evidence"])
@@ -535,7 +544,7 @@ def main():
     plans.append(Polygon(metres([nodes[n.get("ref")] for n in church.iter("nd")])).buffer(42))
     near = lambda lon, lat: any(p.covers(Point(*metres([(lon, lat)])[0])) for p in plans)  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())
-    trees["trees"] = [t for t in trees["trees"] if bbox[0] < t[0] < bbox[2] and bbox[1] < t[1] < bbox[3] and not near(*t[:2])]
+    trees["trees"] = [t for t in trees["trees"] if bbox[0] < t[0] < bbox[2] and bbox[1] < t[1] < bbox[3] and not near(*t[:2])] + rozebrane.POPLARS
     (HERE / "city/trees-dawny.json").write_text(json.dumps(trees))
     for node in list(root.iter("node")):
         if tags(node).get("natural") == "tree" and near(*nodes[node.get("id")]):

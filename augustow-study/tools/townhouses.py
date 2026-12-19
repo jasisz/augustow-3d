@@ -1,5 +1,6 @@
 """Write the town_house entries of architecture.json (run from the study folder). Each value is either measured from
 GUGiK NMPT - NMT (eave, ridge, plan) or read off the named Commons photograph (openings, colours, ornaments)."""
+from math import cos, radians, sin
 import json
 import os
 import sys
@@ -402,19 +403,27 @@ ZINC, FIN = "#9aa2a8", "#b3bac0"
 # brick, courtyard sides in cream plaster with red brick lesenes, new grey sheet roof, the end of the rear wing wrapped
 # in zinc fins, a row of concrete memorial stelae along the far edge of the courtyard.
 E.append(entry(245162694, "Dom Turka – Dom Pamięci Obławy Augustowskiej, ul. 3 Maja 16", [22.9832873, 53.8429122], dict(
-    eave_m=9.2, plinth_m=0.9,
-    colors=dict(wall="#c8a56c", side="#efe3b6", gable="#efe3b6", trim="#b98f58", plinth="#8d8676", roof="#8a9299",
+    eave_m=9.2, plinth_m=0.9, blank=["right"],
+    colors=dict(wall="#d3c4a2", side="#efe3b6", gable="#efe3b6", trim="#c6b48f", plinth="#8d8676", roof="#8a9299",
                 glass="#59646b", door="#e9e6dc", frame="#f1efe8", rail="#3a3d40", stone="#b9b7b0"),
     cornice=dict(height_m=0.45, dentils=True), string_courses_m=[4.6],
-    pilasters=dict(at_t_m=[0.35, 7.6, 10.0, 14.85], width_m=0.6, color="#b98f58"),
+    pilasters=dict(at_t_m=[0.35, 2.95, 12.35, 14.85], width_m=0.6, color="#ccbb98"),
     storeys=[dict(sill_m=1.9, height_m=2.0, width_m=1.15, bays_t_m=[1.9, 4.2, 6.4, 11.2, 13.5]),
              dict(sill_m=5.6, height_m=2.1, width_m=1.15, apron=True, bays_t_m=[1.9, 4.2, 6.4, 8.8, 11.2, 13.5])],
     front=dict(doors=[dict(t_m=8.8, width_m=1.4, height_m=2.9, steps=5)],
                balconies=[dict(t_m=8.8, width_m=2.6, level_m=4.7, depth_m=0.9)]),
-    facades=dict(left=dict(color="#efe3b6", bays_m=[31.4, 26.0, 23.0, 19.0, 16.0, 13.2],
+    facades=dict(left=dict(color="#efe3b6", bays_m=[8.1, 13.5, 17.0, 20.1, 23.1, 26.1, 28.8],
                            storeys=[dict(sill_m=1.9, height_m=1.9, width_m=1.0), dict(sill_m=5.6, height_m=2.0, width_m=1.0)],
-                           doors=[dict(t_m=28.8, width_m=1.2, height_m=2.6, steps=5), dict(t_m=10.4, width_m=1.2, height_m=2.6, steps=5)])),
-    blocks=[  # red brick lesenes on the courtyard side
+                           doors=[dict(t_m=28.8, width_m=1.2, height_m=2.6, steps=5), dict(t_m=8.1, width_m=1.2, height_m=2.6, steps=5)])),
+    blocks=[  # red dentils and panels of the brick front, the round windows of the courtyard gable
+            *[dict(rect_m=[t, t + .16, -.13, 0], from_m=y, to_m=y + .2, color="#99503d", top="#99503d")
+              for y, gaps in ((8.45, ()), (4.28, (8.8,))) for t in [.75 + .36 * k for k in range(39)]
+              if all(abs(t + .08 - c) > .4 for c in (.35, 2.95, 12.35, 14.85)) and all(abs(t - g) > 1.4 for g in gaps)],
+            *[dict(rect_m=[t - .14, t + .14, -.12, 0], from_m=7.75, to_m=8.2, color="#99503d", top="#99503d") for t in (.35, 2.95, 12.35, 14.85)],
+            *[dict(shape="panel", rect_m=[-out, 0, d - r, d + r], line_m=[[0, d - r], [0, d + r]], outline_m=[[round(r + r * cos(a), 3), round(y + 1.15 * r * sin(a), 3)] for a in [radians(30 * k) for k in range(12)]],
+                   reach_m=[0, out], from_m=round(y - r, 2), to_m=round(y + r, 2), color=c, top=c)
+              for d, y in ((3.0, 10.1), (6.2, 11.55), (9.4, 10.1)) for r, out, c in ((.42, .05, "#f6efda"), (.26, .08, "#59646b"))],
+            # red brick lesenes on the courtyard side
             dict(rect_m=[-0.07, 0.05, 0.1, 0.7], from_m=0.9, to_m=9.2, color="#99503d", top="#99503d"),
             dict(rect_m=[-0.07, 0.05, 12.0, 12.6], from_m=0.9, to_m=9.2, color="#99503d", top="#99503d"),
             # the wing's end wrapped in zinc fins
@@ -431,7 +440,7 @@ E.append(entry(245162694, "Dom Turka – Dom Pamięci Obławy Augustowskiej, ul.
              gable_windows=dict(count=2, width_m=0.8, height_m=1.3, sill_m=9.6, spacing_m=2.6)),
         dict(rect_m=[0, 12.3, 12.4, 33.6], kind="gable", ridge="perpendicular", ridge_m=12.0)])),
     "15.2 m front, front block 12.4 m deep with eave about 9.2 m and ridge 12.5 m, a 21 m rear wing 12.3 m wide with its ridge at 12.0 m (scan of 2025-05-13, after the rebuild).",
-    "the street front in exposed yellow brick with brick lesenes and friezes, the central door with steps under a small balcony; the courtyard side in cream plaster with red brick lesenes and two doors with steps; grey sheet roof; the wing's end clad in zinc with vertical fins; the row of concrete memorial stelae along the courtyard (position, length and heights estimated from the aerial photograph); bay positions. The ramp, the round gable windows and the paving are not modelled.",
+    "the street front in exposed yellow brick with brick lesenes and red dentil friezes, the door with steps under a small balcony; the courtyard side in cream plaster with red brick lesenes and two doors with steps; grey sheet roof; the wing's end clad in zinc with vertical fins; the row of concrete memorial stelae along the courtyard (position, length and heights estimated from the aerial photograph); bay positions. The ramp, the glass railings and the paving are not modelled; the wall towards the basilica is blind.",
     TREMEND))
 
 # The new pavilion behind the courtyard (design: Tremend): a zinc-clad gabled hall, glazed ends and a glazed middle of
