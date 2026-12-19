@@ -278,15 +278,17 @@ def entries(h):
          plinth_m=.8, eave_m=4.9, storeys=[dict(sill_m=1.5, height_m=1.75, width_m=1.2, bays_t_m=[1.8, 4.6, 7.4, 10.2])], front=dict(doors=[]),
          facades=dict(left=dict(bays_m=[2.0, 5.0, 8.0], color="#a3947f")))
     town("241440037", "Kamienica, Rynek Zygmunta Augusta 22 (róg Kopernika)",
-         "a long white house with blue-grey dressings: dentils, a double string course, dark brown windows and doors below, an arched attic over two carved doors, two balconies, a dark sheet roof.",
+         "a long white house with blue-grey dressings: dentils, a double string course, dark brown windows and doors below, an arched attic over a wide carved gate, two balconies, a dark sheet roof with a hip towards Kopernika.",
          dict(wall="#e6e7ec", side="#cfcddb", trim="#b9bcc8", surround="#f5f5f7", plinth="#8c6152", roof="#565a60", frame="#f4f4f4", door="#6f3322", glass="#4a4f57", rail="#2b2d30"),
          plinth_m=.75, string_courses_m=[4.1, 4.75], cornice=dict(height_m=.55, dentils=True),
          storeys=[dict(sill_m=.95, height_m=2.45, width_m=1.25, surround=True, bays_t_m=[2.0, 4.1, 8.4, 10.5, 17.6, 20.0, 24.9, 27.0]),
                   dict(sill_m=5.35, height_m=1.75, width_m=1.05, surround=True, lintel=True, bays_t_m=[2.0, 4.1, 6.2, 8.4, 10.5, 13.6, 17.6, 20.0, 22.4, 24.9, 27.0])],
-         front=dict(doors=[dict(t_m=6.2, width_m=1.35, height_m=2.7, steps=3), dict(t_m=12.7, width_m=1.6, height_m=2.9, arched=True, steps=1), dict(t_m=15.0, width_m=1.6, height_m=2.9, arched=True, steps=1),
+         front=dict(doors=[dict(t_m=6.2, width_m=1.35, height_m=2.7, steps=3), dict(t_m=13.6, width_m=2.9, height_m=3.1, arched=True, steps=0),
                            dict(t_m=22.4, width_m=1.4, height_m=2.8, steps=3)],
                     balconies=[dict(t_m=13.6, width_m=3.0, level_m=5.0, depth_m=.9), dict(t_m=22.4, width_m=2.6, level_m=5.0, depth_m=.9)],
                     gables=[dict(t0_m=11.7, t1_m=15.6, eave_m=8.5, peak_m=10.3, kind="arched", roundel_m=1.0, plain=True)]),
+         roof=dict(parts=[dict(kind="flat")]),                                                  # a gable towards no. 21, a hip towards Kopernika
+         blocks=[dict(rect_m=[0, 28.9, -.4, 13.6], from_m=8.08, to_m=11.77, color="#565a60", top="#565a60", shape="tent", plan_m=[[0, -.4], [28.9, -.4], [28.9, 13.6], [0, 13.6]], ridge_m=[[0, 6.6], [21.5, 6.6]])],
          facades=dict(right=dict(bays_m=[2.2, 5.2, 8.2, 11.2], color="#d7d6e0")))
     town("241440045", "Dom z cegły, Rynek Zygmunta Augusta 24 (róg Kopernika)", "dark plum brick above a paler brick ground floor, wide windows, a shop door with steps, a gateway at the right, a red-brown sheet roof.",
          dict(wall="#845049", trim="#6f453f", plinth="#7d7468", roof="#8f4a3e", ground="#a68d76", frame="#f1efe8", door="#8d8f8d", rail="#3a3633", glass="#4d575b"),

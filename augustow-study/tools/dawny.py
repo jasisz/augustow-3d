@@ -489,11 +489,13 @@ def main():
     still = [
         (w.get("id"), Polygon([nodes[n.get("ref")] for n in w.iter("nd")])) for w, t, plan in ways
         if w.get("id") not in z_wiezy.REPLACED and (w.get("id") in old or w.get("id") in built and dates.stood(built[w.get("id")], YEAR))]
+    ghosts.append(z_wiezy.market1(ghost))
     ghosts += z_wiezy.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
     gone = set()
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)
         gone |= {ways[i][0].get("id") for i in tree.query(plan) if ways[i][2].intersects(plan)}
+    gone -= z_wiezy.BESIDE                                                                     # they share a wall with a lost house and still stand
     print("replaced by lost buildings:", sorted(gone))
     modelled = {m["target"][17:]: m["name"] for m in json.loads((HERE / "architecture.json").read_text())}
     (HERE / "heritage/dates-register.json").write_text(json.dumps(listed_dates, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
@@ -514,6 +516,7 @@ def main():
             next(x for x in way.findall("tag") if x.get("k") == "surface").set("v", "ground")
     for way in root.iter("way"):
         z_wiezy.old_street(way)
+    z_wiezy.pave(root)
     # Shops, offices and other places of today say nothing about the old town; house numbers and streets stay.
     for node in root.iter("node"):
         if any(k in ("shop", "amenity", "office", "craft", "tourism", "healthcare", "leisure", "emergency") for k in tags(node)):

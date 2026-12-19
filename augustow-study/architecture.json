@@ -231847,18 +231847,11 @@
       "steps": 3
      },
      {
-      "t_m": 12.7,
-      "width_m": 1.6,
-      "height_m": 2.9,
+      "t_m": 13.6,
+      "width_m": 2.9,
+      "height_m": 3.1,
       "arched": true,
-      "steps": 1
-     },
-     {
-      "t_m": 15.0,
-      "width_m": 1.6,
-      "height_m": 2.9,
-      "arched": true,
-      "steps": 1
+      "steps": 0
      },
      {
       "t_m": 22.4,
@@ -231897,9 +231890,7 @@
     "overhang_m": 0.4,
     "parts": [
      {
-      "kind": "gable",
-      "ridge": "parallel",
-      "ridge_m": 11.77
+      "kind": "flat"
      }
     ]
    },
@@ -231917,6 +231908,49 @@
    "string_courses_m": [
     4.1,
     4.75
+   ],
+   "blocks": [
+    {
+     "rect_m": [
+      0,
+      28.9,
+      -0.4,
+      13.6
+     ],
+     "from_m": 8.08,
+     "to_m": 11.77,
+     "color": "#565a60",
+     "top": "#565a60",
+     "shape": "tent",
+     "plan_m": [
+      [
+       0,
+       -0.4
+      ],
+      [
+       28.9,
+       -0.4
+      ],
+      [
+       28.9,
+       13.6
+      ],
+      [
+       0,
+       13.6
+      ]
+     ],
+     "ridge_m": [
+      [
+       0,
+       6.6
+      ],
+      [
+       21.5,
+       6.6
+      ]
+     ]
+    }
    ],
    "facades": {
     "right": {
@@ -231973,10 +232007,9 @@
     ],
     "seed": 37
    },
-   "blocks": [],
    "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 28.5 m to Rynek Zygmunta Augusta, depth 13.3 m, eave about 8.1 m, top 11.8 m, roof gable (parallel ridge). Street front read off panoramas of 2018 and 2024: a long white house with blue-grey dressings: dentils, a double string course, dark brown windows and doors below, an arched attic over two carved doors, two balconies, a dark sheet roof. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1850 and 1910: long classicising town house. The right side: openings measured off Street View.",
+  "evidence": "Measured from the GUGiK surface model: front 28.5 m to Rynek Zygmunta Augusta, depth 13.3 m, eave about 8.1 m, top 11.8 m, roof gable (parallel ridge). Street front read off panoramas of 2018 and 2024: a long white house with blue-grey dressings: dentils, a double string course, dark brown windows and doors below, an arched attic over a wide carved gate, two balconies, a dark sheet roof with a hip towards Kopernika. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1850 and 1910: long classicising town house. The right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -3649060,8 +3649093,8 @@
      ],
      "from_m": 1.11,
      "to_m": 2.59,
-     "color": "#e6e2d6",
-     "top": "#e6e2d6"
+     "color": "#f0efeb",
+     "top": "#f0efeb"
     },
     {
      "rect_m": [
@@ -3649084,8 +3649117,8 @@
      ],
      "from_m": 1.2,
      "to_m": 2.5,
-     "color": "#e6e2d6",
-     "top": "#e6e2d6"
+     "color": "#f0efeb",
+     "top": "#f0efeb"
     },
     {
      "rect_m": [
@@ -3649096,8 +3649129,8 @@
      ],
      "from_m": 4.27,
      "to_m": 5.7,
-     "color": "#e6e2d6",
-     "top": "#e6e2d6"
+     "color": "#f0efeb",
+     "top": "#f0efeb"
     },
     {
      "rect_m": [
@@ -3649120,8 +3649153,8 @@
      ],
      "from_m": 4.36,
      "to_m": 5.61,
-     "color": "#e6e2d6",
-     "top": "#e6e2d6"
+     "color": "#f0efeb",
+     "top": "#f0efeb"
     },
     {
      "rect_m": [
@@ -3666098,8 +3666131,8 @@
      ],
      "from_m": 4.81,
      "to_m": 6.24,
-     "color": "#2f3336",
-     "top": "#2f3336"
+     "color": "#4a555b",
+     "top": "#4a555b"
     },
     {
      "rect_m": [
@@ -3666122,8 +3666155,8 @@
      ],
      "from_m": 4.9,
      "to_m": 6.15,
-     "color": "#2f3336",
-     "top": "#2f3336"
+     "color": "#4a555b",
+     "top": "#4a555b"
     },
     {
      "rect_m": [
@@ -4352640,8 +4352673,8 @@
      ],
      "from_m": 3.59,
      "to_m": 4.93,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
+     "color": "#dcd8d0",
+     "top": "#dcd8d0"
     },
     {
      "rect_m": [
@@ -4352664,8 +4352697,8 @@
      ],
      "from_m": 3.68,
      "to_m": 4.84,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
+     "color": "#dcd8d0",
+     "top": "#dcd8d0"
     },
     {
      "rect_m": [
