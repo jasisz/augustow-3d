@@ -1,3 +1,4 @@
+import {streetOffset} from './street-space.js';
 import * as THREE from 'three';
 import {creativePath, creativeTexture} from './outdoor-advertising.js';
 
@@ -219,11 +220,11 @@ function drawStructure(
     const {x, z, theta} = frame;
     const xx = x + lateral * Math.cos(theta) + along * Math.sin(theta);
     const zz = z + lateral * Math.sin(theta) - along * Math.cos(theta);
-    return [xx, elevation(xx, zz) + 0.87, zz];
+    return [xx, elevation(xx, zz) + streetOffset + 0.25, zz];
   }
   function part(frame, kind, lateral, along, h, width, height, length) {
     const [x, floor, z] = ground(frame, lateral, along);
-    const level = elevation(frame.x, frame.z) + 0.87;
+    const level = elevation(frame.x, frame.z) + streetOffset + 0.25;
     const foot = h - height / 2 < 0.04 && height > 0.2;
     const top = level + h + height / 2;
     const lower = foot ? Math.min(floor - 0.08, top - 0.08) : level + h - height / 2;

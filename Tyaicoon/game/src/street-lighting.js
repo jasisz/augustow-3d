@@ -1,3 +1,4 @@
+import {streetOffset} from './street-space.js';
 import * as THREE from 'three';
 
 const shaftStyles = new Set(['pendant', 'bowl', 'twin-lantern', 'globe-cluster', 'support']);
@@ -110,7 +111,7 @@ export function lampParts(f, {project, elevation, decks}, put, paint) {
   const attachedDeck = p.style === 'railing' && decks.find((d) => d.key === 'osm-way-' + p.bridgeOutline + '-bridge-0');
   const deck = attachedDeck || decks.find((d) => inside(x, z, d.ring)),
     key = deck?.key ?? 'ground';
-  const y = deck ? deck.height(x, z) + (p.style === 'railing' ? 0 : 0.65) : elevation(x, z) + 0.16;
+  const y = deck ? deck.height(x, z) + (p.style === 'railing' ? 0 : streetOffset + 0.03) : elevation(x, z) + 0.16;
   const shape = p.style,
     twin = shape === 'twin-lantern',
     path = shape === 'bowl';

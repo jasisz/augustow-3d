@@ -41,7 +41,7 @@ test('a head on a support loses its own pole; the support draws one pole and its
   assert.equal(count(out, 'signalCase'), 3);
   const cases = out.furniture.find(f => f.kind === 'signalCase').matrices;
   const ys = [13, 29].map(i => cases[i]);    // y of the shaft head (stack 1) and the arm head
-  assert.ok(Math.abs(ys[0] - (0.62 + 6 - 0.6 - 1)) < 1e-6 && Math.abs(ys[1] - (0.62 + 6 - 0.75)) < 1e-6, ys.join());
+  assert.ok(Math.abs(ys[0] - (0.34 + 6 - 0.6 - 1)) < 1e-6 && Math.abs(ys[1] - (0.34 + 6 - 0.75)) < 1e-6, ys.join());
   const l1 = computeStreetSpace(features, project, flat, new Map(), {dropBelow: 0.5});
   assert.equal(count(l1, 'poleBlack'), 2);
   const l2 = computeStreetSpace(features, project, flat, new Map(), {dropBelow: 1});

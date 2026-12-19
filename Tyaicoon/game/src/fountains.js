@@ -1,3 +1,4 @@
+import {streetOffset} from './street-space.js';
 import * as THREE from 'three';
 import {pointInRings as polygonContains} from './hydrography.js';
 import {fountainWater} from './fountain-water.js';
@@ -87,7 +88,7 @@ function addFamilyStonework(record, pickable, summer, model, materials) {
     // Seat all four contiguous treads above the highest sampled point on their banks.
     const deck = Array.from({length:steps}, (_, i) => {
       const corners = [i*run,(i+1)*run].flatMap(d => [-.6,.6].map(k => local(d,k*widthM)));
-      return Math.max(...corners.map(p => model.elevation(...p))) - root.position.y + .58;
+      return Math.max(...corners.map(p => model.elevation(...p))) - root.position.y + streetOffset - .02;
     });
     for (let i=steps-2;i>=0;i--) deck[i]=Math.max(deck[i],deck[i+1]+.28);
     function block(d, lateral, along, across, low, high, material) {
@@ -201,7 +202,7 @@ function makeBasin(feature, model, parent, pickable, summer, waterElevation, mat
   const splashPad = ['splash_pad', 'interactive_jets'].includes(properties.family);
   const cascade = properties.family === 'stepped_cascade' || properties.family === 'artificial_waterfall';
   const surveyGround = model.elevation(...center);
-  const lipLevel = Math.max(...allPoints.map(p => model.elevation(...p))) - surveyGround + .83;
+  const lipLevel = Math.max(...allPoints.map(p => model.elevation(...p))) - surveyGround + streetOffset + .23;
   const basins = [];
   for (const rings of projected) {
     const shape = new THREE.Shape(rings[0].map(([x, z]) => new THREE.Vector2(x - center[0], -(z - center[1]))));
@@ -293,7 +294,7 @@ export function installFountains(layer, model, scene, {summer = false, fixedFram
         if (record.rings?.length && !record.rings.some(rings => polygonContains(x, z, rings))) continue;
         const h = family === 'splash_pad' ? .28 + ((row + column) % 3) * .1
           : Math.min(Number(render.max_jet_height_m) || 3, .7 + ((row * 3 + column * 7) % 7) * .36);
-        const baseY = .525 + model.elevation(x, z) - model.elevation(...record.center);
+        const baseY = streetOffset - .075 + model.elevation(x, z) - model.elevation(...record.center);
         items.push({x: x - record.center[0], z: z - record.center[1], height: h, baseY, phase: row * 1.2 + column * .67});
       }
       addJetInstances(record, items, .47, nozzleMaterial, jetMaterial, meshes, fields, summer);

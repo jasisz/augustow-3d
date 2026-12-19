@@ -543,9 +543,9 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
   const landStyles = {
     fuel_station: {color: "#777d7c", width: 1, offset: 0.12},
     memorial: { color: '#555b55', width: 1, offset: 0.05 },
-    court: { color: '#658150', width: 1, offset: 0.18 },
-    stadium: { color: '#596c58', width: 1, offset: 0.4 },
-    plaza: { color: surface.plaza, width: 1, offset: 0.46 },
+    court: { color: '#658150', width: 1, offset: 0.12 },
+    stadium: { color: '#596c58', width: 1, offset: 0.17 },
+    plaza: { color: surface.plaza, width: 1, offset: 0.2 },
     water: { color: surface.water, width: 3.2, offset: 1.15 },
     pier: { color: '#b88d61' },
     pile: { color: '#70513a' },
@@ -901,7 +901,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     }
   }
   // The slab edge, underside and a plain parapet of a deck without its own model (docs/FIELDWORK.md): its road
-  // top is the deck street, drawn 0.62 m above the profile; the parapet stands 1 m above that, outside the
+  // top is the deck street, drawn 0.34 m above the profile; the parapet stands 1 m above that, outside the
   // carriageway and any sidewalk drawn on it.
   function addDeckShell(feature, positions) {
     // Points every 4 m or closer, so the shell follows a profile that is not straight between mapped nodes (a

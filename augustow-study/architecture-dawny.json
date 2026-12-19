@@ -38986,7 +38986,7 @@
      }
     ],
     "seed": 9663,
-    "frame": "#efece1",
+    "frame": "#303437",
     "small_m": [
      8.26,
      0.25
@@ -161553,7 +161553,7 @@
      }
     ],
     "seed": 1719,
-    "frame": "#e5e2dd",
+    "frame": "#b6b5b1",
     "door": true,
     "stairs": false
    }
@@ -178620,7 +178620,7 @@
      }
     ],
     "seed": 497,
-    "frame": "#e5e2dd"
+    "frame": "#b4afa9"
    }
   },
   "evidence": "Measured from the GUGiK surface model: front 12.2 m to Nadrzeczna, depth 15.9 m, eave about 5.6 m, top 8.5 m, roof gable (parallel ridge). Street front read off Street View of 2024: a cream house with a front room thrust forward under its own red-brown gable: the gable boarded dark brown with one white window, below it a band of white-framed glazing; creepers on the left. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: house with a glazed front room.",
@@ -281164,7 +281164,7 @@
      }
     ],
     "seed": 3354,
-    "frame": "#e5e2dd",
+    "frame": "#b0aca6",
     "door": true,
     "stairs": false
    }
@@ -344839,186 +344839,6 @@
     },
     {
      "rect_m": [
-      0.74,
-      0.8200000000000001,
-      1.67,
-      2.9299999999999997
-     ],
-     "from_m": 1.42,
-     "to_m": 2.93,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
-      0.7150000000000001,
-      0.76,
-      1.7499999999999998,
-      2.8499999999999996
-     ],
-     "from_m": 1.5,
-     "to_m": 2.85,
-     "color": "#b6b5b1",
-     "top": "#b6b5b1"
-    },
-    {
-     "rect_m": [
-      0.7000000000000001,
-      0.73,
-      2.2649999999999997,
-      2.335
-     ],
-     "from_m": 1.5,
-     "to_m": 2.85,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
-      0.74,
-      0.8200000000000001,
-      5.57,
-      6.83
-     ],
-     "from_m": 1.42,
-     "to_m": 2.93,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
-      0.7150000000000001,
-      0.76,
-      5.65,
-      6.75
-     ],
-     "from_m": 1.5,
-     "to_m": 2.85,
-     "color": "#b6b5b1",
-     "top": "#b6b5b1"
-    },
-    {
-     "rect_m": [
-      0.7000000000000001,
-      0.73,
-      6.165,
-      6.235
-     ],
-     "from_m": 1.5,
-     "to_m": 2.85,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
-      0.74,
-      0.8200000000000001,
-      3.8200000000000003,
-      4.98
-     ],
-     "from_m": 4.42,
-     "to_m": 5.93,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
-      0.7150000000000001,
-      0.76,
-      3.9000000000000004,
-      4.9
-     ],
-     "from_m": 4.5,
-     "to_m": 5.85,
-     "color": "#b6b5b1",
-     "top": "#b6b5b1"
-    },
-    {
-     "rect_m": [
-      0.7000000000000001,
-      0.73,
-      4.365,
-      4.4350000000000005
-     ],
-     "from_m": 4.5,
-     "to_m": 5.85,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
-      0.74,
-      0.8200000000000001,
-      1.92,
-      2.6799999999999997
-     ],
-     "from_m": 4.32,
-     "to_m": 5.180000000000001,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
-      0.7150000000000001,
-      0.76,
-      1.9999999999999998,
-      2.5999999999999996
-     ],
-     "from_m": 4.4,
-     "to_m": 5.1000000000000005,
-     "color": "#b6b5b1",
-     "top": "#b6b5b1"
-    },
-    {
-     "rect_m": [
-      0.7000000000000001,
-      0.73,
-      2.2649999999999997,
-      2.335
-     ],
-     "from_m": 4.4,
-     "to_m": 5.1000000000000005,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
-      0.74,
-      0.8200000000000001,
-      6.22,
-      6.9799999999999995
-     ],
-     "from_m": 4.32,
-     "to_m": 5.180000000000001,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
-      0.7150000000000001,
-      0.76,
-      6.3,
-      6.8999999999999995
-     ],
-     "from_m": 4.4,
-     "to_m": 5.1000000000000005,
-     "color": "#b6b5b1",
-     "top": "#b6b5b1"
-    },
-    {
-     "rect_m": [
-      0.7000000000000001,
-      0.73,
-      6.5649999999999995,
-      6.635
-     ],
-     "from_m": 4.4,
-     "to_m": 5.1000000000000005,
-     "color": "#afaeaa",
-     "top": "#afaeaa"
-    },
-    {
-     "rect_m": [
       10.38,
       10.46,
       4.47,
@@ -345069,7 +344889,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): main part 9.6 x 9.2 m, eaves 3.9 m, ridge 7.8 m; the shop bay reaches 2.6 m towards the street beyond the mapped outline with a covered terrace on top, its roof 6.0 m high at the edge; low roofs on both sides of it, a wide rear dormer. Read off the photograph(s) and estimated: white plaster over a black stone plinth, anthracite tile-patterned roof, a covered corner terrace with a dark boarded parapet (its shop sign is left out on purpose), a wide shop window, an entrance porch on dark posts with side steps. Seen: the front and both gables. The terrace wall behind the parapet, the window under the right porch roof and the exact places of the gable windows are estimates; the rear was only seen from above (survey, orthophoto) and has no windows here. Age, estimated from the looks only: rebuilt lately; nothing old to see. The outline is the OpenStreetMap footprint. The left and right side: openings measured off Street View.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): main part 9.6 x 9.2 m, eaves 3.9 m, ridge 7.8 m; the shop bay reaches 2.6 m towards the street beyond the mapped outline with a covered terrace on top, its roof 6.0 m high at the edge; low roofs on both sides of it, a wide rear dormer. Read off the photograph(s) and estimated: white plaster over a black stone plinth, anthracite tile-patterned roof, a covered corner terrace with a dark boarded parapet (its shop sign is left out on purpose), a wide shop window, an entrance porch on dark posts with side steps. Seen: the front and both gables. The terrace wall behind the parapet, the window under the right porch roof and the exact places of the gable windows are estimates; the rear was only seen from above (survey, orthophoto) and has no windows here. Age, estimated from the looks only: rebuilt lately; nothing old to see. The outline is the OpenStreetMap footprint. The right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -347490,78 +347310,6 @@
     },
     {
      "rect_m": [
-      0.6399999999999999,
-      0.72,
-      6.57,
-      7.83
-     ],
-     "from_m": 1.42,
-     "to_m": 2.7800000000000002,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      0.615,
-      0.6599999999999999,
-      6.65,
-      7.75
-     ],
-     "from_m": 1.5,
-     "to_m": 2.7,
-     "color": "#4d5a62",
-     "top": "#4d5a62"
-    },
-    {
-     "rect_m": [
-      0.6,
-      0.6299999999999999,
-      7.165,
-      7.235
-     ],
-     "from_m": 1.5,
-     "to_m": 2.7,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      0.6399999999999999,
-      0.72,
-      4.27,
-      5.73
-     ],
-     "from_m": 4.62,
-     "to_m": 5.98,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
-      0.615,
-      0.6599999999999999,
-      4.35,
-      5.65
-     ],
-     "from_m": 4.7,
-     "to_m": 5.9,
-     "color": "#4d5a62",
-     "top": "#4d5a62"
-    },
-    {
-     "rect_m": [
-      0.6,
-      0.6299999999999999,
-      4.965,
-      5.035
-     ],
-     "from_m": 4.7,
-     "to_m": 5.9,
-     "color": "#f0efeb",
-     "top": "#f0efeb"
-    },
-    {
-     "rect_m": [
       18.18,
       18.259999999999998,
       3.42,
@@ -347624,7 +347372,7 @@
     ]
    ]
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): main part 14.8 x 8.5 m, eaves 4.2 m, ridge 7.9 m along the street, a lean-to 2.7 m wide at the right end that reaches 1 m beyond the mapped outline, rear additions 2.4 to 3.8 m high and a wide rear dormer. Read off the photograph(s) and estimated: a long low house in pale mint plaster on a ledged grey plinth, four tall windows with transoms in white surrounds, a gabled timber porch on brown posts with a blue board parapet, red corrugated sheet, two brick chimneys on the ridge, three roof windows. Seen: the front and the left gable. The rear windows and the window of the right gable are estimates. Age, estimated from the looks only: pre-1940 looks plausible. Long storey-high house with tall transomed windows, steep gable roof and a timber porch; the same type as the old houses of ul. Tartaczna. The outline is the OpenStreetMap footprint. The left and right side: openings measured off Street View.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): main part 14.8 x 8.5 m, eaves 4.2 m, ridge 7.9 m along the street, a lean-to 2.7 m wide at the right end that reaches 1 m beyond the mapped outline, rear additions 2.4 to 3.8 m high and a wide rear dormer. Read off the photograph(s) and estimated: a long low house in pale mint plaster on a ledged grey plinth, four tall windows with transoms in white surrounds, a gabled timber porch on brown posts with a blue board parapet, red corrugated sheet, two brick chimneys on the ridge, three roof windows. Seen: the front and the left gable. The rear windows and the window of the right gable are estimates. Age, estimated from the looks only: pre-1940 looks plausible. Long storey-high house with tall transomed windows, steep gable roof and a timber porch; the same type as the old houses of ul. Tartaczna. The outline is the OpenStreetMap footprint. The right side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -406132,54 +405880,6 @@
      ],
      "from_m": 9.5,
      "to_m": 10.8,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      0.04,
-      0.12,
-      2.865,
-      4.335
-     ],
-     "from_m": 2.51,
-     "to_m": 4.29,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      0.04,
-      0.12,
-      2.865,
-      4.335
-     ],
-     "from_m": 5.71,
-     "to_m": 7.49,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      0.04,
-      0.12,
-      8.265,
-      9.735
-     ],
-     "from_m": 2.51,
-     "to_m": 4.29,
-     "color": "#e5e2dd",
-     "top": "#e5e2dd"
-    },
-    {
-     "rect_m": [
-      0.04,
-      0.12,
-      8.265,
-      9.735
-     ],
-     "from_m": 5.71,
-     "to_m": 7.49,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -476820,6 +476520,1713 @@
    {
     "name": "OpenStreetMap contributors",
     "url": "https://www.openstreetmap.org/way/247017174",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247159925",
+  "recipe": "estate_block",
+  "name": "Bliźniak, część z jasną ścianą, ul. Złota 14",
+  "anchors": {
+   "front": [
+    22.9728228,
+    53.8523386
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": 0.1,
+   "sills_m": [
+    1.0
+   ],
+   "colors": {
+    "trim": "#d9d7d3",
+    "frame": "#e5e2dd",
+    "glass": "#b5b4af",
+    "sheet": "#d9d7d3",
+    "base": "#d9d7d3",
+    "accent": "#d9d7d3",
+    "wall": "#d9d7d3",
+    "roof": "#b5b0ab",
+    "plinth": "#cac8c2"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      7.1,
+      1.0,
+      9.2
+     ],
+     "height_m": 5.45,
+     "plinth_m": 0.4,
+     "color": "#d9d7d3"
+    }
+   ],
+   "stacks": [],
+   "paint": [],
+   "roofs": [
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      0,
+      7.1,
+      1.0,
+      9.2
+     ],
+     "eave_m": 5.6,
+     "ridge_m": 9.5,
+     "overhang_m": 0.35,
+     "color": "#b5b0ab",
+     "gable": "#d9d7d3",
+     "verge_m": [
+      0.3,
+      0.0
+     ]
+    },
+    {
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "rect_m": [
+      0.2,
+      3.7,
+      1.0,
+      5.1
+     ],
+     "eave_m": 5.9,
+     "ridge_m": 8.8,
+     "overhang_m": 0.25,
+     "color": "#b5b0ab",
+     "gable": "#d9d7d3",
+     "verge_m": [
+      0.25,
+      0.0
+     ]
+    },
+    {
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "rect_m": [
+      3.6,
+      7.0,
+      5.1,
+      9.2
+     ],
+     "eave_m": 8.0,
+     "ridge_m": 9.9,
+     "overhang_m": 0.1,
+     "color": "#b5b0ab",
+     "gable": "#d9d7d3",
+     "verge_m": [
+      0.0,
+      0.1
+     ]
+    }
+   ],
+   "lettering": [],
+   "blocks": [
+    {
+     "rect_m": [
+      0.2,
+      3.7,
+      1.0,
+      5.1
+     ],
+     "from_m": 5.5,
+     "to_m": 5.89,
+     "color": "#d9d7d3",
+     "top": "#d9d7d3"
+    },
+    {
+     "rect_m": [
+      3.6,
+      7.0,
+      5.1,
+      9.2
+     ],
+     "from_m": 5.5,
+     "to_m": 7.99,
+     "color": "#d9d7d3",
+     "top": "#d9d7d3"
+    },
+    {
+     "rect_m": [
+      1.415,
+      2.485,
+      0.94,
+      1.02
+     ],
+     "from_m": 6.21,
+     "to_m": 7.59,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.5,
+      2.4,
+      0.915,
+      0.96
+     ],
+     "from_m": 6.3,
+     "to_m": 7.5,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      1.922,
+      1.978,
+      0.89,
+      0.935
+     ],
+     "from_m": 6.3,
+     "to_m": 7.5,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.315,
+      2.585,
+      0.94,
+      1.02
+     ],
+     "from_m": 3.21,
+     "to_m": 4.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.4,
+      2.5,
+      0.915,
+      0.96
+     ],
+     "from_m": 3.3,
+     "to_m": 4.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      1.922,
+      1.978,
+      0.89,
+      0.935
+     ],
+     "from_m": 3.3,
+     "to_m": 4.8,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.815,
+      5.985,
+      0.94,
+      1.02
+     ],
+     "from_m": 3.21,
+     "to_m": 4.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.9,
+      5.9,
+      0.915,
+      0.96
+     ],
+     "from_m": 3.3,
+     "to_m": 4.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      5.373,
+      5.428,
+      0.89,
+      0.935
+     ],
+     "from_m": 3.3,
+     "to_m": 4.8,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.215,
+      2.485,
+      0.94,
+      1.02
+     ],
+     "from_m": 0.71,
+     "to_m": 2.39,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.3,
+      2.4,
+      0.915,
+      0.96
+     ],
+     "from_m": 0.8,
+     "to_m": 2.3,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      1.823,
+      1.878,
+      0.89,
+      0.935
+     ],
+     "from_m": 0.8,
+     "to_m": 2.3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.715,
+      5.985,
+      0.94,
+      1.02
+     ],
+     "from_m": 0.71,
+     "to_m": 2.39,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.8,
+      5.9,
+      0.915,
+      0.96
+     ],
+     "from_m": 0.8,
+     "to_m": 2.3,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      5.322,
+      5.377,
+      0.89,
+      0.935
+     ],
+     "from_m": 0.8,
+     "to_m": 2.3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      6.0,
+      7.05,
+      0.96,
+      1.0
+     ],
+     "from_m": 3.3,
+     "to_m": 4.8,
+     "color": "#b9b7b3",
+     "top": "#b9b7b3"
+    },
+    {
+     "rect_m": [
+      -0.07,
+      0.02,
+      2.0,
+      3.2
+     ],
+     "from_m": 0.1,
+     "to_m": 2.3,
+     "color": "#b7b1ab",
+     "top": "#b7b1ab"
+    },
+    {
+     "rect_m": [
+      -0.1,
+      0,
+      2.1,
+      3.1
+     ],
+     "from_m": 0.1,
+     "to_m": 2.2,
+     "color": "#b9b0aa",
+     "top": "#b9b0aa"
+    },
+    {
+     "rect_m": [
+      -0.45,
+      0,
+      1.85,
+      3.35
+     ],
+     "from_m": -0.5,
+     "to_m": 0.1,
+     "color": "#cac7c2",
+     "top": "#cac7c2"
+    },
+    {
+     "rect_m": [
+      1.165,
+      2.435,
+      9.18,
+      9.26
+     ],
+     "from_m": 0.81,
+     "to_m": 2.39,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.25,
+      2.35,
+      9.24,
+      9.285
+     ],
+     "from_m": 0.9,
+     "to_m": 2.3,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      1.772,
+      1.828,
+      9.265,
+      9.31
+     ],
+     "from_m": 0.9,
+     "to_m": 2.3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.165,
+      2.435,
+      9.18,
+      9.26
+     ],
+     "from_m": 3.31,
+     "to_m": 4.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.25,
+      2.35,
+      9.24,
+      9.285
+     ],
+     "from_m": 3.4,
+     "to_m": 4.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      1.772,
+      1.828,
+      9.265,
+      9.31
+     ],
+     "from_m": 3.4,
+     "to_m": 4.8,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.565,
+      5.835,
+      9.18,
+      9.26
+     ],
+     "from_m": 0.81,
+     "to_m": 2.39,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.65,
+      5.75,
+      9.24,
+      9.285
+     ],
+     "from_m": 0.9,
+     "to_m": 2.3,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      5.173,
+      5.228,
+      9.265,
+      9.31
+     ],
+     "from_m": 0.9,
+     "to_m": 2.3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.565,
+      5.835,
+      9.18,
+      9.26
+     ],
+     "from_m": 3.31,
+     "to_m": 4.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.65,
+      5.75,
+      9.24,
+      9.285
+     ],
+     "from_m": 3.4,
+     "to_m": 4.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      5.173,
+      5.228,
+      9.265,
+      9.31
+     ],
+     "from_m": 3.4,
+     "to_m": 4.8,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      4.665,
+      5.535
+     ],
+     "from_m": 3.51,
+     "to_m": 4.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      4.75,
+      5.45
+     ],
+     "from_m": 3.6,
+     "to_m": 4.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.02,
+      4.565,
+      5.635
+     ],
+     "from_m": 6.61,
+     "to_m": 7.99,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      -0.085,
+      -0.04,
+      4.65,
+      5.55
+     ],
+     "from_m": 6.7,
+     "to_m": 7.9,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      -0.11,
+      -0.065,
+      5.072,
+      5.127
+     ],
+     "from_m": 6.7,
+     "to_m": 7.9,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      0,
+      7.1,
+      1.0,
+      9.2
+     ],
+     "from_m": 5.4,
+     "to_m": 5.59,
+     "color": "#d9d7d3",
+     "top": "#d9d7d3"
+    }
+   ],
+   "outline_m": [
+    [
+     0.0,
+     7.1,
+     1.0,
+     9.2
+    ]
+   ]
+  },
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 7.1 x 8.2 m, eaves 5.6 m, gable roof to 9.5 m with its ridge along the street. Read off the photograph(s) and estimated: the left half of a pair under one tiled roof: light blue-grey plaster, a steep gable over the front and a dark field beside the window. Seen: the front as in 2024 and the left side as in 2012, when the upper floor was still clad in red-brown boards over bare white brick. The left side wall was looked at too; what trees and fences hide there, the other side and the rear are estimates. Age, estimated from the looks only: pre-1940 or 1945 to 1960 looks plausible: an upper floor in boards and steep old gables under later plaster. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
+    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+    "license": "GUGiK (PZGiK) open data, free of charge for any use (art. 40a ust. 2 pkt 1 Prawa geodezyjnego i kartograficznego)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, ul. Złota, Augustów, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "GUGiK orthophoto (StandardResolution)",
+    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
+    "license": "Open data of GUGiK; used for roof outlines",
+    "date": "2026-12",
+    "status": "Derived"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247159925",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247159932",
+  "recipe": "estate_block",
+  "name": "Bliźniak, część z garażem, ul. Złota 14A",
+  "anchors": {
+   "front": [
+    22.9727283,
+    53.8522959
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": 0.1,
+   "sills_m": [
+    1.0
+   ],
+   "colors": {
+    "trim": "#cfccc7",
+    "frame": "#e5e2dd",
+    "glass": "#b5b4af",
+    "sheet": "#cfccc7",
+    "base": "#cfccc7",
+    "accent": "#cfccc7",
+    "wall": "#cfccc7",
+    "roof": "#b5b0ab",
+    "plinth": "#c6c4be"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0.2,
+      6.4,
+      1.0,
+      9.0
+     ],
+     "height_m": 5.45,
+     "plinth_m": 0.4,
+     "color": "#cfccc7"
+    },
+    {
+     "rect_m": [
+      6.3,
+      10.1,
+      3.5,
+      9.0
+     ],
+     "height_m": 4.75,
+     "plinth_m": 0.3,
+     "color": "#cfccc7"
+    }
+   ],
+   "stacks": [],
+   "paint": [],
+   "roofs": [
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      0.2,
+      6.4,
+      1.0,
+      9.0
+     ],
+     "eave_m": 5.6,
+     "ridge_m": 9.4,
+     "overhang_m": 0.35,
+     "color": "#b5b0ab",
+     "gable": "#cfccc7",
+     "verge_m": [
+      0.0,
+      0.35
+     ]
+    },
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      6.4,
+      10.1,
+      3.5,
+      9.0
+     ],
+     "eave_m": 4.9,
+     "ridge_m": 6.5,
+     "overhang_m": 0.3,
+     "color": "#b5b0ab",
+     "gable": "#cfccc7",
+     "verge_m": [
+      0.0,
+      0.3
+     ]
+    },
+    {
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "rect_m": [
+      1.9,
+      5.1,
+      1.0,
+      5.0
+     ],
+     "eave_m": 5.9,
+     "ridge_m": 8.5,
+     "overhang_m": 0.3,
+     "color": "#b5b0ab",
+     "gable": "#cfccc7",
+     "verge_m": [
+      0.3,
+      0.0
+     ]
+    },
+    {
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "rect_m": [
+      7.4,
+      9.0,
+      3.5,
+      5.5
+     ],
+     "eave_m": 5.1,
+     "ridge_m": 6.1,
+     "overhang_m": 0.15,
+     "color": "#b5b0ab",
+     "gable": "#cfccc7",
+     "verge_m": [
+      0.15,
+      0.0
+     ]
+    }
+   ],
+   "lettering": [],
+   "blocks": [
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      3.5,
+      3.844
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      3.5,
+      3.844
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      3.844,
+      4.188
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      3.844,
+      4.188
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      4.188,
+      4.531
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      4.188,
+      4.531
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      4.531,
+      4.875
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      4.531,
+      4.875
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      4.875,
+      5.219
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      4.875,
+      5.219
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      5.219,
+      5.562
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      5.219,
+      5.562
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      5.562,
+      5.906
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      5.562,
+      5.906
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      5.906,
+      6.25
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      5.906,
+      6.25
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      6.25,
+      6.594
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      6.25,
+      6.594
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      6.594,
+      6.938
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      6.594,
+      6.938
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      6.938,
+      7.281
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      6.938,
+      7.281
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      7.281,
+      7.625
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      7.281,
+      7.625
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      7.625,
+      7.969
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      7.625,
+      7.969
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      7.969,
+      8.312
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      7.969,
+      8.312
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      8.312,
+      8.656
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      8.312,
+      8.656
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.15,
+      10.25,
+      8.656,
+      9.0
+     ],
+     "from_m": 4.82,
+     "to_m": 5.0,
+     "color": "#b5b0ab",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      6.27,
+      10.13,
+      8.656,
+      9.0
+     ],
+     "from_m": 4.75,
+     "to_m": 4.82,
+     "color": "#cfccc7",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      1.9,
+      5.1,
+      1.0,
+      5.0
+     ],
+     "from_m": 5.5,
+     "to_m": 5.89,
+     "color": "#cfccc7",
+     "top": "#cfccc7"
+    },
+    {
+     "rect_m": [
+      2.915,
+      4.185,
+      0.94,
+      1.02
+     ],
+     "from_m": 6.21,
+     "to_m": 7.59,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      3.0,
+      4.1,
+      0.915,
+      0.96
+     ],
+     "from_m": 6.3,
+     "to_m": 7.5,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      3.522,
+      3.577,
+      0.89,
+      0.935
+     ],
+     "from_m": 6.3,
+     "to_m": 7.5,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.315,
+      2.485,
+      0.94,
+      1.02
+     ],
+     "from_m": 3.21,
+     "to_m": 4.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.4,
+      2.4,
+      0.915,
+      0.96
+     ],
+     "from_m": 3.3,
+     "to_m": 4.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      1.872,
+      1.927,
+      0.89,
+      0.935
+     ],
+     "from_m": 3.3,
+     "to_m": 4.8,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      2.915,
+      4.285,
+      0.94,
+      1.02
+     ],
+     "from_m": 3.21,
+     "to_m": 4.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      3.0,
+      4.2,
+      0.915,
+      0.96
+     ],
+     "from_m": 3.3,
+     "to_m": 4.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      3.573,
+      3.627,
+      0.89,
+      0.935
+     ],
+     "from_m": 3.3,
+     "to_m": 4.8,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.415,
+      2.585,
+      0.94,
+      1.02
+     ],
+     "from_m": 0.81,
+     "to_m": 2.39,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.5,
+      2.5,
+      0.915,
+      0.96
+     ],
+     "from_m": 0.9,
+     "to_m": 2.3,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      1.972,
+      2.027,
+      0.89,
+      0.935
+     ],
+     "from_m": 0.9,
+     "to_m": 2.3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      3.9,
+      6.2,
+      0.95,
+      1.0
+     ],
+     "from_m": 0.1,
+     "to_m": 2.4,
+     "color": "#b7b5af",
+     "top": "#b7b5af"
+    },
+    {
+     "rect_m": [
+      3.85,
+      4.95,
+      0.93,
+      1.02
+     ],
+     "from_m": 0.2,
+     "to_m": 2.4,
+     "color": "#b7b1ab",
+     "top": "#b7b1ab"
+    },
+    {
+     "rect_m": [
+      3.95,
+      4.85,
+      0.9,
+      1.0
+     ],
+     "from_m": 0.2,
+     "to_m": 2.3,
+     "color": "#b0b0aa",
+     "top": "#b0b0aa"
+    },
+    {
+     "rect_m": [
+      3.7,
+      6.4,
+      -0.1,
+      1.0
+     ],
+     "from_m": 2.4,
+     "to_m": 2.75,
+     "color": "#d2d0ca",
+     "top": "#b5b0ab"
+    },
+    {
+     "rect_m": [
+      3.7,
+      3.9,
+      -0.1,
+      0.1
+     ],
+     "from_m": -0.5,
+     "to_m": 2.4,
+     "color": "#d2d0ca",
+     "top": "#d2d0ca"
+    },
+    {
+     "rect_m": [
+      5.0,
+      5.2,
+      -0.1,
+      0.1
+     ],
+     "from_m": -0.5,
+     "to_m": 2.4,
+     "color": "#d2d0ca",
+     "top": "#d2d0ca"
+    },
+    {
+     "rect_m": [
+      6.2,
+      6.4,
+      -0.1,
+      0.1
+     ],
+     "from_m": -0.5,
+     "to_m": 2.4,
+     "color": "#d2d0ca",
+     "top": "#d2d0ca"
+    },
+    {
+     "rect_m": [
+      7.0,
+      9.4,
+      3.44,
+      3.5
+     ],
+     "from_m": 0.0,
+     "to_m": 2.4,
+     "color": "#b0aba5",
+     "top": "#b0aba5"
+    },
+    {
+     "rect_m": [
+      7.4,
+      9.0,
+      3.5,
+      5.5
+     ],
+     "from_m": 4.8,
+     "to_m": 5.09,
+     "color": "#cfccc7",
+     "top": "#cfccc7"
+    },
+    {
+     "rect_m": [
+      7.615,
+      8.785,
+      3.44,
+      3.52
+     ],
+     "from_m": 3.41,
+     "to_m": 5.29,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      7.7,
+      8.7,
+      3.415,
+      3.46
+     ],
+     "from_m": 3.5,
+     "to_m": 5.2,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      8.172,
+      8.227,
+      3.39,
+      3.435
+     ],
+     "from_m": 3.5,
+     "to_m": 5.2,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.165,
+      2.435,
+      8.98,
+      9.06
+     ],
+     "from_m": 0.81,
+     "to_m": 2.39,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.25,
+      2.35,
+      9.04,
+      9.085
+     ],
+     "from_m": 0.9,
+     "to_m": 2.3,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      1.772,
+      1.828,
+      9.065,
+      9.11
+     ],
+     "from_m": 0.9,
+     "to_m": 2.3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.165,
+      2.435,
+      8.98,
+      9.06
+     ],
+     "from_m": 3.31,
+     "to_m": 4.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      1.25,
+      2.35,
+      9.04,
+      9.085
+     ],
+     "from_m": 3.4,
+     "to_m": 4.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      1.772,
+      1.828,
+      9.065,
+      9.11
+     ],
+     "from_m": 3.4,
+     "to_m": 4.8,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.165,
+      5.435,
+      8.98,
+      9.06
+     ],
+     "from_m": 0.81,
+     "to_m": 2.39,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.25,
+      5.35,
+      9.04,
+      9.085
+     ],
+     "from_m": 0.9,
+     "to_m": 2.3,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      4.772,
+      4.827,
+      9.065,
+      9.11
+     ],
+     "from_m": 0.9,
+     "to_m": 2.3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.165,
+      5.435,
+      8.98,
+      9.06
+     ],
+     "from_m": 3.31,
+     "to_m": 4.89,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      4.25,
+      5.35,
+      9.04,
+      9.085
+     ],
+     "from_m": 3.4,
+     "to_m": 4.8,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      4.772,
+      4.827,
+      9.065,
+      9.11
+     ],
+     "from_m": 3.4,
+     "to_m": 4.8,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      5.35,
+      5.85,
+      5.15,
+      5.65
+     ],
+     "from_m": 9.0,
+     "to_m": 10.2,
+     "color": "#bab6b0",
+     "top": "#bab6b0",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.29,
+      5.91,
+      5.09,
+      5.71
+     ],
+     "from_m": 10.2,
+     "to_m": 10.3,
+     "color": "#bdbab4",
+     "top": "#bdbab4"
+    },
+    {
+     "rect_m": [
+      6.38,
+      6.46,
+      4.44,
+      5.56
+     ],
+     "from_m": 6.27,
+     "to_m": 7.7,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      6.44,
+      6.485,
+      4.525,
+      5.475
+     ],
+     "from_m": 6.36,
+     "to_m": 7.61,
+     "color": "#b5b4af",
+     "top": "#b5b4af"
+    },
+    {
+     "rect_m": [
+      6.465,
+      6.51,
+      4.973,
+      5.027
+     ],
+     "from_m": 6.36,
+     "to_m": 7.61,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      0.2,
+      6.4,
+      1.0,
+      9.0
+     ],
+     "from_m": 5.4,
+     "to_m": 5.59,
+     "color": "#cfccc7",
+     "top": "#cfccc7"
+    },
+    {
+     "rect_m": [
+      6.3,
+      10.1,
+      3.5,
+      9.0
+     ],
+     "from_m": 4.7,
+     "to_m": 4.89,
+     "color": "#cfccc7",
+     "top": "#cfccc7"
+    }
+   ],
+   "outline_m": [
+    [
+     0.2,
+     6.4,
+     1.0,
+     9.0
+    ],
+    [
+     6.3,
+     10.1,
+     3.5,
+     9.0
+    ]
+   ]
+  },
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 6.2 x 8.0 m, eaves 5.6 m, gable roof to 9.4 m with its ridge along the street. Read off the photograph(s) and estimated: the right half of the pair: rough grey plaster, a gabled dormer, an arched porch and a lower wing with a garage under a pointed window. Seen: the front. The rear and every side that the street does not show are estimates. Age, estimated from the looks only: 1995 to 2010 for the visible form; in 2012 it looked as it does now. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
+    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+    "license": "GUGiK (PZGiK) open data, free of charge for any use (art. 40a ust. 2 pkt 1 Prawa geodezyjnego i kartograficznego)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, ul. Złota, Augustów, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "GUGiK orthophoto (StandardResolution)",
+    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
+    "license": "Open data of GUGiK; used for roof outlines",
+    "date": "2026-12",
+    "status": "Derived"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247159932",
     "license": "ODbL 1.0",
     "date": "2026-12-18",
     "status": "Observed"

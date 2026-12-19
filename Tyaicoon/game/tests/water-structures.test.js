@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {computeTile} from '../src/geometry.js';
+import {streetOffset} from '../src/street-space.js';
 import {createSharedResources, tileInfo, wrapV1} from '../src/tile-build.js';
 import {describe, selectableType} from '../src/hud/selectable.js';
 import {buildDetails} from '../src/hud/details-kinds.js';
@@ -128,8 +129,8 @@ test('a sett carriageway and two separately pickable paved sidewalks above a 90 
     assert.notEqual(pavement.features[0], pavement.features[1]);
     const walks = points(pavement), split = 3 * pavement.ends[0];
     for (const [strip, lo, hi, rise] of [
-      [points(surfaces.find(s => s.kind === 'roadSetts')), -3, 3, .62],
-      [walks.slice(0, split), -5, -3, .74], [walks.slice(split), 3, 7, .74],
+      [points(surfaces.find(s => s.kind === 'roadSetts')), -3, 3, streetOffset],
+      [walks.slice(0, split), -5, -3, streetOffset + .12], [walks.slice(split), 3, 7, streetOffset + .12],
     ]) {
       assert.deepEqual(range(strip, 2), [lo, hi]);
       assert.ok(Math.abs(area(strip) - 100 * (hi - lo)) < .001);
@@ -140,8 +141,8 @@ test('a sett carriageway and two separately pickable paved sidewalks above a 90 
     for (const bank of [-45, 45]) assert.ok(slab.some(([x, y]) => Math.abs(x - bank) < 1 && y < 0));
     for (const x0 of [-22.5, 0, 22.5]) assert.ok(slab.some(([x, y]) => Math.abs(x - x0) < 1 && y < 0));
     const rail = points(batch(out, 'railing'));
-    for (const side of [-5, 7]) assert.ok(rail.some(([x, y, z]) => Math.abs(z - side) < .3 && y > profile(x, z) + 1.75));
-    for (const [kind, x, zs, rise] of [['roadSetts', -50, [-3, 3], .62], ['pavement', 50, [3, 7], .74]]) {
+    for (const side of [-5, 7]) assert.ok(rail.some(([x, y, z]) => Math.abs(z - side) < .3 && y > profile(x, z) + 1.13 + streetOffset));
+    for (const [kind, x, zs, rise] of [['roadSetts', -50, [-3, 3], streetOffset], ['pavement', 50, [3, 7], streetOffset + .12]]) {
       const approach = points(out.street.surfaces.find(s => s.kind === kind));
       for (const z of zs) assert.ok(approach.some(([u, y, v]) => close(u, x) && close(v, z) && close(y, profile(x, z) + rise)));
     }
@@ -179,14 +180,14 @@ test('the approach clears a terrain crest behind each abutment and meets the dec
     assert.ok(close(approach(sign * 40, 0), elevation(sign * 40, 0)));
     const edge = roadMesh.filter(([x,,z]) => x * sign > 0 && z > 0)
       .sort((a, b) => sign * (a[0] - b[0]));
-    assert.ok(close(edge[0][1], deck(sign * 20, 3) + .62));
+    assert.ok(close(edge[0][1], deck(sign * 20, 3) + streetOffset));
     for (let i = 1; i < edge.length; i++) {
       const [x0, y0] = edge[i - 1], [x1, y1] = edge[i];
       if (x0 === x1) continue;
       for (let j = 0; j <= 10; j++) {
         const x = x0 + (x1 - x0) * j / 10, y = y0 + (y1 - y0) * j / 10;
         assert.ok(y > elevation(x, 0), 'ground cannot break through between stations');
-        assert.ok(Math.abs(y - (approach(x, 0) + .62)) < .05, 'vehicles follow the ramp');
+        assert.ok(Math.abs(y - (approach(x, 0) + streetOffset)) < .05, 'vehicles follow the ramp');
       }
     }
   }

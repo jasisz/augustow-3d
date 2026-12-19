@@ -1,3 +1,4 @@
+import {streetOffset} from './street-space.js';
 import {Matrix4,Vector3} from 'three';
 import {vehicleTemplate} from './vehicle-fleet.js';
 import {transitControls} from './transit-controls.js';
@@ -162,7 +163,7 @@ export async function streetTransit({data,baseUrl,scene,model,roads,camera,contr
       // A distant box needs only the planned position and heading: no articulation, slope or footprints.
       if (!full && distance>farDetailMetres) {
         const [bx,bz]=model.project(state.xy);
-        boxMatrix.makeRotationY(state.xy[2]).setPosition(bx,elevation(state.xy,bx,bz,state.alignedLane)+.43,bz);
+        boxMatrix.makeRotationY(state.xy[2]).setPosition(bx,elevation(state.xy,bx,bz,state.alignedLane)+streetOffset+.02,bz);
         let box=farSpec.get(spec);
         if (!box) farSpec.set(spec,box={...spec,body:'bus',height:spec.height??3.15});
         far.place({id,spec:box,matrix:boxMatrix,paint:spec.paint,night,braking:state.braking,indicator:state.indicator,seconds:tripTime,speck});
@@ -174,10 +175,10 @@ export async function streetTransit({data,baseUrl,scene,model,roads,camera,contr
       }
       const rig=transitRig(state,spec),yaw=rig.xy[2];
       const [rootX,rootZ]=model.project(rig.xy);
-      const rootY=elevation(rig.xy,rootX,rootZ,state.boardingLane??state.alignedLane)+.48;
+      const rootY=elevation(rig.xy,rootX,rootZ,state.boardingLane??state.alignedLane)+streetOffset+.02;
       const rear=rig.tailAxle;
       const [rx,rz]=model.project(rear);
-      const slope=Math.atan2(rootY-.48-elevation(rear,rx,rz),Math.max(1,Math.hypot(rootX-rx,rootZ-rz)));
+      const slope=Math.atan2(rootY-streetOffset-.02-elevation(rear,rx,rz),Math.max(1,Math.hypot(rootX-rx,rootZ-rz)));
       if (full) {
         asset.displayState=state;
         asset.root.position.set(rootX,rootY,rootZ);
@@ -197,11 +198,11 @@ export async function streetTransit({data,baseUrl,scene,model,roads,camera,contr
         // far.place puts the box .43 m below the matrix origin (the car lamp height of road traffic). Boxes stand at
         // the planned position near and far alike.
         const [bx,bz]=model.project(state.xy);
-        boxMatrix.makeRotationY(state.xy[2]).setPosition(bx,elevation(state.xy,bx,bz,state.alignedLane)+.43,bz);
+        boxMatrix.makeRotationY(state.xy[2]).setPosition(bx,elevation(state.xy,bx,bz,state.alignedLane)+streetOffset+.02,bz);
         far.place({id,spec:box,matrix:boxMatrix,paint:spec.paint,night,braking:state.braking,indicator:state.indicator,seconds:tripTime,speck});
       }
       for(const section of transitFootprints({...state,rig},spec,model.project)){
-        drawn.push({...section,t:tripTime,y:rootY-.48+(section.x-rootX)*Math.cos(yaw)*Math.tan(slope)
+        drawn.push({...section,t:tripTime,y:rootY-streetOffset-.02+(section.x-rootX)*Math.cos(yaw)*Math.tan(slope)
           -(section.z-rootZ)*Math.sin(yaw)*Math.tan(slope)});
       }
     }

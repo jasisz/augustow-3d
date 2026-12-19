@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {streetOffset} from '../src/street-space.js';
 import {computeTile} from '../src/geometry.js';
 import {wrapV1, tileInfo} from '../src/tile-build.js';
 
 // docs/BRIDGES-TUNNELS.md: a generic bridge centerline is a deck profile under its own id (vehicles of the flow and
-// of a bound lane ride on it), its ribbon is drawn 0.62 m above that profile like a street, and its ends meet the
+// of a bound lane ride on it), its ribbon is drawn 0.34 m above that profile like a street, and its ends meet the
 // approaches; a road tunnel that meets an open road gets a portal.
 const point = (x, y) => [25 + x / 64000, 54 + y / 111132];
 const line = (id, coordinates, properties) => ({type: 'Feature', id, geometry: {type: 'LineString', coordinates}, properties});
@@ -31,18 +32,18 @@ test('a generic bridge is one deck profile for its ribbon and its vehicles', () 
   assert.ok(Math.abs(profile(x0, z0) - decks.elevation(x0, z0)) < 1e-6, 'the deck meets the ground at its end');
   assert.ok(profile(xm, zm) - decks.elevation(xm, zm) > 5, 'the deck spans the valley');
   const full = computeTile(tile, info);
-  // Drawn as a street on the profile (asphalt 0.62 m above it), with a shell whose parapet stands 1 m above that.
+  // Drawn as a street on the profile (asphalt 0.34 m above it), with a shell whose parapet stands 1 m above that.
   const deck = full.decks.find(d => d.id === 'osm-way-1-bridge-0');
   assert.ok(deck, 'the bridge has a deck street');
   const asphalt = deck.street.surfaces.find(s => s.kind === 'asphalt').geometry.attributes.position.array;
   for (let i = 0; i < asphalt.length; i += 3) {
     const lift = asphalt[i + 1] - profile(asphalt[i], asphalt[i + 2]);
-    assert.ok(Math.abs(lift - 0.62) < 0.08, `street lift ${lift}`);
+    assert.ok(Math.abs(lift - streetOffset) < 0.08, `street lift ${lift}`);
   }
   const shell = full.items.find(i => i.material === 'geo:bridge').geometry.attributes.position.array;
   const lifts = [];
   for (let i = 0; i < shell.length; i += 3) lifts.push(shell[i + 1] - profile(shell[i], shell[i + 2]));
-  assert.ok(Math.max(...lifts) > 1.5 && Math.min(...lifts) < -0.5, 'parapet above the street and a slab below it');
+  assert.ok(Math.max(...lifts) > 0.88 + streetOffset && Math.min(...lifts) < -0.5, 'parapet above the street and a slab below it');
 });
 
 test('a tunnel end gets a portal only where it enters ground or a building', () => {

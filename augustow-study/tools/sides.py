@@ -97,7 +97,7 @@ SIDES = {
     "245272662": dict(left=dict(openings=row(5.5, 1.35, 1.0, 13.0, frame=W))),
     "245851909": dict(left=dict(openings=[*row(7.4, 1.35, 1.25, 4.9, 9.2, frame=W), *row(4.6, 1.4, 1.4, 4.9, 10.7, frame=W), *row(1.5, 1.4, 1.4, 4.9, 10.7, frame=W)])),
     # ---- Koscielna (a stack stands at its depth behind the front)
-    "244829136": dict(left=dict(stacks=pane("left", 2.6, 1.5, 1.1, 4.2, 8.3) + pane("left", 5.5, 1.5, 1.1, 4.2, 8.3))),
+    "244829136": dict(left=dict(clear=True, stacks=pane("left", 2.6, 1.5, 1.1, 4.2, 8.3) + pane("left", 5.5, 1.5, 1.1, 4.2, 8.3))),
     "244877272": dict(right=dict(stacks=[])),
     "244877273": dict(left=dict(stacks=pane("left", 1.2, 1.5, 1.2, 3.8, 8.6) + pane("left", 4.6, 1.3, 1.1, 6.2))),
     "244877274": dict(left=dict(stacks=pane("left", 1.7, 1.5, 1.35, 2.7) + pane("left", 1.7, 1.5, .95, 5.9) + pane("left", 4.7, 1.5, .95, 6.1))),
@@ -170,10 +170,8 @@ SIDES = {
     "246273488": dict(right=dict(openings=row(5.0, 1.2, 2.5, 5.6))),
     # ---- Kilinskiego
     "245884134": dict(left=dict(stacks=pane("left", 1.4, 1.5, 1.0, 2.4, 5.9)), right=dict(stacks=pane("right", 1.4, 1.45, .9, 4.7) + pane("right", 4.4, .7, .7, 4.0))),
-    "245884133": dict(left=dict(stacks=pane("left", 5.1, 1.3, 1.5, 6.6) + pane("left", 2.1, 1.3, 1.5, 6.6))),
-    "245936021": dict(left=dict(stacks=pane("left", 1.5, 1.35, 1.1, 2.3, 6.2) + pane("left", 4.5, 1.35, 1.0, 4.4) + pane("left", 4.4, .7, .6, 2.3, 6.6)),
-                      right=dict(stacks=pane("right", 4.8, 1.1, .9, 5.0))),
-    "245272605": dict(left=dict(stacks=pane("left", 1.5, 1.2, 1.1, 7.2) + pane("left", 4.7, 1.2, 1.3, 5.0)), right=dict(stacks=pane("right", 5.2, 1.1, 1.2, 4.1))),
+    "245936021": dict(right=dict(stacks=pane("right", 4.8, 1.1, .9, 5.0))),
+    "245272605": dict(right=dict(stacks=pane("right", 5.2, 1.1, 1.2, 4.1))),
     "245946322": dict(left=dict(stacks=pane("left", 1.2, 1.5, 1.1, 3.7)), right=dict(stacks=pane("right", 1.2, 1.5, 1.1, 6.7))),
     "245946321": dict(left=dict(stacks=pane("left", 4.4, 1.2, 1.1, 3.7) + pane("left", 1.2, 1.35, 1.6, 1.9))),
     "245946325": dict(right=dict(stacks=pane("right", 4.3, 1.1, .8, 3.4))),
@@ -190,6 +188,13 @@ def _guessed(b, p, side):
     if not r or r[3] - r[2] > 2.5:
         return False
     return -.2 < r[0] and r[1] <= .06 if side == "left" else r[0] >= edge - .06 and r[1] < edge + .2
+
+
+def _loose(b, p, side):
+    """A thin window-sized board left on a side wall by an earlier guess (`clear` in the entry takes them off)."""
+    r = b["rect_m"]
+    edge = min(x["rect_m"][0] for x in p["bodies"]) if side == "left" else max(x["rect_m"][1] for x in p["bodies"])
+    return r[1] - r[0] < .12 and abs((r[0] + r[1]) / 2 - edge) < .3 and .25 < r[3] - r[2] < 2 and .4 < b["to_m"] - b["from_m"] < 3
 
 
 def _flat(p, w):
@@ -213,7 +218,7 @@ def apply(entries):
             continue
         p = e["params"]
         if e["recipe"] == "estate_block":
-            p["blocks"] = [b for b in p.get("blocks") or [] if not any(_guessed(b, p, side) for side in seen)]
+            p["blocks"] = [b for b in p.get("blocks") or [] if not any(_guessed(b, p, side) or (v.get("clear") and _loose(b, p, side)) for side, v in seen.items())]
         for side in seen.values():
             p["colors"] = p["colors"] | side.get("colors", {})
             if "roof" in side:                                      # the main roof ends in a gable here, not in a hip

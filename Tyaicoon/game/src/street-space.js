@@ -26,7 +26,7 @@ const colors = {
   stopSeat: '#8a6346', stopBin: '#515953', stopPaper: '#e1e3d8',
   shelterRoof: '#515d60',
 };
-export const streetOffset = 0.62;
+export const streetOffset = 0.34;
 const base = streetOffset;
 // Ease both ends of a ramp. Vehicle heights and the road strips share this blend.
 export const approachBlend = (distance, length, ends) => 1 - THREE.MathUtils.smoothstep(distance, 0, Math.min(20, length / ends));

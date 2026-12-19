@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {buildStreetSpace, computeStreetSpace} from '../src/street-space.js';
+import {buildStreetSpace, computeStreetSpace, streetOffset} from '../src/street-space.js';
 import {streetTexture} from '../src/terrain-palette.js';
 import {LinearMipmapLinearFilter, RepeatWrapping} from 'three';
 
@@ -169,7 +169,7 @@ test('bridge footpaths without a join width retain finite vertices and meet the 
     for (let i = 0; i < positions.count; i++) {
       if (positions.getX(i) === 20) {
         lips.add(positions.getZ(i));
-        assert.ok(Math.abs(positions.getY(i) - 3.78) < 1e-5);
+        assert.ok(Math.abs(positions.getY(i) - (3.16 + streetOffset)) < 1e-5);
       }
     }
     assert.deepEqual(lips, new Set([-mouthHalfWidth, mouthHalfWidth]));
@@ -183,8 +183,8 @@ test('a bank path meets both corners of an oblique deck pavement at deck height'
   const points = group.getObjectByName('pavement').geometry.attributes.position;
   const contains = (x, y, z) => Array.from({length: points.count}, (_, i) =>
     Math.hypot(points.getX(i)-x, points.getY(i)-y, points.getZ(i)-z)).some(d => d < 1e-5);
-  assert.ok(contains(0, 0.71, -1));
-  assert.ok(contains(0, 0.71, 1));
-  assert.ok(contains(10, 4.78, -1));
-  assert.ok(contains(11, 4.78, 3));
+  assert.ok(contains(0, streetOffset + 0.09, -1));
+  assert.ok(contains(0, streetOffset + 0.09, 1));
+  assert.ok(contains(10, 4.16 + streetOffset, -1));
+  assert.ok(contains(11, 4.16 + streetOffset, 3));
 });

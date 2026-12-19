@@ -24,9 +24,9 @@ from shapely import STRtree
 from shapely.geometry import Point, shape
 
 # Clearance a crossed way needs below the deck underside (geometry.js withClearance uses the same values) and the
-# drawing offsets between a profile and what is seen: a street 0.62 m above its ground, a deck underside 0.72 m below.
+# drawing offsets between a profile and what is seen: a street 0.34 m above its ground, a deck underside 0.72 m below.
 NEED = {"road": 4.6, "trolley": 5.7, "rail": 5.0, "path": 2.6}
-STREET, UNDERSIDE = 0.62, 0.72
+STREET, UNDERSIDE = 0.34, 0.72
 GRADE = 0.05
 MAX_ALONG_M = 150.0
 MAX_ACROSS_M = 15.0

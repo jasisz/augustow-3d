@@ -1,3 +1,4 @@
+import {streetOffset} from './street-space.js';
 import {AdditiveBlending,CapsuleGeometry,Color,DynamicDrawUsage,InstancedMesh,Matrix4,MeshBasicMaterial,MeshStandardMaterial,Object3D,Vector3} from 'three';
 import {CarMotion, ROAD_TICK_MS, trafficWedge, uploadInstances} from './traffic-motion.js';
 import {fleetInstances,variation,vehicleTemplate} from './vehicle-fleet.js';
@@ -404,7 +405,7 @@ export function streetTraffic({profile,date,model,streaming,controls,clock,scene
     for(const [i,{id,xy}] of people.entries()){
       walkerIds[i]=id; visibleWalkers.add(id);
       const [px,pz]=model.project(xy);
-      transform.position.set(px,model.elevation(px,pz)+1.2,pz);
+      transform.position.set(px,model.elevation(px,pz)+streetOffset+.88,pz);
       transform.rotation.set(0,0,0);transform.updateMatrix();walkers.setMatrixAt(i,transform.matrix);
     }
     walkers.boundingSphere=null;
@@ -434,7 +435,7 @@ export function streetTraffic({profile,date,model,streaming,controls,clock,scene
       const look=looks.get(c.id);
       visibleCars.set(c.id,c);
       const surface=roadSurface(c.deck);
-      transform.position.set(c.x,(c.y??surface(c.x,c.z))+.43,c.z);
+      transform.position.set(c.x,(c.y??surface(c.x,c.z))+streetOffset+.02,c.z);
       const pixels=projectedTrafficLength(camera,transform.position,look.spec.length,viewportHeight);
       if(pixels<minPixels*(selectedTrafficIds.has(c.id)?.8:1))continue;
       transform.rotation.set(0,Math.atan2(-c.dz,c.dx),0);
