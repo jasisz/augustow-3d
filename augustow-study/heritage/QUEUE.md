@@ -274,3 +274,11 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - Zrobione: dwa mostki zwodzone na bulwarze przy Zarzeczu (`lifting_bridge()` w `tools/monuments.py`; dawne schodki wyłączone przez `gone_ways`), cerkiew garnizonowa i domy z pocztówki w „Dawniej”, Rajgrodzka 71–111.
 - Do zrobienia w „Dawniej”: rynek z wieży ok. 1910 (młyn parowy z kominem przy Nowomiejskiej, stróżówka cerkwi ze schodkowym szczytem, cała pierzeja), panorama znad Netty (piętrowy drewniany dom nad rzeką), dawny most zwodzony na kanale, sąd przy Długiej.
 - Dzisiejszy kościół w koszarach: ganki boczne są po obu stronach, 16,9–21,6 m od frontu; dziś model ma jeden i w złym miejscu.
+
+## Told by a resident, 2026-12-19
+- [x] Yacht club before the war: bare brick, confirmed by photographs of 1935-1938 (tools/wskazane.py)
+- [x] Nowomiejska 3: the shopping pavilion with the zigzag roof (way 247011212, tools/wskazane.py)
+- [x] Kwaśna near Nadrzeczna: the tobacco drying barn, gone since, seen in Street View of May 2013 (old view); others still to find
+- [ ] Hunt for old barns everywhere, also in older Street View and on the 1944 aerials
+- [x] Studzieniczna: the presbytery of today is new, the old one burned down (old view: today's house goes)
+- [x] The organist's house: Studzieniczna 9 (way 440044861), rebuilt from 2024 as the parish house; old form from Street View 2012 (tools/wskazane.py)

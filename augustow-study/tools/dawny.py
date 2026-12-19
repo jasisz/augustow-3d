@@ -4,27 +4,39 @@
 
 In colour: buildings the heritage lists date to before 1940, and lost ones rebuilt from photographs. Pale: later buildings
 and those whose date is not known. Lost buildings did not all stand at once, so each name carries its years."""
+import ast
 import json
 import math
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import bialy_domek
 import dates
 import drewniane
 import garrison
 import rozebrane
 import widok
+import rozebrane_ulice
+import wskazane
 from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
 
 HERE = Path(__file__).resolve().parent.parent
-BBOX = [22.9595, 53.8395, 23.0425, 53.8645]        # from the old houses of Rajgrodzka west of the market to the sawmill in Lipowiec, north to the barracks and the yacht club
+BBOX = [22.9595, 53.8395, 23.1120, 53.8670]        # from the old houses of Rajgrodzka west of the market to the chapel of Studzieniczna, north to the barracks and the yacht club
 YEAR = 1939
 KX, KY = 111320 * math.cos(math.radians(53.844)), 111132
 SE, NE = (.819, -.574), (.574, .819)              # the two directions of the town's old grid
 minus = lambda v: (-v[0], -v[1])  # noqa: E731
 PALE = dict(wall_color="#dddbd5", roof_color="#cbc9c4")
+
+
+def joinery():
+    """The collector of windows and boards from townhouses.py, without running that file."""
+    tree = ast.parse((HERE / "tools/townhouses.py").read_text())
+    space = {}
+    exec(compile(ast.Module([n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom)) or isinstance(n, ast.ClassDef) and n.name == "_Joinery"], []), "townhouses.py", "exec"), space)
+    return space["_Joinery"]
 
 
 def faded(value):
@@ -49,8 +61,12 @@ COMMONS = "https://commons.wikimedia.org/wiki/Category:Augustów"
 # Modelled by hand and plainly of after the war by their form: pavilions, cube houses, offices, blocks, garages, Atol.
 LATER = set("""244913029 1085184707 217424476 228291562 244870505 244948049 244873559 245163301 244869342 244949309 245475204
 440039779 245475775 250102561 439609924 439609953 439609919 439610482 439609681 439610499 245150840 228291561 244917846 256564962 291358449
-299798341 1076846532 1076846536 1076846537 1077415768 245869187""".split())
+299798341 1389159424 252113630 252113647 244854927 247011212 1354930485 1076846532 1076846536 1076846537 1077415768 245869187""".split())
 NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kindergarten", "service", "electricity", "greenhouse"}
+
+
+# Standing houses with an older form known: way -> (form, name in the old view or None, evidence).
+OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE
 
 
 def surely_later(way, t, plan, record, name):
@@ -462,7 +478,7 @@ def main():
     root[:] = [e for e in root if not (e.tag == "node" and tags(e).get("historic") in ("monument", "memorial"))]
     ways = [w for w in ways if w[1].get("building") not in ("roof", "carport")]
     tree = STRtree([w[2] for w in ways])
-    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill(), *widok.houses(ghost), *rozebrane.houses(ghost)]
+    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill(), *widok.houses(ghost), *rozebrane.houses(ghost), *rozebrane_ulice.houses(ghost), wskazane.tobacco_barn(ghost, colors)]
     gone = set()
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)
@@ -473,7 +489,7 @@ def main():
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
     old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL
-    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH}) & everything
+    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | set(rozebrane_ulice.BEFORE) | {"250091702"}) & everything
     print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
     old -= {way for way, there in dated.items() if there is False}
     old |= timber
@@ -520,10 +536,16 @@ def main():
         way = m["target"][17:]
         if way == garrison.WAY:
             m.update(recipe="estate_block", name=garrison.NAME, params=garrison.church(), evidence=garrison.EVIDENCE, sources=garrison.SOURCES)
-        elif way in drewniane.REBUILT or way in (drewniane.CHERRY, drewniane.PORCH):
+        elif way in OLD_FORMS:
+            form, name, known = OLD_FORMS[way]
+            params = form(m["params"])
+            m.update(params=params, evidence=known + m["evidence"], **(dict(name=name) if name else {}), **(dict(recipe="estate_block") if "bodies" in params else {}))
+        elif way in drewniane.REBUILT and way not in rozebrane_ulice.SAME_IN_2012 and way != rozebrane_ulice.BRICK or way in (drewniane.CHERRY, drewniane.PORCH):
             drewniane.dress(m)
         elif way == "245162694":
             m.update(name="Dom Turka, ul. 3 Maja 16", params=rozebrane.turek(m["params"]), evidence=rozebrane.TUREK + m["evidence"])
+        elif way == str(bialy_domek.WAY):
+            m.update(params=dict(m["params"], **bialy_domek.house(joinery(), old=True)), evidence=bialy_domek.OLD + m["evidence"])
         elif way in widok.BEFORE:
             form, known = widok.BEFORE[way]
             m.update(params=form(m["params"]), evidence=known + m["evidence"])

@@ -2440,6 +2440,11 @@ E.append(entry(303728338, "Oficerski Yacht Club", [23.0052151, 53.8610687], _off
      *[photo(f"Officer Yacht Club in Augustow 0{i}.jpg", "Witia", WITIA, "2011-04-27") for i in range(1, 8)]]))
 E[-1]["sources"][0] = _DABEK
 
+# Bialy Domek across the bay from the Yacht Club: its own file, as the old view draws it too
+import bialy_domek  # noqa: E402
+E.append(entry(bialy_domek.WAY, bialy_domek.NAME, bialy_domek.ANCHOR, bialy_domek.house(_Joinery), bialy_domek.MEASURED, bialy_domek.SEEN, bialy_domek.SOURCES))
+E[-1]["sources"][0] = _DABEK
+
 E.append(entry(245868881, "Dom, ul. Wojska Polskiego 14", [22.9772561, 53.8418705], dict(
     eave_m=4.7, plinth_m=0.5,
     colors=dict(wall="#8a877c", trim="#e9e7df", plinth="#a45040", roof="#8b4036", glass="#4a5358", door="#5b2b23", rail="#3a2a26",
@@ -3493,7 +3498,7 @@ def _studzieniczna_chapel():
 
     j = _Joinery()
     block, face = j.block, j.face
-    pink, recess, ivory, shade = "#ecd4c7", "#d9bdae", "#f7f3e8", "#cfc9bd"
+    pink, recess, ivory, shade = "#eeefef", "#dfe2e3", "#f8f8f4", "#cfd1d0"  # white since the last repainting (panoramas of 2017, 2021)
     slate, zinc, glass, door = "#45494b", "#626869", "#596167", "#332922"
     stone, base, bronze = "#958d81", "#ac9b86", "#493e32"
     mid, front = 5.71, -0.08
@@ -3624,7 +3629,7 @@ E.append(entry(243385803, "Kaplica Matki Bożej Studzienicznej", [23.09722, 53.8
     _studzieniczna_chapel(),
     "About 11.5 × 11.5 m across the piers. Roof edges around 10.6–10.9 m, transverse and rear ridges "
     "12.1–12.3 m. Two distinct peaks, 14.20 m at the centre and 14.88 m at (5.9, 0.9) m over the SW entrance.",
-    "Pale pink render, white pilasters and scroll capitals, blind arches on the diagonals, twin entrances, "
+    "White render, pale pilasters and scroll capitals, blind arches on the diagonals, twin entrances, "
     "a large divided arched window, pediment and open bell gable with an orb and cross. Estimated steps, "
     "glazing divisions, depth of the piers, stepped mouldings and bell profile. The front peak is taken as "
     "the orb, with the cross estimated to 15.78 m. The low faceted sheet roof and small central cap are "
@@ -4324,6 +4329,14 @@ _today = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_today)
 _have = {e["target"] for e in E}
 E += [e for e in _today.entries(globals()) if e["target"] not in _have]
+_spec = importlib.util.spec_from_file_location("studzieniczna", "tools/studzieniczna.py")
+_studzieniczna = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_studzieniczna)
+_spec = importlib.util.spec_from_file_location("wskazane", "tools/wskazane.py")
+_wskazane = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_wskazane)
+_new = _studzieniczna.houses(globals(), _today) + _wskazane.houses(globals(), _today)
+E = [e for e in E if e["target"] not in {n["target"] for n in _new}] + _new
 
 # Whole streets recorded house by house (tools/street_auto.py); a hand-made entry above always wins.
 import os

@@ -99,6 +99,10 @@ def lifting_bridge(node, name, ends, start, reach):
 
 E += [lifting_bridge(8976895080, "Mostek zwodzony nad wjazdem do przystani (północny)", ((-4.33, 4.11), (3.46, -3.28)), 1.9, 6.9),
       lifting_bridge(8976900689, "Mostek zwodzony nad wjazdem do przystani (południowy)", ((2.9, -4.23), (-3.14, 4.59)), 1.9, 6.9)]
+import sys  # noqa: E402
+sys.path.insert(0, "tools")
+import studzieniczna  # noqa: E402
+E += studzieniczna.monuments()
 path = "architecture.json"
 keep = [e for e in json.load(open(path)) if e["recipe"] not in ("stacked_shapes", "grave_field")]
 with open(f"{path}.{os.getpid()}.tmp", "w") as _out:  # a build may be reading the old file

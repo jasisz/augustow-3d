@@ -65,6 +65,11 @@ def load():
 
 def merge(store, key, record):
     have = store.get(key)
+    if record.get("corrects"):                                    # the register entry was matched to the wrong house
+        store[key] = record
+        return
+    if have and have.get("corrects"):
+        return
     if have and RANK.index(have["how"]) > RANK.index(record["how"]):
         return
     if have and have["how"] == record["how"] == "register":       # two items on one plot: the earlier house is the house

@@ -1,0 +1,37 @@
+{
+ "1308484266": {
+  "built": [
+   1871,
+   1871
+  ],
+  "how": "register",
+  "corrects": true,
+  "note": "Dzwonnica drewniana z 1871 r. (zabytek.pl, NID)."
+ },
+ "1354930485": {
+  "built": [
+   1990,
+   2015
+  ],
+  "how": "looks",
+  "corrects": true,
+  "note": "Ołtarz polowy: rotunda współczesna; wpis zespołu w rejestrze dotyczy kościoła."
+ },
+ "384184542": {
+  "built": [
+   2023,
+   2024
+  ],
+  "how": "register",
+  "corrects": true,
+  "note": "Dzisiejsza plebania: budowa od marca 2023; stara drewniana spłonęła 23/24 października 2021 (kronika parafii, Polsat News)."
+ },
+ "440044861": {
+  "built": [
+   1880,
+   1939
+  ],
+  "how": "looks",
+  "note": "Dawna organistówka, dziś dom parafialny w gminnej ewidencji zabytków; przebudowany od 2024."
+ }
+}
