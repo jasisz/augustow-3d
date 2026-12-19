@@ -27,7 +27,9 @@ REPLACED = {"244830641", "244830639", "241440042"}
 OPEN = {"R10"}
 # No trees on the pictures: the cobbled market before the row with the striped house, and the wide street along the other row.
 CLEAR = [((-296, 78), (-318, 150), (-243, 243), (-222, 222), (-262, 78)), ((-60, 138), (-218, 244), (-235, 221), (-76, 114)),
-         ((-342, 124), (-312, 160), (-284, 165), (-284, 108), (-312, 98)), ((-74, 130), (-158, 26), (-172, 38), (-92, 142)), ((-176, 12), (-325, 116), (-310, 141), (-163, 39))]
+         ((-342, 124), (-312, 160), (-284, 165), (-284, 108), (-312, 98)), ((-74, 130), (-158, 26), (-172, 38), (-92, 142)), ((-176, 12), (-325, 116), (-310, 141), (-163, 39)),
+         ((1127, 408), (1200, 388), (1222, 486), (1142, 505)),                                                      # the bare slope before the seminary
+         ((2812, 1192), (2862, 1166), (2888, 1215), (2868, 1256), (2838, 1248))]                                     # the clearing before the villa with the turret
 NAMES = dict(R03="Jasna kamienica z balkonem, Rynek 40", R04="Niski dom z podestem, Rynek 39", R05="Niski dom ze schodami, Rynek 38", R06="Niski jasny dom, Rynek 36", R07="Dom z wysokim szczytem, Rynek 34",
              R08="Mały biały domek, Rynek 33", R09="Budka przy rynku", F02="Ciemny dom ze szczytem, Rynek przy Wierzbnej", M="Młyn parowy", C01="Narożny dom ze ściętym rogiem, Rynek 24",
              C02="Niski sklep pod drzewem, Rynek 25", C04="Dom ze szczytem, Rynek 27", C05="Dom z balkonem pod szczytem, Rynek 27", C07="Druga kamienica w paski, w podwórzu",
@@ -547,11 +549,77 @@ def market15(m):
         return {k: wash(v) for k, v in x.items()} if isinstance(x, dict) else [wash(v) for v in x] if isinstance(x, list) else tint.get(x, x) if isinstance(x, str) else x
     p = wash(m["params"])
     p["blocks"] = [b for b in p.get("blocks", []) if not (b["rect_m"][2] < -.4 and b["from_m"] < 2)]                   # today's terrace and its rails
-    m.update(params=p, evidence=f"Seen, not copied, on {SOUTH_WEST}: two pale houses under one sheet roof, then a hotel, each with its iron balcony. The openings are today's; the colours are estimated. " + m["evidence"])
+    for key, value in p.items():                                                                                      # the ground floor is the one of the postcard
+        if isinstance(value, list) and value and isinstance(value[0], dict) and "at_m" in value[0]:
+            p[key] = [s for s in value if not (s["side"] == "front" and s["sill_m"] < 4)]
+    P, a, b = Pen(), (0, 0), (27.6, 0)
+    for t in (6.9, 9.2, 14.6, 16.6):
+        P.window(a, b, t, 1.05, 1.4, 3.35, 2, 3, "#efece2", GLASS, "#f6f1e4")
+    for t in (1.6, 4.3, 12.2, 19.2, 20.8, 22.4, 24.0, 25.6):
+        P.on(a, b, t - .68, t + .68, .3, 3.5, "#f6f1e4", .09)
+        P.on(a, b, t - .55, t + .55, .3, 3.4, "#463a33", .12)
+        P.blocks += steps(t, .3, .7)
+    p["blocks"] += P.blocks + shutters([4.3], .5, 2.8, 1.15) + shutters([6.9], 1.4, 1.95, 1.1)
+    m.update(params=p, evidence=f"Seen, not copied, on {SOUTH_WEST}: a hotel behind two pale fronts under one sheet roof, each with its iron balcony; below, tall shop doors in a row at the right, doors and a shuttered window at the left. Windows above as today; the exact places of the doors and the colours are estimated. " + m["evidence"])
 
 
 def market16(m):
     old_look(m, "pale plaster, two balconies, windows as today.", SOUTH_WEST, colors=dict(wall="#e4dcc7", trim="#f3eee0", roof="#6f665d", frame="#efece2", plinth="#b0a591", door="#463a33"))
+
+
+def seminary(m):
+    """The teachers' seminary, today the Second Secondary School, as on a photograph of the 1930s: two low dormers instead of five, dark windows, white walls under tiles."""
+    tint = {"#7c2f2c": "#4f4037", "#6d2f27": "#e3ded2", "#f0ece0": "#f4f1e8", "#9c3f38": "#9a5a48", "#e6e1d4": "#d8d2c5", "#9e3a34": "#cfc8ba", "#8c4436": "#cfc8ba"}
+    def wash(x):  # noqa: E306
+        return {k: wash(v) for k, v in x.items()} if isinstance(x, dict) else [wash(v) for v in x] if isinstance(x, list) else tint.get(x, x) if isinstance(x, str) else x
+    p = wash({k: v for k, v in m["params"].items() if k != "lettering"})
+    p["colors"]["trim"] = "#e3ded2"
+    p["roofs"] = [r for r in p["roofs"] if not (r["rect_m"][2] == 10.6 and r["eave_m"] > 12)]
+    p["blocks"] = [b for b in p["blocks"] if not (b["from_m"] > 9 and 10.4 < b["rect_m"][2] < 10.65 and 12 < b["rect_m"][0] < 42.5)]
+    for b in p["blocks"]:
+        if b["from_m"] == .55 and b["to_m"] == .75:                                                                  # today's red line above the foot
+            b.update(color="#d8d2c5", top="#d8d2c5")
+    P = Pen()
+    for t in (16.4, 28.4):
+        p["roofs"].append(dict(kind="hip", ridge="perpendicular", rect_m=[t - 2, t + 2, 10.6, 16.5], eave_m=12.2, ridge_m=13.7, overhang_m=.35))
+        P.box(t - 2, t + 2, 10.6, 13.2, 10.2, 12.2, "#f4f1e8", "#9a5a48")
+        for k in range(4):
+            P.window((t - 2, 10.6), (t + 2, 10.6), .65 + .9 * k, .72, 11.0, 12.0, 2, 2, "#4f4037", "#47525a", "#f4f1e8")
+    p["stacks"] = [s for s in p["stacks"] if s["side"] != "right"]
+    for t, wide in ((4.3, 1.3), (5.7, .55), (7.6, 1.3), (9.5, .55), (10.8, 1.3), (13.0, 1.3), (15.8, 1.3), (18.9, 1.3), (21.8, 1.3)):
+        p["stacks"].append(dict(side="right", at_m=t, sill_m=5.8, height_m=2.0, width_m=wide))
+        if t in (4.3, 10.8):
+            p["stacks"].append(dict(side="right", kind="door", at_m=t, sill_m=.9, height_m=2.8, width_m=1.2, color="#5a493d"))
+        else:
+            p["stacks"].append(dict(side="right", at_m=t, sill_m=2.0, height_m=2.0, width_m=wide))
+    p["blocks"] += P.blocks
+    m.update(params=p, evidence="Seen, not copied, on a photograph of the 1930s in the M. K. Ciurlionis National Museum of Art in Kaunas, captioned Seminarjum: the same building with two wide dormers, dark window frames, tiles and nine openings on the northern side. "
+             "Their places along the wall were worked out from the photograph; the colours and the rear, which it does not show, are estimated. " + m["evidence"])
+
+
+def stalls(ghost):
+    """Two eight-sided timber stalls with shingled roofs on the market before the hotel."""
+    made = []
+    for number, (x, y), r in ((287, (-212.5, 60.5), 3.1), (288, (-221.5, 69.5), 2.9)):
+        P, w = Pen(), 2 * r
+        ring = lambda q: [(r + q * math.cos(math.pi * (k + .5) / 4), r + q * math.sin(math.pi * (k + .5) / 4)) for k in range(8)]  # noqa: E731
+        P.solid("prism", ring(r), 0, 2.5, "#9c8d78", "#6f6252")
+        wall = ring(r)
+        for k in range(8):
+            a, b = wall[(k + 1) % 8], wall[k]
+            a, b = (a, b) if (b[0] - a[0]) * (r - a[1]) - (b[1] - a[1]) * (r - a[0]) > 0 else (b, a)                  # seen from outside, left to right
+            long = math.dist(a, b)
+            P.on(a, b, 0, .12, 0, 2.5, "#7d705e", .05)
+            if k % 2:
+                P.on(a, b, .35, long - .35, 1.05, 2.15, "#3f3731", .04)
+                P.on(a, b, .25, long - .25, .93, 1.05, "#7d705e", .12)
+        for k in range(6):                                                                                          # one smooth cap; the courses of shingles show as thin steps
+            q = (r + 1) * (1 - k / 6)
+            P.solid("tent", ring(q), 2.3 + (r + 1 - q) * .45 + .05 * k, 2.3 + (r + 1) * .45 + .05 * k, "#5e5347", "#85786a" if k % 2 else "#7b6f61", ridge_m=[[r, r]])
+        made.append(ghost(number, "Drewniany kram pod gontem, Rynek (nie istnieje)", (O[0] + x / KX, O[1] + y / KY), (.56, .83), w, w,
+                          dict(colors=colors("#9c8d78", "#857562", plinth="#7d705e"), bodies=[dict(rect_m=[r - 1.6, r + 1.6, r - 1.6, r + 1.6], height_m=2.3, color="#9c8d78")], roofs=[], stacks=[], blocks=P.blocks),
+                          f"Seen, not copied, on {SOUTH_WEST}: eight-sided stalls of boards under shingled roofs on the market before the hotel. Place and size are estimated from the houses behind."))
+    return made
 
 
 def row6(ghost):
@@ -600,7 +668,7 @@ def row6(ghost):
     return [one, two]
 
 
-BEFORE = {"244869341": market2, "244869344": market3, "244869343": market4, "244869345": market5, "244870156": market8, "244870153": market9, "244870152": market9a, "244870155": market10, "244870154": market11, "244868317": market12, "244868318": market13, "244868320": market14, "244868322": market15, "244868319": market16, "241440037": market22, "241440043": market21, "241440046": striped26, "244830640": striped_corner, "244913031": lodge}
+BEFORE = {"198312071": seminary, "244869341": market2, "244869344": market3, "244869343": market4, "244869345": market5, "244870156": market8, "244870153": market9, "244870152": market9a, "244870155": market10, "244870154": market11, "244868317": market12, "244868318": market13, "244868320": market14, "244868322": market15, "244868319": market16, "241440037": market22, "241440043": market21, "241440046": striped26, "244830640": striped_corner, "244913031": lodge}
 
 # What lay on the streets before asphalt: setts and cobbles where the pictures show them, the state road, and bare ground elsewhere (estimated).
 PAVED = re.compile(r"Rynek Zygmunta|Mostowa|Maja|Długa|Kościelna|Kościuszki|Kopernika|Wojska Polskiego|29 Listopada|Wierzbna")

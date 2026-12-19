@@ -20,6 +20,7 @@ import nadnetta
 import widok
 import z_wiezy
 import rozebrane_ulice
+import willa
 import wskazane
 from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
@@ -68,7 +69,7 @@ NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kind
 
 
 # Standing houses with an older form known: way -> (form, name in the old view or None, evidence).
-OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE
+OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE
 
 
 def surely_later(way, t, plan, record, name):
@@ -464,6 +465,7 @@ def main():
             listed_dates.update({way: dict(built=span, how="register", note=f"{item['name']}: {item['built']}") for way in found})
         if not found:
             missing.append(item["address"])
+    listed_dates["198312071"] = dict(built=[1926, 1927], how="register", note="the teachers' seminary: 1927 (heritage list); bricks of the church on the market, pulled down in 1926")   # the list also gives its address to the yacht club
     # Today's street furniture and car parks go; three streets get the old names that the sources state.
     modern = ({"highway": ("crossing", "traffic_signals", "bus_stop", "street_lamp", "give_way", "stop")}, {"amenity": (
         "parking", "parking_space", "bicycle_parking", "shelter", "charging_station", "parcel_locker", "vending_machine", "fountain")},
@@ -489,7 +491,7 @@ def main():
     still = [
         (w.get("id"), Polygon([nodes[n.get("ref")] for n in w.iter("nd")])) for w, t, plan in ways
         if w.get("id") not in z_wiezy.REPLACED and (w.get("id") in old or w.get("id") in built and dates.stood(built[w.get("id")], YEAR))]
-    ghosts += [z_wiezy.market1(ghost), *z_wiezy.row6(ghost)]
+    ghosts += [z_wiezy.market1(ghost), *z_wiezy.row6(ghost), *z_wiezy.stalls(ghost)]
     ghosts += z_wiezy.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
     gone = set()
     for g in ghosts:

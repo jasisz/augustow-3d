@@ -4342,6 +4342,8 @@ _spec = importlib.util.spec_from_file_location("baraki", "tools/baraki.py")
 _baraki = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_baraki)
 _new = _studzieniczna.houses(globals(), _today) + _wskazane.houses(globals(), _today) + _podworka.houses(globals(), _today) + _baraki.houses(globals(), _today)
+import willa  # noqa: E402
+_new += willa.houses(globals(), _today)
 E = [e for e in E if e["target"] not in {n["target"] for n in _new}] + _new
 
 # Whole streets recorded house by house (tools/street_auto.py); a hand-made entry above always wins.
