@@ -1,59 +1,82 @@
 # Augustów 3D
 
-Trójwymiarowy, klikalny model Augustowa w przeglądarce: ulice, Netta i Kanał Augustowski, teren i wysokości budynków
-z pomiarów lotniczych oraz ręcznie opracowane zabytki (bazylika, kamienice przy Rynku i ul. 3 Maja, Stara Poczta,
-Dom Turka po przebudowie, restauracja Albatros i kolejne).
+Augustów w przeglądarce: całe miasto w trzech wymiarach, dzisiejsze i dawne. Działa z linku, także na telefonie.
 
-**Zobacz:** https://augustow-3d.jasisz.workers.dev/ (wersja robocza, w budowie)
+**Zobacz:** https://augustow-3d.jasisz.workers.dev/ (wersja robocza, wciąż w budowie)
 
-Projekt jest w budowie. Obecny zasięg to śródmieście, port, Zarzecze, Lipowiec i Borki z dworcem (ok. 14 km², 4832 budynki); docelowo całe miasto.
+![Pierzeja Rynku w widoku „Dawniej”](obrazy/rynek-dawniej.jpg)
+
+## Co można zrobić
+
+- **Przełączyć „Dziś” i „Dawniej”.** Kamera zostaje w miejscu, zmienia się miasto.
+- **Stanąć tam, gdzie stał fotograf.** Ikony aparatu na mapie prowadzą do miejsc, z których zrobiono stare zdjęcia, z tym samym kadrem i obiektywem.
+- **Zmienić porę roku i godzinę.** Śnieg, jesień, zachód słońca, zapalone okna.
+- **Kliknąć budynek** i sprawdzić, skąd wiadomo, jak wygląda, a co jest domysłem.
+- **Wyszukać** adres, ulicę albo miejsce i wysłać komuś link do widoku.
+
+## Skąd wiadomo, jak to wyglądało
+
+**Dziś.** Około 8600 budynków. Obrys pochodzi z OpenStreetMap, teren i wysokości z pomiarów lotniczych GUGiK. Ponad 2300 budynków
+ma własny opis wyglądu: zabytki i kamienice opracowane osobno, zwykłe domy złożone z typów i dopasowane do zdjęć. Reszta powstaje
+z ogólnego przepisu.
+
+**Dawniej.** To nie jest jeden rok, tylko mieszanka od początku XX wieku do wojny, z kilkoma późniejszymi wyjątkami.
+
+| W widoku | Znaczy |
+|---|---|
+| Budynek w kolorze | stał tu dawniej: wiadomo to z rejestru, zdjęcia albo oceny po wyglądzie |
+| Budynek biały | nie wiadomo, kiedy powstał |
+| Brak dzisiejszego budynku | najpewniej powstał po wojnie |
+| Budynek, którego dziś nie ma | odtworzony ze starych zdjęć |
+
+Położenie wielu zburzonych domów wyliczono z perspektywy starych fotografii: najpierw odtworzono, gdzie stał aparat, potem
+obrysy i wysokości. Dokładność jest różna, od około metra do kilkudziesięciu metrów na dalekim planie.
+
+**To nie jest dokumentacja pomiarowa.** Kolory, niewidoczne ściany i część dat są szacunkiem i tak są opisane przy budynkach.
+Jeśli coś się nie zgadza albo masz stare zdjęcie, załóż zgłoszenie w zakładce *Issues*.
 
 ## Co jest w repozytorium
 
 | Folder | Zawartość |
 |---|---|
-| `Tyaicoon/` | Silnik [Tyaicoon](https://github.com/shalenchanka/Tyaicoon) (GPL-3.0) w wersji z commita `721dc5d`, ze zmianami opisanymi niżej |
-| `augustow-study/` | Dane Augustowa: zasięg, opisy budynków, źródła, lista zabytków i kolejka prac, narzędzia pomiarowe |
+| `Tyaicoon/` | silnik [Tyaicoon](https://github.com/shalenchanka/Tyaicoon) w wersji `721dc5d`, z naszymi zmianami |
+| `augustow-study/` | dane Augustowa: opisy budynków, daty, źródła, narzędzia pomiarowe |
+| `augustow-study/tools/` | skrypty, z których powstają opisy; `dawny.py` składa widok „Dawniej” |
+| `augustow-study/heritage/` | lista zabytków, daty budynków, dziennik prac i zburzone domy |
 
-Zmiany względem oryginalnego silnika (wszystkie w `Tyaicoon/harness/`):
-- `landmark_church.py` — nowy przepis `cross_church` (kościół z transeptem, wieżami i otwartym portykiem),
-- `landmark_townhouse.py` — nowy przepis `town_house` (kamienice: elewacje, szczyty, balkony, ścięte i zaokrąglone narożniki),
-- `landmark_generic.py` — rejestracja obu przepisów,
-- `architecture.py` — ścieżki z mapy kończą się przy schodach modelu,
-- `osm_footprints.py`, `building_fabric.py` — typ zabudowy (rodzina, dach, kolory) z pomiarów przez `building_overrides`,
-- `engine.py` — opcjonalny prefiks adresu strony (`TYAICOON_BASE`) dla hostingu w podkatalogu.
+Najważniejsze zmiany w silniku:
+
+- przepisy na kościoły, kamienice, bloki z domami i pomniki (`harness/landmark_*.py`),
+- tryb fotografa: kamera w dowolnym punkcie, z dowolnym obiektywem (`game/src/camera-rig.js`, `game/src/hud/photo-spots.js`),
+- przełącznik wersji miasta i pory roku (`game/src/hud/versions.js`, `game/src/season.js`),
+- polski interfejs i wyszukiwarka (`game/src/locale.js`, `harness/search_index.py`),
+- mosty, pomosty i brzegi wody (`harness/water_structures.py`, `game/src/shoreline.js`),
+- pamięć podręczna budowania (`harness/build_cache.py`).
+
+Rzeczy przydatne innym miastom zgłaszamy do oryginału:
+[tryb fotografa](https://github.com/shalenchanka/Tyaicoon/pull/29) i [szybsze budowanie](https://github.com/shalenchanka/Tyaicoon/pull/30).
 
 ## Jak zbudować lokalnie
 
-Wymagania jak w `Tyaicoon/README.md` (Python, Node). Potem:
+Wymagania są takie jak w `Tyaicoon/README.md` (Python i Node).
 
 ```sh
 cd Tyaicoon
-./city build ../augustow-study/area.json --tiles
+./city build ../augustow-study/area.json --tiles          # Dziś
 ./city play ../augustow-study/area.json --port 8137
 ```
 
-Zbudowana strona nie jest w repozytorium. Paczka i wdrożenie na Cloudflare (statyczne pliki, `wrangler.jsonc`):
-
-```sh
-TYAICOON_BASE=/ ./Tyaicoon/city package augustow-rynek-tiles --engine --out "$PWD/site"
-npx wrangler deploy
-```
-
-Surowe siatki wysokościowe GUGiK (ok. 5 GB) i wycinek mapy regionu nie są w repozytorium; `augustow-study/tools/`
-zawiera skrypty, które z nich korzystają, a wyniki pomiarów (teren, wysokości budynków) są zapisane w `augustow-study/`.
+Widok „Dawniej” składa `augustow-study/tools/dawny.py`. Korzysta on też z plików roboczych w `augustow-study/city/`, których
+nie ma w repozytorium, tak samo jak surowych siatek wysokościowych GUGiK (około 5 GB) i gotowej strony.
 
 ## Źródła i licencje
 
-- Mapa: © autorzy [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0.
-- Teren i wysokości: GUGiK, numeryczny model terenu i pokrycia terenu (skaning laserowy 2025), dane PZGiK udostępniane
-  bezpłatnie do dowolnego wykorzystania.
-- Wygląd zabytków: odczytany ze zdjęć z Wikimedia Commons (autorzy i licencje przy każdym budynku w
-  `augustow-study/architecture.json`); zdjęcia nie są częścią repozytorium. Dom Turka po przebudowie opracowano na
-  podstawie publikacji prasowych, które służyły wyłącznie jako materiał poglądowy.
-- Silnik: Tyaicoon, GPL-3.0 (`Tyaicoon/LICENSE`). Zmiany w silniku i narzędzia w tym repozytorium są udostępnione na tej samej licencji.
-- Lista zabytków: rejestr i gminna ewidencja zabytków oraz Wikipedia; źródła w `augustow-study/heritage/list.json`.
-
-Pozycje okien, kolory i detale są odczytane ze zdjęć i miejscami szacunkowe; model nie jest dokumentacją pomiarową.
+- **Mapa:** © autorzy [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0.
+- **Teren i wysokości:** GUGiK, numeryczne modele terenu i pokrycia terenu (skaning laserowy 2025).
+- **Wygląd budynków:** odczytany z Wikimedia Commons, Google Street View, zdjęć własnych, publikacji prasowych oraz starych pocztówek
+  i fotografii, między innymi z Narodowego Archiwum Cyfrowego i Podlaskiej Biblioteki Cyfrowej. Służyły tylko do obejrzenia.
+  **Żadnego z tych zdjęć nie ma w repozytorium ani na stronie.**
+- **Zabytki:** rejestr i gminna ewidencja zabytków oraz Wikipedia, źródła w `augustow-study/heritage/list.json`.
+- **Kod:** GPL-3.0, jak oryginalny silnik (`Tyaicoon/LICENSE`).
 
 Autor: Szymon Teżewski. Modelowanie wspomagane przez Claude i Codex.

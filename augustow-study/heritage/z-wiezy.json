@@ -1,0 +1,3674 @@
+{
+ "A01": {
+  "storeys": 2,
+  "eaves_m": 8.02,
+  "ridge_m": 11.08,
+  "roof": "Y hip end / dormer",
+  "walls": "Light rendered masonry probable",
+  "confidence": "medium",
+  "notes": "3 Maja 9 return only. Two lights in raised dormer and tall lower windows. Far hip and length uncertain, main block off frame.",
+  "front_corners_m": [
+   [
+    16.18,
+    82.46
+   ],
+   [
+    32.34,
+    106.53
+   ]
+  ],
+  "corners_m": [
+   [
+    10.6,
+    86.2
+   ],
+   [
+    16.18,
+    82.46
+   ],
+   [
+    32.34,
+    106.53
+   ],
+   [
+    26.76,
+    110.27
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    14.7,
+    86.28
+   ],
+   [
+    28.24,
+    106.45
+   ]
+  ],
+  "view": "A"
+ },
+ "A02": {
+  "storeys": 1,
+  "eaves_m": 2.41,
+  "ridge_m": 3.11,
+  "roof": "lean-to",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Low yard box before porch house, apparent single slope. No clear openings. Adjusted to clear neighbour, parcel split guessed.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    23.99,
+    142.0
+   ],
+   [
+    28.17,
+    139.84
+   ],
+   [
+    32.82,
+    148.82
+   ],
+   [
+    28.64,
+    150.98
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    32.82,
+    148.82
+   ],
+   [
+    28.64,
+    150.98
+   ]
+  ],
+  "view": "A"
+ },
+ "A03": {
+  "storeys": 1,
+  "eaves_m": 2.32,
+  "ridge_m": 5.78,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Pale end with paired dark opening and one narrow light. Long side in shade. May be joined sheds.",
+  "front_corners_m": [
+   [
+    -2.91,
+    148.6
+   ],
+   [
+    3.0,
+    143.85
+   ]
+  ],
+  "corners_m": [
+   [
+    -2.91,
+    148.6
+   ],
+   [
+    3.0,
+    143.85
+   ],
+   [
+    13.96,
+    157.49
+   ],
+   [
+    8.05,
+    162.24
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    0.05,
+    146.22
+   ],
+   [
+    11.01,
+    159.86
+   ]
+  ],
+  "view": "A"
+ },
+ "A04": {
+  "storeys": 1,
+  "eaves_m": 3.49,
+  "ridge_m": 7.74,
+  "roof": "X gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "medium",
+  "notes": "Porch with pale canopy on near side between divided windows, small attic light. Front assigned to Młyńska, porch may mark actual front. Adjusted to clear neighbour, parcel split guessed.",
+  "front_corners_m": [
+   [
+    22.82,
+    162.07
+   ],
+   [
+    31.92,
+    155.77
+   ]
+  ],
+  "corners_m": [
+   [
+    17.98,
+    155.08
+   ],
+   [
+    27.08,
+    148.78
+   ],
+   [
+    31.92,
+    155.77
+   ],
+   [
+    22.82,
+    162.07
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    20.4,
+    158.58
+   ],
+   [
+    29.5,
+    152.28
+   ]
+  ],
+  "view": "A"
+ },
+ "A06": {
+  "storeys": 1,
+  "eaves_m": 2.84,
+  "ridge_m": 6.29,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Cut by left border, probably part of long row. Two or three dark openings, hidden width guessed. Adjusted to clear neighbour, parcel split guessed.",
+  "front_corners_m": [
+   [
+    -21.71,
+    154.41
+   ],
+   [
+    -15.05,
+    149.66
+   ]
+  ],
+  "corners_m": [
+   [
+    -21.71,
+    154.41
+   ],
+   [
+    -15.05,
+    149.66
+   ],
+   [
+    -9.93,
+    156.84
+   ],
+   [
+    -16.59,
+    161.59
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -18.38,
+    152.03
+   ],
+   [
+    -13.26,
+    159.22
+   ]
+  ],
+  "view": "A"
+ },
+ "A08": {
+  "storeys": 1,
+  "eaves_m": 3.57,
+  "ridge_m": 7.38,
+  "roof": "X gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Corner roof behind tree, far half and size inferred using Młyńska 17. Wall tone uncertain.",
+  "front_corners_m": [
+   [
+    48.57,
+    156.51
+   ],
+   [
+    60.19,
+    148.84
+   ]
+  ],
+  "corners_m": [
+   [
+    48.57,
+    156.51
+   ],
+   [
+    60.19,
+    148.84
+   ],
+   [
+    65.93,
+    157.53
+   ],
+   [
+    54.31,
+    165.2
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    51.44,
+    160.85
+   ],
+   [
+    63.06,
+    153.18
+   ]
+  ],
+  "view": "A"
+ },
+ "A05": {
+  "storeys": 1,
+  "eaves_m": 2.59,
+  "ridge_m": 6.01,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Right part of pale row, repeated dark doors and tall narrow windows. Division from left range uncertain. Adjusted to clear neighbour, parcel split guessed.",
+  "front_corners_m": [
+   [
+    -17.57,
+    162.4
+   ],
+   [
+    -9.94,
+    156.89
+   ]
+  ],
+  "corners_m": [
+   [
+    -17.57,
+    162.4
+   ],
+   [
+    -9.94,
+    156.89
+   ],
+   [
+    -3.69,
+    165.55
+   ],
+   [
+    -11.32,
+    171.05
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -13.75,
+    159.65
+   ],
+   [
+    -7.51,
+    168.3
+   ]
+  ],
+  "view": "A"
+ },
+ "A07": {
+  "storeys": 1,
+  "eaves_m": 2.48,
+  "ridge_m": 5.82,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Mixed pale and dark roof sheets. Three dark windows right of door. Lower left covered by A04.",
+  "front_corners_m": [
+   [
+    32.58,
+    168.71
+   ],
+   [
+    41.3,
+    162.54
+   ]
+  ],
+  "corners_m": [
+   [
+    32.58,
+    168.71
+   ],
+   [
+    41.3,
+    162.54
+   ],
+   [
+    46.11,
+    169.33
+   ],
+   [
+    37.39,
+    175.5
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    34.98,
+    172.1
+   ],
+   [
+    43.7,
+    165.93
+   ]
+  ],
+  "view": "A"
+ },
+ "A09": {
+  "storeys": 1,
+  "eaves_m": 2.94,
+  "ridge_m": 5.21,
+  "roof": "Y gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Patched roof behind A03. Yard range, purpose unknown. Adjusted to clear neighbour, parcel split guessed.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -8.51,
+    169.27
+   ],
+   [
+    -0.11,
+    162.82
+   ],
+   [
+    8.87,
+    174.5
+   ],
+   [
+    0.48,
+    180.96
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -4.31,
+    166.05
+   ],
+   [
+    4.67,
+    177.73
+   ]
+  ],
+  "view": "A"
+ },
+ "A11": {
+  "storeys": 1,
+  "eaves_m": 2.9,
+  "ridge_m": 5.63,
+  "roof": "X gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Low dark row with contrasting window surrounds or signs. Roof divisions unclear, perhaps two units.",
+  "front_corners_m": [
+   [
+    13.98,
+    202.68
+   ],
+   [
+    9.55,
+    196.76
+   ]
+  ],
+  "corners_m": [
+   [
+    9.55,
+    196.76
+   ],
+   [
+    23.37,
+    186.42
+   ],
+   [
+    27.8,
+    192.34
+   ],
+   [
+    13.98,
+    202.68
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    11.76,
+    199.72
+   ],
+   [
+    25.59,
+    189.38
+   ]
+  ],
+  "view": "A"
+ },
+ "A10": {
+  "storeys": 1,
+  "eaves_m": 2.98,
+  "ridge_m": 6.15,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Bright two-window section at crossing. Gable end shadowed, left extent uncertain.",
+  "front_corners_m": [
+   [
+    -13.8,
+    195.9
+   ],
+   [
+    -6.06,
+    206.77
+   ]
+  ],
+  "corners_m": [
+   [
+    -22.12,
+    201.82
+   ],
+   [
+    -13.8,
+    195.9
+   ],
+   [
+    -6.06,
+    206.77
+   ],
+   [
+    -14.38,
+    212.69
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -17.96,
+    198.86
+   ],
+   [
+    -10.22,
+    209.73
+   ]
+  ],
+  "view": "A"
+ },
+ "A13": {
+  "storeys": 1,
+  "eaves_m": 2.98,
+  "ridge_m": 5.9,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Dark roadside house against white fence. Light roof patch, wall obscured.",
+  "front_corners_m": [
+   [
+    2.67,
+    212.39
+   ],
+   [
+    12.24,
+    225.84
+   ]
+  ],
+  "corners_m": [
+   [
+    -4.05,
+    217.17
+   ],
+   [
+    2.67,
+    212.39
+   ],
+   [
+    12.24,
+    225.84
+   ],
+   [
+    5.52,
+    230.62
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -0.69,
+    214.78
+   ],
+   [
+    8.88,
+    228.23
+   ]
+  ],
+  "view": "A"
+ },
+ "A12": {
+  "storeys": 1,
+  "eaves_m": 2.72,
+  "ridge_m": 6.42,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Paired opening and single light in white gable wall, door or lean-to on right flank. Street side partly hidden.",
+  "front_corners_m": [
+   [
+    25.84,
+    220.81
+   ],
+   [
+    33.27,
+    231.09
+   ]
+  ],
+  "corners_m": [
+   [
+    25.84,
+    220.81
+   ],
+   [
+    32.9,
+    215.71
+   ],
+   [
+    40.33,
+    225.99
+   ],
+   [
+    33.27,
+    231.09
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    29.37,
+    218.26
+   ],
+   [
+    36.8,
+    228.54
+   ]
+  ],
+  "view": "A"
+ },
+ "A14": {
+  "storeys": 1,
+  "eaves_m": 3.33,
+  "ridge_m": 6.17,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Small dark gable behind road row, at least two pale windows on right.",
+  "front_corners_m": [
+   [
+    4.89,
+    239.4
+   ],
+   [
+    11.02,
+    248.07
+   ]
+  ],
+  "corners_m": [
+   [
+    -0.37,
+    243.12
+   ],
+   [
+    4.89,
+    239.4
+   ],
+   [
+    11.02,
+    248.07
+   ],
+   [
+    5.76,
+    251.79
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    2.26,
+    241.26
+   ],
+   [
+    8.39,
+    249.93
+   ]
+  ],
+  "view": "A"
+ },
+ "A15": {
+  "storeys": 1,
+  "eaves_m": 3.03,
+  "ridge_m": 5.98,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Pale gable with three lights. Dark long frontage with repeated light windows, fence joins corner.",
+  "front_corners_m": [
+   [
+    27.12,
+    246.23
+   ],
+   [
+    34.31,
+    256.85
+   ]
+  ],
+  "corners_m": [
+   [
+    20.07,
+    251.0
+   ],
+   [
+    27.12,
+    246.23
+   ],
+   [
+    34.31,
+    256.85
+   ],
+   [
+    27.26,
+    261.62
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    23.59,
+    248.61
+   ],
+   [
+    30.78,
+    259.23
+   ]
+  ],
+  "view": "A"
+ },
+ "A16": {
+  "storeys": 1,
+  "eaves_m": 3.34,
+  "ridge_m": 6.11,
+  "roof": "X gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Reflective roof adjoining A14. Wall not separable from shade.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -10.9,
+    257.29
+   ],
+   [
+    0.25,
+    249.52
+   ],
+   [
+    4.58,
+    255.73
+   ],
+   [
+    -6.57,
+    263.5
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -8.74,
+    260.4
+   ],
+   [
+    2.41,
+    252.62
+   ]
+  ],
+  "view": "A"
+ },
+ "A22": {
+  "storeys": 1,
+  "eaves_m": 3.68,
+  "ridge_m": 6.79,
+  "roof": "X gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Isolated long reflective roof, possibly two joined barns. Deep shadow below.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    90.41,
+    249.16
+   ],
+   [
+    105.98,
+    237.93
+   ],
+   [
+    110.66,
+    244.42
+   ],
+   [
+    95.09,
+    255.65
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    92.75,
+    252.4
+   ],
+   [
+    108.32,
+    241.18
+   ]
+  ],
+  "view": "A"
+ },
+ "A19": {
+  "storeys": 1,
+  "eaves_m": 3.6,
+  "ridge_m": 7.23,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Dark gable and pale right slope in front of roadside tree, wall hidden.",
+  "front_corners_m": [
+   [
+    56.76,
+    257.7
+   ],
+   [
+    63.93,
+    268.31
+   ]
+  ],
+  "corners_m": [
+   [
+    56.76,
+    257.7
+   ],
+   [
+    65.19,
+    252.0
+   ],
+   [
+    72.36,
+    262.61
+   ],
+   [
+    63.93,
+    268.31
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    60.98,
+    254.85
+   ],
+   [
+    68.15,
+    265.46
+   ]
+  ],
+  "view": "A"
+ },
+ "A17": {
+  "storeys": 1,
+  "eaves_m": 3.68,
+  "ridge_m": 6.52,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Pale roof edge, one light wall and dark shop-sized opening. Shares eave line with A18.",
+  "front_corners_m": [
+   [
+    48.15,
+    277.84
+   ],
+   [
+    52.69,
+    284.61
+   ]
+  ],
+  "corners_m": [
+   [
+    41.91,
+    282.03
+   ],
+   [
+    48.15,
+    277.84
+   ],
+   [
+    52.69,
+    284.61
+   ],
+   [
+    46.45,
+    288.8
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    45.03,
+    279.94
+   ],
+   [
+    49.57,
+    286.71
+   ]
+  ],
+  "view": "A"
+ },
+ "A18": {
+  "storeys": 1,
+  "eaves_m": 3.45,
+  "ridge_m": 6.77,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Dark roof sloping towards street, two wide openings and light lower wall.",
+  "front_corners_m": [
+   [
+    53.2,
+    284.4
+   ],
+   [
+    60.68,
+    295.49
+   ]
+  ],
+  "corners_m": [
+   [
+    45.18,
+    289.81
+   ],
+   [
+    53.2,
+    284.4
+   ],
+   [
+    60.68,
+    295.49
+   ],
+   [
+    52.66,
+    300.9
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    49.19,
+    287.11
+   ],
+   [
+    56.67,
+    298.2
+   ]
+  ],
+  "view": "A"
+ },
+ "A21": {
+  "storeys": 1,
+  "eaves_m": 3.49,
+  "ridge_m": 7.0,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Bright slope, gable probably dark. Lower edge lost behind roofs.",
+  "front_corners_m": [
+   [
+    77.14,
+    288.25
+   ],
+   [
+    83.92,
+    297.61
+   ]
+  ],
+  "corners_m": [
+   [
+    77.14,
+    288.25
+   ],
+   [
+    84.35,
+    283.02
+   ],
+   [
+    91.13,
+    292.38
+   ],
+   [
+    83.92,
+    297.61
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    80.75,
+    285.63
+   ],
+   [
+    87.53,
+    294.99
+   ]
+  ],
+  "view": "A"
+ },
+ "A20": {
+  "storeys": 1,
+  "eaves_m": 3.44,
+  "ridge_m": 6.22,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Bright wall bends in perspective, several windows. Roof segmentation uncertain.",
+  "front_corners_m": [
+   [
+    64.24,
+    299.26
+   ],
+   [
+    72.65,
+    311.32
+   ]
+  ],
+  "corners_m": [
+   [
+    56.49,
+    304.67
+   ],
+   [
+    64.24,
+    299.26
+   ],
+   [
+    72.65,
+    311.32
+   ],
+   [
+    64.9,
+    316.73
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    60.37,
+    301.97
+   ],
+   [
+    68.78,
+    314.03
+   ]
+  ],
+  "view": "A"
+ },
+ "A23": {
+  "storeys": 1,
+  "eaves_m": 2.78,
+  "ridge_m": 6.46,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Pale roof by open field, dark repeated lights low down. Eave and lower edge merge.",
+  "front_corners_m": [
+   [
+    8.81,
+    338.91
+   ],
+   [
+    18.17,
+    332.38
+   ]
+  ],
+  "corners_m": [
+   [
+    8.81,
+    338.91
+   ],
+   [
+    18.17,
+    332.38
+   ],
+   [
+    23.34,
+    339.8
+   ],
+   [
+    13.98,
+    346.33
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    11.4,
+    342.62
+   ],
+   [
+    20.76,
+    336.09
+   ]
+  ],
+  "view": "A"
+ },
+ "A24": {
+  "storeys": 1,
+  "eaves_m": 3.5,
+  "ridge_m": 6.8,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Isolated bright slope only, nearby Nadrzeczna attribution very uncertain.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    67.67,
+    411.09
+   ],
+   [
+    76.16,
+    405.18
+   ],
+   [
+    80.56,
+    411.5
+   ],
+   [
+    72.07,
+    417.41
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    69.87,
+    414.25
+   ],
+   [
+    78.36,
+    408.34
+   ]
+  ],
+  "view": "A"
+ },
+ "B03": {
+  "storeys": 1,
+  "eaves_m": 3.67,
+  "ridge_m": 6.07,
+  "roof": "Y gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Partial dark roof behind foliage and image damage. Chimney, walls lost.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    84.97,
+    36.64
+   ],
+   [
+    95.55,
+    28.96
+   ],
+   [
+    99.89,
+    34.94
+   ],
+   [
+    89.31,
+    42.62
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    90.26,
+    32.8
+   ],
+   [
+    94.6,
+    38.78
+   ]
+  ],
+  "view": "B"
+ },
+ "B01": {
+  "storeys": 1,
+  "eaves_m": 3.91,
+  "ridge_m": 7.21,
+  "roof": "Y gable, inhabited attic",
+  "walls": "Dark wall, timber probable",
+  "confidence": "medium",
+  "notes": "Bright standing seams and large chimney. Four framed windows low and three attic lights. Rear wall in deep shadow.",
+  "front_corners_m": [
+   [
+    84.54,
+    64.8
+   ],
+   [
+    99.26,
+    54.87
+   ]
+  ],
+  "corners_m": [
+   [
+    84.54,
+    64.8
+   ],
+   [
+    99.26,
+    54.87
+   ],
+   [
+    108.18,
+    68.09
+   ],
+   [
+    93.46,
+    78.02
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    91.9,
+    59.83
+   ],
+   [
+    100.82,
+    73.05
+   ]
+  ],
+  "view": "B"
+ },
+ "B02": {
+  "storeys": 1,
+  "eaves_m": 3.08,
+  "ridge_m": 7.29,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Only a strip by the silver roof, end partly behind B01. Very uncertain depth.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    97.91,
+    80.52
+   ],
+   [
+    106.05,
+    75.26
+   ],
+   [
+    113.81,
+    87.27
+   ],
+   [
+    105.67,
+    92.53
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    101.98,
+    77.89
+   ],
+   [
+    109.74,
+    89.9
+   ]
+  ],
+  "view": "B"
+ },
+ "B04": {
+  "storeys": 1,
+  "eaves_m": 2.86,
+  "ridge_m": 6.4,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "medium",
+  "notes": "Pale ground floor, boarded gable with double attic light. Small projecting gabled porch in yard, side door and two dark openings. Patch on roof.",
+  "front_corners_m": [
+   [
+    117.79,
+    47.28
+   ],
+   [
+    127.17,
+    61.3
+   ]
+  ],
+  "corners_m": [
+   [
+    109.79,
+    52.63
+   ],
+   [
+    117.79,
+    47.28
+   ],
+   [
+    127.17,
+    61.3
+   ],
+   [
+    119.17,
+    66.65
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    113.79,
+    49.95
+   ],
+   [
+    123.17,
+    63.97
+   ]
+  ],
+  "view": "B"
+ },
+ "B05": {
+  "storeys": 1,
+  "eaves_m": 4.83,
+  "ridge_m": 8.77,
+  "roof": "X hip / cross dormers",
+  "walls": "Light rendered masonry probable",
+  "confidence": "medium",
+  "notes": "Shop at Gęsia. Rectangular envelope across clipped corner with steps and shuttered door. Two-light cross gable on side, three facing 3 Maja, shop sign. No clear balcony.",
+  "front_corners_m": [
+   [
+    113.04,
+    16.48
+   ],
+   [
+    130.0,
+    5.21
+   ]
+  ],
+  "corners_m": [
+   [
+    113.04,
+    16.48
+   ],
+   [
+    130.0,
+    5.21
+   ],
+   [
+    137.05,
+    15.82
+   ],
+   [
+    120.09,
+    27.09
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    120.28,
+    19.32
+   ],
+   [
+    129.81,
+    12.99
+   ]
+  ],
+  "view": "B"
+ },
+ "B08": {
+  "storeys": 1,
+  "eaves_m": 2.96,
+  "ridge_m": 6.37,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "medium",
+  "notes": "Long Gęsia frontage with steps to central door, two windows on right and others in shadow. Light stripe at base, one window on end.",
+  "front_corners_m": [
+   [
+    128.26,
+    39.73
+   ],
+   [
+    137.05,
+    52.93
+   ]
+  ],
+  "corners_m": [
+   [
+    128.26,
+    39.73
+   ],
+   [
+    136.21,
+    34.43
+   ],
+   [
+    145.0,
+    47.63
+   ],
+   [
+    137.05,
+    52.93
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    132.24,
+    37.08
+   ],
+   [
+    141.03,
+    50.28
+   ]
+  ],
+  "view": "B"
+ },
+ "B06": {
+  "storeys": 1,
+  "eaves_m": 4.19,
+  "ridge_m": 7.12,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Possible separate shop or continuation to right, eaves run off print. Door with dark shutters.",
+  "front_corners_m": [
+   [
+    131.05,
+    5.78
+   ],
+   [
+    138.43,
+    0.42
+   ]
+  ],
+  "corners_m": [
+   [
+    131.05,
+    5.78
+   ],
+   [
+    138.43,
+    0.42
+   ],
+   [
+    142.57,
+    6.12
+   ],
+   [
+    135.19,
+    11.48
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    133.12,
+    8.63
+   ],
+   [
+    140.5,
+    3.27
+   ]
+  ],
+  "view": "B"
+ },
+ "B10": {
+  "storeys": 1,
+  "eaves_m": 2.71,
+  "ridge_m": 3.73,
+  "roof": "X gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Low yard roof with lighter patch in front of pale row, walls poorly seen.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    123.34,
+    86.97
+   ],
+   [
+    130.35,
+    82.33
+   ],
+   [
+    134.66,
+    88.84
+   ],
+   [
+    127.65,
+    93.48
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    125.5,
+    90.22
+   ],
+   [
+    132.5,
+    85.59
+   ]
+  ],
+  "view": "B"
+ },
+ "B09": {
+  "storeys": 1,
+  "eaves_m": 2.46,
+  "ridge_m": 4.48,
+  "roof": "X gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Low dark gable just inside fence, shallow rear addition possible.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    130.35,
+    80.41
+   ],
+   [
+    136.92,
+    76.07
+   ],
+   [
+    142.39,
+    84.35
+   ],
+   [
+    135.82,
+    88.69
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    133.09,
+    84.55
+   ],
+   [
+    139.65,
+    80.21
+   ]
+  ],
+  "view": "B"
+ },
+ "B13": {
+  "storeys": 1,
+  "eaves_m": 2.38,
+  "ridge_m": 4.57,
+  "roof": "Y gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Small gable facing camera with white patch at left. Unclear whether open sided.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    140.15,
+    60.1
+   ],
+   [
+    145.01,
+    56.59
+   ],
+   [
+    148.39,
+    61.27
+   ],
+   [
+    143.53,
+    64.78
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    142.58,
+    58.35
+   ],
+   [
+    145.96,
+    63.03
+   ]
+  ],
+  "view": "B"
+ },
+ "B14": {
+  "storeys": 1,
+  "eaves_m": 2.22,
+  "ridge_m": 4.66,
+  "roof": "X gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Boarded end with broad dark door, lower fence or pens to right.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    142.81,
+    31.6
+   ],
+   [
+    150.64,
+    25.49
+   ],
+   [
+    154.0,
+    29.8
+   ],
+   [
+    146.17,
+    35.91
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    144.49,
+    33.75
+   ],
+   [
+    152.32,
+    27.65
+   ]
+  ],
+  "view": "B"
+ },
+ "B11": {
+  "storeys": 1,
+  "eaves_m": 2.6,
+  "ridge_m": 5.05,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Low white wall, four windows around central door. End obscured by border shadows.",
+  "front_corners_m": [
+   [
+    121.15,
+    106.12
+   ],
+   [
+    130.7,
+    99.75
+   ]
+  ],
+  "corners_m": [
+   [
+    121.15,
+    106.12
+   ],
+   [
+    130.7,
+    99.75
+   ],
+   [
+    136.83,
+    108.93
+   ],
+   [
+    127.28,
+    115.3
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    124.22,
+    110.71
+   ],
+   [
+    133.76,
+    104.34
+   ]
+  ],
+  "view": "B"
+ },
+ "B12": {
+  "storeys": 1,
+  "eaves_m": 2.75,
+  "ridge_m": 5.5,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "medium",
+  "notes": "Mottled shingles or tiles. Four windows in two pairs around door. Far right partly occluded.",
+  "front_corners_m": [
+   [
+    134.35,
+    97.08
+   ],
+   [
+    145.36,
+    89.79
+   ]
+  ],
+  "corners_m": [
+   [
+    134.35,
+    97.08
+   ],
+   [
+    145.36,
+    89.79
+   ],
+   [
+    151.95,
+    99.74
+   ],
+   [
+    140.94,
+    107.03
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    137.64,
+    102.05
+   ],
+   [
+    148.65,
+    94.76
+   ]
+  ],
+  "view": "B"
+ },
+ "B16": {
+  "storeys": 1,
+  "eaves_m": 3.24,
+  "ridge_m": 5.73,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "White gable with round vent, broad door and one low window. Tiny roofed enclosed porch on right side. Adjusted to clear neighbour, parcel split guessed.",
+  "front_corners_m": [
+   [
+    151.75,
+    17.5
+   ],
+   [
+    160.67,
+    11.41
+   ]
+  ],
+  "corners_m": [
+   [
+    151.75,
+    17.5
+   ],
+   [
+    160.67,
+    11.41
+   ],
+   [
+    164.84,
+    17.52
+   ],
+   [
+    155.92,
+    23.61
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    153.83,
+    20.56
+   ],
+   [
+    162.76,
+    14.47
+   ]
+  ],
+  "view": "B"
+ },
+ "B17": {
+  "storeys": 2,
+  "eaves_m": 6.29,
+  "ridge_m": 11.21,
+  "roof": "X gable",
+  "walls": "Light rendered masonry probable",
+  "confidence": "medium",
+  "notes": "High blank side beyond shops. Two attic windows and two on upper floor. Long dimension guessed from present tenement.",
+  "front_corners_m": [
+   [
+    144.57,
+    0.82
+   ],
+   [
+    161.98,
+    -10.92
+   ]
+  ],
+  "corners_m": [
+   [
+    144.57,
+    0.82
+   ],
+   [
+    161.98,
+    -10.92
+   ],
+   [
+    169.15,
+    -0.29
+   ],
+   [
+    151.74,
+    11.45
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    148.16,
+    6.13
+   ],
+   [
+    165.56,
+    -5.61
+   ]
+  ],
+  "view": "B"
+ },
+ "B15": {
+  "storeys": 1,
+  "eaves_m": 4.6,
+  "ridge_m": 8.32,
+  "roof": "Y gable / central dormer",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Bright sheet roof. Broad two-window gabled dormer, possible small balcony rail. Lower windows behind sheds. Adjusted to clear neighbour, parcel split guessed.",
+  "front_corners_m": [
+   [
+    154.32,
+    24.91
+   ],
+   [
+    162.39,
+    36.42
+   ]
+  ],
+  "corners_m": [
+   [
+    154.32,
+    24.91
+   ],
+   [
+    163.9,
+    18.2
+   ],
+   [
+    171.96,
+    29.7
+   ],
+   [
+    162.39,
+    36.42
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    159.11,
+    21.56
+   ],
+   [
+    167.17,
+    33.06
+   ]
+  ],
+  "view": "B"
+ },
+ "B18": {
+  "storeys": 1,
+  "eaves_m": 3.06,
+  "ridge_m": 6.79,
+  "roof": "X gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "medium",
+  "notes": "Gęsia junction house, porch canopy and small pale framed windows, dark gable. Two windows right of entrance.",
+  "front_corners_m": [
+   [
+    151.47,
+    85.31
+   ],
+   [
+    164.77,
+    75.91
+   ]
+  ],
+  "corners_m": [
+   [
+    151.47,
+    85.31
+   ],
+   [
+    164.77,
+    75.91
+   ],
+   [
+    171.17,
+    84.97
+   ],
+   [
+    157.87,
+    94.37
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    154.67,
+    89.84
+   ],
+   [
+    167.97,
+    80.44
+   ]
+  ],
+  "view": "B"
+ },
+ "B07": {
+  "storeys": 1,
+  "eaves_m": 2.66,
+  "ridge_m": 3.96,
+  "roof": "X gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Light low roof just opposite white hall. Piles or stacked lumber in front.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    171.29,
+    55.55
+   ],
+   [
+    178.3,
+    50.78
+   ],
+   [
+    181.93,
+    56.11
+   ],
+   [
+    174.92,
+    60.88
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    173.1,
+    58.21
+   ],
+   [
+    180.11,
+    53.44
+   ]
+  ],
+  "view": "B"
+ },
+ "B19": {
+  "storeys": 1,
+  "eaves_m": 5.88,
+  "ridge_m": 8.69,
+  "roof": "X gable",
+  "walls": "Light rendered masonry probable",
+  "confidence": "medium",
+  "notes": "Seven tall windows over basement lights. Cornice bands. Single attic light and box porch on end, steps to right on long wall.",
+  "front_corners_m": [
+   [
+    175.58,
+    70.06
+   ],
+   [
+    189.09,
+    61.45
+   ]
+  ],
+  "corners_m": [
+   [
+    175.58,
+    70.06
+   ],
+   [
+    189.09,
+    61.45
+   ],
+   [
+    196.04,
+    72.36
+   ],
+   [
+    182.53,
+    80.97
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    179.06,
+    75.52
+   ],
+   [
+    192.57,
+    66.91
+   ]
+  ],
+  "view": "B"
+ },
+ "B22": {
+  "storeys": 1,
+  "eaves_m": 3.32,
+  "ridge_m": 7.01,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Long range behind B12, tonal boundary weak. Outbuilding use guessed.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    158.48,
+    103.87
+   ],
+   [
+    168.23,
+    98.16
+   ],
+   [
+    187.72,
+    131.44
+   ],
+   [
+    177.97,
+    137.15
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    163.36,
+    101.02
+   ],
+   [
+    182.85,
+    134.3
+   ]
+  ],
+  "view": "B"
+ },
+ "B20": {
+  "storeys": 1,
+  "eaves_m": 3.32,
+  "ridge_m": 6.95,
+  "roof": "X gable / dormer",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Pale pitched roof and little dormer just beyond B19. Emulsion loss. Roof direction especially uncertain.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    200.03,
+    57.49
+   ],
+   [
+    210.41,
+    50.16
+   ],
+   [
+    216.34,
+    58.56
+   ],
+   [
+    205.96,
+    65.89
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    203.0,
+    61.69
+   ],
+   [
+    213.38,
+    54.36
+   ]
+  ],
+  "view": "B"
+ },
+ "B21": {
+  "storeys": 1,
+  "eaves_m": 3.64,
+  "ridge_m": 6.85,
+  "roof": "Y gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Long dark range with light and dark roof sections. Possible internal split. Few openings visible.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    186.03,
+    87.07
+   ],
+   [
+    196.53,
+    80.69
+   ],
+   [
+    218.75,
+    117.23
+   ],
+   [
+    208.25,
+    123.61
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    191.28,
+    83.88
+   ],
+   [
+    213.5,
+    120.42
+   ]
+  ],
+  "view": "B"
+ },
+ "B23": {
+  "storeys": 1,
+  "eaves_m": 3.34,
+  "ridge_m": 6.14,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Isolated white patch with three dark openings, low right addition. Roof barely legible.",
+  "front_corners_m": [
+   [
+    210.19,
+    150.24
+   ],
+   [
+    218.07,
+    144.88
+   ]
+  ],
+  "corners_m": [
+   [
+    210.19,
+    150.24
+   ],
+   [
+    218.07,
+    144.88
+   ],
+   [
+    223.37,
+    152.66
+   ],
+   [
+    215.49,
+    158.02
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    212.84,
+    154.13
+   ],
+   [
+    220.72,
+    148.77
+   ]
+  ],
+  "view": "B"
+ },
+ "B24": {
+  "storeys": 1,
+  "eaves_m": 4.06,
+  "ridge_m": 7.27,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Pale Młyńska frontage with five or six tall lights, gable vent. Młyńska 39 projects farther right.",
+  "front_corners_m": [
+   [
+    258.77,
+    20.66
+   ],
+   [
+    272.41,
+    11.08
+   ]
+  ],
+  "corners_m": [
+   [
+    258.77,
+    20.66
+   ],
+   [
+    272.41,
+    11.08
+   ],
+   [
+    279.15,
+    20.68
+   ],
+   [
+    265.51,
+    30.26
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    262.14,
+    25.46
+   ],
+   [
+    275.78,
+    15.88
+   ]
+  ],
+  "view": "B"
+ },
+ "B25": {
+  "storeys": 1,
+  "eaves_m": 4.03,
+  "ridge_m": 7.08,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Light wall and dark roof near river, obscured by print damage. Extent a guess.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    409.28,
+    -10.34
+   ],
+   [
+    424.98,
+    -22.56
+   ],
+   [
+    430.15,
+    -15.92
+   ],
+   [
+    414.45,
+    -3.7
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    411.87,
+    -7.02
+   ],
+   [
+    427.56,
+    -19.24
+   ]
+  ],
+  "view": "B"
+ },
+ "B26": {
+  "storeys": 2,
+  "eaves_m": 8.51,
+  "ridge_m": 13.23,
+  "roof": "Y gable / taller return",
+  "walls": "Light rendered masonry probable",
+  "confidence": "medium",
+  "notes": "Probable water administration. Two rows of windows, portico-like patch and narrow tower behind. Only tip visible. Plan anchored to modern envelope.",
+  "front_corners_m": [
+   [
+    740.59,
+    -3.82
+   ],
+   [
+    753.11,
+    -13.3
+   ]
+  ],
+  "corners_m": [
+   [
+    740.59,
+    -3.82
+   ],
+   [
+    753.11,
+    -13.3
+   ],
+   [
+    768.81,
+    7.42
+   ],
+   [
+    756.29,
+    16.9
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    746.85,
+    -8.56
+   ],
+   [
+    762.55,
+    12.16
+   ]
+  ],
+  "view": "B"
+ },
+ "C01": {
+  "storeys": 1,
+  "eaves_m": 4.73,
+  "ridge_m": 8.81,
+  "roof": "X hip / cross gables",
+  "walls": "Light rendered masonry probable",
+  "confidence": "medium",
+  "notes": "Kopernika shop. Steps to clipped corner door. Three side windows per level, two doors at front. Two three-light gables with oculi. Iron balcony on front, basement vents, small stand by kerb. Hidden roof guessed.",
+  "front_corners_m": [
+   [
+    -304.67,
+    155.17
+   ],
+   [
+    -295.84,
+    167.77
+   ]
+  ],
+  "corners_m": [
+   [
+    -304.67,
+    155.17
+   ],
+   [
+    -295.84,
+    167.77
+   ],
+   [
+    -306.39,
+    175.16
+   ],
+   [
+    -315.21,
+    162.56
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -307.35,
+    162.56
+   ],
+   [
+    -303.7,
+    167.78
+   ]
+  ],
+  "view": "C"
+ },
+ "C02": {
+  "storeys": 1,
+  "eaves_m": 3.6,
+  "ridge_m": 6.07,
+  "roof": "X gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "medium",
+  "notes": "Low shop with two shuttered doors on steps, four central window bays partly lost in foliage. Extends left of present 25. Possible rebuilding upwards.",
+  "front_corners_m": [
+   [
+    -295.48,
+    167.53
+   ],
+   [
+    -287.83,
+    177.72
+   ]
+  ],
+  "corners_m": [
+   [
+    -295.48,
+    167.53
+   ],
+   [
+    -287.83,
+    177.72
+   ],
+   [
+    -299.57,
+    186.53
+   ],
+   [
+    -307.22,
+    176.34
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -301.35,
+    171.94
+   ],
+   [
+    -293.7,
+    182.13
+   ]
+  ],
+  "view": "C"
+ },
+ "C03": {
+  "storeys": 2,
+  "eaves_m": 7.02,
+  "ridge_m": 10.6,
+  "roof": "X gable",
+  "walls": "Banded masonry with a plain rendered gable",
+  "confidence": "high",
+  "notes": "Two attic windows plus small vents. Five upper openings, central iron balcony, stepped entrances at ends, tiny pediments and two pale roof strips. Narrow access to right.",
+  "front_corners_m": [
+   [
+    -286.53,
+    179.5
+   ],
+   [
+    -279.17,
+    188.92
+   ]
+  ],
+  "corners_m": [
+   [
+    -286.53,
+    179.5
+   ],
+   [
+    -279.17,
+    188.92
+   ],
+   [
+    -290.0,
+    197.38
+   ],
+   [
+    -297.36,
+    187.96
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -291.94,
+    183.73
+   ],
+   [
+    -284.59,
+    193.15
+   ]
+  ],
+  "view": "C"
+ },
+ "C04": {
+  "storeys": 1,
+  "eaves_m": 4.51,
+  "ridge_m": 7.7,
+  "roof": "X gable / cross dormer",
+  "walls": "Light rendered masonry probable",
+  "confidence": "medium",
+  "notes": "Two lights in pediment. Shuttered door on steps, two windows beneath projecting gable. Possibly one building with C05.",
+  "front_corners_m": [
+   [
+    -276.37,
+    192.83
+   ],
+   [
+    -270.59,
+    200.26
+   ]
+  ],
+  "corners_m": [
+   [
+    -276.37,
+    192.83
+   ],
+   [
+    -270.59,
+    200.26
+   ],
+   [
+    -279.32,
+    207.06
+   ],
+   [
+    -285.1,
+    199.63
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -280.74,
+    196.23
+   ],
+   [
+    -274.95,
+    203.66
+   ]
+  ],
+  "view": "C"
+ },
+ "C05": {
+  "storeys": 1,
+  "eaves_m": 4.49,
+  "ridge_m": 7.45,
+  "roof": "X gable / cross dormer",
+  "walls": "Light rendered masonry probable",
+  "confidence": "medium",
+  "notes": "Raised three-bay gable, small iron balcony, two raised entrances and shuttered windows. Sign above steps. Shared roof line with C04.",
+  "front_corners_m": [
+   [
+    -270.5,
+    200.75
+   ],
+   [
+    -262.23,
+    210.88
+   ]
+  ],
+  "corners_m": [
+   [
+    -270.5,
+    200.75
+   ],
+   [
+    -262.23,
+    210.88
+   ],
+   [
+    -271.3,
+    218.28
+   ],
+   [
+    -279.57,
+    208.15
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -275.03,
+    204.45
+   ],
+   [
+    -266.77,
+    214.58
+   ]
+  ],
+  "view": "C"
+ },
+ "C07": {
+  "storeys": 2,
+  "eaves_m": 7.33,
+  "ridge_m": 10.49,
+  "roof": "Y gable",
+  "walls": "Banded masonry probable",
+  "confidence": "low",
+  "notes": "Second striped building across yards. At least four upper openings and dentil cornice. Lower wall hidden, width and rear end weak.",
+  "front_corners_m": [
+   [
+    -295.19,
+    216.8
+   ],
+   [
+    -304.96,
+    224.91
+   ]
+  ],
+  "corners_m": [
+   [
+    -295.19,
+    216.8
+   ],
+   [
+    -287.68,
+    225.85
+   ],
+   [
+    -297.45,
+    233.96
+   ],
+   [
+    -304.96,
+    224.91
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -291.44,
+    221.32
+   ],
+   [
+    -301.21,
+    229.43
+   ]
+  ],
+  "view": "C"
+ },
+ "C06": {
+  "storeys": 1,
+  "eaves_m": 4.96,
+  "ridge_m": 10.74,
+  "roof": "X clipped gable / dormer",
+  "walls": "Light rendered masonry probable",
+  "confidence": "medium",
+  "notes": "White house past Kościuszki. Two attic windows and vent in broad side, shuttered ground windows, steps below small pointed dormer. Right end outside frame, width borrowed from 28.",
+  "front_corners_m": [
+   [
+    -254.72,
+    219.94
+   ],
+   [
+    -241.08,
+    237.45
+   ]
+  ],
+  "corners_m": [
+   [
+    -254.72,
+    219.94
+   ],
+   [
+    -241.08,
+    237.45
+   ],
+   [
+    -251.12,
+    245.27
+   ],
+   [
+    -264.76,
+    227.76
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -259.74,
+    223.85
+   ],
+   [
+    -246.1,
+    241.36
+   ]
+  ],
+  "view": "C"
+ },
+ "C10": {
+  "storeys": 1,
+  "eaves_m": 3.12,
+  "ridge_m": 5.88,
+  "roof": "X gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "L-shaped light patch on almost black foreground roof behind shop. Pitch guessed.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -321.92,
+    232.6
+   ],
+   [
+    -319.6,
+    235.57
+   ],
+   [
+    -325.8,
+    240.41
+   ],
+   [
+    -328.12,
+    237.44
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -325.02,
+    235.02
+   ],
+   [
+    -322.7,
+    237.99
+   ]
+  ],
+  "view": "C"
+ },
+ "C08": {
+  "storeys": 1,
+  "eaves_m": 2.92,
+  "ridge_m": 4.65,
+  "roof": "Y gable",
+  "walls": "Boarding assumed",
+  "confidence": "low",
+  "notes": "Short bright pitched strip immediately left of banded rear building. Ridge may belong to a larger range. Assumed low eave to clear road.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -314.31,
+    274.19
+   ],
+   [
+    -311.08,
+    278.28
+   ],
+   [
+    -317.69,
+    283.5
+   ],
+   [
+    -320.92,
+    279.41
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -312.7,
+    276.23
+   ],
+   [
+    -319.31,
+    281.45
+   ]
+  ],
+  "view": "C"
+ },
+ "C09": {
+  "storeys": 1,
+  "eaves_m": 3.68,
+  "ridge_m": 6.16,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Large dark gable with reflective left slope, possibly patched sheets. Eave appears almost level.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -331.07,
+    274.66
+   ],
+   [
+    -326.91,
+    281.11
+   ],
+   [
+    -337.89,
+    288.19
+   ],
+   [
+    -342.05,
+    281.74
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -328.99,
+    277.89
+   ],
+   [
+    -339.97,
+    284.97
+   ]
+  ],
+  "view": "C"
+ },
+ "C11": {
+  "storeys": 1,
+  "eaves_m": 3.92,
+  "ridge_m": 8.54,
+  "roof": "Y gable / dormers",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Long dark roof, small dormers, central porch-like feature and two attic lights on end. Lower storey obscured. Height prior chosen to avoid road.",
+  "front_corners_m": [
+   [
+    -256.15,
+    322.29
+   ],
+   [
+    -275.79,
+    337.86
+   ]
+  ],
+  "corners_m": [
+   [
+    -256.15,
+    322.29
+   ],
+   [
+    -248.99,
+    331.31
+   ],
+   [
+    -268.63,
+    346.88
+   ],
+   [
+    -275.79,
+    337.86
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -252.57,
+    326.8
+   ],
+   [
+    -272.21,
+    342.37
+   ]
+  ],
+  "view": "C"
+ },
+ "C12": {
+  "storeys": 1,
+  "eaves_m": 3.26,
+  "ridge_m": 6.26,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Small dark range behind C06, depth and wall guessed.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -226.01,
+    413.67
+   ],
+   [
+    -220.1,
+    420.93
+   ],
+   [
+    -229.19,
+    428.32
+   ],
+   [
+    -235.1,
+    421.06
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -223.05,
+    417.3
+   ],
+   [
+    -232.14,
+    424.69
+   ]
+  ],
+  "view": "C"
+ },
+ "C15": {
+  "storeys": 1,
+  "eaves_m": 3.5,
+  "ridge_m": 6.53,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Pale left pitch and dark end, nearly touching next roof. Extent of walls unclear.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -350.57,
+    428.63
+   ],
+   [
+    -346.93,
+    433.3
+   ],
+   [
+    -353.49,
+    438.42
+   ],
+   [
+    -357.13,
+    433.75
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -348.75,
+    430.96
+   ],
+   [
+    -355.31,
+    436.08
+   ]
+  ],
+  "view": "C"
+ },
+ "C14": {
+  "storeys": 1,
+  "eaves_m": 3.31,
+  "ridge_m": 6.43,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Small paired sheds or house with two roof colours behind open ground. Light opening on gable.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -344.99,
+    449.02
+   ],
+   [
+    -340.54,
+    454.66
+   ],
+   [
+    -346.9,
+    459.67
+   ],
+   [
+    -351.35,
+    454.03
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -342.77,
+    451.84
+   ],
+   [
+    -349.13,
+    456.85
+   ]
+  ],
+  "view": "C"
+ },
+ "C18": {
+  "storeys": 1,
+  "eaves_m": 3.87,
+  "ridge_m": 6.98,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Small bright gable with dark opening, mottled roof, mostly behind C11.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -231.42,
+    465.62
+   ],
+   [
+    -224.21,
+    474.51
+   ],
+   [
+    -233.59,
+    482.12
+   ],
+   [
+    -240.8,
+    473.23
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -227.82,
+    470.07
+   ],
+   [
+    -237.2,
+    477.68
+   ]
+  ],
+  "view": "C"
+ },
+ "C13": {
+  "storeys": 1,
+  "eaves_m": 3.87,
+  "ridge_m": 8.08,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Bright distant pitched roof with small gable, two contrasting window patches under eave. Lower edge behind fence.",
+  "front_corners_m": [
+   [
+    -289.23,
+    476.78
+   ],
+   [
+    -302.07,
+    486.34
+   ]
+  ],
+  "corners_m": [
+   [
+    -289.23,
+    476.78
+   ],
+   [
+    -284.01,
+    483.8
+   ],
+   [
+    -296.85,
+    493.36
+   ],
+   [
+    -302.07,
+    486.34
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -286.62,
+    480.29
+   ],
+   [
+    -299.46,
+    489.85
+   ]
+  ],
+  "view": "C"
+ },
+ "C16": {
+  "storeys": 2,
+  "eaves_m": 6.86,
+  "ridge_m": 10.09,
+  "roof": "Y hip",
+  "walls": "Light rendered masonry probable",
+  "confidence": "low",
+  "notes": "Left edge, two levels and three dark upper windows on pale wall. Hipped shape and extent especially uncertain.",
+  "front_corners_m": [
+   [
+    -407.39,
+    456.02
+   ],
+   [
+    -420.02,
+    465.16
+   ]
+  ],
+  "corners_m": [
+   [
+    -407.39,
+    456.02
+   ],
+   [
+    -400.48,
+    465.57
+   ],
+   [
+    -413.11,
+    474.71
+   ],
+   [
+    -420.02,
+    465.16
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -407.28,
+    463.22
+   ],
+   [
+    -413.22,
+    467.52
+   ]
+  ],
+  "view": "C"
+ },
+ "C19": {
+  "storeys": 1,
+  "eaves_m": 3.34,
+  "ridge_m": 6.55,
+  "roof": "Y gable",
+  "walls": "Dark wall, timber probable",
+  "confidence": "low",
+  "notes": "Dark roof and pale end beyond fences right of C13. Width uncertain.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -272.48,
+    484.58
+   ],
+   [
+    -266.93,
+    491.68
+   ],
+   [
+    -275.39,
+    498.29
+   ],
+   [
+    -280.94,
+    491.19
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -269.71,
+    488.13
+   ],
+   [
+    -278.17,
+    494.74
+   ]
+  ],
+  "view": "C"
+ },
+ "C17": {
+  "storeys": 1,
+  "eaves_m": 3.29,
+  "ridge_m": 6.44,
+  "roof": "Y gable",
+  "walls": "Light finish, timber or plaster uncertain",
+  "confidence": "low",
+  "notes": "Light distant roof with side extension or neighbouring ridge. Walls hidden.",
+  "front_corners_m": null,
+  "corners_m": [
+   [
+    -330.67,
+    577.81
+   ],
+   [
+    -325.85,
+    584.05
+   ],
+   [
+    -337.66,
+    593.17
+   ],
+   [
+    -342.48,
+    586.93
+   ]
+  ],
+  "ridge_xy_m": [
+   [
+    -328.26,
+    580.93
+   ],
+   [
+    -340.07,
+    590.05
+   ]
+  ],
+  "view": "C"
+ },
+ "R01": {
+  "storeys": 2,
+  "eaves_m": 8.4,
+  "ridge_m": 11.5,
+  "roof": "pale sheet roof, likely hipped at corner, small projection on return",
+  "walls": "Striped corner at Mostowa",
+  "confidence": "medium",
+  "notes": "Nearest foot outside frame. Stripes wrap around the corner. Present return wing excluded from simple main block.",
+  "front_corners_m": [
+   [
+    -64.78,
+    138.78
+   ],
+   [
+    -77.38,
+    147.61
+   ]
+  ],
+  "corners_m": [
+   [
+    -64.78,
+    138.78
+   ],
+   [
+    -77.38,
+    147.61
+   ],
+   [
+    -70.54,
+    157.75
+   ],
+   [
+    -57.94,
+    148.92
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "R02": {
+  "storeys": 2,
+  "eaves_m": 8.4,
+  "ridge_m": 10.9,
+  "roof": "low pitched gable, ridge parallel to frontage",
+  "walls": "Plain upper floor and broad arched passage",
+  "confidence": "medium",
+  "notes": "One roof and balcony span 41A and 41. No secure historical party line at their present split.",
+  "front_corners_m": [
+   [
+    -77.38,
+    147.61
+   ],
+   [
+    -89.52,
+    155.65
+   ]
+  ],
+  "corners_m": [
+   [
+    -77.38,
+    147.61
+   ],
+   [
+    -89.52,
+    155.65
+   ],
+   [
+    -82.95,
+    165.39
+   ],
+   [
+    -70.81,
+    157.35
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "R03": {
+  "storeys": 2,
+  "eaves_m": 8.2,
+  "ridge_m": 10.8,
+  "roof": "low pitched gable, ridge parallel to frontage",
+  "walls": "Second tall light front",
+  "confidence": "medium",
+  "notes": "No. 40 has a much later date and turrets. Old eaves step slightly above adjacent roof.",
+  "front_corners_m": [
+   [
+    -89.52,
+    155.65
+   ],
+   [
+    -101.28,
+    163.62
+   ]
+  ],
+  "corners_m": [
+   [
+    -89.52,
+    155.65
+   ],
+   [
+    -101.28,
+    163.62
+   ],
+   [
+    -94.78,
+    173.26
+   ],
+   [
+    -83.02,
+    165.29
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "R04": {
+  "storeys": 1,
+  "eaves_m": 5.0,
+  "ridge_m": 8.9,
+  "roof": "gable, ridge parallel to frontage",
+  "walls": "Low front with raised dark porch",
+  "confidence": "medium",
+  "notes": "Near edge of no. 39 is about 3 m short of today’s boundary. A dark gate or recess separates it from R03. A later extra storey is possible.",
+  "front_corners_m": [
+   [
+    -103.99,
+    165.08
+   ],
+   [
+    -113.59,
+    171.58
+   ]
+  ],
+  "corners_m": [
+   [
+    -103.99,
+    165.08
+   ],
+   [
+    -113.59,
+    171.58
+   ],
+   [
+    -107.45,
+    180.69
+   ],
+   [
+    -97.84,
+    174.18
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "R05": {
+  "storeys": 1,
+  "eaves_m": 5.0,
+  "ridge_m": 8.3,
+  "roof": "gable, ridge parallel to frontage",
+  "walls": "Low front with tall entrance steps",
+  "confidence": "medium",
+  "notes": "No. 38. Shared-looking roof with R04. Division follows the downpipe. Today’s height alone cannot prove a floor was added.",
+  "front_corners_m": [
+   [
+    -113.59,
+    171.58
+   ],
+   [
+    -124.46,
+    179.01
+   ]
+  ],
+  "corners_m": [
+   [
+    -113.59,
+    171.58
+   ],
+   [
+    -124.46,
+    179.01
+   ],
+   [
+    -118.3,
+    188.15
+   ],
+   [
+    -107.43,
+    180.72
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "R06": {
+  "storeys": 1,
+  "eaves_m": 5.7,
+  "ridge_m": 8.7,
+  "roof": "gable, ridge parallel to frontage",
+  "walls": "Last low pale house before open yard",
+  "confidence": "medium",
+  "notes": "Higher roof abuts R05. Near junction partly hidden. The later no. 36 occupies this site and part of the unbuilt interval.",
+  "front_corners_m": [
+   [
+    -124.46,
+    179.01
+   ],
+   [
+    -136.41,
+    186.6
+   ]
+  ],
+  "corners_m": [
+   [
+    -124.46,
+    179.01
+   ],
+   [
+    -136.41,
+    186.6
+   ],
+   [
+    -130.53,
+    195.31
+   ],
+   [
+    -118.58,
+    187.72
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "R07": {
+  "storeys": 1,
+  "eaves_m": 5.3,
+  "ridge_m": 9.1,
+  "roof": "gable exposed on near end, occupied-looking loft, ridge along row",
+  "walls": "Pale house across yard, large gable with loft windows",
+  "confidence": "medium",
+  "notes": "No. 34. One full wall storey and windows in the end gable. The two inferred feet fall close to both ends of a later building.",
+  "front_corners_m": [
+   [
+    -153.97,
+    199.26
+   ],
+   [
+    -163.85,
+    205.66
+   ]
+  ],
+  "corners_m": [
+   [
+    -153.97,
+    199.26
+   ],
+   [
+    -163.85,
+    205.66
+   ],
+   [
+    -156.7,
+    216.27
+   ],
+   [
+    -146.82,
+    209.87
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "R08": {
+  "storeys": 1,
+  "eaves_m": 3.4,
+  "ridge_m": null,
+  "roof": "low roof, form and ridge obscured",
+  "walls": "Short white frontage with dark door",
+  "confidence": "medium",
+  "notes": "Approximate 33/32 area. A narrow shadow separates it from R07. A small outbuilding is also possible. Ridge not measurable.",
+  "front_corners_m": [
+   [
+    -168.73,
+    208.93
+   ],
+   [
+    -175.05,
+    212.41
+   ]
+  ],
+  "corners_m": [
+   [
+    -168.73,
+    208.93
+   ],
+   [
+    -175.05,
+    212.41
+   ],
+   [
+    -171.7,
+    217.38
+   ],
+   [
+    -165.37,
+    213.9
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "R09": {
+  "storeys": 1,
+  "eaves_m": 2.5,
+  "ridge_m": 4.2,
+  "roof": "small gable with ridge probably along row",
+  "walls": "Small dark shed with bright roof slope",
+  "confidence": "medium",
+  "notes": "Largely in the gap between 32 and 31. Low-resolution limits, possibly a stall. Apex may be offset from the assumed end plane.",
+  "front_corners_m": [
+   [
+    -183.19,
+    217.99
+   ],
+   [
+    -186.38,
+    220.12
+   ]
+  ],
+  "corners_m": [
+   [
+    -183.19,
+    217.99
+   ],
+   [
+    -186.38,
+    220.12
+   ],
+   [
+    -184.1,
+    223.5
+   ],
+   [
+    -180.91,
+    221.37
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "R10": {
+  "storeys": 1,
+  "eaves_m": 3.0,
+  "ridge_m": 5.0,
+  "roof": "probable gable toward square, long ridge runs into plot",
+  "walls": "Timber range against the high white end wall",
+  "confidence": "medium",
+  "notes": "The long dark roof crossing the white gable may cover stalls or an annex. Divisions around nos. 31 and 30 cannot be securely traced. No. 30 could retain older work.",
+  "front_corners_m": [
+   [
+    -191.51,
+    223.69
+   ],
+   [
+    -200.8,
+    230.32
+   ]
+  ],
+  "corners_m": [
+   [
+    -191.51,
+    223.69
+   ],
+   [
+    -200.8,
+    230.32
+   ],
+   [
+    -194.09,
+    240.27
+   ],
+   [
+    -184.8,
+    233.64
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "R11": {
+  "storeys": 1,
+  "eaves_m": 4.3,
+  "ridge_m": 8.6,
+  "roof": "gable exposed on near end, loft windows and round vents, ridge along row",
+  "walls": "White end house at Wierzbna with two attic windows",
+  "confidence": "medium",
+  "notes": "Probably no. 29. One full storey plus loft. The old face is slightly offset from the current corner. A later upper floor would account for the difference in mass.",
+  "front_corners_m": [
+   [
+    -206.6,
+    234.82
+   ],
+   [
+    -216.53,
+    241.7
+   ]
+  ],
+  "corners_m": [
+   [
+    -206.6,
+    234.82
+   ],
+   [
+    -216.53,
+    241.7
+   ],
+   [
+    -209.09,
+    252.73
+   ],
+   [
+    -199.16,
+    245.85
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "L": {
+  "storeys": 1,
+  "eaves_m": 3.6,
+  "ridge_m": 4.9,
+  "roof": "paired stepped front gables. Roof behind parapet not resolved",
+  "walls": "White lodge with four arched windows",
+  "confidence": "medium",
+  "notes": "Top of steps and a higher rear silhouette are distinct. Ridge field gives the front gable crest. Near roof may mask lower left plinth. The gate outline was not used for camera position.",
+  "front_corners_m": [
+   [
+    -122.34,
+    136.29
+   ],
+   [
+    -118.08,
+    142.56
+   ]
+  ],
+  "corners_m": [
+   [
+    -122.34,
+    136.29
+   ],
+   [
+    -118.08,
+    142.56
+   ],
+   [
+    -121.73,
+    145.02
+   ],
+   [
+    -125.99,
+    138.75
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "F01": {
+  "storeys": 1,
+  "eaves_m": 5.4,
+  "ridge_m": 12.1,
+  "roof": "steep roof, probably hipped or half-hipped, ridge across frame",
+  "walls": "Broad pale house beside Kościuszki",
+  "confidence": "medium",
+  "notes": "Trees obscure the doors and foot. Ridge assignment less certain than the facade. A rear roof may contribute to the high dark silhouette.",
+  "front_corners_m": [
+   [
+    -254.44,
+    220.75
+   ],
+   [
+    -240.8,
+    238.33
+   ]
+  ],
+  "corners_m": [
+   [
+    -254.44,
+    220.75
+   ],
+   [
+    -240.8,
+    238.33
+   ],
+   [
+    -250.87,
+    246.12
+   ],
+   [
+    -264.39,
+    228.51
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "F02": {
+  "storeys": 1,
+  "eaves_m": 3.0,
+  "ridge_m": 7.7,
+  "roof": "steep gable to square, single attic window",
+  "walls": "Dark narrow house with glazed attic",
+  "confidence": "medium",
+  "notes": "Fence from no. 28. The front sits between 28 and Wierzbna 1. Its right edge nearly meets the latter’s left edge.",
+  "front_corners_m": [
+   [
+    -242.14,
+    246.84
+   ],
+   [
+    -238.06,
+    254.72
+   ]
+  ],
+  "corners_m": [
+   [
+    -242.14,
+    246.84
+   ],
+   [
+    -238.06,
+    254.72
+   ],
+   [
+    -248.01,
+    261.43
+   ],
+   [
+    -252.09,
+    253.55
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ },
+ "M": {
+  "storeys": 3,
+  "eaves_m": 10.4,
+  "ridge_m": 14.3,
+  "roof": "long low roof with raised strip or monitor, ridge across frame",
+  "walls": "Steam mill, eight upper window axes on main front",
+  "confidence": "medium",
+  "notes": "Fence conceals the ground floor. A lower right annex extends to about u=1228. No large standing counterpart in the supplied outlines. Modern parcel overlap depends strongly on range.",
+  "front_corners_m": [
+   [
+    -437.16,
+    440.58
+   ],
+   [
+    -422.25,
+    462.69
+   ]
+  ],
+  "corners_m": [
+   [
+    -437.16,
+    440.58
+   ],
+   [
+    -422.25,
+    462.69
+   ],
+   [
+    -441.87,
+    475.92
+   ],
+   [
+    -456.78,
+    453.81
+   ]
+  ],
+  "ridge_xy_m": null,
+  "view": "R"
+ }
+}

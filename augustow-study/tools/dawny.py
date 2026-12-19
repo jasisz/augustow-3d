@@ -18,6 +18,7 @@ import garrison
 import rozebrane
 import nadnetta
 import widok
+import z_wiezy
 import rozebrane_ulice
 import wskazane
 from shapely.geometry import Point, Polygon
@@ -483,6 +484,12 @@ def main():
     ways = [w for w in ways if w[1].get("building") not in ("roof", "carport")]
     tree = STRtree([w[2] for w in ways])
     ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill(), *widok.houses(ghost), *nadnetta.houses(ghost), *rozebrane.houses(ghost), *rozebrane_ulice.houses(ghost), wskazane.tobacco_barn(ghost, colors)]
+    # What the views from the tower add: never on top of a lost house known better, or of an old one that still stands.
+    built = dates.load()
+    still = [
+        (w.get("id"), Polygon([nodes[n.get("ref")] for n in w.iter("nd")])) for w, t, plan in ways
+        if w.get("id") not in z_wiezy.REPLACED and (w.get("id") in old or w.get("id") in built and dates.stood(built[w.get("id")], YEAR))]
+    ghosts += z_wiezy.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
     gone = set()
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)
@@ -492,11 +499,11 @@ def main():
     (HERE / "heritage/dates-register.json").write_text(json.dumps(listed_dates, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
-    old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL
+    old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL | set(z_wiezy.BEFORE)
     timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | set(rozebrane_ulice.BEFORE) | {"250091702", "1106005748"}) & everything
     print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
     old -= {way for way, there in dated.items() if there is False}
-    old |= timber
+    old |= timber | set(z_wiezy.BEFORE)
     later = {way for way, there in dated.items() if there is False and way in everything} - timber
     later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and surely_later(
         w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), modelled.get(w.get("id")))}
@@ -505,6 +512,8 @@ def main():
     for way in root.iter("way"):
         if way.get("id") in nadnetta.UNPAVED:
             next(x for x in way.findall("tag") if x.get("k") == "surface").set("v", "ground")
+    for way in root.iter("way"):
+        z_wiezy.old_street(way)
     # Shops, offices and other places of today say nothing about the old town; house numbers and streets stay.
     for node in root.iter("node"):
         if any(k in ("shop", "amenity", "office", "craft", "tourism", "healthcare", "leisure", "emergency") for k in tags(node)):
@@ -553,6 +562,8 @@ def main():
             m.update(name="Dom Turka, ul. 3 Maja 16", params=rozebrane.turek(m["params"]), evidence=rozebrane.TUREK + m["evidence"])
         elif way == str(bialy_domek.WAY):
             m.update(params=dict(m["params"], **bialy_domek.house(joinery(), old=True)), evidence=bialy_domek.OLD + m["evidence"])
+        elif way in z_wiezy.BEFORE:
+            z_wiezy.BEFORE[way](m)
         elif way in widok.BEFORE:
             form, known = widok.BEFORE[way]
             m.update(params=form(m["params"]), evidence=known + m["evidence"])
@@ -571,7 +582,7 @@ def main():
     plans = [Polygon(metres(g["ring"])).buffer(13) for g in ghosts]
     church = next(w for w in root.iter("way") if w.get("id") == garrison.WAY)      # stood on an open square on both photographs
     plans.append(Polygon(metres([nodes[n.get("ref")] for n in church.iter("nd")])).buffer(42))
-    plans += [Polygon(metres([nadnetta.lonlat(*p) for p in c])) for c in nadnetta.CLEAR]
+    plans += [Polygon(metres([nadnetta.lonlat(*p) for p in c])) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR)]
     near = lambda lon, lat: any(p.covers(Point(*metres([(lon, lat)])[0])) for p in plans)  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())
     trees["trees"] = [t for t in trees["trees"] if bbox[0] < t[0] < bbox[2] and bbox[1] < t[1] < bbox[3] and not near(*t[:2])] + rozebrane.POPLARS

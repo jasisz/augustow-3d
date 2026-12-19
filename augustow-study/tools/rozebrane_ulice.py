@@ -710,7 +710,7 @@ BEFORE = {
     "439594893": (_painted({"#d9d0be": "#83c3aa", "#56413c": "#8f8078"}), _KNOWN.format("July 2012", "turquoise paint with brown bands at the corners, a roof of rusty grey sheet, before it was clad in beige boards. Shape as today; the ends and the rear are estimates.")),
     "439594672": (_painted({"#b5703a": "#d5d8db", "#4f3b36": "#969fa6"}), _KNOWN.format("July 2012", "white boards under grey sheet, before today's honey-coloured ones. Shape as today; the rear is an estimate.")),
     "439595278": (_painted({"#3f4246": "#7a4a42", "#d9dad6": "#e3e3df"}), _KNOWN.format("July 2012", "white boards under red-brown sheet, before today's dark roof. Shape as today; the ends and the rear are estimates.")),
-    "1106006247": (_painted({"#4f332f": "#8a3a2b", "#51342f": "#e3e0d8", "#4a7256": "#45413f", "#4f7259": "#45413f"}), _KNOWN.format("July 2012", "red-brown boards under a black roof, before the dark stain, the shutters and the green tiles. Shape as today; the right end and the rear are estimates.")),
+    "1106006247": (_painted({"#4f332f": "#8a3a2b", "#51342f": "#454e54", "#4a7256": "#45413f", "#4f7259": "#45413f"}), _KNOWN.format("July 2012", "red-brown boards under a black roof, before the dark stain, the shutters and the green tiles. Shape as today; the right end and the rear are estimates.")),
     "440236316": (_painted({"#8a2f33": "#5f3630", "#a9b3ac": "#8f3a3e"}, True), _KNOWN.format("July 2012", "dark brown boards under a wine-red sheet roof without solar panels. Shape as today; the ends and the rear are estimates.")),
 }
 # Names for the old view where today's name speaks of the newer state.

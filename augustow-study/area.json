@@ -75984,15 +75984,8 @@
    }
   },
   "building-osm-way-439594774": {
-   "height_m": 2.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "finish": {
-    "roof_color": "#727472",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Ludowa 18: the GUGiK surface model shows no building there any more (about zero above the ground). From the measurement alone."
   },
   "building-osm-way-439594775": {
    "height_m": 4.7,
@@ -78281,21 +78274,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-439595240": {
-   "height_m": 3.9,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#c9c5b8",
-    "roof_color": "#5f605f",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "absent": true,
+   "evidence": "Proletariacka 9: the GUGiK surface model shows no building there any more (about zero above the ground). From the measurement alone."
   },
   "building-osm-way-439595241": {
    "height_m": 5.2,
@@ -107469,21 +107449,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-440236555": {
-   "height_m": 4.9,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#b9c4a4",
-    "roof_color": "#444645",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "absent": true,
+   "evidence": "Bystra 28: gone. The GUGiK surface model shows flat ground there, at most a shed; looked at from above and in Street View."
   },
   "building-osm-way-440236556": {
    "height_m": 11.5,
@@ -113860,21 +113827,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-440237484": {
-   "height_m": 4.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#4f6b58",
-    "roof_color": "#494b4c",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "absent": true,
+   "evidence": "Warynskiego 48: gone. The GUGiK surface model shows flat ground there, at most a shed; looked at from above and in Street View."
   },
   "building-osm-way-440237486": {
    "height_m": 8.9,
@@ -128820,12 +128774,8 @@
    }
   },
   "building-osm-way-1192609985": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#8a8988",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Limanowskiego 12: gone. The GUGiK surface model shows flat ground there, at most a shed; looked at from above and in Street View."
   },
   "building-osm-way-1216593003": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129100,12 +129050,8 @@
    }
   },
   "building-osm-way-439595227": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#757672",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Ludowa 11: the GUGiK surface model shows no building there any more (about zero above the ground). From the measurement alone."
   },
   "building-osm-way-439595237": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129434,12 +129380,8 @@
    }
   },
   "building-osm-way-440522071": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#979591",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Bystra 38: gone. The GUGiK surface model shows flat ground there, at most a shed; looked at from above and in Street View."
   },
   "building-osm-way-440522087": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129608,7 +129550,10 @@
   "8976895080",
   "8976900689",
   "5369171543",
-  "3867385463"
+  "3867385463",
+  "9187941899",
+  "14112075846",
+  "12168565333"
  ],
  "memorial_ways": [
   "245181985"

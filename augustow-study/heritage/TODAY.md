@@ -652,6 +652,36 @@ Ul. Ramotowskiego "Wawra" (46 buildings), ul. Ustronie (19), ul. Jaćwieska (19)
 - Jaćwieska 16 (440236214) is gone: a car park takes up the plots 14 and 16.
 - Left out: the shop boards at Jaćwieska 11 and Ustronie 14.
 
-### Old houses, for the old view
+### Old houses of these three streets, for the old view
 
 Timber and older than about 1955 by their form: Jaćwieska 4, 5, 6, 7, 10, 12 (and 11 under newer boards). Pulled down: Jaćwieska 14 and 16 (ghosts 67 and 68).
+
+## Batch 26: the Baraki district, part two (`tools/baraki.py`)
+
+Ul. Bystra (46 buildings), ul. Waryńskiego (33 and the neighbours 31a, 32, 33, 34, which have no number on the map), ul. Limanowskiego (33). Ul. Bystra and ul. Limanowskiego from number 25 on were photographed only in July 2012, the rest in September 2024.
+
+- Not visible from any street, walls and openings estimated: Bystra 8, 13A, 24a, 26, 30, 30B; Waryńskiego 49A, 49B; Limanowskiego 22A, 40. Bystra 6 was built after 2012: only its roof was seen, on the satellite view. Seen only by glimpses: Bystra 12, 18 (front), 24 (front), 36; Waryńskiego 44, 50a; Limanowskiego 6a, 8, 22, 37a.
+- Left on the recipe because Street View blurs them: Limanowskiego 28, 33, 35.
+- Left on the recipe: the workshop hall 440236785 (its outline does not fit one rectangle).
+- Gone, though the map still has them: Bystra 28 (440236555), Bystra 38 (440522071), Waryńskiego 48 (440237484). Limanowskiego 12 (1192609985) is an open yard of a stonemason with nothing on it.
+- Numbers without an address on the map, read from Street View or Google Maps: Bystra 2 (440236521), 36 (440522110), 39 (440236205), 41 (440237092), Waryńskiego 32 (439594682), 33 (440236662), 34 (439594815). "31a" for 1106006247, "przy nr 10" for 440236454, "przy nr 35" for 440236741 and "przy nr 38" for 440522073 are our own labels.
+- Left out: the signs of the pharmacy (Waryńskiego 55a), the nursery school (57) and the car workshop (45).
+
+### Old houses of these streets, for the old view
+
+By their form older than about 1955: Bystra 4, 5, 9, 13, 17, 17A, 22, 29, 39, przy nr 10, przy nr 38; Waryńskiego 24, 29, 31, 31a, 50, 52, 53, 55a, 61; Limanowskiego 6, 9, 10, 27, 36. Pulled down: Bystra 6, 15, 38, Waryńskiego 8, 48 (ghosts 69 to 73). Repainted or clad since 2012: Waryńskiego 31, 31a, 55a, Limanowskiego 3, 10 (`rozebrane_ulice.BEFORE`). Waryńskiego 28 was a grey plastered house with a terrace in 2012 and got a new roof and cladding since: its old form is not modelled.
+
+## Batch 27: the Baraki district, part three (`tools/baraki.py`)
+
+Ul. Prądzyńskiego (40 buildings), Proletariacka (16), Gajowa (13), Sarnia (11), Myśliwska (15), Ludowa (11), Kozi Rynek (12), Lelewela (8), Kanałowa (10), Wiklinowa (3), and three memorials in `baraki.monuments()`. Gajowa, Kozi Rynek, Wiklinowa, most of Ludowa and the inner ends of Proletariacka, Myśliwska and Sarnia were photographed only in July 2012, so their colours may be out of date; the rest is of September 2024.
+
+- Not visible from any street, walls and openings estimated: Prądzyńskiego 1, 7a, 38, 38a, 40, 40C, 46, 48, 50; Gajowa 2; Sarnia 12; Myśliwska 6a; Ludowa 9, 13, 15; Lelewela 11. They have no date range. Seen only by a glimpse: Prądzyńskiego 30, 32, 36, 36A, 44A; Proletariacka 13; Sarnia 5, 9; Ludowa 19; Kanałowa 1, 7, 10; Lelewela 9.
+- Left on the recipe: Sarnia 1 (blurred by Street View), Ludowa 3A (far from the street), Wiklinowa 21A and the buildings without a number, among them the new house 440236376 on ul. Myśliwska.
+- The height survey reads about zero for Proletariacka 9 (439595240), Ludowa 11 (439595227) and Ludowa 18 (439594774): they seem to be pulled down.
+- Kozi Rynek 15 was lower in 2012 than the survey of today: it was raised since, its upper floor is an estimate. Kozi Rynek 21 is drawn by the picture of 2012, higher than the survey says.
+- The memorials hang on map nodes 9187941899 (cross of the Baraki suburb), 14112075846 (boulder and board by the lock) and 12168565333 (the old Jewish cemetery). The place of the cross was worked out from two views, good to about a metre. All inscriptions are left out.
+- Left out: the sign at Prądzyńskiego 18.
+
+### Old houses of these streets, for the old view
+
+By their form older than about 1955: Prądzyńskiego 4, 6, 11; Proletariacka 2, 10; Gajowa 1, 3, 8, 10, 12; Myśliwska 1, 2, 7, 10, 12, 13; Ludowa 16, 23; Kozi Rynek 2, 4, 5, 6, 10, 12, 21; Lelewela 1, 3. Seen in July 2012 and not modelled: a grey plank barn beside Prądzyńskiego 44 (about 53.8299, 22.9865) and a ruin under a big tree at Kozi Rynek 19 (about 53.8394, 22.9993); whether they still stand was not checked.

@@ -4,7 +4,7 @@ Pomysł właściciela projektu: na starszym Street View (lipiec 2012, maj 2013, 
 Obrazy tylko do wglądu, żadnego nie ma w repozytorium. Kod: `tools/rozebrane_ulice.py`. Wysokości wyliczone z perspektywy (aparat na 2,5 m, błąd około 0,3 m).
 Wiek wszystkich oceniony na oko: sprzed 1940.
 
-## Rozebrane (duchy 60-68)
+## Rozebrane (duchy 60-73)
 
 | Nr | Dom | Widziany | Dziś | Skąd plan | Szacowane |
 |---|---|---|---|---|---|
@@ -17,6 +17,11 @@ Wiek wszystkich oceniony na oko: sprzed 1940.
 | 66 | stara chata przy Bocianiej (way 252113647, Bociania 5, to już nowy dom) | 2012, 2013, 2019 | nowy dom (2024) | z pięciu punktów widzenia, zgodnych do stopnia; 9,6 x 10,2 m, okap 3,6 m, kalenica 8,8 m | okna ściany od strony Zygmuntowskiej |
 | 67 | Jaćwieska 14 (bez obrysu na mapie) | 2012 | parking | z dwóch punktów widzenia, do 1-2 m; 11 x 6,8 m, okap 2,6 m, kalenica 5,9 m | głębokość, okna na bokach, tył |
 | 68 | Jaćwieska 16 (way 440236214, obrys wciąż na mapie) | 2012 | parking | stary obrys, 8,2 x 12,5 m; wysokości z perspektywy | boki, skrzydło na podwórzu, tył |
+| 69 | Bystra 6 (way 1085184757 to już nowy dom) | 2012 | nowy dom z długim szarym dachem | z perspektywy, do 1-2 m; 8,4 x 5,8 m i ganek | boki, tył |
+| 70 | Bystra 15 (bez obrysu na mapie) | 2012 | pusty ogród | z dwóch punktów widzenia, do 1-2 m; 9,1 x 5,8 m | prawa połowa frontu, tył |
+| 71 | Bystra 38 (way 440522071, obrys wciąż na mapie) | 2012 | pusta działka | stary obrys | lewy bok, tył |
+| 72 | Waryńskiego 8 (way 1085184755 to już nowy dom) | 2012; w maju 2013 goła ziemia | nowy dom (od 2017) | z perspektywy, do 1-2 m; 7 x 5,8 m i ganek | boki, tył |
+| 73 | Waryńskiego 48 (way 440237484, obrys wciąż na mapie) | 2012 | ogród z szopą (2024) | stary obrys | boki, tył |
 
 Obrysy 245867437 i 440236345 są nadal na mapie, choć domów już nie ma: w widoku „Dziś" nie powinno tam nic stać.
 
@@ -29,6 +34,11 @@ Obrysy 245867437 i 440236345 są nadal na mapie, choć domów już nie ma: w wid
 | Nowomiejska 33 | 247013780 | 2012 | złote deski i weranda w drobne szybki; dziś rude deski, zwykłe okna |
 | Kopernika 26 | 250101334 | 2012 | biały front i oszklony ganek; dziś brązowe bale bez ganku |
 | Kościelna 22 | 244877266 | 2012, 2013 | ciemny domek pod łataną rdzawą blachą; dziś zielony kopiec. Środek i lewa strona frontu szacowane |
+| Waryńskiego 31 | 439595278 | 2012 | brązowoczerwona blacha zamiast grafitowej |
+| Waryńskiego 31a | 1106006247 | 2012 | rude deski i czarny dach; dziś ciemny brąz, zielona dachówka, rolety |
+| Waryńskiego 55a (apteka) | 440236316 | 2012 | ciemnobrązowe deski, winna blacha, bez paneli słonecznych |
+| Limanowskiego 3 | 439594893 | 2012 | turkusowa farba i brązowe pasy, zardzewiała blacha; dziś beżowe deski |
+| Limanowskiego 10 | 439594672 | 2012 | białe deski i szara blacha; dziś miodowe deski |
 | Kopernika 10 | 250098914 | 2012 | jak dziś, bez paneli słonecznych |
 | Nowomiejska 24A | 247013837 | 2012 | jak dziś, bez paneli, lewa połowa jaśniejsza |
 | Studzieniczna 5 | 1104997327 | 2012 | ciemna chata pod rdzawą blachą ze złotymi opaskami okien i niższą dobudówką; dziś na jej miejscu większy dom z bali. Miejsce z dwóch punktów widzenia; głębokość, wysokość, prawy szczyt i tył szacowane |
