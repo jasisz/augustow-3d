@@ -188,7 +188,7 @@ def _massing(st):
                 x, z = side.at(0.5, -0.2)
                 if not st.solid(height + 0.1).covers(Point(x, z)):
                     st.surfaces.wall(side, 0, 1, height - 0.22, height + 0.04, st.sheet, 0.05)  # sheet coping
-                if height <= st.base_m or zone.intersects(st.polygon.exterior):
+                if height <= st.base_m or zone.intersects(st.polygon.boundary):
                     st.surfaces.wall(side, 0, 1, -SINK_M, min(body.get("plinth_m", 0.7), height), st.plinth, 0.05)
 
 

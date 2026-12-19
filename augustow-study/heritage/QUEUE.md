@@ -225,7 +225,8 @@ ZROBIONE: Rynek, 3 Maja, Mostowa, Wojska Polskiego, Żabia, Polna, Kilińskiego,
 Jonkajtysa, Rybacka (bez kilku), Łazienna (cała poza 75 – dom zamazany w Street View, zostaje schemat), Kościuszki
 (bez 58 i 18a), Raginisa, Kwaśna, Nadrzeczna 1-142 (bez 13A, 15A, 16, 30, 54, 65B, 68, 79, 82, 101, 106, 111, 113, 143, 145, 147A), Zarzecze 2-27, Partyzantów 1-42, Kasztanowa 1-46 (bez niewidocznych 3, 12, 16, 27, 31a, 32, 32a, 33, 35, 35A, 21), Portowa, Wybickiego 2-54,
 Młyńska, Kościelna, ks. Skorupki, Hoża. W toku (agent): Kopernika, Nowomiejska, Mickiewicza, Młodości, Wilcza.
-DALEJ: Dąbrowskiego, Garncarska, Ogrodowa, Wiejska, Żytnia, Cicha, Licealna, Storczykowa, Jarzębinowa.
+Zrobione też: Dąbrowskiego, Garncarska, Ogrodowa (bez 14a), Wiejska (bez zamazanych 15 i 17), Żytnia 2, 3, 5, 7, 9, Jarzębinowa (bez 2A, 12a, 22), Cicha (bez 2 i 6).
+DALEJ: Storczykowa, Licealna.
 TYPY: `tools/plain.py` – `low` (niski dom), `cube` (kostka), `twins` (połówka bliźniaka z lat 70.; `back` = cofnięty
 kawałek frontu, `sills` = poziomy okien). Każda ulica ma `tools/<ulica>.py` i przedziały lat w `heritage/dates-<ulica>.json`.
 Kościuszki 10 we wrześniu 2024 było w budowie – wygląd zgadywany, do sprawdzenia na miejscu.

@@ -3772,6 +3772,14 @@ def _crest(o, d0, d1, points, low, color, step=0.2, top=None, pattern=None):
                 o.j.blocks[-1]["pattern"] = pattern
 
 
+def _pediment(o, t0, t1, d0, d1, foot, low, high, color, roof=None):
+    """A straight gable over a wall or a porch: a box up to its eaves and the engine's own little pitched roof above."""
+    if low > foot:
+        o.block(t0, t1, d0, d1, foot, low, color, roof or color)
+    o.block(t0, t1, d0, d1, low, high, color, roof or color)
+    o.j.blocks[-1]["shape"] = "gable"
+
+
 def _bow(a, b, low, high, n=12):
     """Points of a flat arch from (a, low) over the middle at `high` to (b, low)."""
     return [(a + (b - a) * k / n, low + (high - low) * (1 - (2 * k / n - 1) ** 2)) for k in range(n + 1)]
@@ -5149,7 +5157,7 @@ def _zabia(h):
     o.body(0.5, 15.0, 0, 5.0, 10.2, plinth_m=0.6)
     o.roof("gable", "parallel", (0.5, 14.9, 0, 10.0), 10.2, 16.0, 0.4, color=tile, gable=cream, verge_m=[0.1, 0])
     o.roof("gable", "perpendicular", (4.3, 18.9, 6.4, 14.0), 10.23, 18.55, 0.4, color=tile, gable=tile, verge_m=[0, 0.2])
-    _crest(o, 13.9, 14.12, [(4.35, 10.25), (11.6, 18.3), (18.85, 10.25)], 10.0, cream, 0.15)
+    _pediment(o, 4.35, 18.85, 13.9, 14.12, 10.0, 10.25, 18.3, cream)
     o.field("front", 4.4, 13.4, 0.1, 3.6, bricks, pattern="brick", lift=0.02)
     o.field("right", 3.0, 14.0, 0.1, 3.6, bricks, pattern="brick", lift=0.02)
     for a in (4.85, 6.17, 7.52, 8.85, 10.22, 11.6):
@@ -9023,7 +9031,7 @@ def _skorupki(h):
     o.roof("gable", "parallel", (0, 17.0, 0, 11.6), 5.2, 10.0, 0.4, color=tile, gable=wall, verge_m=0.3)
     _gablet(o, 6.2, 11.8, 6.5, 12.6, 5.0, 6.2, 8.9, wall, tile, 0.3, back=True)
     o.block(6.0, 12.0, -1.9, 0.1, 3.4, 3.8, wall)                                          # portico
-    _crest(o, -1.9, 1.6, [(6.0, 5.9), (9.0, 7.6), (12.0, 5.9)], 3.8, wall, top=tile)
+    _pediment(o, 6.0, 12.0, -1.9, 1.6, 3.8, 5.9, 7.6, wall, tile)
     o.box("front", -1.9, 5.8, 12.2, -0.1, 0.15, 3.7, 3.85, "#eadfbd")
     _arched(o, "front", -1.9, 8.1, 9.9, 4.7, 5.6, brown, rise=0.9, bars=1)
     for t in (6.4, 7.2, 10.8, 11.6):
@@ -9214,7 +9222,7 @@ def _skorupki(h):
     o.body(0.9, 11.4, 11.5, 24.8, 6.8, plinth_m=0.9)
     o.body(5.7, 13.7, 0.5, 1.4, 9.2, plinth_m=0.9)
     o.block(5.7, 13.7, 1.3, 6.0, 6.7, 9.2, wall, red)
-    _crest(o, 0.5, 0.95, [(5.7, 9.4), (9.7, 10.7), (13.7, 9.4)], 9.1, wall, top=red)
+    _pediment(o, 5.7, 13.7, 0.5, 0.95, 9.1, 9.4, 10.7, wall, red)
     tilt(o, 5.5, 9.7, 0.9, 6.0, 9.3, 10.6, wall, red, 9.0)
     tilt(o, 13.9, 9.7, 0.9, 6.0, 9.3, 10.6, wall, red, 9.0)
     for a, b in ((0.7, 5.8), (13.6, 18.6)):                                              # steep red attic, then an almost level top

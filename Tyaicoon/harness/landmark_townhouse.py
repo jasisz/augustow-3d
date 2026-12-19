@@ -48,14 +48,19 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                   "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
      "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
      "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?, "pattern"?: as `walls`,
-                 "shape"?: "box" | "column" | "sphere"}],  # box by default, top colour applies only to boxes; a block
-                                                           # of the wall colour takes `walls`, `pattern` sets its own
+                 "shape"?: "box" | "column" | "sphere" | "gable" | "bush" | "cone"}],  # box by default, top colour applies to
+                                                           # boxes, gables and bushes; a block of the wall colour takes `walls`,
+                                                           # `pattern` sets its own
      "chimneys": [{"t_m", "d_m", "top_m", "size_m"?: [0.9, 0.6]}]}
 
 Without `roof.parts` one part covers the whole oriented rectangle. Walls follow the mapped outline; a roof part covers
 its rectangle. A column is a round vertical shaft inscribed in the block's rectangle. A sphere needs a square plan
 and stretches vertically to fill the given height. For example a 3 m column on a square base can be added with
-{"rect_m": [0, 0.4, 0, 0.4], "from_m": 0.6, "to_m": 3.6, "shape": "column"}. The model declares its body for the far city.
+{"rect_m": [0, 0.4, 0, 0.4], "from_m": 0.6, "to_m": 3.6, "shape": "column"}. A gable is a little pitched roof over the rectangle, from its
+eaves at `from_m` to its ridge at `to_m`: the ridge runs back from the street, the slopes take `top`, the faces `color`.
+A bush is a faceted tuft of leaves filling its
+rectangle, lighter above if `top` is given; a cone stands on the rectangle's inscribed ellipse, good for tiers of a spruce.
+The model declares its body for the far city.
 """
 
 from math import atan2, cos, hypot, pi, sin
@@ -764,6 +769,64 @@ def _front_gables(st, parts):
         _balcony(st, st.front_side(0.0, st.width, -out), st.width - balcony["t_m"], balcony, 0.0)
 
 
+def _little_gable(st, rect, low, high, color, top, pattern):
+    """A porch or dormer roof: two slopes with a thin edge, and a wall of its own closing each end just behind the edge."""
+    t0, t1, d0, d1 = rect
+    if t1 <= t0 or d1 <= d0 or high <= low:
+        raise ValueError(f"{st.where}: gable needs positive extents")
+    middle, edge = (t0 + t1) / 2, min(0.12, (high - low) / 3)
+    for t in (t0, t1):
+        st.surfaces.face(top, [st.p(t, d0, low), st.p(t, d1, low), st.p(middle, d1, high), st.p(middle, d0, high)])
+        for d in (d0, d1):
+            st.surfaces.face(top, [st.p(t, d, low), st.p(middle, d, high), st.p(middle, d, high - edge), st.p(t, d, low - edge)])
+    back = min(0.05, (d1 - d0) / 4)
+    for d in (d0 + back, d1 - back):
+        st.surfaces.face(color, [st.p(t0, d, low - edge), st.p(t1, d, low - edge), st.p(middle, d, high - edge)], pattern=pattern)
+
+
+_GOLD = (1 + 5 ** 0.5) / 2
+_TUFT = [(0, 1, _GOLD), (0, 1, -_GOLD), (0, -1, _GOLD), (0, -1, -_GOLD), (1, _GOLD, 0), (1, -_GOLD, 0), (-1, _GOLD, 0),
+         (-1, -_GOLD, 0), (_GOLD, 0, 1), (-_GOLD, 0, 1), (_GOLD, 0, -1), (-_GOLD, 0, -1)]
+_TUFT_FACES = [(a, b, c) for a in range(12) for b in range(a + 1, 12) for c in range(b + 1, 12)
+               if all(abs(sum((p - q) ** 2 for p, q in zip(_TUFT[i], _TUFT[j])) - 4) < 1e-6 for i, j in ((a, b), (b, c), (a, c)))]
+
+
+def _plant(st, shape, rect, low, high, color, top):
+    """A leafy tuft of twenty facets or a low cone, each turned a little by its own place so that no two look alike."""
+    t0, t1, d0, d1 = rect
+    if t1 <= t0 or d1 <= d0 or high <= low:
+        raise ValueError(f"{st.where}: {shape} needs positive extents")
+    t, d, y, rt, rd, ry = (t0 + t1) / 2, (d0 + d1) / 2, (low + high) / 2, (t1 - t0) / 2, (d1 - d0) / 2, (high - low) / 2
+    turn = (t * 7.3 + d * 3.1 + low * 11.7) % (2 * pi)
+
+    def add(paint, triangles):
+        vertices, faces = st.surfaces.batches[paint, None]
+        first = {}
+        for triangle in triangles:
+            for point in triangle:
+                if point not in first:
+                    first[point] = len(vertices)
+                    vertices.append(point)
+            faces.append(tuple(first[point] for point in triangle))
+
+    if shape == "cone":
+        ring = [st.p(t + rt * cos(turn + 2 * pi * k / 7), d + rd * sin(turn + 2 * pi * k / 7), low) for k in range(7)]
+        tip = st.p(t, d, high)
+        add(color, [(ring[k], ring[(k + 1) % 7], tip) for k in range(7)] + [(ring[0], ring[k], ring[k + 1]) for k in range(1, 6)])
+        return
+    reach, points = hypot(1, _GOLD), []
+    for k, (a, b, c) in enumerate(_TUFT):
+        swell = (0.92 + 0.22 * ((turn * (k + 3.7)) % 1)) / reach
+        u, v = a * cos(turn) - b * sin(turn), a * sin(turn) + b * cos(turn)
+        points.append((u * swell, v * swell, c * swell))
+    sunny, shaded = [], []
+    for face in _TUFT_FACES:
+        lit = sum(points[k][2] for k in face) / 3 > 0.35
+        (sunny if lit else shaded).append(tuple(st.p(t + rt * points[k][0], d + rd * points[k][1], y + ry * points[k][2]) for k in face))
+    add(top, sunny)
+    add(color, shaded)
+
+
 def _extras(st):
     for block in st.params.get("blocks") or []:
         t0, t1, d0, d1 = block["rect_m"]
@@ -775,6 +838,10 @@ def _extras(st):
         if shape == "box":
             ring = [st.xz(t0, d0), st.xz(t1, d0), st.xz(t1, d1), st.xz(t0, d1)]
             st.surfaces.prism(ring, low, high, color, block.get("top", st.roof), pattern=pattern)
+        elif shape == "gable":
+            _little_gable(st, (t0, t1, d0, d1), low, high, color, block.get("top", st.roof), pattern)
+        elif shape in ("bush", "cone"):
+            _plant(st, shape, (t0, t1, d0, d1), low, high, color, block.get("top", color))
         elif shape in ("column", "sphere"):
             width, depth, height = t1 - t0, d1 - d0, high - low
             if min(width, depth, height) <= 0 or (shape == "sphere" and abs(width - depth) > 1e-6):

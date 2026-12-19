@@ -1,20 +1,9 @@
 """Shapes shared by the streets of plain houses: the low house under a gable roof, the two-storey cube, porch roofs, spruces."""
 
 
-def pitched(t, half, low, rise, d0, d1, color, top, layers=12):
-    """A little gable roof over a porch, its ridge running back from the street: thin layers in the roof's colour, the wall's colour only in the gable face."""
-    step = rise / layers
-    out = []
-    for k in range(layers):
-        w, y0, y1 = half * (1 - k / layers) + .02, round(low + step * k, 3), round(low + step * (k + 1) + .01, 3)
-        if color == top:
-            out.append(dict(rect_m=[round(t - w, 3), round(t + w, 3), d0, d1], from_m=y0, to_m=y1, color=color, top=top))
-            continue
-        out.append(dict(rect_m=[round(t - w, 3), round(t + w, 3), round(d0 + .03, 3), d1], from_m=y0, to_m=y1, color=top, top=top))
-        face = w - .16 - .5 * half / layers
-        if face > .06:
-            out.append(dict(rect_m=[round(t - face, 3), round(t + face, 3), d0, round(d0 + .04, 3)], from_m=y0, to_m=y1, color=color, top=color))
-    return out
+def pitched(t, half, low, rise, d0, d1, color, top, layers=None):
+    """A little gable roof over a porch or a loft, its ridge running back from the street. `layers` is of the time when it was built of thin slices and is ignored."""
+    return [dict(rect_m=[round(t - half, 3), round(t + half, 3), d0, d1], from_m=low, to_m=round(low + rise, 3), color=color, top=top, shape="gable")]
 
 
 def deeper(d, blocks):
@@ -23,14 +12,12 @@ def deeper(d, blocks):
 
 
 def spruce(t, d, high, half, dark="#2f4a2c", light="#3d5c38"):
-    """A garden spruce: tiers of boughs, each wider at its foot than the one above."""
-    n = max(5, round(high / .55))
+    """A garden spruce or a columnar thuja: tiers of boughs like cones set one in another, every second one lighter."""
+    n = max(5, round(high / .7))
     out = [dict(rect_m=[t - .12, t + .12, d - .12, d + .12], from_m=-.2, to_m=.6, color="#5a4636", top="#5a4636")]
     for k in range(n):
-        wide = half * (1 - k / n) + .08
-        for j, share in enumerate((1.0, .72)):
-            low = .35 + (high - .35) * (k + .5 * j) / n
-            out += [dict(rect_m=[t - wide * share * a, t + wide * share * a, d - wide * share * b, d + wide * share * b], from_m=round(low, 3), to_m=round(low + (high - .35) / n * .55, 3), color=dark, top=light) for a, b in ((1, .6), (.6, 1))]
+        wide, foot = half * (1 - .93 * k / n) + .06, .35 + (high - .35) * k / n
+        out.append(dict(rect_m=[round(v, 3) for v in (t - wide, t + wide, d - wide, d + wide)], from_m=round(foot, 3), to_m=round(min(high, foot + (high - .35) / n * 2.1), 3), color=light if k % 2 else dark, shape="cone"))
     return out
 
 

@@ -8373,5 +8373,752 @@
   "storeys": 2,
   "wall": "#d8d2c4",
   "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113630,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113636,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113626,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113650,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113632,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113644,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113642,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113624,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113649,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113629,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113634,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113631,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113628,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113639,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113648,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113651,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113640,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113638,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113625,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 252113635,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247029909,
+  "street": "Wiejska",
+  "name": "Dom, ul. Wiejska",
+  "where": "Wiejska",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564705,
+  "street": "Żytnia",
+  "name": "Dom, ul. Żytnia",
+  "where": "Żytnia",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439567137,
+  "street": "Żytnia",
+  "name": "Dom, ul. Żytnia",
+  "where": "Żytnia",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439567032,
+  "street": "Żytnia",
+  "name": "Dom, ul. Żytnia",
+  "where": "Żytnia",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439567117,
+  "street": "Żytnia",
+  "name": "Dom, ul. Żytnia",
+  "where": "Żytnia",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439567109,
+  "street": "Żytnia",
+  "name": "Dom, ul. Żytnia",
+  "where": "Żytnia",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245777466,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245777462,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245777463,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245775561,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245777460,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245775563,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245777467,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245775560,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245777464,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245775562,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245777461,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245777465,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245774412,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245774408,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245774409,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245774410,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779699,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245774411,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779689,
+  "street": "Jarzębinowa",
+  "name": "Dom, ul. Jarzębinowa",
+  "where": "Jarzębinowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246799391,
+  "street": "Cicha",
+  "name": "Dom, ul. Cicha",
+  "where": "Cicha",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246799395,
+  "street": "Cicha",
+  "name": "Dom, ul. Cicha",
+  "where": "Cicha",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246799397,
+  "street": "Cicha",
+  "name": "Dom, ul. Cicha",
+  "where": "Cicha",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246799390,
+  "street": "Cicha",
+  "name": "Dom, ul. Cicha",
+  "where": "Cicha",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246799393,
+  "street": "Cicha",
+  "name": "Dom, ul. Cicha",
+  "where": "Cicha",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246799398,
+  "street": "Cicha",
+  "name": "Dom, ul. Cicha",
+  "where": "Cicha",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246799386,
+  "street": "Cicha",
+  "name": "Dom, ul. Cicha",
+  "where": "Cicha",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564945,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564888,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564853,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564871,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564708,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564897,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564895,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564922,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564856,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564861,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564728,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564698,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564851,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564733,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564749,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564723,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564936,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564673,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564677,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564879,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564930,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564858,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564833,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564904,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564911,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564900,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564720,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564870,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564877,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564775,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439564783,
+  "street": "Storczykowa",
+  "name": "Dom, ul. Storczykowa",
+  "where": "Storczykowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
  }
 ]

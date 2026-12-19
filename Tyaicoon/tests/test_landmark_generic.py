@@ -99,6 +99,36 @@ class TownHouseTest(unittest.TestCase):
                 self.assertEqual(glass["illumination"], "window")
                 self.assertEqual(len(glass["samples"]), len(glass["vertices"]))
 
+    def test_a_gable_block_has_sloping_roofs_and_a_wall_behind_its_edge(self):
+        def porch(**more):
+            return build(town_house, dict(
+                front_at="street", eave_m=6, colors=dict(wall="#ba7351", roof="#553333"),
+                blocks=[dict(dict(rect_m=[12, 16, -2, 3], from_m=3, to_m=5, shape="gable", color="#123456", top="#654321"), **more)],
+            ), {"street": [0, 10]})
+
+        meshes = {p["color"]: p["vertices"] for p in porch() if p["kind"] == "mesh"}
+        self.assertEqual({round(v[1], 2) for v in meshes["#654321"]}, {3, 5, 2.88, 4.88})
+        self.assertEqual({round(v[1], 2) for v in meshes["#123456"]}, {2.88, 4.88})
+        self.assertEqual(len({round(v[0], 2) for v in meshes["#654321"] if v[1] > 4.9}), 1)  # one ridge line over the middle
+        with self.assertRaisesRegex(ValueError, "gable"):
+            porch(to_m=3)
+
+    def test_plants_fill_their_rectangle_and_need_a_size(self):
+        def garden(shape, high=4):
+            return build(town_house, dict(
+                front_at="street", eave_m=6, colors=dict(wall="#ba7351", roof="#553333"),
+                blocks=[dict(rect_m=[12, 14, -4, -2], from_m=2, to_m=high, shape=shape, color="#123456", top="#654321")],
+            ), {"street": [0, 10]})
+
+        bush = {p["color"]: p for p in garden("bush") if p["kind"] == "mesh"}
+        self.assertEqual(sum(len(bush[c]["faces"]) for c in ("#123456", "#654321")), 20)
+        heights = [v[1] for c in ("#123456", "#654321") for v in bush[c]["vertices"]]
+        self.assertTrue(1.7 < min(heights) < 2.6 and 3.4 < max(heights) < 4.3)
+        cone = next(p for p in garden("cone") if p["color"] == "#123456")
+        self.assertEqual((len(cone["vertices"]), len(cone["faces"])), (8, 12))
+        with self.assertRaisesRegex(ValueError, "bush"):
+            garden("bush", 2)
+
     def test_plain_by_default_and_unknown_pattern_rejected(self):
         self.assertTrue(all("pattern" not in p for p in self.house()))
         with self.assertRaisesRegex(ValueError, "walls"):
