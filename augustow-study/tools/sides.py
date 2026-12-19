@@ -4,11 +4,27 @@ Metres run from the wall's left end as seen from outside."""
 
 W, D, BR = "#f1efe8", "#4a3a32", "#6b4038"
 DARK, ARCH, BOARD = "#4d5a62", "#a0694c", "#6e3f35"
+IR, T54A = "#3a3d40", 11.8              # graphite window frames; the plane of the right-hand wall of 3 Maja 54A
 
 
 def left(d0, d1, low, high, color, out=.035, **more):
     """The same on the left-hand wall, at t = 0."""
     return dict(rect_m=[-out, 0, d0, d1], from_m=low, to_m=high, color=color, top=color, **more)
+
+
+def oriels(*centres, wide=4.2, out=.9, low=4.3, high=10.7, into=2.9, color="#e0d5b4", roof="#4b4948", frame="#774e3f"):
+    """Two-storey bays on curved brackets that rise through the eave of the left-hand wall, as on the side of Mostowa 15."""
+    B = []
+    for d in centres:
+        a, b = d - wide / 2, d + wide / 2
+        B += [dict(rect_m=[-out, into, a, b], from_m=low, to_m=high, color=color, top=roof), dict(rect_m=[-out - .12, into, a - .12, b + .12], from_m=high, to_m=high + .12, color=roof, top=roof),
+              dict(rect_m=[-out + .1, into - .4, a + .7, b - .7], from_m=high + .12, to_m=high + .4, color=color, top=roof)]
+        for k, (reach, drop) in enumerate(((.85, .25), (.6, .55), (.35, .95))):
+            B += [dict(rect_m=[-reach, 0, e, e + .35], from_m=low - drop, to_m=low - (0, .25, .55)[k], color=color, top=color) for e in (a, b - .35)]
+        for sill, tall, w in ((5.2, 1.65, 1.5), (8.4, 1.45, 1.15)):
+            B += [dict(rect_m=[-out - .05, -out, d - w / 2 - .08, d + w / 2 + .08], from_m=sill - .08, to_m=sill + tall + .08, color=frame, top=frame),
+                  *(dict(rect_m=[-out - .08, -out - .05, d + k * w / 4 - w / 4 + .04, d + k * w / 4 + w / 4 - .04], from_m=sill + .05, to_m=sill + tall - .05, color=DARK, top=DARK) for k in (-1, 1))]
+    return B
 
 
 def wall(t, d0, d1, low, high, color, out=.04, **more):
@@ -18,6 +34,11 @@ def wall(t, d0, d1, low, high, color, out=.04, **more):
 
 def row(sill, high, wide, *at, **more):
     return [dict(at_m=m, width_m=wide, sill_m=sill, height_m=high, **more) for m in at]
+
+
+def pane(side, sill, high, wide, *at):
+    """Windows of an estate block on a side wall; `at` is the depth behind the front."""
+    return [dict(flat=side, at=d, sill=sill, high=high, wide=wide) for d in at]
 
 
 SIDES = {
@@ -37,8 +58,7 @@ SIDES = {
         wall(25.14, 2.3, 8.7, 3.8, 4.75, ARCH), wall(25.14, 8.9, 9.9, 1.0, 3.6, ARCH), wall(25.14, 8.3, 9.45, 3.5, 4.5, ARCH), wall(25.14, 9.1, 9.75, 3.3, 4.1, ARCH)])),
     "244949320": dict(left=dict(openings=[*row(5.1, 1.5, .95, 1.5, frame=W), *row(5.1, 1.8, 1.05, 4.9, 10.3, frame=W), *row(8.1, .6, .75, 1.5, 5.6, 8.2, frame="#8a7c6a"), *row(1.6, 1.7, 1.1, 1.5, 4.9, frame=W)])),
     "244949315": dict(right=dict(openings=[*row(5.0, 1.25, .95, 4.6, 7.6, frame=W), *row(6.95, .7, .6, 6.1, frame=W)])),
-    "244949313": dict(right=dict(openings=row(1.6, 1.8, 1.2, 2.9, 8.8, surround=True), blocks=[                    # the Hoża side: a room and a balcony in the boarded gable over the shop door
-        wall(12.7, .2, 11.2, 3.9, 5.2, BOARD, pattern="timber"), wall(12.7, 1.6, 9.8, 5.2, 6.2, BOARD, pattern="timber"), wall(12.7, 3.0, 8.4, 6.2, 7.2, BOARD, pattern="timber"),
+    "244949313": dict(right=dict(colors=dict(gable=BOARD), openings=row(1.6, 1.8, 1.2, 2.9, 8.8, surround=True), blocks=[                    # the Hoża side: a room and a balcony in the boarded gable over the shop door
         dict(rect_m=[9.5, 12.95, 3.6, 7.5], from_m=3.8, to_m=6.9, color="#e5d2a0", top="#77756f"), dict(rect_m=[9.0, 13.6, 3.1, 8.0], from_m=6.9, to_m=7.1, color=BOARD, top="#77756f"),
         *(wall(12.95, a, b, lo, hi, c, out) for a, b, lo, hi, c, out in ((3.95, 4.75, 4.85, 6.4, W, .06), (4.05, 4.65, 4.95, 6.3, DARK, .09), (5.0, 6.0, 4.25, 6.5, W, .06), (5.1, 5.9, 4.3, 6.4, DARK, .09), (6.25, 7.05, 4.85, 6.4, W, .06), (6.35, 6.95, 4.95, 6.3, DARK, .09))),
         dict(rect_m=[12.7, 14.0, 3.7, 7.5], from_m=3.95, to_m=4.15, color=BOARD, top=BOARD), *(dict(rect_m=[13.9, 13.95, 3.75 + .25 * k, 3.83 + .25 * k], from_m=4.15, to_m=5.1, color=BOARD, top=BOARD) for k in range(15)), dict(rect_m=[13.87, 13.98, 3.7, 7.5], from_m=5.1, to_m=5.18, color=BOARD, top=BOARD),
@@ -52,12 +72,96 @@ SIDES = {
     "244948450": dict(right=dict(openings=[*row(5.2, 1.8, 1.15, 3.0, 7.6, 11.4, 15.2, 19.0, lintel=True), *row(1.2, 2.0, 1.2, 2.8, 7.3, 11.4, 15.2, 19.0)])),   # the far two repeat the rhythm
     "245162693": dict(left=dict(openings=[*row(4.95, 1.2, .8, 4.2, 6.4, frame=BR), *row(1.7, 1.2, .8, 4.2, frame=W)]), right=dict(color="#dccf94", openings=[])),
     "245162828": dict(left=dict(color="#d9cfc8", openings=[*row(8.65, 1.35, 2.4, 8.4, frame=W), *row(5.2, 1.6, .95, 6.6, 10.3, frame="#5a3f38")], blocks=[       # the Hoża side, tiled in brown stone up to the first floor
-        left(0, 18.5, .9, 4.1, "#b98f6c"), left(0, 18.5, 0, .9, "#5f4038", .06), left(.2, 5.4, 4.1, 7.2, "#d8b495"), left(11.4, 18.3, 4.1, 7.0, "#d8b495")])),
+        left(0, 18.5, .9, 4.1, "#b98f6c"), left(0, 18.5, 0, .9, "#5f4038", .06), left(11.9, 18.3, 4.1, 7.2, "#d8b495"), left(.2, 6.8, 4.1, 7.0, "#d8b495")])),
     "245150838": dict(left=dict(openings=[*row(6.9, 1.3, .9, 5.1, frame=W), *row(4.4, 1.4, 1.05, 7.4, frame=W), *row(4.6, 1.1, .7, 3.6, frame=W)]), right=dict(color="#cfcdb8", openings=row(6.7, 1.4, .95, 6.2, frame=W))),
     "245150841": dict(left=dict(openings=[*row(4.5, 1.7, 1.15, 7.5, frame=W), *row(1.5, 1.5, 1.15, 7.5, frame=W)])),
+    # ---- Mostowa
+    "245166337": dict(left=dict(openings=[*row(5.0, 1.4, .85, 4.5, frame=W), *row(5.0, .7, .7, 1.9, 7.1, frame="#c9c6bb")])),
+    "245166447": dict(left=dict(openings=[]), right=dict(color="#dcdcd8", openings=[])),
+    "245475059": dict(left=dict(openings=[])),
+    "245475058": dict(left=dict(openings=[*row(1.4, 1.45, 1.6, 3.6, 8.1, surround=True, frame=W), *row(4.9, 1.4, 1.3, 8.1, surround=True, frame=W), *row(1.4, 1.45, 1.6, 12.2, surround=True, frame=W)])),   # the third one stands behind the lime
+    "245475774": dict(left=dict(openings=row(6.9, .7, .6, 5.5, frame="#b59a70"))),
+    "245470007": dict(right=dict(openings=row(4.9, 1.2, .8, 6.3, frame=W))),
+    "245475056": dict(left=dict(color="#ddd6c2", openings=[*row(1.35, 1.75, 1.5, 4.9, 8.0, 11.2, 14.5, 17.9, 21.3, frame="#774e3f"), *row(5.1, 1.5, .95, 1.4, 8.0, 14.8, frame="#774e3f"), *row(.9, 2.3, 1.0, 1.4, color="#5a5f5c", steps=4)],
+                           blocks=oriels(19.75, 13.2, 5.9))),
+    # ---- the far end of 3 Maja, Wojska Polskiego
+    "245150839": dict(left=dict(openings=[*row(7.2, 1.5, .8, 4.3, 6.3, frame="#6a5a50"), *row(4.5, 1.35, 1.15, 3.6, 6.9, frame="#6a5a50"), *row(1.6, 1.3, 1.2, 3.6, 6.9, frame="#6a5a50")], blocks=[left(0, 11.2, h, h + .07, "#4f4c4a") for h in (4.4, 4.95, 5.5, 6.05)])),
+    "245163301": dict(right=dict(color="#d5d6d8", openings=[*row(8.5, 1.1, .95, 4.1, frame=IR), *row(7.9, 1.9, .95, 5.55, frame=IR), *row(4.8, 2.2, 1.0, 1.9, 3.7, 5.5, frame=IR), *row(1.4, 2.3, 1.0, 2.1, 4.0, frame=IR)], blocks=[
+        wall(T54A, a, b, lo, hi, c, .03) for a, b, lo, hi, c in ((0, 6.3, .3, 7.9, "#a5a5a6"), (2.45, 2.75, 1.0, 7.1, "#d9b27c"), (4.25, 4.55, 1.0, 7.1, "#d9b27c"), (1.4, 2.4, 3.8, 4.75, "#d9b27c"), (3.2, 4.2, 3.8, 4.75, "#d9b27c"), (5.0, 6.1, .6, 4.75, "#8d858a"), (5.0, 6.1, 7.05, 7.8, "#8d858a"))])),
+    "245163298": dict(right=dict(openings=row(1.2, 1.4, 1.1, 9.7, 11.6, frame="#8a6a4e"))),
+    "245869499": dict(right=dict(openings=[*row(4.4, 1.55, 1.1, 1.4, 5.3, frame=W), *row(1.5, 1.4, 1.1, 1.4, 5.3, 11.4, frame=W), *row(.3, 2.2, .95, 10.0, color="#4a3a34", frame="#4a3a34", steps=2)])),
+    "245867641": dict(right=dict(color="#b9b2a4", openings=row(4.3, 1.3, .9, 4.6, 7.4, frame=W))),
+    "245865945": dict(right=dict(openings=[*row(5.1, 1.3, 1.15, 8.3, frame=W), *row(2.2, 1.35, 1.15, 8.3, frame=W)])),
+    "245864589": dict(right=dict(openings=[])),
+    "245867438": dict(right=dict(openings=[*row(1.6, 1.4, 1.0, 1.7, frame=W), *row(4.2, 1.35, 1.0, 3.9, frame=W)])),
+    "245272662": dict(left=dict(openings=row(5.5, 1.35, 1.0, 13.0, frame=W))),
+    "245851909": dict(left=dict(openings=[*row(7.4, 1.35, 1.25, 4.9, 9.2, frame=W), *row(4.6, 1.4, 1.4, 4.9, 10.7, frame=W), *row(1.5, 1.4, 1.4, 4.9, 10.7, frame=W)])),
+    # ---- Koscielna (a stack stands at its depth behind the front)
+    "244829136": dict(left=dict(stacks=pane("left", 2.6, 1.5, 1.1, 4.2, 8.3) + pane("left", 5.5, 1.5, 1.1, 4.2, 8.3))),
+    "244877272": dict(right=dict(stacks=[])),
+    "244877273": dict(left=dict(stacks=pane("left", 1.2, 1.5, 1.2, 3.8, 8.6) + pane("left", 4.6, 1.3, 1.1, 6.2))),
+    "244877274": dict(left=dict(stacks=pane("left", 1.7, 1.5, 1.35, 2.7) + pane("left", 1.7, 1.5, .95, 5.9) + pane("left", 4.7, 1.5, .95, 6.1))),
+    # ---- ks. Skorupki
+    "244878101": dict(left=dict(stacks=pane("left", 1.2, 2.1, 1.15, 1.6, 5.1, 9.1) + pane("left", 4.9, 2.0, 1.05, 5.2, 9.1))),
+    "1085184763": dict(right=dict(stacks=pane("right", 4.9, 1.4, 1.2, 4.1))),
+    "244878315": dict(left=dict(stacks=pane("left", 1.3, 1.1, .8, 6.5))),
+    "244878314": dict(right=dict(stacks=pane("right", 5.2, 1.45, 1.15, 3.8, 7.1) + pane("right", 1.7, 1.95, 1.2, 9.0) + pane("right", 1.7, 1.95, 1.2, 4.2))),
+    "244878766": dict(right=dict(stacks=[])), "244878765": dict(left=dict(stacks=[])), "244878769": dict(right=dict(stacks=[])), "244878772": dict(left=dict(stacks=[])),      # blind walls
+    "244878773": dict(left=dict(stacks=pane("left", 4.6, .6, .8, 5.6) + pane("left", 1.2, 1.5, 1.2, 2.8))),
+    "244878768": dict(left=dict(stacks=pane("left", 3.6, .8, .8, 11.0))),
+    "244878782": dict(left=dict(stacks=pane("left", 1.6, 1.5, 1.3, 2.4))),
+    "244878319": dict(left=dict(stacks=pane("left", 4.6, .75, .5, 4.2, 6.7))),
+    # ---- Hoza
+    "245151715": dict(left=dict(stacks=pane("left", 5.1, .55, .5, 3.0) + pane("left", 3.4, .85, .5, 3.5) + [dict(side="left", kind="door", at_m=3.8, width_m=.9, height_m=2.1, sill_m=.3)], blocks=[dict(rect_m=[-1.0, 0, 3.0, 4.6], from_m=2.55, to_m=2.68, color="#7a4a3c", top="#7a4a3c")]),
+                      right=dict(stacks=pane("right", 5.3, .8, .5, 3.0) + pane("right", 3.8, .8, .5, 3.4), blocks=[dict(rect_m=[14.3, 15.4, 3.1, 4.7], from_m=0, to_m=2.4, color="#8d4a40", top="#6b3a34", pattern="timber"), dict(rect_m=[14.3, 15.7, 2.9, 4.9], from_m=2.4, to_m=2.55, color="#6b3a34", top="#6b3a34")])),
+    "245772716": dict(right=dict(stacks=pane("right", 4.6, .9, .8, 3.6, 7.2) + pane("right", 1.3, 1.5, 1.1, 8.9))),
+    "245893988": dict(left=dict(stacks=pane("left", 1.5, 1.4, 1.7, 10.4) + pane("left", 4.3, 1.4, 1.7, 10.4))),
+    "245893990": dict(right=dict(stacks=pane("right", 4.5, 1.3, 1.5, 5.0) + pane("right", 1.2, 1.4, 1.2, 7.6))),
+    "245893989": dict(left=dict(roof="gable", stacks=pane("left", 5.3, 1.4, 1.1, 6.6) + [dict(side="left", kind="door", at_m=7.0, width_m=1.0, height_m=2.2, sill_m=1.0)], blocks=[      # solar panels hung on the gable, a little roof over the side door
+        *(x for d, y in ((5.1, 4.9), (8.2, 4.9), (3.0, 3.8), (10.0, 3.8)) for x in (dict(rect_m=[-.3, -.22, d - .9, d + .9], from_m=y, to_m=y + 1.25, color="#26395a", top="#8d9299"), dict(rect_m=[-.22, 0, d - .05, d + .05], from_m=y + .6, to_m=y + .7, color="#8d9299", top="#8d9299"))),
+        dict(rect_m=[-1.1, 0, 6.0, 8.0], from_m=3.35, to_m=3.5, color="#7d4236", top="#7d4236"), dict(rect_m=[-1.2, 0, 6.2, 7.8], from_m=-.1, to_m=1.0, color="#9a968d", top="#a5a198")])),
+    "245893992": dict(left=dict(stacks=pane("left", 5.2, 1.3, 1.7, 3.6, 8.3) + pane("left", 2.2, 1.3, 1.7, 3.6, 8.3))),
+    # ---- Zygmuntowska
+    "250105380": dict(right=dict(openings=row(1.1, 1.5, 1.4, 4.3, 7.9, surround=True) + row(4.3, 1.5, 1.4, 4.3, 7.9, surround=True))),
+    "250105359": dict(left=dict(openings=row(1.4, 1.25, 1.3, 3.0, 6.9, surround=True) + row(4.2, 1.4, .9, 2.6, 7.1, surround=True) + row(6.9, 1.05, .7, 4.4, 5.6, surround=True))),
+    "250105387": dict(right=dict(openings=row(1.0, 1.5, 1.2, 2.3, 7.6, surround=True) + row(4.1, 1.15, 1.2, 4.95, surround=True))),
+    "250105378": dict(left=dict(openings=[])),                                                                                                  # grey boards behind a tree
+    "250105362": dict(right=dict(openings=row(1.2, 1.4, 1.3, 3.1))),
+    "250105360": dict(left=dict(openings=row(4.6, 1.2, .9, 3.2))),
+    "250105361": dict(right=dict(openings=row(1.3, 1.25, .9, 3.1) + row(4.4, 1.2, .75, 4.8, 6.2))),
+    "250105367": dict(left=dict(openings=row(1.3, 1.5, 1.1, 2.4, 6.9) + row(4.5, 1.3, 1.3, 4.65)), right=dict(openings=[])),
+    "250105384": dict(left=dict(openings=row(1.0, 1.5, 1.1, 6.4) + row(4.4, 1.2, 1.0, 3.8))),
+    "250105394": dict(left=dict(openings=row(1.1, 1.45, .8, 1.7) + row(4.5, .65, .4, 4.7))),
+    "250115298": dict(right=dict(openings=[])),
+    "439609685": dict(left=dict(openings=[]), right=dict(openings=row(1.0, 1.6, 1.1, 3.6) + row(4.3, 1.4, .95, 6.0))),
+    "250115280": dict(left=dict(openings=row(.9, 1.35, 1.0, 5.4) + row(3.9, .9, .9, 2.6, frame="#f1efe8"))),
+    "250105377": dict(right=dict(openings=row(4.2, 1.2, 1.2, 5.3))),
+    "250105370": dict(right=dict(openings=row(4.4, 1.25, 1.25, 4.6))),
     "245877674": dict(left=dict(openings=[])), "245877676": dict(right=dict(openings=[])), "245877215": dict(right=dict(openings=[])),                        # blind walls
     "245166446": dict(left=dict(openings=row(1.3, 1.5, 1.2, 3.0, frame=W)), right=dict(openings=row(.1, 2.1, 1.1, 8.1, frame="#b9b4a8", color="#7a6c5c"))),
 }
+
+
+def _guessed(b, p, side):
+    """A window of the standard set that the street modules put flat on both side walls of an estate block."""
+    r = b.get("rect_m")
+    edge = max(x["rect_m"][1] for x in p["bodies"])
+    if not r or r[3] - r[2] > 2.5:
+        return False
+    return -.2 < r[0] and r[1] <= .06 if side == "left" else r[0] >= edge - .06 and r[1] < edge + .2
+
+
+def _flat(p, w):
+    """The window laid on the outermost wall at its depth; works in a gable as well, where a stack would find no wall."""
+    ends = [b["rect_m"] for b in p["bodies"] if b["rect_m"][2] <= w["at"] <= b["rect_m"][3]]
+    t, s = (min(r[0] for r in ends), -1) if w["flat"] == "left" else (max(r[1] for r in ends), 1)
+    frame, glass = p["colors"].get("frame", W), (p["colors"].get("panes") or [DARK])[0]
+    half, low, top = w["wide"] / 2, w["sill"], w["sill"] + w["high"]
+
+    def slab(a, b, d0, d1, y0, y1, color):
+        return dict(rect_m=[*sorted((t + s * a, t + s * b)), w["at"] + d0, w["at"] + d1], from_m=y0, to_m=y1, color=color, top=color)
+    return [slab(-.02, .06, -half - .08, half + .08, low - .08, top + .08, frame), slab(.04, .085, -half, half, low, top, glass),
+            slab(.07, .1, -.035, .035, low, top, frame)]
 
 
 def apply(entries):
@@ -67,10 +171,17 @@ def apply(entries):
         if not seen:
             continue
         p = e["params"]
+        if e["recipe"] == "estate_block":
+            p["blocks"] = [b for b in p.get("blocks") or [] if not any(_guessed(b, p, side) for side in seen)]
+        for side in seen.values():
+            p["colors"] = p["colors"] | side.get("colors", {})
+            if "roof" in side:                                      # the main roof ends in a gable here, not in a hip
+                p["roofs"] = [p["roofs"][0] | dict(kind=side["roof"]), *p["roofs"][1:]]
         p["blocks"] = [*(p.get("blocks") or []), *(b for side in seen.values() for b in side.get("blocks", []))]
         if e["recipe"] == "estate_block":
-            p["stacks"] = [s for s in p.get("stacks") or [] if s.get("side", "front") not in seen] + [s for side in seen.values() for s in side.get("stacks", [])]
+            p["stacks"] = [s for s in p.get("stacks") or [] if s.get("side", "front") not in seen] + [s for side in seen.values() for s in side.get("stacks", []) if "flat" not in s]
+            p["blocks"] += [b for side in seen.values() for s in side.get("stacks", []) if "flat" in s for b in _flat(p, s)]
         else:
-            p["facades"] = dict(p.get("facades") or {}) | {k: {a: b for a, b in v.items() if a != "blocks"} for k, v in seen.items()}
+            p["facades"] = dict(p.get("facades") or {}) | {k: {a: b for a, b in v.items() if a not in ("blocks", "colors")} for k, v in seen.items()}
             p["blank"] = [b for b in p.get("blank") or [] if b not in seen]
         e["evidence"] += f" The {' and '.join(sorted(seen))} side: openings measured off Street View."

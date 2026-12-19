@@ -359,3 +359,17 @@ Street View of September 2024 and October 2023, visitors' pictures of 2019 and 2
 - 27A to 27D and 29A to 29C face the side arm of the street, so their anchors lie on that arm and not on the nearest point of the main street.
 - The shared roofs of the terraced houses sweep about 5.5 m beyond the mapped outlines to piers at the pavement.
 - Nothing here looks pre-1940.
+
+## Ul. Nowomiejska (batch 11)
+
+Street View of August and September 2024; of July 2012 for 55, 57, 59, 70, 74, 76 and 80; of October 2023 for 98B from ul. Złota. Heights from the national surface model. The street lies west of the aerial photograph of 30 October 1944, so nothing is dated by it.
+
+- Left out on purpose: the company boards and banners of 1, 3A to 3C, 11, 23, 107 and 117, the pictogram strip on the gable of 107 and the old school name on the end wall of 41 (the school may have changed it). House numbers painted on the walls of 81, 93 and 95 are kept.
+- Estimates: every rear wall and every side the street does not show (windows after those of the front, one stack of small ones to a side, an attic window in a gable). Also fronts that trees hide in part: 34, 48, 52, 54, 58A, 61, 87, 88, 98B, 110, 112, 117A, 119 and the left half of 15.
+- 41, the school, stands behind a row of spruces: the number of window bays, the entrance and the whole yard side are estimates.
+- 29 and 37: trees disturb the surface model, their heights are read off the pictures.
+- The porches of 13, 25, 33, 66, 89, 100 and 126 stand partly outside the mapped outlines. 107 is drawn straight where its outline is slanted.
+- 85 was being rebuilt in 2024 and is drawn as it stood then, with bare insulation beside the door.
+- 117B is a working label for the unnumbered half of the double house 117; the hipped roof of both halves belongs to 117.
+- Not modelled: 68 is blurred in Street View; 72, 75, 78, 98C, 98D, 108A and 109 stand behind other houses and were not seen; 53 and 114 are on the map only, with gardens in the pictures and no building in the survey.
+- Houses that look pre-1940, by a low timber body, cut-off gables or a porch on the old building line: 8, 13, 16, 19, 24A, 25, 26, 32, 33, 47, 50, 62 and 62A, 66, 74, 85, 90, 91, 98, 99 and 126. Less certain, because plaster, siding or creeper covers them: 29, 52, 54, 64, 102, 112, 120 and 128. No source confirms any of them.

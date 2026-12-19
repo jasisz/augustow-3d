@@ -122,12 +122,12 @@ E.append(entry(244870156, "Kamienica, Rynek Zygmunta Augusta 8", [22.9792695, 53
 
 E.append(entry(244868317, "Kamienica, Rynek Zygmunta Augusta 12 / ul. Wojska Polskiego 2", [22.9786124, 53.8431447], dict(
     eave_m=7.2, plinth_m=0.6, blank=["right"],
-    colors=dict(wall="#9b8367", trim="#e8e3d7", plinth="#77705f", roof="#565a5d", glass="#4a555b", door="#1f1f1f", rail="#c9a36a",
+    colors=dict(wall="#dfd6bf", trim="#e8e3d7", plinth="#77705f", roof="#565a5d", glass="#4a555b", door="#1f1f1f", rail="#c9a36a",
                 stone="#a39d92"),
     cornice=dict(height_m=0.4), string_courses_m=[3.7],
     storeys=[dict(sill_m=1.3, height_m=1.9, width_m=1.2), dict(sill_m=4.6, height_m=1.9, width_m=1.1)],
     front=dict(bays_t_m=[1.7, 4.7, 7.7, 10.7]),
-    pilasters=dict(at_t_m=[0.3, 12.1], width_m=0.5, color="#b8a488"),
+    pilasters=dict(at_t_m=[0.3, 12.1], width_m=0.5, color="#ece6d6"),
     facades=dict(left=dict(bays_m=[1.9, 4.6, 7.3],
                            storeys=[dict(sill_m=1.3, height_m=1.9, width_m=1.2), dict(sill_m=4.5, height_m=2.3, width_m=1.2, arched=True)],
                            doors=[dict(t_m=4.6, width_m=1.1, height_m=2.6, steps=3)],

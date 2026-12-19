@@ -233,4 +233,4 @@ Kościuszki 10 we wrześniu 2024 było w budowie – wygląd zgadywany, do spraw
 
 ## Boki domów (życzenie: sprawdzać każdy dom, o ile widać bok)
 Punkty widokowe: 309 ścian w centrum (Rynek, 3 Maja, Mostowa, Wojska Polskiego, Skorupki, Kościelna, Hoża). Zmierzone wpisy w `tools/sides.py`; reszta ma boki z automatu (`quiet_sides`).
-Zrobione: Rynek 11, 12, 20, 28.
+Zrobione (tools/sides.py): Rynek, 3 Maja, Mostowa, Wojska Polskiego, Kościelna, ks. Skorupki, Hoża, na ile widać boki. DALEJ: pozostałe ulice, od centrum na zewnątrz.
