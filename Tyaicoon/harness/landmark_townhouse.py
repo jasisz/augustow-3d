@@ -50,10 +50,14 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                   "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
      "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
      "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?, "pattern"?: as `walls`,
-                 "shape"?: "box" | "column" | "sphere" | "gable" | "bush" | "cone" | "prism" | "tent" | "loft",
+                 "shape"?: "box" | "column" | "sphere" | "gable" | "bush" | "cone" | "prism" | "tent" | "loft" | "panel",
                  "plan_m"?: [[t, d], ...],  # a prism stands on its own convex plan inside rect_m, e.g. an oblique bay;
                  "ridge_m"?: [[t, d], ...],  # a tent rises from such a plan to one point or a ridge of two: a turret, a lean-to;
-                 "axis"?: "t" | "d" | "y", "ends_m"?: [[a0, a1, b0, b1], [...]], "caps"?: [true, true]}],  # a loft runs along
+                 "axis"?: "t" | "d" | "y", "ends_m"?: [[a0, a1, b0, b1], [...]], "caps"?: [true, true],  # a loft runs along
+                 "line_m"?: [[t, d], [t, d]], "outline_m"?: [[s, y], ...], "reach_m"?: [back, out]}],  # a panel is upright: its convex
+                                                           # outline, metres along the line and heights, e.g. a round gable, stands
+                                                           # on a wall named by two points, the left one first from outside;
+                                                           # a loft runs along
                                                            # its axis between two rectangles in the other two coordinates
                                                            # (t, d, y in this order): a slice of a bowed wall or of an arch;
                                                            # box by default, top colour applies to
@@ -1091,6 +1095,30 @@ def _loft(st, block, rect, levels, lift, back, color, pattern):
         st.surfaces.face(block.get("top", color) if upward else color, points, pattern=None if upward else pattern)
 
 
+def _panel(st, block, lift, back, color, pattern):
+    """An upright plate of any convex outline on a wall of any bearing: a round gable, an arch, a pointed head."""
+    line, outline = block.get("line_m") or [], [(float(s), float(y)) for s, y in block.get("outline_m") or []]
+    turn = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(outline, outline[1:] + outline[:1]))
+    if len(line) != 2 or len(outline) < 3 or abs(turn) < 1e-6:
+        raise ValueError(f"{st.where}: a panel needs a line_m of two points and an outline_m of at least three with an area")
+    (ax, ad), (bx, bd) = line
+    length = ((bx - ax) ** 2 + (bd - ad) ** 2) ** 0.5
+    ux, ud = (bx - ax) / length, (bd - ad) / length
+    near, far = block.get("reach_m", (0.0, 0.05))
+    outline = outline if turn > 0 else outline[::-1]
+    inner, outer = ([st.p(ax + ux * s + ud * out, ad + back + ud * s - ux * out, y + lift) for s, y in outline] for out in (near, far))
+    middle = [sum(point[k] for point in inner + outer) / (2 * len(outline)) for k in range(3)]
+    following = [*range(1, len(outline)), 0]
+    faces = [(outer, False), (inner, False)] + [([inner[k], inner[n], outer[n], outer[k]], outline[n][0] < outline[k][0]) for k, n in enumerate(following)]
+    for points, over in faces:
+        normal = [0.0, 0.0, 0.0]
+        for p, q in zip(points, points[1:] + points[:1]):
+            normal = [n + c for n, c in zip(normal, _cross(p, q))]
+        if sum(n * (sum(p[k] for p in points) / len(points) - middle[k]) for k, n in enumerate(normal)) < 0:
+            points = points[::-1]
+        st.surfaces.face(block.get("top", color) if over else color, points, pattern=None if over else pattern)
+
+
 def _cross(u, v):
     return u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]
 
@@ -1138,6 +1166,8 @@ def _extras(st):
             st.surfaces.face(color, [st.p(*corner, low) for corner in plan])
         elif shape == "loft":
             _loft(st, block, (t0, t1, d0, d1), (low, high), low - float(block["from_m"]), d0 - float(block["rect_m"][2]), color, pattern)
+        elif shape == "panel":
+            _panel(st, block, low - float(block["from_m"]), d0 - float(block["rect_m"][2]), color, pattern)
         elif shape == "gable":
             _little_gable(st, (t0, t1, d0, d1), low, high, color, block.get("top", st.roof), pattern)
         elif shape in ("bush", "cone"):

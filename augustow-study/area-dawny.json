@@ -34892,5 +34892,23 @@
  },
  "terrain_file": "city/terrain-dawny.json",
  "surveyed_trees_file": "city/trees-dawny.json",
- "surveyed_cover_file": "lawns.json"
+ "surveyed_cover_file": "lawns.json",
+ "gone_ways": [
+  {
+   "way": "70995179",
+   "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
+  },
+  {
+   "way": "970064803",
+   "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
+  },
+  {
+   "way": "70995189",
+   "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
+  },
+  {
+   "way": "970064771",
+   "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
+  }
+ ]
 }

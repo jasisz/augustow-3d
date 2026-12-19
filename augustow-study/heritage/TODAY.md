@@ -540,3 +540,51 @@ What still shows of the old house, for the old view. By looks only; no old photo
 - 60: low house with a steep roof and three openings to the street, in newer blue-grey boards.
 - 76: log house in its first shape, with a gabled glazed porch in the middle and many-paned windows.
 - 58b: the barn can stand in the old view as it is.
+
+## Ul. Rajgrodzka, 71a to 111 and 80 to 88 (batch 20)
+
+Street View of 2024; only older pictures show 71, 73a, 73 and part of 75c (2012), 75, 75b, 75c and 77A (2017), 87, 89A and parts of 85 and 99A (2019). Heights and plans from the national surface model.
+
+- Drawn piece by piece: 75 with two opposed roofs, 77A in old brick with a large gabled dormer, 81 in brick with a terrace over the projecting room, 81A with a glazed corner, 85 with baluster balconies, 87 with triangular windows in its gable, 93a with an outside stair and a narrow tall gable, 107 with a loggia in the gable, 88 with three floors and two pointed gables, Kwarcowa 1 with an open corner loggia.
+- 91a and 91b are one double house.
+- Map outline without a house: 439609697, between 75c and 77A (nothing in the surface model, an empty garden in 2017). No entry was made.
+- 75a (way 439610398) and 89 (way 440050215) are blurred in Street View and stay with the generic recipe.
+- Not on the map: a block house under construction in 2024, west of 91b, and a garage to the left of 105.
+- Behind the street row and left to the generic recipe: ways 439610361, 439610212, 439609563, 439610291.
+- Mostly estimates: the ground floor of 89A behind its fence, 71 and 75b behind trees, the left sides of 71 and Kwarcowa 1; all rears.
+- The shop pavilion 91 is drawn without its signs and without the tents and shelters on the car park. Boards at 75, 87, 91a, 105 and 88 are left out.
+
+### Fences and hedges
+
+Street fences, hedges and rows of thujas stand on the plot edge for 30 of the 32 houses, read from Street View and the orthophoto; 87 and 91 have none. Gates are left open as gaps and ironwork is simplified to plain bars. All runs were checked against the mapped carriageways and footways.
+
+### Old houses, for the old view
+
+By looks only; no old photograph was found.
+
+- 73: low timber house, close to its old state: a half-hipped roof of old sheets, a broad low plan, a porch in the middle, boarded walls and white windows. The roof windows are later. Before: the same house with a closed roof.
+- 77A: an old brick house, not timber. It can stand in the old view nearly as it is.
+- No other house of this batch shows an old timber house under newer skins.
+
+## Ul. Rajgrodzka, 90 to 250 (batch 21)
+
+Street View of August 2024 only. Heights and plans from the national surface model, roof colours of hidden houses from the orthophoto. With this batch every house of the street that the model's map holds is drawn, apart from the far ones listed below.
+
+- Drawn piece by piece: the workshop 96 with a black gable, the grey double house west of it, 126 with its uneven glazed gable, 128 with an eyebrow window, the sage green cottage 136, 160 and 162, Wycieczkowa 1 with its colonnade, the olive double house 161 and 163, 165, 198 with a timber balcony, 200 in striped brick, 173 in bare brick.
+- Read only from the surface model and the orthophoto, with every wall and opening an estimate: 140 (lower parts), the long house beside it (629993293), 142, 190A, 190B, 165A, 167, 189, 230, 119 (ground floor), the rear parts 440237255 and 978801126.
+- Way 1495462495, west of 160, was an empty field in August 2024 and stands in the surface model of 2025: its size is real, its face is an estimate.
+- Way 1495462496, west of 121, was a shell of bare blocks in August 2024 and is drawn so, with the finished roof of the orthophoto.
+- 138: the brick gatehouse is not on the map; its place and size come from the surface model. The paling and the thujas run along the side of the plot.
+- 195: the cut corner of the plan is drawn square.
+- Two stork nests on poles: beside 121 and by the drive of 192.
+- Boards, number plates, flags, the pylon of 190 and the goods in the yard of 90 are left out.
+- Left to the generic recipe: the house 1223695340 near 198 and 978801124 (second row, not seen), 107a (629993278), 190C (978800684), 193 (1216576360), the barns and the houses of ul. Barwna and ul. Szuwarowa.
+- Beyond the western edge of the map area (22.91 E) and so not in the model: the numbers from 211A on the south side and from 278 on the north side outwards, to 344.
+
+### Fences and hedges
+
+Street fences stand at 21 of the 44 buildings, and garden walls, a paling or hedges at 126, 128 and 138; gates are gaps, set where the mapped drives cross. Not seen or none: 90, 119, 114, 132, 136, 140, 142, 162, the new house west of 160, 190, 192, 230, 250. All runs were checked against the mapped carriageways, paths and drives.
+
+### Old houses, for the old view
+
+No house of this batch looks like an old timber house under newer skins; all of them belong to the years after about 1975. In the old view this stretch should be fields.

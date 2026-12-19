@@ -94,7 +94,7 @@ def read_extract(path):
     return root
 
 
-def _document(path, include_points=False):
+def _document(path, include_points=False, chosen=()):
     root = read_extract(path)
     nodes = {
         node.get("id"): (float(node.get("lon")), float(node.get("lat"))) for node in root.findall("node")
@@ -106,7 +106,8 @@ def _document(path, include_points=False):
         for node in root.findall("node"):
             tags = _tags(node)
             if (
-                public_art_candidate(tags)
+                node.get("id") in chosen
+                or public_art_candidate(tags)
                 or tags.get("natural") == "tree"
                 or tags.get("highway") in {"crossing", "bus_stop"}
                 or tags.get("public_transport") == "platform"
@@ -127,11 +128,19 @@ def _coordinates(way, nodes):
 
 
 def area_document(context, include_points=False):
+    chosen = set(context.config.get("memorial_nodes", []))    # named by the area file, tagged or not
     if context.config.get("osm_file"):
-        return _document(context.reference(context.config["osm_file"]), include_points)
-    key = bbox_key(context.bbox)
-    coordinates = ",".join(map(str, context.bbox))
-    return _document(context.fetch(f"osm-{key}.xml", f"{OSM_API}/map?bbox={coordinates}"), include_points)
+        document = _document(context.reference(context.config["osm_file"]), include_points, chosen)
+    else:
+        key = bbox_key(context.bbox)
+        coordinates = ",".join(map(str, context.bbox))
+        document = _document(context.fetch(f"osm-{key}.xml", f"{OSM_API}/map?bbox={coordinates}"), include_points, chosen)
+    # Ways that the map still shows but that are gone, such as a footbridge since rebuilt; "evidence" in the area file says how it is known.
+    gone = {str(record["way"]) for record in context.config.get("gone_ways", [])}
+    if not gone:
+        return document
+    nodes, ways, *rest = document
+    return (nodes, {key: way for key, way in ways.items() if key not in gone}, *rest)
 
 
 def _area_from_relation(relation, ways, nodes):

@@ -268,3 +268,9 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - Pora roku wynika z daty zegara miasta (`game/src/season.js`): zima 1.12–14.03, wiosna 15.03–31.05, lato 1.06–14.09, jesień 15.09–30.11; `?date=RRRR-MM-DD`. Liściaste zimą gołe.
 - Trawa z ortofotomapy GUGiK (`tools/lawns.py` → `lawns.json`, `surveyed_cover_file`); grunt 60 cm zamiast 7 m na piksel.
 - Rajgrodzka partia 1 (Kwaśna – 41b, 31 domów) w `tools/today.py`; do końca ulicy jeszcze ok. 150–200 domów.
+
+## Mostki, cerkiew garnizonowa, następne stare zdjęcia (19 grudnia 2026)
+
+- Zrobione: dwa mostki zwodzone na bulwarze przy Zarzeczu (`lifting_bridge()` w `tools/monuments.py`; dawne schodki wyłączone przez `gone_ways`), cerkiew garnizonowa i domy z pocztówki w „Dawniej”, Rajgrodzka 71–111.
+- Do zrobienia w „Dawniej”: rynek z wieży ok. 1910 (młyn parowy z kominem przy Nowomiejskiej, stróżówka cerkwi ze schodkowym szczytem, cała pierzeja), panorama znad Netty (piętrowy drewniany dom nad rzeką), dawny most zwodzony na kanale, sąd przy Długiej.
+- Dzisiejszy kościół w koszarach: ganki boczne są po obu stronach, 16,9–21,6 m od frontu; dziś model ma jeden i w złym miejscu.

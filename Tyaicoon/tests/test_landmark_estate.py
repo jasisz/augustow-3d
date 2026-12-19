@@ -103,5 +103,18 @@ class EstateBlockTest(unittest.TestCase):
         heights = [v[1] for p in parts for v in p["vertices"]]
         self.assertAlmostEqual(max(heights) - min(heights), 3, delta=.01)
 
+    def test_a_panel_is_closed_and_stands_before_its_wall(self):
+        parts, _ = self._block(shape="panel", rect_m=[2, 4, -1, 0], from_m=6, to_m=8, line_m=[[2, 0], [4, 0]], reach_m=[0, .5],
+                               outline_m=[[0, 6], [2, 6], [1.5, 7], [1, 8], [.5, 7]])
+        points = [v for p in parts for v in p["vertices"]]
+        for axis, size in ((1, 2), (2, .5)):
+            self.assertAlmostEqual(max(v[axis] for v in points) - min(v[axis] for v in points), size, delta=.01)
+        volume = 0
+        for part in parts:
+            for face in part["faces"]:
+                a, b, c = (part["vertices"][k] for k in face)
+                volume += sum(a[i] * (b[(i + 1) % 3] * c[(i + 2) % 3] - b[(i + 2) % 3] * c[(i + 1) % 3]) for i in range(3)) / 6
+        self.assertAlmostEqual(volume, (1.5 + .5) * .5, delta=.01)
+
 if __name__ == "__main__":
     unittest.main()

@@ -11,6 +11,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import dates
+import garrison
+import widok
 from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
 
@@ -189,10 +191,10 @@ def river_church():
     c, wood, shingle = W / 2, "#8a7259", "#5d564d"
     b = dict(pattern="timber")
     bodies = [dict(rect_m=[c - 1.9, c + 1.9, 0, 3.8], height_m=6.6, **b), dict(rect_m=[c - 3.6, c + 3.6, .1, 7.4], height_m=4.0, **b), dict(rect_m=[c - 4.2, c + 4.2, 7.4, 15.4], height_m=4.6, **b),
-              dict(rect_m=[0, W, 8.6, 14.2], height_m=4.0, **b), dict(rect_m=[c - 3, c + 3, 15.4, L], height_m=4.0, **b)]
+              dict(rect_m=[0, W, 8.6, 14.2], height_m=4.0, **b), dict(rect_m=[c - 4, c + 4, 15.4, L], height_m=3.8, **b)]
     g = dict(gable=wood, pattern="timber_upright")
     roofs = [dict(rect_m=[c - 3.6, c + 3.6, .1, 8.4], kind="gable", ridge="perpendicular", eave_m=4, ridge_m=6.9, **g), dict(rect_m=[0, W, 8.6, 14.2], kind="gable", eave_m=4, ridge_m=6.9, **g),
-             dict(rect_m=[c - 3, c + 3, 14, L], kind="hip", ridge="perpendicular", eave_m=4, ridge_m=6.4)]
+             dict(rect_m=[c - 4, c + 4, 14, L], kind="gable", ridge="perpendicular", eave_m=3.8, ridge_m=6.7, overhang_m=.45, **g)]
     post = [dict(rect_m=[c + a - .12, c + a + .12, 1.9 + e - .12, 1.9 + e + .12], from_m=6.6, to_m=9.9, color="#6f5b46", top="#6f5b46")
             for a in (-1.75, 0, 1.75) for e in (-1.75, 0, 1.75) if a or e]
     post += [dict(rect_m=r, from_m=6.6, to_m=7.9, color=wood, top=wood, pattern="timber_upright") for r in
@@ -200,15 +202,16 @@ def river_church():
     st = S("front", "door", c, width_m=1.7, height_m=2.8, sill_m=.15, color="#9b8a70")
     for s in ("left", "right"):
         st += S(s, "window", 4.6, sill_m=1.3, height_m=1.8, width_m=.9, from_m=2 if s == "left" else W - 2) + S(s, "window", 11.4, sill_m=1.3, height_m=1.6, width_m=1.3) + S(s, "window", 11.4, sill_m=4.7, height_m=.9, width_m=.6, wall_m=3.5)
-    return ghost(4, "Cerkiew Kazańskiej Ikony Matki Bożej (XVIII w. – po 1935)", (22.98801, 53.84367), minus(SE), W, L, dict(
+    return ghost(4, "Cerkiew Kazańskiej Ikony Matki Bożej (XVIII w. – po 1935)", (22.9882, 53.8434), (-.906, .423), W, L, dict(
         colors=colors(wood, shingle, "#6f5b46", plinth="#6b6459", frame="#cfc7b6"), bodies=bodies, roofs=roofs, blocks=post, stacks=st,
         caps=[dict(t_m=c, d_m=11.4, base_m=4.6, width_m=8.4, height_m=5.4, kind="spire", top_m=2.0, overhang_m=.45),
               dict(t_m=c, d_m=11.4, base_m=9.9, width_m=1.7, height_m=2.6, drum_m=2.0, drum_color=wood, octagon=True, kind="onion", finial=CROSS),
               dict(t_m=c, d_m=1.9, base_m=9.9, width_m=3.8, height_m=.7, kind="spire", top_m=2.6, overhang_m=.6),
               dict(t_m=c, d_m=1.9, base_m=10.6, width_m=2.0, height_m=2.6, kind="spire", top_m=.4, overhang_m=0),
               dict(t_m=c, d_m=1.9, base_m=13.0, width_m=.8, height_m=1.9, kind="onion", finial=CROSS)]),
-        "From a photograph of 1935: log walls, an open belfry over the door, a pyramid roof with one onion and gabled side arms. The place is "
-        "today's skatepark, as remembered locally (the points on maps differ by some 50 m); which way the belfry faced is assumed.")
+        "From photographs: log walls, an open belfry over the door, a shingled pyramid roof with one onion, gabled side arms and a plain gable of upright boards behind. "
+        "The place is worked out from a postcard taken from the basilica tower (1931-1939) whose camera was recovered from buildings that still stand: some ten metres either way; it is "
+        "by today's skatepark, as remembered locally. The belfry faced west-north-west, as both that postcard and a picture from behind, with the basilica in the distance, show.")
 
 
 SW_WING = (-.573, -.819)                  # its gable in today's outline (way 250102563): 11 m between two mapped corners
@@ -457,7 +460,7 @@ def main():
     root[:] = [e for e in root if not (e.tag == "node" and tags(e).get("historic") in ("monument", "memorial"))]
     ways = [w for w in ways if w[1].get("building") not in ("roof", "carport")]
     tree = STRtree([w[2] for w in ways])
-    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill()]
+    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill(), *widok.houses(ghost)]
     gone = set()
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)
@@ -467,7 +470,7 @@ def main():
     (HERE / "heritage/dates-register.json").write_text(json.dumps(listed_dates, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
-    old |= {way for way, there in dated.items() if there and way in everything}
+    old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL
     old -= {way for way, there in dated.items() if there is False}
     later = {way for way, there in dated.items() if there is False and way in everything}
     later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and surely_later(
@@ -508,6 +511,13 @@ def main():
     rows = models if isinstance(models, list) else next(v for v in models.values() if isinstance(v, list))
     kept = [m if m["target"][17:] in old else dict(m, **{k: faded(v) for k, v in m.items() if k in ("params", "parts", "model")})
             for m in rows if m["target"].startswith("building-osm-way-") and m["target"][17:] in inside]
+    for m in kept:                                               # standing buildings that once looked different
+        way = m["target"][17:]
+        if way == garrison.WAY:
+            m.update(recipe="estate_block", name=garrison.NAME, params=garrison.church(), evidence=garrison.EVIDENCE, sources=garrison.SOURCES)
+        elif way in widok.BEFORE:
+            form, known = widok.BEFORE[way]
+            m.update(params=form(m["params"]), evidence=known + m["evidence"])
     rows[:] = [*kept, *(g["entry"] for g in ghosts)]
     (HERE / "architecture-dawny.json").write_text(json.dumps(models, ensure_ascii=False, indent=1))
 
@@ -521,6 +531,8 @@ def main():
     (HERE / "city/terrain-dawny.json").write_text(json.dumps(ground))
     # Today's trees that stand in or right beside a lost building go.
     plans = [Polygon(metres(g["ring"])).buffer(13) for g in ghosts]
+    church = next(w for w in root.iter("way") if w.get("id") == garrison.WAY)      # stood on an open square on both photographs
+    plans.append(Polygon(metres([nodes[n.get("ref")] for n in church.iter("nd")])).buffer(42))
     near = lambda lon, lat: any(p.covers(Point(*metres([(lon, lat)])[0])) for p in plans)  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())
     trees["trees"] = [t for t in trees["trees"] if bbox[0] < t[0] < bbox[2] and bbox[1] < t[1] < bbox[3] and not near(*t[:2])]

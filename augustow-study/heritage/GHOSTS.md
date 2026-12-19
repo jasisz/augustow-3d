@@ -50,14 +50,14 @@ Ustalenia:
 - Jatke Klojz (Jatke Kalniz) stoi do dziś jako tylne skrzydło Urzędu Skarbowego, Żabia 7: potwierdza to wiedza miejscowa, pl.wikipedia
   i księga pamięci. Dzisiejszy kształt jest w `_tax_office`, dawny (goła cegła) w `butchers_prayer_house`.
 - Cerkiew na rynku: dziś stoi tam kolumna Zygmunta Augusta (pl.wikipedia). Drzwi na płd.-wsch., do dzisiejszej poczty: na pocztówce „Marktplatz in Augustowo. Rechts Feldpost" (polska-org.pl) stojąca do dziś stróżówka pokazuje długi bok i płn.-wsch. szczyt, więc fotograf stał na wschodzie i widział front; zgadza się z ujęciami od płd.-zach. (augustow.pl, OneBid).
-- Cerkiew nad Nettą: w miejscu dzisiejszego skateparku (właściciel projektu); kierunek dzwonnicy niepewny.
+- Cerkiew nad Nettą: przy dzisiejszym skateparku. Miejsce i kierunek dzwonnicy (na zachód-północny zachód) wyliczone z pocztówki z wieży bazyliki; zgadza się z wiedzą miejscową.
 - Synagoga: róg dawnej Stodolnej i Wilczej (dziś Polna); ratusz: luka w płd.-zach. pierzei rynku (punkt z Wikipedii).
 - Wymiary i kolory wszystkich pięciu są szacunkiem.
 Kościół ewangelicki odtworzony ze zdjęcia z I wojny (ośmiobok z latarnią, łukowe okna, rzędy niemieckich mogił; kolory, tył i kierunek szacowane), obok w kolorze dawna plebania, Kilińskiego 10 (wiedza lokalna, źródła pisanego brak).
 Cmentarz przy kościele: zdjęcie z lipca 1915 (fotopolska.eu, obiekt b319981, Kilińskiego 12 / Sienkiewicza 5): głaz pamiątkowy na murku z kamieni polnych, za nim długi, niski budynek z poziomych desek pod dachem z gontu lub dachówki. Komentarz pod zdjęciem umieszcza pomnik przy kościele. Nie wiadomo, czy budynek w tle to kościół: według Wikipedii kościół miał od 1890–1892 dach z blachy. Szukamy pocztówki, na której widać i cmentarz, i kościół.
 Dawny sąd przy Długiej (dziś 3 Maja): fasada z pocztówek 1907, ok. 1910 i 1915; rola sądu to wiedza lokalna. Strona parzysta na pewno (bazylika w tle po lewej), miejsce z perspektywy: okolice nr 34–36, ±50 m. Prawdopodobnie zburzony (wiedza lokalna, niepewna).
 Willa Zasztowta (1937) w dawnym widoku w kolorze, z jednym budynkiem obok (wiedza lokalna; który to budynek, to przypuszczenie: najbliższy, 1077415767).
-Do zrobienia: dawna cerkiew garnizonowa, więcej dat domów, więcej dawnych nazw ulic
+Do zrobienia: więcej dat domów, więcej dawnych nazw ulic
 (są trzy: Wilcza, Szewska, Ruska), płynne przenikanie zamiast przeładowania.
 
 ## Tartak na Lipowcu (w widoku „Dawniej" od 18.12.2026, `sawmill()` w tools/dawny.py)
@@ -71,3 +71,13 @@ Do zrobienia: dawna cerkiew garnizonowa, więcej dat domów, więcej dawnych naz
 - na biało: dzisiejsze budynki bez znanej daty;
 - nie ma ich wcale: na pewno powojenne (`surely_later()` i lista `LATER` w tools/dawny.py): 4 i więcej kondygnacji, szerokie płaskie dachy,
   garaże, markety, pawilony, „kostki", daty od 1940. To reguły z formy, nie źródła: gdy coś zniknęło niesłusznie, dopisać je do `old`.
+
+## Pocztówka z wieży bazyliki (J. Rotsztejn, lata 1931–1939) i stare zdjęcia (19.12.2026)
+
+Z pięciu stojących do dziś narożników wyliczono, gdzie stał aparat (błąd do 7 pikseli), a z niego miejsca domów, których już nie ma. Tylko do wglądu, zdjęć nie ma w repozytorium.
+
+- `tools/widok.py`: biały dom na rogu ze ściętym narożnikiem i sąsiad (miejsce 3 Maja 23), drewniany z facjatą i biały w podwórzu, długi drewniany i stodoła przy ks. Skorupki, dom z białym szczytem, dwa białe domy przy Młyńskiej. Miejsca wyliczone, wysokości i boki niewidoczne na zdjęciu szacowane.
+- 3 Maja 19: dawny niższy dom według Street View z lat 2012–2019 (przed przebudową). 3 Maja 29: piętro mniej, jak na pocztówce.
+- Młyńska 31 i 39 na pocztówce najpewniej te same co dziś, więc w kolorze.
+- Cerkiew garnizonowa (`tools/garrison.py`): obrys dzisiejszego kościoła, reszta z trzech zdjęć: negatyw z 1916, niemiecka pocztówka, msza polowa z 1922.
+- Jatke Klojz: stoi dokładnie na obrysie dzisiejszego tylnego skrzydła Żabiej 7.

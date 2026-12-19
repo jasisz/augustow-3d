@@ -129143,7 +129143,9 @@
     "roof_color": "#737570",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Surface model at ground level; Street View of 2017 shows an empty garden here."
   },
   "building-osm-way-439609853": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129622,7 +129624,9 @@
  ],
  "credits_file": "credits.json",
  "memorial_nodes": [
-  "846078373"
+  "846078373",
+  "8976895080",
+  "8976900689"
  ],
  "memorial_ways": [
   "245181985"
@@ -129640,7 +129644,8 @@
    "heading_deg": 20,
    "tilt_deg": 55
   },
-  "seasons": true, "views": [
+  "seasons": true,
+  "views": [
    {
     "label": "Dziś",
     "scene": "augustow-rynek-tiles"
@@ -129658,5 +129663,24 @@
   ]
  },
  "terrain_file": "terrain.json",
- "surveyed_trees_file": "trees.json", "surveyed_cover_file": "lawns.json"
+ "surveyed_trees_file": "trees.json",
+ "surveyed_cover_file": "lawns.json",
+ "gone_ways": [
+  {
+   "way": "70995179",
+   "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
+  },
+  {
+   "way": "970064803",
+   "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
+  },
+  {
+   "way": "70995189",
+   "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
+  },
+  {
+   "way": "970064771",
+   "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
+  }
+ ]
 }

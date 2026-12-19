@@ -6,7 +6,9 @@ heights above local ground.
 
     stacked_shapes  {"parts": [{"shape": "box"|"cylinder"|"sphere", "from_m", "to_m", "color",
                                 "at_m"?: [east, north], "size_m"?: [width, depth],      # box, sphere
-                                "radius_m"?, "top_radius_m"?: radius, "sides"?: 16, "turn_deg"?: 0}]}
+                                "radius_m"?, "top_radius_m"?: radius, "sides"?: 16, "turn_deg"?: 0}
+                               | {"shape": "beam", "start": [east, north, up], "end": [...], "size_m": [width, height], "color"}]}
+                    (a beam is a squared timber or a rail between two points; its width lies level)
     grave_field     {"row_gap_m"?: 3.4, "spacing_m"?: 2.5, "margin_m"?: 2.0, "yaw_deg"?: long side of the outline,
                      "fill"?: 0.85, "aisle_every"?: 6,                       # every n-th row is left as a walk
                      "slab_m"?: [0.9, 1.9, 0.25], "stone_m"?: [0.8, 0.16, 0.9], "colors"?: [hex, ...],
@@ -16,7 +18,7 @@ A grave field is illustrative: it fills the outline with a regular pattern and d
 """
 
 from hashlib import sha1
-from math import atan2, cos, pi, sin
+from math import atan2, cos, hypot, pi, sin
 
 from shapely.geometry import Point, Polygon
 
@@ -26,6 +28,9 @@ from .landmark_generic import _orientation, _require
 def stacked_shapes(model, frame):
     where = f"stacked_shapes {frame['id']}"
     for part in _require(frame["params"], "parts", where):
+        if part.get("shape") == "beam":
+            _beam(model, part, where)
+            continue
         low, high = float(part["from_m"]), float(part["to_m"])
         if high <= low:
             raise ValueError(f"{where}: a part needs to_m above from_m")
@@ -44,6 +49,33 @@ def stacked_shapes(model, frame):
             model.sphere(centre, (width, high - low, depth), color, sides=12)
         else:
             raise ValueError(f"{where}: unknown shape '{shape}'")
+
+
+def _beam(model, part, where):
+    (ax, an, ay), (bx, bn, by) = (map(float, _require(part, key, where)) for key in ("start", "end"))
+    width, height = map(float, _require(part, "size_m", where))
+    along = (bx - ax, by - ay, an - bn)
+    level, length = hypot(along[0], along[2]), hypot(*along)
+    if length < 1e-6:
+        raise ValueError(f"{where}: a beam needs two different ends")
+    side = (-along[2] / level, 0, along[0] / level) if level > 1e-6 else (1, 0, 0)
+    up = [side[1] * along[2] - side[2] * along[1], side[2] * along[0] - side[0] * along[2], side[0] * along[1] - side[1] * along[0]]
+    up = [value / length for value in up]
+    corners = [[x + side[k] * a * width / 2 + up[k] * b * height / 2 for k, x in enumerate(end)]
+               for end in ((ax, ay, -an), (bx, by, -bn)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    middle = [(p + q) / 2 for p, q in zip((ax, ay, -an), (bx, by, -bn))]
+    vertices, faces = [], []
+    for quad in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
+        points = [corners[k] for k in quad]
+        u, v = ([points[j][k] - points[0][k] for k in range(3)] for j in (1, 2))
+        normal = u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]
+        centre = [sum(p[k] for p in points) / 4 - middle[k] for k in range(3)]
+        if sum(a * b for a, b in zip(normal, centre)) < 0:
+            points.reverse()
+        first = len(vertices)
+        vertices += points
+        faces += [[first, first + 1, first + 2], [first, first + 2, first + 3]]
+    model.mesh(vertices, faces, _require(part, "color", where))
 
 
 def _draw(key):

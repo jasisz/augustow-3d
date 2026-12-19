@@ -1,8 +1,8 @@
 """The garrison church of Saint Nicholas in the barracks as it stood before its domes came down.
 
 Plan: the mapped outline (the walls are the same today). Everything above the eaves: measured on two photographs, a German glass
-negative of the First World War (side, dome and bell tower whole) and a field mass of 1922 (apse end, close), scaled by the eaves
-of 8.2 m known from the surface model. Both were looked at, not copied.
+negative of 1916 (side, dome and bell tower whole), a German postcard (entrance front) and a field mass of 1922 (apse end, close),
+scaled by the eaves of 8.2 m known from the surface model. All were looked at, not copied.
 """
 import math
 
@@ -15,15 +15,24 @@ CROSS = dict(height_m=2.7, color="#b9a15a", radius_m=.06, cross=True)
 MID = 9.8                                                        # the axis
 
 
+def plate(P, a, b, outline, color, out, back=0.0, top=None, **more):
+    """An upright plate on the wall from a to b; its outline is given in metres along the wall and heights."""
+    long = math.dist(a, b)
+    u = ((b[0] - a[0]) / long, (b[1] - a[1]) / long)
+    spots = [(a[0] + u[0] * s + u[1] * o, a[1] + u[1] * s - u[0] * o) for s, _ in outline for o in (back, out)]
+    ts, ds, ys = [t for t, _ in spots], [d for _, d in spots], [y for _, y in outline]
+    P.box(min(ts), max(ts), min(ds), max(ds), min(ys), max(ys), color, top, shape="panel", line_m=[list(a), list(b)],
+          outline_m=[[round(s, 3), round(y, 3)] for s, y in outline], reach_m=[back, out], **more)
+
+
 def arch(P, a, b, mid, half, low, color, out, back=0.0, keel=.28, rows=7, **more):
-    """A round gable with the pointed tip of a kokoshnik, in slices."""
-    high = half * (1 + keel)
-    for k in range(rows):
-        y = half * (k + .5) / rows
-        wide = math.sqrt(half * half - y * y)
-        P.on(a, b, mid - wide, mid + wide, low + half * k / rows, low + half * (k + 1) / rows, color, out, back, **more)
-    P.on(a, b, mid - half * .2, mid + half * .2, low + half, low + half + (high - half) * .5, color, out, back, **more)
-    P.on(a, b, mid - half * .08, mid + half * .08, low + half * (1 + keel / 2), low + high, color, out, back, **more)
+    """A round gable, drawn up to the small point of a kokoshnik when `keel` is given."""
+    steps = 10 if half < .7 else 14
+    curve = []
+    for k in range(steps + 1):
+        x, y = half * math.cos(math.pi * k / steps), half * math.sin(math.pi * k / steps)
+        curve.append((mid + x, low + y + half * keel * max(0.0, 1 - abs(x) / (half * .45))))
+    plate(P, a, b, curve, color, out, back, **more)
 
 
 def window(P, a, b, mid, wide, low, high, out=0.0, glass=GLASS, bars=True):
@@ -129,31 +138,46 @@ def church():
             P.on(a, b, x - .42, x + .42, 13.45, 15.6, LIGHT, .12, **B)
             P.on(a, b, x - .5, x + .5, 15.4, 15.65, LIGHT, .2)
         for r, r2 in ((1.12, .8),):                               # the pointed arch above each opening
-            for q in range(8):
-                y = r * (q + .5) / 8
-                out, inn = math.sqrt(r * r - y * y), math.sqrt(max(0, r2 * r2 - y * y))
-                for s0, s1 in ((m - out, m - inn), (m + inn, m + out)):
-                    P.on(a, b, s0, s1, 15.65 + r * q / 8, 15.65 + r * (q + 1) / 8, LIGHT, .16, -.35)
-            P.on(a, b, m - .25, m + .25, 16.75, 16.98, LIGHT, .16, -.35)
-            P.on(a, b, m - .1, m + .1, 16.98, 17.25, LIGHT, .16, -.35)
+            for q in range(10):
+                (c0, s0), (c1, s1) = ((math.cos(v), math.sin(v)) for v in (math.pi * q / 10, math.pi * (q + 1) / 10))
+                tip = [.48 * max(0, 1 - abs(c) / .45) for c in (c0, c1)]
+                plate(P, a, b, [(m + r2 * c0, 15.65 + r2 * s0), (m + r * c0, 15.65 + r * s0 + tip[0]), (m + r * c1, 15.65 + r * s1 + tip[1]), (m + r2 * c1, 15.65 + r2 * s1)],
+                      LIGHT, .16, -.35)
         if k % 2 == 0:
             P.on(a, b, m - .48, m + .48, 18.6, 20.1, TIN, -.35, -1.5)
             arch(P, a, b, m, .48, 20.1, TIN, -.35, -1.8, rows=5, keel=.2)
             P.on(a, b, m - .25, m + .25, 18.9, 20.0, "#2f2f2d", -.31, -.4)
-    # Corner piers: those at the back end in small gables, those at the front carry little onions.
-    for t in (2.2, 17.2):
-        P.box(t - .6, t + .6, 30.2, 31.4, 8.0, 9.9, BRICK, **B)
-        P.box(t - .75, t + .75, 30.05, 31.55, 9.9, 10.15, LIGHT, TIN)
-        for a, b in (((t - .6, 31.4), (t - .6, 30.2)), ((t + .6, 30.2), (t + .6, 31.4)), ((t + .6, 31.4), (t - .6, 31.4))):
-            arch(P, a, b, .6, .6, 10.15, LIGHT, .08, -.25, rows=5, keel=.25)
-        P.box(t - .35, t + .35, 30.45, 31.15, 10.1, 11.3, TIN)
-        P.box(t - .75, t + .75, 2.0, 3.5, 8.0, 10.6, BRICK, **B)
-        P.box(t - .9, t + .9, 1.85, 3.65, 10.6, 10.9, LIGHT, TIN)
+    for a, b in (((7.0, 1.4), (12.6, 1.4)), ((7.0, 7.0), (7.0, 1.4)), ((12.6, 1.4), (12.6, 7.0))):      # three lights in the square tier
+        P.on(a, b, -.1, 5.7, 10.3, 10.7, LIGHT, .28, **B)
+        for m in (1.5, 2.8, 4.1):
+            window(P, a, b, m, .75, 8.5 if a != (12.6, 1.4) or b != (12.6, 7.0) else 8.6, 9.5, bars=False)
+    # A row of small round gables on the parapet of the front and round its corners.
+    for a, b, n, start in (((1.1, 1.0), (18.3, 1.0), 12, .75), ((18.3, 1.0), (18.3, 31.7), 4, .75), ((1.1, 31.7), (1.1, 1.0), 4, 25.7)):
+        for k in range(n):
+            m = start + k * 1.43
+            arch(P, a, b, m, .68, 8.2, LIGHT, .25, -.4, rows=5, keel=.05, top=TIN)
+            arch(P, a, b, m, .42, 8.2, SHADE, .28, rows=4, keel=0)
+    # Piers with little gabled heads; the one at the right-hand front corner carries an onion and a cross.
+    for t, d in ((2.0, 30.8), (17.4, 30.8), (1.9, 1.8), (17.5, 7.4)):
+        P.box(t - .6, t + .6, d - .6, d + .6, 8.0, 9.9, BRICK, **B)
+        P.box(t - .75, t + .75, d - .75, d + .75, 9.9, 10.15, LIGHT, TIN)
+        for a, b in (((t - .6, d + .6), (t - .6, d - .6)), ((t + .6, d - .6), (t + .6, d + .6)), ((t + .6, d + .6), (t - .6, d + .6)), ((t - .6, d - .6), (t + .6, d - .6))):
+            arch(P, a, b, .6, .55, 10.15, LIGHT, .08, -.25, rows=4, keel=.25)
+        P.box(t - .33, t + .33, d - .33, d + .33, 10.1, 11.2, TIN)
+    P.box(16.5, 18.2, 1.1, 2.8, 8.0, 10.0, BRICK, **B)
+    P.box(16.35, 18.35, .95, 2.95, 10.0, 10.25, LIGHT, TIN)
     # The front: the mapped porch with the door, two windows.
     front = ((1.1, 1.0), (18.3, 1.0))
     P.on(*front, -.2, 17.4, 7.75, 8.2, LIGHT, .3, **B)
-    for t in (3.3, 16.0):
-        window(P, *front, t - 1.1, 1.1, 2.3, 4.6)
+    for t in (4.1, 15.3):
+        s = t - 1.1
+        P.on(*front, s - .95, s + .95, 1.95, 5.6, LIGHT, .1, **B)
+        arch(P, *front, s, .95, 5.6, LIGHT, .1, rows=6, keel=.35)
+        arch(P, *front, s, .6, 5.6, SHADE, .13, rows=5, keel=.25)
+        P.on(*front, s - .55, s + .55, 2.3, 5.0, GLASS, .14)
+        P.on(*front, s - .03, s + .03, 2.3, 5.0, "#e6dfcc", .16)
+    for t in (1.45, 17.95):
+        P.on(*front, t - 1.45, t - .75, 0, 7.75, LIGHT, .16, **B)
     door = ((7.2, 0), (12.1, 0))
     P.on(*door, 1.2, 3.7, .1, 3.1, LIGHT, .12, **B)
     arch(P, *door, 2.45, 1.25, 3.1, LIGHT, .12, keel=.2)
@@ -182,11 +206,12 @@ def church():
         colors=dict(wall=BRICK, roof=TIN, trim=LIGHT, glass=GLASS, sheet=TIN, plinth="#857f76", base=BRICK, door="#5e3a2a", frame="#e6dfcc", accent=LIGHT, rail=IRON),
         outline_m=[nave, [5.7, 13.9, 30.8, 39.0], [2.1, 5.8, 31.6, 37.4], [13.8, 17.5, 31.6, 37.4], [0, 1.2, 16.9, 21.6], [18.2, 19.4, 16.9, 21.6], [7.2, 12.1, 0, 1.1]],
         bodies=[body(nave, 8.2), body([5.7, 13.9, 30.8, 39.0], 10.6), body([MID - 3.85, MID + 3.85, 31.15, 38.85], 16.6, octagon=True),
-                body([MID - 2.65, MID + 2.65, 1.75, 7.05], 13.4, octagon=True), body([2.1, 5.8, 31.6, 37.4], 4.7), body([13.8, 17.5, 31.6, 37.4], 4.7),
+                body([7.0, 12.6, 1.4, 7.0], 10.7), body([MID - 2.65, MID + 2.65, 1.75, 7.05], 13.4, octagon=True), body([2.1, 5.8, 31.6, 37.4], 4.7), body([13.8, 17.5, 31.6, 37.4], 4.7),
                 body([0, 1.2, 16.9, 21.6], 4.9), body([18.2, 19.4, 16.9, 21.6], 4.9), body([7.2, 12.1, 0, 1.1], 5.2)],
         roofs=[dict(rect_m=nave, kind="hip", ridge="perpendicular", eave_m=8.2, ridge_m=11.6, overhang_m=.35, **side),
                dict(rect_m=[1.1, 18.3, 14, 31.7], kind="gable", ridge="perpendicular", eave_m=8.2, ridge_m=11.6, overhang_m=.35, verge_m=.1, **side),
                dict(rect_m=[5.7, 13.9, 30.8, 39.0], kind="hip", eave_m=10.6, ridge_m=12.2, overhang_m=.4, **side),
+               dict(rect_m=[7.0, 12.6, 1.4, 7.0], kind="hip", eave_m=10.75, ridge_m=12.6, overhang_m=.4, **side),
                dict(rect_m=[2.1, 5.8, 31.6, 37.4], kind="hip", ridge="perpendicular", eave_m=4.8, ridge_m=6.2, overhang_m=.3, **side),
                dict(rect_m=[13.8, 17.5, 31.6, 37.4], kind="hip", ridge="perpendicular", eave_m=4.8, ridge_m=6.2, overhang_m=.3, **side),
                dict(rect_m=[0, 2.4, 16.9, 21.6], kind="gable", eave_m=4.9, ridge_m=7.5, overhang_m=.25, verge_m=.2, **dict(side, ridge="parallel")),
@@ -201,12 +226,12 @@ def church():
               dict(t_m=MID, d_m=4.4, base_m=16.6, width_m=5.1, height_m=8.1, octagon=True, kind="spire", top_m=.95, overhang_m=.1, color=TIN),
               dict(t_m=MID, d_m=4.4, base_m=24.7, width_m=.95, height_m=1.8, octagon=True, kind="spire", top_m=.8, overhang_m=.1, color=TIN),
               dict(t_m=MID, d_m=4.4, base_m=26.3, width_m=1.65, height_m=2.8, kind="onion", color=TIN, finial=CROSS),
-              *(dict(t_m=t, d_m=2.75, base_m=10.9, width_m=1.2, height_m=2.4, kind="onion", color=TIN, finial=dict(CROSS, height_m=.9)) for t in (2.2, 17.2))])
+              dict(t_m=17.35, d_m=1.95, base_m=10.25, width_m=1.75, height_m=3.4, kind="onion", color=TIN, finial=dict(CROSS, height_m=1.9))])
 
 
 NAME = "Cerkiew garnizonowa św. Mikołaja (dziś kościół Matki Bożej Częstochowskiej)"
-EVIDENCE = ("Plan from the mapped outline of today's church, whose walls are the same. Dome, bell tower, gables and cornices measured on two photographs: a German glass "
-            "negative of the First World War, seen from the side, and a field mass of the 1st Krechowce Uhlans in 1922, seen from the apse; scale from the eaves of 8.2 m. "
-            "The entrance front is on neither, so it is drawn from today's plan in the manner of the sides. Colours are estimated from the brick of today.")
+EVIDENCE = ("Plan from the mapped outline of today's church, whose walls are the same. Dome, bell tower, gables and cornices measured on three photographs: a German glass "
+            "negative of 1916, seen from the side, a German postcard captioned Garnisonkirche Augustow, seen from the entrance, and a field mass of the 1st Krechowce Uhlans in 1922, seen from the apse; scale from the eaves of 8.2 m. "
+            "Colours are estimated from the brick of today.")
 SOURCES = [dict(name="Glass negative BS N 17 17/2-0962 (visual reference only)", url="https://www.gda.bayern.de/", license="Looked at, not copied", date="2026-12-19", status="Observed"),
            dict(name="Field mass by the garrison church, 1922, Polona F.95828/III (visual reference only)", url="https://polona.pl/", license="Looked at, not copied", date="2026-12-19", status="Observed")]
