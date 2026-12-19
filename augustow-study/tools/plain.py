@@ -37,6 +37,7 @@ def shapes(town, street):
         roof_d = dict(dormers=[dict(t_m=t, width_m=w, height_m=1.2, up=.12, kind="gable", color=c) for t, w, c in dormers])
         if "parts" in colors:
             roof_d["parts"] = colors.pop("parts")
+        base = colors.pop("plinth_color", base)
         groups = {}
         for b in wins:
             t, w = b if isinstance(b, tuple) else (b, width)

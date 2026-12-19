@@ -4989,5 +4989,1769 @@
   "storeys": 1,
   "wall": "#d8d2c4",
   "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244850499,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244850498,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244850496,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244850494,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245481819,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244850497,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245481821,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245481820,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245481816,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244850495,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854928,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854877,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854891,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854910,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854914,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245481817,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245481818,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854875,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854906,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854903,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854904,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854921,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854926,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245484523,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854908,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245484520,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854919,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854874,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854916,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854909,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854897,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854878,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246780851,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854873,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854870,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245484522,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854930,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401194,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401196,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401199,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401192,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401207,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 229426003,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401204,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401209,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439594738,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 229425990,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 3,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401210,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401197,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401195,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401202,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401211,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401205,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401201,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401200,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401193,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401203,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401198,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401208,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401212,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401206,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401270,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401273,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401265,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401267,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401263,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401272,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401275,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401274,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401268,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401266,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401271,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247401269,
+  "street": "Portowa",
+  "name": "Dom, ul. Portowa",
+  "where": "Portowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 217424538,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246131085,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273171,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273175,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273159,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246275412,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273167,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273181,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273489,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273488,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273179,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273160,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273487,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273169,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273490,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273168,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273486,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273162,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273829,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273825,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273833,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273178,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779771,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273180,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273840,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273173,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273837,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246273158,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779654,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779683,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779629,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779767,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779521,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246275409,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779639,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779635,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779593,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779627,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779722,
+  "street": "Wybickiego",
+  "name": "Dom, ul. Wybickiego",
+  "where": "Wybickiego",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245484521,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 245484546,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854922,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854898,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854899,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854892,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854885,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854917,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854894,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 1085184686,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854913,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854905,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854920,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854925,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854923,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246786562,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246786561,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854907,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854871,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854884,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854915,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854886,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246786560,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246786558,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246786559,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854883,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854882,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854912,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854888,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854896,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246787568,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854872,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854902,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854879,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854876,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854890,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246793169,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246793168,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854869,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854900,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854929,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246793175,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854880,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854918,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244854927,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246793172,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246793160,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244855470,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246793166,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244855466,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244855468,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244855469,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244855467,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246793165,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246795341,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856020,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246795339,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856034,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856030,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856024,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856027,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246795335,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856032,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856026,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856035,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856031,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856037,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856017,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856018,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856029,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246795327,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856025,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246795338,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856016,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856013,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856022,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 246795337,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856023,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856021,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856012,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856011,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856015,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856036,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 244856019,
+  "street": "Nadrzeczna",
+  "name": "Dom, ul. Nadrzeczna",
+  "where": "Nadrzeczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
  }
 ]

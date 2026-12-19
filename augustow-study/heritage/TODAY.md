@@ -272,3 +272,60 @@ Outlines against the survey:
 - Way 439609774 holds two houses of different age and colour; it uses `frame_turn_deg` -18.4.
 
 Pre-1940 looks plausible, by appearance only: numbers 3, 5, 6 and 23 (low houses on the old building line, timber or boarded). Number 1 may keep an old core under new plaster.
+
+## Ul. Młyńska, the rest of the street (batch 9)
+
+Seen in Street View of August and September 2024; heights from the national surface model, roofs from the orthophoto. Rear walls are estimates everywhere.
+
+- Number 15 (245882892): the house of the mapped outline is gone. The entry shows the unfinished concrete frame that stands about 6 m further back.
+- The map and the plates differ: 245882903 is 3 on the map and 2 on the plate, 245882912 carries the plate 5A. 440237286 is the corner house with the year 1950 on its gable, 245882887 its newer wing along ul. Wierzbna.
+- Not visible from any street: 23B (1106006140) and 25A (440237253); their windows, doors and colours are estimates. Mostly hidden by trees: 45. Partly hidden: 21, 44, 46, 55, 57, 62.
+- The joint between 56 and 58 lies further right than the map draws it.
+- Lettering kept because it belongs to the building: 1950, the painted addresses of 26, 28, 30, 44 and 46, SĄD REJONOWY. Shop boards and banners are left out.
+- Pre-1940 looks plausible, by appearance only: 10, 17, 18, 31, 32, 36, 39, 45, 51 and 53.
+
+## Ul. Kościelna (batch 9)
+
+- Number 16 (244877281) is an overgrown ruin: low walls, climbers and one chimney. The survey shows almost nothing there.
+- Number 7 (244878103) is an estate block 60 m behind the street. The school at the street is way 228291561 and not part of this file.
+- Number 40 (245272620) is not visible from any street; all but its outline and height is an estimate. Number 22 is wholly under climbers.
+- Pre-1940 looks plausible: 20, 22, 26 and the cottage behind 30. The outline of 30 is only an addition to it.
+
+## Ul. ks. Skorupki (batch 9)
+
+Pictures of 2017 for numbers 10 to 21, of 2024 for the others; the courts of the estate from visitors' pictures of 2012 and 2019, so colours may have changed.
+
+- Map and plates differ: the way with number 2a carries the plate 2, 2b is 2A, 2c is 2B and 2d is 2C with 2D. Two ways have the number 24.
+- Number 17 is blurred in Street View, its front is an estimate. Number 6 was seen only from afar.
+- 12A and 12C stand at an angle to their longest street side (`frame_turn_deg` 21 and 38).
+- The cut corner of 2C and 2D is drawn with narrow steps, because the engine has no angled walls.
+- Pre-1940 looks plausible: 7 (brick parish house, about 1890 to 1914 by its brickwork), 20, 21, 23, 24 (244878776) and 26; possible for 15, 22 and 28.
+
+## Ul. Hoża (batch 9)
+
+Street View of September 2024; numbers 1, 2, 2A, 2B and 3 only from visitors' pictures of February 2019.
+
+| No. | way | main estimates |
+|---|---|---|
+| 1 | 245791701 | all but the side to the square |
+| 2 | 217424505 | exact rhythm of windows and balconies, ends |
+| 2A | 245768644 | order of windows and doors, left side |
+| 2B | 245768645 | number of windows, right side, rear |
+| 3 | 245791702 | all windows, door, balcony (a bush) |
+| 4 | 225005371 | middle of the ground floor (trees), rear |
+| 6 | 245151715 | sides, rear |
+| 8 | 245880074 | rear, right side; notched corner of the low wing simplified |
+| 9 | 245772041 | stairs simplified, order of doors behind the gallery, rear |
+| 11, 11A, 11B, 11C, 13A | 245772613, 245772611, 245772614, 245772612, 245772615 | rear; bowed balconies of 13A drawn straight |
+| 13 | 245772715 | right end (bushes), sides, rear |
+| 15 | 245772717 | left half of the front (a spruce), rear |
+| 17 | 245772716 | both ends of the front (trees), rear |
+| 19, 23, 25 | 245893991, 245893988, 245893990 | sides, rear |
+| 29 | 245893993 | left window, sides, rear |
+| 31 | 245893989 | door, sides, rear |
+
+- Number 29 looks rebuilt around 2020, judged by its materials only.
+- Pre-1940 looks plausible: 13 and 17; a core of that age is possible in 6, 25 and 29.
+
+The aerial photograph of 30 October 1944 begins at about 22.9845 E on ul. Młyńska and 22.9855 E on ul. Hoża; ul. Kościelna and ul. ks. Skorupki lie outside it. No house of the two streets fits a lit roof well enough for a yes.
+Clear no: Młyńska 29, 30, 42, 44, 46, 49, 50, 55, 57, 59, 60, 62 and Hoża 8, 23. A bright roof lies about 8 m from Hoża 25 and another about 6 m from Hoża 29; the photograph is shifted by about that much elsewhere, so these two may be the same houses.
