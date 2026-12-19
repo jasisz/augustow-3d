@@ -27,6 +27,29 @@ def oriels(*centres, wide=4.2, out=.9, low=4.3, high=10.7, into=2.9, color="#e0d
     return B
 
 
+def corner_porch(t, d):
+    """Steps, two round columns and a balcony with a bellied iron rail before the door of a left-hand gable, as on Sienkiewicza 2."""
+    iron, cream, grey = "#24282b", "#e8dab0", "#a9a9a4"
+    bars = [dict(rect_m=[t - 1.5, t - 1.46, d - 1.45 + k * .29, d - 1.42 + k * .29], from_m=4.1, to_m=5.05, color=iron, top=iron) for k in range(11)]
+    ends = [dict(rect_m=[t - 1.5 + k * .3, t - 1.47 + k * .3, e, e + .04], from_m=4.1, to_m=5.05, color=iron, top=iron) for k in range(1, 5) for e in (d - 1.47, d + 1.45)]
+    return [dict(rect_m=[t - .04, t, d - 1.1, d + 1.1], from_m=.6, to_m=3.2, color="#4c2522", top="#4c2522"), dict(rect_m=[t - .07, t - .03, d - .45, d + .45], from_m=.6, to_m=2.6, color="#5d2f2a", top="#5d2f2a"),
+            dict(rect_m=[t - .07, t - .03, d - .4, d + .4], from_m=2.7, to_m=3.1, color=DARK, top=DARK),
+            dict(rect_m=[t - 1.6, t, d - 1.6, d + 1.6], from_m=-.4, to_m=.6, color=grey, top="#b9b9b3"), dict(rect_m=[t - 1.6, t, d - 1.95, d + 1.95], from_m=-.4, to_m=.4, color=grey, top="#b9b9b3"),
+            dict(rect_m=[t - 1.6, t, d - 2.3, d + 2.3], from_m=-.4, to_m=.2, color=grey, top="#b9b9b3"),
+            *(dict(rect_m=[t - 1.4, t - 1.16, d + e - .12, d + e + .12], from_m=.6, to_m=3.4, color="#d9dbe0", top="#d9dbe0", shape="column") for e in (-1.2, 1.2)),
+            dict(rect_m=[t - 1.5, t, d - 1.5, d + 1.5], from_m=3.4, to_m=4.0, color=cream, top="#b9b9b3"), dict(rect_m=[t - 1.58, t, d - 1.58, d + 1.58], from_m=3.95, to_m=4.05, color="#b9b3c4", top="#b9b9b3"),
+            dict(rect_m=[t - 1.52, t - 1.45, d - 1.5, d + 1.5], from_m=5.05, to_m=5.1, color=iron, top=iron), *(dict(rect_m=[t - 1.5, t, e, e + .05], from_m=5.05, to_m=5.1, color=iron, top=iron) for e in (d - 1.5, d + 1.45)), *bars, *ends]
+
+
+def ledge(t, d, wide, level, out=.95, color="#3a3432"):
+    """A small balcony with a barred rail on the left-hand wall at t."""
+    n = max(2, round(wide / .25))
+    return [dict(rect_m=[t - out, t, d - wide / 2, d + wide / 2], from_m=level - .15, to_m=level, color="#b5b1a8", top="#b5b1a8"),
+            *(dict(rect_m=[t - out, t - out + .03, d - wide / 2 + k * (wide - .03) / n, d - wide / 2 + k * (wide - .03) / n + .03], from_m=level, to_m=level + .9, color=color, top=color) for k in range(n + 1)),
+            dict(rect_m=[t - out, t - out + .05, d - wide / 2, d + wide / 2], from_m=level + .9, to_m=level + .95, color=color, top=color),
+            *(dict(rect_m=[t - out, t, e, e + .04], from_m=y, to_m=y + .05, color=color, top=color) for e in (d - wide / 2, d + wide / 2 - .04) for y in (level + .45, level + .9))]
+
+
 def wall(t, d0, d1, low, high, color, out=.04, **more):
     """A painted or applied panel on the right-hand wall, whose plane lies at t."""
     return dict(rect_m=[t, t + out, d0, d1], from_m=low, to_m=high, color=color, top=color, **more)
@@ -174,6 +197,46 @@ SIDES = {
     "245272605": dict(right=dict(stacks=pane("right", 5.2, 1.1, 1.2, 4.1))),
     "245946322": dict(left=dict(stacks=pane("left", 1.2, 1.5, 1.1, 3.7)), right=dict(stacks=pane("right", 1.2, 1.5, 1.1, 6.7))),
     "245946321": dict(left=dict(stacks=pane("left", 4.4, 1.2, 1.1, 3.7) + pane("left", 1.2, 1.35, 1.6, 1.9))),
+    "245946334": dict(left=dict(stacks=pane("left", 1.15, 1.4, .95, 6.5) + pane("left", 4.0, 1.2, .8, 4.6))),
+    "245946326": dict(left=dict(stacks=[]), right=dict(stacks=[], blocks=[dict(rect_m=[12.28, 12.36, 1.95, 3.05], from_m=.95, to_m=2.45, color="#4a3a30")])),
+    "245946329": dict(right=dict(stacks=pane("right", 4.5, 1.1, 1.0, 5.4) + pane("right", 1.5, 1.2, .8, 5.3, 7.9))),
+    "245946330": dict(left=dict(clear=True, stacks=[])),
+    "245946323": dict(left=dict(stacks=[dict(side="left", kind="window", at_m=8.8, width_m=3.9, height_m=1.5, sills_m=[2.8, 6.0]), dict(side="left", kind="window", at_m=2.9, width_m=3.1, height_m=1.15, sills_m=[3.1, 6.2])])),
+    # the day nursery towards Mlynska: a lime-green corner loggia with a glass rail, the rest of the wall blind
+    "217424483": dict(right=dict(stacks=[], blocks=[
+        dict(rect_m=[58.98, 59.04, .7, 6.4], from_m=4.2, to_m=7.7, color="#c3d27a"), dict(rect_m=[59.04, 59.07, 4.9, 5.8], from_m=4.3, to_m=6.5, color="#39424a"),
+        dict(rect_m=[59.04, 59.10, .7, 6.4], from_m=4.2, to_m=5.2, color="#dfe6c4"), dict(rect_m=[58.98, 59.04, .7, 6.4], from_m=.45, to_m=3.6, color="#c3d27a"),
+        dict(rect_m=[59.04, 59.07, 2.0, 3.0], from_m=.45, to_m=2.8, color="#39424a"), dict(rect_m=[59.04, 59.07, 3.8, 4.7], from_m=1.3, to_m=2.9, color="#4d5a62"), dict(rect_m=[59.04, 59.07, 5.3, 6.1], from_m=1.3, to_m=2.9, color="#4d5a62")])),
+    # ---- Sienkiewicza
+    "245895964": dict(left=dict(clear=True, stacks=pane("left", 4.1, 1.4, .95, 6.6, 4.0) + pane("left", 1.1, 1.45, .95, 7.9, 3.1))),
+    "245895957": dict(left=dict(clear=True, stacks=pane("left", 4.5, 1.3, 1.1, 4.3))),
+    "245895958": dict(left=dict(clear=True, stacks=pane("left", 3.9, .9, 1.25, 5.7) + pane("left", 3.7, .5, .45, 2.7)), right=dict(clear=True, stacks=pane("right", 3.8, 1.0, 1.1, 3.7))),
+    "245895969": dict(right=dict(clear=True, stacks=pane("right", 4.4, 1.35, 1.05, 2.0, 5.2, 9.2) + pane("right", 7.3, 1.3, 1.05, 2.0, 5.2, 9.2) + pane("right", 10.0, 1.2, 1.0, 2.8, 8.2) + pane("right", 1.2, 1.0, 1.0, 2.0, 5.2))),
+    "245895269": dict(left=dict(clear=True, stacks=pane("left", 4.9, 1.3, .8, 5.5) + pane("left", 4.15, 1.3, .8, 7.9))),
+    "245895258": dict(left=dict(clear=True, stacks=pane("left", .6, .5, .65, 5.4, 3.6, 1.6))),
+    "245895261": dict(left=dict(clear=True, stacks=pane("left", 3.5, 1.2, 1.5, 3.8) + pane("left", .95, 1.0, .9, 5.1))),
+    "245895955": dict(left=dict(clear=True, stacks=pane("left", 4.4, 1.35, .95, 7.6, 5.3) + pane("left", 4.5, .75, .6, 9.2), blocks=corner_porch(-.2, 6.3))),
+    # ---- Mlynska
+    "245882884": dict(right=dict(clear=True, stacks=pane("right", 5.4, 1.1, 1.2, 3.6))),
+    "245882915": dict(left=dict(clear=True, stacks=pane("left", 4.4, 1.9, .9, 4.0) + pane("left", 4.75, .5, .4, 1.9) + pane("left", 1.2, 2.1, .95, 3.2), blocks=ledge(.2, 4.0, 1.9, 4.4))),
+    "245882882": dict(left=dict(clear=True, stacks=pane("left", 4.6, 1.1, 1.3, 5.4))),
+    "245882917": dict(left=dict(clear=True, stacks=pane("left", 3.6, 1.5, .8, 7.6) + pane("left", 4.4, 1.1, .9, 6.1) + pane("left", 1.4, 1.4, .8, 2.0), blocks=ledge(.3, 7.6, 1.6, 3.6))),
+    "245882926": dict(left=dict(clear=True, stacks=pane("left", 4.2, 1.15, .7, 5.05, 3.7) + pane("left", 1.4, 1.1, .8, 6.4, 2.1), blocks=[dict(rect_m=[.53, .6, d + e - .22, d + e + .22], from_m=1.35, to_m=2.55, color="#4a2f28", top="#4a2f28") for d in (6.4, 2.1) for e in (-.72, .72)]),
+                      right=dict(clear=True, stacks=pane("right", 4.4, .65, .5, 3.9))),
+    "245889949": dict(right=dict(clear=True, stacks=pane("right", 5.1, 1.4, 1.3, 3.6) + pane("right", 2.1, 1.4, 1.3, 3.6) + pane("right", .25, .4, .55, 3.1))),
+    "245889960": dict(left=dict(clear="all", stacks=pane("left", 7.2, 2.1, .85, 7.4) + pane("left", 7.5, 1.3, 1.1, 5.1) + pane("left", 4.5, 1.35, 1.1, 5.1) + pane("left", 1.6, 1.35, 1.0, 5.1),
+                                blocks=ledge(0, 7.4, 2.1, 7.2) + [dict(rect_m=[-1.7, 0, 5.8, 10.9], from_m=-.3, to_m=2.6, color="#5a2c25", top="#6b3a30", pattern="timber"), dict(rect_m=[-1.9, 0, 5.6, 11.1], from_m=2.6, to_m=2.72, color="#6b3a30", top="#6b3a30")])),
+    # the bare gable of the house under repair: plaster fallen off in front, windows bricked or boarded
+    "245889965": dict(left=dict(clear=True, stacks=pane("left", 9.5, 1.3, 1.2, 4.9) + pane("left", 5.9, 1.7, 1.2, 6.3), blocks=[dict(rect_m=[.05, .1, .1, 5.2], from_m=3.2, to_m=8.6, color="#94705c", top="#94705c", pattern="brick"), dict(rect_m=[.04, .1, .1, 3.6], from_m=0, to_m=3.2, color="#8d8b85", top="#8d8b85")]), right=dict(clear=True, stacks=[])),
+    "245889961": dict(right=dict(clear=True, stacks=[])),
+    "245889939": dict(left=dict(clear=True, stacks=[]), right=dict(clear=True, stacks=pane("right", 4.7, 1.0, .9, 3.9) + pane("right", 1.1, 1.6, 1.1, 1.9))),
+    "245891478": dict(left=dict(clear=True, stacks=pane("left", 4.9, 1.1, .6, 9.0))),
+    "245891493": dict(left=dict(clear=True, stacks=pane("left", 5.2, 1.5, 1.2, 6.6) + pane("left", 7.4, .5, .9, 6.6)), right=dict(clear=True, stacks=pane("right", 4.9, 1.3, .8, 4.9))),
+    "245889962": dict(left=dict(clear=True, stacks=pane("left", 5.0, 1.05, .9, 5.6, 4.1))),
+    "245889941": dict(right=dict(clear=True, stacks=pane("right", 4.95, 1.35, 1.45, 4.6) + pane("right", 5.0, .5, .45, 2.1, 7.2) + pane("right", 1.45, 1.6, 1.05, 5.8) + pane("right", 1.5, 1.2, .55, 4.25),
+                                 blocks=[wall(10.8, 1.9, 3.85, .5, 2.75, "#eeeeea"), wall(10.84, 2.85, 2.89, .5, 2.75, "#9a9a96"), dict(rect_m=[10.8, 12.2, 0, 5.1], from_m=2.95, to_m=3.08, color="#3f6b52", top="#4a7a5e"),
+                                         dict(rect_m=[10.8, 12.0, 1.7, 4.0], from_m=-.3, to_m=.5, color="#a9a7a0", top="#b9b7b0"), dict(rect_m=[10.8, 12.0, 4.0, 4.35], from_m=-.3, to_m=.25, color="#a9a7a0", top="#b9b7b0")])),
+    "245891481": dict(left=dict(clear=True, stacks=pane("left", 5.5, .95, .65, 7.0, 5.5) + pane("left", 3.0, .95, .65, 7.0))),
     "245946325": dict(right=dict(stacks=pane("right", 4.3, 1.1, .8, 3.4))),
     "245946324": dict(left=dict(stacks=pane("left", 4.6, 1.3, 1.1, 4.7)), right=dict(stacks=pane("right", 4.6, 1.25, 1.0, 4.9) + pane("right", 1.1, 1.6, 1.0, 2.7, 6.7))),
     "245877674": dict(left=dict(openings=[])), "245877676": dict(right=dict(openings=[])), "245877215": dict(right=dict(openings=[])),                        # blind walls
@@ -190,11 +253,13 @@ def _guessed(b, p, side):
     return -.2 < r[0] and r[1] <= .06 if side == "left" else r[0] >= edge - .06 and r[1] < edge + .2
 
 
-def _loose(b, p, side):
-    """A thin window-sized board left on a side wall by an earlier guess (`clear` in the entry takes them off)."""
+def _loose(b, p, side, whole=False):
+    """A thin window-sized board left on a side wall by an earlier guess (`clear` in the entry takes them off; "all" takes balconies and canopies too)."""
     r = b["rect_m"]
     edge = min(x["rect_m"][0] for x in p["bodies"]) if side == "left" else max(x["rect_m"][1] for x in p["bodies"])
-    return r[1] - r[0] < .12 and abs((r[0] + r[1]) / 2 - edge) < .3 and .25 < r[3] - r[2] < 2 and .4 < b["to_m"] - b["from_m"] < 3
+    if whole and (r[1] <= edge + .06 and r[0] > edge - 2 if side == "left" else r[0] >= edge - .06 and r[1] < edge + 2):
+        return True
+    return r[1] - r[0] < .12 and any(abs((r[0] + r[1]) / 2 - x["rect_m"][0 if side == "left" else 1]) < .3 for x in p["bodies"]) and .04 < r[3] - r[2] < 2 and .4 < b["to_m"] - b["from_m"] < 3
 
 
 def _flat(p, w):
@@ -218,7 +283,7 @@ def apply(entries):
             continue
         p = e["params"]
         if e["recipe"] == "estate_block":
-            p["blocks"] = [b for b in p.get("blocks") or [] if not any(_guessed(b, p, side) or (v.get("clear") and _loose(b, p, side)) for side, v in seen.items())]
+            p["blocks"] = [b for b in p.get("blocks") or [] if not any(_guessed(b, p, side) or (v.get("clear") and _loose(b, p, side, v["clear"] == "all")) for side, v in seen.items())]
         for side in seen.values():
             p["colors"] = p["colors"] | side.get("colors", {})
             if "roof" in side:                                      # the main roof ends in a gable here, not in a hip
