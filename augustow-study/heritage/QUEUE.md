@@ -250,3 +250,5 @@ Zrobione (tools/sides.py): Rynek, 3 Maja, Mostowa, Wojska Polskiego, Kościelna,
 - `_cut` w `tools/today.py` rysuje skośną ścianę jako jeden `prism`; `out` przesuwa prostopadle do ściany, więc szyby trafiają w ramy (Młyńska 20).
 - 3 Maja 57 to dom zakonny Franciszkanek Rodziny Maryi: pełne ceglane szczyty o zaokrąglonym obrysie (wskazane przez mieszkańca).
 - Śródmieście 31/31, Osiedlowa 10/10, Chwalczewskiego 11/12 gotowe. Dalej: Licealna, Norwida, Orzeszkowej, Sosnowa.
+- Pałac nad Neckiem, Rajgrodzka 186, z garażami i fontanną (`tools/rajgrodzka.py`; lata 90., wiedza miejscowa). Strona od jeziora to szacunek ze zdjęć lotniczych. Brak białego ogrodzenia przy drodze.
+- Rajgrodzka do końca: 105 adresów, od miasta na zewnątrz, po Orzeszkowej i Sosnowej.

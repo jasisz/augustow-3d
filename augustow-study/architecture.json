@@ -697262,9 +697262,28 @@
     ],
     "seed": 1821,
     "frame": "#53352d"
-   }
+   },
+   "facades": {
+    "left": {
+     "openings": [
+      {
+       "at_m": 5.05,
+       "width_m": 1.25,
+       "sill_m": 4.1,
+       "height_m": 1.05
+      },
+      {
+       "at_m": 2.98,
+       "width_m": 1.3,
+       "sill_m": 1.0,
+       "height_m": 1.4
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Nadrzeczna, depth 11.3 m, eave about 4.1 m, top 7.9 m, roof gable (parallel ridge). Street front read off Street View of 2024: a warm orange-brown boarded house under a dark red sheet roof: a boarded loft with a balcony of vertical slats over the glazed door, windows with dark surrounds and low black railings. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: low timber house, loft added later.",
+  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Nadrzeczna, depth 11.3 m, eave about 4.1 m, top 7.9 m, roof gable (parallel ridge). Street front read off Street View of 2024: a warm orange-brown boarded house under a dark red sheet roof: a boarded loft with a balcony of vertical slats over the glazed door, windows with dark surrounds and low black railings. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: low timber house, loft added later. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -721880,9 +721899,22 @@
     ],
     "seed": 4903,
     "frame": "#f1efe8"
-   }
+   },
+   "facades": {
+    "left": {
+     "openings": [
+      {
+       "at_m": 7.6,
+       "width_m": 1.05,
+       "sill_m": 4.2,
+       "height_m": 1.1
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Nadrzeczna, depth 13.6 m, eave about 3.8 m, top 7.4 m, roof gable (parallel ridge). Street front read off Street View of 2024: a white house under a rust-red sheet roof: a many-sided porch with tall narrow windows around a glazed door carries a balcony with a patterned rail, behind it a white loft; thujas clipped into cones. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low house with a polygonal porch.",
+  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Nadrzeczna, depth 13.6 m, eave about 3.8 m, top 7.4 m, roof gable (parallel ridge). Street front read off Street View of 2024: a white house under a rust-red sheet roof: a many-sided porch with tall narrow windows around a glazed door carries a balcony with a patterned rail, behind it a white loft; thujas clipped into cones. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low house with a polygonal porch. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -1321224,6 +1321256,11702 @@
   ]
  },
  {
+  "target": "building-osm-way-220232029",
+  "recipe": "estate_block",
+  "name": "Pałac nad Neckiem, ul. Rajgrodzka 186",
+  "anchors": {
+   "front": [
+    22.92953,
+    53.86037
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": 0.1,
+   "colors": {
+    "wall": "#f4f2ec",
+    "roof": "#ab5444",
+    "gable": "#f4f2ec",
+    "trim": "#ffffff",
+    "frame": "#57392d",
+    "glass": "#4a5660",
+    "plinth": "#845044",
+    "base": "#845044",
+    "sheet": "#ab5444",
+    "accent": "#e3dfd5"
+   },
+   "outline_m": [
+    [
+     6.0,
+     27.0,
+     6.3,
+     16.5
+    ],
+    [
+     -0.6,
+     6.0,
+     0.25,
+     20.3
+    ],
+    [
+     27.0,
+     33.8,
+     1.0,
+     20.3
+    ]
+   ],
+   "bodies": [
+    {
+     "rect_m": [
+      6.0,
+      27.0,
+      6.3,
+      16.5
+     ],
+     "height_m": 5.5,
+     "plinth_m": 1.2,
+     "color": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      -0.6,
+      6.0,
+      0.25,
+      20.3
+     ],
+     "height_m": 5.0,
+     "plinth_m": 1.2,
+     "color": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      27.0,
+      33.8,
+      1.0,
+      20.3
+     ],
+     "height_m": 5.0,
+     "plinth_m": 1.2,
+     "color": "#f4f2ec"
+    }
+   ],
+   "stacks": [],
+   "paint": [],
+   "roofs": [
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      1.2,
+      32.4,
+      6.3,
+      16.0
+     ],
+     "eave_m": 6.0,
+     "ridge_m": 9.7,
+     "overhang_m": 0.6,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "rect_m": [
+      10.9,
+      21.1,
+      3.0,
+      11.0
+     ],
+     "eave_m": 6.5,
+     "ridge_m": 8.85,
+     "overhang_m": 0.35,
+     "verge_m": 0.35,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "half_hip",
+     "ridge": "perpendicular",
+     "rect_m": [
+      -0.6,
+      6.0,
+      0.25,
+      20.3
+     ],
+     "eave_m": 5.05,
+     "ridge_m": 8.0,
+     "overhang_m": 0.5,
+     "verge_m": 0.4,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "half_hip",
+     "ridge": "perpendicular",
+     "rect_m": [
+      27.0,
+      33.8,
+      1.0,
+      20.3
+     ],
+     "eave_m": 5.05,
+     "ridge_m": 8.0,
+     "overhang_m": 0.5,
+     "verge_m": 0.4,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      30.4,
+      33.3,
+      4.15,
+      5.85
+     ],
+     "eave_m": 6.75,
+     "ridge_m": 7.7,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      30.4,
+      33.3,
+      9.950000000000001,
+      11.65
+     ],
+     "eave_m": 6.75,
+     "ridge_m": 7.7,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      30.4,
+      33.3,
+      13.55,
+      15.25
+     ],
+     "eave_m": 6.75,
+     "ridge_m": 7.7,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      -0.1,
+      2.7,
+      3.15,
+      4.85
+     ],
+     "eave_m": 6.75,
+     "ridge_m": 7.7,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      -0.1,
+      2.7,
+      7.75,
+      9.45
+     ],
+     "eave_m": 6.75,
+     "ridge_m": 7.7,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      -0.1,
+      2.7,
+      12.35,
+      14.049999999999999
+     ],
+     "eave_m": 6.75,
+     "ridge_m": 7.7,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      -0.1,
+      2.7,
+      15.15,
+      16.85
+     ],
+     "eave_m": 6.75,
+     "ridge_m": 7.7,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      2.7,
+      5.3,
+      3.05,
+      4.75
+     ],
+     "eave_m": 6.75,
+     "ridge_m": 7.7,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "parallel",
+     "rect_m": [
+      27.7,
+      30.4,
+      3.5500000000000003,
+      5.25
+     ],
+     "eave_m": 6.75,
+     "ridge_m": 7.7,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "rect_m": [
+      6.1,
+      7.9,
+      12.5,
+      16.0
+     ],
+     "eave_m": 7.3,
+     "ridge_m": 8.3,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "rect_m": [
+      10.5,
+      12.3,
+      12.5,
+      16.0
+     ],
+     "eave_m": 7.3,
+     "ridge_m": 8.3,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "rect_m": [
+      19.700000000000003,
+      21.5,
+      12.5,
+      16.0
+     ],
+     "eave_m": 7.3,
+     "ridge_m": 8.3,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "rect_m": [
+      23.900000000000002,
+      25.7,
+      12.5,
+      16.0
+     ],
+     "eave_m": 7.3,
+     "ridge_m": 8.3,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    },
+    {
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "rect_m": [
+      14.3,
+      17.7,
+      11.5,
+      16.3
+     ],
+     "eave_m": 7.7,
+     "ridge_m": 9.2,
+     "overhang_m": 0.22,
+     "verge_m": 0.25,
+     "color": "#ab5444",
+     "gable": "#f4f2ec"
+    }
+   ],
+   "chimneys": [],
+   "blocks": [
+    {
+     "rect_m": [
+      10.9,
+      21.1,
+      2.9,
+      6.5
+     ],
+     "from_m": 0,
+     "to_m": 1.25,
+     "color": "#845044",
+     "top": "#b98f7c"
+    },
+    {
+     "rect_m": [
+      11.7,
+      20.3,
+      0.7999999999999998,
+      2.95
+     ],
+     "from_m": 0,
+     "to_m": 0.17857142857142858,
+     "color": "#845044",
+     "top": "#a26556",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.7,
+       2.95
+      ],
+      [
+       11.7,
+       1.955
+      ],
+      [
+       12.904,
+       1.115
+      ],
+      [
+       14.71,
+       0.8
+      ],
+      [
+       17.29,
+       0.8
+      ],
+      [
+       19.096,
+       1.115
+      ],
+      [
+       20.3,
+       1.955
+      ],
+      [
+       20.3,
+       2.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      11.98,
+      20.02,
+      1.0999999999999999,
+      2.95
+     ],
+     "from_m": 0,
+     "to_m": 0.35714285714285715,
+     "color": "#845044",
+     "top": "#a26556",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.98,
+       2.95
+      ],
+      [
+       11.98,
+       2.09
+      ],
+      [
+       13.106,
+       1.37
+      ],
+      [
+       14.794,
+       1.1
+      ],
+      [
+       17.206,
+       1.1
+      ],
+      [
+       18.894,
+       1.37
+      ],
+      [
+       20.02,
+       2.09
+      ],
+      [
+       20.02,
+       2.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.26,
+      19.74,
+      1.4,
+      2.95
+     ],
+     "from_m": 0,
+     "to_m": 0.5357142857142857,
+     "color": "#845044",
+     "top": "#a26556",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.26,
+       2.95
+      ],
+      [
+       12.26,
+       2.225
+      ],
+      [
+       13.307,
+       1.625
+      ],
+      [
+       14.878,
+       1.4
+      ],
+      [
+       17.122,
+       1.4
+      ],
+      [
+       18.693,
+       1.625
+      ],
+      [
+       19.74,
+       2.225
+      ],
+      [
+       19.74,
+       2.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.54,
+      19.46,
+      1.6999999999999997,
+      2.95
+     ],
+     "from_m": 0,
+     "to_m": 0.7142857142857143,
+     "color": "#845044",
+     "top": "#a26556",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.54,
+       2.95
+      ],
+      [
+       12.54,
+       2.36
+      ],
+      [
+       13.509,
+       1.88
+      ],
+      [
+       14.962,
+       1.7
+      ],
+      [
+       17.038,
+       1.7
+      ],
+      [
+       18.491,
+       1.88
+      ],
+      [
+       19.46,
+       2.36
+      ],
+      [
+       19.46,
+       2.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.82,
+      19.18,
+      1.9999999999999998,
+      2.95
+     ],
+     "from_m": 0,
+     "to_m": 0.8928571428571429,
+     "color": "#845044",
+     "top": "#a26556",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.82,
+       2.95
+      ],
+      [
+       12.82,
+       2.495
+      ],
+      [
+       13.71,
+       2.135
+      ],
+      [
+       15.046,
+       2.0
+      ],
+      [
+       16.954,
+       2.0
+      ],
+      [
+       18.29,
+       2.135
+      ],
+      [
+       19.18,
+       2.495
+      ],
+      [
+       19.18,
+       2.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.100000000000001,
+      18.9,
+      2.3,
+      2.95
+     ],
+     "from_m": 0,
+     "to_m": 1.0714285714285714,
+     "color": "#845044",
+     "top": "#a26556",
+     "shape": "prism",
+     "plan_m": [
+      [
+       13.1,
+       2.95
+      ],
+      [
+       13.1,
+       2.63
+      ],
+      [
+       13.912,
+       2.39
+      ],
+      [
+       15.13,
+       2.3
+      ],
+      [
+       16.87,
+       2.3
+      ],
+      [
+       18.088,
+       2.39
+      ],
+      [
+       18.9,
+       2.63
+      ],
+      [
+       18.9,
+       2.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.38,
+      18.62,
+      2.5999999999999996,
+      2.95
+     ],
+     "from_m": 0,
+     "to_m": 1.25,
+     "color": "#845044",
+     "top": "#a26556",
+     "shape": "prism",
+     "plan_m": [
+      [
+       13.38,
+       2.95
+      ],
+      [
+       13.38,
+       2.765
+      ],
+      [
+       14.114,
+       2.645
+      ],
+      [
+       15.214,
+       2.6
+      ],
+      [
+       16.786,
+       2.6
+      ],
+      [
+       17.886,
+       2.645
+      ],
+      [
+       18.62,
+       2.765
+      ],
+      [
+       18.62,
+       2.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      11.26,
+      11.94,
+      3.1,
+      3.78
+     ],
+     "from_m": 1.25,
+     "to_m": 1.5,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      11.35,
+      11.85,
+      3.19,
+      3.69
+     ],
+     "from_m": 1.5,
+     "to_m": 5.35,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      11.24,
+      11.959999999999999,
+      3.08,
+      3.8
+     ],
+     "from_m": 5.35,
+     "to_m": 5.6,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      13.56,
+      14.24,
+      3.1,
+      3.78
+     ],
+     "from_m": 1.25,
+     "to_m": 1.5,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      13.65,
+      14.15,
+      3.19,
+      3.69
+     ],
+     "from_m": 1.5,
+     "to_m": 5.35,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      13.540000000000001,
+      14.26,
+      3.08,
+      3.8
+     ],
+     "from_m": 5.35,
+     "to_m": 5.6,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      17.76,
+      18.44,
+      3.1,
+      3.78
+     ],
+     "from_m": 1.25,
+     "to_m": 1.5,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      17.85,
+      18.35,
+      3.19,
+      3.69
+     ],
+     "from_m": 1.5,
+     "to_m": 5.35,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      17.740000000000002,
+      18.46,
+      3.08,
+      3.8
+     ],
+     "from_m": 5.35,
+     "to_m": 5.6,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      20.06,
+      20.74,
+      3.1,
+      3.78
+     ],
+     "from_m": 1.25,
+     "to_m": 1.5,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      20.15,
+      20.65,
+      3.19,
+      3.69
+     ],
+     "from_m": 1.5,
+     "to_m": 5.35,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      20.04,
+      20.759999999999998,
+      3.08,
+      3.8
+     ],
+     "from_m": 5.35,
+     "to_m": 5.6,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      10.9,
+      21.1,
+      2.95,
+      6.5
+     ],
+     "from_m": 5.6,
+     "to_m": 6.35,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      10.6,
+      21.4,
+      2.65,
+      6.5
+     ],
+     "from_m": 6.3,
+     "to_m": 6.52,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      10.95,
+      11.2,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      11.569999999999999,
+      11.819999999999999,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      12.19,
+      12.44,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      12.809999999999999,
+      13.059999999999999,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      13.43,
+      13.68,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      14.049999999999999,
+      14.299999999999999,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      14.669999999999998,
+      14.919999999999998,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      15.29,
+      15.54,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      15.91,
+      16.16,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      16.53,
+      16.78,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      17.15,
+      17.4,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      17.77,
+      18.02,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      18.39,
+      18.64,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      19.009999999999998,
+      19.259999999999998,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      19.63,
+      19.88,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      20.25,
+      20.5,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      20.869999999999997,
+      21.119999999999997,
+      2.72,
+      2.96
+     ],
+     "from_m": 6.14,
+     "to_m": 6.3,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      15.28,
+      15.3376,
+      2.9,
+      3.1
+     ],
+     "from_m": 7.1764,
+     "to_m": 7.7236,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.9,
+       3.1,
+       7.45,
+       7.45
+      ],
+      [
+       2.9,
+       3.1,
+       7.1764,
+       7.7236
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      15.3376,
+      15.496,
+      2.9,
+      3.1
+     ],
+     "from_m": 6.946,
+     "to_m": 7.954000000000001,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.9,
+       3.1,
+       7.1764,
+       7.7236
+      ],
+      [
+       2.9,
+       3.1,
+       6.946,
+       7.954000000000001
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      15.496,
+      15.7264,
+      2.9,
+      3.1
+     ],
+     "from_m": 6.787599999999999,
+     "to_m": 8.112400000000001,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.9,
+       3.1,
+       6.946,
+       7.954000000000001
+      ],
+      [
+       2.9,
+       3.1,
+       6.787599999999999,
+       8.112400000000001
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      15.7264,
+      16.0,
+      2.9,
+      3.1
+     ],
+     "from_m": 6.73,
+     "to_m": 8.17,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.9,
+       3.1,
+       6.787599999999999,
+       8.112400000000001
+      ],
+      [
+       2.9,
+       3.1,
+       6.73,
+       8.17
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      16.0,
+      16.2736,
+      2.9,
+      3.1
+     ],
+     "from_m": 6.73,
+     "to_m": 8.17,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.9,
+       3.1,
+       6.73,
+       8.17
+      ],
+      [
+       2.9,
+       3.1,
+       6.787599999999999,
+       8.112400000000001
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      16.2736,
+      16.504,
+      2.9,
+      3.1
+     ],
+     "from_m": 6.787599999999999,
+     "to_m": 8.112400000000001,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.9,
+       3.1,
+       6.787599999999999,
+       8.112400000000001
+      ],
+      [
+       2.9,
+       3.1,
+       6.946,
+       7.954000000000001
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      16.504,
+      16.6624,
+      2.9,
+      3.1
+     ],
+     "from_m": 6.946,
+     "to_m": 7.954000000000001,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.9,
+       3.1,
+       6.946,
+       7.954000000000001
+      ],
+      [
+       2.9,
+       3.1,
+       7.1764,
+       7.7236
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      16.6624,
+      16.72,
+      2.9,
+      3.1
+     ],
+     "from_m": 7.1764,
+     "to_m": 7.7236,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.9,
+       3.1,
+       7.1764,
+       7.7236
+      ],
+      [
+       2.9,
+       3.1,
+       7.45,
+       7.45
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      15.44,
+      15.4848,
+      2.85,
+      3.1
+     ],
+     "from_m": 7.2372000000000005,
+     "to_m": 7.6628,
+     "color": "#3f4850",
+     "top": "#3f4850",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.85,
+       3.1,
+       7.45,
+       7.45
+      ],
+      [
+       2.85,
+       3.1,
+       7.2372000000000005,
+       7.6628
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      15.4848,
+      15.608,
+      2.85,
+      3.1
+     ],
+     "from_m": 7.058,
+     "to_m": 7.8420000000000005,
+     "color": "#3f4850",
+     "top": "#3f4850",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.85,
+       3.1,
+       7.2372000000000005,
+       7.6628
+      ],
+      [
+       2.85,
+       3.1,
+       7.058,
+       7.8420000000000005
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      15.608,
+      15.7872,
+      2.85,
+      3.1
+     ],
+     "from_m": 6.9348,
+     "to_m": 7.9652,
+     "color": "#3f4850",
+     "top": "#3f4850",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.85,
+       3.1,
+       7.058,
+       7.8420000000000005
+      ],
+      [
+       2.85,
+       3.1,
+       6.9348,
+       7.9652
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      15.7872,
+      16.0,
+      2.85,
+      3.1
+     ],
+     "from_m": 6.890000000000001,
+     "to_m": 8.01,
+     "color": "#3f4850",
+     "top": "#3f4850",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.85,
+       3.1,
+       6.9348,
+       7.9652
+      ],
+      [
+       2.85,
+       3.1,
+       6.890000000000001,
+       8.01
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      16.0,
+      16.2128,
+      2.85,
+      3.1
+     ],
+     "from_m": 6.890000000000001,
+     "to_m": 8.01,
+     "color": "#3f4850",
+     "top": "#3f4850",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.85,
+       3.1,
+       6.890000000000001,
+       8.01
+      ],
+      [
+       2.85,
+       3.1,
+       6.9348,
+       7.9652
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      16.2128,
+      16.392,
+      2.85,
+      3.1
+     ],
+     "from_m": 6.9348,
+     "to_m": 7.9652,
+     "color": "#3f4850",
+     "top": "#3f4850",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.85,
+       3.1,
+       6.9348,
+       7.9652
+      ],
+      [
+       2.85,
+       3.1,
+       7.058,
+       7.8420000000000005
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      16.392,
+      16.5152,
+      2.85,
+      3.1
+     ],
+     "from_m": 7.058,
+     "to_m": 7.8420000000000005,
+     "color": "#3f4850",
+     "top": "#3f4850",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.85,
+       3.1,
+       7.058,
+       7.8420000000000005
+      ],
+      [
+       2.85,
+       3.1,
+       7.2372000000000005,
+       7.6628
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      16.5152,
+      16.56,
+      2.85,
+      3.1
+     ],
+     "from_m": 7.2372000000000005,
+     "to_m": 7.6628,
+     "color": "#3f4850",
+     "top": "#3f4850",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       2.85,
+       3.1,
+       7.2372000000000005,
+       7.6628
+      ],
+      [
+       2.85,
+       3.1,
+       7.45,
+       7.45
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      15.0,
+      17.0,
+      6.24,
+      6.3
+     ],
+     "from_m": 1.25,
+     "to_m": 4.5,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.0,
+       6.3
+      ],
+      [
+       17.0,
+       6.3
+      ],
+      [
+       17.0,
+       6.24
+      ],
+      [
+       15.0,
+       6.24
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.4,
+      16.6,
+      6.2,
+      6.3
+     ],
+     "from_m": 1.25,
+     "to_m": 3.55,
+     "color": "#654033",
+     "top": "#654033",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.4,
+       6.3
+      ],
+      [
+       16.6,
+       6.3
+      ],
+      [
+       16.6,
+       6.2
+      ],
+      [
+       15.4,
+       6.2
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.2,
+      16.8,
+      6.2,
+      6.3
+     ],
+     "from_m": 3.65,
+     "to_m": 4.35,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.2,
+       6.3
+      ],
+      [
+       16.8,
+       6.3
+      ],
+      [
+       16.8,
+       6.2
+      ],
+      [
+       15.2,
+       6.2
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      11.71,
+      13.49,
+      6.25,
+      6.3
+     ],
+     "from_m": 1.96,
+     "to_m": 4.34,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.71,
+       6.3
+      ],
+      [
+       13.49,
+       6.3
+      ],
+      [
+       13.49,
+       6.25
+      ],
+      [
+       11.71,
+       6.25
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      11.85,
+      13.350000000000001,
+      6.2299999999999995,
+      6.3
+     ],
+     "from_m": 2.1,
+     "to_m": 4.2,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.85,
+       6.3
+      ],
+      [
+       13.35,
+       6.3
+      ],
+      [
+       13.35,
+       6.23
+      ],
+      [
+       11.85,
+       6.23
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      11.9,
+      12.55,
+      6.21,
+      6.3
+     ],
+     "from_m": 2.15,
+     "to_m": 3.1100000000000003,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.9,
+       6.3
+      ],
+      [
+       12.55,
+       6.3
+      ],
+      [
+       12.55,
+       6.21
+      ],
+      [
+       11.9,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      11.9,
+      12.55,
+      6.21,
+      6.3
+     ],
+     "from_m": 3.2,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.9,
+       6.3
+      ],
+      [
+       12.55,
+       6.3
+      ],
+      [
+       12.55,
+       6.21
+      ],
+      [
+       11.9,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.65,
+      13.3,
+      6.21,
+      6.3
+     ],
+     "from_m": 2.15,
+     "to_m": 3.1100000000000003,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.65,
+       6.3
+      ],
+      [
+       13.3,
+       6.3
+      ],
+      [
+       13.3,
+       6.21
+      ],
+      [
+       12.65,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.65,
+      13.3,
+      6.21,
+      6.3
+     ],
+     "from_m": 3.2,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.65,
+       6.3
+      ],
+      [
+       13.3,
+       6.3
+      ],
+      [
+       13.3,
+       6.21
+      ],
+      [
+       12.65,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.51,
+      20.29,
+      6.25,
+      6.3
+     ],
+     "from_m": 1.96,
+     "to_m": 4.34,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.51,
+       6.3
+      ],
+      [
+       20.29,
+       6.3
+      ],
+      [
+       20.29,
+       6.25
+      ],
+      [
+       18.51,
+       6.25
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.65,
+      20.15,
+      6.2299999999999995,
+      6.3
+     ],
+     "from_m": 2.1,
+     "to_m": 4.2,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.65,
+       6.3
+      ],
+      [
+       20.15,
+       6.3
+      ],
+      [
+       20.15,
+       6.23
+      ],
+      [
+       18.65,
+       6.23
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.7,
+      19.35,
+      6.21,
+      6.3
+     ],
+     "from_m": 2.15,
+     "to_m": 3.1100000000000003,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.7,
+       6.3
+      ],
+      [
+       19.35,
+       6.3
+      ],
+      [
+       19.35,
+       6.21
+      ],
+      [
+       18.7,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.7,
+      19.35,
+      6.21,
+      6.3
+     ],
+     "from_m": 3.2,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.7,
+       6.3
+      ],
+      [
+       19.35,
+       6.3
+      ],
+      [
+       19.35,
+       6.21
+      ],
+      [
+       18.7,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.450000000000003,
+      20.1,
+      6.21,
+      6.3
+     ],
+     "from_m": 2.15,
+     "to_m": 3.1100000000000003,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.45,
+       6.3
+      ],
+      [
+       20.1,
+       6.3
+      ],
+      [
+       20.1,
+       6.21
+      ],
+      [
+       19.45,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.450000000000003,
+      20.1,
+      6.21,
+      6.3
+     ],
+     "from_m": 3.2,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.45,
+       6.3
+      ],
+      [
+       20.1,
+       6.3
+      ],
+      [
+       20.1,
+       6.21
+      ],
+      [
+       19.45,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      6.81,
+      8.69,
+      6.25,
+      6.3
+     ],
+     "from_m": 1.96,
+     "to_m": 4.239999999999999,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       6.81,
+       6.3
+      ],
+      [
+       8.69,
+       6.3
+      ],
+      [
+       8.69,
+       6.25
+      ],
+      [
+       6.81,
+       6.25
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      6.95,
+      8.55,
+      6.2299999999999995,
+      6.3
+     ],
+     "from_m": 2.1,
+     "to_m": 4.1,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       6.95,
+       6.3
+      ],
+      [
+       8.55,
+       6.3
+      ],
+      [
+       8.55,
+       6.23
+      ],
+      [
+       6.95,
+       6.23
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.0,
+      7.7,
+      6.21,
+      6.3
+     ],
+     "from_m": 2.15,
+     "to_m": 3.0599999999999996,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.0,
+       6.3
+      ],
+      [
+       7.7,
+       6.3
+      ],
+      [
+       7.7,
+       6.21
+      ],
+      [
+       7.0,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.0,
+      7.7,
+      6.21,
+      6.3
+     ],
+     "from_m": 3.1499999999999995,
+     "to_m": 4.06,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.0,
+       6.3
+      ],
+      [
+       7.7,
+       6.3
+      ],
+      [
+       7.7,
+       6.21
+      ],
+      [
+       7.0,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.8,
+      8.5,
+      6.21,
+      6.3
+     ],
+     "from_m": 2.15,
+     "to_m": 3.0599999999999996,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.8,
+       6.3
+      ],
+      [
+       8.5,
+       6.3
+      ],
+      [
+       8.5,
+       6.21
+      ],
+      [
+       7.8,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.8,
+      8.5,
+      6.21,
+      6.3
+     ],
+     "from_m": 3.1499999999999995,
+     "to_m": 4.06,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.8,
+       6.3
+      ],
+      [
+       8.5,
+       6.3
+      ],
+      [
+       8.5,
+       6.21
+      ],
+      [
+       7.8,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      23.36,
+      25.240000000000002,
+      6.25,
+      6.3
+     ],
+     "from_m": 1.96,
+     "to_m": 4.239999999999999,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       23.36,
+       6.3
+      ],
+      [
+       25.24,
+       6.3
+      ],
+      [
+       25.24,
+       6.25
+      ],
+      [
+       23.36,
+       6.25
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      23.5,
+      25.1,
+      6.2299999999999995,
+      6.3
+     ],
+     "from_m": 2.1,
+     "to_m": 4.1,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       23.5,
+       6.3
+      ],
+      [
+       25.1,
+       6.3
+      ],
+      [
+       25.1,
+       6.23
+      ],
+      [
+       23.5,
+       6.23
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      23.55,
+      24.25,
+      6.21,
+      6.3
+     ],
+     "from_m": 2.15,
+     "to_m": 3.0599999999999996,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       23.55,
+       6.3
+      ],
+      [
+       24.25,
+       6.3
+      ],
+      [
+       24.25,
+       6.21
+      ],
+      [
+       23.55,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      23.55,
+      24.25,
+      6.21,
+      6.3
+     ],
+     "from_m": 3.1499999999999995,
+     "to_m": 4.06,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       23.55,
+       6.3
+      ],
+      [
+       24.25,
+       6.3
+      ],
+      [
+       24.25,
+       6.21
+      ],
+      [
+       23.55,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      24.35,
+      25.05,
+      6.21,
+      6.3
+     ],
+     "from_m": 2.15,
+     "to_m": 3.0599999999999996,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       24.35,
+       6.3
+      ],
+      [
+       25.05,
+       6.3
+      ],
+      [
+       25.05,
+       6.21
+      ],
+      [
+       24.35,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      24.35,
+      25.05,
+      6.21,
+      6.3
+     ],
+     "from_m": 3.1499999999999995,
+     "to_m": 4.06,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       24.35,
+       6.3
+      ],
+      [
+       25.05,
+       6.3
+      ],
+      [
+       25.05,
+       6.21
+      ],
+      [
+       24.35,
+       6.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.409999999999997,
+      9.39,
+      16.5,
+      16.55
+     ],
+     "from_m": 1.31,
+     "to_m": 4.34,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       9.39,
+       16.5
+      ],
+      [
+       7.41,
+       16.5
+      ],
+      [
+       7.41,
+       16.55
+      ],
+      [
+       9.39,
+       16.55
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.549999999999997,
+      9.25,
+      16.5,
+      16.57
+     ],
+     "from_m": 1.45,
+     "to_m": 4.2,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       9.25,
+       16.5
+      ],
+      [
+       7.55,
+       16.5
+      ],
+      [
+       7.55,
+       16.57
+      ],
+      [
+       9.25,
+       16.57
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      8.45,
+      9.2,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.3266666666666667,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       9.2,
+       16.5
+      ],
+      [
+       8.45,
+       16.5
+      ],
+      [
+       8.45,
+       16.59
+      ],
+      [
+       9.2,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      8.45,
+      9.2,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4166666666666665,
+     "to_m": 3.243333333333333,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       9.2,
+       16.5
+      ],
+      [
+       8.45,
+       16.5
+      ],
+      [
+       8.45,
+       16.59
+      ],
+      [
+       9.2,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      8.45,
+      9.2,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.333333333333333,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       9.2,
+       16.5
+      ],
+      [
+       8.45,
+       16.5
+      ],
+      [
+       8.45,
+       16.59
+      ],
+      [
+       9.2,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.599999999999998,
+      8.349999999999998,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.3266666666666667,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       8.35,
+       16.5
+      ],
+      [
+       7.6,
+       16.5
+      ],
+      [
+       7.6,
+       16.59
+      ],
+      [
+       8.35,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.599999999999998,
+      8.349999999999998,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4166666666666665,
+     "to_m": 3.243333333333333,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       8.35,
+       16.5
+      ],
+      [
+       7.6,
+       16.5
+      ],
+      [
+       7.6,
+       16.59
+      ],
+      [
+       8.35,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.599999999999998,
+      8.349999999999998,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.333333333333333,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       8.35,
+       16.5
+      ],
+      [
+       7.6,
+       16.5
+      ],
+      [
+       7.6,
+       16.59
+      ],
+      [
+       8.35,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.209999999999997,
+      12.19,
+      16.5,
+      16.55
+     ],
+     "from_m": 1.31,
+     "to_m": 4.34,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.19,
+       16.5
+      ],
+      [
+       10.21,
+       16.5
+      ],
+      [
+       10.21,
+       16.55
+      ],
+      [
+       12.19,
+       16.55
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.349999999999998,
+      12.049999999999999,
+      16.5,
+      16.57
+     ],
+     "from_m": 1.45,
+     "to_m": 4.2,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.05,
+       16.5
+      ],
+      [
+       10.35,
+       16.5
+      ],
+      [
+       10.35,
+       16.57
+      ],
+      [
+       12.05,
+       16.57
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      11.25,
+      11.999999999999998,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.3266666666666667,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.0,
+       16.5
+      ],
+      [
+       11.25,
+       16.5
+      ],
+      [
+       11.25,
+       16.59
+      ],
+      [
+       12.0,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      11.25,
+      11.999999999999998,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4166666666666665,
+     "to_m": 3.243333333333333,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.0,
+       16.5
+      ],
+      [
+       11.25,
+       16.5
+      ],
+      [
+       11.25,
+       16.59
+      ],
+      [
+       12.0,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      11.25,
+      11.999999999999998,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.333333333333333,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.0,
+       16.5
+      ],
+      [
+       11.25,
+       16.5
+      ],
+      [
+       11.25,
+       16.59
+      ],
+      [
+       12.0,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.399999999999999,
+      11.149999999999999,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.3266666666666667,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.15,
+       16.5
+      ],
+      [
+       10.4,
+       16.5
+      ],
+      [
+       10.4,
+       16.59
+      ],
+      [
+       11.15,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.399999999999999,
+      11.149999999999999,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4166666666666665,
+     "to_m": 3.243333333333333,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.15,
+       16.5
+      ],
+      [
+       10.4,
+       16.5
+      ],
+      [
+       10.4,
+       16.59
+      ],
+      [
+       11.15,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.399999999999999,
+      11.149999999999999,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.333333333333333,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.15,
+       16.5
+      ],
+      [
+       10.4,
+       16.5
+      ],
+      [
+       10.4,
+       16.59
+      ],
+      [
+       11.15,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.810000000000002,
+      21.79,
+      16.5,
+      16.55
+     ],
+     "from_m": 1.31,
+     "to_m": 4.34,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       21.79,
+       16.5
+      ],
+      [
+       19.81,
+       16.5
+      ],
+      [
+       19.81,
+       16.55
+      ],
+      [
+       21.79,
+       16.55
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.950000000000003,
+      21.65,
+      16.5,
+      16.57
+     ],
+     "from_m": 1.45,
+     "to_m": 4.2,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       21.65,
+       16.5
+      ],
+      [
+       19.95,
+       16.5
+      ],
+      [
+       19.95,
+       16.57
+      ],
+      [
+       21.65,
+       16.57
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      20.85,
+      21.6,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.3266666666666667,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       21.6,
+       16.5
+      ],
+      [
+       20.85,
+       16.5
+      ],
+      [
+       20.85,
+       16.59
+      ],
+      [
+       21.6,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      20.85,
+      21.6,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4166666666666665,
+     "to_m": 3.243333333333333,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       21.6,
+       16.5
+      ],
+      [
+       20.85,
+       16.5
+      ],
+      [
+       20.85,
+       16.59
+      ],
+      [
+       21.6,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      20.85,
+      21.6,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.333333333333333,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       21.6,
+       16.5
+      ],
+      [
+       20.85,
+       16.5
+      ],
+      [
+       20.85,
+       16.59
+      ],
+      [
+       21.6,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      20.0,
+      20.75,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.3266666666666667,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       20.75,
+       16.5
+      ],
+      [
+       20.0,
+       16.5
+      ],
+      [
+       20.0,
+       16.59
+      ],
+      [
+       20.75,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      20.0,
+      20.75,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4166666666666665,
+     "to_m": 3.243333333333333,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       20.75,
+       16.5
+      ],
+      [
+       20.0,
+       16.5
+      ],
+      [
+       20.0,
+       16.59
+      ],
+      [
+       20.75,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      20.0,
+      20.75,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.333333333333333,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       20.75,
+       16.5
+      ],
+      [
+       20.0,
+       16.5
+      ],
+      [
+       20.0,
+       16.59
+      ],
+      [
+       20.75,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      22.610000000000003,
+      24.590000000000003,
+      16.5,
+      16.55
+     ],
+     "from_m": 1.31,
+     "to_m": 4.34,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       24.59,
+       16.5
+      ],
+      [
+       22.61,
+       16.5
+      ],
+      [
+       22.61,
+       16.55
+      ],
+      [
+       24.59,
+       16.55
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      22.75,
+      24.450000000000003,
+      16.5,
+      16.57
+     ],
+     "from_m": 1.45,
+     "to_m": 4.2,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       24.45,
+       16.5
+      ],
+      [
+       22.75,
+       16.5
+      ],
+      [
+       22.75,
+       16.57
+      ],
+      [
+       24.45,
+       16.57
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      23.650000000000002,
+      24.400000000000002,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.3266666666666667,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       24.4,
+       16.5
+      ],
+      [
+       23.65,
+       16.5
+      ],
+      [
+       23.65,
+       16.59
+      ],
+      [
+       24.4,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      23.650000000000002,
+      24.400000000000002,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4166666666666665,
+     "to_m": 3.243333333333333,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       24.4,
+       16.5
+      ],
+      [
+       23.65,
+       16.5
+      ],
+      [
+       23.65,
+       16.59
+      ],
+      [
+       24.4,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      23.650000000000002,
+      24.400000000000002,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.333333333333333,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       24.4,
+       16.5
+      ],
+      [
+       23.65,
+       16.5
+      ],
+      [
+       23.65,
+       16.59
+      ],
+      [
+       24.4,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      22.8,
+      23.55,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.3266666666666667,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       23.55,
+       16.5
+      ],
+      [
+       22.8,
+       16.5
+      ],
+      [
+       22.8,
+       16.59
+      ],
+      [
+       23.55,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      22.8,
+      23.55,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4166666666666665,
+     "to_m": 3.243333333333333,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       23.55,
+       16.5
+      ],
+      [
+       22.8,
+       16.5
+      ],
+      [
+       22.8,
+       16.59
+      ],
+      [
+       23.55,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      22.8,
+      23.55,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.333333333333333,
+     "to_m": 4.16,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       23.55,
+       16.5
+      ],
+      [
+       22.8,
+       16.5
+      ],
+      [
+       22.8,
+       16.59
+      ],
+      [
+       23.55,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.760000000000002,
+      18.240000000000002,
+      16.5,
+      16.55
+     ],
+     "from_m": 1.31,
+     "to_m": 4.4399999999999995,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.24,
+       16.5
+      ],
+      [
+       13.76,
+       16.5
+      ],
+      [
+       13.76,
+       16.55
+      ],
+      [
+       18.24,
+       16.55
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.900000000000002,
+      18.1,
+      16.5,
+      16.57
+     ],
+     "from_m": 1.45,
+     "to_m": 4.3,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.1,
+       16.5
+      ],
+      [
+       13.9,
+       16.5
+      ],
+      [
+       13.9,
+       16.57
+      ],
+      [
+       18.1,
+       16.57
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      17.1,
+      18.05,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.36,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.05,
+       16.5
+      ],
+      [
+       17.1,
+       16.5
+      ],
+      [
+       17.1,
+       16.59
+      ],
+      [
+       18.05,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      17.1,
+      18.05,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4499999999999997,
+     "to_m": 3.3099999999999996,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.05,
+       16.5
+      ],
+      [
+       17.1,
+       16.5
+      ],
+      [
+       17.1,
+       16.59
+      ],
+      [
+       18.05,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      17.1,
+      18.05,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.3999999999999995,
+     "to_m": 4.26,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.05,
+       16.5
+      ],
+      [
+       17.1,
+       16.5
+      ],
+      [
+       17.1,
+       16.59
+      ],
+      [
+       18.05,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.05,
+      17.0,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.36,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.0,
+       16.5
+      ],
+      [
+       16.05,
+       16.5
+      ],
+      [
+       16.05,
+       16.59
+      ],
+      [
+       17.0,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.05,
+      17.0,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4499999999999997,
+     "to_m": 3.3099999999999996,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.0,
+       16.5
+      ],
+      [
+       16.05,
+       16.5
+      ],
+      [
+       16.05,
+       16.59
+      ],
+      [
+       17.0,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.05,
+      17.0,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.3999999999999995,
+     "to_m": 4.26,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.0,
+       16.5
+      ],
+      [
+       16.05,
+       16.5
+      ],
+      [
+       16.05,
+       16.59
+      ],
+      [
+       17.0,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.0,
+      15.950000000000001,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.36,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.95,
+       16.5
+      ],
+      [
+       15.0,
+       16.5
+      ],
+      [
+       15.0,
+       16.59
+      ],
+      [
+       15.95,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.0,
+      15.950000000000001,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4499999999999997,
+     "to_m": 3.3099999999999996,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.95,
+       16.5
+      ],
+      [
+       15.0,
+       16.5
+      ],
+      [
+       15.0,
+       16.59
+      ],
+      [
+       15.95,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.0,
+      15.950000000000001,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.3999999999999995,
+     "to_m": 4.26,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.95,
+       16.5
+      ],
+      [
+       15.0,
+       16.5
+      ],
+      [
+       15.0,
+       16.59
+      ],
+      [
+       15.95,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.950000000000001,
+      14.900000000000002,
+      16.5,
+      16.59
+     ],
+     "from_m": 1.5,
+     "to_m": 2.36,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       14.9,
+       16.5
+      ],
+      [
+       13.95,
+       16.5
+      ],
+      [
+       13.95,
+       16.59
+      ],
+      [
+       14.9,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.950000000000001,
+      14.900000000000002,
+      16.5,
+      16.59
+     ],
+     "from_m": 2.4499999999999997,
+     "to_m": 3.3099999999999996,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       14.9,
+       16.5
+      ],
+      [
+       13.95,
+       16.5
+      ],
+      [
+       13.95,
+       16.59
+      ],
+      [
+       14.9,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.950000000000001,
+      14.900000000000002,
+      16.5,
+      16.59
+     ],
+     "from_m": 3.3999999999999995,
+     "to_m": 4.26,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       14.9,
+       16.5
+      ],
+      [
+       13.95,
+       16.5
+      ],
+      [
+       13.95,
+       16.59
+      ],
+      [
+       14.9,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      6.0,
+      26.6,
+      16.5,
+      19.2
+     ],
+     "from_m": 0,
+     "to_m": 1.2,
+     "color": "#845044",
+     "top": "#c9b8a6"
+    },
+    {
+     "rect_m": [
+      12.6,
+      19.4,
+      16.4,
+      21.3
+     ],
+     "from_m": 0,
+     "to_m": 1.2,
+     "color": "#845044",
+     "top": "#c9b8a6",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.6,
+       16.4
+      ],
+      [
+       12.9,
+       19.6
+      ],
+      [
+       14.2,
+       20.9
+      ],
+      [
+       16,
+       21.3
+      ],
+      [
+       17.8,
+       20.9
+      ],
+      [
+       19.1,
+       19.6
+      ],
+      [
+       19.4,
+       16.4
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.6,
+      19.4,
+      16.4,
+      21.3
+     ],
+     "from_m": 4.35,
+     "to_m": 4.7,
+     "color": "#f4f2ec",
+     "top": "#c9c4ba",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.6,
+       16.4
+      ],
+      [
+       12.9,
+       19.6
+      ],
+      [
+       14.2,
+       20.9
+      ],
+      [
+       16,
+       21.3
+      ],
+      [
+       17.8,
+       20.9
+      ],
+      [
+       19.1,
+       19.6
+      ],
+      [
+       19.4,
+       16.4
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.0,
+      13.399999999999999,
+      19.2,
+      19.599999999999998
+     ],
+     "from_m": 1.2,
+     "to_m": 4.35,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      14.3,
+      14.7,
+      20.3,
+      20.7
+     ],
+     "from_m": 1.2,
+     "to_m": 4.35,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      17.3,
+      17.7,
+      20.3,
+      20.7
+     ],
+     "from_m": 1.2,
+     "to_m": 4.35,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      18.6,
+      19.0,
+      19.2,
+      19.599999999999998
+     ],
+     "from_m": 1.2,
+     "to_m": 4.35,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      12.649781711302964,
+      13.099126845211858,
+      16.381331858261387,
+      19.595332964565348
+     ],
+     "from_m": 5.4,
+     "to_m": 5.5,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       13.099,
+       19.581
+      ],
+      [
+       12.799,
+       16.381
+      ],
+      [
+       12.65,
+       16.395
+      ],
+      [
+       12.95,
+       19.595
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.949159439911679,
+      13.069880089821366,
+      19.36415914270221,
+      19.49390272778556
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       13.07,
+       19.484
+      ],
+      [
+       13.059,
+       19.364
+      ],
+      [
+       12.949,
+       19.374
+      ],
+      [
+       12.96,
+       19.494
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.92115722730376,
+      13.041877877213448,
+      19.065468874884424,
+      19.195212459967774
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       13.042,
+       19.185
+      ],
+      [
+       13.031,
+       19.065
+      ],
+      [
+       12.921,
+       19.076
+      ],
+      [
+       12.932,
+       19.195
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.893155014695843,
+      13.01387566460553,
+      18.766778607066634,
+      18.896522192149988
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       13.014,
+       18.886
+      ],
+      [
+       13.003,
+       18.767
+      ],
+      [
+       12.893,
+       18.777
+      ],
+      [
+       12.904,
+       18.897
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.865152802087925,
+      12.985873451997614,
+      18.46808833924885,
+      18.5978319243322
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.986,
+       18.588
+      ],
+      [
+       12.975,
+       18.468
+      ],
+      [
+       12.865,
+       18.478
+      ],
+      [
+       12.876,
+       18.598
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.837150589480007,
+      12.957871239389696,
+      18.16939807143106,
+      18.299141656514415
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.958,
+       18.289
+      ],
+      [
+       12.947,
+       18.169
+      ],
+      [
+       12.837,
+       18.18
+      ],
+      [
+       12.848,
+       18.299
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.809148376872091,
+      12.929869026781779,
+      17.870707803613275,
+      18.00045138869663
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.93,
+       17.99
+      ],
+      [
+       12.919,
+       17.871
+      ],
+      [
+       12.809,
+       17.881
+      ],
+      [
+       12.82,
+       18.0
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.781146164264173,
+      12.90186681417386,
+      17.57201753579549,
+      17.701761120878842
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.902,
+       17.691
+      ],
+      [
+       12.891,
+       17.572
+      ],
+      [
+       12.781,
+       17.582
+      ],
+      [
+       12.792,
+       17.702
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.753143951656256,
+      12.873864601565943,
+      17.273327267977702,
+      17.403070853061056
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.874,
+       17.393
+      ],
+      [
+       12.863,
+       17.273
+      ],
+      [
+       12.753,
+       17.284
+      ],
+      [
+       12.764,
+       17.403
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.725141739048338,
+      12.845862388958025,
+      16.974637000159916,
+      17.10438058524327
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.846,
+       17.094
+      ],
+      [
+       12.835,
+       16.975
+      ],
+      [
+       12.725,
+       16.985
+      ],
+      [
+       12.736,
+       17.104
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.69713952644042,
+      12.817860176350107,
+      16.67594673234213,
+      16.805690317425483
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.818,
+       16.795
+      ],
+      [
+       12.807,
+       16.676
+      ],
+      [
+       12.697,
+       16.686
+      ],
+      [
+       12.708,
+       16.806
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.935355339059328,
+      14.341421356237309,
+      19.458578643762692,
+      20.86464466094067
+     ],
+     "from_m": 5.4,
+     "to_m": 5.5,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       14.341,
+       20.759
+      ],
+      [
+       13.041,
+       19.459
+      ],
+      [
+       12.935,
+       19.565
+      ],
+      [
+       14.235,
+       20.865
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.093933982822017,
+      14.256568542494923,
+      20.61715728752538,
+      20.779791847198286
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       14.257,
+       20.702
+      ],
+      [
+       14.172,
+       20.617
+      ],
+      [
+       14.094,
+       20.695
+      ],
+      [
+       14.179,
+       20.78
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.881801948466052,
+      14.04443650813896,
+      20.405025253169416,
+      20.567659812842322
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       14.044,
+       20.49
+      ],
+      [
+       13.96,
+       20.405
+      ],
+      [
+       13.882,
+       20.483
+      ],
+      [
+       13.967,
+       20.568
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.669669914110088,
+      13.832304473782994,
+      20.192893218813452,
+      20.35552777848636
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       13.832,
+       20.278
+      ],
+      [
+       13.747,
+       20.193
+      ],
+      [
+       13.67,
+       20.271
+      ],
+      [
+       13.755,
+       20.356
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.457537879754124,
+      13.62017243942703,
+      19.98076118445749,
+      20.143395744130395
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       13.62,
+       20.066
+      ],
+      [
+       13.535,
+       19.981
+      ],
+      [
+       13.458,
+       20.059
+      ],
+      [
+       13.542,
+       20.143
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.245405845398158,
+      13.408040405071066,
+      19.768629150101525,
+      19.93126370977443
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       13.408,
+       19.853
+      ],
+      [
+       13.323,
+       19.769
+      ],
+      [
+       13.245,
+       19.846
+      ],
+      [
+       13.33,
+       19.931
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      13.033273811042195,
+      13.1959083707151,
+      19.55649711574556,
+      19.719131675418467
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       13.196,
+       19.641
+      ],
+      [
+       13.111,
+       19.556
+      ],
+      [
+       13.033,
+       19.634
+      ],
+      [
+       13.118,
+       19.719
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.210846522890932,
+      16.043386091563733,
+      20.70476258796321,
+      21.251190646990803
+     ],
+     "from_m": 5.4,
+     "to_m": 5.5,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       16.043,
+       21.105
+      ],
+      [
+       14.243,
+       20.705
+      ],
+      [
+       14.211,
+       20.851
+      ],
+      [
+       16.011,
+       21.251
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.800423978806835,
+      15.941428776388964,
+      21.076561628446786,
+      21.209973860005256
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.941,
+       21.103
+      ],
+      [
+       15.824,
+       21.077
+      ],
+      [
+       15.8,
+       21.184
+      ],
+      [
+       15.918,
+       21.21
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.50756786075165,
+      15.648572658333778,
+      21.011482491101187,
+      21.14489472265966
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.649,
+       21.038
+      ],
+      [
+       15.531,
+       21.011
+      ],
+      [
+       15.508,
+       21.119
+      ],
+      [
+       15.625,
+       21.145
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.214711742696464,
+      15.355716540278593,
+      20.94640335375559,
+      21.079815585314062
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.356,
+       20.972
+      ],
+      [
+       15.239,
+       20.946
+      ],
+      [
+       15.215,
+       21.054
+      ],
+      [
+       15.332,
+       21.08
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.921855624641278,
+      15.062860422223405,
+      20.881324216409993,
+      21.014736447968467
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.063,
+       20.907
+      ],
+      [
+       14.946,
+       20.881
+      ],
+      [
+       14.922,
+       20.989
+      ],
+      [
+       15.039,
+       21.015
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.628999506586092,
+      14.77000430416822,
+      20.816245079064394,
+      20.949657310622868
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       14.77,
+       20.842
+      ],
+      [
+       14.653,
+       20.816
+      ],
+      [
+       14.629,
+       20.924
+      ],
+      [
+       14.746,
+       20.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.336143388530907,
+      14.477148186113034,
+      20.7511659417188,
+      20.88457817327727
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       14.477,
+       20.777
+      ],
+      [
+       14.36,
+       20.751
+      ],
+      [
+       14.336,
+       20.859
+      ],
+      [
+       14.453,
+       20.885
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.95661390843627,
+      17.789153477109068,
+      20.70476258796321,
+      21.251190646990803
+     ],
+     "from_m": 5.4,
+     "to_m": 5.5,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.757,
+       20.705
+      ],
+      [
+       15.957,
+       21.105
+      ],
+      [
+       15.989,
+       21.251
+      ],
+      [
+       17.789,
+       20.851
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      17.546191364352172,
+      17.6871961619343,
+      20.745979374948753,
+      20.879391606507223
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.663,
+       20.746
+      ],
+      [
+       17.546,
+       20.772
+      ],
+      [
+       17.57,
+       20.879
+      ],
+      [
+       17.687,
+       20.853
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      17.253335246296988,
+      17.39434004387911,
+      20.81105851229435,
+      20.944470743852822
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.37,
+       20.811
+      ],
+      [
+       17.253,
+       20.837
+      ],
+      [
+       17.277,
+       20.944
+      ],
+      [
+       17.394,
+       20.918
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.9604791282418,
+      17.101483925823928,
+      20.876137649639947,
+      21.00954988119842
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.078,
+       20.876
+      ],
+      [
+       16.96,
+       20.902
+      ],
+      [
+       16.984,
+       21.01
+      ],
+      [
+       17.101,
+       20.984
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.667623010186617,
+      16.80862780776874,
+      20.941216786985542,
+      21.074629018544016
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       16.785,
+       20.941
+      ],
+      [
+       16.668,
+       20.967
+      ],
+      [
+       16.691,
+       21.075
+      ],
+      [
+       16.809,
+       21.049
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.37476689213143,
+      16.515771689713556,
+      21.00629592433114,
+      21.139708155889615
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       16.492,
+       21.006
+      ],
+      [
+       16.375,
+       21.032
+      ],
+      [
+       16.399,
+       21.14
+      ],
+      [
+       16.516,
+       21.114
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.081910774076245,
+      16.22291557165837,
+      21.07137506167674,
+      21.20478729323521
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       16.199,
+       21.071
+      ],
+      [
+       16.082,
+       21.097
+      ],
+      [
+       16.106,
+       21.205
+      ],
+      [
+       16.223,
+       21.179
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      17.65857864376269,
+      19.064644660940672,
+      19.458578643762692,
+      20.86464466094067
+     ],
+     "from_m": 5.4,
+     "to_m": 5.5,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.959,
+       19.459
+      ],
+      [
+       17.659,
+       20.759
+      ],
+      [
+       17.765,
+       20.865
+      ],
+      [
+       19.065,
+       19.565
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.817157287525383,
+      18.97979184719829,
+      19.543431457505076,
+      19.706066017177985
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.902,
+       19.543
+      ],
+      [
+       18.817,
+       19.628
+      ],
+      [
+       18.895,
+       19.706
+      ],
+      [
+       18.98,
+       19.621
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.60502525316942,
+      18.767659812842325,
+      19.75556349186104,
+      19.91819805153395
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.69,
+       19.756
+      ],
+      [
+       18.605,
+       19.84
+      ],
+      [
+       18.683,
+       19.918
+      ],
+      [
+       18.768,
+       19.833
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.392893218813455,
+      18.55552777848636,
+      19.967695526217003,
+      20.130330085889913
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.478,
+       19.968
+      ],
+      [
+       18.393,
+       20.053
+      ],
+      [
+       18.471,
+       20.13
+      ],
+      [
+       18.556,
+       20.045
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.18076118445749,
+      18.343395744130394,
+      20.179827560572967,
+      20.342462120245877
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.266,
+       20.18
+      ],
+      [
+       18.181,
+       20.265
+      ],
+      [
+       18.259,
+       20.342
+      ],
+      [
+       18.343,
+       20.258
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      17.968629150101524,
+      18.13126370977443,
+      20.39195959492893,
+      20.55459415460184
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.053,
+       20.392
+      ],
+      [
+       17.969,
+       20.477
+      ],
+      [
+       18.046,
+       20.555
+      ],
+      [
+       18.131,
+       20.47
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      17.75649711574556,
+      17.919131675418466,
+      20.604091629284895,
+      20.766726188957804
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.841,
+       20.604
+      ],
+      [
+       17.756,
+       20.689
+      ],
+      [
+       17.834,
+       20.767
+      ],
+      [
+       17.919,
+       20.682
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.900873154788144,
+      19.350218288697032,
+      16.381331858261387,
+      19.595332964565348
+     ],
+     "from_m": 5.4,
+     "to_m": 5.5,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.201,
+       16.381
+      ],
+      [
+       18.901,
+       19.581
+      ],
+      [
+       19.05,
+       19.595
+      ],
+      [
+       19.35,
+       16.395
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.20025088339685,
+      19.320971533306544,
+      16.482762095041178,
+      16.612505680124528
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.211,
+       16.483
+      ],
+      [
+       19.2,
+       16.602
+      ],
+      [
+       19.31,
+       16.613
+      ],
+      [
+       19.321,
+       16.493
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.172248670788935,
+      19.292969320698624,
+      16.781452362858964,
+      16.911195947942314
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.183,
+       16.781
+      ],
+      [
+       19.172,
+       16.901
+      ],
+      [
+       19.282,
+       16.911
+      ],
+      [
+       19.293,
+       16.792
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.14424645818102,
+      19.26496710809071,
+      17.08014263067675,
+      17.209886215760104
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.155,
+       17.08
+      ],
+      [
+       19.144,
+       17.2
+      ],
+      [
+       19.254,
+       17.21
+      ],
+      [
+       19.265,
+       17.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.1162442455731,
+      19.236964895482792,
+      17.378832898494537,
+      17.50857648357789
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.127,
+       17.379
+      ],
+      [
+       19.116,
+       17.498
+      ],
+      [
+       19.226,
+       17.509
+      ],
+      [
+       19.237,
+       17.389
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.088242032965184,
+      19.208962682874873,
+      17.677523166312323,
+      17.807266751395677
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.099,
+       17.678
+      ],
+      [
+       19.088,
+       17.797
+      ],
+      [
+       19.198,
+       17.807
+      ],
+      [
+       19.209,
+       17.688
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.060239820357268,
+      19.180960470266957,
+      17.97621343413011,
+      18.105957019213463
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.071,
+       17.976
+      ],
+      [
+       19.06,
+       18.096
+      ],
+      [
+       19.17,
+       18.106
+      ],
+      [
+       19.181,
+       17.986
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.032237607749348,
+      19.15295825765904,
+      18.274903701947895,
+      18.40464728703125
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.043,
+       18.275
+      ],
+      [
+       19.032,
+       18.394
+      ],
+      [
+       19.142,
+       18.405
+      ],
+      [
+       19.153,
+       18.285
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.004235395141432,
+      19.12495604505112,
+      18.573593969765682,
+      18.703337554849035
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       19.015,
+       18.574
+      ],
+      [
+       19.004,
+       18.693
+      ],
+      [
+       19.114,
+       18.703
+      ],
+      [
+       19.125,
+       18.584
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.976233182533516,
+      19.096953832443205,
+      18.87228423758347,
+      19.002027822666822
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.987,
+       18.872
+      ],
+      [
+       18.976,
+       18.992
+      ],
+      [
+       19.086,
+       19.002
+      ],
+      [
+       19.097,
+       18.883
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.948230969925596,
+      19.06895161983529,
+      19.170974505401254,
+      19.300718090484608
+     ],
+     "from_m": 4.7,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "prism",
+     "plan_m": [
+      [
+       18.959,
+       19.171
+      ],
+      [
+       18.948,
+       19.29
+      ],
+      [
+       19.058,
+       19.301
+      ],
+      [
+       19.069,
+       19.181
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.560000000000002,
+      17.44,
+      16.5,
+      16.55
+     ],
+     "from_m": 4.61,
+     "to_m": 7.14,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.44,
+       16.5
+      ],
+      [
+       14.56,
+       16.5
+      ],
+      [
+       14.56,
+       16.55
+      ],
+      [
+       17.44,
+       16.55
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.700000000000001,
+      17.3,
+      16.5,
+      16.57
+     ],
+     "from_m": 4.75,
+     "to_m": 7.0,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.3,
+       16.5
+      ],
+      [
+       14.7,
+       16.5
+      ],
+      [
+       14.7,
+       16.57
+      ],
+      [
+       17.3,
+       16.57
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.483333333333334,
+      17.25,
+      16.5,
+      16.59
+     ],
+     "from_m": 4.8,
+     "to_m": 5.835,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.25,
+       16.5
+      ],
+      [
+       16.483,
+       16.5
+      ],
+      [
+       16.483,
+       16.59
+      ],
+      [
+       17.25,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.483333333333334,
+      17.25,
+      16.5,
+      16.59
+     ],
+     "from_m": 5.925,
+     "to_m": 6.96,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.25,
+       16.5
+      ],
+      [
+       16.483,
+       16.5
+      ],
+      [
+       16.483,
+       16.59
+      ],
+      [
+       17.25,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.616666666666667,
+      16.383333333333333,
+      16.5,
+      16.59
+     ],
+     "from_m": 4.8,
+     "to_m": 5.835,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       16.383,
+       16.5
+      ],
+      [
+       15.617,
+       16.5
+      ],
+      [
+       15.617,
+       16.59
+      ],
+      [
+       16.383,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      15.616666666666667,
+      16.383333333333333,
+      16.5,
+      16.59
+     ],
+     "from_m": 5.925,
+     "to_m": 6.96,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       16.383,
+       16.5
+      ],
+      [
+       15.617,
+       16.5
+      ],
+      [
+       15.617,
+       16.59
+      ],
+      [
+       16.383,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.75,
+      15.51666666666667,
+      16.5,
+      16.59
+     ],
+     "from_m": 4.8,
+     "to_m": 5.835,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.517,
+       16.5
+      ],
+      [
+       14.75,
+       16.5
+      ],
+      [
+       14.75,
+       16.59
+      ],
+      [
+       15.517,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.75,
+      15.51666666666667,
+      16.5,
+      16.59
+     ],
+     "from_m": 5.925,
+     "to_m": 6.96,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.517,
+       16.5
+      ],
+      [
+       14.75,
+       16.5
+      ],
+      [
+       14.75,
+       16.59
+      ],
+      [
+       15.517,
+       16.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      1.6099999999999994,
+      3.7899999999999996,
+      0.2,
+      0.25
+     ],
+     "from_m": 1.7599999999999998,
+     "to_m": 3.94,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       1.61,
+       0.25
+      ],
+      [
+       3.79,
+       0.25
+      ],
+      [
+       3.79,
+       0.2
+      ],
+      [
+       1.61,
+       0.2
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      1.7499999999999996,
+      3.65,
+      0.18,
+      0.25
+     ],
+     "from_m": 1.9,
+     "to_m": 3.8,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       1.75,
+       0.25
+      ],
+      [
+       3.65,
+       0.25
+      ],
+      [
+       3.65,
+       0.18
+      ],
+      [
+       1.75,
+       0.18
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      1.7999999999999994,
+      2.333333333333333,
+      0.16,
+      0.25
+     ],
+     "from_m": 1.95,
+     "to_m": 3.76,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       1.8,
+       0.25
+      ],
+      [
+       2.333,
+       0.25
+      ],
+      [
+       2.333,
+       0.16
+      ],
+      [
+       1.8,
+       0.16
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      2.4333333333333327,
+      2.9666666666666663,
+      0.16,
+      0.25
+     ],
+     "from_m": 1.95,
+     "to_m": 3.76,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       2.433,
+       0.25
+      ],
+      [
+       2.967,
+       0.25
+      ],
+      [
+       2.967,
+       0.16
+      ],
+      [
+       2.433,
+       0.16
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      3.066666666666666,
+      3.6,
+      0.16,
+      0.25
+     ],
+     "from_m": 1.95,
+     "to_m": 3.76,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       3.067,
+       0.25
+      ],
+      [
+       3.6,
+       0.25
+      ],
+      [
+       3.6,
+       0.16
+      ],
+      [
+       3.067,
+       0.16
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      1.6099999999999994,
+      3.7899999999999996,
+      0.2,
+      0.25
+     ],
+     "from_m": 5.010000000000001,
+     "to_m": 6.6899999999999995,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       1.61,
+       0.25
+      ],
+      [
+       3.79,
+       0.25
+      ],
+      [
+       3.79,
+       0.2
+      ],
+      [
+       1.61,
+       0.2
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      1.7499999999999996,
+      3.65,
+      0.18,
+      0.25
+     ],
+     "from_m": 5.15,
+     "to_m": 6.55,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       1.75,
+       0.25
+      ],
+      [
+       3.65,
+       0.25
+      ],
+      [
+       3.65,
+       0.18
+      ],
+      [
+       1.75,
+       0.18
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      1.7999999999999994,
+      2.333333333333333,
+      0.16,
+      0.25
+     ],
+     "from_m": 5.2,
+     "to_m": 6.51,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       1.8,
+       0.25
+      ],
+      [
+       2.333,
+       0.25
+      ],
+      [
+       2.333,
+       0.16
+      ],
+      [
+       1.8,
+       0.16
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      2.4333333333333327,
+      2.9666666666666663,
+      0.16,
+      0.25
+     ],
+     "from_m": 5.2,
+     "to_m": 6.51,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       2.433,
+       0.25
+      ],
+      [
+       2.967,
+       0.25
+      ],
+      [
+       2.967,
+       0.16
+      ],
+      [
+       2.433,
+       0.16
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      3.066666666666666,
+      3.6,
+      0.16,
+      0.25
+     ],
+     "from_m": 5.2,
+     "to_m": 6.51,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       3.067,
+       0.25
+      ],
+      [
+       3.6,
+       0.25
+      ],
+      [
+       3.6,
+       0.16
+      ],
+      [
+       3.067,
+       0.16
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      1.5600000000000005,
+      3.8400000000000003,
+      20.3,
+      20.35
+     ],
+     "from_m": 1.3599999999999999,
+     "to_m": 4.239999999999999,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       3.84,
+       20.3
+      ],
+      [
+       1.56,
+       20.3
+      ],
+      [
+       1.56,
+       20.35
+      ],
+      [
+       3.84,
+       20.35
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      1.7000000000000002,
+      3.7,
+      20.3,
+      20.37
+     ],
+     "from_m": 1.5,
+     "to_m": 4.1,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       3.7,
+       20.3
+      ],
+      [
+       1.7,
+       20.3
+      ],
+      [
+       1.7,
+       20.37
+      ],
+      [
+       3.7,
+       20.37
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      2.75,
+      3.6500000000000004,
+      20.3,
+      20.39
+     ],
+     "from_m": 1.55,
+     "to_m": 2.76,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       3.65,
+       20.3
+      ],
+      [
+       2.75,
+       20.3
+      ],
+      [
+       2.75,
+       20.39
+      ],
+      [
+       3.65,
+       20.39
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      2.75,
+      3.6500000000000004,
+      20.3,
+      20.39
+     ],
+     "from_m": 2.8499999999999996,
+     "to_m": 4.06,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       3.65,
+       20.3
+      ],
+      [
+       2.75,
+       20.3
+      ],
+      [
+       2.75,
+       20.39
+      ],
+      [
+       3.65,
+       20.39
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      1.75,
+      2.6500000000000004,
+      20.3,
+      20.39
+     ],
+     "from_m": 1.55,
+     "to_m": 2.76,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       2.65,
+       20.3
+      ],
+      [
+       1.75,
+       20.3
+      ],
+      [
+       1.75,
+       20.39
+      ],
+      [
+       2.65,
+       20.39
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      1.75,
+      2.6500000000000004,
+      20.3,
+      20.39
+     ],
+     "from_m": 2.8499999999999996,
+     "to_m": 4.06,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       2.65,
+       20.3
+      ],
+      [
+       1.75,
+       20.3
+      ],
+      [
+       1.75,
+       20.39
+      ],
+      [
+       2.65,
+       20.39
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.6,
+      -0.19999999999999996,
+      0.2,
+      0.27
+     ],
+     "from_m": 1.25,
+     "to_m": 1.62,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.58,
+      0.25,
+      0.87
+     ],
+     "from_m": 1.25,
+     "to_m": 1.62,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.6,
+      0.020000000000000018,
+      0.2,
+      0.27
+     ],
+     "from_m": 1.67,
+     "to_m": 2.04,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.58,
+      0.25,
+      0.65
+     ],
+     "from_m": 1.67,
+     "to_m": 2.04,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.6,
+      -0.19999999999999996,
+      0.2,
+      0.27
+     ],
+     "from_m": 2.09,
+     "to_m": 2.46,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.58,
+      0.25,
+      0.87
+     ],
+     "from_m": 2.09,
+     "to_m": 2.46,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.6,
+      0.020000000000000018,
+      0.2,
+      0.27
+     ],
+     "from_m": 2.51,
+     "to_m": 2.88,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.58,
+      0.25,
+      0.65
+     ],
+     "from_m": 2.51,
+     "to_m": 2.88,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.6,
+      -0.19999999999999996,
+      0.2,
+      0.27
+     ],
+     "from_m": 2.9299999999999997,
+     "to_m": 3.3,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.58,
+      0.25,
+      0.87
+     ],
+     "from_m": 2.9299999999999997,
+     "to_m": 3.3,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.6,
+      0.020000000000000018,
+      0.2,
+      0.27
+     ],
+     "from_m": 3.35,
+     "to_m": 3.72,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.58,
+      0.25,
+      0.65
+     ],
+     "from_m": 3.35,
+     "to_m": 3.72,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.6,
+      -0.19999999999999996,
+      0.2,
+      0.27
+     ],
+     "from_m": 3.77,
+     "to_m": 4.14,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.58,
+      0.25,
+      0.87
+     ],
+     "from_m": 3.77,
+     "to_m": 4.14,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.6,
+      0.020000000000000018,
+      0.2,
+      0.27
+     ],
+     "from_m": 4.1899999999999995,
+     "to_m": 4.56,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.58,
+      0.25,
+      0.65
+     ],
+     "from_m": 4.1899999999999995,
+     "to_m": 4.56,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.6,
+      6.0,
+      0.2,
+      0.27
+     ],
+     "from_m": 1.25,
+     "to_m": 1.62,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.98,
+      6.05,
+      0.25,
+      0.87
+     ],
+     "from_m": 1.25,
+     "to_m": 1.62,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.38,
+      6.0,
+      0.2,
+      0.27
+     ],
+     "from_m": 1.67,
+     "to_m": 2.04,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.98,
+      6.05,
+      0.25,
+      0.65
+     ],
+     "from_m": 1.67,
+     "to_m": 2.04,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.6,
+      6.0,
+      0.2,
+      0.27
+     ],
+     "from_m": 2.09,
+     "to_m": 2.46,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.98,
+      6.05,
+      0.25,
+      0.87
+     ],
+     "from_m": 2.09,
+     "to_m": 2.46,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.38,
+      6.0,
+      0.2,
+      0.27
+     ],
+     "from_m": 2.51,
+     "to_m": 2.88,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.98,
+      6.05,
+      0.25,
+      0.65
+     ],
+     "from_m": 2.51,
+     "to_m": 2.88,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.6,
+      6.0,
+      0.2,
+      0.27
+     ],
+     "from_m": 2.9299999999999997,
+     "to_m": 3.3,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.98,
+      6.05,
+      0.25,
+      0.87
+     ],
+     "from_m": 2.9299999999999997,
+     "to_m": 3.3,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.38,
+      6.0,
+      0.2,
+      0.27
+     ],
+     "from_m": 3.35,
+     "to_m": 3.72,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.98,
+      6.05,
+      0.25,
+      0.65
+     ],
+     "from_m": 3.35,
+     "to_m": 3.72,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.6,
+      6.0,
+      0.2,
+      0.27
+     ],
+     "from_m": 3.77,
+     "to_m": 4.14,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.98,
+      6.05,
+      0.25,
+      0.87
+     ],
+     "from_m": 3.77,
+     "to_m": 4.14,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.38,
+      6.0,
+      0.2,
+      0.27
+     ],
+     "from_m": 4.1899999999999995,
+     "to_m": 4.56,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      5.98,
+      6.05,
+      0.25,
+      0.65
+     ],
+     "from_m": 4.1899999999999995,
+     "to_m": 4.56,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      29.31,
+      31.49,
+      0.95,
+      1.0
+     ],
+     "from_m": 1.7599999999999998,
+     "to_m": 3.94,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       29.31,
+       1.0
+      ],
+      [
+       31.49,
+       1.0
+      ],
+      [
+       31.49,
+       0.95
+      ],
+      [
+       29.31,
+       0.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      29.45,
+      31.349999999999998,
+      0.9299999999999999,
+      1.0
+     ],
+     "from_m": 1.9,
+     "to_m": 3.8,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       29.45,
+       1.0
+      ],
+      [
+       31.35,
+       1.0
+      ],
+      [
+       31.35,
+       0.93
+      ],
+      [
+       29.45,
+       0.93
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      29.5,
+      30.03333333333333,
+      0.91,
+      1.0
+     ],
+     "from_m": 1.95,
+     "to_m": 3.76,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       29.5,
+       1.0
+      ],
+      [
+       30.033,
+       1.0
+      ],
+      [
+       30.033,
+       0.91
+      ],
+      [
+       29.5,
+       0.91
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      30.133333333333333,
+      30.666666666666664,
+      0.91,
+      1.0
+     ],
+     "from_m": 1.95,
+     "to_m": 3.76,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       30.133,
+       1.0
+      ],
+      [
+       30.667,
+       1.0
+      ],
+      [
+       30.667,
+       0.91
+      ],
+      [
+       30.133,
+       0.91
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      30.766666666666666,
+      31.299999999999997,
+      0.91,
+      1.0
+     ],
+     "from_m": 1.95,
+     "to_m": 3.76,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       30.767,
+       1.0
+      ],
+      [
+       31.3,
+       1.0
+      ],
+      [
+       31.3,
+       0.91
+      ],
+      [
+       30.767,
+       0.91
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      29.31,
+      31.49,
+      0.95,
+      1.0
+     ],
+     "from_m": 5.010000000000001,
+     "to_m": 6.6899999999999995,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       29.31,
+       1.0
+      ],
+      [
+       31.49,
+       1.0
+      ],
+      [
+       31.49,
+       0.95
+      ],
+      [
+       29.31,
+       0.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      29.45,
+      31.349999999999998,
+      0.9299999999999999,
+      1.0
+     ],
+     "from_m": 5.15,
+     "to_m": 6.55,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       29.45,
+       1.0
+      ],
+      [
+       31.35,
+       1.0
+      ],
+      [
+       31.35,
+       0.93
+      ],
+      [
+       29.45,
+       0.93
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      29.5,
+      30.03333333333333,
+      0.91,
+      1.0
+     ],
+     "from_m": 5.2,
+     "to_m": 6.51,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       29.5,
+       1.0
+      ],
+      [
+       30.033,
+       1.0
+      ],
+      [
+       30.033,
+       0.91
+      ],
+      [
+       29.5,
+       0.91
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      30.133333333333333,
+      30.666666666666664,
+      0.91,
+      1.0
+     ],
+     "from_m": 5.2,
+     "to_m": 6.51,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       30.133,
+       1.0
+      ],
+      [
+       30.667,
+       1.0
+      ],
+      [
+       30.667,
+       0.91
+      ],
+      [
+       30.133,
+       0.91
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      30.766666666666666,
+      31.299999999999997,
+      0.91,
+      1.0
+     ],
+     "from_m": 5.2,
+     "to_m": 6.51,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       30.767,
+       1.0
+      ],
+      [
+       31.3,
+       1.0
+      ],
+      [
+       31.3,
+       0.91
+      ],
+      [
+       30.767,
+       0.91
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      29.259999999999998,
+      31.54,
+      20.3,
+      20.35
+     ],
+     "from_m": 1.3599999999999999,
+     "to_m": 4.239999999999999,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       31.54,
+       20.3
+      ],
+      [
+       29.26,
+       20.3
+      ],
+      [
+       29.26,
+       20.35
+      ],
+      [
+       31.54,
+       20.35
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      29.4,
+      31.4,
+      20.3,
+      20.37
+     ],
+     "from_m": 1.5,
+     "to_m": 4.1,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       31.4,
+       20.3
+      ],
+      [
+       29.4,
+       20.3
+      ],
+      [
+       29.4,
+       20.37
+      ],
+      [
+       31.4,
+       20.37
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      30.45,
+      31.349999999999998,
+      20.3,
+      20.39
+     ],
+     "from_m": 1.55,
+     "to_m": 2.76,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       31.35,
+       20.3
+      ],
+      [
+       30.45,
+       20.3
+      ],
+      [
+       30.45,
+       20.39
+      ],
+      [
+       31.35,
+       20.39
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      30.45,
+      31.349999999999998,
+      20.3,
+      20.39
+     ],
+     "from_m": 2.8499999999999996,
+     "to_m": 4.06,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       31.35,
+       20.3
+      ],
+      [
+       30.45,
+       20.3
+      ],
+      [
+       30.45,
+       20.39
+      ],
+      [
+       31.35,
+       20.39
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      29.45,
+      30.349999999999998,
+      20.3,
+      20.39
+     ],
+     "from_m": 1.55,
+     "to_m": 2.76,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       30.35,
+       20.3
+      ],
+      [
+       29.45,
+       20.3
+      ],
+      [
+       29.45,
+       20.39
+      ],
+      [
+       30.35,
+       20.39
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      29.45,
+      30.349999999999998,
+      20.3,
+      20.39
+     ],
+     "from_m": 2.8499999999999996,
+     "to_m": 4.06,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       30.35,
+       20.3
+      ],
+      [
+       29.45,
+       20.3
+      ],
+      [
+       29.45,
+       20.39
+      ],
+      [
+       30.35,
+       20.39
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      27.0,
+      27.4,
+      0.95,
+      1.02
+     ],
+     "from_m": 1.25,
+     "to_m": 1.62,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      26.95,
+      27.02,
+      1.0,
+      1.62
+     ],
+     "from_m": 1.25,
+     "to_m": 1.62,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      27.0,
+      27.62,
+      0.95,
+      1.02
+     ],
+     "from_m": 1.67,
+     "to_m": 2.04,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      26.95,
+      27.02,
+      1.0,
+      1.4
+     ],
+     "from_m": 1.67,
+     "to_m": 2.04,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      27.0,
+      27.4,
+      0.95,
+      1.02
+     ],
+     "from_m": 2.09,
+     "to_m": 2.46,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      26.95,
+      27.02,
+      1.0,
+      1.62
+     ],
+     "from_m": 2.09,
+     "to_m": 2.46,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      27.0,
+      27.62,
+      0.95,
+      1.02
+     ],
+     "from_m": 2.51,
+     "to_m": 2.88,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      26.95,
+      27.02,
+      1.0,
+      1.4
+     ],
+     "from_m": 2.51,
+     "to_m": 2.88,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      27.0,
+      27.4,
+      0.95,
+      1.02
+     ],
+     "from_m": 2.9299999999999997,
+     "to_m": 3.3,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      26.95,
+      27.02,
+      1.0,
+      1.62
+     ],
+     "from_m": 2.9299999999999997,
+     "to_m": 3.3,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      27.0,
+      27.62,
+      0.95,
+      1.02
+     ],
+     "from_m": 3.35,
+     "to_m": 3.72,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      26.95,
+      27.02,
+      1.0,
+      1.4
+     ],
+     "from_m": 3.35,
+     "to_m": 3.72,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      27.0,
+      27.4,
+      0.95,
+      1.02
+     ],
+     "from_m": 3.77,
+     "to_m": 4.14,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      26.95,
+      27.02,
+      1.0,
+      1.62
+     ],
+     "from_m": 3.77,
+     "to_m": 4.14,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      27.0,
+      27.62,
+      0.95,
+      1.02
+     ],
+     "from_m": 4.1899999999999995,
+     "to_m": 4.56,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      26.95,
+      27.02,
+      1.0,
+      1.4
+     ],
+     "from_m": 4.1899999999999995,
+     "to_m": 4.56,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.4,
+      33.8,
+      0.95,
+      1.02
+     ],
+     "from_m": 1.25,
+     "to_m": 1.62,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      1.0,
+      1.62
+     ],
+     "from_m": 1.25,
+     "to_m": 1.62,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.18,
+      33.8,
+      0.95,
+      1.02
+     ],
+     "from_m": 1.67,
+     "to_m": 2.04,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      1.0,
+      1.4
+     ],
+     "from_m": 1.67,
+     "to_m": 2.04,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.4,
+      33.8,
+      0.95,
+      1.02
+     ],
+     "from_m": 2.09,
+     "to_m": 2.46,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      1.0,
+      1.62
+     ],
+     "from_m": 2.09,
+     "to_m": 2.46,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.18,
+      33.8,
+      0.95,
+      1.02
+     ],
+     "from_m": 2.51,
+     "to_m": 2.88,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      1.0,
+      1.4
+     ],
+     "from_m": 2.51,
+     "to_m": 2.88,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.4,
+      33.8,
+      0.95,
+      1.02
+     ],
+     "from_m": 2.9299999999999997,
+     "to_m": 3.3,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      1.0,
+      1.62
+     ],
+     "from_m": 2.9299999999999997,
+     "to_m": 3.3,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.18,
+      33.8,
+      0.95,
+      1.02
+     ],
+     "from_m": 3.35,
+     "to_m": 3.72,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      1.0,
+      1.4
+     ],
+     "from_m": 3.35,
+     "to_m": 3.72,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.4,
+      33.8,
+      0.95,
+      1.02
+     ],
+     "from_m": 3.77,
+     "to_m": 4.14,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      1.0,
+      1.62
+     ],
+     "from_m": 3.77,
+     "to_m": 4.14,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.18,
+      33.8,
+      0.95,
+      1.02
+     ],
+     "from_m": 4.1899999999999995,
+     "to_m": 4.56,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      1.0,
+      1.4
+     ],
+     "from_m": 4.1899999999999995,
+     "to_m": 4.56,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.849999999999994,
+      2.46,
+      3.9400000000000004
+     ],
+     "from_m": 1.7599999999999998,
+     "to_m": 4.04,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       2.46
+      ],
+      [
+       33.8,
+       3.94
+      ],
+      [
+       33.85,
+       3.94
+      ],
+      [
+       33.85,
+       2.46
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.87,
+      2.6,
+      3.8000000000000003
+     ],
+     "from_m": 1.9,
+     "to_m": 3.9,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       2.6
+      ],
+      [
+       33.8,
+       3.8
+      ],
+      [
+       33.87,
+       3.8
+      ],
+      [
+       33.87,
+       2.6
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      2.6500000000000004,
+      3.1500000000000004
+     ],
+     "from_m": 1.95,
+     "to_m": 2.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       2.65
+      ],
+      [
+       33.8,
+       3.15
+      ],
+      [
+       33.89,
+       3.15
+      ],
+      [
+       33.89,
+       2.65
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      2.6500000000000004,
+      3.1500000000000004
+     ],
+     "from_m": 2.9499999999999997,
+     "to_m": 3.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       2.65
+      ],
+      [
+       33.8,
+       3.15
+      ],
+      [
+       33.89,
+       3.15
+      ],
+      [
+       33.89,
+       2.65
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      3.25,
+      3.7500000000000004
+     ],
+     "from_m": 1.95,
+     "to_m": 2.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       3.25
+      ],
+      [
+       33.8,
+       3.75
+      ],
+      [
+       33.89,
+       3.75
+      ],
+      [
+       33.89,
+       3.25
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      3.25,
+      3.7500000000000004
+     ],
+     "from_m": 2.9499999999999997,
+     "to_m": 3.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       3.25
+      ],
+      [
+       33.8,
+       3.75
+      ],
+      [
+       33.89,
+       3.75
+      ],
+      [
+       33.89,
+       3.25
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.849999999999994,
+      9.86,
+      11.34
+     ],
+     "from_m": 1.7599999999999998,
+     "to_m": 4.04,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       9.86
+      ],
+      [
+       33.8,
+       11.34
+      ],
+      [
+       33.85,
+       11.34
+      ],
+      [
+       33.85,
+       9.86
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.87,
+      10.0,
+      11.2
+     ],
+     "from_m": 1.9,
+     "to_m": 3.9,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       10.0
+      ],
+      [
+       33.8,
+       11.2
+      ],
+      [
+       33.87,
+       11.2
+      ],
+      [
+       33.87,
+       10.0
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      10.05,
+      10.549999999999999
+     ],
+     "from_m": 1.95,
+     "to_m": 2.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       10.05
+      ],
+      [
+       33.8,
+       10.55
+      ],
+      [
+       33.89,
+       10.55
+      ],
+      [
+       33.89,
+       10.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      10.05,
+      10.549999999999999
+     ],
+     "from_m": 2.9499999999999997,
+     "to_m": 3.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       10.05
+      ],
+      [
+       33.8,
+       10.55
+      ],
+      [
+       33.89,
+       10.55
+      ],
+      [
+       33.89,
+       10.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      10.65,
+      11.149999999999999
+     ],
+     "from_m": 1.95,
+     "to_m": 2.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       10.65
+      ],
+      [
+       33.8,
+       11.15
+      ],
+      [
+       33.89,
+       11.15
+      ],
+      [
+       33.89,
+       10.65
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      10.65,
+      11.149999999999999
+     ],
+     "from_m": 2.9499999999999997,
+     "to_m": 3.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       10.65
+      ],
+      [
+       33.8,
+       11.15
+      ],
+      [
+       33.89,
+       11.15
+      ],
+      [
+       33.89,
+       10.65
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.849999999999994,
+      12.86,
+      15.34
+     ],
+     "from_m": 1.7599999999999998,
+     "to_m": 4.14,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       12.86
+      ],
+      [
+       33.8,
+       15.34
+      ],
+      [
+       33.85,
+       15.34
+      ],
+      [
+       33.85,
+       12.86
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.87,
+      13.0,
+      15.2
+     ],
+     "from_m": 1.9,
+     "to_m": 4.0,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       13.0
+      ],
+      [
+       33.8,
+       15.2
+      ],
+      [
+       33.87,
+       15.2
+      ],
+      [
+       33.87,
+       13.0
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      13.05,
+      13.683333333333334
+     ],
+     "from_m": 1.95,
+     "to_m": 2.91,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       13.05
+      ],
+      [
+       33.8,
+       13.683
+      ],
+      [
+       33.89,
+       13.683
+      ],
+      [
+       33.89,
+       13.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      13.05,
+      13.683333333333334
+     ],
+     "from_m": 3.0,
+     "to_m": 3.96,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       13.05
+      ],
+      [
+       33.8,
+       13.683
+      ],
+      [
+       33.89,
+       13.683
+      ],
+      [
+       33.89,
+       13.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      13.783333333333335,
+      14.416666666666668
+     ],
+     "from_m": 1.95,
+     "to_m": 2.91,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       13.783
+      ],
+      [
+       33.8,
+       14.417
+      ],
+      [
+       33.89,
+       14.417
+      ],
+      [
+       33.89,
+       13.783
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      13.783333333333335,
+      14.416666666666668
+     ],
+     "from_m": 3.0,
+     "to_m": 3.96,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       13.783
+      ],
+      [
+       33.8,
+       14.417
+      ],
+      [
+       33.89,
+       14.417
+      ],
+      [
+       33.89,
+       13.783
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      14.516666666666667,
+      15.149999999999999
+     ],
+     "from_m": 1.95,
+     "to_m": 2.91,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       14.517
+      ],
+      [
+       33.8,
+       15.15
+      ],
+      [
+       33.89,
+       15.15
+      ],
+      [
+       33.89,
+       14.517
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.8,
+      33.89,
+      14.516666666666667,
+      15.149999999999999
+     ],
+     "from_m": 3.0,
+     "to_m": 3.96,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.8,
+       14.517
+      ],
+      [
+       33.8,
+       15.15
+      ],
+      [
+       33.89,
+       15.15
+      ],
+      [
+       33.89,
+       14.517
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.4,
+      33.8,
+      16.580000000000002,
+      16.650000000000002
+     ],
+     "from_m": 1.25,
+     "to_m": 1.62,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      15.980000000000002,
+      16.6
+     ],
+     "from_m": 1.25,
+     "to_m": 1.62,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.18,
+      33.8,
+      16.580000000000002,
+      16.650000000000002
+     ],
+     "from_m": 1.67,
+     "to_m": 2.04,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      16.200000000000003,
+      16.6
+     ],
+     "from_m": 1.67,
+     "to_m": 2.04,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.4,
+      33.8,
+      16.580000000000002,
+      16.650000000000002
+     ],
+     "from_m": 2.09,
+     "to_m": 2.46,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      15.980000000000002,
+      16.6
+     ],
+     "from_m": 2.09,
+     "to_m": 2.46,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.18,
+      33.8,
+      16.580000000000002,
+      16.650000000000002
+     ],
+     "from_m": 2.51,
+     "to_m": 2.88,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      16.200000000000003,
+      16.6
+     ],
+     "from_m": 2.51,
+     "to_m": 2.88,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.4,
+      33.8,
+      16.580000000000002,
+      16.650000000000002
+     ],
+     "from_m": 2.9299999999999997,
+     "to_m": 3.3,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      15.980000000000002,
+      16.6
+     ],
+     "from_m": 2.9299999999999997,
+     "to_m": 3.3,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.18,
+      33.8,
+      16.580000000000002,
+      16.650000000000002
+     ],
+     "from_m": 3.35,
+     "to_m": 3.72,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      16.200000000000003,
+      16.6
+     ],
+     "from_m": 3.35,
+     "to_m": 3.72,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.4,
+      33.8,
+      16.580000000000002,
+      16.650000000000002
+     ],
+     "from_m": 3.77,
+     "to_m": 4.14,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      15.980000000000002,
+      16.6
+     ],
+     "from_m": 3.77,
+     "to_m": 4.14,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.18,
+      33.8,
+      16.580000000000002,
+      16.650000000000002
+     ],
+     "from_m": 4.1899999999999995,
+     "to_m": 4.56,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      33.779999999999994,
+      33.849999999999994,
+      16.200000000000003,
+      16.6
+     ],
+     "from_m": 4.1899999999999995,
+     "to_m": 4.56,
+     "color": "#e3dfd5",
+     "top": "#e3dfd5"
+    },
+    {
+     "rect_m": [
+      31.6,
+      33.86,
+      17.2,
+      20.36
+     ],
+     "from_m": 1.25,
+     "to_m": 4.75,
+     "color": "#b9b5ab",
+     "top": "#b9b5ab"
+    },
+    {
+     "rect_m": [
+      33.51,
+      33.99,
+      17.26,
+      17.74
+     ],
+     "from_m": 1.25,
+     "to_m": 4.9,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      33.51,
+      33.99,
+      19.96,
+      20.439999999999998
+     ],
+     "from_m": 1.25,
+     "to_m": 4.9,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      31.560000000000002,
+      32.04,
+      19.96,
+      20.439999999999998
+     ],
+     "from_m": 1.25,
+     "to_m": 4.9,
+     "color": "#ffffff",
+     "top": "#ffffff",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.6,
+      3.41,
+      5.09
+     ],
+     "from_m": 1.7599999999999998,
+     "to_m": 4.04,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       5.09
+      ],
+      [
+       -0.6,
+       3.41
+      ],
+      [
+       -0.65,
+       3.41
+      ],
+      [
+       -0.65,
+       5.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.6699999999999999,
+      -0.6,
+      3.5500000000000007,
+      4.949999999999999
+     ],
+     "from_m": 1.9,
+     "to_m": 3.9,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       4.95
+      ],
+      [
+       -0.6,
+       3.55
+      ],
+      [
+       -0.67,
+       3.55
+      ],
+      [
+       -0.67,
+       4.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      4.300000000000001,
+      4.899999999999999
+     ],
+     "from_m": 1.95,
+     "to_m": 2.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       4.9
+      ],
+      [
+       -0.6,
+       4.3
+      ],
+      [
+       -0.69,
+       4.3
+      ],
+      [
+       -0.69,
+       4.9
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      4.300000000000001,
+      4.899999999999999
+     ],
+     "from_m": 2.9499999999999997,
+     "to_m": 3.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       4.9
+      ],
+      [
+       -0.6,
+       4.3
+      ],
+      [
+       -0.69,
+       4.3
+      ],
+      [
+       -0.69,
+       4.9
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      3.6000000000000014,
+      4.199999999999999
+     ],
+     "from_m": 1.95,
+     "to_m": 2.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       4.2
+      ],
+      [
+       -0.6,
+       3.6
+      ],
+      [
+       -0.69,
+       3.6
+      ],
+      [
+       -0.69,
+       4.2
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      3.6000000000000014,
+      4.199999999999999
+     ],
+     "from_m": 2.9499999999999997,
+     "to_m": 3.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       4.2
+      ],
+      [
+       -0.6,
+       3.6
+      ],
+      [
+       -0.69,
+       3.6
+      ],
+      [
+       -0.69,
+       4.2
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.6,
+      8.91,
+      10.59
+     ],
+     "from_m": 1.7599999999999998,
+     "to_m": 4.04,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       10.59
+      ],
+      [
+       -0.6,
+       8.91
+      ],
+      [
+       -0.65,
+       8.91
+      ],
+      [
+       -0.65,
+       10.59
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.6699999999999999,
+      -0.6,
+      9.05,
+      10.45
+     ],
+     "from_m": 1.9,
+     "to_m": 3.9,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       10.45
+      ],
+      [
+       -0.6,
+       9.05
+      ],
+      [
+       -0.67,
+       9.05
+      ],
+      [
+       -0.67,
+       10.45
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      9.8,
+      10.399999999999999
+     ],
+     "from_m": 1.95,
+     "to_m": 2.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       10.4
+      ],
+      [
+       -0.6,
+       9.8
+      ],
+      [
+       -0.69,
+       9.8
+      ],
+      [
+       -0.69,
+       10.4
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      9.8,
+      10.399999999999999
+     ],
+     "from_m": 2.9499999999999997,
+     "to_m": 3.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       10.4
+      ],
+      [
+       -0.6,
+       9.8
+      ],
+      [
+       -0.69,
+       9.8
+      ],
+      [
+       -0.69,
+       10.4
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      9.100000000000001,
+      9.7
+     ],
+     "from_m": 1.95,
+     "to_m": 2.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       9.7
+      ],
+      [
+       -0.6,
+       9.1
+      ],
+      [
+       -0.69,
+       9.1
+      ],
+      [
+       -0.69,
+       9.7
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      9.100000000000001,
+      9.7
+     ],
+     "from_m": 2.9499999999999997,
+     "to_m": 3.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       9.7
+      ],
+      [
+       -0.6,
+       9.1
+      ],
+      [
+       -0.69,
+       9.1
+      ],
+      [
+       -0.69,
+       9.7
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.65,
+      -0.6,
+      14.41,
+      16.09
+     ],
+     "from_m": 1.7599999999999998,
+     "to_m": 4.04,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       16.09
+      ],
+      [
+       -0.6,
+       14.41
+      ],
+      [
+       -0.65,
+       14.41
+      ],
+      [
+       -0.65,
+       16.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.6699999999999999,
+      -0.6,
+      14.55,
+      15.95
+     ],
+     "from_m": 1.9,
+     "to_m": 3.9,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       15.95
+      ],
+      [
+       -0.6,
+       14.55
+      ],
+      [
+       -0.67,
+       14.55
+      ],
+      [
+       -0.67,
+       15.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      15.3,
+      15.9
+     ],
+     "from_m": 1.95,
+     "to_m": 2.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       15.9
+      ],
+      [
+       -0.6,
+       15.3
+      ],
+      [
+       -0.69,
+       15.3
+      ],
+      [
+       -0.69,
+       15.9
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      15.3,
+      15.9
+     ],
+     "from_m": 2.9499999999999997,
+     "to_m": 3.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       15.9
+      ],
+      [
+       -0.6,
+       15.3
+      ],
+      [
+       -0.69,
+       15.3
+      ],
+      [
+       -0.69,
+       15.9
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      14.6,
+      15.2
+     ],
+     "from_m": 1.95,
+     "to_m": 2.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       15.2
+      ],
+      [
+       -0.6,
+       14.6
+      ],
+      [
+       -0.69,
+       14.6
+      ],
+      [
+       -0.69,
+       15.2
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.69,
+      -0.6,
+      14.6,
+      15.2
+     ],
+     "from_m": 2.9499999999999997,
+     "to_m": 3.86,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.6,
+       15.2
+      ],
+      [
+       -0.6,
+       14.6
+      ],
+      [
+       -0.69,
+       14.6
+      ],
+      [
+       -0.69,
+       15.2
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.72,
+      6.12,
+      0.13,
+      20.42
+     ],
+     "from_m": 4.75,
+     "to_m": 5.0,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      26.88,
+      33.919999999999995,
+      0.88,
+      20.42
+     ],
+     "from_m": 4.75,
+     "to_m": 5.0,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      5.9,
+      27.1,
+      6.18,
+      16.62
+     ],
+     "from_m": 5.1,
+     "to_m": 5.4,
+     "color": "#ffffff",
+     "top": "#ffffff"
+    },
+    {
+     "rect_m": [
+      30.4,
+      33.3,
+      4.15,
+      5.85
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.349999999999994,
+      4.285,
+      5.715
+     ],
+     "from_m": 5.46,
+     "to_m": 6.84,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       4.285
+      ],
+      [
+       33.3,
+       5.715
+      ],
+      [
+       33.35,
+       5.715
+      ],
+      [
+       33.35,
+       4.285
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.37,
+      4.425000000000001,
+      5.575
+     ],
+     "from_m": 5.6,
+     "to_m": 6.7,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       4.425
+      ],
+      [
+       33.3,
+       5.575
+      ],
+      [
+       33.37,
+       5.575
+      ],
+      [
+       33.37,
+       4.425
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.39,
+      4.4750000000000005,
+      4.95
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       4.475
+      ],
+      [
+       33.3,
+       4.95
+      ],
+      [
+       33.39,
+       4.95
+      ],
+      [
+       33.39,
+       4.475
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.39,
+      5.050000000000001,
+      5.525
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       5.05
+      ],
+      [
+       33.3,
+       5.525
+      ],
+      [
+       33.39,
+       5.525
+      ],
+      [
+       33.39,
+       5.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      30.4,
+      33.3,
+      9.950000000000001,
+      11.65
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.349999999999994,
+      10.085,
+      11.515
+     ],
+     "from_m": 5.46,
+     "to_m": 6.84,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       10.085
+      ],
+      [
+       33.3,
+       11.515
+      ],
+      [
+       33.35,
+       11.515
+      ],
+      [
+       33.35,
+       10.085
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.37,
+      10.225000000000001,
+      11.375
+     ],
+     "from_m": 5.6,
+     "to_m": 6.7,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       10.225
+      ],
+      [
+       33.3,
+       11.375
+      ],
+      [
+       33.37,
+       11.375
+      ],
+      [
+       33.37,
+       10.225
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.39,
+      10.275,
+      10.750000000000002
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       10.275
+      ],
+      [
+       33.3,
+       10.75
+      ],
+      [
+       33.39,
+       10.75
+      ],
+      [
+       33.39,
+       10.275
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.39,
+      10.850000000000001,
+      11.325000000000001
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       10.85
+      ],
+      [
+       33.3,
+       11.325
+      ],
+      [
+       33.39,
+       11.325
+      ],
+      [
+       33.39,
+       10.85
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      30.4,
+      33.3,
+      13.55,
+      15.25
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.349999999999994,
+      13.685,
+      15.115
+     ],
+     "from_m": 5.46,
+     "to_m": 6.84,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       13.685
+      ],
+      [
+       33.3,
+       15.115
+      ],
+      [
+       33.35,
+       15.115
+      ],
+      [
+       33.35,
+       13.685
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.37,
+      13.825000000000001,
+      14.975000000000001
+     ],
+     "from_m": 5.6,
+     "to_m": 6.7,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       13.825
+      ],
+      [
+       33.3,
+       14.975
+      ],
+      [
+       33.37,
+       14.975
+      ],
+      [
+       33.37,
+       13.825
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.39,
+      13.875,
+      14.350000000000001
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       13.875
+      ],
+      [
+       33.3,
+       14.35
+      ],
+      [
+       33.39,
+       14.35
+      ],
+      [
+       33.39,
+       13.875
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      33.3,
+      33.39,
+      14.450000000000001,
+      14.925
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       33.3,
+       14.45
+      ],
+      [
+       33.3,
+       14.925
+      ],
+      [
+       33.39,
+       14.925
+      ],
+      [
+       33.39,
+       14.45
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.1,
+      2.7,
+      3.15,
+      4.85
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      -0.15000000000000002,
+      -0.1,
+      3.2849999999999997,
+      4.715
+     ],
+     "from_m": 5.46,
+     "to_m": 6.84,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       4.715
+      ],
+      [
+       -0.1,
+       3.285
+      ],
+      [
+       -0.15,
+       3.285
+      ],
+      [
+       -0.15,
+       4.715
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.17,
+      -0.1,
+      3.425,
+      4.574999999999999
+     ],
+     "from_m": 5.6,
+     "to_m": 6.7,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       4.575
+      ],
+      [
+       -0.1,
+       3.425
+      ],
+      [
+       -0.17,
+       3.425
+      ],
+      [
+       -0.17,
+       4.575
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.19,
+      -0.1,
+      4.05,
+      4.5249999999999995
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       4.525
+      ],
+      [
+       -0.1,
+       4.05
+      ],
+      [
+       -0.19,
+       4.05
+      ],
+      [
+       -0.19,
+       4.525
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.19,
+      -0.1,
+      3.4749999999999996,
+      3.9499999999999997
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       3.95
+      ],
+      [
+       -0.1,
+       3.475
+      ],
+      [
+       -0.19,
+       3.475
+      ],
+      [
+       -0.19,
+       3.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.1,
+      2.7,
+      7.75,
+      9.45
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      -0.15000000000000002,
+      -0.1,
+      7.885,
+      9.315
+     ],
+     "from_m": 5.46,
+     "to_m": 6.84,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       9.315
+      ],
+      [
+       -0.1,
+       7.885
+      ],
+      [
+       -0.15,
+       7.885
+      ],
+      [
+       -0.15,
+       9.315
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.17,
+      -0.1,
+      8.024999999999999,
+      9.174999999999999
+     ],
+     "from_m": 5.6,
+     "to_m": 6.7,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       9.175
+      ],
+      [
+       -0.1,
+       8.025
+      ],
+      [
+       -0.17,
+       8.025
+      ],
+      [
+       -0.17,
+       9.175
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.19,
+      -0.1,
+      8.649999999999999,
+      9.125
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       9.125
+      ],
+      [
+       -0.1,
+       8.65
+      ],
+      [
+       -0.19,
+       8.65
+      ],
+      [
+       -0.19,
+       9.125
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.19,
+      -0.1,
+      8.075,
+      8.549999999999999
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       8.55
+      ],
+      [
+       -0.1,
+       8.075
+      ],
+      [
+       -0.19,
+       8.075
+      ],
+      [
+       -0.19,
+       8.55
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.1,
+      2.7,
+      12.35,
+      14.049999999999999
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      -0.15000000000000002,
+      -0.1,
+      12.485,
+      13.915
+     ],
+     "from_m": 5.46,
+     "to_m": 6.84,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       13.915
+      ],
+      [
+       -0.1,
+       12.485
+      ],
+      [
+       -0.15,
+       12.485
+      ],
+      [
+       -0.15,
+       13.915
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.17,
+      -0.1,
+      12.625,
+      13.774999999999999
+     ],
+     "from_m": 5.6,
+     "to_m": 6.7,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       13.775
+      ],
+      [
+       -0.1,
+       12.625
+      ],
+      [
+       -0.17,
+       12.625
+      ],
+      [
+       -0.17,
+       13.775
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.19,
+      -0.1,
+      13.249999999999998,
+      13.725
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       13.725
+      ],
+      [
+       -0.1,
+       13.25
+      ],
+      [
+       -0.19,
+       13.25
+      ],
+      [
+       -0.19,
+       13.725
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.19,
+      -0.1,
+      12.674999999999999,
+      13.149999999999999
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       13.15
+      ],
+      [
+       -0.1,
+       12.675
+      ],
+      [
+       -0.19,
+       12.675
+      ],
+      [
+       -0.19,
+       13.15
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.1,
+      2.7,
+      15.15,
+      16.85
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      -0.15000000000000002,
+      -0.1,
+      15.285000000000002,
+      16.715
+     ],
+     "from_m": 5.46,
+     "to_m": 6.84,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       16.715
+      ],
+      [
+       -0.1,
+       15.285
+      ],
+      [
+       -0.15,
+       15.285
+      ],
+      [
+       -0.15,
+       16.715
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.17,
+      -0.1,
+      15.425,
+      16.575000000000003
+     ],
+     "from_m": 5.6,
+     "to_m": 6.7,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       16.575
+      ],
+      [
+       -0.1,
+       15.425
+      ],
+      [
+       -0.17,
+       15.425
+      ],
+      [
+       -0.17,
+       16.575
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.19,
+      -0.1,
+      16.05,
+      16.525000000000002
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       16.525
+      ],
+      [
+       -0.1,
+       16.05
+      ],
+      [
+       -0.19,
+       16.05
+      ],
+      [
+       -0.19,
+       16.525
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      -0.19,
+      -0.1,
+      15.475000000000001,
+      15.950000000000001
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       -0.1,
+       15.95
+      ],
+      [
+       -0.1,
+       15.475
+      ],
+      [
+       -0.19,
+       15.475
+      ],
+      [
+       -0.19,
+       15.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      2.7,
+      5.3,
+      3.05,
+      4.75
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      5.3,
+      5.35,
+      3.1849999999999996,
+      4.615
+     ],
+     "from_m": 5.46,
+     "to_m": 6.84,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       5.3,
+       3.185
+      ],
+      [
+       5.3,
+       4.615
+      ],
+      [
+       5.35,
+       4.615
+      ],
+      [
+       5.35,
+       3.185
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      5.3,
+      5.37,
+      3.3249999999999997,
+      4.475
+     ],
+     "from_m": 5.6,
+     "to_m": 6.7,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       5.3,
+       3.325
+      ],
+      [
+       5.3,
+       4.475
+      ],
+      [
+       5.37,
+       4.475
+      ],
+      [
+       5.37,
+       3.325
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      5.3,
+      5.39,
+      3.375,
+      3.8499999999999996
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       5.3,
+       3.375
+      ],
+      [
+       5.3,
+       3.85
+      ],
+      [
+       5.39,
+       3.85
+      ],
+      [
+       5.39,
+       3.375
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      5.3,
+      5.39,
+      3.9499999999999997,
+      4.425
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       5.3,
+       3.95
+      ],
+      [
+       5.3,
+       4.425
+      ],
+      [
+       5.39,
+       4.425
+      ],
+      [
+       5.39,
+       3.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      27.7,
+      30.4,
+      3.5500000000000003,
+      5.25
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      27.65,
+      27.7,
+      3.685,
+      5.115
+     ],
+     "from_m": 5.46,
+     "to_m": 6.84,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       27.7,
+       5.115
+      ],
+      [
+       27.7,
+       3.685
+      ],
+      [
+       27.65,
+       3.685
+      ],
+      [
+       27.65,
+       5.115
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      27.63,
+      27.7,
+      3.825,
+      4.975
+     ],
+     "from_m": 5.6,
+     "to_m": 6.7,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       27.7,
+       4.975
+      ],
+      [
+       27.7,
+       3.825
+      ],
+      [
+       27.63,
+       3.825
+      ],
+      [
+       27.63,
+       4.975
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      27.61,
+      27.7,
+      4.45,
+      4.925
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       27.7,
+       4.925
+      ],
+      [
+       27.7,
+       4.45
+      ],
+      [
+       27.61,
+       4.45
+      ],
+      [
+       27.61,
+       4.925
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      27.61,
+      27.7,
+      3.875,
+      4.35
+     ],
+     "from_m": 5.6499999999999995,
+     "to_m": 6.66,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       27.7,
+       4.35
+      ],
+      [
+       27.7,
+       3.875
+      ],
+      [
+       27.61,
+       3.875
+      ],
+      [
+       27.61,
+       4.35
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      6.1,
+      7.9,
+      12.5,
+      16.0
+     ],
+     "from_m": 5.8,
+     "to_m": 7.3,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      6.235,
+      7.765000000000001,
+      16.0,
+      16.05
+     ],
+     "from_m": 5.91,
+     "to_m": 7.39,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.765,
+       16.0
+      ],
+      [
+       6.235,
+       16.0
+      ],
+      [
+       6.235,
+       16.05
+      ],
+      [
+       7.765,
+       16.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      6.375,
+      7.625,
+      16.0,
+      16.07
+     ],
+     "from_m": 6.05,
+     "to_m": 7.25,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.625,
+       16.0
+      ],
+      [
+       6.375,
+       16.0
+      ],
+      [
+       6.375,
+       16.07
+      ],
+      [
+       7.625,
+       16.07
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.050000000000001,
+      7.575,
+      16.0,
+      16.09
+     ],
+     "from_m": 6.1,
+     "to_m": 7.21,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.575,
+       16.0
+      ],
+      [
+       7.05,
+       16.0
+      ],
+      [
+       7.05,
+       16.09
+      ],
+      [
+       7.575,
+       16.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      6.425000000000001,
+      6.95,
+      16.0,
+      16.09
+     ],
+     "from_m": 6.1,
+     "to_m": 7.21,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       6.95,
+       16.0
+      ],
+      [
+       6.425,
+       16.0
+      ],
+      [
+       6.425,
+       16.09
+      ],
+      [
+       6.95,
+       16.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.5,
+      12.3,
+      12.5,
+      16.0
+     ],
+     "from_m": 5.8,
+     "to_m": 7.3,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      10.635000000000002,
+      12.165000000000001,
+      16.0,
+      16.05
+     ],
+     "from_m": 5.91,
+     "to_m": 7.39,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.165,
+       16.0
+      ],
+      [
+       10.635,
+       16.0
+      ],
+      [
+       10.635,
+       16.05
+      ],
+      [
+       12.165,
+       16.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.775,
+      12.025,
+      16.0,
+      16.07
+     ],
+     "from_m": 6.05,
+     "to_m": 7.25,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       12.025,
+       16.0
+      ],
+      [
+       10.775,
+       16.0
+      ],
+      [
+       10.775,
+       16.07
+      ],
+      [
+       12.025,
+       16.07
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      11.450000000000001,
+      11.975000000000001,
+      16.0,
+      16.09
+     ],
+     "from_m": 6.1,
+     "to_m": 7.21,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.975,
+       16.0
+      ],
+      [
+       11.45,
+       16.0
+      ],
+      [
+       11.45,
+       16.09
+      ],
+      [
+       11.975,
+       16.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.825000000000001,
+      11.350000000000001,
+      16.0,
+      16.09
+     ],
+     "from_m": 6.1,
+     "to_m": 7.21,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       11.35,
+       16.0
+      ],
+      [
+       10.825,
+       16.0
+      ],
+      [
+       10.825,
+       16.09
+      ],
+      [
+       11.35,
+       16.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.700000000000003,
+      21.5,
+      12.5,
+      16.0
+     ],
+     "from_m": 5.8,
+     "to_m": 7.3,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      19.835,
+      21.365,
+      16.0,
+      16.05
+     ],
+     "from_m": 5.91,
+     "to_m": 7.39,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       21.365,
+       16.0
+      ],
+      [
+       19.835,
+       16.0
+      ],
+      [
+       19.835,
+       16.05
+      ],
+      [
+       21.365,
+       16.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      19.975,
+      21.225,
+      16.0,
+      16.07
+     ],
+     "from_m": 6.05,
+     "to_m": 7.25,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       21.225,
+       16.0
+      ],
+      [
+       19.975,
+       16.0
+      ],
+      [
+       19.975,
+       16.07
+      ],
+      [
+       21.225,
+       16.07
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      20.65,
+      21.175,
+      16.0,
+      16.09
+     ],
+     "from_m": 6.1,
+     "to_m": 7.21,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       21.175,
+       16.0
+      ],
+      [
+       20.65,
+       16.0
+      ],
+      [
+       20.65,
+       16.09
+      ],
+      [
+       21.175,
+       16.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      20.025,
+      20.55,
+      16.0,
+      16.09
+     ],
+     "from_m": 6.1,
+     "to_m": 7.21,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       20.55,
+       16.0
+      ],
+      [
+       20.025,
+       16.0
+      ],
+      [
+       20.025,
+       16.09
+      ],
+      [
+       20.55,
+       16.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      23.900000000000002,
+      25.7,
+      12.5,
+      16.0
+     ],
+     "from_m": 5.8,
+     "to_m": 7.3,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      24.035,
+      25.564999999999998,
+      16.0,
+      16.05
+     ],
+     "from_m": 5.91,
+     "to_m": 7.39,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       25.565,
+       16.0
+      ],
+      [
+       24.035,
+       16.0
+      ],
+      [
+       24.035,
+       16.05
+      ],
+      [
+       25.565,
+       16.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      24.175,
+      25.425,
+      16.0,
+      16.07
+     ],
+     "from_m": 6.05,
+     "to_m": 7.25,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       25.425,
+       16.0
+      ],
+      [
+       24.175,
+       16.0
+      ],
+      [
+       24.175,
+       16.07
+      ],
+      [
+       25.425,
+       16.07
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      24.849999999999998,
+      25.375,
+      16.0,
+      16.09
+     ],
+     "from_m": 6.1,
+     "to_m": 7.21,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       25.375,
+       16.0
+      ],
+      [
+       24.85,
+       16.0
+      ],
+      [
+       24.85,
+       16.09
+      ],
+      [
+       25.375,
+       16.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      24.224999999999998,
+      24.75,
+      16.0,
+      16.09
+     ],
+     "from_m": 6.1,
+     "to_m": 7.21,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       24.75,
+       16.0
+      ],
+      [
+       24.225,
+       16.0
+      ],
+      [
+       24.225,
+       16.09
+      ],
+      [
+       24.75,
+       16.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.3,
+      17.7,
+      11.5,
+      16.3
+     ],
+     "from_m": 5.4,
+     "to_m": 7.7,
+     "color": "#f4f2ec",
+     "top": "#f4f2ec"
+    },
+    {
+     "rect_m": [
+      14.434999999999999,
+      17.564999999999998,
+      16.3,
+      16.35
+     ],
+     "from_m": 5.510000000000001,
+     "to_m": 7.79,
+     "color": "#f3f1ea",
+     "top": "#f3f1ea",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.565,
+       16.3
+      ],
+      [
+       14.435,
+       16.3
+      ],
+      [
+       14.435,
+       16.35
+      ],
+      [
+       17.565,
+       16.35
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.575,
+      17.425,
+      16.3,
+      16.37
+     ],
+     "from_m": 5.65,
+     "to_m": 7.65,
+     "color": "#57392d",
+     "top": "#57392d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.425,
+       16.3
+      ],
+      [
+       14.575,
+       16.3
+      ],
+      [
+       14.575,
+       16.37
+      ],
+      [
+       17.425,
+       16.37
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.05,
+      17.375,
+      16.3,
+      16.39
+     ],
+     "from_m": 5.7,
+     "to_m": 7.61,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       17.375,
+       16.3
+      ],
+      [
+       16.05,
+       16.3
+      ],
+      [
+       16.05,
+       16.39
+      ],
+      [
+       17.375,
+       16.39
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      14.625,
+      15.95,
+      16.3,
+      16.39
+     ],
+     "from_m": 5.7,
+     "to_m": 7.61,
+     "color": "#4a5660",
+     "top": "#4a5660",
+     "shape": "prism",
+     "plan_m": [
+      [
+       15.95,
+       16.3
+      ],
+      [
+       14.625,
+       16.3
+      ],
+      [
+       14.625,
+       16.39
+      ],
+      [
+       15.95,
+       16.39
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      12.8,
+      13.700000000000001,
+      11.4,
+      12.0
+     ],
+     "from_m": 8.6,
+     "to_m": 10.5,
+     "color": "#955f4f",
+     "top": "#5f524b"
+    },
+    {
+     "rect_m": [
+      18.4,
+      19.299999999999997,
+      11.4,
+      12.0
+     ],
+     "from_m": 8.6,
+     "to_m": 10.5,
+     "color": "#955f4f",
+     "top": "#5f524b"
+    }
+   ]
+  },
+  "evidence": "Heights from the GUGiK surface model. Read off Street View: a white manor between the road and the lake under red tiles: a porch with four columns, rounded steps and a pediment with a round window in the middle, two wings with clipped gables, corner stones and dormers, a brick-red foot, an open columned corner and a balcony on columns towards the lake. Local knowledge, told to this project: people call it the palace. Plan and roof measured on the 0.5 m height model (ridge 9.7 m, porch 8.8 m, wings 8 m). Seen from the road, 130 to 260 m away: the front and the right side; the lake side is drawn from aerial pictures and heights. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1990 and 1999: a manor of the 1990s; local knowledge, told to this project.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View and aerial pictures, ulica Rajgrodzka, August 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-08",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-1223695373",
+  "recipe": "estate_block",
+  "name": "Garaże pałacu, ul. Rajgrodzka 186",
+  "anchors": {
+   "front": [
+    22.92932,
+    53.86008
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": 0.1,
+   "colors": {
+    "wall": "#efece4",
+    "roof": "#ab5444",
+    "gable": "#efece4",
+    "trim": "#efece4",
+    "frame": "#efece4",
+    "glass": "#4a5660",
+    "plinth": "#845044",
+    "base": "#845044",
+    "sheet": "#ab5444",
+    "accent": "#76463b"
+   },
+   "outline_m": [
+    [
+     1.3,
+     10.0,
+     0.6,
+     21.2
+    ]
+   ],
+   "bodies": [
+    {
+     "rect_m": [
+      1.3,
+      10.0,
+      0.6,
+      21.2
+     ],
+     "height_m": 3.2,
+     "plinth_m": 0.1,
+     "color": "#efece4"
+    }
+   ],
+   "stacks": [],
+   "paint": [],
+   "roofs": [
+    {
+     "kind": "hip",
+     "ridge": "perpendicular",
+     "rect_m": [
+      1.3,
+      10.0,
+      0.6,
+      21.2
+     ],
+     "eave_m": 3.2,
+     "ridge_m": 6.0,
+     "overhang_m": 0.5,
+     "color": "#ab5444"
+    }
+   ],
+   "chimneys": [],
+   "blocks": [
+    {
+     "rect_m": [
+      10.0,
+      10.05,
+      2.25,
+      6.1499999999999995
+     ],
+     "from_m": 0,
+     "to_m": 2.6,
+     "color": "#e0dbd0",
+     "top": "#e0dbd0",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       2.25
+      ],
+      [
+       10.0,
+       6.15
+      ],
+      [
+       10.05,
+       6.15
+      ],
+      [
+       10.05,
+       2.25
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.08,
+      2.45,
+      5.949999999999999
+     ],
+     "from_m": 0,
+     "to_m": 2.45,
+     "color": "#76463b",
+     "top": "#76463b",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       2.45
+      ],
+      [
+       10.0,
+       5.95
+      ],
+      [
+       10.08,
+       5.95
+      ],
+      [
+       10.08,
+       2.45
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      2.45,
+      5.949999999999999
+     ],
+     "from_m": 0.47,
+     "to_m": 0.51,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       2.45
+      ],
+      [
+       10.0,
+       5.95
+      ],
+      [
+       10.1,
+       5.95
+      ],
+      [
+       10.1,
+       2.45
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      2.45,
+      5.949999999999999
+     ],
+     "from_m": 0.96,
+     "to_m": 1.0,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       2.45
+      ],
+      [
+       10.0,
+       5.95
+      ],
+      [
+       10.1,
+       5.95
+      ],
+      [
+       10.1,
+       2.45
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      2.45,
+      5.949999999999999
+     ],
+     "from_m": 1.45,
+     "to_m": 1.49,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       2.45
+      ],
+      [
+       10.0,
+       5.95
+      ],
+      [
+       10.1,
+       5.95
+      ],
+      [
+       10.1,
+       2.45
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      2.45,
+      5.949999999999999
+     ],
+     "from_m": 1.94,
+     "to_m": 1.98,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       2.45
+      ],
+      [
+       10.0,
+       5.95
+      ],
+      [
+       10.1,
+       5.95
+      ],
+      [
+       10.1,
+       2.45
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.05,
+      8.950000000000001,
+      12.85
+     ],
+     "from_m": 0,
+     "to_m": 2.6,
+     "color": "#e0dbd0",
+     "top": "#e0dbd0",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       8.95
+      ],
+      [
+       10.0,
+       12.85
+      ],
+      [
+       10.05,
+       12.85
+      ],
+      [
+       10.05,
+       8.95
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.08,
+      9.15,
+      12.65
+     ],
+     "from_m": 0,
+     "to_m": 2.45,
+     "color": "#76463b",
+     "top": "#76463b",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       9.15
+      ],
+      [
+       10.0,
+       12.65
+      ],
+      [
+       10.08,
+       12.65
+      ],
+      [
+       10.08,
+       9.15
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      9.15,
+      12.65
+     ],
+     "from_m": 0.47,
+     "to_m": 0.51,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       9.15
+      ],
+      [
+       10.0,
+       12.65
+      ],
+      [
+       10.1,
+       12.65
+      ],
+      [
+       10.1,
+       9.15
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      9.15,
+      12.65
+     ],
+     "from_m": 0.96,
+     "to_m": 1.0,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       9.15
+      ],
+      [
+       10.0,
+       12.65
+      ],
+      [
+       10.1,
+       12.65
+      ],
+      [
+       10.1,
+       9.15
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      9.15,
+      12.65
+     ],
+     "from_m": 1.45,
+     "to_m": 1.49,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       9.15
+      ],
+      [
+       10.0,
+       12.65
+      ],
+      [
+       10.1,
+       12.65
+      ],
+      [
+       10.1,
+       9.15
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      9.15,
+      12.65
+     ],
+     "from_m": 1.94,
+     "to_m": 1.98,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       9.15
+      ],
+      [
+       10.0,
+       12.65
+      ],
+      [
+       10.1,
+       12.65
+      ],
+      [
+       10.1,
+       9.15
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.05,
+      15.65,
+      19.55
+     ],
+     "from_m": 0,
+     "to_m": 2.6,
+     "color": "#e0dbd0",
+     "top": "#e0dbd0",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       15.65
+      ],
+      [
+       10.0,
+       19.55
+      ],
+      [
+       10.05,
+       19.55
+      ],
+      [
+       10.05,
+       15.65
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.08,
+      15.85,
+      19.35
+     ],
+     "from_m": 0,
+     "to_m": 2.45,
+     "color": "#76463b",
+     "top": "#76463b",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       15.85
+      ],
+      [
+       10.0,
+       19.35
+      ],
+      [
+       10.08,
+       19.35
+      ],
+      [
+       10.08,
+       15.85
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      15.85,
+      19.35
+     ],
+     "from_m": 0.47,
+     "to_m": 0.51,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       15.85
+      ],
+      [
+       10.0,
+       19.35
+      ],
+      [
+       10.1,
+       19.35
+      ],
+      [
+       10.1,
+       15.85
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      15.85,
+      19.35
+     ],
+     "from_m": 0.96,
+     "to_m": 1.0,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       15.85
+      ],
+      [
+       10.0,
+       19.35
+      ],
+      [
+       10.1,
+       19.35
+      ],
+      [
+       10.1,
+       15.85
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      15.85,
+      19.35
+     ],
+     "from_m": 1.45,
+     "to_m": 1.49,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       15.85
+      ],
+      [
+       10.0,
+       19.35
+      ],
+      [
+       10.1,
+       19.35
+      ],
+      [
+       10.1,
+       15.85
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.1,
+      15.85,
+      19.35
+     ],
+     "from_m": 1.94,
+     "to_m": 1.98,
+     "color": "#5a352d",
+     "top": "#5a352d",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       15.85
+      ],
+      [
+       10.0,
+       19.35
+      ],
+      [
+       10.1,
+       19.35
+      ],
+      [
+       10.1,
+       15.85
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      16.2,
+      20.8,
+      -6.3,
+      -1.7000000000000002
+     ],
+     "from_m": 0,
+     "to_m": 0.5,
+     "color": "#d9d5cb",
+     "top": "#6f93a3",
+     "shape": "prism",
+     "plan_m": [
+      [
+       20.8,
+       -4.0
+      ],
+      [
+       20.11,
+       -2.39
+      ],
+      [
+       18.5,
+       -1.7
+      ],
+      [
+       16.89,
+       -2.39
+      ],
+      [
+       16.2,
+       -4.0
+      ],
+      [
+       16.89,
+       -5.61
+      ],
+      [
+       18.5,
+       -6.3
+      ],
+      [
+       20.11,
+       -5.61
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      18.2,
+      18.8,
+      -4.3,
+      -3.7
+     ],
+     "from_m": 0.4,
+     "to_m": 1.3,
+     "color": "#e6e2d8",
+     "top": "#e6e2d8",
+     "shape": "column"
+    },
+    {
+     "rect_m": [
+      17.7,
+      19.3,
+      -4.8,
+      -3.2
+     ],
+     "from_m": 1.3,
+     "to_m": 1.5,
+     "color": "#e6e2d8",
+     "top": "#e6e2d8",
+     "shape": "column"
+    }
+   ]
+  },
+  "evidence": "Heights from the GUGiK surface model. Read off Street View: a low white row of three brown-red gates under a hipped red roof, with a small fountain on the drive beside it. Seen from the road and on aerial pictures. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1990 and 2010: garages of the manor, the same tiles.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View and aerial pictures, ulica Rajgrodzka, August 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-08",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
   "target": "building-osm-way-440042655",
   "recipe": "town_house",
   "name": "Dom, ul. Tartaczna 12",
@@ -1559366,20 +1571094,20 @@
     {
      "side": "front",
      "at_m": 0.4,
-     "base_m": 3.42,
+     "base_m": 3.45,
      "height_m": 0.22,
      "text": "ZABIA 1",
      "color": "#2f3336",
-     "out_m": 0.05
+     "out_m": 1.63
     },
     {
      "side": "front",
      "at_m": 0.415,
-     "base_m": 3.42,
+     "base_m": 3.45,
      "height_m": 0.22,
      "text": "ZABIA 1",
      "color": "#2f3336",
-     "out_m": 0.05
+     "out_m": 1.63
     }
    ],
    "blocks": [
@@ -1561277,11 +1573005,11 @@
     {
      "rect_m": [
       -1.2,
-      -1.04,
+      -1.12,
       -0.1,
       0.35
      ],
-     "from_m": 1.58,
+     "from_m": 1.961,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561291,13 +1573019,13 @@
       [
        -0.1,
        0.35,
-       1.58,
+       1.961,
        3.4
       ],
       [
        -0.1,
        0.35,
-       1.82,
+       2.239,
        3.4
       ]
      ],
@@ -1561308,12 +1573036,12 @@
     },
     {
      "rect_m": [
-      9.64,
+      9.72,
       9.8,
       -0.1,
       0.35
      ],
-     "from_m": 1.58,
+     "from_m": 1.961,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561323,13 +1573051,13 @@
       [
        -0.1,
        0.35,
-       1.82,
+       2.239,
        3.4
       ],
       [
        -0.1,
        0.35,
-       1.58,
+       1.961,
        3.4
       ]
      ],
@@ -1561340,12 +1573068,12 @@
     },
     {
      "rect_m": [
+      -1.12,
       -1.04,
-      -0.88,
       -0.1,
       0.35
      ],
-     "from_m": 1.82,
+     "from_m": 2.239,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561355,13 +1573083,141 @@
       [
        -0.1,
        0.35,
-       1.82,
+       2.239,
        3.4
       ],
       [
        -0.1,
        0.35,
-       2.06,
+       2.4665,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      9.64,
+      9.72,
+      -0.1,
+      0.35
+     ],
+     "from_m": 2.239,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       2.4665,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       2.239,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      -1.04,
+      -0.96,
+      -0.1,
+      0.35
+     ],
+     "from_m": 2.4665,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       2.4665,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       2.6215,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      9.56,
+      9.64,
+      -0.1,
+      0.35
+     ],
+     "from_m": 2.4665,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       2.6215,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       2.4665,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      -0.96,
+      -0.88,
+      -0.1,
+      0.35
+     ],
+     "from_m": 2.6215,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       2.6215,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       2.7405,
        3.4
       ]
      ],
@@ -1561373,11 +1573229,11 @@
     {
      "rect_m": [
       9.48,
-      9.64,
+      9.56,
       -0.1,
       0.35
      ],
-     "from_m": 1.82,
+     "from_m": 2.6215,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561387,13 +1573243,13 @@
       [
        -0.1,
        0.35,
-       2.06,
+       2.7405,
        3.4
       ],
       [
        -0.1,
        0.35,
-       1.82,
+       2.6215,
        3.4
       ]
      ],
@@ -1561405,11 +1573261,11 @@
     {
      "rect_m": [
       -0.88,
-      -0.72,
+      -0.8,
       -0.1,
       0.35
      ],
-     "from_m": 2.06,
+     "from_m": 2.7405,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561419,13 +1573275,77 @@
       [
        -0.1,
        0.35,
-       2.06,
+       2.7405,
        3.4
       ],
       [
        -0.1,
        0.35,
-       2.3,
+       2.835,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      9.4,
+      9.48,
+      -0.1,
+      0.35
+     ],
+     "from_m": 2.7405,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       2.835,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       2.7405,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      -0.8,
+      -0.72,
+      -0.1,
+      0.35
+     ],
+     "from_m": 2.835,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       2.835,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       2.9105,
        3.4
       ]
      ],
@@ -1561437,11 +1573357,11 @@
     {
      "rect_m": [
       9.32,
-      9.48,
+      9.4,
       -0.1,
       0.35
      ],
-     "from_m": 2.06,
+     "from_m": 2.835,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561451,13 +1573371,13 @@
       [
        -0.1,
        0.35,
-       2.3,
+       2.9105,
        3.4
       ],
       [
        -0.1,
        0.35,
-       2.06,
+       2.835,
        3.4
       ]
      ],
@@ -1561469,11 +1573389,11 @@
     {
      "rect_m": [
       -0.72,
-      -0.56,
+      -0.64,
       -0.1,
       0.35
      ],
-     "from_m": 2.3,
+     "from_m": 2.9105,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561483,13 +1573403,77 @@
       [
        -0.1,
        0.35,
-       2.3,
+       2.9105,
        3.4
       ],
       [
        -0.1,
        0.35,
-       2.54,
+       2.971,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      9.24,
+      9.32,
+      -0.1,
+      0.35
+     ],
+     "from_m": 2.9105,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       2.971,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       2.9105,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      -0.64,
+      -0.56,
+      -0.1,
+      0.35
+     ],
+     "from_m": 2.971,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       2.971,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       3.0185,
        3.4
       ]
      ],
@@ -1561501,11 +1573485,11 @@
     {
      "rect_m": [
       9.16,
-      9.32,
+      9.24,
       -0.1,
       0.35
      ],
-     "from_m": 2.3,
+     "from_m": 2.971,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561515,13 +1573499,13 @@
       [
        -0.1,
        0.35,
-       2.54,
+       3.0185,
        3.4
       ],
       [
        -0.1,
        0.35,
-       2.3,
+       2.971,
        3.4
       ]
      ],
@@ -1561533,11 +1573517,11 @@
     {
      "rect_m": [
       -0.56,
-      -0.4,
+      -0.48,
       -0.1,
       0.35
      ],
-     "from_m": 2.54,
+     "from_m": 3.0185,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561547,13 +1573531,77 @@
       [
        -0.1,
        0.35,
-       2.54,
+       3.0185,
        3.4
       ],
       [
        -0.1,
        0.35,
-       2.78,
+       3.054,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      9.08,
+      9.16,
+      -0.1,
+      0.35
+     ],
+     "from_m": 3.0185,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       3.054,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       3.0185,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      -0.48,
+      -0.4,
+      -0.1,
+      0.35
+     ],
+     "from_m": 3.054,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       3.054,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       3.079,
        3.4
       ]
      ],
@@ -1561565,11 +1573613,11 @@
     {
      "rect_m": [
       9.0,
-      9.16,
+      9.08,
       -0.1,
       0.35
      ],
-     "from_m": 2.54,
+     "from_m": 3.054,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561579,13 +1573627,13 @@
       [
        -0.1,
        0.35,
-       2.78,
+       3.079,
        3.4
       ],
       [
        -0.1,
        0.35,
-       2.54,
+       3.054,
        3.4
       ]
      ],
@@ -1561597,11 +1573645,11 @@
     {
      "rect_m": [
       -0.4,
-      -0.24,
+      -0.32,
       -0.1,
       0.35
      ],
-     "from_m": 2.78,
+     "from_m": 3.079,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561611,13 +1573659,77 @@
       [
        -0.1,
        0.35,
-       2.78,
+       3.079,
        3.4
       ],
       [
        -0.1,
        0.35,
-       3.02,
+       3.094,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      8.92,
+      9.0,
+      -0.1,
+      0.35
+     ],
+     "from_m": 3.079,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       3.094,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       3.079,
+       3.4
+      ]
+     ],
+     "caps": [
+      false,
+      false
+     ]
+    },
+    {
+     "rect_m": [
+      -0.32,
+      -0.24,
+      -0.1,
+      0.35
+     ],
+     "from_m": 3.094,
+     "to_m": 3.4,
+     "color": "#e9e6df",
+     "top": "#e9e6df",
+     "shape": "loft",
+     "axis": "t",
+     "ends_m": [
+      [
+       -0.1,
+       0.35,
+       3.094,
+       3.4
+      ],
+      [
+       -0.1,
+       0.35,
+       3.104,
        3.4
       ]
      ],
@@ -1561629,11 +1573741,11 @@
     {
      "rect_m": [
       8.84,
-      9.0,
+      8.92,
       -0.1,
       0.35
      ],
-     "from_m": 2.78,
+     "from_m": 3.094,
      "to_m": 3.4,
      "color": "#e9e6df",
      "top": "#e9e6df",
@@ -1561643,13 +1573755,13 @@
       [
        -0.1,
        0.35,
-       3.02,
+       3.104,
        3.4
       ],
       [
        -0.1,
        0.35,
-       2.78,
+       3.094,
        3.4
       ]
      ],
@@ -1566227,11 +1578339,11 @@
      "rect_m": [
       -0.209,
       -0.179,
-      -0.15,
-      -0.12
+      -0.13,
+      -0.1
      ],
-     "from_m": 3.662,
-     "to_m": 3.691,
+     "from_m": 3.692,
+     "to_m": 3.721,
      "color": "#2f3336",
      "top": "#2f3336"
     },

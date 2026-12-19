@@ -269,6 +269,7 @@ SIDES = {
     "245891481": dict(left=dict(clear=True, stacks=pane("left", 5.5, .95, .65, 7.0, 5.5) + pane("left", 3.0, .95, .65, 7.0))),
     "245946325": dict(right=dict(stacks=pane("right", 4.3, 1.1, .8, 3.4))),
     "245946324": dict(left=dict(stacks=pane("left", 4.6, 1.3, 1.1, 4.7)), right=dict(stacks=pane("right", 4.6, 1.25, 1.0, 4.9) + pane("right", 1.1, 1.6, 1.0, 2.7, 6.7))),
+    "245481821": dict(left=dict(openings=row(4.1, 1.05, 1.25, 5.05) + row(1.0, 1.4, 1.3, 2.98))), "244854903": dict(left=dict(openings=row(4.2, 1.1, 1.05, 7.6))),
     "245877674": dict(left=dict(openings=[])), "245877676": dict(right=dict(openings=[])), "245877215": dict(left=dict(plain=True, openings=row(10.25, 1.1, .8, 5.1, 7.1)), right=dict(plain=True, openings=row(10.25, 1.1, .8, 5.2, 7.1))),                        # blind walls
     "245166446": dict(left=dict(openings=row(1.3, 1.5, 1.2, 3.0, frame=W)), right=dict(openings=row(.1, 2.1, 1.1, 8.1, frame="#b9b4a8", color="#7a6c5c"))),
 }

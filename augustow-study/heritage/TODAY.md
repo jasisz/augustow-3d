@@ -467,3 +467,24 @@ Street View of September 2024 and visitors' panoramas of 2019. All sixteen block
 - Seen in full: the entrance sides of 2, 3, 6, 7, 15, 19 and 23, the car park side of 4, the balcony sides of 5, 15 and 21, most ends.
 - Known only from pictures of 2019, before the last painting: the inner sides of 3 and 4 and the garden side of 6. They are drawn in the present colours of the other sides.
 - Estimates: both ends of 4, the left end of 1, the ends of 7, the entrance sides of 11 and 21, the street side of 19 behind trees, one end each of 5, 9, 11, 13 and 23; everywhere which balconies are glazed and the order of rails.
+
+## Ul. Orzeszkowej (batch 17)
+
+Street View of June 2019 and October 2023 (number 1), August 2024 (2 to 7) and July 2012 (8 to 22). Heights and plans from the national surface model.
+
+- 1 is drawn piece by piece: hooded dormer, half-timbered porch, garden wing with a lozenge balustrade, carved balcony under the half hip.
+- 3a and 21 have roofs whose ridge stands out of the middle. 4 is wrapped in ivy; which openings the leaves hide is not known.
+- 12 and 14, 15 and 17, 16 and 18, 20 and 22 are double houses, each half with its own colour and finish.
+- 3 had its roof open for renewal in August 2024; it is drawn finished in red, the real colour is not known.
+- 18 was an unfinished shell in July 2012 and is drawn so; colours of 8 to 22 are those of 2012.
+- Estimates: the right sides of 5 and 7, both sides of 19 and 21, the ground floor of 11 behind thujas, the fronts of 15 and 17 behind spruces, all rears.
+- Not drawn: the old barn at the south-east end (way 440236572), no address.
+
+## Ul. Sosnowa (batch 17)
+
+Street View of August 2024. Heights and plans from the national surface model.
+
+- Old timber houses drawn piece by piece: 6 with a glazed turret, 12 with a gabled porch, 14 with a boarded turret and lozenge slates, 18 with a balcony on carved posts, 20 of bare logs; 9 is a plainer one.
+- 11 stands behind pines and was not seen from ul. Sosnowa nor from ul. Zacisze: only its shape is measured, every opening is an estimate.
+- Estimates: the left sides of 3 and 5, the left half of 8, the left part of 7, the upper floor of 9a, parts of 10 and 10a behind trees, the garage doors in the base of 6, all rears.
+- Advertising boards on fences are left out.

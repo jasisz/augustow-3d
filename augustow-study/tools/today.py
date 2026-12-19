@@ -4948,9 +4948,9 @@ def _zabia(h):
     strip(o, 9.2, 9.8, 3.5, 10.6, 0.3)
     _arcade(o, [(-1.2, 2.0), (3.0, 5.8)], -0.1, 0.35, 2.75, 3.2, 3.75, white)
     o.block(5.8, 9.8, -0.1, 0.35, 3.1, 3.75, white)
-    for k in range(6):                                                              # the quarter arches at both ends
+    for k in range(12):                                                             # the quarter arches at both ends
         for a, s in ((-1.2, 1), (9.8, -1)):
-            o.block(*sorted((a + s * 0.16 * k, a + s * 0.16 * (k + 1))), -0.1, 0.35, 1.7 + 0.24 * k, 3.4, white)
+            o.block(*sorted((a + s * 0.08 * k, a + s * 0.08 * (k + 1))), -0.1, 0.35, 1.7 + 1.4 * (1 - (1 - (k + 0.5) / 12) ** 2) ** 0.5, 3.4, white)
     for t in (2.25, 2.75, 5.6, 6.1):
         _pillar(o, t, 0.1, 0.17, 0.0, 2.9, white)
     strip(o, -1.1, 7.0, -0.2, 0.75, 1.0, -0.4, -1.1)
@@ -4977,7 +4977,7 @@ def _zabia(h):
     stack(o, 8.0, 6.4, 15.5, 17.2, (1.3, 0.6), "#b99a78")
     for t in (2.2, 6.75):
         o.box("front", 0, t - 0.05, t + 0.05, 0.2, 0.3, 0.2, 9.8, dark)
-    o.text("front", -0.1, 0.4, 3.42, 0.22, "ŻABIA 1", "#2f3336", out=0.05, bold=2)
+    o.text("front", 1.5, 0.4, 3.45, 0.22, "ŻABIA 1", "#2f3336", out=1.63, bold=2)
     add(o, 250102559, "Dom z podcieniem, ul. Żabia 1", [22.9773841, 53.8427429], [[-1.2, 9.8, 0, 12.8]],
         dict(wall=olive, roof=slate, plinth=base),
         "11 x 12.8 m (1.3 m to the left of the map), eaves 10 m, ridge 16.4 m along the street, the middle part 3.9 m wide with a round top at 14.6 m.",
@@ -18777,6 +18777,1187 @@ def _norwida(h):
     return E
 
 
+def _slab(o, t0, t1, d0, d1, y0, y1, color, thick=0.18, axis="d", floor=None, wall=None):
+    """A flat slanting plate whose top runs from y0 to y1 along `axis`; with `floor` the wall below it is closed down to that height."""
+    a, b = (t0, t1) if axis == "d" else (d0, d1)
+    o.block(t0, t1, d0, d1, min(y0, y1) - thick, max(y0, y1), color, color)
+    o.j.blocks[-1].update(shape="loft", axis=axis, ends_m=[[a, b, y0 - thick, y0], [a, b, y1 - thick, y1]], caps=[True, True])
+    if floor is not None:
+        o.block(t0, t1, d0, d1, floor, max(y0, y1) - thick, wall, wall)
+        o.j.blocks[-1].update(shape="loft", axis=axis, ends_m=[[a, b, floor, y0 - thick], [a, b, floor, y1 - thick]], caps=[True, True])
+
+
+def _askew(o, t0, top_t, t1, d0, d1, left, right, top, foot, wall, roof, front=0.6, back=0.3, over=0.4):
+    """A roof across the street whose ridge is out of the middle: two unequal slopes and the two gable walls below them."""
+    for a, b, ya, yb in ((t0, top_t, left, top), (top_t, t1, top, right)):
+        for c, e in ((d0, d0 + 0.3), (d1 - 0.3, d1)):
+            o.block(a, b, c, e, foot, max(ya, yb) - 0.1, wall, wall)
+            o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[c, e, foot, ya - 0.1], [c, e, foot, yb - 0.1]], caps=[True, True])
+    p, q = (top - left) / (top_t - t0), (top - right) / (t1 - top_t)
+    _slab(o, t0 - over, top_t, d0 - front, d1 + back, left - p * over, top, roof, 0.2, "t")
+    _slab(o, top_t, t1 + over, d0 - front, d1 + back, top, right - q * over, roof, 0.2, "t")
+
+
+def _brace(o, side, line, a, b, y0, y1, color, thick=0.14, out=0.05):
+    """A straight beam on a wall that climbs from (a, y0) to (b, y1)."""
+    sign = -1 if side in ("front", "left") else 1
+    c, e = sorted((line - sign * 0.03, line + sign * out))
+    a, b, y0, y1 = (a, b, y0, y1) if a < b else (b, a, y1, y0)
+    o.block(*((a, b, c, e) if side in ("front", "back") else (c, e, a, b)), min(y0, y1), max(y0, y1) + thick, color)
+    o.j.blocks[-1].update(shape="loft", axis="t" if side in ("front", "back") else "d", ends_m=[[c, e, y0, y0 + thick], [c, e, y1, y1 + thick]], caps=[True, True])
+
+
+def _diamond(o, side, line, at, y, w, h, color, out=0.04):
+    """A lozenge standing on its point, flat on a wall."""
+    sign = -1 if side in ("front", "left") else 1
+    c, e = sorted((line, line + sign * out))
+    for a, b, k in ((at - w / 2, at, 1), (at, at + w / 2, 0)):
+        o.block(*((a, b, c, e) if side in ("front", "back") else (c, e, a, b)), y - h / 2, y + h / 2, color)
+        thin, full = [c, e, y - 0.01, y + 0.01], [c, e, y - h / 2, y + h / 2]
+        o.j.blocks[-1].update(shape="loft", axis="t" if side in ("front", "back") else "d", ends_m=[thin, full] if k else [full, thin], caps=[True, True])
+
+
+def _sash(o, side, line, a, b, low, high, cols, rows, frame="#f0efeb", glass="#4a555b", bar=0.05, out=0.05):
+    """A wide glazing of many small panes."""
+    o.box(side, line, a, b, -0.02, out, low, high, glass)
+    for k in range(cols + 1):
+        t = a + (b - a) * k / cols
+        o.box(side, line, max(a, t - bar / 2), min(b, t + bar / 2), out, out + 0.04, low, high, frame)
+    for k in range(rows + 1):
+        y = low + (high - low) * k / rows
+        o.box(side, line, a, b, out, out + 0.04, max(low, y - bar / 2), min(high, y + bar / 2), frame)
+
+
+def _boards(o, side, line, a, b, out, low, high, color, n=5, posts=3):
+    """A balcony front of lying boards with gaps."""
+    step = (high - low) / n
+    for k in range(n):
+        o.box(side, line, a, b, out - 0.04, out, low + step * k + 0.03, low + step * (k + 1) - 0.03, color)
+    for k in range(posts):
+        t = a + 0.04 + (b - a - 0.08) * k / (posts - 1)
+        o.box(side, line, t - 0.04, t + 0.04, out - 0.1, out - 0.03, low - 0.1, high + 0.02, color)
+
+
+def _orzeszkowej(h):
+    """Ul. Elizy Orzeszkowej, odd and even side. Flags, company plates and half-built scaffolds are left out on purpose."""
+    brown, steel, white = "#6a4634", "#4a4e52", "#f0efeb"
+    spots = {
+        "1": (247159929, 22.9721634, 53.8516593), "2": (247160403, 22.9729687, 53.8512786), "3": (247160400, 22.9730131, 53.8512576),
+        "3a": (247160413, 22.9732587, 53.8511416), "4": (247160405, 22.9732087, 53.8511652), "5": (247160398, 22.9734549, 53.8510489),
+        "7": (247160409, 22.9736761, 53.8509442), "8": (246799389, 22.9738251, 53.8508725), "9": (247160397, 22.9738716, 53.8508502),
+        "10": (247160407, 22.9740723, 53.8507536), "11": (247160399, 22.9740392, 53.8507696), "12": (247160408, 22.9742945, 53.8506467),
+        "13": (247160411, 22.9742353, 53.8506752), "14": (247160396, 22.9743922, 53.8505997), "15": (247160410, 22.9744385, 53.8505775),
+        "16": (247160402, 22.9745706, 53.8505139), "17": (247160415, 22.9745277, 53.8505345), "18": (247160395, 22.9746743, 53.8504640),
+        "19": (247160401, 22.9747317, 53.8504364), "20": (247160404, 22.9748494, 53.8503798), "21": (247160406, 22.9749971, 53.8503087),
+        "22": (247160412, 22.9749552, 53.8503289),
+    }
+    SEEN = {
+        "1": dict(left=[(0.3, 0.9, 5.0, 6.3), (0.7, 0.9, 5.0, 6.3), (0.25, 1.0, 1.9, 3.2), (0.78, 1.0, 1.9, 3.2)], right=[]),
+        "2": dict(left=[(0.5, 1.2, 4.6, 6.0), (0.82, 1.2, 4.6, 6.0)], right=[(0.3, 0.7, 4.6, 6.0), (0.65, 1.4, 4.6, 6.0), (0.65, 1.4, 1.6, 3.0)]),
+        "3a": dict(right=[(0.35, 0.7, 6.4, 7.5), (0.65, 0.7, 4.0, 5.1)]),
+        "4": dict(left=[]),
+        "5": dict(left=[(0.75, 1.1, 4.4, 5.8)]),
+        "7": dict(left=[]),
+        "8": dict(left=[(0.5, 0.8, 3.7, 4.6)]),
+        "9": dict(right=[(0.62, 1.0, 5.2, 6.5)], left=[(0.5, 1.0, 5.2, 6.5), (0.3, 0.7, 2.0, 3.0)]),
+        "10": dict(left=[(0.5, 1.0, 5.1, 6.4), (0.35, 0.6, 1.4, 3.2)], right=[(0.72, 1.0, 5.1, 6.6)]),
+        "12": dict(right=[(0.45, 0.7, 4.1, 5.0)]),
+        "14": dict(left=[(0.2, 0.9, 5.5, 6.9), (0.48, 0.5, 5.5, 6.9), (0.2, 0.9, 2.8, 4.2), (0.48, 0.5, 2.8, 4.2), (0.2, 0.8, 0.6, 1.1)]),
+        "13": dict(left=[], right=[(0.5, 1.0, 5.2, 6.6), (0.5, 1.0, 2.4, 3.8), (0.3, 0.7, 0.5, 0.95), (0.7, 0.7, 0.5, 0.95)]),
+        "15": dict(left=[(0.3, 0.7, 7.1, 7.5), (0.6, 0.7, 7.1, 7.5), (0.45, 0.8, 0.6, 1.1), (0.75, 0.8, 0.6, 1.1)]),
+        "17": dict(right=[(0.55, 0.8, 4.9, 6.2), (0.8, 0.8, 4.9, 6.2), (0.55, 0.8, 2.2, 3.5), (0.8, 0.8, 2.2, 3.5)]),
+        "18": dict(left=[]),
+        "20": dict(right=[(0.22, 0.6, 5.9, 6.9), (0.42, 0.6, 5.9, 6.9), (0.22, 0.6, 3.1, 4.1), (0.42, 0.6, 3.1, 4.1)]),
+        "21": dict(),
+    }
+    (_School, E, add, pane, leaf, stack, lean, slope, skylight, flight, many, balcony, stairs, tilt, white, brown, red_brick, steel, black, door_wood, cube, log, low_age, late, new, shell, wing, wins, rest, attic, creeper, panels, slots, terrace, put, unseen, dom) = _row_kit(h, "ul. Orzeszkowej", spots, SEEN)
+    twelve = "Street View of July 2012; the house may have been painted since."
+
+    # --- 1: the white house with the carved balcony
+    def one(o):
+        beam, tile, green, cream = "#4a3026", "#7a4a3c", "#2f5a48", "#eceae4"
+        o.box("front", 0, 0, 11.1, 0, 0.05, 3.55, 3.7, "#d8d4ca")
+        o.box("front", 0, -0.3, 11.4, 0, 0.35, 5.62, 5.82, beam)
+        # the wide dormer with slanting sides
+        a, b, p, q, low, high = 2.9, 8.3, 3.7, 7.5, 6.0, 8.5
+        for c, e, x, y in ((a, p, low, high), (p, q, high, high), (q, b, high, low)):
+            o.block(c, e, 0.35, 3.0, low - 0.3, max(x, y), cream, tile)
+            o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[0.35, 3.0, low - 0.3, x], [0.35, 3.0, low - 0.3, y]], caps=[True, True])
+        _slab(o, a - 0.1, p, -0.05, 3.1, low - 0.2, high + 0.12, beam, 0.2, "t")
+        _slab(o, q, b + 0.1, -0.05, 3.1, high + 0.12, low - 0.2, beam, 0.2, "t")
+        _slab(o, p - 0.05, q + 0.05, -0.1, 3.6, high + 0.1, high + 0.75, tile, 0.2)
+        o.box("front", 0.35, p, q, 0, 0.1, high - 0.25, high, beam)
+        pane(o, "front", 0.35, 4.75, 6.45, 6.75, 8.05, green, panes=4, transom=0.6)
+        for c in (4.8, 5.7):
+            o.box("front", 0.35, c, c + 0.75, 0.05, 0.3, 6.45, 6.68, beam)
+            for k in range(5):
+                o.box("front", 0.35, c + 0.02 + 0.15 * k, c + 0.14 + 0.15 * k, 0.07, 0.3, 6.68, 6.85, ("#c8434a", "#e2868c", "#5f7f46")[k % 3])
+        for y0, y1 in ((4.0, 5.35), (1.6, 3.1)):
+            o.box("front", 0, 5.0, 7.0, 0, 0.07, y0 - 0.16, y1 + 0.16, "#f6f4ee")
+            o.box("front", 0, 4.9, 7.1, 0, 0.16, y1 + 0.16, y1 + 0.28, "#d8d4ca")
+            o.box("front", 0, 4.95, 7.05, 0, 0.14, y0 - 0.24, y0 - 0.16, "#d8d4ca")
+            pane(o, "front", 0, 5.2, 6.8, y0, y1, green, panes=3, transom=0.65, out=0.1)
+        # the half-timbered porch at the left corner
+        o.block(-0.05, 3.3, -1.6, 0, -0.5, 2.95, cream)
+        for t in (0.0, 1.05, 2.2, 3.2):
+            o.box("front", -1.6, t - 0.06, t + 0.08, 0, 0.06, 0.4, 2.95, beam)
+        for y in (0.4, 1.5, 2.8):
+            o.box("front", -1.6, -0.05, 3.3, 0, 0.06, y, y + 0.15, beam)
+            o.box("left", -0.05, -1.6, 0, 0, 0.06, y, y + 0.15, beam)
+        _brace(o, "front", -1.6, 0.05, 1.0, 0.5, 1.45, beam)
+        _brace(o, "front", -1.6, 2.3, 3.15, 1.45, 0.5, beam)
+        pane(o, "front", -1.6, 1.2, 2.1, 1.65, 2.7, green, panes=2)
+        lean(o, "front", 0, -2.0, -0.3, 3.6, 4.1, 2.95, tile, 0.2)
+        # the garden wing on the right with its balustrade
+        o.block(8.1, 11.2, -2.3, 0, -0.5, 0.45, "#b5afa5")
+        for side, line, c, e in (("front", -2.3, 8.1, 11.2), ("right", 11.2, -2.3, 0)):
+            o.box(side, line, c, e, -0.15, 0, 0.45, 1.35, cream)
+            o.box(side, line, c - 0.05, e + 0.05, -0.2, 0.06, 1.35, 1.45, "#d8d4ca")
+            for k in range(round((e - c) / 0.75)):
+                _diamond(o, side, line, c + 0.4 + 0.75 * k, 0.9, 0.55, 0.6, "#b9a58c")
+        for t in (8.2, 9.65, 11.1):
+            o.block(t - 0.07, t + 0.07, -2.25, -2.1, 1.45, 2.75, beam)
+        for t, s in ((8.2, 1), (9.65, 1), (9.65, -1), (11.1, -1)):
+            _brace(o, "front", -2.2, t, t + s * 0.4, 2.3, 2.65, beam, 0.1)
+        lean(o, "front", 0, -2.6, 7.9, 11.5, 3.5, 2.75, tile, 0.15)
+        _sash(o, "front", 0, 8.6, 10.6, 0.5, 2.6, 4, 4, green)
+        # the dark carved balcony under the half hip
+        o.box("right", 11.1, 2.0, 7.0, 0, 1.25, 3.9, 4.1, beam)
+        for k in range(26):
+            c = 2.02 + 0.19 * k
+            o.box("right", 11.1, c, c + 0.15, 1.18, 1.24, 4.1 if k % 2 else 4.0, 5.05, "#4f3226")
+        for k in range(6):
+            _diamond(o, "right", 12.36, 2.45 + 0.8 * k, 4.6, 0.3, 0.45, "#8a6a50")
+        o.box("right", 11.1, 1.95, 7.05, 1.1, 1.3, 5.02, 5.14, beam)
+        for c in (2.06, 4.5, 6.94):
+            o.box("right", 11.1, c - 0.07, c + 0.07, 1.1, 1.24, 4.1, 7.0, beam)
+        for c, s in ((2.06, 1), (4.5, -1), (4.5, 1), (6.94, -1)):
+            _brace(o, "right", 12.25, c, c + s * 0.6, 6.45, 6.9, beam, 0.12)
+        o.box("right", 11.1, 1.95, 7.05, 1.1, 1.26, 6.95, 7.12, beam)
+        for c in (2.06, 6.94):
+            o.box("right", 11.1, c - 0.04, c + 0.04, 0, 1.2, 5.02, 5.12, beam)
+        leaf(o, "right", 11.1, 4.5, 1.1, 4.1, 6.2, green, "#f6f4ee")
+        pane(o, "right", 11.1, 2.5, 3.5, 4.8, 6.1, green)
+        pane(o, "right", 11.1, 5.5, 6.5, 4.8, 6.1, green)
+        # between the two windows of the left gable a round one
+        _arched(o, "left", 0, 4.1, 4.9, 2.1, 2.9, "#f6f4ee", rise=0.4)
+        o.box("left", 0, 4.1, 4.9, 0, 0.05, 2.5, 2.52, "#f6f4ee")
+        # the garage
+        o.body(-3.4, 0.0, 2.6, 9.0, 2.5, plinth_m=0.3, color=cream)
+        o.roof("hip", "perpendicular", (-3.4, 0.0, 2.6, 9.0), 2.5, 3.6, 0.25, color=tile)
+        _arched(o, "front", 2.6, -2.9, -0.5, 0.05, 2.2, beam, "#6a4030", rise=0.5)
+        for t in (-3.35, -0.1):
+            o.box("front", 2.6, t - 0.06, t + 0.1, 0, 0.06, 0.1, 2.45, beam)
+        o.box("front", 2.6, -3.4, 0, 0, 0.06, 2.3, 2.45, beam)
+    dom("1", "Biały dom z rzeźbionym balkonem", "#eceae4", "#7a4a3c", "#a39c92", (0, 11.1, 0, 8.9, 5.8, 10.4),
+        "a white roughcast house of two storeys under a brown tiled half-hipped roof, with a broad dormer whose sides slant like a hood, dark green casements in white moulded frames, a half-timbered porch at one corner, a small garden wing with a lozenge balustrade and green glazed doors at the other, and a dark carved timber balcony under the half hip.",
+        "the front and both gables, in pictures of 2019 and 2023; the porch stands behind spruces and its openings are partly guessed. The flag on the balcony is left out.", "1930 to 1960 by its shape and detail; the look is of the interwar years.",
+        "half_hip", hip_from=0.5, plinth=0.6, frame="#2f5a48", chim=[(2.2, 4.45, 11.4)], lows=[1.8, 4.6], side="b", flue="#8f4a3a", more=one)
+
+    def two(o):
+        o.body(8.7, 10.1, 5.0, 8.3, 7.3, plinth_m=0.5)
+        o.block(8.7, 10.1, 0.0, 5.0, -0.5, 0.95, "#b3b3ae")
+        o.block(8.6, 10.35, -0.25, 5.1, 3.95, 4.15, "#4a3a34")
+        o.block(9.9, 10.05, 0.05, 0.2, 0.95, 3.95, "#4a3a34")
+        _boards(o, "front", 0, 8.7, 10.1, 0.0, 0.95, 1.95, "#4a3026", 4, 2)
+        _boards(o, "right", 10.1, 0.0, 5.0, 0.0, 0.95, 1.95, "#4a3026", 4, 4)
+        leaf(o, "right", 8.8, 2.6, 0.95, 0.95, 3.0, brown)
+    dom("2", "Jasny dom z ciemnym okapem", "#dde0e2", "#5a433a", "#b3b3ae", (0, 8.8, 0, 8.2, 7.4, 9.8),
+        "a pale grey cube under a low dark brown hipped roof with wide eaves; an open corner loggia with dark slats stands at the right, a lower part runs to the rear.", "the front and both sides between trees (August 2024).", cube,
+        win=[(6.3, 1.5, 4.7, 6.1), (2.4, 1.5, 4.7, 6.1), (2.4, 1.5, 1.7, 3.1), (6.3, 1.3, 1.7, 3.1)], flat=[(0, 10.1, 8.2, 13.1, 6.8)], chim=[(4.6, 4.6, 10.9)], lows=[1.6, 4.6], side="b", over=0.7, more=two)
+
+    def three(o):
+        red = "#9c4a3e"
+        o.body(0, 3.7, 9.1, 12.8, 4.2, plinth_m=0.4)
+        o.roof("gable", "perpendicular", (0, 3.7, 7.0, 12.8), 4.3, 6.6, 0.3, color=red, gable="#ece0b4", verge_m=0.25)
+        o.block(2.2, 5.2, -1.3, 0.3, -0.5, 0.55, "#a59f95")
+        lean(o, "front", 0.3, -1.6, 2.0, 5.4, 3.6, 2.75, brown, 0.15)
+        for t in (2.3, 5.1):
+            o.block(t - 0.07, t + 0.07, -1.25, -1.1, 0.55, 2.75, brown)
+        for k in range(3):
+            o.block(3.0, 4.5, -2.2 + 0.3 * k, -1.2, -0.5, 0.14 * (k + 1), "#a59f95")
+        o.box("front", 0.3, 5.9, 6.25, 0, 0.07, 1.2, 2.7, "#8a8f92")
+        o.box("front", 0.3, 5.8, 10.8, 0, 0.02, 0.4, 3.9, "#f1efe9")
+    dom("3", "Niski kremowy dom w głębi podwórka", "#ece0b4", "#9c4a3e", "#a59f95", (0, 10.8, 0.3, 9.2, 4.0, 8.0),
+        "a small low house of cream plaster set back from the street, with a lean-to porch on brown posts and a white right half.", "the front from a distance (August 2024), when the roof was being renewed: red underlay and battens. It is drawn as finished, in red; its final colour is not known.", low_age,
+        "gable", plinth=0.4, win=[(7.2, 1.6, 1.2, 2.7), (1.1, 1.0, 1.3, 2.6)], door=[(3.7, 0.95, 0.55, 2.65, "#efeee9")], chim=[(3.6, 4.5, 9.0)], lows=[1.3], side="lrb", flue="#9a9790", more=three)
+
+    def three_a(o):
+        o.j.blocks[0].update(color=o.bodies[0]["color"], top=o.bodies[0]["color"])   # the hidden wall head
+        wall, edge, slat = "#cfc8ba", "#4a3c36", "#7a5238"
+        o.size = "11.6 x 10.0 m, a wide gable to the street: eaves 8.9 and 8.5 m, ridge 11.1 m left of the middle."
+        _askew(o, 0, 4.7, 11.6, 0, 10.0, 8.9, 8.5, 11.1, 8.3, wall, edge, 1.1)
+        # the slanting corner glazing under the left slope
+        for a, b, tint, out in ((1.0, 3.9, white, 0.05), (1.15, 3.75, "#4a555b", 0.08)):
+            g = 0.0 if out < 0.06 else 0.1
+            o.block(a, b, -out, 0.05, 8.1, 10.3, tint)
+            o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[-out, 0.05, 8.15 + g, 8.75], [-out, 0.05, 8.15 + g, 10.05 - g]], caps=[True, True])
+        o.box("front", 0, 2.5, 2.57, 0.06, 0.12, 8.2, 9.4, white)
+        pane(o, "front", 0, 6.4, 7.4, 8.3, 9.3, white, 1)
+        # balconies with brown boards
+        o.box("front", 0, 0.2, 5.4, 0, 1.3, 5.3, 5.5, "#8f8b84")
+        _boards(o, "front", 0, 0.2, 5.4, 1.3, 5.55, 6.5, slat, 5, 4)
+        o.box("front", 0, -0.2, 11.6, 0, 1.7, 2.5, 2.7, "#8f8b84")
+        _boards(o, "front", 0, -0.2, 11.6, 1.7, 2.75, 3.65, slat, 5, 7)
+        o.box("left", 0, 0, 6.0, 0, 1.3, 2.5, 2.7, "#8f8b84")
+        _boards(o, "left", 0, 0, 6.0, 1.3, 2.75, 3.65, slat, 5, 4)
+        for t in (0.0, 3.8, 7.7, 11.4):
+            o.block(t - 0.1, t + 0.1, -1.6, -1.4, -0.3, 2.5, "#8a5444")
+        wins(o, "front", 0, [(1.0, 2.6), (3.2, 4.6)], 5.55, 7.6, white)
+        wins(o, "front", 0, [(7.2, 9.4)], 5.9, 7.5, white, 3)
+        wins(o, "front", 0, [(1.0, 2.8), (4.2, 6.0), (7.8, 9.8)], 2.75, 4.8, white)
+        o.box("front", 0, 0, 11.6, 0, 0.03, -0.3, 2.5, "#8a5444", pattern="brick")
+        o.box("front", 0, 7.4, 10.4, 0.03, 0.08, 0.1, 2.2, brown)
+        pane(o, "front", -0.03, 1.4, 3.2, 1.0, 2.1, white)
+        for k in range(12):
+            o.box("left", 0, 6.0 + 0.28 * k, 6.28 + 0.28 * k, 0.1, 1.2, -0.5, 2.7 - 0.22 * (k + 1), "#9a958c")
+        o.box("right", 11.6, 0, 10.0, 0, 0.03, -0.3, 2.5, "#8a5444", pattern="brick")
+    dom("3a", "Dom pod szerokim, niesymetrycznym szczytem", "#cfc8ba", "#4a3c36", "#8a5444", (0, 11.6, 0, 10.0, 8.4, 8.4),
+        "a large plastered house of three storeys under one wide gable whose ridge stands left of the middle; a slanting window follows the left slope, and balconies with brown lying boards run across the front and round the left corner.", "the front, part of the left side and the right side (August 2024).", late,
+        "flat", plinth=0.5, over=0.0, chim=[(7.4, 5.0, 11.6)], lows=[], side="", more=three_a)
+
+    def ivy(o):
+        creeper(o, 0.3, 4.4, 0.1, 8.3)
+        creeper(o, 4.4, 8.8, 0.1, 9.8)
+        creeper(o, 11.7, 12.9, 0.1, 7.6)
+        for t, y, k in ((9.0, 3.6, 0), (10.1, 3.7, 1), (9.0, 7.0, 2), (10.2, 6.9, 0), (9.6, 8.0, 1), (8.9, 0.2, 2), (10.2, 0.0, 1)):
+            o.block(t, t + 1.5, -0.5 - 0.1 * k, 0.1, y, y + (1.2 if y < 7.5 else 0.9), ("#5f7f46", "#587842", "#6a8a4e")[k])
+            o.j.blocks[-1]["shape"] = "bush"
+        o.box("front", 0, 1.0, 4.6, 0, 1.4, 4.2, 4.4, brown)
+        _boards(o, "front", 0, 1.0, 4.6, 1.4, 4.45, 5.35, "#5a3c2c", 4, 3)
+        for d, y in ((0.4, 0), (0.9, 2.2), (0.2, 4.4), (1.4, 0.3)):
+            o.block(-0.5, 0.1, d, d + 1.7, y, y + 2.6, "#587842")
+            o.j.blocks[-1]["shape"] = "bush"
+        for k in range(7):
+            o.box("left", 0, 6.4 + 0.3 * k, 6.7 + 0.3 * k, 0, 1.2, -0.5, 0.2 * (k + 1), "#b5afa3")
+            o.box("left", 0, 6.5 + 0.3 * k, 6.58 + 0.3 * k, 1.1, 1.2, 0.2 * (k + 1), 0.2 * (k + 1) + 0.9, white)
+        o.box("left", 0, 8.5, 9.6, 0, 1.2, -0.5, 1.4, "#b5afa3")
+        _brace(o, "left", -1.1, 6.4, 8.5, 1.05, 2.35, white, 0.08, 0.1)
+        leaf(o, "left", 0, 8.9, 0.85, 1.4, 3.4, brown)
+        o.body(1.0, 9.5, 8.4, 9.6, 5.0, plinth_m=0.4)
+        _slab(o, 0.8, 9.7, 8.4, 9.8, 5.6, 5.0, "#4f4a48")
+    dom("4", "Zielony dom cały w bluszczu", "#cfc6b4", "#4f4a48", "#b5afa3", (0, 12.9, 0, 8.6, 7.6, 10.5),
+        "a house whose street gable is completely wrapped in ivy; only two windows, one above the other, and a dark wooden balcony look out of the leaves.", "the front and the bare left side with its outside steps (August 2024); which other openings the ivy hides is not known.", cube,
+        "gable", "perpendicular", win=[(10.3, 1.3, 5.1, 6.6), (10.3, 1.3, 1.6, 3.2)], chim=[(5.2, 4.4, 11.3)], lows=[1.6, 4.8], side="rb", more=ivy)
+
+    def five(o):
+        o.box("front", 0, 5.0, 9.4, 0, 1.5, -0.5, 3.9, "#c8b296")
+        o.box("front", 0, 4.9, 9.5, 0, 1.6, 3.9, 4.1, "#8f8b84")
+        o.rail("front", 0, 4.95, 9.45, 1.55, 4.1, steel, 1.0, 0.14)
+        for t in (5.0, 9.4):
+            o.rail("left" if t < 6 else "right", t, -1.5, 0, 0.0, 4.1, steel, 1.0, 0.14)
+        pane(o, "front", 0, 5.4, 7.2, 4.9, 6.5)
+        leaf(o, "front", 0, 8.2, 0.9, 4.15, 6.5, white)
+        leaf(o, "front", -1.5, 7.0, 1.0, 1.0, 3.0, "#6a4634")
+        pane(o, "front", -1.5, 8.2, 9.1, 1.6, 2.8)
+        o.box("front", -1.5, 6.0, 8.1, 0, 1.1, 3.15, 3.3, "#9c4a3e")
+        for k in range(5):
+            o.box("front", -1.5, 6.2, 7.9, 0, 1.0 + 0.28 * (4 - k), -0.5, 0.2 * (k + 1), "#9a958c")
+        for t in (6.2, 7.9):
+            o.rail("left" if t < 7 else "right", t, -2.5, -1.5, 0.0, 1.0, steel, 0.9, 0.2)
+        o.box("left", 0, 3.6, 4.8, 0, 0.05, 1.2, 7.4, "#8fa3a8")
+        for k in range(21):
+            o.box("left", 0, 3.6, 4.8, 0.05, 0.07, 1.2 + 0.3 * k, 1.23 + 0.3 * k, "#c9d2d2")
+        for k in range(1, 4):
+            o.box("left", 0, 3.585 + 0.3 * k, 3.615 + 0.3 * k, 0.05, 0.07, 1.2, 7.4, "#c9d2d2")
+    dom("5", "Beżowy dom z balkonem nad wejściem", "#c8b296", "#8f4a3c", "#8a7a6a", (0, 9.7, 0, 9.8, 8.5, 10.1),
+        "a beige cube of three storeys under a low hipped roof with a red-brown edge; a projecting entrance part carries a railed balcony, a tall strip of glass blocks lights the stairs on the left side.", "the front and the left side (August 2024); the right side was not seen.", cube,
+        win=[(2.4, 1.6, 4.8, 6.3), (2.4, 1.6, 1.9, 3.4)], slot=[(2.4, 7.5), (7.0, 7.5)], chim=[(6.0, 5.6, 10.9)], lows=[1.9, 4.8], side="rb", more=five)
+
+    def seven(o):
+        stone, slat = "#9c5a48", "#6a4432"
+        for a, b in ((0, 1.1), (7.9, 9.1)):
+            o.body(a, b, 5.0, 8.1, 7.8, plinth_m=0.6)
+            o.block(a - 0.1, b + 0.1, 4.9, 8.2, 7.8, 8.0, "#4a3c38")
+        o.box("front", 0, 1.0, 8.0, 0, 1.3, 5.5, 5.7, "#8f8b84")
+        _boards(o, "front", 0, 1.0, 8.0, 1.3, 5.75, 6.7, slat, 5, 5)
+        wins(o, "front", 0, [(2.0, 3.6), (5.2, 6.8)], 5.75, 7.8)
+        o.box("front", 0, 3.2, 8.0, 0, 1.6, 2.75, 2.95, "#8f8b84")
+        _boards(o, "front", 0, 3.2, 8.0, 1.6, 3.0, 3.9, slat, 5, 4)
+        wins(o, "front", 0, [(3.9, 5.5), (6.0, 7.4)], 3.0, 5.1)
+        pane(o, "front", 0, 1.5, 2.8, 3.4, 4.8)
+        # the porch of three round arches
+        n = 18
+        for k in range(3):
+            c = 4.0 + 1.6 * k
+            for i in range(n):
+                a, b = -0.8 + 1.6 * i / n, -0.8 + 1.6 * (i + 1) / n
+                y = [1.55 + (max(0.0, 0.62 ** 2 - x * x)) ** 0.5 if abs(x) < 0.62 else -0.5 for x in (a, b)]
+                if abs(a + b) / 2 > 0.62:
+                    y = [-0.5, -0.5]
+                o.block(c + a, c + b, -1.6, -1.35, min(y), 2.75, "#eceae4")
+                o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[-1.6, -1.35, y[0], 2.75], [-1.6, -1.35, y[1], 2.75]], caps=[True, True])
+        o.block(3.2, 8.0, -1.6, 0, -0.5, 0.25, stone)
+        leaf(o, "front", 0, 4.6, 0.95, 0.25, 2.3, brown)
+        pane(o, "front", 0, 5.9, 7.3, 1.0, 2.2)
+        pane(o, "front", 0, 1.5, 2.8, 0.9, 2.1)
+    dom("7", "Biały dom z trzema łukami", "#eceae4", "#4a3c38", "#9c5a48", (1.0, 8.0, 0, 13.8, 8.2, 10.8),
+        "a white plastered house of two storeys over a tall ground floor, with balconies of brown lying boards; the lower one rests on a porch of three round arches.", "the front (August 2024) and, at a slant, the left side, which is blank; the right side was not seen.", cube,
+        "gable", plinth=0.6, chim=[(5.5, 7.6, 11.8)], lows=[3.4, 6.0], side="rb", more=seven)
+
+    def eight(o):
+        o.j.blocks[0].update(color=o.bodies[0]["color"], top=o.bodies[0]["color"])   # the hidden wall head
+        roof = "#6f5346"
+        _slab(o, -2.3, 0, 0.8, 7.0, 2.2, 2.5, "#4f4a48", floor=-0.4, wall="#5a5048")
+        _slab(o, 8.5, 10.0, 1.0, 5.2, 2.9, 2.9, roof, 0.15, floor=-0.4, wall="#8fb8b0")
+        o.box("front", 0, -0.3, 8.8, 0.3, 0.45, 2.7, 2.85, "#5a4238")
+        # the front slope is twice as long as the rear one
+        for side, line in (("left", 0), ("right", 8.5)):
+            for a, b, y0, y1 in ((0, 7.2, 2.95, 6.1), (7.2, 10.9, 6.1, 3.1)):
+                c = sorted((line, line + (0.25 if side == "left" else -0.25)))
+                o.block(*c, a, b, 2.6, max(y0, y1), "#a9cfc0")
+                o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[*c, 2.6, y0 - 0.12], [*c, 2.6, y1 - 0.12]], caps=[True, True])
+        _slab(o, -0.3, 8.8, -0.45, 7.2, 2.75, 6.1, roof)
+        _slab(o, -0.3, 8.8, 7.2, 11.2, 6.1, 2.86, roof)
+        o.block(-0.35, 8.85, 7.1, 7.3, 6.05, 6.16, "#4a3830")
+        o.size = "8.5 x 10.9 m, eaves 2.9 m, ridge 6.1 m along the street and behind the middle."
+        stack(o, 5.4, 6.2, 5.0, 7.4, (0.9, 0.6), "#8f5a45")
+    dom("8", "Turkusowy parterowy dom z wysokim kominem", "#7fc4b8", "#6f5346", "#8f9a94", (0, 8.5, 0, 10.9, 2.9, 2.9),
+        "a turquoise bungalow with a long brown sheet roof falling towards the street, three brown windows under the low eave and a tall brick chimney; a dark lean-to at its left side.", f"the front and the left gable ({twelve} The right side to ul. Cicha shows only a corner).", "1955 to 1980 by its shape.",
+        "flat", plinth=0.3, over=0.0, frame=brown, win=[(1.5, 1.6, 0.9, 2.2), (4.2, 1.6, 0.9, 2.2), (6.9, 0.9, 0.9, 2.2)], lows=[0.9], side="rb", more=eight)
+
+    def nine(o):
+        wall, roof = "#e6e3da", "#8b9298"
+        o.block(2.4, 7.0, 0, 3.4, 3.9, 6.6, wall, roof)
+        _slab(o, 2.1, 7.3, -0.35, 4.9, 6.6, 8.45, roof, 0.2)
+        for t in (2.4, 6.95):
+            o.block(t, t + 0.05, 0, 4.6, 6.4, 8.2, wall)
+            o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[t, t + 0.05, 5.5, 6.55], [t, t + 0.05, 5.5, 8.2]], caps=[True, True])
+        pane(o, "front", 0, 3.4, 6.0, 4.1, 6.1, panes=3)
+        o.box("front", 0, 2.6, 6.8, 0, 1.2, 3.7, 3.9, "#d8d5cc")
+        o.rail("front", 0, 2.65, 6.75, 1.15, 3.9, white, 1.0, 0.22)
+        for k in range(8):
+            _diamond(o, "front", -1.17, 3.0 + 0.5 * k, 4.4, 0.3, 0.5, white)
+        for side, t in (("left", 2.65), ("right", 6.75)):
+            o.rail(side, t, -1.15, 0, 0.0, 3.9, white, 1.0, 0.2)
+        o.body(3.7, 6.9, 9.5, 11.9, 3.9, plinth_m=0.5)
+        o.block(3.6, 7.0, 9.5, 12.0, 3.9, 4.1, roof)
+        leaf(o, "front", 0, 4.7, 1.0, 0.6, 2.7, brown, steps=3)
+        o.box("left", 0, 1.6, 1.9, 0, 0.04, 3.0, 3.35, "#5f6164")
+    dom("9", "Dom z szeroką lukarną i ozdobną balustradą", "#e6e3da", "#8b9298", "#8a5444", (0, 10.1, 0, 9.6, 4.0, 8.6),
+        "an off-white house under a steep grey sheet roof; a broad dormer flush with the front opens on a balcony with an ornamental white rail, the base is of brown clinker.", f"the front and both gables ({twelve} Trees hide the left part of the ground floor, the door is an estimate).", "1955 to 1980 by its shape, the dormer probably later.",
+        "gable", plinth=0.8, win=[(8.5, 1.4, 1.6, 3.0), (1.5, 1.3, 1.6, 3.0)], chim=[(7.9, 5.4, 9.5)], lows=[1.6], side="b", more=nine)
+
+    def ten(o):
+        wall, tile, wood = "#c0a88c", "#55575a", "#8a5a34"
+        o.box("front", 0, 5.0, 7.6, 0, 1.6, -0.5, 0.6, "#8d8f8e")
+        o.box("front", 0, 5.1, 7.5, 0, 1.5, 0.6, 2.7, wood, pattern="timber_upright")
+        lean(o, "front", 0, -1.8, 4.8, 7.8, 3.5, 2.75, tile, 0.12)
+        leaf(o, "front", -1.5, 5.8, 0.9, 0.6, 2.6, "#6f4426", "#a87a4c")
+        for t in (6.75, 7.2):
+            pane(o, "front", -1.5, t - 0.15, t + 0.15, 1.5, 2.3, "#a87a4c", 1)
+        pane(o, "right", 7.5, -1.2, -0.4, 1.4, 2.3, "#a87a4c", 1)
+        for k in range(3):
+            o.box("front", -1.6, 5.2, 6.5, 0, 0.35 * (3 - k), -0.5, 0.18 * (k + 1), "#8d8f8e")
+        for t in (2.2, 7.6):
+            skylight(o, "front", 0, t, 2.0, 3.1, 4.0, 1.0)
+        o.box("front", 0, 0.2, 9.3, -0.6, -0.56, 4.6, 4.72, "#3f4144")
+        o.box("left", 0, 0.1, 8.4, 0, 0.03, 3.9, 4.3, "#6a4a38")
+        for a, b, y0, y1 in ((0.2, 4.25, 4.1, 8.3), (4.25, 8.3, 8.3, 4.1)):
+            o.block(-0.04, 0.02, a, b, 4.0, 8.3, "#7a5640")
+            o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[-0.04, 0.02, 4.0, y0], [-0.04, 0.02, 4.0, y1]], caps=[True, True], pattern="timber_upright")
+        pane(o, "left", -0.04, 3.7, 4.8, 5.1, 6.5)
+        o.box("right", 9.5, 4.9, 8.2, 0, 1.2, 4.1, 4.3, wood)
+        _boards(o, "right", 9.5, 4.9, 8.2, 1.2, 4.35, 5.3, wood, 5, 3)
+        o.body(3.1, 7.1, 8.4, 11.8, 3.7, plinth_m=0.5)
+        o.block(3.0, 7.2, 8.4, 11.9, 3.7, 3.9, tile)
+    dom("10", "Brązowy dom z drewnianym gankiem", "#c0a88c", "#55575a", "#8d8f8e", (0, 9.5, 0, 8.5, 4.0, 8.4),
+        "a house of warm brown-beige plaster on a grey stone base under a steep dark tiled roof with two chimneys and two roof windows; a varnished timber porch stands before the door, one gable is boarded, the other has a wooden balcony.", f"the front and both gables ({twelve}).", "1945 to 1970 by its shape, finished anew later.",
+        "gable", plinth=0.7, win=[(2.6, 1.5, 1.5, 2.9), (8.5, 0.9, 1.5, 2.9)], chim=[(3.4, 4.5, 9.4), (6.6, 4.5, 9.4)], lows=[1.5], side="b", flue="#5f5a58", more=ten)
+
+    def eleven(o):
+        wall, tile = "#b9b87e", "#6f3f38"
+        o.body(0, 3.3, 0, 4.4, 5.7, plinth_m=0.5, color="#e0cf8a")
+        o.roof("hip", "perpendicular", (0, 3.6, 0, 4.4), 5.7, 6.5, 0.25, color=tile)
+        o.block(3.2, 12.3, -1.3, 0, 3.3, 3.5, "#a5a08c")
+        o.block(3.0, 12.5, -1.65, 0.8, 6.0, 6.2, tile)
+        o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[3.0, 12.5, 5.75, 5.93], [3.0, 12.5, 6.75, 6.93]], caps=[True, True])
+        for t in (3.35, 6.3, 9.3, 12.15):
+            o.block(t - 0.08, t + 0.08, -1.25, -1.1, -0.3, 5.9, "#4a322a")
+        o.rail("front", 0, 3.3, 12.2, 1.25, 3.5, "#4a322a", 1.0, 0.2)
+        for k in range(7):
+            t = 5.0 + 0.6 * k
+            o.block(t, t + 0.5, -1.45, -1.15, 3.6, 4.1, ("#c8434a", "#6a8a4e", "#e2868c")[k % 3])
+            o.j.blocks[-1]["shape"] = "bush"
+    dom("11", "Oliwkowy dom z balkonem pod okapem", "#b9b87e", "#6f3f38", "#a5a08c", (3.2, 12.3, 0, 8.4, 6.4, 8.8),
+        "an olive-green house set back behind thujas, its dark red-brown tiled roof carried forward over a balcony on dark posts, with a lower yellowish part at the left.", f"parts of the front above the hedge ({twelve}); the ground floor is mostly an estimate.", cube,
+        plinth=0.5, win=[(5.3, 1.4, 4.2, 5.6), (10.3, 1.4, 4.2, 5.6), (5.3, 1.4, 1.2, 2.6), (10.3, 1.4, 1.2, 2.6), (1.6, 1.2, 1.2, 2.6)], door=[(7.8, 0.95, 3.5, 5.6, white), (7.8, 1.0, 0.4, 2.5, brown)],
+        flat=[(3.2, 9.0, 8.4, 10.6, 5.9)], chim=[(9.2, 5.0, 9.8)], lows=[1.2, 4.2], side="lrb", more=eleven)
+
+    def half(t0, t1, d0, d1, eave, top, color, free):
+        """Roof over one half of a double house; `free` is the side without a neighbour, None for plain gables."""
+        def more(o):
+            o.j.blocks[0].update(color=o.bodies[0]["color"], top=o.bodies[0]["color"])   # the hidden wall head
+            if free:
+                _pair(o, t0, t1, d0, d1, eave, top, color, free)
+            else:
+                o.roof("gable", "parallel", (t0, t1, d0, d1), eave, top, 0.35, color=color, verge_m=0.0)
+            o.size = f"{t1 - t0:.1f} x {d1 - d0:.1f} m, one half of a double house; eaves {eave:.1f} m, ridge {top:.1f} m along the street."
+        return more
+
+    def niche(o, a, b, levels_, inner, rail, slab="#b0aba2", high=2.45, deep=1.1):
+        """Recessed balconies one above the other, drawn as dark-edged rooms before the wall plane."""
+        for y in levels_:
+            o.box("front", 0, a, b, -0.02, 0.03, y, y + high, inner)
+            o.box("front", 0, a, b, 0, 0.55, y - 0.18, y, slab)
+            o.rail("front", 0, a + 0.04, b - 0.04, 0.5, y, rail, 1.0, 0.14)
+            for side, t in (("left", a + 0.04), ("right", b - 0.04)):
+                o.rail(side, t, -0.5, 0, 0.0, y, rail, 1.0, 0.18)
+            pane(o, "front", -0.03, a + 0.2, b - 0.2, y + 0.02, y + 2.1)
+
+    def twelve_(o):
+        half(0, 8.2, 0, 8.2, 8.7, 10.2, "#4f4644", "right")(o)
+        niche(o, 0.5, 3.1, (2.7, 5.5), "#d9833f", "#5a4a42")
+        o.box("right", 8.2, 0, 8.2, 0, 0.04, 4.75, 5.1, "#d9833f")
+        leaf(o, "front", 0, 1.6, 1.0, 0.6, 2.4, brown, steps=3)
+    dom("12", "Żółta połowa bliźniaka", "#e9cf72", "#4f4644", "#7a4038", (0, 8.2, 0, 8.2, 8.7, 8.7),
+        "the right, yellow half of a double house under a low roof, with recessed balconies painted orange inside and an orange band round the side.", f"the front and the right side ({twelve}).", cube,
+        "flat", plinth=1.2, over=0.0, win=[(5.6, 1.6, 5.6, 7.0), (5.6, 1.6, 2.9, 4.3), (5.6, 1.0, 0.5, 1.0)], slot=[(1.8, 8.0), (5.6, 8.0)], chim=[(2.0, 4.6, 11.0)], lows=[2.9, 5.6], side="b", more=twelve_)
+
+    def fourteen(o):
+        half(0, 8.9, 0, 8.2, 8.7, 10.3, "#4f4644", "left")(o)
+        niche(o, 5.8, 8.4, (2.7, 5.5), "#7f9a68", "#5a4a42")
+        leaf(o, "front", 0, 7.1, 1.0, 0.6, 2.4, brown, steps=3)
+        for side, line, b in (("front", 0, 8.9), ("left", 0, 8.2)):
+            o.box(side, line, 0, b, 0, 0.03, -0.3, 1.2, "#6f8a5c")
+    dom("14", "Zielona połowa bliźniaka", "#a9c08c", "#4f4644", "#6f8a5c", (0, 8.9, 0, 8.2, 8.7, 8.7),
+        "the left, green half of a double house under a low roof, the mirror image of number 12.", f"the front and the left side ({twelve}).", cube,
+        "flat", plinth=1.2, over=0.0, win=[(2.9, 1.6, 5.6, 7.0), (2.9, 1.6, 2.9, 4.3), (2.9, 1.0, 0.5, 1.0)], slot=[(2.9, 8.0), (7.1, 8.0)], chim=[(6.6, 4.6, 11.0)], lows=[2.9, 5.6], side="b", flue="#7a5a48", more=fourteen)
+
+    def thirteen(o):
+        o.block(5.0, 8.8, -0.9, 0, -0.5, 4.6, "#cfc8bc")
+        o.box("front", 0, 4.9, 8.9, 0, 1.0, 4.6, 4.8, "#a59f95")
+        o.box("front", 0, 5.0, 8.8, 0.9, 0.98, 4.8, 5.75, "#b9a58c")
+        for s, t in (("left", 5.05), ("right", 8.75)):
+            o.box(s, t, -0.9, 0, -0.04, 0.04, 4.8, 5.75, "#b9a58c")
+        for t in (5.05, 8.75):
+            o.block(t - 0.06, t + 0.06, -0.9, -0.78, 4.8, 7.6, "#8a7a6a")
+        for k in range(8):
+            o.block(5.1 + 0.45 * k, 5.6 + 0.45 * k, -1.15, -0.85, 5.55 + 0.1 * (k % 2), 6.05, ("#c8434a", "#6a8a4e", "#e2868c", "#5f7f46")[k % 4])
+            o.j.blocks[-1]["shape"] = "bush"
+        o.box("front", 0, 4.9, 8.9, 0.6, 1.0, 7.35, 7.7, "#8a5a44")
+        pane(o, "front", -0.9, 5.6, 8.2, 2.1, 3.8, panes=3)
+        leaf(o, "front", 0, 7.9, 0.9, 4.8, 6.9, white)
+        pane(o, "front", 0, 5.4, 7.0, 5.4, 6.9)
+        o.body(3.4, 9.0, 8.6, 11.1, 7.2, plinth_m=0.9)
+        o.block(3.3, 9.1, 8.6, 11.2, 7.2, 7.4, "#6f4a3c")
+        leaf(o, "front", 0, 1.2, 0.95, 1.0, 3.0, brown, steps=5)
+    dom("13", "Beżowy dom z ukwieconym balkonem", "#cfc8bc", "#6f4a3c", "#9a9288", (0, 9.0, 0, 8.7, 8.0, 9.5),
+        "a beige-grey cube under a low roof with a brown edge; a bay at the right carries a sheltered balcony hung with flowers.", f"the front and both sides ({twelve} The entrance is an estimate).", cube,
+        plinth=0.9, win=[(2.6, 1.5, 5.3, 6.8), (2.9, 1.2, 2.3, 3.7)], chim=[(4.8, 4.6, 10.3)], lows=[2.3, 5.2], side="b", more=thirteen)
+
+    def siding(o, sides_, color="#cdd0d0", low=1.3, high=7.9):
+        for side, line, a, b in sides_:
+            for k in range(int((high - low) / 0.3)):
+                o.box(side, line, a, b, 0, 0.015, low + 0.3 * k, low + 0.3 * k + 0.03, color)
+
+    def fifteen(o):
+        half(0, 7.4, 0, 13.3, 8.1, 10.6, "#8f979c", "left")(o)
+        o.box("front", 0, 0, 7.4, 0.2, 0.42, 7.95, 8.15, "#a03c34")
+        o.box("left", 0, 0, 13.3, 0.2, 0.42, 7.95, 8.15, "#a03c34")
+        for k in range(6):
+            o.box("front", 0, 0.4, 2.4, 0, 1.3 + 0.28 * (5 - k), -0.5, 0.2 * (k + 1), "#8a4438")
+    dom("15", "Biała połowa bliźniaka z czerwonym okapem", "#e4e5e4", "#8f979c", "#b5b3ae", (0, 7.4, 0, 13.3, 8.1, 8.1),
+        "the left half of a double house in white and grey with a red roof edge, red steps at its corner and a balcony with a red rail.", f"the left side and parts of the front behind spruces ({twelve}).", cube,
+        "flat", plinth=1.2, over=0.0, win=[(1.5, 1.2, 5.0, 6.4), (5.6, 1.4, 2.2, 3.6)], door=[(1.4, 1.0, 1.2, 3.2, brown), (5.0, 1.0, 4.9, 6.9, white)], slot=[(1.5, 7.2), (5.2, 7.2)],
+        deck=[(3.6, 7.2, 1.2, 4.9, "#a03c34")], chim=[(4.8, 6.0, 11.4)], lows=[2.2, 5.0], side="b", flue="#a5a5a0", more=fifteen)
+
+    def seventeen(o):
+        half(0, 8.0, 0, 13.3, 8.1, 10.6, "#8f979c", "right")(o)
+        siding(o, [("front", 0, 0, 8.0), ("right", 8.0, 0, 13.3)])
+        o.box("front", 0, 1.2, 4.0, 0, 0.07, 0.05, 2.2, "#8f979c")
+    dom("17", "Połowa bliźniaka w białym sidingu", "#e8e9e7", "#8f979c", "#b5b3ae", (0, 8.0, 0, 13.3, 8.1, 8.1),
+        "the right half of a double house, clad in white boards, with a balcony over the garage.", f"the right side and parts of the front behind spruces ({twelve}); the garage door is drawn after a glimpse.", cube,
+        "flat", plinth=1.2, over=0.0, win=[(2.4, 1.6, 2.9, 4.3), (6.4, 1.4, 5.0, 6.4), (6.4, 1.4, 2.6, 4.0)], door=[(2.6, 1.6, 4.9, 6.9, white)], deck=[(1.0, 4.4, 1.2, 4.9, steel)],
+        chim=[(3.0, 6.0, 11.4)], lows=[2.2, 5.0], side="b", flue="#a5a5a0", more=seventeen)
+
+    def sixteen(o):
+        half(0, 8.7, 0, 10.0, 9.1, 11.2, "#5a4a44", "right")(o)
+        niche(o, 0.5, 3.3, (3.1, 6.0), "#e0c89c", "#4a3a34")
+        o.box("front", 0, 4.6, 7.4, 0, 0.07, -0.2, 1.9, "#6a4030")
+        o.box("right", 8.7, 1.0, 5.0, 0, 1.3, 2.4, 2.6, "#9a958c")
+        for k in range(9):
+            o.box("right", 8.7, 5.0 + 0.3 * k, 5.3 + 0.3 * k, 0, 1.3, -0.5, 2.6 - 0.27 * (k + 1), "#9a958c")
+        o.rail("right", 8.7, 1.0, 5.0, 1.25, 2.6, steel, 1.0, 0.16)
+        leaf(o, "right", 8.7, 2.2, 0.95, 2.6, 4.6, brown)
+    dom("16", "Brązowa połowa bliźniaka z garażem", "#a5806a", "#5a4a44", "#8a7a70", (0, 8.7, 0, 10.0, 9.1, 9.1),
+        "the right half of a double house in brown plaster: two recessed balconies one above the other, small attic windows, a garage in the basement and steps at the side.", f"the front ({twelve}).", late,
+        "flat", plinth=2.2, over=0.0, win=[(6.0, 1.8, 6.4, 7.9), (6.0, 1.8, 3.5, 5.0)], slot=[(2.0, 8.5), (6.0, 8.5)], chim=[(4.0, 5.2, 12.0)], lows=[3.5, 6.4], side="b", more=sixteen)
+
+    def eighteen(o):
+        half(0, 9.3, 0, 10.0, 9.1, 11.2, "#5a4a44", None)(o)
+        for side, line, b in (("front", 0, 9.3), ("left", 0, 10.0)):
+            for k in range(29):
+                o.box(side, line, 0, b, 0, 0.012, 0.6 + 0.29 * k, 0.615 + 0.29 * k, "#8a8985")
+        for a, b, y0, y1 in ((1.2, 3.0, 6.3, 7.9), (1.2, 3.0, 3.4, 5.0), (4.4, 5.4, 6.0, 8.1), (4.4, 5.4, 3.1, 5.2), (6.6, 8.2, 6.3, 7.9), (6.6, 8.2, 3.4, 5.0), (1.2, 3.8, 0.0, 2.1)):
+            o.box("front", 0, a, b, 0, 0.03, y0, y1, "#2c2c2c")
+        for a, b in ((5.6, 6.5), (7.4, 8.6)):
+            for y in (3.4, 6.3):
+                o.box("left", 0, a, b, 0, 0.03, y, y + 1.5, "#2c2c2c")
+    dom("18", "Niewykończona połowa bliźniaka", "#a9a8a3", "#5a4a44", "#9a9994", (0, 9.3, 0, 10.0, 9.1, 9.1),
+        "the left half of a double house left as a shell of bare grey blocks with empty openings.", "the front and the left side in pictures of July 2012. Whether it has been finished since is not known.", late,
+        "flat", plinth=0.5, over=0.0, side="", more=eighteen)
+
+    def nineteen(o):
+        brick, board, roof, dark = "#7a4a40", "#8a5c3c", "#6f7a72", "#3a3c3e"
+        o.body(10.8, 14.9, 3.1, 14.5, 3.4, plinth_m=0.2, color=brick, pattern="brick")
+        o.roof("gable", "parallel", (10.8, 14.9, 3.1, 14.5), 3.5, 7.7, 0.35, color=roof, gable=board, verge_m=[0.0, 0.3], pattern="timber_upright")
+        o.box("front", 0, 0, 10.9, 0, 0.04, -0.2, 3.0, brick, pattern="brick")
+        o.box("right", 14.9, 3.1, 14.5, 0, 0.03, 3.3, 3.6, board)
+        o.box("front", 0, 5.6, 10.9, 0, 0.06, 3.0, 5.5, board, pattern="timber_upright")
+        for t in (1.0, 2.1, 3.2):
+            pane(o, "front", -0.04, t, t + 0.4, 0.6, 2.6, dark, 1, 0)
+        pane(o, "front", 0, 1.2, 3.6, 3.7, 5.0, dark, 3, 0)
+        pane(o, "front", -0.06, 6.6, 9.8, 3.6, 5.0, dark, 3, 0)
+        o.box("front", -0.04, 5.4, 10.0, 0, 0.03, 0.1, 2.75, "#2f3133")                # the recess of the entrance
+        leaf(o, "front", -0.07, 8.0, 1.05, 0.15, 2.4, "#5a3a2c", dark)
+        o.box("front", -0.07, 5.8, 7.0, 0, 0.04, 0.2, 2.6, "#4a555b")
+        o.block(9.9, 10.3, -0.5, -0.1, -0.3, 3.0, "#ecebe6")
+        o.block(5.2, 10.5, -0.75, 0, 2.95, 3.12, "#ecebe6")
+        o.text("front", -0.5, 10.1, 1.9, 0.25, "19", "#4a4e52", out=0.03)
+        o.box("front", 3.1, 11.3, 14.4, 0, 0.07, 0.05, 2.4, "#6f2f30")
+        for k in range(4):
+            o.box("front", 3.1, 11.3, 14.4, 0.07, 0.08, 0.5 + 0.48 * k, 0.53 + 0.48 * k, "#532224")
+        for t in (2.4, 4.6, 7.4):
+            skylight(o, "front", 0, t, 2.2, 3.4, 5.5, 0.57)
+        for t in (12.2, 13.8):
+            skylight(o, "front", 3.1, t, 2.0, 3.1, 3.5, 0.735)
+    dom("19", "Nowoczesny dom z klinkieru i desek", "#eceae5", "#6f7a72", "#7a4a40", (0, 10.9, 0.0, 13.4, 5.6, 9.2),
+        "a modern house: a ground floor of red-brown clinker with narrow upright windows, above it white plaster on the left and brown boards on the right, a grey-green roof with roof windows, a deep entrance beside a white pillar and a lower garage wing with boards in its gable.", "the front (July 2012); both sides were only seen at a slant.", "2000 to 2012 by its shape and materials.",
+        "gable", plinth=0.2, lows=[3.8], side="lb", chim=[(4.0, 7.2, 9.9)], flue="#6a4038", more=nineteen)
+
+    def twenty(o):
+        half(0, 8.7, 0, 7.6, 9.1, 10.5, "#4f4a48", None)(o)
+        o.box("right", 8.7, 0, 7.6, 0, 0.02, -0.2, 1.2, "#7a3a38")
+        balcony(o, "front", 0, 0.8, 4.2, 1.1, 3.0, steel, "#9a958c")
+        pane(o, "front", 0, 1.4, 3.2, 3.0, 5.2)
+        pane(o, "front", 0, 1.4, 3.2, 1.35, 2.5)
+        leaf(o, "front", 0, 7.4, 0.95, 1.1, 3.1, brown, steps=5)
+    dom("20", "Miętowa połowa bliźniaka", "#a9d2b8", "#4f4a48", "#7a3a38", (0, 8.7, 0, 7.6, 9.1, 9.1),
+        "the right, mint green half of a double house on a dark red base, with one balcony to the street.", f"the front and the right side ({twelve}).", cube,
+        "flat", plinth=1.2, over=0.0, win=[(2.4, 1.6, 5.9, 7.3), (6.2, 1.6, 5.9, 7.3), (5.6, 1.4, 3.1, 4.5)], slot=[(2.4, 8.2), (6.2, 8.2)], chim=[(5.4, 3.0, 11.3)], lows=[3.1, 5.9], side="b", more=twenty)
+
+    def twentytwo(o):
+        half(0, 9.5, 0, 7.6, 9.1, 10.5, "#4f4a48", None)(o)
+        o.box("front", 0, 1.6, 4.0, 0, 1.2, 3.35, 3.5, "#6a4a3c")
+        for k in range(6):
+            o.box("front", 0, 2.0 - 0.3 * (5 - k), 3.6, 0, 1.2, -0.5, 0.2 * (k + 1), "#9a958c")
+        o.rail("front", 0, 2.0, 3.6, 1.15, 1.2, steel, 0.9, 0.16)
+    dom("22", "Oliwkowa połowa bliźniaka", "#c2b98c", "#4f4a48", "#8f8a78", (0, 9.5, 0, 7.6, 9.1, 9.1),
+        "the left, olive-beige half of a double house with its entrance up steps under a small canopy.", f"the front ({twelve}); the left side was not seen well.", cube,
+        "flat", plinth=1.0, over=0.0, win=[(2.6, 1.6, 5.9, 7.3), (7.4, 0.9, 5.9, 7.3), (7.0, 1.6, 2.2, 3.7)], door=[(2.8, 1.0, 1.2, 3.2, brown)], slot=[(2.6, 8.2), (7.4, 8.2)], chim=[(6.2, 3.0, 11.3)], lows=[2.2, 5.9], side="lb", more=twentytwo)
+
+    def twentyone(o):
+        o.j.blocks[0].update(color=o.bodies[0]["color"], top=o.bodies[0]["color"])   # the hidden wall head
+        wall, tile, board, gutter = "#ecd27a", "#c0583a", "#6a4632", "#a5382e"
+        _askew(o, 6.4, 11.2, 19.2, 0, 13.2, 4.7, 3.2, 9.8, 2.9, wall, tile, 0.9, 0.3, 0.3)
+        o.size = "right part 12.8 m wide under one gable to the street (eaves 4.7 and 3.2 m, ridge 9.8 m), left part 7.4 x 7.3 m with its ridge at 8.0 m along the street."
+        # brown boards in the top of the gable
+        for a, b, y0, y1 in ((9.0, 11.2, 7.3, 9.45), (11.2, 14.1, 9.45, 7.3)):
+            o.block(a, b, -0.04, 0.02, 7.1, 9.45, board)
+            o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[-0.04, 0.02, 7.1, y0 - 0.2], [-0.04, 0.02, 7.1, y1 - 0.2]], caps=[True, True], pattern="timber_upright")
+        # the recessed balcony
+        o.box("front", 0, 8.9, 14.2, 0, 0.03, 4.3, 7.0, "#cdb262")
+        wins(o, "front", -0.03, [(9.4, 11.2), (11.9, 13.6)], 4.35, 6.5, brown)
+        o.box("front", 0, 8.8, 14.3, 0, 1.0, 4.1, 4.3, "#b5a577")
+        _boards(o, "front", 0, 8.8, 14.3, 1.0, 4.35, 5.25, board, 4, 4)
+        for t in (8.9, 14.2):
+            o.block(t - 0.09, t + 0.09, -0.98, -0.82, 4.3, 6.6, board)
+        for k in range(9):
+            o.block(9.0 + 0.55 * k, 9.6 + 0.55 * k, -1.25, -0.95, 5.0 + 0.08 * (k % 2), 5.5, ("#c8434a", "#6a8a4e", "#e2868c")[k % 3])
+            o.j.blocks[-1]["shape"] = "bush"
+        _arched(o, "front", 0, 6.9, 8.7, 0.9, 3.4, "#d8c070", "#3c3a38", rise=0.8)
+        leaf(o, "front", -0.07, 7.8, 0.95, 0.95, 2.9, board, board)
+        for k in range(5):
+            o.box("front", 0, 5.0 + 0.32 * k, 8.8, 0, 1.4, -0.5, 0.18 * (k + 1), "#7a5240")
+        _brace(o, "front", -1.4, 4.9, 6.6, 1.0, 1.9, board, 0.08)
+        _arched(o, "front", 0, 9.5, 10.2, 2.2, 2.9, board, rise=0.35)
+        pane(o, "front", 0, 12.0, 14.0, 1.4, 2.9, brown, 3)
+        pane(o, "front", 0, 15.2, 16.6, 1.4, 2.7, brown)
+        # the left wing with its gabled dormer
+        o.body(0.4, 7.0, 3.5, 10.8, 4.2, plinth_m=0.5)
+        o.roof("gable", "parallel", (0.4, 8.6, 3.5, 10.8), 4.3, 8.0, 0.4, color=tile, gable=wall, verge_m=[0.3, 0.0])
+        _gablet(o, 1.9, 5.0, 3.9, 6.6, 4.5, 6.2, 7.6, wall, tile, 0.35)
+        pane(o, "front", 3.9, 2.6, 4.3, 4.9, 6.3, brown)
+        pane(o, "front", 3.5, 2.3, 4.5, 1.3, 2.8, brown, 3)
+        o.box("front", 3.5, 0, 6.4, 0.4, 0.5, 4.02, 4.15, gutter)
+        for t in (0.5, 6.5):
+            o.box("front", 3.5, t - 0.05, t + 0.05, 0.02, 0.12, 0.1, 4.1, gutter)
+        for d in (4.5, 8.5):
+            pane(o, "right", 17.6, d - 0.6, d + 0.6, 1.3, 2.6, brown)
+        pane(o, "left", 0.4, 6.4, 7.6, 4.9, 6.1, brown)
+        wins(o, "back", 13.2, [(8.0, 9.6), (13.0, 14.6)], 1.3, 2.8, brown)
+    dom("21", "Żółty dom z wielkim szczytem i arkadą", "#ecd27a", "#c0583a", "#a08a6a", (6.6, 17.6, 0, 13.2, 3.0, 3.0),
+        "a large yellow house under orange-red tiles: one big gable with a long right slope holds a boarded top, a sheltered flower balcony, an arched entrance up brown steps and a small round window; a lower wing with a gabled dormer stands back at the left. Brown posts, red gutters.", f"the front ({twelve}); both sides at a slant only.", late,
+        "flat", plinth=0.5, over=0.0, frame=brown, chim=[(9.6, 6.6, 10.6)], side="", flue="#8f4a3a", more=twentyone)
+    return E
+
+
+def _sosnowa(h):
+    """Ul. Sosnowa, odd and even side: old timber villas among cubes of the 1960s to 1980s. Advertising boards are left out on purpose."""
+    spots = {
+        "1": (247405545, 22.9903051, 53.8486297), "2": (247405530, 22.9899722, 53.8486863), "3": (247405544, 22.9905808, 53.8485829),
+        "3a": (247405527, 22.9908352, 53.8485396), "3B": (405416281, 22.9906944, 53.8485636), "4": (247405541, 22.9903057, 53.8486296),
+        "5": (247405536, 22.9910177, 53.8485086), "6": (247405523, 22.9906369, 53.8485734), "7": (247405549, 22.9914385, 53.8484371),
+        "8": (247405543, 22.9911900, 53.8484793), "8A": (247405525, 22.9913768, 53.8484476), "9": (247405539, 22.9917011, 53.8483924),
+        "9a": (247405533, 22.9919492, 53.8483503), "10": (247405547, 22.9917775, 53.8483794), "10a": (247405528, 22.9920209, 53.8483381),
+        "11": (247406574, 22.9921799, 53.8483110), "12": (247405546, 22.9923126, 53.8482885), "14": (247405526, 22.9927727, 53.8482131),
+        "16": (247405524, 22.9930798, 53.8481646), "18": (247405548, 22.9935172, 53.8480946), "20": (247405540, 22.9938436, 53.8480420),
+    }
+    SEEN = {
+        "1": dict(left=[(0.5, 1.4, 5.0, 6.5), (0.5, 1.4, 2.0, 3.5)], right=[(0.4, 0.7, 5.0, 6.5), (0.4, 0.7, 2.0, 3.5)]),
+        "2": dict(right=[]),
+        "3": dict(right=[(0.5, 0.9, 4.6, 5.9)]),
+        "3a": dict(left=[(0.3, 0.6, 5.1, 6.6), (0.65, 0.6, 5.1, 6.6), (0.3, 0.7, 0.6, 1.3), (0.65, 0.7, 0.6, 1.3)]),
+        "4": dict(left=[(0.5, 1.0, 4.9, 6.2), (0.35, 0.6, 1.5, 2.9)], right=[]),
+        "5": dict(right=[]),
+        "6": dict(left=[(0.5, 1.1, 4.7, 6.0)], right=[]),
+        "7": dict(right=[(0.5, 1.1, 4.4, 5.7), (0.3, 1.3, 1.1, 2.5)]),
+        "8": dict(right=[]),
+        "9": dict(left=[(0.5, 0.9, 4.4, 5.6)], right=[(0.5, 0.9, 4.4, 5.6), (0.5, 1.1, 1.3, 2.8)]),
+        "9a": dict(right=[]),
+        "10": dict(right=[(0.25, 1.0, 5.3, 6.7), (0.8, 1.0, 5.3, 6.7), (0.25, 1.0, 2.5, 3.9)]),
+        "10a": dict(right=[(0.4, 0.7, 4.8, 5.8)]),
+        "14": dict(left=[(0.5, 1.0, 4.3, 5.6)], right=[(0.5, 1.0, 4.3, 5.6)]),
+        "16": dict(left=[(0.5, 0.8, 5.5, 6.6), (0.4, 0.6, 1.5, 3.0)]),
+        "20": dict(left=[(0.3, 0.9, 1.6, 3.1), (0.74, 0.9, 1.6, 3.1), (0.5, 0.6, 4.6, 5.4)], right=[]),
+    }
+    (_School, E, add, pane, leaf, stack, lean, slope, skylight, flight, many, balcony, stairs, tilt, white, brown, red_brick, steel, black, door_wood, cube, log, low_age, late, new, shell, wing, wins, rest, attic, creeper, panels, slots, terrace, put, unseen, dom) = _row_kit(h, "ul. Sosnowa", spots, SEEN)
+
+    def one(o):
+        for side, line, b in (("right", 8.9, 8.2), ("front", 0, 8.9)):
+            o.box(side, line, 0, b, 0, 0.04, 4.1, 4.2, "#c9c8c2")
+        o.box("front", 0, 0.6, 4.2, -0.02, 0.03, 1.2, 3.8, "#b9b8b2")
+        pane(o, "front", -0.03, 1.2, 2.4, 2.0, 3.5)
+        leaf(o, "front", -0.03, 3.4, 0.9, 1.2, 3.3, brown)
+        o.box("front", 0, 0.5, 4.3, 0, 0.6, 1.0, 1.2, "#b3b0a8")
+        _boards(o, "front", 0, 0.6, 4.2, 0.6, 1.25, 2.1, "#e6e4dc", 4, 3)
+    dom("1", "Biały dom z loggią przy wejściu", "#ecebe6", "#8a4a3e", "#9a9790", (0, 8.9, 0, 8.2, 8.5, 10.5),
+        "a white cube of two storeys under a low reddish hipped roof, with a recessed loggia at the left of the ground floor and a string course round the side.", "the front and both sides (August 2024).", cube,
+        plinth=1.2, win=[(2.4, 2.0, 5.0, 6.5), (6.6, 0.8, 5.3, 6.4), (6.6, 1.6, 2.0, 3.5)], chim=[(5.4, 4.2, 11.3)], lows=[2.0, 5.0], side="b", more=one)
+
+    def two(o):
+        wall, tin = "#e9dfc4", "#a3aab0"
+        o.body(8.6, 11.8, 1.6, 6.8, 3.4, plinth_m=0.4)
+        o.block(8.5, 12.0, 1.4, 7.0, 3.4, 3.62, tin, "#b5aca0")
+        for side, line, a, b in (("right", 12.0, 1.5, 6.9), ("front", 1.4, 8.7, 11.95), ("back", 7.0, 8.7, 11.95)):
+            o.rail(side, line, a, b, -0.06, 3.62, "#8a4a3c", 1.0, 0.16)
+        leaf(o, "right", 8.6, 3.0, 0.9, 3.65, 5.6, white)
+        pane(o, "right", 8.6, 3.8, 4.4, 4.4, 5.6)
+        pane(o, "right", 8.6, 4.8, 6.3, 4.3, 5.6)
+        pane(o, "right", 8.6, 5.6, 6.2, 7.0, 7.6)
+        wins(o, "right", 11.8, [(2.6, 4.0), (4.8, 6.0)], 1.2, 2.6)
+        o.body(0, 4.6, 9.8, 12.9, 5.6, plinth_m=0.4, color="#ecebe6")
+        o.roof("gable", "perpendicular", (0, 4.6, 5.8, 12.9), 5.7, 8.5, 0.3, color=tin, gable="#ecebe6", verge_m=[0.0, 0.3])
+        o.block(2.8, 5.6, 0.0, 1.8, -0.5, 3.2, wall)
+        _slab(o, 2.6, 5.8, -0.25, 1.9, 3.2, 3.9, tin)
+        leaf(o, "front", 0, 4.2, 0.95, 0.4, 2.5, brown, steps=2)
+        for d in (11.2,):
+            pane(o, "right", 4.6, d - 0.6, d + 0.6, 1.3, 2.7)
+    dom("2", "Kremowy dom na rogu Szpitalnej", "#e9dfc4", "#a3aab0", "#a39c90", (0, 8.7, 1.6, 10.6, 4.3, 9.0),
+        "a cream house under a steep grey sheet roof at the corner; on the gable to ul. Szpitalna a door and two windows open on the wide flat roof of a lower part, edged with a red-brown rail; a white wing runs to the rear.", "the right gable to ul. Szpitalna and the roof above the hedge (August 2024); the porch and the windows behind the hedge are estimates.", "1950 to 1975 by its shape.",
+        "gable", plinth=0.4, win=[(1.4, 1.3, 1.3, 2.7), (7.2, 1.3, 1.3, 2.7)], chim=[(6.4, 6.0, 9.9)], lows=[1.3], side="lb", more=two)
+
+    def three(o):
+        wall, tile, wood = "#d3cc92", "#5f3f38", "#4a3630"
+        o.block(3.2, 6.7, 0, 6.5, -0.5, 5.9, wall)
+        o.roof("hip", "perpendicular", (3.2, 6.7, 0, 7.5), 5.9, 7.6, 0.35, color=tile)
+        for t in (5.6, 6.3):
+            pane(o, "front", 0, t - 0.25, t + 0.25, 4.3, 5.4)
+        pane(o, "front", 0, 4.1, 5.5, 1.4, 2.8)
+        # the porch on carved posts in the corner to the yard
+        o.block(6.7, 10.0, 0.4, 2.4, -0.5, 0.75, "#8f8378", "#b0a89c")
+        lean(o, "front", 2.4, 0.1, 6.6, 10.2, 4.1, 3.05, tile, 0.2)
+        for t in (6.95, 8.3, 9.85):
+            o.block(t - 0.08, t + 0.08, 0.45, 0.6, 0.75, 3.1, wood)
+        o.box("front", 0.5, 6.8, 9.95, 0, 0.1, 2.85, 3.05, wood)
+        for a, b in ((6.95, 8.3), (8.3, 9.85)):
+            o.box("front", 0.5, a, b, 0, 0.06, 1.65, 1.75, wood)
+            _brace(o, "front", 0.5, a, b, 0.8, 1.6, wood, 0.08)
+            _brace(o, "front", 0.5, a, b, 1.6, 0.8, wood, 0.08)
+        for t, s in ((6.95, 1), (8.3, -1), (8.3, 1), (9.85, -1)):
+            _brace(o, "front", 0.5, t, t + s * 0.4, 2.5, 2.85, wood, 0.08)
+        leaf(o, "front", 2.4, 7.4, 0.95, 0.75, 2.85, "#9c5a34")
+        pane(o, "front", 2.4, 8.2, 9.5, 1.3, 2.8, panes=2)
+        for k in range(4):
+            o.box("right", 10.0, 0.6, 2.2, 0, 0.3 * (4 - k), -0.5, 0.18 * (k + 1), "#a89c90")
+        pane(o, "front", 2.4, 1.0, 2.2, 1.4, 2.8)
+        o.box("right", 10.0, 2.4, 11.4, 0, 0.03, -0.3, 1.0, "#a39a90")
+    dom("3", "Oliwkowożółty dom z gankiem na słupach", "#d3cc92", "#5f3f38", "#a39a90", (0, 10.0, 2.4, 11.4, 3.5, 7.6),
+        "a lemon-olive house under a steep brown tiled half-hipped roof; a two-storey part with a hipped roof stands forward, beside it a porch on dark carved posts faces the yard.", "the front and the right gable (August 2024); the left side is hidden.", "1950 to 1975 by its shape, finished anew later.",
+        "half_hip", hip_from=0.6, plinth=1.0, flat=[(0, 6.3, 11.4, 13.9, 3.0)], chim=[(2.2, 6.6, 8.6), (8.0, 7.4, 8.5)], lows=[1.4], side="lb", more=three)
+
+    def three_b(o):
+        pale, pink, tile, stair = "#d9cdb8", "#e9dcd6", "#7a4038", "#6a3230"
+        o.body(4.7, 11.4, 7.5, 14.0, 7.0, plinth_m=0.4, color=pale)
+        o.roof("hip", "perpendicular", (4.7, 11.4, 3.0, 14.0), 7.1, 9.0, 0.45, color=tile)
+        o.body(11.4, 16.6, 5.8, 15.9, 3.0, plinth_m=0.3, color=pale)
+        _slab(o, 11.3, 16.8, 5.6, 16.0, 3.35, 3.1, tile)
+        o.box("front", 0, 5.4, 11.4, 0, 0.03, 3.3, 7.0, pink)
+        o.box("front", 0, 0.4, 11.0, 0, 1.2, 3.1, 3.3, "#b5a69a")
+        o.rail("front", 0, 5.4, 11.0, 1.15, 3.3, stair, 1.0, 0.2)
+        o.box("front", 0, 4.0, 4.9, 0, 0.03, 3.3, 7.0, "#6a4a40")
+        for t, w in ((2.2, 1.1), (7.4, 1.1), (9.8, 1.1)):
+            pane(o, "front", 0, t - w / 2, t + w / 2, 3.9, 5.5)
+        o.box("front", 0, 8.1, 8.9, 0, 0.05, 6.0, 6.35, "#8a8f92")
+        for k in range(11):
+            o.box("front", 0, 1.65 + 0.3 * k, 1.87 + 0.3 * k, 1.26, 2.14, 0.28 * (k + 1) - 0.06, 0.28 * (k + 1), stair)
+        for d in (-1.2, -2.15):
+            _brace(o, "front", d, 1.6, 4.9, -0.05, 3.03, stair, 0.28, 0.06)
+        _brace(o, "front", -2.2, 1.6, 4.9, 0.9, 4.1, stair, 0.08)
+        for k in range(6):
+            o.block(1.7 + 0.6 * k, 1.75 + 0.6 * k, -2.23, -2.18, 0.2 + 0.56 * k, 1.05 + 0.57 * k, stair)
+        o.box("front", 0, 6.0, 9.6, 0, 0.06, 0.05, 2.7, "#5a5552")
+        pane(o, "front", 0, 1.4, 3.0, 1.0, 2.2)
+    dom("3B", "Bladoróżowy dom w głębi podwórka", "#d9cdb8", "#7a4038", "#a89c90", (0, 11.4, 0, 8.0, 7.1, 9.0),
+        "a pale beige and pink house of two storeys behind number 3, under a brown hipped roof, with a gallery on the upper floor and a red-brown outside stair climbing across the front.", "the front from the street, at the end of the drive (August 2024); windows and the garage door behind a parked van are partly guessed.", late,
+        plinth=0.4, chim=[(5.0, 4.4, 9.8)], lows=[1.2, 4.2], side="lrb", flue="#8a5a4a", more=three_b)
+
+    def three_a(o):
+        rail = "#7a3f30"
+        o.box("front", 0, 0.1, 9.2, 0, 1.2, 4.3, 4.5, "#c9c5bc")
+        for y in (4.75, 5.0, 5.25, 5.5):
+            o.box("front", 0, 0.1, 9.2, 1.12, 1.18, y - 0.04, y + 0.04, rail)
+        for s, t in (("left", 0.15), ("right", 9.15)):
+            for y in (4.75, 5.0, 5.25, 5.5):
+                o.box(s, t, -1.15, 0, -0.03, 0.03, y - 0.04, y + 0.04, rail)
+        for k in range(5):
+            t = 0.2 + 2.22 * k
+            o.box("front", 0, t - 0.04, t + 0.04, 1.1, 1.2, 4.45, 5.55, rail)
+        leaf(o, "front", 0, 1.8, 0.85, 4.5, 6.7, white)
+        pane(o, "front", 0, 2.4, 3.2, 5.2, 6.7, panes=1)
+        pane(o, "front", 0, 5.4, 8.2, 5.1, 6.7, panes=3)
+        leaf(o, "front", 0, 6.6, 1.0, 1.4, 3.5, brown, steps=6)
+        o.text("front", 0, 5.2, 3.0, 0.35, "3A", "#4a4e52", out=0.05)
+    dom("3a", "Biały dom z długim balkonem", "#ecebe6", "#4a3c38", "#8a4a3e", (0, 9.2, 0, 8.0, 8.6, 10.0),
+        "a white cube of three levels on a red-brown base, with small attic windows and a balcony with a red-brown rail along the whole front.", "the front and the left side (August 2024); the entrance is an estimate behind shrubs.", cube,
+        plinth=1.4, win=[(2.4, 1.8, 2.0, 3.5)], slot=[(2.2, 7.5), (6.8, 7.5)], flat=[(1.9, 5.4, 8.0, 10.9, 6.8)], chim=[(4.6, 4.0, 10.7)], lows=[2.0, 5.1], side="rb", more=three_a)
+
+    def four(o):
+        wall, tile, wood = "#ddc9a8", "#7a4538", "#6a3f2c"
+        o.block(2.6, 5.2, -1.5, 0.3, -0.5, 0.6, "#a59a8c")
+        o.block(2.7, 5.1, -1.4, 0.3, 0.6, 1.5, wall)
+        for t in (2.78, 5.02):
+            o.block(t - 0.08, t + 0.08, -1.4, -1.24, 1.5, 3.1, wood)
+        o.roof("gable", "perpendicular", (2.5, 5.3, -1.6, 2.2), 3.1, 4.6, 0.3, color=tile, gable=wood, pattern="timber_upright", verge_m=[0.25, 0.0])
+        for t, s in ((2.8, 1), (5.0, -1)):
+            _brace(o, "front", -1.4, t, t + s * 0.5, 2.6, 3.05, wood, 0.1)
+        leaf(o, "front", 0, 3.9, 1.0, 0.6, 2.8, "#8a5a38")
+        o.box("front", -1.4, 3.4, 4.4, 0, 0.06, 0.6, 1.55, "#a59a8c")
+        for k in range(3):
+            o.box("front", -1.5, 3.3, 4.5, 0, 0.3 * (3 - k), -0.5, 0.2 * (k + 1), "#a59a8c")
+        for k in range(9):
+            t = 0.4 + 1.16 * k
+            _brace(o, "front", -0.22, t, t + 0.01, 3.7, 3.72, wood, 0.16, 0.16)
+        for t in (6.0, 8.2):
+            skylight(o, "front", 0, t, 1.9, 3.0, 4.1, 0.82)
+        for a, b in ((1.6, 4.4), (6.3, 9.0)):
+            _gablet(o, a, b, 6.0, 8.9, 3.9, 5.6, 7.3, wall, tile, 0.25, back=True)
+            pane(o, "back", 8.9, (a + b) / 2 - 0.6, (a + b) / 2 + 0.6, 4.2, 5.6)
+        o.box("right", 10.1, 0, 9.2, 0.28, 0.36, 3.9, 4.15, wood)
+        for a, b, y0, y1 in ((0, 4.6, 4.1, 7.9), (4.6, 9.2, 7.9, 4.1)):
+            o.block(10.08, 10.14, a, b, 3.9, 7.9, wood)
+            o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[10.08, 10.14, 4.0, y0], [10.08, 10.14, 4.0, y1]], caps=[True, True], pattern="timber_upright")
+    dom("4", "Beżowy dom z drewnianym gankiem", "#ddc9a8", "#7a4538", "#a59a8c", (0, 10.1, 0, 9.2, 4.1, 7.9),
+        "a low beige house under a brown tiled roof with a large red chimney and two roof windows; a small gabled timber porch on braced posts stands left of the middle.", "the front and both gables (August 2024); the rear dormers are known from the surface model.", "1945 to 1970 by its shape, renewed later.",
+        "gable", plinth=0.6, win=[(7.6, 1.6, 1.4, 2.9), (1.3, 1.2, 1.4, 2.9)], chim=[(2.0, 4.6, 9.2)], lows=[1.4], side="", flue="#9c4a3a", more=four)
+
+    def five(o):
+        wall, tin, wood = "#a5583f", "#6a4438", "#5a3a2a"
+        o.block(3.1, 7.8, 0, 6.0, -0.5, 5.7, wall)
+        o.j.blocks[-1]["pattern"] = "brick"
+        o.roof("hip", "perpendicular", (3.1, 7.8, 0, 7.5), 5.7, 7.2, 0.4, color=tin)
+        pane(o, "front", 0, 4.4, 6.5, 3.9, 5.2, brown, 3)
+        pane(o, "front", 0, 4.4, 6.5, 1.2, 2.7, brown, 3)
+        _gablet(o, 8.5, 10.4, 2.6, 5.4, 3.9, 5.5, 6.4, "#8a5a38", tin, 0.3, pattern="timber_upright")
+        pane(o, "front", 2.6, 8.9, 10.0, 4.4, 5.4, brown)
+        leaf(o, "front", 1.9, 8.6, 1.0, 0.5, 2.6, wood, wood, steps=3)
+        # dark timber gable with its covered balcony
+        o.box("right", 11.3, 1.9, 11.0, 0, 0.04, 3.3, 3.7, wood)
+        for a, b, y0, y1 in ((1.9, 6.45, 3.7, 7.3), (6.45, 11.0, 7.3, 3.7)):
+            o.block(11.28, 11.35, a, b, 3.5, 7.3, wood)
+            o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[11.28, 11.35, 3.5, y0 - 0.1], [11.28, 11.35, 3.5, y1 - 0.1]], caps=[True, True], pattern="timber_upright")
+        o.box("right", 11.3, 4.2, 8.7, 0, 1.3, 3.2, 3.4, wood)
+        o.box("right", 11.3, 4.25, 8.65, 1.18, 1.22, 3.5, 4.3, "#8fa0a3")
+        o.box("right", 11.3, 4.2, 8.7, 1.15, 1.28, 4.3, 4.42, wood)
+        for d in (4.27, 6.45, 8.63):
+            o.box("right", 11.3, d - 0.07, d + 0.07, 1.14, 1.28, 3.4, 5.5 if d != 6.45 else 4.4, wood)
+        _slab(o, 11.2, 12.8, 4.0, 6.45, 5.35, 7.35, tin, 0.14)
+        _slab(o, 11.2, 12.8, 6.45, 8.9, 7.35, 5.35, tin, 0.14)
+        pane(o, "right", 11.35, 5.3, 7.6, 3.5, 5.6, wood, 3)
+        wins(o, "right", 11.3, [(3.0, 4.3), (5.6, 6.9)], 1.2, 2.6, brown)
+    dom("5", "Ceglany dom z drewnianą loggią w szczycie", "#a5583f", "#6a4438", "#7a4a3c", (0, 11.3, 1.9, 11.0, 3.8, 7.4),
+        "a house faced with red clinker under a brown sheet roof: a two-storey part with a hipped roof stands forward, a small timber dormer looks out beside it, and the right gable is of dark timber with a covered balcony.", "the front and the right gable (August 2024); the left side is hidden.", late,
+        "gable", plinth=0.5, skin="brick", frame=brown, win=[(1.6, 1.4, 1.2, 2.6)], flat=[], chim=[(2.0, 6.6, 8.4)], lows=[1.2], side="lb", more=five)
+
+    # --- 6: the grey villa with the glazed turret
+    def six(o):
+        wall, tin, dark = "#8f9aa6", "#a3afba", "#6f7a86"
+        a, b = 3.4, 6.5
+        o.block(a, b, 0, 8.0, 1.3, 6.15, wall)
+        o.j.blocks[-1]["pattern"] = "timber_upright"
+        o.block(a - 0.05, b + 0.05, -0.05, 8.0, -0.5, 1.35, "#9a9b98")
+        o.box("front", 0, a - 0.05, b + 0.05, 0, 0.06, 3.75, 3.85, dark)
+        for side, line, c, e, n in (("front", 0, a + 0.1, b - 0.1, 8), ("left", a, 0.15, 1.95, 4), ("right", b, 0.15, 1.95, 4)):
+            _sash(o, side, line, c, e, 4.75, 5.95, n, 3, bar=0.045)
+            _sash(o, side, line, c, e, 2.35, 3.5, n, 2, bar=0.045)
+            for k in range(n // 4 + 1):
+                t = c + (e - c) * k / (n // 4)
+                o.box(side, line, t - 0.07, t + 0.07, 0, 0.1, 4.7, 6.0, white)
+                o.box(side, line, t - 0.07, t + 0.07, 0, 0.1, 2.3, 3.55, white)
+        for t in (a, b):
+            o.block(t - 0.06, t + 0.06, -0.08, 0.06, 1.35, 6.1, dark)
+        # the roof of the turret: a hipped skirt with a small gable above it
+        o.roof("gable", "perpendicular", (a, b, 0.35, 11.2), 6.15, 8.15, 0.45, color=tin, gable=wall, verge_m=[0.0, 0.3])
+        o.block(a - 0.45, b + 0.45, -0.5, 0.35, 5.95, 7.2, tin)
+        mid = (a + b) / 2
+        o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[a - 0.45, b + 0.45, 5.5, 5.62], [mid - 0.95, mid + 0.95, 5.6, 6.95]], caps=[True, True])
+        o.block(a - 0.5, b + 0.5, -0.55, -0.4, 5.6, 5.75, dark)
+        for c, e, y0, y1 in ((mid - 0.75, mid, 7.0, 7.95), (mid, mid + 0.75, 7.95, 7.0)):
+            _brace(o, "front", 0.33, c, e, y0, y1, white, 0.1)
+        # the open porch at the right end
+        o.block(14.0, 15.8, 3.2, 8.6, -0.5, 1.2, "#9a9b98")
+        for d in (3.3, 5.9, 8.5):
+            o.block(15.6, 15.75, d - 0.07, d + 0.07, 1.2, 3.3, white)
+        lean(o, "right", 14.0, 16.1, 3.0, 8.8, 4.2, 3.25, tin, 0.1)
+        o.rail("right", 14.0, 3.3, 8.5, 1.7, 1.2, white, 0.9, 0.18)
+        for k in range(5):
+            o.block(15.55, 16.0, 3.4 + 1.0 * k, 4.1 + 1.0 * k, 1.9, 2.35, ("#c8434a", "#6a8a4e", "#e2868c")[k % 3])
+            o.j.blocks[-1]["shape"] = "bush"
+        leaf(o, "right", 14.0, 5.9, 1.0, 1.2, 3.2, "#5f6a76")
+        for t in (1.0, 8.2):
+            o.box("front", 2.2, t, t + 2.3, 0, 0.06, -0.3, 1.1, "#7a5a44")
+        for side, line, c, e in (("front", 2.2, 0, 14.0), ("left", 0, 2.2, 11.4), ("right", 14.0, 2.2, 11.4)):
+            o.box(side, line, c, e, 0, 0.05, 1.25, 1.38, dark)
+        for t in (0.06, 13.94):
+            o.box("front", 2.2, t - 0.08, t + 0.08, 0, 0.05, 1.3, 3.7, dark)
+        o.block(6.9, 9.6, 1.0, 2.2, -0.5, 1.1, "#9a9b98", "#b0b0ac")
+    dom("6", "Szara drewniana willa z oszkloną wieżyczką", "#8f9aa6", "#a3afba", "#9a9b98", (0, 14.0, 2.2, 11.4, 3.8, 7.8),
+        "a timber villa in blue-grey boards on a tall concrete base: a two-storey veranda turret with rows of small white panes stands before the middle of the front, under a hipped sheet roof that ends in a little gable; a steep grey sheet roof, an open porch with flowers at the right end.",
+        "the front, both gables and the turret (August 2024); the garage doors in the base behind the hedge are drawn after a glimpse.", "1925 to 1955 by its shape: the form of a pre-war timber villa.",
+        "half_hip", hip_from=0.6, plinth=1.3, skin="timber", win=[(8.6, 1.5, 1.9, 3.4), (11.6, 1.5, 1.9, 3.4), (1.7, 1.5, 1.9, 3.4)], chim=[(9.2, 6.6, 8.9)], lows=[1.9], side="b", flue="#a59f94", more=six)
+
+    def seven(o):
+        tile, wood = "#a84a3c", "#7a4a30"
+        o.body(0, 1.7, 0.6, 8.0, 2.9, plinth_m=0.4, pattern="brick")
+        o.block(-0.4, 1.8, 0.2, 8.4, 2.9, 3.3, tile)
+        o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[0.2, 8.4, 2.75, 2.9], [0.2, 8.4, 3.4, 3.55]], caps=[True, True])
+        o.block(4.9, 8.2, 0.5, 7.6, 3.5, 5.6, wood)
+        o.j.blocks[-1]["pattern"] = "timber_upright"
+        o.roof("hip", "perpendicular", (4.9, 8.2, 0.5, 7.6), 5.6, 7.1, 0.45, color=tile)
+        pane(o, "front", 0.5, 5.6, 7.5, 4.2, 5.4, "#8a5638")
+        pane(o, "back", 7.6, 5.6, 7.5, 4.2, 5.4, "#8a5638")
+        leaf(o, "front", 0, 4.6, 1.0, 0.45, 2.6, "#5a3a28", "#8a5638", steps=2)
+        for a, b, y0, y1 in ((0, 4.05, 3.5, 6.2), (4.05, 8.1, 6.2, 3.5)):
+            o.block(11.65, 11.75, a, b, 3.3, 6.2, "#4a3428")
+            o.j.blocks[-1].update(shape="loft", axis="d", ends_m=[[11.65, 11.74, 3.3, y0], [11.65, 11.74, 3.3, y1]], caps=[True, True], pattern="timber_upright")
+        pane(o, "right", 11.74, 3.5, 4.6, 4.2, 5.5, "#8a5638")
+    dom("7", "Dom z żółtobrązowej cegły z czerwonym dachem", "#b58a62", "#a84a3c", "#8d8a84", (1.6, 11.7, 0, 8.1, 3.5, 7.6),
+        "a low house of yellow-brown brick under a red tiled half-hipped roof, with a broad wooden dormer under its own small hipped roof, dark boards in the gable and a brick chimney.", "the front and the right gable between trees (August 2024); the left part is mostly hidden.", "1985 to 2005 by its shape and materials.",
+        "half_hip", hip_from=0.6, plinth=0.45, skin="brick", gable="#b58a62", frame="#8a5638", win=[(9.4, 1.7, 1.0, 2.5), (3.0, 1.3, 1.0, 2.5)], chim=[(3.8, 4.6, 8.6)], lows=[1.0], side="b", flue="#b58a62", more=seven)
+
+    def eight(o):
+        for y, a, b in ((2.7, 4.9, 8.0), (5.5, 4.5, 6.8)):
+            o.box("front", 0, a, b, -0.02, 0.03, y, y + 2.3, "#8a7c6a")
+            o.box("front", 0, a - 0.1, b + 0.1, 0, 0.9, y - 0.2, y, "#b5aa98")
+            o.rail("front", 0, a - 0.05, b + 0.05, 0.85, y, "#4a3630", 1.0, 0.14)
+            for s, t in (("left", a - 0.05), ("right", b + 0.05)):
+                o.rail(s, t, -0.85, 0, 0.0, y, "#4a3630", 1.0, 0.18)
+            pane(o, "front", -0.03, a + 0.35, b - 0.35, y + 0.02, y + 2.05, panes=3)
+        leaf(o, "front", 0, 6.4, 1.0, 0.5, 2.4, brown, steps=2)
+        # panels on the right slope
+        for d in (2.2, 4.4, 6.6):
+            o.block(5.6, 8.2, d, d + 2.0, 6.3, 9.5, "#1e2733")
+            p = 4.5 / 4.55
+            o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[d, d + 2.0, 10.2 - p * 1.05, 10.3 - p * 1.05], [d, d + 2.0, 10.2 - p * 3.65, 10.3 - p * 3.65]], caps=[True, True])
+    dom("8", "Beżowy dom szczytem do ulicy", "#cfc3ae", "#4f4844", "#8f887c", (0, 9.1, 0, 12.5, 5.7, 10.2),
+        "a beige-grey house with its steep gable to the street, two sheltered balconies one above the other at the right and solar panels on the right slope.", "the right half of the front and the roof (August 2024); a spruce hides the left half.", late,
+        "gable", "perpendicular", plinth=0.5, win=[(2.5, 1.5, 5.6, 7.0), (2.5, 1.5, 2.8, 4.2), (2.5, 1.5, 0.9, 2.0), (4.55, 0.9, 8.2, 9.0)], chim=[(3.6, 6.5, 11.1)], lows=[2.8], side="lb", more=eight)
+
+    def eight_a(o):
+        wall, tile, wood = "#d6cab6", "#7a3f34", "#6a3f2a"
+        l, r, eave, top = 3.9, 14.6, 3.7, 7.8
+        o.body(0, 4.0, 2.5, 10.2, 2.7, plinth_m=0.2)
+        o.block(-0.3, 4.1, 2.1, 10.5, 2.7, 4.0, tile)
+        o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[2.1, 10.5, 2.7, 2.9], [2.1, 10.5, 3.65, 3.85]], caps=[True, True])
+        o.box("front", 2.5, 0.8, 3.4, 0, 0.07, 0.05, 2.3, "#5a3020")
+        # glazing in the gable, cut to its slopes
+        c, p = 9.25, (top - eave) / 5.35
+        roofy = lambda t: top - 0.75 - p * abs(t - c)
+        for a, b in ((5.9, 7.45), (7.45, 9.2), (9.3, 11.05), (11.05, 12.6)):
+            for grow, tint, out in ((0.0, wood, 0.05), (0.09, "#4a5a64", 0.09)):
+                low = 3.1 if a < 7 or a > 11 else 5.0
+                o.block(a + grow, b - grow, -out, 0.03, low, 7.2, tint)
+                o.j.blocks[-1].update(shape="loft", axis="t", ends_m=[[-out, 0.03, low + grow, roofy(a + grow) - grow], [-out, 0.03, low + grow, roofy(b - grow) - grow]], caps=[True, True])
+        for a, b, y0, y1 in ((l - 0.4, c, eave - 0.45, top - 0.2), (c, r + 0.4, top - 0.2, eave - 0.45)):
+            _brace(o, "front", -0.95, a, b, y0, y1, wood, 0.24, 0.1)
+        o.box("front", 0, l, 14.6, 0, 1.2, 2.75, 2.95, "#c9bda8")
+        o.box("front", 0, l + 0.05, 14.5, 1.14, 1.17, 3.05, 3.85, "#a9b9bd")
+        for y in (3.0, 3.95):
+            o.box("front", 0, l, 14.6, 1.12, 1.2, y, y + 0.06, "#9aa3a8")
+        for k in range(8):
+            t = l + 0.05 + 10.6 / 7 * k
+            o.box("front", 0, t - 0.03, t + 0.03, 1.1, 1.2, 2.95, 4.0, "#9aa3a8")
+        pane(o, "front", 0, 6.0, 8.2, 0.5, 2.3, wood, 2)
+        o.box("front", 0, 5.4, 5.95, 0, 0.08, 0.2, 2.35, wood)
+        pane(o, "front", 0, 10.2, 12.6, 0.8, 2.3, wood, 3)
+        for k in range(6):
+            o.block(5.8 + 1.1 * k, 6.7 + 1.1 * k, -0.95, -0.35, -0.2, 0.55, "#5f7f46")
+            o.j.blocks[-1]["shape"] = "bush"
+    dom("8A", "Dom z przeszklonym szczytem", "#d6cab6", "#7a3f34", "#9a9086", (3.9, 14.6, 0, 19.6, 3.7, 7.8),
+        "a wide beige gable under a brown-red roof, its top filled with slanting windows in brown timber that follow the slopes, a balcony of glass and steel across the whole width, and a garage under a low slope at the left.", "the front and the left end (August 2024).", "1995 to 2012 by its shape and materials.",
+        "gable", "perpendicular", plinth=0.3, verge_m=[1.0, 0.3], frame=brown, chim=[(7.4, 8.4, 8.9)], lows=[0.9], side="lrb", over=0.5, flue="#9c4a3a", more=eight_a)
+
+    def trim9(o, color, ways):
+        """Carved window boards: a low gable above, a shaped board below."""
+        for t, w, y0, y1 in ways:
+            for a, b, u, v in ((t - w / 2 - 0.22, t, y1 + 0.1, y1 + 0.34), (t, t + w / 2 + 0.22, y1 + 0.34, y1 + 0.1)):
+                _brace(o, "front", o.main[2], a, b, u, v, color, 0.1, 0.1)
+            o.box("front", o.main[2], t - w / 2 - 0.16, t + w / 2 + 0.16, 0, 0.07, y0 - 0.22, y0 - 0.08, color)
+            for k in (-1, 0, 1):
+                _diamond(o, "front", o.main[2], t + k * w * 0.36, y0 - 0.24, 0.2, 0.22, color, 0.07)
+
+    def nine(o):
+        trim9(o, white, [(2.2, 1.1, 1.3, 2.8), (4.8, 1.1, 1.3, 2.8), (7.4, 1.1, 1.3, 2.8)])
+        o.block(-1.5, 0, 2.0, 4.6, -0.5, 2.5, "#e2c368")
+        o.j.blocks[-1]["pattern"] = "timber_upright"
+        lean(o, "left", 0, -1.8, 1.8, 4.8, 3.2, 2.5, "#6a4438", 0.15)
+        leaf(o, "front", 2.0, -0.75, 0.85, 0.2, 2.2, brown)
+        for t in (0.08, 9.52):
+            o.box("front", 0, t - 0.09, t + 0.09, 0, 0.05, 0.4, 3.5, "#c9a84c")
+    dom("9", "Stary żółty drewniany dom", "#e2c368", "#6a4438", "#9a958c", (0, 9.6, 0, 7.6, 3.7, 7.4),
+        "an old low timber house in yellow boards with white carved window frames under a brown half-hipped roof with a chimney on the ridge; its porch is at the left end.", "the front above the fence and both gables (August 2024).", log,
+        "half_hip", hip_from=0.6, plinth=0.4, skin="timber", win=[(2.2, 1.1, 1.3, 2.8), (4.8, 1.1, 1.3, 2.8), (7.4, 1.1, 1.3, 2.8)], chim=[(4.6, 3.9, 8.3)], lows=[1.3], side="b", more=nine)
+
+    def nine_a(o):
+        creeper(o, 0.1, 1.3, 0, 4.6)
+        creeper(o, 7.9, 9.0, 0, 5.4)
+        for a, b in ((1.6, 3.8), (5.0, 7.2)):
+            o.box("front", 0, a - 0.05, b + 0.05, 0, 0.12, 2.95, 3.15, "#8f9295")
+    dom("9a", "Szary wąski dom obrośnięty pnączem", "#c9ccce", "#6a6460", "#8f9295", (0, 9.1, 0, 6.7, 8.3, 9.4),
+        "a plain grey-white cube with two wide windows on the ground floor and creepers at its corners.", "parts of the front and the blank right side (August 2024); trees hide most of the upper floor.", cube,
+        plinth=0.6, win=[(2.7, 2.2, 1.4, 2.9), (6.1, 2.2, 1.4, 2.9), (2.7, 1.5, 5.2, 6.6), (6.1, 1.5, 5.2, 6.6)], chim=[(4.6, 3.4, 10.4)], lows=[1.4, 5.2], side="lb", more=nine_a)
+
+    def ten(o):
+        o.body(0, 5.0, 0, 1.8, 8.3, plinth_m=1.8)
+        o.block(-0.3, 5.3, -0.3, 2.0, 8.3, 8.55, "#5a4a44")
+        for y in (4.9,):
+            o.box("front", 0, 0.5, 4.5, 0, 0.03, y, y + 2.5, "#b9b6ae")
+            o.box("front", 0, 0.4, 4.6, 0, 0.7, y - 0.2, y, "#b5b0a6")
+            o.rail("front", 0, 0.45, 4.55, 0.65, y, "#4a3630", 1.0, 0.14)
+            pane(o, "front", -0.03, 1.0, 3.9, y + 0.02, y + 2.1, brown, 3)
+        pane(o, "front", 0, 1.6, 3.5, 2.5, 3.9, brown, 3)
+        o.body(9.5, 11.5, 5.6, 9.2, 4.6, plinth_m=1.8)
+        o.block(9.4, 11.7, 5.4, 9.4, 4.6, 4.8, "#5a4a44")
+        leaf(o, "front", 5.6, 10.5, 0.95, 1.8, 3.9, brown)
+        for k in range(8):
+            o.block(9.7, 11.4, 5.6 - 0.28 * (8 - k), 5.6, -0.5, 0.225 * (k + 1), "#9a8a80")
+    dom("10", "Biały dom za klonami", "#ecebe6", "#5a4a44", "#8a4a3e", (0, 9.5, 1.6, 11.3, 8.5, 10.2),
+        "a white cube of two storeys on a tall red-brown basement, with a recessed balcony at the left and a side entrance in an annex up a flight of steps.", "parts of the front and the right side behind maples (August 2024).", cube,
+        plinth=1.8, frame=brown, win=[(7.2, 1.5, 5.3, 6.7), (7.2, 1.5, 2.5, 3.9)], flat=[(0, 5.9, 11.3, 14.6, 4.7)], chim=[(5.6, 6.2, 11.1)], lows=[2.5, 5.3], side="lb", more=ten)
+
+    def ten_a(o):
+        o.box("front", 0, 2.2, 8.8, 0, 2.2, -0.5, 2.3, "#e6dfc0")
+        o.box("front", 0, 2.1, 8.9, 0, 2.3, 2.3, 2.5, "#b5b0a6")
+        o.rail("front", 0, 2.2, 8.8, 2.2, 2.5, steel, 1.0, 0.16)
+        o.rail("right", 8.85, -2.2, 0, 0.0, 2.5, steel, 1.0, 0.16)
+        o.box("front", -2.2, 5.4, 8.2, 0, 0.07, 0.05, 2.1, brown)
+        o.text("front", -2.2, 3.6, 1.4, 0.35, "10A", "#4a4e52", out=0.05)
+        for k in range(8):
+            o.box("front", 0, 0.0 + 0.27 * k, 2.2, 0.6, 1.9, -0.5, 0.31 * (k + 1), "#a59f95")
+        _brace(o, "front", -1.9, 0.0, 2.2, 1.0, 3.4, steel, 0.06)
+        leaf(o, "front", 0, 3.2, 0.95, 2.5, 4.6, brown)
+        pane(o, "front", 0, 5.4, 7.6, 2.9, 4.4, panes=3)
+    dom("10a", "Bladożółty dom z tarasem nad garażem", "#ece4bc", "#5f5650", "#a59f95", (0, 9.0, 0, 8.6, 7.5, 9.2),
+        "a pale yellow cube under a low hipped roof, with an upstairs balcony and a terrace over the garage reached by outside steps at the left.", "parts of the front and the right side between trees (August 2024).", cube,
+        plinth=0.5, win=[(6.6, 1.6, 5.2, 6.6)], door=[(3.2, 0.9, 5.0, 6.9, white)], deck=[(1.8, 5.0, 1.1, 5.0, steel)], flat=[(0, 5.4, 8.6, 11.5, 3.8)], chim=[(5.4, 5.4, 10.2)], lows=[2.7, 5.2], side="lb", more=ten_a)
+
+    def eleven(o):
+        o.j.blocks[0].update(color=o.bodies[0]["color"], top=o.bodies[0]["color"])   # the hidden wall head
+        wall, roof = "#e4e3de", "#6f5a50"
+        _askew(o, 3.4, 8.6, 10.6, 1.2, 12.0, 4.4, 7.2, 9.8, 4.0, wall, roof, 0.5, 0.0, 0.3)
+        o.body(10.2, 15.1, 2.2, 11.2, 6.8, plinth_m=0.5)
+        o.block(10.2, 15.3, 2.0, 11.4, 6.8, 7.0, roof)
+        o.body(5.3, 14.4, 11.0, 15.6, 7.2, plinth_m=0.5)
+        o.roof("gable", "parallel", (5.3, 14.4, 11.0, 15.6), 7.2, 8.9, 0.3, color=roof, gable=wall, verge_m=0.2)
+        o.body(0, 5.3, 0, 8.0, 3.9, plinth_m=0.4)
+        o.block(-0.15, 5.4, -0.2, 8.15, 3.9, 4.1, roof)
+        o.box("front", 0, 0.8, 3.6, 0, 0.07, 0.05, 2.3, brown)
+        pane(o, "front", 1.2, 6.2, 8.2, 5.6, 7.1)
+        for t in (11.4, 13.4):
+            pane(o, "front", 2.2, t - 0.7, t + 0.7, 4.3, 5.7)
+            pane(o, "front", 2.2, t - 0.7, t + 0.7, 1.4, 2.8)
+        for d in (4.4, 8.6, 13.2):
+            for y in (1.4, 4.3):
+                pane(o, "right", 15.1 if d < 11 else 14.4, d - 0.6, d + 0.6, y, y + 1.4)
+        for t in (7.2, 11.6):
+            pane(o, "back", 15.6, t - 0.7, t + 0.7, 1.4, 2.8)
+            pane(o, "back", 15.6, t - 0.7, t + 0.7, 4.3, 5.7)
+        o.size = "15.1 x 15.6 m in several parts: a main part with its ridge at 9.8 m across the street, a low part of 4.1 m at the left, a part of 7.0 m at the right and a rear wing to 8.9 m."
+    dom("11", "Duży dom za sosnami", "#e4e3de", "#6f5a50", "#a09a90", (3.4, 10.4, 1.2, 12.0, 4.2, 4.2),
+        "a large house of several parts behind pines. Its shape and heights come from the surface model.", "only a patch of white wall between the trees (August 2024); from ul. Zacisze it is hidden as well. All openings and the garage door are estimates.", late,
+        "flat", plinth=0.5, over=0.0, win=[(7.4, 1.5, 1.4, 2.8)], door=[(5.9, 1.0, 0.4, 2.5, brown)], chim=[(7.4, 8.0, 10.7)], side="", more=eleven)
+
+    # --- 12
+    def twelve(o):
+        wood, tile, dark = "#a86a3a", "#7a3a34", "#7a4526"
+        o.body(3.0, 10.2, 8.0, 15.5, 4.4, plinth_m=0.7, pattern="timber")
+        o.roof("gable", "perpendicular", (3.0, 10.2, 5.0, 15.5), 4.5, 7.8, 0.4, color=tile, gable=wood, pattern="timber", verge_m=[0.0, 0.35])
+        # the gabled porch
+        o.block(3.4, 6.6, -1.7, 0.4, -0.5, 0.75, "#8f4a3c")
+        o.j.blocks[-1]["pattern"] = "brick"
+        o.block(3.5, 6.5, -1.6, 0.4, 0.75, 3.35, wood)
+        o.j.blocks[-1]["pattern"] = "timber_upright"
+        o.roof("gable", "perpendicular", (3.5, 6.5, -1.6, 3.2), 3.35, 5.2, 0.4, color=tile, gable=wood, pattern="timber_upright", verge_m=[0.4, 0.0])
+        leaf(o, "front", -1.6, 5.0, 1.0, 0.75, 2.75, "#efeee9")
+        o.box("front", -1.7, 4.65, 5.35, 0, 0.04, 1.45, 2.6, "#4a555b")
+        for a in (-0.35, -0.17, 0.0, 0.17, 0.35):                                       # the fan of the door light
+            _brace(o, "front", -1.72, 5.0, 5.0 + a, 1.5, 2.58 - abs(a) * 0.5, "#efeee9", 0.04, 0.05)
+        for t in (3.95, 6.05):
+            _sash(o, "front", -1.6, t - 0.28, t + 0.28, 1.2, 2.9, 2, 5, "#efeee9")
+        for s, line in (("left", 3.5), ("right", 6.5)):
+            _sash(o, s, line, -1.3, -0.2, 1.2, 2.9, 3, 5, "#efeee9")
+        for k in range(4):
+            o.box("front", -1.7, 4.2 - 0.1 * (3 - k), 5.8 + 0.1 * (3 - k), 0, 0.3 * (4 - k), -0.5, 0.19 * (k + 1), "#8f4a3c", pattern="brick")
+        for a, b, y0, y1 in ((3.1, 5.0, 2.92, 5.2), (5.0, 6.9, 5.2, 2.92)):
+            _brace(o, "front", -2.0, a, b, y0, y1, dark, 0.2, 0.06)
+        _gablet(o, 8.2, 10.0, 1.2, 4.2, 4.6, 6.0, 7.0, wood, tile, 0.3, pattern="timber_upright")
+        pane(o, "front", 1.2, 8.6, 9.6, 5.0, 6.0)
+        skylight(o, "front", 0.4, 7.4, 2.0, 3.0, 4.4, 0.95)
+        for t in (1.9, 8.2, 10.6):
+            _sash(o, "front", 0.4, t - 0.6, t + 0.6, 1.5, 2.95, 4, 3, "#efeee9")
+            o.box("front", 0.4, t - 0.75, t + 0.75, 0, 0.12, 1.36, 1.48, dark)
+            o.box("front", 0.4, t - 0.75, t + 0.75, 0, 0.12, 2.97, 3.12, dark)
+        for t in (0.08, 12.12):
+            o.box("front", 0.4, t - 0.1, t + 0.1, 0, 0.06, 0.7, 4.2, dark)
+        pane(o, "left", 0, 3.6, 4.8, 4.9, 6.1)
+        pane(o, "left", 0, 2.0, 3.2, 1.5, 2.9)
+        pane(o, "left", 0, 5.2, 6.4, 1.5, 2.9)
+        pane(o, "right", 12.2, 3.6, 4.8, 4.9, 6.1)
+        pane(o, "right", 12.2, 2.4, 3.6, 1.5, 2.9)
+        for d in (10.0, 13.0):
+            pane(o, "right", 10.2, d - 0.6, d + 0.6, 1.5, 2.9)
+        o.block(1.85, 2.75, 3.9, 4.7, 8.9, 9.0, "#8f8b84")
+        for c in (1.95, 2.65):
+            o.block(c - 0.06, c + 0.06, 4.0, 4.6, 8.75, 8.95, "#8f4a3c")
+    dom("12", "Lakierowany drewniany dom z gankiem", "#a86a3a", "#7a3a34", "#8f4a3c", (0, 12.2, 0.4, 8.4, 4.4, 8.1),
+        "a timber house in honey-brown varnished boards under a dark red tiled half-hipped roof; before it a gabled porch with a white glazed door, its bars spread like a fan, tall barred windows and brick steps; a small gabled dormer, a red chimney with a cap.",
+        "the front and, at a slant, both gables (August 2024); windows in the gables and the rear are estimates.", "1930 to 1960 by its shape, restored recently.",
+        "half_hip", hip_from=0.6, plinth=0.7, skin="timber", chim=[(2.3, 4.3, 8.7)], lows=[], side="", flue="#8f4a3c", more=twelve)
+
+    # --- 14
+    def fourteen(o):
+        wall, rust, slate, dark = "#e0b95a", "#7a3f2c", "#5a6066", "#4a3026"
+        a, b = 3.9, 8.4
+        for side, line, c, e in (("front", 2.8, 0, 11.7), ("left", 0, 2.8, 11.2), ("right", 11.7, 2.8, 11.2)):
+            o.box(side, line, c, e, 0, 0.05, 0.7, 1.45, rust, pattern="timber_upright")
+            o.box(side, line, c, e, 0, 0.08, 1.45, 1.53, dark)
+        o.block(a, b, 0, 9.0, 0.6, 6.1, rust)
+        o.j.blocks[-1]["pattern"] = "timber_upright"
+        o.block(a - 0.05, b + 0.05, -0.05, 2.8, -0.5, 0.7, "#9a958c")
+        o.roof("hip", "perpendicular", (a, b, 0, 11.2), 6.1, 7.65, 0.45, color=slate)
+        o.box("front", 0, a - 0.05, b + 0.05, 0, 0.12, 3.35, 3.5, dark)
+        for side, line, c, e, n in (("front", 0, a + 0.15, 5.5, 4), ("front", 0, 6.8, b - 0.15, 4), ("left", a, 0.2, 2.6, 5), ("right", b, 0.2, 2.6, 5)):
+            _sash(o, side, line, c, e, 1.6, 3.2, n, 4, white)
+        leaf(o, "front", 0, 6.15, 0.95, 0.7, 2.95, "#5a2f20", dark, steps=3)
+        _sash(o, "front", 0, 5.8, 6.5, 1.8, 2.8, 2, 3, white, out=0.12)
+        _sash(o, "left", a, 0.5, 2.1, 4.2, 5.5, 4, 3, white)
+        for t in (a, b):
+            o.block(t - 0.08, t + 0.08, -0.08, 0.1, 0.7, 6.0, dark)
+        for t in (1.95, 10.1):
+            o.box("front", 2.8, t - 0.75, t + 0.75, 0, 0.06, 1.5, 3.2, dark)
+            _sash(o, "front", 2.74, t - 0.58, t + 0.58, 1.65, 3.05, 4, 3, white)
+        for t in (0.08, 11.62):
+            o.box("front", 2.8, t - 0.1, t + 0.1, 0, 0.06, 1.5, 3.5, dark)
+    dom("14", "Żółty drewniany dom z wieżyczką", "#e0b95a", "#5a6066", "#9a958c", (0, 11.7, 2.8, 11.2, 3.7, 7.6),
+        "an old log house in yellow boards with a red-brown wainscot on a stone base, under a half-hipped roof of grey lozenge slates; a two-storey boarded turret stands before the middle, glazed in small panes below and almost blind above, under its own hipped roof.",
+        "the front, the turret and both gables (August 2024). Advertising boards on the fence are left out.", "pre-1940 looks plausible: a log house with a veranda turret in the manner of the interwar years.",
+        "half_hip", hip_from=0.55, plinth=0.7, skin="timber", chim=[(3.0, 6.8, 8.6)], lows=[1.65], side="b", more=fourteen)
+
+    def sixteen(o):
+        wall, roof = "#e6bd98", "#4f4a4a"
+        o.body(5.2, 12.4, 8.0, 11.8, 4.3, plinth_m=0.5)
+        o.roof("gable", "perpendicular", (5.8, 12.4, 4.6, 11.8), 4.5, 6.9, 0.3, color=roof, gable=wall, verge_m=[0.0, 0.3])
+        pane(o, "back", 11.8, 8.4, 9.8, 1.4, 2.8, brown)
+        pane(o, "right", 12.4, 9.2, 10.6, 1.4, 2.8, brown)
+        o.box("front", 0, 0, 12.4, 0.0, 0.06, 4.1, 4.3, "#d3a67e")
+    dom("16", "Brzoskwiniowy dom z naczółkowym dachem", "#e6bd98", "#4f4a4a", "#a0958a", (0, 12.4, 0, 8.2, 4.5, 8.9),
+        "a low house in peach plaster under a dark half-hipped roof with two chimneys, three brown-framed windows and a door in a row.", "the front and the left gable (August 2024).", "pre-1940 looks plausible: a low house in the old form, rendered anew.",
+        "half_hip", hip_from=0.6, plinth=0.5, frame=brown, win=[(1.8, 1.4, 1.4, 2.9), (4.7, 1.4, 1.4, 2.9), (7.6, 1.4, 1.4, 2.9)], door=[(10.5, 1.0, 0.5, 2.7, brown)], chim=[(3.6, 4.1, 9.8), (9.0, 4.1, 9.8)], lows=[1.4], side="rb", flue="#5a5350", more=sixteen)
+
+    # --- 18
+    def eighteen(o):
+        red, tile, green = "#7a2f2c", "#3f5f48", "#4a6f52"
+        a, b, f, g = 4.3, 8.2, 0.45, 5.0
+        _gablet(o, a, b, f, g, 3.5, 6.0, 8.35, red, tile, 0.45, pattern="timber")
+        for c, e, y0, y1 in ((a - 0.4, (a + b) / 2, 5.48, 8.3), ((a + b) / 2, b + 0.4, 8.3, 5.48)):
+            _brace(o, "front", f - 0.4, c, e, y0, y1, white, 0.2, 0.08)
+        leaf(o, "front", f, 6.25, 0.95, 3.75, 5.95, white)
+        _sash(o, "front", f - 0.1, 5.9, 6.6, 4.5, 5.85, 2, 3, white)
+        for t in (5.1, 7.4):
+            _sash(o, "front", f, t - 0.45, t + 0.45, 4.4, 5.95, 2, 3, white)
+        # the porch on four posts, its roof a balcony
+        p, q = -1.15, 0.9
+        o.block(a - 0.1, b + 0.1, p - 0.1, q, -0.5, 0.6, "#9a958c")
+        o.block(a - 0.2, b + 0.2, p - 0.25, q, 3.4, 3.62, "#4a3a30", "#8a7a68")
+        for t in (a + 0.1, 5.55, 6.95, b - 0.1):
+            o.block(t - 0.08, t + 0.08, p, p + 0.16, 0.6, 3.4, green)
+        for t in (a + 0.1, b - 0.1):
+            o.block(t - 0.08, t + 0.08, p, q, 3.2, 3.4, green)
+        o.box("front", p, a, b, -0.1, 0, 3.15, 3.4, green)
+        for t, s in ((a + 0.1, 1), (5.55, -1), (5.55, 1), (6.95, -1), (6.95, 1), (b - 0.1, -1)):
+            _brace(o, "front", p, t, t + s * 0.42, 2.7, 3.12, white, 0.1)
+        for k in range(16):                                                              # the carved edge: a row of lozenges
+            _diamond(o, "front", p - 0.02, a + 0.2 + (b - a - 0.4) * k / 15, 3.12, 0.24, 0.3, white)
+        for side, line, c, e in (("front", p - 0.1, a - 0.1, b + 0.1), ("left", a - 0.1, p - 0.1, f), ("right", b + 0.1, p - 0.1, f)):
+            o.rail(side, line, c, e, 0.0, 3.62, green, 1.0, 0.14)
+        for k in range(3):
+            o.block(5.6, 6.9, p - 0.1 - 0.3 * (3 - k), p, -0.5, 0.2 * (k + 1), "#9a958c")
+        leaf(o, "front", q, 6.25, 1.05, 0.6, 2.65, "#6a3f2a", white)
+        pane(o, "front", q, 5.8, 6.7, 2.8, 3.15, white, 3)
+        for t in (2.1, 10.1):
+            o.box("front", q, t - 0.95, t + 0.95, 0, 0.06, 1.25, 3.05, white)
+            for s in (-0.42, 0.42):
+                _sash(o, "front", q - 0.06, t + s - 0.36, t + s + 0.36, 1.4, 2.9, 2, 3, white)
+            for c, e, y0, y1 in ((t - 1.05, t, 3.05, 3.3), (t, t + 1.05, 3.3, 3.05)):
+                _brace(o, "front", q, c, e, y0, y1, white, 0.1, 0.1)
+        for t in (0.08, 11.92):
+            o.box("front", q, t - 0.1, t + 0.1, 0, 0.06, 0.6, 3.6, white)
+        o.body(6.1, 10.4, 8.4, 10.8, 3.0, plinth_m=0.6, pattern="timber")
+        o.block(6.0, 10.5, 8.4, 11.0, 3.0, 3.2, tile)
+    dom("18", "Bordowy drewniany dom z koronkowym balkonem", "#7a2f2c", "#3f5f48", "#9a958c", (0, 12.0, 0.9, 8.5, 3.8, 8.5),
+        "a house in dark red boards under a green tiled roof with hipped ends; in the middle a steep gable rises above a balcony with a green rail that rests on four posts with carved white lace boards; white double windows with small panes stand on both sides.",
+        "the front and, at a slant, the ends (August 2024); the rear is an estimate.", "1930 to 1960 by its shape, restored with care later.",
+        "half_hip", hip_from=0.45, plinth=0.6, skin="timber", chim=[(3.2, 4.7, 9.2)], lows=[1.4], side="lrb", flue="#b59a62", more=eighteen)
+
+    # --- 20
+    def twenty(o):
+        wood, slate, dark = "#6a5a4c", "#8a8f90", "#4a3e34"
+        d0, d1, t1 = 0.0, 5.5, 10.6
+        for side, line, c, e in (("front", d0, 0, t1), ("left", 0, d0, d1), ("right", t1, d0, d1), ("back", d1, 0, t1)):
+            for k in range(12):                                                          # the logs, with dark joints
+                o.box(side, line, c, e, 0, 0.012, 0.75 + 0.28 * k, 0.79 + 0.28 * k, dark)
+        for k in range(8):                                                               # posts that hold the weathered front
+            t = 0.12 + (t1 - 0.24) * k / 7
+            o.box("front", d0, t - 0.09, t + 0.09, 0, 0.09, 0.5, 4.0, dark)
+        for side, line in (("left", 0), ("right", t1)):
+            for d in (0.1, d1 - 0.1):
+                o.box(side, line, d - 0.12, d + 0.12, 0, 0.1, 0.5, 4.0, dark)
+        leaf(o, "left", 0, 2.85, 0.9, 0.55, 2.75, "#a9b9bd", "#e6e4dc")
+        o.box("left", -0.1, 2.55, 3.15, 0, 0.03, 1.7, 2.55, "#8fa0a6")
+        for k in range(3):
+            o.box("left", 0, 2.2, 3.5, 0, 0.3 * (3 - k), -0.5, 0.18 * (k + 1), "#8f8b84")
+        o.box("left", 0, 0.2, 5.3, 0, 0.1, 3.95, 4.1, dark)
+        o.box("right", t1, 0.2, 5.3, 0, 0.1, 3.95, 4.1, dark)
+        for k in range(14):
+            o.block(0.2 + 0.75 * k, 0.8 + 0.75 * k, -0.1, 0.1, -0.2, 0.42 + 0.05 * (k % 3), ("#8f8b84", "#a09a90", "#7f7c76")[k % 3])
+    dom("20", "Stary opuszczony dom z bali", "#6a5a4c", "#8a8f90", "#8f8b84", (0, 10.6, 0, 5.5, 4.2, 6.8),
+        "an old house of bare weathered logs on a fieldstone base, standing empty: the side to the street has no windows, only upright posts over the timber, the door is in the left gable between two white-framed windows; a grey fibre-cement half-hipped roof with boarded gables, a red brick chimney.",
+        "the front and both gables (August 2024).", "pre-1940 looks plausible: bare log walls in the old form.",
+        "half_hip", hip_from=0.5, plinth=0.5, skin="timber", chim=[(4.4, 2.6, 7.7)], lows=[1.6], side="b", flue="#9c4a3a", more=twenty)
+    return E
+
+
 # A front gable that stands flush with the wall interrupts the eave: way id -> (roof, from, to[, how far up the slope]) along the front.
 FLUSH_GABLES = {
     245895265: [(0, 3.3, 7.7)], 440236489: [(1, 0.7, 10.3)], 247012532: [(0, 3.5, 9.25)], 440237286: [(0, 1.95, 6.6)], 244877273: [(0, 3.2, 6.8)],
@@ -18822,4 +20003,4 @@ def _clear_eaves(E):
 
 
 def entries(h):
-    return _clear_eaves(_tartaczna(h) + _chreptowicza(h) + _rajgrodzka(h) + _szkoly(h) + _kilinskiego(h) + _sienkiewicza(h) + _zabia(h) + _polna(h) + _wierzbna(h) + _mlynska(h) + _koscielna(h) + _skorupki(h) + _hoza(h) + _kopernika(h) + _mickiewicza(h) + _nowomiejska(h) + _zlota(h) + _mlodosci(h) + _wilcza(h) + _srodmiescie(h) + _osiedlowa(h) + _chwalczewskiego(h) + _wilcza_more(h) + _licealna(h) + _norwida(h))
+    return _clear_eaves(_tartaczna(h) + _chreptowicza(h) + _rajgrodzka(h) + _szkoly(h) + _kilinskiego(h) + _sienkiewicza(h) + _zabia(h) + _polna(h) + _wierzbna(h) + _mlynska(h) + _koscielna(h) + _skorupki(h) + _hoza(h) + _kopernika(h) + _mickiewicza(h) + _nowomiejska(h) + _zlota(h) + _mlodosci(h) + _wilcza(h) + _srodmiescie(h) + _osiedlowa(h) + _chwalczewskiego(h) + _wilcza_more(h) + _licealna(h) + _norwida(h) + _orzeszkowej(h) + _sosnowa(h))

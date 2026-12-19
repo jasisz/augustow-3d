@@ -214182,9 +214182,28 @@
     ],
     "seed": 1821,
     "frame": "#b1aca6"
-   }
+   },
+   "facades": {
+    "left": {
+     "openings": [
+      {
+       "at_m": 5.05,
+       "width_m": 1.25,
+       "sill_m": 4.1,
+       "height_m": 1.05
+      },
+      {
+       "at_m": 2.98,
+       "width_m": 1.3,
+       "sill_m": 1.0,
+       "height_m": 1.4
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Nadrzeczna, depth 11.3 m, eave about 4.1 m, top 7.9 m, roof gable (parallel ridge). Street front read off Street View of 2024: a warm orange-brown boarded house under a dark red sheet roof: a boarded loft with a balcony of vertical slats over the glazed door, windows with dark surrounds and low black railings. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: low timber house, loft added later.",
+  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Nadrzeczna, depth 11.3 m, eave about 4.1 m, top 7.9 m, roof gable (parallel ridge). Street front read off Street View of 2024: a warm orange-brown boarded house under a dark red sheet roof: a boarded loft with a balcony of vertical slats over the glazed door, windows with dark surrounds and low black railings. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: low timber house, loft added later. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -232113,9 +232132,22 @@
     ],
     "seed": 4903,
     "frame": "#e5e2dd"
-   }
+   },
+   "facades": {
+    "left": {
+     "openings": [
+      {
+       "at_m": 7.6,
+       "width_m": 1.05,
+       "sill_m": 4.2,
+       "height_m": 1.1
+      }
+     ]
+    }
+   },
+   "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Nadrzeczna, depth 13.6 m, eave about 3.8 m, top 7.4 m, roof gable (parallel ridge). Street front read off Street View of 2024: a white house under a rust-red sheet roof: a many-sided porch with tall narrow windows around a glazed door carries a balcony with a patterned rail, behind it a white loft; thujas clipped into cones. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low house with a polygonal porch.",
+  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Nadrzeczna, depth 13.6 m, eave about 3.8 m, top 7.4 m, roof gable (parallel ridge). Street front read off Street View of 2024: a white house under a rust-red sheet roof: a many-sided porch with tall narrow windows around a glazed door carries a balcony with a patterned rail, behind it a white loft; thujas clipped into cones. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low house with a polygonal porch. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
