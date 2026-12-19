@@ -18,7 +18,7 @@ WAYS = {  # rebuilt, by looks: the low broad body, the roof form or the rhythm o
     "Mlodosci, Wilcza, Sosnowa": "439567047 377719014 377721083 377721071 377720977 247405539 247405526 247405524 247405540"}
 REBUILT = {way for row in WAYS.values() for way in row.split()}
 # Close to their old state today: they stand in the old view in today's colours.
-STILL = set("252113623 439610023 439610193 440236873 440237178 440237325 252115459 440237115 439610454 250098897 245889948 245889941 247405253".split())
+STILL = set("252113623 439610023 439610193 440236873 440237178 440237325 252115459 440237115 439610454 250098897 245889948 245889941 247405253 440237496 440236251 440236386 440236307 440236258 440237077 440236498".split())
 CHERRY = "439609698"                                               # Rajgrodzka 73, seen between its cherry trees in 2012
 
 WALLS = ["#7a6a55", "#6c5b48", "#87775f", "#71614f", "#7d4a35", "#9c773f", "#66593f"]

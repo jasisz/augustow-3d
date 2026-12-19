@@ -10,9 +10,14 @@ export function versionUrl(href, sceneUrl, defaultScene, view, camera) {
   const scene = sceneUrl.replace(/[^/]+(?=\/scene\.json)/, view.scene);
   if (folderOf(defaultScene) === view.scene) url.searchParams.delete('scene');
   else url.searchParams.set('scene', scene);
-  const [lon, lat] = (url.searchParams.get('cam') ?? '').split(',').map(Number);
+  // A camera on a tripod (`photo`) stands still in both versions, wherever it looks.
+  const held = url.searchParams.get('photo');
+  const [lon, lat] = (held ?? url.searchParams.get('cam') ?? '').split(',').map(Number);
   const [west, south, east, north] = view.bbox ?? [-180, -90, 180, 90];
-  if (!(lon >= west && lon <= east && lat >= south && lat <= north)) url.searchParams.delete('cam');
+  if (!(lon >= west && lon <= east && lat >= south && lat <= north)) {
+    url.searchParams.delete('cam');
+    url.searchParams.delete('photo');
+  } else if (held) url.searchParams.delete('cam');
   url.searchParams.set('intro', '0');
   return url;
 }

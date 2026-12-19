@@ -1,0 +1,23 @@
+.photo-spot { display: none; }
+.game-view .hud .photo-spot {
+  display: grid; place-items: center; position: absolute; left: 0; top: 0; z-index: 3; width: 44px; height: 44px; margin: -50px 0 0 -22px; border-radius: 50%;
+  background: #15212be0; border: 2px solid #f4efe2; color: #f4efe2; pointer-events: auto; cursor: pointer; will-change: transform;
+}
+.game-view .hud .photo-spot[hidden] { display: none; }
+.game-view .hud .photo-spot svg { width: 22px; height: 22px; }
+.game-view .hud .photo-spot::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 8px; margin-left: -1px; background: #f4efe2; }
+.game-view .hud .photo-spot:is(:hover, :focus-visible) { background: #f4efe2; color: #15212b; }
+.game-view .hud .photo-spot:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.photo-frame, .photo-card { display: none; }
+.game-view .hud .photo-frame:not([hidden]) { display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 2px solid #f4efe2b0; box-shadow: 0 0 0 200vmax #15212b55; pointer-events: none; z-index: 1; }
+.game-view .hud .photo-card:not([hidden]) {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 6; width: max-content; max-width: min(92vw, 860px);
+  padding: 10px 12px 10px 20px; border-radius: 22px; background: #15212be6; color: #f4efe2; font: 500 15px/1.35 var(--ui-font); pointer-events: auto;
+}
+.game-view .hud .photo-card strong { display: block; font-weight: 650; font-size: 16px; }
+.game-view .hud .photo-card a { color: inherit; text-underline-offset: 3px; }
+.game-view .hud .photo-card button { min-height: 38px; padding: 0 16px; border-radius: 999px; background: #f4efe2; color: #15212b; font: 600 15px/1 var(--ui-font); cursor: pointer; white-space: nowrap; text-shadow: none !important; filter: none; -webkit-text-stroke: 0; }
+.game-view .hud .photo-card button[data-kind="more"] { background: #ffffff22; color: #f4efe2; }
+.game-view .hud .photo-card :is(a, button):focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.game-view .hud:has(.photo-card:not([hidden])) .entry-hint { display: none; }
+@media (min-width: 900px) { .game-view .hud .photo-card:not([hidden]) { flex-wrap: nowrap; } }

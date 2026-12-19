@@ -11,6 +11,7 @@ import {createPlaceSearch} from './place-search.js';
 import {createTimeControl} from './time-control.js';
 import {installGraphics} from './graphics.js';
 import {installVersions} from './versions.js';
+import {installPhotoSpots} from './photo-spots.js';
 import {createLabelLayer, streetAnchors} from './labels.js';
 import {shareUrl, shareView} from './share.js';
 import {citySettings} from '../city-settings.js';
@@ -94,9 +95,17 @@ export function createHud({data, params, element, controls, camera, canvas, mode
     const [lon, lat] = model.unproject(pose.target.x, pose.target.z);
     return {lon, lat, distance: pose.distance, azimuth: pose.azimuth, polar: pose.polar};
   }
+  // A camera on a tripod (camera-rig.js hold) travels as `photo`; null in the ordinary map view.
+  function currentPhoto() {
+    const held = controls.held?.();
+    if (!held) return null;
+    const {position: {x, y, z}, ...look} = held, [lon, lat] = model.unproject(x, z);
+    return {lon, lat, height: Math.max(0, y - model.elevation(x, z)), ...look};
+  }
+  const photoFrame = installPhotoSpots(element('hud'), {photos: data.experience?.photos, controls, model, canvas, standing: currentPhoto, reducedMotion});
   // The hour travels only when it is a chosen hour; a link made while the city is live opens live.
   function currentUrl() {
-    const url = shareUrl(location.href, {camera: currentCamera(), time: !clock ? undefined : time?.live() ? null : clock.time(), names: namesOn});
+    const url = shareUrl(location.href, {camera: currentCamera(), photo: currentPhoto(), time: !clock ? undefined : time?.live() ? null : clock.time(), names: namesOn});
     citySettings.refreshShare?.(url, document.body.dataset.night === '1');
     return url;
   }
@@ -250,7 +259,7 @@ export function createHud({data, params, element, controls, camera, canvas, mode
     setNames,
     time,
     // Once per rendered frame, from the viewer's own frame (no frame of its own).
-    frame(distance) { layer.frame(distance, controls.target); },
+    frame(distance) { layer.frame(distance, controls.target); photoFrame?.(); },
     refresh: refreshReserved,
     writeUrl,
     say,

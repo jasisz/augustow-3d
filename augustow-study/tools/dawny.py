@@ -16,6 +16,7 @@ import dates
 import drewniane
 import garrison
 import rozebrane
+import nadnetta
 import widok
 import rozebrane_ulice
 import wskazane
@@ -23,7 +24,7 @@ from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
 
 HERE = Path(__file__).resolve().parent.parent
-BBOX = [22.9595, 53.8395, 23.1120, 53.8670]        # from the old houses of Rajgrodzka west of the market to the chapel of Studzieniczna, north to the barracks and the yacht club
+BBOX = [22.9595, 53.8345, 23.1120, 53.8670]        # from the old houses of Rajgrodzka west of the market to the chapel of Studzieniczna, north to the barracks and the yacht club, south to the first streets of Baraki
 YEAR = 1939
 KX, KY = 111320 * math.cos(math.radians(53.844)), 111132
 SE, NE = (.819, -.574), (.574, .819)              # the two directions of the town's old grid
@@ -206,7 +207,7 @@ def market_church():
 
 def river_church():
     W, L = 14, 21
-    c, wood, shingle = W / 2, "#8a7259", "#5d564d"
+    c, wood, shingle = W / 2, "#a3937d", "#756c60"
     b = dict(pattern="timber")
     bodies = [dict(rect_m=[c - 1.9, c + 1.9, 0, 3.8], height_m=6.6, **b), dict(rect_m=[c - 3.6, c + 3.6, .1, 7.4], height_m=4.0, **b), dict(rect_m=[c - 4.2, c + 4.2, 7.4, 15.4], height_m=4.6, **b),
               dict(rect_m=[0, W, 8.6, 14.2], height_m=4.0, **b), dict(rect_m=[c - 4, c + 4, 15.4, L], height_m=3.8, **b)]
@@ -220,7 +221,7 @@ def river_church():
     st = S("front", "door", c, width_m=1.7, height_m=2.8, sill_m=.15, color="#9b8a70")
     for s in ("left", "right"):
         st += S(s, "window", 4.6, sill_m=1.3, height_m=1.8, width_m=.9, from_m=2 if s == "left" else W - 2) + S(s, "window", 11.4, sill_m=1.3, height_m=1.6, width_m=1.3) + S(s, "window", 11.4, sill_m=4.7, height_m=.9, width_m=.6, wall_m=3.5)
-    return ghost(4, "Cerkiew Kazańskiej Ikony Matki Bożej (XVIII w. – po 1935)", (22.9882, 53.8434), (-.906, .423), W, L, dict(
+    return ghost(4, "Cerkiew Kazańskiej Ikony Matki Bożej (XVIII w. – po 1935)", (22.987112, 53.843546), (-.839, .545), W, L, dict(
         colors=colors(wood, shingle, "#6f5b46", plinth="#6b6459", frame="#cfc7b6"), bodies=bodies, roofs=roofs, blocks=post, stacks=st,
         caps=[dict(t_m=c, d_m=11.4, base_m=4.6, width_m=8.4, height_m=5.4, kind="spire", top_m=2.0, overhang_m=.45),
               dict(t_m=c, d_m=11.4, base_m=9.9, width_m=1.7, height_m=2.6, drum_m=2.0, drum_color=wood, octagon=True, kind="onion", finial=CROSS),
@@ -228,8 +229,9 @@ def river_church():
               dict(t_m=c, d_m=1.9, base_m=10.6, width_m=2.0, height_m=2.6, kind="spire", top_m=.4, overhang_m=0),
               dict(t_m=c, d_m=1.9, base_m=13.0, width_m=.8, height_m=1.9, kind="onion", finial=CROSS)]),
         "From photographs: log walls, an open belfry over the door, a shingled pyramid roof with one onion, gabled side arms and a plain gable of upright boards behind. "
-        "The place is worked out from a postcard taken from the basilica tower (1931-1939) whose camera was recovered from buildings that still stand: some ten metres either way; it is "
-        "by today's skatepark, as remembered locally. The belfry faced west-north-west, as both that postcard and a picture from behind, with the basilica in the distance, show.")
+        "A close view by Henryk Poddębski of 1935 (National Digital Archive, 3/131/0/-/3/19; looked at, not copied) gives the belfry with its boarded parapet, the onions, the weathered boards and the picket fence. "
+        "The place comes from two views from the turret of the Water Board, whose cameras were recovered from buildings that still stand and agree within a metre or two; a postcard from the basilica tower gives the same "
+        "direction. It is some sixty metres west of today's skatepark.")
 
 
 SW_WING = (-.573, -.819)                  # its gable in today's outline (way 250102563): 11 m between two mapped corners
@@ -473,12 +475,14 @@ def main():
             else:
                 for tag in element.findall("tag"):
                     element.remove(tag)
+        elif element.tag == "relation" and t.get("amenity") == "parking":
+            root.remove(element)
         elif "highway" in t and (name := OLD_NAMES.get(t.get("name"))):
             next(x for x in element.findall("tag") if x.get("k") == "name").set("v", name)
     root[:] = [e for e in root if not (e.tag == "node" and tags(e).get("historic") in ("monument", "memorial"))]
     ways = [w for w in ways if w[1].get("building") not in ("roof", "carport")]
     tree = STRtree([w[2] for w in ways])
-    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill(), *widok.houses(ghost), *rozebrane.houses(ghost), *rozebrane_ulice.houses(ghost), wskazane.tobacco_barn(ghost, colors)]
+    ghosts = [synagogue(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), court_house(), *sawmill(), *widok.houses(ghost), *nadnetta.houses(ghost), *rozebrane.houses(ghost), *rozebrane_ulice.houses(ghost), wskazane.tobacco_barn(ghost, colors)]
     gone = set()
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)
@@ -497,7 +501,10 @@ def main():
     later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and surely_later(
         w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), modelled.get(w.get("id")))}
     print(len(later), "buildings of after the war left out")
-    gone |= later
+    gone |= later | nadnetta.ABSENT | nadnetta.PATHS
+    for way in root.iter("way"):
+        if way.get("id") in nadnetta.UNPAVED:
+            next(x for x in way.findall("tag") if x.get("k") == "surface").set("v", "ground")
     # Shops, offices and other places of today say nothing about the old town; house numbers and streets stay.
     for node in root.iter("node"):
         if any(k in ("shop", "amenity", "office", "craft", "tourism", "healthcare", "leisure", "emergency") for k in tags(node)):
@@ -564,6 +571,7 @@ def main():
     plans = [Polygon(metres(g["ring"])).buffer(13) for g in ghosts]
     church = next(w for w in root.iter("way") if w.get("id") == garrison.WAY)      # stood on an open square on both photographs
     plans.append(Polygon(metres([nodes[n.get("ref")] for n in church.iter("nd")])).buffer(42))
+    plans += [Polygon(metres([nadnetta.lonlat(*p) for p in c])) for c in nadnetta.CLEAR]
     near = lambda lon, lat: any(p.covers(Point(*metres([(lon, lat)])[0])) for p in plans)  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())
     trees["trees"] = [t for t in trees["trees"] if bbox[0] < t[0] < bbox[2] and bbox[1] < t[1] < bbox[3] and not near(*t[:2])] + rozebrane.POPLARS

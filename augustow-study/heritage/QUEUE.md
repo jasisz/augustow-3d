@@ -282,3 +282,17 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [ ] Hunt for old barns everywhere, also in older Street View and on the 1944 aerials
 - [x] Studzieniczna: the presbytery of today is new, the old one burned down (old view: today's house goes)
 - [x] The organist's house: Studzieniczna 9 (way 440044861), rebuilt from 2024 as the parish house; old form from Street View 2012 (tools/wskazane.py)
+
+## Pointed out on 2026-12-19
+- [x] The yards behind the market (tools/podworka.py): the brick house and the long wing by Kościelna, the flats with five gables, the rear of the culture house, Skorupki 2, Rynek 11a and 11b, the corner house at Mostowa, the shops of Kościuszki, the hotel wing on Kopernika, sheds and garages.
+- [x] The water sports base (the canoeists), the timber steps on the jetty and the skatepark.
+- [ ] Baraki, a neglected district with many good houses: Ustronie, Bystra, Waryńskiego, Limanowskiego, Ramotowskiego, Jaćwieska, Prądzyńskiego (tools/baraki.py).
+- [ ] Still generic near the market: Targowa 247010345, Kościelna 1085184708, Kościuszki 440237603 and 440236298, yard buildings 440236257, 440236401, 440236753, 440236777, 440236824, 440236914, 440236438, 244877265, 440237271, 1174740730.
+
+## Old panoramas (found on 2026-12-19, looked at, never copied)
+- [x] The bank of the Netta about 1935 (tools/nadnetta.py): a postcard and a negative of Henryk Poddebski, National Digital Archive 3/131/0/-/3/12, both from the turret of the Water Board by the lock.
+- [x] The river church moved some 65 m west after the two views; close views are scans 17-20 of the same unit.
+- [ ] Same unit, 24 scans of 1935-1936: 1, 14, 15, 16 the Water Board with its turret and the steamer "Emilia Plater"; 11 the timber yards, rafts and a bridge to the north-east; 2, 3, 8-10 the town from the lake; 21 a school; 24 the Officers' Yacht Club.
+- [ ] 3 Maja 37 on both views: two storeys with roof terraces; today it looks different.
+- [ ] 41 photographs of 1915 by Alfred Kuehlewindt on jzi.org.pl: the market, its church, the streets, the canal bridge, the town from across the river.
+- [ ] The market from the basilica tower before 1915: the whole south-east row, the steam mill with its chimney, the lodge with stepped gables.

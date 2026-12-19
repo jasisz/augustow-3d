@@ -143,11 +143,11 @@ def _yards(buildings, geography, terrain, metres_lon):
               if f["geometry"]["type"] == "Polygon"]
     way_tree, house_tree = STRtree(ways), STRtree([h for _, h in houses])
 
-    def yard(target, lon, lat, ring):
+    def yard(target, lon, lat, ring, reach=YARD_REACH_M):
         ox, oy = lon * metres_lon, lat * 111132
         xs, zs = zip(*ring)
-        x0, x1 = min(xs) - YARD_REACH_M, max(xs) + YARD_REACH_M
-        z0, z1 = min(zs) - YARD_REACH_M, max(zs) + YARD_REACH_M
+        x0, x1 = min(xs) - reach, max(xs) + reach
+        z0, z1 = min(zs) - reach, max(zs) + reach
 
         def local(polygon):
             return [[round(x - ox, 2), round(oy - y, 2)] for x, y in polygon.simplify(0.05).exterior.coords]
@@ -226,7 +226,10 @@ def compile_architecture(context, buildings, geography, terrain=None):
             frame["params"] = spec["params"]
         if spec["recipe"] == "town_house" and not spec.get("ground_anchor"):
             yard = yard or _yards(buildings, geography, terrain, metres_lon)
-            frame["yard"] = yard(target, lon, lat, ring)
+            frame["yard"] = yard(target, lon, lat, ring, (spec.get("params") or {}).get("ground_reach_m", YARD_REACH_M))
+        elif "ground_reach_m" in (spec.get("params") or {}):  # a paved yard laid out by hand: only the slope of the ground
+            yard = yard or _yards(buildings, geography, terrain, metres_lon)
+            frame["yard"] = dict(yard(target, lon, lat, ring, spec["params"]["ground_reach_m"]), ways=[])
         if spec.get("mapped_paths"):
             frame["mapped_paths"] = {}
             for name, feature_id in spec["mapped_paths"].items():

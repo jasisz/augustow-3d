@@ -1,0 +1,229 @@
+"""The bank of the Netta between the lock and the meadow about 1935, read off two views from the same turret.
+
+One is a postcard ("Widok ogólny"), the other a negative of Henryk Poddębski of 1935 in the National Digital Archive (3/131/0/-/3/12). Both cameras were
+recovered from the towers of the basilica, the corners of the school on Mlynska and the water's edge; they come out within four metres of each other, in the
+turret of the Water Board by the lock, and put the same corners on the ground within about five metres of each other. Both were looked at and not copied.
+"""
+import math
+
+from rajgrodzka import Pen
+from widok import GLASS, KX, KY, O, SHINGLE, TIN, WHITE, WOOD, colors, house
+
+NOTE = ("Seen on a postcard and on a negative by Henryk Poddębski of 1935 (National Digital Archive), both taken from the turret of the Water Board: place and size worked out from the two perspectives, "
+        "give or take some three metres; the hidden sides and the colours are estimated.")
+PLANK = "#96856c"
+
+
+def lonlat(x, y):
+    return O[0] + x / KX, O[1] + y / KY
+
+
+def centre(corner, f, w, d):
+    """The middle of a plan w x d whose front left corner is given in metres from the basilica."""
+    return lonlat(corner[0] - f[1] * w / 2 - f[0] * d / 2, corner[1] + f[0] * w / 2 - f[1] * d / 2)
+
+
+def pickets(P, t0, t1, d, color="#a3947b", high=1.45):
+    for a in range(int((t1 - t0) / .2)):
+        P.box(t0 + .2 * a, t0 + .2 * a + .13, d - .02, d + .02, -.3, high + .06 * (a % 3), color)
+    for y in (.4, 1.1):
+        P.box(t0, t1, d + .02, d + .08, y, y + .09, "#7d705b")
+
+
+def tenement(ghost):
+    """The two-storey timber house on the towpath, with a glazed door under each end window and two small balconies."""
+    W, D, f = 15.0, 12.0, (.84, .55)
+    f = tuple(v / math.hypot(*f) for v in f)
+    wall, frame, P = "#8f7a60", "#f0ece0", Pen()
+    front, left, right = ((0, 0), (W, 0)), ((0, D), (0, 0)), ((W, 0), (W, D))
+    for t in (2.35, 13.0):                                                                   # a window, a door and a window under one frame, on both floors
+        for y in (.75, 4.0):
+            P.on(*front, t - 1.2, t + 1.2, y + .55, y + 2.2, frame, .05)
+            P.on(*front, t - .5, t + .5, y - .15, y + 2.2, frame, .06)
+            for a, b in ((-1.1, -.6), (.6, 1.1), (-.42, -.04), (.04, .42)):
+                for c, e in ((.65, 1.5), (1.6, 2.1)):
+                    P.on(*front, t + a, t + b, y + c, y + e, GLASS, .08)
+    for t, w in ((5.0, 1.15), (7.6, 1.15), (10.1, 1.15)):
+        P.window(*front, t, w, 4.6, 6.05, 2, 2, frame, GLASS, frame)
+        if t != 7.6:
+            P.window(*front, t, w, 1.35, 2.8, 2, 2, frame, GLASS, frame)
+    P.on(*front, 7.0, 8.2, .15, 2.75, frame, .05)                                             # the house door, half open
+    P.on(*front, 7.12, 7.7, .2, 2.6, "#d9d2c0", .08)
+    P.on(*front, 7.7, 8.08, .2, 2.6, "#3a332c", .07)
+    for a, b in ((.7, 4.1), (12.0, 14.9)):                                                    # thin balconies on iron brackets
+        P.box(a, b, -.95, 0, 3.6, 3.72, "#5d5043")
+        for t in (a + .1, b - .16):
+            P.box(t, t + .06, -.95, 0, 3.45, 3.6, "#4a4138")
+            P.box(t, t + .06, -.93, -.87, 3.72, 4.6, "#4a4138")
+        P.box(a, b, -.93, -.88, 4.55, 4.6, "#4a4138")
+        for k in range(int((b - a) / .28)):
+            P.box(a + .28 * k, a + .28 * k + .03, -.92, -.89, 3.72, 4.55, "#4a4138")
+    for s in (3.4,):                                                                          # the near side has one window on each floor
+        for y in (1.3, 4.55):
+            P.window(*left, s, 1.2, y, y + 1.55, 2, 2, frame, GLASS, frame)
+    for s in (3.0, 9.0):
+        for y in (1.3, 4.55):
+            P.window(*right, s, 1.1, y, y + 1.5, 2, 2, frame, GLASS, frame)
+    for t in (0, W):                                                                          # corner boards and downpipes
+        P.box(t - .05, t + .05, -.04, .16, 0, 6.5, "#a89377")
+    P.box(W - .5, W - .4, -.12, -.02, 0, 6.5, "#8f9490")
+    for t, d in ((4.0, 6.2), (6.9, 6.0), (10.4, 6.0)):
+        P.box(t - .5, t + .5, d - .4, d + .4, 8.2, 9.9, "#ddd6c6", "#8c877c")
+    # the yard before it: pickets on the towpath and the white wall of the boatyard towards the lock
+    pickets(P, -1.0, 10.4, -3.6)
+    pickets(P, 11.2, 21.5, -3.6)
+    P.solid("prism", [(-1.2, -4.0), (-1.0, -3.6), (-24.0, 9.4), (-24.2, 9.0)], -.4, 1.9, "#e8e3d6", "#d6cfbf")
+    return ghost(160, "Piętrowy dom drewniany nad Nettą (przed 1935 – nie istnieje)", centre((513.5, -36.0), f, W, D), f, W, D, dict(
+        colors=colors(wall, "#7a7266", trim=frame), bodies=[dict(rect_m=[0, W, 0, D], height_m=6.6, plinth_m=.35, color=wall, pattern="timber")],
+        roofs=[dict(rect_m=[0, W, 0, D], kind="hip", ridge="parallel", eave_m=6.6, ridge_m=9.0, overhang_m=.5, color="#7a7266")], blocks=P.blocks, ground_reach_m=36),
+        "A two-storey timber house on the towpath, where the steamers moored: horizontal boards, a triple window with a glazed door at each end of both floors, two light balconies, a door in the middle and a low hipped roof. " + NOTE)
+
+
+def school(ghost):
+    """The school of 1928-1931 as first built: four floors to the south, a low hall and a two-storey pavilion to the north."""
+    W, D, f = 45.1, 44.4, (.863, -.505)
+    E0, white, shade = 15.9, "#f1eee5", "#c9c4b8"
+    sills, P = [1.1, 5.2, 9.0, 12.5], Pen()
+    st = []
+
+    def win(side, at, low, high, wide=1.35, **more):
+        st.append(dict(side=side, kind="window", at_m=at, levels=[0], sill_m=low, height_m=high, width_m=wide, **more))
+    for y, h in zip((2.6, 6.3, 11.2), (1.6, 2.2, 3.4)):                                        # the staircase in the blind end
+        win("front", 9.7, y, h, 1.3)
+    for s in sills:
+        for d in (1.5, 3.4, 6.0, 7.9, 10.6, 12.5):
+            win("right", d, s, 2.2)
+        for d in (17.2, 22.0, 26.4):
+            win("right", d, s, 2.2, 1.2)
+        for t in (15.4, 17.1, 18.8):
+            if s > 2 or t < 18:
+                win("front", t, s, 2.2, 1.25, from_m=20)
+        for d in (4.0, 8.0, 20.0, 24.0, 28.0, 38.5):
+            win("left", d, s, 2.1, 1.3)
+        for t in (2.0, 4.6, 7.2, 9.8, 12.8, 15.4, 18.0):
+            win("back", t, s, 2.1, 1.3)
+    st.append(dict(side="front", kind="door", at_m=18.8, width_m=1.3, height_m=2.6, sill_m=.2, from_m=20, steps=1))
+    for t in (22.2, 24.7, 27.2, 29.7, 32.2):                                                   # the hall
+        win("front", t, 1.5, 2.7, 1.3, from_m=20)
+        win("back", t, 1.5, 2.7, 1.3)
+    for t in (36.1, 38.3, 39.4, 40.5, 42.7):                                                   # the pavilion
+        win("front", t, 5.2, 1.7, .95 if 37 < t < 42 else 1.25)
+    for t, low, h in ((36.2, 1.4, 1.5), (39.6, 1.4, 1.7), (42.7, 1.9, .95)):
+        win("front", t, low, h, 1.3)
+    for d in (34.6, 40.0):
+        win("right", d, 5.2, 1.7, 1.1)
+        win("right", d, 1.4, 1.5, 1.1)
+    for t in (36.5, 39.6, 42.6):
+        win("back", t, 5.2, 1.7, 1.2)
+        win("back", t, 1.4, 1.7, 1.2)
+    for a, b, d in ((0, 20, 0), (14, 20.3, 32.6)):
+        P.box(a, b, d - .12, d, 4.15, 4.35, "#e2ddd0")
+    P.box(14, 20.3, 32.54, 32.6, 0, 4.15, shade)
+    for t, d, y in ((6.5, 7.0, 18.6), (12.5, 7.4, 18.6), (7.0, 24.0, 18.8), (9.0, 38.5, 18.8), (37.6, 37.0, 10.2), (41.4, 37.4, 10.2)):
+        P.box(t - .55, t + .55, d - .4, d + .4, y - 1.8, y + .9, "#e4dfd2", "#8c877c")
+    body = lambda r, h, **m: dict(rect_m=r, height_m=h, plinth_m=.5, color=white, **m)  # noqa: E731
+    roof = lambda r, e, top, along: dict(rect_m=r, kind="hip", ridge=along, eave_m=e, ridge_m=top, overhang_m=.45, color=TIN)  # noqa: E731
+    return ghost(161, "Szkoła Powszechna im. J. Piłsudskiego (1928–1931), dziś Urząd Miejski, ul. Młyńska 35", centre((364.8, -40.5), f, W, D), f, W, D, dict(
+        colors=colors(white, TIN, trim="#e2ddd0", plinth="#a8a297"),
+        bodies=[body([0, 20, 0, 14.3], E0), body([0, 14.1, 14.2, 33], E0), body([0, 20.3, 32.6, D], E0), body([20.2, 34.2, 32.6, D], 5.2), body([34, W, 27.8, D], 8.0)],
+        roofs=[roof([0, 20, 0, 14.3], E0, 19.4, "parallel"), roof([0, 14.1, 4, 41], E0, 19.4, "perpendicular"), roof([0, 20.3, 32.6, D], E0, 19.4, "parallel"),
+               roof([17, 37, 32.6, D], 5.2, 8.8, "parallel"), roof([34, W, 27.8, D], 8.0, 10.9, "perpendicular")], stacks=st, blocks=P.blocks),
+        "The primary school in its first shape: four white floors under hipped roofs of bright sheet, classrooms to the north-east, a blind end with the staircase windows, and to the north a low hall with tall windows and a two-storey pavilion. "
+        "Today's town hall has four floors there as well. The south wing follows today's measured plan and eaves (15.9 m). " + NOTE)
+
+
+def steamer(ghost):
+    """The white excursion boat that both photographs show at the bank."""
+    L, B, f = 18.5, 4.2, (.962, .272)
+    P, white, dark = Pen(), "#f2efe6", "#3d444a"
+    P.solid("prism", [(0, 1.2), (1.2, 0), (15.0, 0), (L, B / 2), (15.0, B), (1.2, B), (0, B - 1.2)], -.2, .95, white, "#b9a98c")
+    P.solid("prism", [(-.05, 1.15), (1.2, -.06), (15.0, -.06), (L + .1, B / 2), (15.0, B + .06), (1.2, B + .06), (-.05, B - 1.15)], .78, .9, "#6b5b4a")
+    P.box(5.6, 14.6, .5, B - .5, .95, 2.45, white, "#d9d4c5")
+    P.box(1.2, 5.6, .3, B - .3, 2.4, 2.5, "#e4dfd0")                                          # the awning over the stern
+    for t in (1.4, 3.4, 5.4):
+        for d in (.4, B - .45):
+            P.box(t, t + .06, d, d + .06, .95, 2.4, "#8c877c")
+    for t in (6.4, 8.4, *(10.6 + .85 * k for k in range(5))):
+        P.box(t - .22, t + .22, .46, .5, 1.45, 2.0, dark)
+        P.box(t - .22, t + .22, B - .5, B - .46, 1.45, 2.0, dark)
+    P.box(8.8, 10.7, 1.2, B - 1.2, 2.45, 3.4, white, "#d9d4c5")                               # the wheelhouse
+    P.box(8.9, 10.6, 1.16, 1.2, 2.8, 3.2, dark)
+    P.box(10.7, 10.74, 1.3, B - 1.3, 2.8, 3.2, dark)
+    P.box(7.6, 8.0, B / 2 - .2, B / 2 + .2, 2.45, 4.7, "#4a4541", shape="column")
+    P.box(7.57, 8.03, B / 2 - .23, B / 2 + .23, 4.1, 4.35, "#e8e3d6", shape="column")
+    P.box(13.6, 13.68, B / 2 - .04, B / 2 + .04, 2.45, 5.2, "#a3947b")
+    P.box(.2, .26, B / 2 - .03, B / 2 + .03, .95, 3.0, "#a3947b")
+    for k in range(9):
+        P.box(5.8 + 1.05 * k, 5.83 + 1.05 * k, .5, .54, 2.45, 3.05, "#8c877c")
+    P.box(5.8, 14.4, .5, .54, 3.0, 3.05, "#8c877c")
+    return ghost(162, "Statek wycieczkowy przy brzegu Netty (1935)", lonlat(549.5, -25.7), f, L, B, dict(base_m=-.6,
+        colors=colors(white, "#d9d4c5", trim=white), bodies=[dict(rect_m=[5.7, 14.5, .6, B - .6], height_m=2.3, color=white)], blocks=P.blocks, stacks=[]),
+        "A white excursion boat with a saloon, a wheelhouse, a funnel and an awning over the stern, moored before the timber house on both views. " + NOTE)
+
+
+def terraced(ghost):
+    """The flat-topped white building at 3 Maja 37 with two roof terraces; the tall hipped roof of today is not there yet."""
+    W, D, f = 14.3, 26.0, (.817, -.577)
+    white, shade, dark, P = "#f1eee5", "#e0dbce", "#4d5a62", Pen()
+    st = [dict(side="front", kind="window", at_m=t, levels=[0], sill_m=y, height_m=2.1, width_m=1.35) for t in (6.0, 8.1) for y in (1.85, 5.9)]
+    st += [dict(side="front", kind="window", at_m=11.5, levels=[0], sill_m=1.85, height_m=2.1, width_m=1.35)]
+    st += [dict(side="right", kind="window", at_m=d, levels=[0], sill_m=5.3, height_m=2.6, width_m=w) for d, w in ((3.4, 1.5), (6.5, 1.5), (10.6, .7), (12.0, 1.2), (13.4, .7))]
+    st += [dict(side=s, kind="window", at_m=d, levels=[0], sill_m=y, height_m=2.0, width_m=1.3) for s in ("left",) for d in (3, 8, 13, 18, 23) for y in (1.85, 5.9)]
+    st += [dict(side="back", kind="window", at_m=t, levels=[0], sill_m=y, height_m=2.0, width_m=1.3) for t in (3, 7.2, 11.4) for y in (1.85, 5.9)]
+    for a, b, c, d in ((-.2, W + .2, -.2, 0), (-.2, W + .2, D, D + .2), (-.2, 0, 0, D), (W, W + .2, 0, D)):
+        P.box(a, b, c, d, 9.0, 9.25, shade)                                                    # the cornice, and the parapet that hides the roof
+    for r in ((W - .25, W, 0, D), (0, .25, 0, D), (0, W, D - .25, D), (0, W, 0, .25)):
+        P.box(*r, 9.2, 10.9, white)
+    brick = "#9c8674"                                                                          # this side is far darker than the plastered side of the school, which faces the same way
+    P.box(W, W + .05, 0, D, .5, 10.7, brick)
+    for a, b in ((0, 14.6), (16.2, 30.0)):
+        P.box(W + 3.2, W + 3.24, a + (3.2 if a else 4.0), b, .5, 3.9, brick)
+    for d in (7.6, 15.6, 23.6):
+        P.box(W - .3, W + .12, d, d + .4, 9.2, 11.1, white)
+    P.box(W - 6, W - 1.5, 12.5, 19.0, 9.2, 12.0, white, "#cfcabd")                             # the way out onto the roof
+    for a, b in ((0, 14.6), (16.2, 30.0)):                                                    # two rooms on the ground floor with terraces over them
+        for r in ((W + 2.95, W + 3.2, a, b), (W, W + 3.2, a, a + .25), (W, W + 3.2, b - .25, b)):
+            P.box(*r, 4.4, 5.4, white)
+        for k in range(int((b - a) / 3.4)):
+            t = a + 1.6 + 3.4 * k
+            P.box(W + 3.2, W + 3.3, t, t + 1.2, 1.6, 3.5, dark)
+    body = lambda r, h: dict(rect_m=r, height_m=h, plinth_m=.5, color=white)  # noqa: E731
+    return ghost(174, "Biały dom z tarasami, ul. 3 Maja 37 (około 1935)", centre((307.7, -90.1), f, W, D), f, W, D, dict(
+        colors=colors(white, "#8b867b", trim=shade, plinth="#a8a297"),
+        bodies=[body([0, W, 0, D], 9.2), body([W - .1, W + 3.2, 0, 14.6], 4.4), body([W - .1, W + 3.2, 16.2, 30.0], 4.4)],
+        roofs=[dict(rect_m=[1.0, W - 1.0, 1.5, 12.0], kind="hip", ridge="parallel", eave_m=9.2, ridge_m=12.7, overhang_m=.05, color="#7d786d")], stacks=st, blocks=P.blocks),
+        "Two storeys behind a high parapet, white to the river, with a low hipped roof in the middle and two terraces over the rooms of the ground floor. It stands on the plot of today's long building with the tall red roof, "
+        "which neither view shows. The side wall is dark between white pilasters, as if the brick still waited for its plaster; perhaps the house was not finished, and today's building may have grown out of it. Neither is certain. " + NOTE)
+
+
+# What stands, grows or is paved here today and is on neither view.
+ABSENT = {"245892651", "245892652", "245892653", "440237341", "1106006144", "1067357627", "1067357561", "1067357562", "1067357573", *(str(1067357579 + k) for k in range(6))}
+PATHS = {"1067357626", "1067396878", "1067357587", "1067357619", "1067357621", "1067357600", "1067357601", "1067357602"}
+UNPAVED = {"245892649", "623116501", "244865332"}
+CLEAR = [((372, -75), (565, -75), (565, 78), (372, 50)), ((590, -45), (730, -20), (730, 10), (590, 75))]        # the bank with its gardens, and the line of sight from the lock
+
+
+def houses(ghost):
+    north, south = (.976, -.218), (.97, .243)
+    def H(number, name, corner, facing, w, d, eave, ridge, seen, **k):  # noqa: E306
+        g = house(ghost, number, name, corner, facing, w, d, eave, ridge, seen, **k)
+        g["entry"]["evidence"] = seen + " " + NOTE + " No measurements survive: the plan, the heights and the colours are estimated."
+        return g
+    porch = lambda t, e: [dict(rect_m=[t - 1.0, t + 1.0, -1.4, 0], from_m=0, to_m=2.2, color="#efece2", top="#efece2"), dict(  # noqa: E731
+        rect_m=[t - 1.25, t + 1.25, -1.6, 1.2], from_m=2.2, to_m=3.6, shape="tent", plan_m=[[t - 1.25, -1.6], [t + 1.25, -1.6], [t + 1.25, 1.2], [t - 1.25, 1.2]], ridge_m=[[t, -1.6], [t, 1.2]], color="#f4f1e8", top=SHINGLE),
+        dict(rect_m=[t - .45, t + .45, -1.45, -1.4], from_m=.15, to_m=2.05, color="#4a3a2c", top="#4a3a2c")]
+    lean = [dict(rect_m=[1.0, 4.6, -2.6, 0], from_m=1.2, to_m=2.2, shape="loft", axis="d", ends_m=[[1.0, 4.6, 1.2, 1.3], [1.0, 4.6, 2.1, 2.2]], caps=[True, True], color=PLANK, top="#a39a88")] + [
+        dict(rect_m=[t, t + .1, -2.5, -2.4], from_m=-.3, to_m=1.25, color=PLANK, top=PLANK) for t in (1.1, 2.8, 4.4)]
+    out = [tenement(ghost), school(ghost), steamer(ghost), terraced(ghost),
+           H(163, "Składy przystani, nad Nettą", (503.0, -55.5), (.75, .66), 14.5, 8.0, 3.0, 6.3, "A long store of the boatyard beside the timber house, dark boards under a ribbed tiled roof.", wall="#85755f", roof="#a08d78", door=10.5),
+           H(164, "Biały dom z gankiem za przystanią", (425.0, -35.0), (.95, -.31), 10.6, 8.0, 2.9, 6.9, "A white cottage under a steep dark roof, with a gabled porch on its front.", wall="#f0ede3", roof="#55504a", pattern=None, gable="#6b604f", front=(1.9, 8.2), right=(2.4, 5.4), blocks=porch(4.7, 2.9), chimneys=((6.9, 4.0),)),
+           H(165, "Biały dom pod gontem, nad Nettą", (482.0, -14.5), north, 13.6, 8.5, 2.8, 6.6, "A white cottage with a small gabled porch and a ladder on its shingled roof.", wall="#efece2", roof="#665e53", pattern=None, gable=WOOD, front=(1.9, 3.6, 8.6, 11.4), left=(3.0,), blocks=porch(5.7, 2.8), chimneys=((8.0, 4.4),)),
+           H(166, "Szary dom z przybudówką, nad Nettą", (498.5, -6.3), north, 8.6, 6.6, 2.5, 5.4, "A small grey house with a low lean-to towards the river.", wall="#c9c0ac", roof="#857a6a", pattern=None, gable=WOOD, front=(2.0, 6.6), blocks=lean, door=5.0),
+           H(167, "Dom z kominem pod gontem, nad Nettą", (473.5, 1.4), (.93, -.37), 13.5, 8.8, 2.9, 6.8, "A larger house behind the orchard, steep shingles and a gable of upright boards.", wall="#dcd5c4", roof="#7d7262", pattern=None, gable="#6b5b47", front=(2.2, 4.6, 9.2, 11.6), right=(3.0, 6.0), door=7.0, chimneys=((8.6, 4.4),)),
+           H(168, "Stodoła nad Nettą", (494.2, 8.0), (.93, -.37), 7.4, 7.2, 2.6, 5.3, "A small barn of boards with mossy shingles.", wall="#7d6c57", roof="#8a7f6c", door=3.6),
+           H(169, "Dom pod jasną blachą, nad Nettą", (512.0, 16.6), south, 9.6, 6.6, 2.4, 5.1, "A white cottage under bright sheet metal, with a lean-to of boards on the towpath.", wall="#efece2", roof="#d9d8d2", pattern=None, gable=WOOD, front=(1.6, 5.6, 8.4), left=(2.2,), blocks=lean, chimneys=((4.8, 3.3),)),
+           H(170, "Ostatni dom przed łąką, nad Nettą", (508.0, 27.4), (.998, .06), 6.8, 6.8, 2.2, 5.6, "The last cottage before the meadow, log walls under big old shingles.", wall="#a3927a", roof="#7a6d5c", front=(1.8, 5.0), right=(3.4,), chimneys=((3.2, 3.3),)),
+           H(171, "Szopa w ogrodzie, nad Nettą", (492.0, -21.3), (.995, .1), 4.6, 4.8, 2.2, 4.3, "A garden shed with its gable to the river.", wall="#7d6c57", roof="#8a7f6c", along="perpendicular", door=2.3),
+           H(172, "Szopa za szkołą", (373.0, 33.5), (.75, .66), 8.0, 5.2, 2.6, 3.6, "A board shed on the yard north of the school.", wall="#8f8069", roof="#7a7266", door=5.4),
+           H(173, "Dom przy łące, ul. Hoża", (349.5, 48.6), (.95, -.31), 13.0, 8.2, 3.0, 6.9, "A cottage with pale walls and a dark steep roof between the school and the church, a picket fence before it.", wall="#d9d2c1", roof="#5f574c", pattern=None, gable="#6b5b47", front=(1.8, 4.2, 9.4, 11.6), right=(2.6, 5.6), door=6.8, chimneys=((6.2, 4.1),))]
+    return out

@@ -9269,15 +9269,8 @@
    }
   },
   "building-osm-way-1106006182": {
-   "height_m": 7.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "finish": {
-    "roof_color": "#6b6e6a",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Not standing: 0-1 m above ground over the outline in the GUGiK survey of 2025-05-13 and an open yard on the satellite view, though the map still has it."
   },
   "building-osm-way-1106006183": {
    "height_m": 5.7,
@@ -109024,15 +109017,8 @@
    }
   },
   "building-osm-way-440236727": {
-   "height_m": 2.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "finish": {
-    "roof_color": "#9b9c9a",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Not standing: 0-1 m above ground over the outline in the GUGiK survey of 2025-05-13 and an open yard on the satellite view, though the map still has it."
   },
   "building-osm-way-440236729": {
    "height_m": 3.4,
@@ -129283,7 +129269,9 @@
     "roof_color": "#a1a09e",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not standing: level ground over the outline in the GUGiK survey of 2025-05-13 and a car park on the satellite view, though the map still has it."
   },
   "building-osm-way-440236345": {
    "absent": true,
@@ -129298,12 +129286,8 @@
    }
   },
   "building-osm-way-440236476": {
-   "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
-   "finish": {
-    "roof_color": "#989997",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Not standing: 0-1 m above ground over the outline in the GUGiK survey of 2025-05-13 and an open yard on the satellite view, though the map still has it."
   },
   "building-osm-way-440236499": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129652,10 +129636,40 @@
     "label": "Dawniej",
     "scene": "augustow-dawny-tiles",
     "bbox": [
-     22.9715,
-     53.8405,
-     23.0425,
-     53.8585
+     22.9605,
+     53.8352,
+     23.111,
+     53.8662
+    ]
+   }
+  ],
+  "photos": [
+   {
+    "title": "Widok ogólny znad Netty, około 1935",
+    "credit": "Pocztówka, autor nieznany",
+    "aspect": 1.561,
+    "camera": [
+     22.992566,
+     53.842817,
+     24.1,
+     270.894,
+     -4.698,
+     16.162,
+     -0.745
+    ]
+   },
+   {
+    "title": "Panorama miasta znad Netty, 1935",
+    "credit": "Henryk Poddębski, Narodowe Archiwum Cyfrowe",
+    "url": "https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/21260847",
+    "camera": [
+     22.992518,
+     53.842845,
+     18.5,
+     272.556,
+     -1.891,
+     10.85,
+     0.115
     ]
    }
   ]

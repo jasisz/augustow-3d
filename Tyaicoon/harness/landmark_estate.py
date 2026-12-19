@@ -21,6 +21,7 @@ params = {
   # "bands": [[low_m, high_m, color, out_m], ...] runs a cornice or string course round all walls of a body
   # a body also takes "color"?, "gable"? (its colour under a pitched roof) and "pattern"? as town_house `walls`
   "roofs"?: [...], "blocks"?: [...],              # pitched roofs over rectangles and loose boxes, as town_house `roof.parts`, `blocks`;
+  "ground_reach_m"?: 48,                          # loose boxes this far from the outline follow the slope of the ground;
                                                   # a roof takes "gable"? and "pattern"? for the walls under its ends
   "skylights"?: [{"roof": 0, "at_m", "up"?: 0.3, "side": 1 | -1, "width_m"?: 0.8, "length_m"?: 1.2}],
   "niches"?: [[t0, t1, d0, d1], ...],             # recesses cut into the bodies from the ground up, e.g. for a loggia

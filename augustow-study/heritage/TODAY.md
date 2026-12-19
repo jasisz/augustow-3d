@@ -626,3 +626,32 @@ The street beyond the church, together with `tools/studzieniczna.py` and `tools/
 ### Old houses, for the old view
 
 5 replaced a dark timber cottage under rusty sheet after 2012. 12a and the long house 440044863 may be older houses in later skins. All other houses of this batch belong to the years after about 1960.
+
+## Batch 24: second rows of ul. Młodości and ul. Wilcza, the brick villa by the roundabout, ul. Chreptowicza 21
+
+- 21 buildings in `_rear_houses` and `_chreptowicza_block` of `tools/today.py`.
+- Seen well: the brick villa by the roundabout (252113652), Młodości 26A, the balcony side of Chreptowicza 21, the front of Wilcza 32B.
+- Seen in part: Młodości 2C, 4C, 7a (July 2012), 25, 37A (July 2012), 41A.
+- Not visible from any street, read from the surface model only, every colour and opening an estimate: Młodości 1B, 2B, 5, 11B, 11C, 11D, 37B, 45A, Wilcza 28, 32A, 73A.
+- Houses that were not seen have no date range.
+- Kalinowa 14 and Dąbrowskiej 12 are not on the map and no unnamed outline near them fits the number.
+- The fence of the villa is drawn only where the mapped footway leaves room.
+
+### Old houses, for the old view
+
+Studzieniczna 5: the dark hut of 2012 is now in `tools/rozebrane_ulice.py` (BEFORE, way 1104997327).
+
+## Batch 25: the Baraki district, part one (`tools/baraki.py`)
+
+Ul. Ramotowskiego "Wawra" (46 buildings), ul. Ustronie (19), ul. Jaćwieska (19). Street View of September 2024; ul. Jaćwieska was photographed only once, in July 2012, so its colours may be out of date.
+
+- Most houses are halves of twin houses or cubes of the 1970s and 1980s: one call with rows of windows, balconies and a fence describes one house, the measured plan and roof stand in a table.
+- Not visible from any street, every colour and opening an estimate: Ustronie 6, 11, 13, 16, 17A, 19, Jaćwieska 12a. They have no date range. Seen only by a roof or a corner: Ustronie 9, 17, 20, Ramotowskiego 38, 42, Jaćwieska 13a, 13B, 15.
+- Ramotowskiego 23 is drawn after its twin 25. Ramotowskiego 36 was being insulated in 2024: its colour is provisional.
+- 246278268 is the other half of Ramotowskiego 18 and has no number on the map.
+- Jaćwieska 16 (440236214) is gone: a car park takes up the plots 14 and 16.
+- Left out: the shop boards at Jaćwieska 11 and Ustronie 14.
+
+### Old houses, for the old view
+
+Timber and older than about 1955 by their form: Jaćwieska 4, 5, 6, 7, 10, 12 (and 11 under newer boards). Pulled down: Jaćwieska 14 and 16 (ghosts 67 and 68).

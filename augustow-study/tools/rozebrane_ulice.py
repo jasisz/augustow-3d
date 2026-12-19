@@ -4,6 +4,7 @@ Street View is looked at, never copied. Where the map still holds the old outlin
 from two or three viewpoints. Heights come from the perspective (camera at 2.5 m) and are good to some 0.3 m.
 """
 import copy
+import json
 
 from widok import O, KX, KY, house
 
@@ -338,8 +339,174 @@ def _nowomiejska79(ghost):
                  "July 2012 and June 2019, and a visitor's panorama of May 2020")
 
 
+def _jacwieska14(ghost):
+    """Grey boards that never saw paint for decades, a glazed veranda over half of the front."""
+    grey, frame, tar, weathered = "#8b8982", "#d9d6cc", "#4f4a46", "#a09d95"
+    h = Timber((0, 11.0, 0, 6.8), 2.6, 5.9, grey, tar, "half_hip", trim=weathered, plinth=.3, hip=.72)
+    h.corners("#75726b")
+    h.window("front", 1.25, .95, 2.2, .85, weathered, frame, rows=(.65,), border=.12)
+    h.window("front", 8.6, .95, 2.2, .9, weathered, frame, rows=(.65,), border=.12)
+    p0 = h.porch(2.4, 7.0, 1.7, 2.3, weathered, plinth=.15)
+    for k in range(5):
+        h.glazed("front", 2.55 + .88 * k, 3.35 + .88 * k, 1.05, 2.15, p0, 1, 4, frame, .06)
+    for s, x in (("left", 2.4), ("right", 7.0)):
+        h.glazed(s, p0 + .2, -.2, 1.05, 2.15, x, 2, 4, frame, .06)
+    h.lean(2.1, 7.3, 2.0, 2.25, 2.95, "#7d7973")
+    for s in ("left", "right"):
+        for d in (1.9, 4.9):
+            h.window(s, d, .95, 2.2, .85, weathered, frame, rows=(.65,), border=.12)
+        h.window(s, 3.4, 3.5, 4.2, .55, weathered, frame, rows=(), border=.1)
+    for t in (2.5, 5.5, 8.5):
+        h.window("back", t, .95, 2.2, .85, weathered, frame, rows=(.65,), border=.12)
+    h.chimney(5.2, 3.4, "#a0533c", .38)
+    return _lost(ghost, 67, "Szary drewniany dom z oszkloną werandą, ul. Jaćwieska 14 (rozebrany po 2012)", _spot(23.000181, 53.837832, (-.974, .225), 11.0), (-.974, .225), h,
+                 "The house as Street View of July 2012 shows it from two places (looked at, not copied); today a car park takes up the plot (satellite view, and flat ground in the GUGiK survey). Silver-grey boards without paint, a roof of dark sheets with a clipped left end, a brick chimney, "
+                 "a long veranda with five wide windows of small panes. No old outline survives on the map: place and plan were worked out from the perspective, give or take a metre or two; the depth, the windows of both ends and the rear are estimates.", "July 2012", door="#6d6a64")
+
+
+def _jacwieska16(ghost):
+    red, sheet, dark, frame = "#7a3a2f", "#98a09f", "#5c2c25", "#dcdad2"
+    h = Timber((0, 8.2, 1.4, 9.0), 2.9, 5.6, red, sheet, trim=dark, plinth=.35)
+    h.corners(dark)
+    for t in (1.35, 6.75):
+        h.window("front", t, 1.1, 2.35, 1.1, dark, frame, rows=(), border=.13)
+    p0 = h.porch(2.55, 5.65, 1.4, 2.9, red, "timber", .35)
+    h.roofs.append(dict(rect_m=[2.35, 5.85, p0, 5.0], kind="gable", ridge="perpendicular", eave_m=2.9, ridge_m=5.35, overhang_m=.25, verge_m=[.3, 0.0], color=sheet, gable=red, pattern="timber"))
+    h.glazed("front", 2.95, 3.55, 1.1, 2.3, p0, 1, 1, frame, .08)
+    h.glazed("front", 4.6, 5.2, 1.1, 2.3, p0, 1, 1, frame, .08)
+    h.on("front", 3.65, 4.5, .4, 2.4, frame, .08, 0, p0)
+    h.on("front", 3.77, 4.38, 1.15, 2.25, GLASS, .1, 0, p0)
+    h.wing(0, 6.0, 4.9, 2.6, 4.4, red, sheet)
+    for s in ("left", "right"):
+        for d in (3.2, 6.9):
+            h.window(s, d, 1.05, 2.35, 1.0, dark, frame, rows=(), border=.12)
+        h.window(s, 5.2, 3.6, 4.5, .8, dark, frame, rows=(), border=.12)
+    h.window("back", 7.1, 1.05, 2.35, .9, dark, frame, rows=(), border=.12)
+    h.chimney(4.1, 5.2, "#c9bfae", .4)
+    return _lost(ghost, 68, "Rudobrązowy drewniany dom ze spiczastym gankiem, ul. Jaćwieska 16 (rozebrany po 2012)", _spot(23.000196, 53.837994, (-.974, .225), 8.2), (-.974, .225), h,
+                 "The house as Street View of July 2012 shows it (looked at, not copied); today a car park takes up the plot (satellite view, and flat ground in the GUGiK survey), though the map still holds its outline (way 440236214), which gives the plan. Red-brown boards, grey sheet, "
+                 "a gabled porch as wide as a room with a white glazed door between two windows. Heights from the perspective; the ends, the wing in the yard and the rear are estimates. The boards, frames and roof looked renewed.", "July 2012", door="#dcdad2")
+
+
+def _bystra6(ghost):
+    """A turquoise cottage with the door in a gabled porch at its right end."""
+    teal, pale, felt = "#93b8ab", "#c9d6cf", "#4f4742"
+    h = Timber((0, 8.4, 2.5, 8.3), 2.35, 5.4, teal, felt, trim=pale, plinth=.3)
+    h.corners("#7fa598", (0,))
+    h.window("front", 3.5, .9, 2.0, 1.1, "#dfe3dd", rows=(), border=.1)
+    p0 = h.porch(5.2, 8.4, 2.5, 2.4, teal, "timber", .3)
+    h.roofs.append(dict(rect_m=[5.0, 8.6, p0, 5.4], kind="gable", ridge="perpendicular", eave_m=2.4, ridge_m=4.3, overhang_m=.25, verge_m=[.25, 0.0], color=felt, gable=teal, pattern="timber"))
+    h.on("front", 6.1, 7.15, .3, 2.2, "#a8743c", .07, 0, p0)
+    for k in range(3):
+        h.on("front", 6.2, 7.05, .45 + .58 * k, .9 + .58 * k, "#8f5f2e", .09, 0, p0)
+    for s, at in (("left", 4.0), ("left", 6.6), ("right", 6.4)):
+        h.window(s, at, .9, 2.0, .9, "#dfe3dd", rows=(), border=.1)
+    h.window("left", 5.4, 3.3, 4.0, .6, "#dfe3dd", rows=(), border=.08)
+    for t in (2.2, 6.2):
+        h.window("back", t, .9, 2.0, .9, "#dfe3dd", rows=(), border=.1)
+    h.chimney(5.4, 5.4, "#8f5a46", .34)
+    return _lost(ghost, 69, "Turkusowy drewniany domek z gankiem, ul. Bystra 6 (rozebrany po 2012)", _spot(23.000552, 53.839941, (.669, .743), 8.4), (.669, .743), h,
+                 "The house as Street View of July 2012 shows it (looked at, not copied); today a long new house with a grey roof stands on the plot (way 1085184757). Pale turquoise boards, a roof of dark sheets, a gabled porch with a panelled door of golden wood. "
+                 "No old outline survives: place and plan were worked out from the perspective, give or take a metre or two; the ends and the rear are estimates.", "July 2012", door="#a8743c")
+
+
+def _bystra15(ghost):
+    white, brown, dark = "#cfccc4", "#75604f", "#45444a"
+    h = Timber((0, 9.1, 0, 5.8), 2.35, 4.2, white, dark, trim=white, plinth=.25)
+    h.on("left", 0, 5.8, .25, 2.3, "#d8d6cf", .03)
+    h.on("right", 0, 5.8, .25, 2.3, brown, .04)
+    for k in range(14):
+        h.on("right", .2 + .4 * k, .23 + .4 * k, .25, 2.3, "#5f4d40", .06)
+    h.window("front", 1.6, .9, 1.9, 1.0, WHITE, rows=(), border=.08)
+    h.window("front", 6.6, .9, 1.9, 1.0, WHITE, rows=(), border=.08)
+    h.on("front", 4.1, 5.0, .25, 2.1, "#6a5040", .07)
+    h.window("right", 3.0, .8, 1.9, 1.5, WHITE, rows=(), border=.08)
+    for t in (2.4, 6.4):
+        h.window("back", t, .9, 1.9, .9, WHITE, rows=(), border=.08)
+    h.chimney(1.0, 2.9, "#2f2f31", .3, .3, 1.0)
+    return _lost(ghost, 70, "Niski domek pod ciemnym dachem, ul. Bystra 15 (rozebrany po 2012)", _spot(23.00182, 53.839481, (-.669, -.743), 9.1), (-.669, -.743), h,
+                 "The house as Street View of July 2012 shows it from two places (looked at, not copied); today the plot is an empty garden (satellite view). A very low house, plastered pale at the left end and the front, brown boards with a white window at the right end, a dark roof and a tall black flue. "
+                 "No old outline survives: place and plan were worked out from the perspective, give or take a metre or two; the right half of the front, hidden by bushes, and the rear are estimates.", "July 2012", door="#6a5040")
+
+
+def _bystra38(ghost):
+    """Wine-red boards, a long white-framed veranda."""
+    red, sheet, frame = "#9a3f34", "#85423c", "#ebe8e0"
+    h = Timber((0, 8.8, 1.7, 7.9), 2.75, 5.9, red, sheet, trim=frame, plinth=.3)
+    h.corners("#7a2f28")
+    h.window("front", 7.5, .95, 2.35, 1.05, frame, rows=(.68,), border=.14)
+    p0 = h.porch(.2, 6.2, 1.7, 2.3, red, plinth=.2)
+    for a, b, n in ((.35, 1.0, 1), (1.05, 1.75, 1), (2.75, 4.4, 3), (4.45, 6.1, 3)):
+        h.glazed("front", a, b, 1.0, 2.15, p0, n, 2, frame, .07)
+    h.on("front", 1.85, 2.65, .25, 1.05, frame, .07, 0, p0)
+    h.glazed("front", 1.85, 2.65, 1.05, 2.15, p0, 2, 2, frame, .07)
+    for s, x in (("left", .2), ("right", 6.2)):
+        h.glazed(s, p0 + .15, 1.55, 1.0, 2.15, x, 3, 2, frame, .07)
+    h.lean(-.05, 6.45, 1.95, 2.3, 2.95, "#8a4a42")
+    for s in ("left", "right"):
+        for d in (3.3, 6.2):
+            h.window(s, d, .95, 2.35, .95, frame, rows=(.68,), border=.14)
+        h.window(s, 4.8, 3.4, 4.2, .6, frame, rows=(), border=.1)
+    for t in (2.2, 6.4):
+        h.window("back", t, .95, 2.35, .95, frame, rows=(.68,), border=.14)
+    h.chimney(5.8, 4.8, "#54392f", .42)
+    return _lost(ghost, 71, "Winny drewniany dom z białą werandą, ul. Bystra 38 (rozebrany po 2012)", _spot(23.004379, 53.837951, (.669, .743), 8.8), (.669, .743), h,
+                 "The house as Street View of July 2012 shows it (looked at, not copied); today the plot is empty (satellite view, and flat ground in the GUGiK survey), though the map still holds its outline (way 440522071), which gives the place. Wine-red boards, patched red sheet, "
+                 "a long veranda of small panes in white frames with a white double door. Heights from the perspective; the left end and the rear are estimates.", "July 2012", door="#ebe8e0")
+
+
+def _warynskiego8(ghost):
+    """Whitewashed logs on a tarred foot."""
+    lime, tar, boards, roof = "#dfe0e0", "#3d3735", "#8a6446", "#5a4c46"
+    h = Timber((0, 7.0, 1.3, 7.1), 2.2, 4.8, lime, roof, trim=lime, plinth=.2)
+    h.skirt(.75, tar)
+    h.window("front", 2.5, .95, 1.95, .85, "#eceae4", rows=(.65,), border=.1)
+    p0 = h.porch(4.2, 6.0, 1.3, 2.0, boards, plinth=.1)
+    h.roofs.append(dict(rect_m=[3.95, 6.25, p0, 3.0], kind="gable", ridge="perpendicular", eave_m=2.0, ridge_m=2.65, overhang_m=.2, verge_m=[.3, 0.0], color=roof, gable=boards, pattern="timber_upright"))
+    h.on("front", 4.65, 5.55, .15, 1.9, "#6f4d35", .06, 0, p0)
+    for s in ("left", "right"):
+        h.window(s, 4.2, .95, 1.95, .85, "#eceae4", rows=(.65,), border=.1)
+    for t in (2.0, 5.0):
+        h.window("back", t, .95, 1.95, .85, "#eceae4", rows=(.65,), border=.1)
+    h.chimney(5.0, 4.2, "#7d4f40", .4)
+    return _lost(ghost, 72, "Bielona chata z bali, ul. Waryńskiego 8 (rozebrana w latach 2012-2013)", _spot(22.996414, 53.841617, (.731, .682), 7.0), (.731, .682), h,
+                 "The house as Street View of July 2012 shows it (looked at, not copied); in May 2013 there was bare ground, and by 2017 today's house stood there (way 1085184755). Whitewashed logs on a tarred foot, a steep dark roof, one white window, a porch of raw boards under its own little gable. "
+                 "No old outline survives: place and plan were worked out from the perspective, give or take a metre or two; both ends and the rear are estimates.", "July 2012", door="#6f4d35")
+
+
+def _warynskiego48(ghost):
+    """Weathered boards and a wide glazed veranda with an old white door."""
+    worn, green, roof, frame = "#7d756a", "#8b8a6f", "#4d4540", "#dedacd"
+    h = Timber((0, 8.8, 1.6, 8.4), 2.4, 5.3, worn, roof, trim=frame, plinth=.3)
+    h.corners("#6a6258")
+    h.window("front", 2.2, .95, 2.1, 1.0, frame, rows=(.65,), border=.15)
+    p0 = h.porch(3.6, 8.2, 1.6, 2.2, green, plinth=.2)
+    for a, b, n in ((3.75, 5.5, 4), (6.55, 8.05, 4)):
+        h.glazed("front", a, b, 1.0, 2.05, p0, n, 3, frame, .08)
+    h.on("front", 5.58, 6.47, .2, 1.0, frame, .07, 0, p0)
+    h.glazed("front", 5.58, 6.47, 1.0, 2.05, p0, 2, 3, frame, .08)
+    for s, x in (("left", 3.6), ("right", 8.2)):
+        h.glazed(s, p0 + .15, 1.45, 1.0, 2.05, x, 3, 3, frame, .07)
+    h.lean(3.35, 8.45, 1.85, 2.2, 2.75, roof)
+    for s in ("left", "right"):
+        for d in (3.2, 6.6):
+            h.window(s, d, .95, 2.1, .9, frame, rows=(.65,), border=.14)
+        h.window(s, 5.0, 3.2, 3.9, .55, frame, rows=(), border=.1)
+    for t in (2.2, 6.4):
+        h.window("back", t, .95, 2.1, .9, frame, rows=(.65,), border=.14)
+    h.chimney(3.8, 5.0, "#a0503a", .45)
+    return _lost(ghost, 73, "Spłowiała drewniana chata z oszkloną werandą, ul. Waryńskiego 48 (rozebrana po 2012)", _spot(23.001357, 53.838092, (.629, .777), 8.8), (.629, .777), h,
+                 "The house as Street View of July 2012 shows it (looked at, not copied); in September 2024 only a little shed stood in the garden, though the map still holds the outline (way 440237484), which gives the plan. Boards without paint under old felt, a wide veranda with a white door between windows of small panes. "
+                 "Heights from the perspective; both ends, a window hidden by the spruce and the rear are estimates.", "July 2012", door="#dedacd")
+
+
+def _spot(lon, lat, facing, width):
+    """The front corner on the viewer's left, in the metres of this file, from the middle of the front."""
+    return ((lon - O[0]) * KX + facing[1] * width / 2, (lat - O[1]) * KY - facing[0] * width / 2)
+
+
 def houses(ghost):
-    return [f(ghost) for f in (_koscielna36, _wiejska1, _nadrzeczna86, _wojska31, _nadrzeczna_corner, _nowomiejska79, _bociania)]
+    return [f(ghost) for f in (_koscielna36, _wiejska1, _nadrzeczna86, _wojska31, _nadrzeczna_corner, _nowomiejska79, _bociania, _jacwieska14, _jacwieska16, _bystra6, _bystra15, _bystra38, _warynskiego8, _warynskiego48)]
 
 
 def nowomiejska85(p):
@@ -369,6 +536,26 @@ def nowomiejska85(p):
     h.window("left", 4.75, 3.9, 4.9, .75, worn, rows=(), border=.14)
     h.chimney(5.0, 4.75, "#9c5a44")
     h.chimney(8.2, 4.75, "#7a5344", .5)
+    return h.params(p["front_at"])
+
+
+def studzieniczna5(p):
+    """The hut of 2012; today's house stands on the same spot but reaches closer to the lane and to the south."""
+    dark, golden = "#4a3d34", "#b98345"
+    h = Timber((0.5, 9.4, 4.0, 9.4), 2.55, 5.3, dark, "#86513c", plinth=.3, trim=golden)
+    h.corners("#3b3029")
+    h.window("front", 1.9, .95, 2.15, .6, WHITE, across=1, rows=(), border=.07)
+    for t, wide, low in ((4.5, 1.15, .45), (7.6, 1.0, .9)):
+        h.window("front", t, low, 2.2, wide, golden, rows=(), border=.16)
+    for d in (5.6, 7.8):
+        h.window("right", d, .9, 2.1, .85, golden, rows=(), border=.14)
+    h.window("back", 3.2, .9, 2.1, .85, golden, rows=(), border=.14)
+    h.window("back", 6.8, .9, 2.1, .85, golden, rows=(), border=.14)
+    h.outline.append([-1.6, .5, 4.6, 8.2])                         # the lower end under its own grey sheet
+    h.bodies.append(dict(rect_m=[-1.6, .5, 4.6, 8.2], height_m=1.95, plinth_m=.25, color="#5f2f2c", pattern="timber_upright"))
+    h.blocks.append(dict(shape="loft", axis="t", rect_m=[-1.6, .5, 4.6, 8.2], from_m=1.8, to_m=2.5, ends_m=[[4.6, 8.2, 1.8, 1.96], [4.6, 8.2, 1.8, 2.5]], color="#5f2f2c", top="#5f2f2c"))
+    h.blocks.append(dict(shape="loft", axis="t", rect_m=[-1.85, .6, 4.4, 8.4], from_m=1.9, to_m=2.6, ends_m=[[4.4, 8.4, 1.95, 2.04], [4.4, 8.4, 2.5, 2.59]], color="#8f9290", top="#8f9290"))
+    h.chimney(5.6, 6.7, "#8a5444", .3, .3, .7)
     return h.params(p["front_at"])
 
 
@@ -490,6 +677,16 @@ def _no_panels(p):
     return p
 
 
+def _painted(colors, panels=False):
+    """Today's model in the colours of 2012, for a house whose shape has not changed."""
+    def form(p):
+        text = json.dumps(_no_panels(p) if panels else p)
+        for new, old in colors.items():
+            text = text.replace(new, old)
+        return json.loads(text)
+    return form
+
+
 def nowomiejska24a(p):
     p = _no_panels(p)
     for paint in p.get("paint", []):
@@ -506,9 +703,15 @@ BEFORE = {
     "247013780": (nowomiejska33, _KNOWN.format("July 2012", "golden boards and a veranda with wide windows of many small panes about a double door, before it was clad anew in rust-red boards. The veranda's sides, the left end and the rear are estimates.")),
     "250101334": (kopernika26, _KNOWN.format("July 2012", "the street side painted white with dark brown casings, a glazed porch under a little gable, the ends left dark, before the porch went and the front was stripped. The left and the right end and the rear are estimates.")),
     "244877266": (koscielna22, _KNOWN.format("July 2012 and May 2013", "a small dark timber house under rusty patched sheet, one white window showing beside the climbers and one in the end wall. Today it is a green mound. The middle and the left of the front were hidden already then: these, the right end and the rear are estimates.")),
+    "1104997327": (studzieniczna5, _KNOWN.format("July 2012", "a small hut of nearly black boards under a steep roof of rusty brown-red sheets, white openings in golden casings and a lower end with wine-red boards under grey sheet, before today's timber house took its place. Its place is worked out from two views, its depth and height are estimates, as are the right end, the rear and the chimney.")),
     "250098914": (_no_panels, _KNOWN.format("July 2012", "as today but without the solar panels on its roof.")),
     "247013837": (nowomiejska24a, _KNOWN.format("July 2012", "as today but without the solar panels, the left half in brighter red boards.")),
     "245882917": (_no_panels, _KNOWN.format("July 2012", "as today but without the solar panels: the left half in white boards under rusty sheet, the right half in brown boards.")),
+    "439594893": (_painted({"#d9d0be": "#83c3aa", "#56413c": "#8f8078"}), _KNOWN.format("July 2012", "turquoise paint with brown bands at the corners, a roof of rusty grey sheet, before it was clad in beige boards. Shape as today; the ends and the rear are estimates.")),
+    "439594672": (_painted({"#b5703a": "#d5d8db", "#4f3b36": "#969fa6"}), _KNOWN.format("July 2012", "white boards under grey sheet, before today's honey-coloured ones. Shape as today; the rear is an estimate.")),
+    "439595278": (_painted({"#3f4246": "#7a4a42", "#d9dad6": "#e3e3df"}), _KNOWN.format("July 2012", "white boards under red-brown sheet, before today's dark roof. Shape as today; the ends and the rear are estimates.")),
+    "1106006247": (_painted({"#4f332f": "#8a3a2b", "#51342f": "#e3e0d8", "#4a7256": "#45413f", "#4f7259": "#45413f"}), _KNOWN.format("July 2012", "red-brown boards under a black roof, before the dark stain, the shutters and the green tiles. Shape as today; the right end and the rear are estimates.")),
+    "440236316": (_painted({"#8a2f33": "#5f3630", "#a9b3ac": "#8f3a3e"}, True), _KNOWN.format("July 2012", "dark brown boards under a wine-red sheet roof without solar panels. Shape as today; the ends and the rear are estimates.")),
 }
 # Names for the old view where today's name speaks of the newer state.
 NAMES = {
@@ -517,6 +720,12 @@ NAMES = {
     "247013780": "Złocisty dom z werandą w drobne szybki, ul. Nowomiejska 33",
     "250101334": "Biały dom z oszklonym gankiem, ul. Kopernika 26",
     "244877266": "Ciemny drewniany domek, ul. Kościelna 22",
+    "1104997327": "Ciemna drewniana chata, ul. Studzieniczna 5",
+    "439594893": "Turkusowy domek z wysuniętym szczytem, ul. Limanowskiego 3",
+    "439594672": "Biały niski dom przy chodniku, ul. Limanowskiego 10",
+    "439595278": "Biały drewniany dom pod brązową blachą, ul. Waryńskiego 31",
+    "1106006247": "Rudy drewniany dom pod czarnym dachem, ul. Waryńskiego 31a",
+    "440236316": "Brązowy drewniany dom z podcieniem, ul. Waryńskiego 55a",
 }
 # Houses of drewniane.REBUILT that stood in the same boards in July 2012: today's measured model is closer to the truth than a reconstruction by type.
 SAME_IN_2012 = set("247011739 247011738 247013876 247013792 247013801 247016046 247014226 247017970 247017969 247029929 247017186 "

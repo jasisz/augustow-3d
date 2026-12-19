@@ -352,6 +352,9 @@ def derive(scene, overrides=None, districts=None):
     if overrides.get("views"):          # versions of this city as sibling scenes: [{"label", "scene": folder, "bbox"?}]
         block["views"] = overrides["views"]
         origin["views"] = "configured"
+    if overrides.get("photos"):         # where known photographs were taken (game/src/hud/photo-spots.js): [{"title", "credit"?, "url"?, "aspect"?, "camera": [lon, lat, height_m, heading_deg, tilt_deg, fov_deg, roll_deg?]}]
+        block["photos"] = overrides["photos"]
+        origin["photos"] = "configured"
     if overrides.get("seasons"):        # a switch between spring, summer, autumn and winter (game/src/season.js)
         block["seasons"] = True
         origin["seasons"] = "configured"
@@ -395,6 +398,12 @@ def validate(block, scene):
     for view in block.get("views", ()):
         if not view.get("label") or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", view.get("scene", "")):
             raise ValueError("experience.views entries need a label and the folder name of a scene")
+    for photo in block.get("photos", ()):
+        camera = photo.get("camera") or []
+        if not photo.get("title") or len(camera) not in (6, 7) or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in camera):
+            raise ValueError("experience.photos entries need a title and a camera of six or seven numbers")
+        if not str(photo.get("url", "https://")).startswith("https://"):
+            raise ValueError("experience.photos: a link must begin with https://")
     zoom = block.get("zoom") or {}
     low = zoom.get("min_distance_m", 6)
     high = zoom.get("max_distance_m", math.inf)

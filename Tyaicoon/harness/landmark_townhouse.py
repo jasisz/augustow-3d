@@ -49,6 +49,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                   "bays_m"?: [...], "storeys"?: [...], "doors"?: [...], "balconies"?: [...],   # a cut corner's own face,
                   "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
      "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
+     "ground_reach_m": 27,  # how far from the outline garden blocks still follow the ground
      "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?, "pattern"?: as `walls`,
                  "shape"?: "box" | "column" | "sphere" | "gable" | "bush" | "cone" | "prism" | "tent" | "loft" | "panel",
                  "plan_m"?: [[t, d], ...],  # a prism stands on its own convex plan inside rect_m, e.g. an oblique bay;
@@ -198,6 +199,8 @@ class _Street:
 
     def kerb(self, t):
         """How far in front of the house its garden can reach at t before it meets a carriageway."""
+        if not self.ways:
+            return float("inf")
         key = round(t * 2) / 2
         if key not in self.kerbs:
             # Start behind the front line: a house on a corner has a road across its own side garden as well.

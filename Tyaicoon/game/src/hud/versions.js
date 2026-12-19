@@ -30,7 +30,7 @@ async function arrive() {
 
 // Leave for `url` with the present picture held over it. Only the same place can dissolve.
 function leave(url, label, frame) {
-  if (url.searchParams.has('cam')) {
+  if (url.searchParams.has('cam') || url.searchParams.has('photo')) {
     try {
       sessionStorage.setItem('version-fade', JSON.stringify({at: Date.now(), label, image: picture(frame)}));
     } catch {}                                        // no room or no store: switch without the dissolve
