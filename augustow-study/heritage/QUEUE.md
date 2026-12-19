@@ -306,3 +306,10 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [ ] Brzeg Necka, pola i sady z 1944; drzewa na dzisiejszych osiedlach, których wtedy nie było
 
 **PRL odłożone (2026-12-19):** robimy tylko „Dziś” i „Dawniej”. Motel, stodoła nad Neckiem i rynek z czasów PRL czekają. Spartak jest przedwojenny: robimy do „Dawniej”.
+
+## 2026-12-20: „Dawniej” dom po domu
+- [x] Osiedla, wille, altanki i szopy powojenne wyszły z „Dawniej” razem z ulicami (`tools/pozniejsze.py` → `heritage/dates-later.json`); zostaje 879 dzisiejszych budynków
+- [x] 18 stojących domów odnalezionych na zdjęciach z 1944 (`heritage/dates-dachy.json`): Tartaczna 22A, 30, 32, 34, Klubowa 5, 29 Listopada 7, Skorupki 9 i inne
+- [x] Domy bez dat ocenione po wyglądzie (`heritage/old-by-look.json`): stare w kolorze, przebudowane w deskach, późniejsze tylko w „Dziś”
+- [ ] „Dziś”: Tartaczna (pozostałe domy), 29 Listopada, Słowackiego, Staszica, Konarskiego, Borki; potrzebny podgląd ulic
+- [ ] Białe, niepewne domy w „Dawniej”: około 390, głównie niskie budynki w podwórkach i wsie za lasem

@@ -1,12 +1,13 @@
 """Buildings judged post-war by where and what they are, for the old view: heritage/dates-later.json.
 
-Three grounds, all estimates ("looks"), used only where nothing better is known and the building is not modelled:
+Four grounds, all estimates ("looks"), used only where nothing better is known and the building is not modelled:
   the suburb of Borki and its neighbours: streets laid out after the war over fields and wood, with their sheds and garages;
   the holiday settlements east of the town;
+  houses of two storeys or under a flat roof, where no roof shows on the photographs of 1944;
   holiday huts, sheds and garages elsewhere, and whatever the aerial photographs of 1944 rather deny than show.
 The forest villages (Sajenek, Wojciech, Przewiez, Studzieniczna) keep their houses, in white.
 
-  python tools/pozniejsze.py [answer.json of the aerial reading]
+  python tools/pozniejsze.py ANSWER.json ROOFS.json    the aerial reading and the ways with a roof-like mark of 1944
 """
 import json
 import sys
@@ -23,6 +24,8 @@ O, KX, KY = (22.981364, 53.842906), 65660, 111132
 
 def main():
     seen = json.loads(Path(sys.argv[1]).read_text())["present"]
+    roofs = set(json.loads(Path(sys.argv[2]).read_text()))
+    form = {k.rsplit("-", 1)[1]: v for k, v in json.loads((HERE / "area.json").read_text())["building_overrides"].items()}
     dates = {}
     for path in sorted((HERE / "heritage").glob("dates-*.json")):
         if path.name != "dates-later.json":
@@ -48,6 +51,8 @@ def main():
             why = "outside the photographs of 1944, in or beside streets laid out after the war"
         elif small:
             why = "a hut, shed or garage of today's yards, by its size and use"
+        elif number not in roofs and (form.get(number, {}).get("roof_shape") == "flat" or form.get(number, {}).get("height_m", 0) >= 7):
+            why = "two storeys or a flat roof, a form of after the war; no roof here on the photographs of 1944"
         elif verdict == "outside" and t.get("addr:street") and t["addr:street"] not in VILLAGES:
             why = "a holiday settlement or estate of after the war"
         else:

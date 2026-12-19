@@ -4,7 +4,9 @@ Plan, eaves, ridge and roof form are those measured on the house of today. The d
 corner strips, small many-paned windows with shutters, a porch where one shows today, shingles, old sheet or tiles, one brick chimney.
 It is a reconstruction by type and marked so; a photograph of the house itself, once found, takes its place.
 """
+import json
 import random
+from pathlib import Path
 
 WAYS = {  # rebuilt, by looks: the low broad body, the roof form or the rhythm of windows of an old timber house still shows
     "Rajgrodzka": "439609631 439610472 439609757 439610469 439610335 439609662 439609799 440236223 440237156 440237080 440237023 440236990 440237145 440236535",
@@ -16,7 +18,8 @@ WAYS = {  # rebuilt, by looks: the low broad body, the roof form or the rhythm o
     "Nowomiejska": "247011739 247013876 247011738 247013849 247013837 247013884 247013792 247013801 247013780 247016046 247014226 247016054 244266864 247017182 247017186 "
                    "247029923 247017969 247029922 247017970 247029916 247029929",
     "Mlodosci, Wilcza, Sosnowa": "439567047 377719014 377721083 377721071 377720977 247405539 247405526 247405524 247405540"}
-REBUILT = {way for row in WAYS.values() for way in row.split()}
+LOOK = json.loads((Path(__file__).resolve().parents[1] / "heritage/old-by-look.json").read_text())
+REBUILT = {way for row in WAYS.values() for way in row.split()} | set(LOOK["rebuilt"])
 # Close to their old state today: they stand in the old view in today's colours.
 STILL = set("252113623 439610023 439610193 440236873 440237178 440237325 252115459 440237115 439610454 250098897 245889948 245889941 247405253 440237496 440236251 440236386 440236307 440236258 440237077 440236498 440236963 440237373 440236756 440236234 1192609974 440237599 440236957 440237205 440236205 440236454 440522073 439594785 439594687 439595278 1106006247 440236948 440237441 440236911 440236316 440237183 237779527 237779544 237779766 1107489751 439594914 439594671 439594872 439594857 439595282 439594686 440236230 440236578 440236347 440236620 440236508 440237094 439594839 439594850 439595226 439594884 439594709 439594772 439595232 439595299 439594685 439594695 439594663 439594748 439594728 439594672 439595269 439595267".split())
 CHERRY = "439609698"                                               # Rajgrodzka 73, seen between its cherry trees in 2012
@@ -213,11 +216,17 @@ def porch_house(p):
                 colors=dict(wall=honey, roof=brown, trim=white, frame=white, glass=GLASS, sheet=brown, base="#7a5238", plinth="#7a5238", accent=white, door="#33211e", rail=dark, side=honey, gable=dark))
 
 
+def _measured(p):
+    return bool(p.get("bodies") or p.get("roofs") or any("rect_m" in q for q in (p.get("roof") or {}).get("parts", [])))
+
+
 def dress(entry):
     """Today's entry of one of these houses becomes the old one, in place."""
     way = entry["target"].rsplit("-", 1)[1]
     if way == PORCH:
         entry.update(recipe="estate_block", params=porch_house(entry["params"]), evidence=PORCH_NOTE + "Today: " + entry["evidence"])
+    elif not _measured(entry["params"]):
+        return                                                     # no rectangle to build the old house on: today's form stays
     elif way in REBUILT or way == CHERRY:
         street = entry["name"].rsplit(", ", 1)[-1]
         entry.update(recipe="estate_block", name=f"Stary dom drewniany, {street}", params=old(way, entry["params"]), evidence=(CHERRY_NOTE if way == CHERRY else NOTE) + "Today: " + entry["evidence"])

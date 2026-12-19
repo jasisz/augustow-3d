@@ -7,6 +7,7 @@ and those whose date is not known. Lost buildings did not all stand at once, so 
 import ast
 import json
 import math
+import random
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -460,7 +461,7 @@ def main():
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
     old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL | set(z_wiezy.BEFORE)
-    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | set(rozebrane_ulice.BEFORE) | {"250091702", "1106005748"}) & everything
+    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything
     print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
     old -= {way for way, there in dated.items() if there is False}
     old |= timber | set(z_wiezy.BEFORE)
@@ -468,7 +469,7 @@ def main():
     later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and known.get(w.get("id"), {}).get("built", [None, None])[1] != 1944 and surely_later(
         w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), modelled.get(w.get("id")))}
     print(len(later), "buildings of after the war left out")
-    later |= kasyno.built_later(ways, metres) - old
+    later |= (set(drewniane.LOOK["later"]) - timber) | kasyno.built_later(ways, metres) - old
     gone |= later | nadnetta.ABSENT | nadnetta.PATHS
     for way in root.iter("way"):
         if way.get("id") in nadnetta.UNPAVED:
@@ -555,6 +556,9 @@ def main():
         way = target.rsplit("-", 1)[1]
         if target.startswith("building-osm-way-") and way in inside:
             overrides[target] = record if way in old else dict(record, finish=dict(PALE, **faded(record.get("finish") or {})))
+            if way in old and way in drewniane.LOOK["stood"] and way not in modelled:      # its roof is on the photographs of 1944; boards and roofing by type
+                pick = random.Random(int(way))
+                overrides[target] = dict(record, finish=dict(record.get("finish") or {}, family="timber", wall_color=pick.choice(drewniane.WALLS), roof_color=pick.choice(drewniane.ROOFS)))
     ground.update(bbox=bbox, columns=c1 - c0 + 1, rows=r1 - r0 + 1,
                   elevations=[v for r in range(r0, r1 + 1) for v in ground["elevations"][r * cols + c0:r * cols + c1 + 1]])
     plan1944.ground(ground, dug, filled)
