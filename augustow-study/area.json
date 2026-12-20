@@ -45,13 +45,16 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "roof_shape": "flat",
    "finish": {
-    "family": "hall",
-    "type": "hala",
+    "family": "plaster",
+    "type": "kostka",
+    "wall_color": "#f0eee9",
+    "wall_color_status": "Observed",
+    "wall_color_method": "Google Street View from the yard, 2024 (visual reference only): white plaster over a grey foot, a stair tower, windows framed in orange on the kindergarten side",
     "roof_color": "#6f7173",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "type_method": "Seen: a white two-storey office house with a flat roof, Street View 2024"
   },
   "building-osm-way-1015839581": {
    "height_m": 4.3,

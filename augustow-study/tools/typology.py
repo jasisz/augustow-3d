@@ -73,6 +73,8 @@ def main(study, scene_path):
         record = out.get(key)
         if not m or record is None:
             continue
+        if record.get("finish", {}).get("wall_color_status") == "Observed":   # looked at by eye: keep
+            continue
         record.pop("roof_shape", None), record.pop("finish", None)
         box = shape(feature["geometry"]).minimum_rotated_rectangle.exterior.coords
         sides = sorted(((box[i][0] - box[i + 1][0]) ** 2 * 0.59 ** 2 + (box[i][1] - box[i + 1][1]) ** 2) ** 0.5 for i in (0, 1))

@@ -412,3 +412,8 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 - [ ] Nowy blok przy Ziołowej według obrazka dewelopera; reszta hoteli i pensjonatów (lista wyżej).
 - [ ] Drewniane synagogi: przy dawnej drodze do stodół między 3 Maja a Skorupki oraz na Mostowej.
 - [ ] Turystyczna 12A (1191552931), blok z 2017–23, siedzi w „Dawniej” przez pomyłkę.
+
+## Zdjęcia Poddębskiego 1935–36 (NAC 3/131/0/-/3, domena publiczna) — 20 grudnia 2026
+- Pięć ujęć „gdzie coś się dzieje” (lokalnie w references/nac/, nie w repo): miasto nad wodą z parowcem, tratwy, brukowany brzeg, „Emilia Plater” przy Drodze Wodnej, przystań Jacht-Klubu. Kamery ustala Astra (scratch/zagadka12), potem nowe pocztówki w „Dawniej”.
+- Użytkownik: przy zarządzie Drogi Wodnej (zdjęcie D) widać inne ciekawe budynki — duży dom pod stromym dachem z wysokim szczytem, dom z muru pruskiego, domy z kominami, wieżyczka. Odczytać je i postawić w „Dawniej” (czy stoją dziś?).
+- Zdjęcie A: długi piętrowy dom drewniany na nabrzeżu z parowcem, drewniana zabudowa nad wodą — też do „Dawniej”.

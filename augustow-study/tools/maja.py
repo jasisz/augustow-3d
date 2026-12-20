@@ -298,10 +298,12 @@ def entries(h):
          storeys=[dict(sill_m=.4, height_m=2.4, width_m=2.4, bays_t_m=[5.9])], front=dict(doors=[dict(t_m=2.6, width_m=1.8, height_m=2.5)]),
          blocks=[*flat_opening(3.0, 2.2, 9.0, 10.5), *flat_opening(6.1, 2.2, 9.0, 10.5), *rail(.1, 9.0, -.1, 8.5, .9), dict(rect_m=[2.6, 6.6, -.03, 0], from_m=5.0, to_m=6.7, color="#9d958d", top="#9d958d")],
          facades=dict(left=dict(bays_m=[3, 7, 11, 15], color="#8f8780"), right=dict(bays_m=[3, 7, 11, 15], color="#8f8780")))
-    town("245163301", "Biura, ul. 3 Maja 54A", "a new office house set back from the street: cream fields between grey ones, a wide gabled attic, three rows of small windows.",
-         dict(wall="#e6dcc0", trim="#8b8a88", plinth="#7a7977", roof="#596763", frame="#f6f5f0", door="#57636a", glass="#57636a"), plinth_m=.3, drop=("chimneys",),
+    town("245163301", "Biura, ul. 3 Maja 54A", "a new office house set back from the street: grey panels with ochre strips between the windows of the two lower floors, a wide gable in the sheet roof filled with one big window of many panes.",
+         dict(wall="#a9a7a4", trim="#8b8a88", plinth="#7a7977", roof="#6b6e70", frame="#f6f5f0", door="#57636a", glass="#57636a"), plinth_m=.3, drop=("chimneys",),
          storeys=[dict(sill_m=y, height_m=1.4, width_m=1.2, bays_t_m=[2.0, 4.6, 7.2, 9.8]) for y in (4.3, 7.2)] , front=dict(doors=[dict(t_m=2.0, width_m=1.2, height_m=2.4), dict(t_m=7.2, width_m=1.2, height_m=2.4)], gables=[dict(t0_m=1.0, t1_m=10.8, eave_m=9.6, peak_m=12.4)]),
-         blocks=[*flat_opening(4.6, 1.8, .6, 2.6), *flat_opening(9.8, 1.8, .6, 2.6), *(dict(rect_m=[t - .5, t + .5, -.03, 0], from_m=.3, to_m=9.4, color="#8f8d8b", top="#8f8d8b") for t in (.5, 3.3, 5.9, 8.5, 11.3))])
+         blocks=[*flat_opening(4.6, 1.8, .6, 2.6), *flat_opening(9.8, 1.8, .6, 2.6), *(dict(rect_m=[t - .5, t + .5, -.03, 0], from_m=.3, to_m=5.9, color="#d4a45e", top="#d4a45e") for t in (3.3, 5.9, 8.5)),
+                 *(dict(rect_m=[t - .03, t + .03, -.03, 0], from_m=0, to_m=9.6, color="#8e8c89", top="#8e8c89") for t in (1.9, 4.6, 7.2, 9.8)),
+                 *flat_opening(5.9, 5.6, 9.75, 11.7, "#3f4a52", "#f2f1ec", .08)])
     board = "#7d4634"
     town("245163298", "Dom drewniany, ul. 3 Maja 58", "a long low house of red-brown boards on a vertical-boarded foot: three doors, broad windows in carved frames, a wide eave, an eyebrow window in the corrugated roof and two chimneys.",
          dict(wall=board, side="#70402f", gable="#70402f", trim="#5d3226", surround="#5d3226", plinth="#6b3a2b", roof="#5f5a57", frame="#eceae4", door="#4a2a20", glass="#4a5357", chimney="#8f8378"), walls="timber", plinth_m=.9, eave_m=3.3,
