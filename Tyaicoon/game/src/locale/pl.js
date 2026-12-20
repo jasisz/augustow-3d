@@ -56,6 +56,8 @@ export default {
   'Fade between the city and the photograph': 'Przejście między miastem a zdjęciem',
   'Photograph': 'Zdjęcie',
   'Back to the map': 'Wróć na mapę',
+  'Whole picture': 'Całe zdjęcie',
+  'Spread two fingers to look closer': 'Rozsuń dwa palce, żeby powiększyć',
   'Date and season': 'Data i pora roku',
   'Spring': 'Wiosna',
   'Summer': 'Lato',

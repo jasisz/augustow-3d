@@ -87,3 +87,25 @@ test('a switch of versions keeps the camera on its tripod, unless it stands outs
   const outside = versionUrl(href, scene, scene, {scene: 'b', bbox: [5, 5, 6, 6]}, camera);
   assert.ok(!outside.searchParams.has('photo') && !outside.searchParams.has('cam'));
 });
+
+test('a print fills the room left to it and its box is laid on its four corners', async () => {
+  const {fittingPose, printCorners, quadTransform} = await import('../src/hud/photo-print.js');
+  const photo = {heading: 200 * rad, tilt: -6 * rad, roll: 1.2 * rad, fov: 24}, aspect = 1.5;
+  for (const [screen, room] of [[{width: 390, height: 740}, {left: 0, top: 62, width: 390, height: 500}], [{width: 740, height: 360}, {left: 190, top: 0, width: 550, height: 360}], [{width: 1440, height: 900}, {left: 0, top: 0, width: 1440, height: 900}]]) {
+    const pose = fittingPose(photo, aspect, screen, room);
+    const camera = new THREE.PerspectiveCamera(pose.fov, screen.width / screen.height, 1, 5000);
+    camera.rotation.set(pose.tilt, -pose.heading, -photo.roll, 'YXZ');
+    camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+    const at = printCorners(photo, aspect).map(p => { const v = new THREE.Vector3(...p).project(camera); return {x: (v.x + 1) / 2 * screen.width, y: (1 - v.y) / 2 * screen.height}; });
+    const middle = k => at.reduce((sum, p) => sum + p[k] / 4, 0);
+    near(middle('x'), room.left + room.width / 2, 14); near(middle('y'), room.top + room.height / 2, 14);   // a turned camera draws the print slightly askew
+    for (const p of at) assert.ok(p.x > room.left - 20 && p.x < room.left + room.width + 20 && p.y > room.top - 20 && p.y < room.top + room.height + 20, JSON.stringify([screen, at]));
+    const wide = Math.hypot(at[1].x - at[0].x, at[1].y - at[0].y);
+    near(Math.max(wide / room.width, wide / aspect / room.height), 1, .06);
+    const m = quadTransform(300, 200, at).match(/[-\d.e]+(?=[,)])/g).map(Number);
+    for (const [i, [x, y]] of [[0, 0], [300, 0], [300, 200], [0, 200]].entries()) {
+      const w = m[3] * x + m[7] * y + 1;
+      near((m[0] * x + m[4] * y + m[12]) / w, at[i].x, .05); near((m[1] * x + m[5] * y + m[13]) / w, at[i].y, .05);
+    }
+  }
+});

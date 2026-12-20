@@ -601,7 +601,18 @@ export function createCameraRig(camera, domElement, options = {}) {
   function pinchLens() {
     const [a, b] = [...pointers.values()];
     const span = Math.hypot(a.x - b.x, a.y - b.y);
-    if (gesture.span > 0 && span > 0) setLens(camera.fov * gesture.span / span);
+    if (gesture.span > 0 && span > 0) {
+      // What lies between the fingers stays between them, so a corner of the picture can be drawn nearer.
+      const rect = domElement.getBoundingClientRect(), mid = {x: (a.x + b.x) / 2 - rect.left - rect.width / 2, y: (a.y + b.y) / 2 - rect.top - rect.height / 2};
+      const angle = pixels => Math.atan(pixels * Math.tan(MathUtils.degToRad(camera.fov) / 2) / (rect.height / 2));
+      const last = gesture.mid ?? mid, before = [angle(last.x), angle(last.y)];
+      setLens(camera.fov * gesture.span / span);
+      azimuth -= before[0] - angle(mid.x);
+      polar -= before[1] - angle(mid.y);
+      gesture.mid = mid;
+      clampLimits();
+      aim(camera.position.clone());
+    }
     gesture.span = span;
     input('look', 'pinch');
   }

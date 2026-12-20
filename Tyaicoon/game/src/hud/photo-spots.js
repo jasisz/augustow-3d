@@ -3,9 +3,12 @@
 // [lon, lat, height_m, heading_deg, tilt_deg, fov_deg, roll_deg], image}]). A marker stands at each place; choosing it puts the
 // camera there with the photographer's own lens (camera-rig.js hold). The card names the photograph and links to its page.
 // An entry with `image`, a file name in the site's photos/ folder, also lays the picture over the view, and a slider fades
-// between the two: give it only to pictures that may be published. The view travels with a switch to another version of the city.
+// between the two: give it only to pictures that may be published. The print stays on its place in the world, so it can be
+// zoomed into and looked around in together with the city behind it. On a phone the rest of the interface steps aside and the
+// print takes the room the card leaves free. The view travels with a switch to another version of the city.
 import {tr} from '../locale.js';
 import {decodePhoto} from './share.js';
+import {fittingFov, fittingPose, printCorners, quadTransform} from './photo-print.js';
 import './photo-spots.css';
 
 const M_PER_DEGREE = 111320, TOGETHER_M = 15, SEEN_M = 2600;
@@ -22,12 +25,6 @@ export function photoPlaces(photos = []) {
     else places.push([entry]);
   }
   return places;
-}
-
-// The vertical angle of view that fits the whole picture: a screen narrower than the print needs a wider one.
-export function fittingFov(fov, aspect, screen) {
-  if (!(aspect > screen)) return fov;
-  return Math.min(110, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * aspect / screen) * 180 / Math.PI);
 }
 
 export function installPhotoSpots(hud, {photos, controls, model, canvas, standing, reducedMotion}) {
@@ -50,6 +47,9 @@ export function installPhotoSpots(hud, {photos, controls, model, canvas, standin
   card.setAttribute('role', 'status');
   outline.hidden = card.hidden = true;
   hud.append(outline, card);
+  const hint = document.createElement('small');
+  hint.className = 'photo-hint';
+  hint.textContent = tr('Spread two fingers to look closer');
   const print = document.createElement('img');
   print.hidden = true;
   // A dropped connection must not lose the picture: ask again a few times, and only then show the city alone.
@@ -61,12 +61,29 @@ export function installPhotoSpots(hud, {photos, controls, model, canvas, standin
     again = setTimeout(() => { print.removeAttribute('src'); print.src = src; }, 400 * 2 ** asked);
   });
   outline.append(print);
-  let shown = null, turn = 0;
+  let shown = null, turn = 0, whole = document.createElement('button');
 
   const screenAspect = () => canvas.clientWidth / Math.max(1, canvas.clientHeight);
-  function stand({camera: {lon, lat, height, fov, ...look}, aspect}) {
-    const [x, z] = model.project([lon, lat]);
-    controls.hold({position: {x, y: model.elevation(x, z) + height, z}, ...look, fov: fittingFov(fov, aspect, screenAspect())});
+  const PHONE = globalThis.matchMedia?.('(max-width: 700px), (max-height: 500px)');
+  // The part of the screen left to the print: on a phone the card stands below it, or beside it when the phone lies on its side.
+  function room() {
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!PHONE?.matches || card.hidden) return {left: 0, top: 0, width, height};
+    if (width > height) return {left: card.offsetWidth + 10, top: 10, width: Math.max(80, width - card.offsetWidth - 20), height: height - 20};
+    return {left: 5, top: 62, width: width - 10, height: Math.max(80, height - 62 - card.offsetHeight - 16)};
+  }
+  const fitted = photo => fittingPose(photo.camera, photo.aspect, {width: canvas.clientWidth, height: canvas.clientHeight}, room());
+  function stand(photo) {
+    if (photo !== shown) show(photo);
+    whole.hidden = true;                                          // measured without it, and with the hint
+    hint.hidden = false;
+    const {lon, lat, height, roll} = photo.camera, [x, z] = model.project([lon, lat]);
+    controls.hold({position: {x, y: model.elevation(x, z) + height, z}, roll, ...fitted(photo)});
+  }
+  function show(photo) {
+    shown = photo;
+    card.hidden = !photo;
+    if (photo) describe(photo);
   }
   async function open(photo, fly) {
     const mine = ++turn;
@@ -100,15 +117,19 @@ export function installPhotoSpots(hud, {photos, controls, model, canvas, standin
       const fade = document.createElement('label'), slider = document.createElement('input');
       fade.className = 'photo-fade';
       Object.assign(slider, {type: 'range', min: 0, max: 100, value: 100, ariaLabel: tr('Fade between the city and the photograph')});
-      const show = () => { print.style.opacity = slider.value / 100; };
+      const fadeTo = () => { print.style.opacity = slider.value / 100; };
       slider.addEventListener('input', () => {
-        if (outline.hidden) stand(photo);                         // somebody looked around: back to the photographer's view
-        show();
+        if (outline.hidden) stand(photo);                         // turned away from it altogether: back to the photographer's view
+        fadeTo();
       });
-      show();
+      fadeTo();
       fade.append(tr('City'), slider, tr('Photograph'));
       card.append(fade);
     }
+    whole = button(tr('Whole picture'), 'whole', () => stand(photo));
+    whole.hidden = true;
+    hint.hidden = false;
+    card.append(hint, whole);
     if (place.length > 1) card.append(button(tr('Another picture from here'), 'more', () => open(place[(place.indexOf(photo) + 1) % place.length], false)));
     card.append(button(tr('Back to the map'), 'back', () => controls.release()));
   }
@@ -121,34 +142,35 @@ export function installPhotoSpots(hud, {photos, controls, model, canvas, standin
     if (shown && near(shown)) return shown;                     // looking around keeps the card
     return places.flat().filter(near).sort((a, b) => turned(a) - turned(b) || Math.abs(a.camera.fov - now.fov) - Math.abs(b.camera.fov - now.fov))[0] ?? null;
   }
-  const towards = (photo, now) => Math.abs(photo.camera.tilt - now.tilt) < .004 && Math.abs(Math.sin(photo.camera.heading - now.heading)) < .004;
-  const same = (photo, now) => towards(photo, now) && Math.abs(now.fov / fittingFov(photo.camera.fov, photo.aspect, screenAspect()) - 1) < .02;
+  const same = (a, b) => Math.abs(a.tilt - b.tilt) < .004 && Math.abs(Math.sin(a.heading - b.heading)) < .004 && Math.abs(a.fov / b.fov - 1) < .02;
 
-  let screen = 0;
+  let screen = '', whereItWas = false, laid = '';
+  // The print where it belongs: its corners seen through the camera of this moment.
+  function lay(photo) {
+    const eye = controls.object.position, box = hud.getBoundingClientRect();
+    const at = printCorners(photo.camera, photo.aspect).map(([x, y, z]) => controls.projectToClient({x: eye.x + x, y: eye.y + y, z: eye.z + z}));
+    outline.hidden = at.some(p => p.behind);
+    if (outline.hidden) return;
+    const corners = at.map(p => ({x: p.x - box.left, y: p.y - box.top}));
+    const width = Math.round(Math.min(2400, Math.max(40, Math.hypot(corners[2].x - corners[3].x, corners[2].y - corners[3].y)))), height = Math.round(width / photo.aspect);
+    const style = `width:${width}px;height:${height}px;transform:${quadTransform(width, height, corners)}`;
+    if (style !== laid) outline.style.cssText = laid = style;
+  }
   return function frame() {
     const photo = present();
-    let now = photo && standing();
-    // A link carries the photographer's lens, and a phone may be turned: fit the whole print again, unless somebody zoomed.
-    const fresh = photo && (photo !== shown || screen !== screenAspect()), before = screen || screenAspect();
-    screen = screenAspect();
-    if (fresh && photo.aspect && towards(photo, now) && !same(photo, now) &&
-        [photo.camera.fov, fittingFov(photo.camera.fov, photo.aspect, before)].some(fov => Math.abs(now.fov / fov - 1) < .02)) {
-      stand(photo);
-      now = standing();
-    }
+    const size = `${canvas.clientWidth}x${canvas.clientHeight}`;
     if (photo !== shown) {
-      shown = photo;
-      card.hidden = !photo;
-      if (photo) describe(photo);
-    }
-    // The edge of the print, as long as nobody has turned the camera.
-    const framed = Boolean(photo?.aspect && same(photo, now));
-    outline.hidden = !framed;
-    if (framed) {
-      const height = Math.min(canvas.clientHeight, canvas.clientWidth / photo.aspect);
-      outline.style.height = `${height}px`;
-      outline.style.width = `${height * photo.aspect}px`;
-    }
+      show(photo);
+      // A link carries the photographer's own lens, or the one that fitted another screen.
+      const now = photo && standing();
+      if (photo?.aspect && [photo.camera.fov, fittingFov(photo.camera.fov, photo.aspect, screenAspect())].some(fov => same(now, {...photo.camera, fov}))) stand(photo);
+    } else if (photo?.aspect && size !== screen && whereItWas) stand(photo);      // a phone was turned: the whole print again, unless somebody zoomed
+    screen = size;
+    if (photo?.aspect) {
+      whereItWas = same(standing(), fitted(photo));
+      if (whole.hidden !== whereItWas) { whole.hidden = whereItWas; hint.hidden = !whereItWas; }
+      lay(photo);
+    } else outline.hidden = true;
     const away = controls.held();
     const eye = controls.object.position, box = hud.getBoundingClientRect();
     for (const {button, point: {x, z}, height} of markers) {

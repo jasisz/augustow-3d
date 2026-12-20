@@ -14,7 +14,7 @@ Rynek 9 (Przykuta 2009; dach symetryczny, tylna połać niżej niż w pomiarze),
 przypisanie do adresów z geotagu i szerokości frontów – do potwierdzenia; dach za jaskrawy, przyciemnić).
 
 ## Zrobione tylko z pomiaru (wygląd tymczasowy, brak zdjęcia)
-- Dom parafialny, ks. Skorupki 8 (rejestr) — szukać zdjęcia.
+- Dom parafialny, ks. Skorupki 8 (rejestr) — zrobiony według Street View 2024.
 
 ## Do zrobienia w obecnym wycinku (gminna ewidencja, bez zdjęć na Commons)
 Rynek 7, 10, 11, 13, 15, 19, 20, 21, 30; 3 Maja 15, 19, 20, 25, 27, 31, 37 (d. starostwo); Polna 2, 3, 4;
@@ -146,7 +146,7 @@ Otwarte:
 Zrobione:
 - Kolory dachów z ortofotomapy GUGiK (tools/roof_colors.py, w grow.sh po typologii): 4695 dachów, szaro-niebieskie odczyty sprowadzone do szarości.
 - Atol i stróżówka od nowa (Codex/Astra, wg zdjęcia z drona); wejście stróżówki przeniesione na przeciwną długą ścianę po uwadze właściciela — strona do potwierdzenia.
-- Z własnych zdjęć właściciela i zrzutów Street View (lokalnie w references/moje, bez współrzędnych): 3 Maja 20, Wojska Polskiego 29, 29A, 39, Skorupki 9 (Weritas), Rynek 1, Mostowa 12A, Mostowa 12B (niebieski dom ze Słodziakiem).
+- Z własnych zdjęć właściciela i zrzutów Street View (lokalnie w references/moje, bez współrzędnych): 3 Maja 20, Wojska Polskiego 29, 29A, 39, księgarnia „Weritas” (Wojska Polskiego 9; do 20 XII 2026 omyłkowo wpisana jako Skorupki 9), Rynek 1, Mostowa 12A, Mostowa 12B (niebieski dom ze Słodziakiem).
 Lekcje:
 - W zrzutach `cam` heading to kierunek patrzenia kamery (fasada na NW → heading ok. 140); po każdym buildzie trzeba zrestartować serve.sh.
 - Zdjęcia z komunikatora nie mają GPS: dopasowanie po szyldach i numerach.
@@ -328,7 +328,8 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [ ] Koszary nr 17 i 19 (szkoła): obejrzeć fronty tak samo
 - [ ] dziedzictworegionalne.pl: otwarte archiwum zdjęć regionu, przejrzeć Augustów
 - [ ] Do „Dawniej” ze starych fotografii na Facebooku (tylko do oglądania): dom Ślusarskich na Długiej ok. 1910, pierzeje rynku z 1915, biały budynek nad Neckiem 1933
-- [ ] Duży dom na Zarzeczu spalony w lipcu 2023: dokładny adres
+- [x] Duży dom na Zarzeczu spalony w lipcu 2023: Zarzecze 20 (`tools/zarzecze.py`), stoi; przedwojenny (wiedza miejscowa), zgodnie ze zdjęciem z 1944
+- [x] Skorupki 9 na rogu Ściegiennego: drewniany dom zamiast omyłkowego „Weritas”; Skorupki 8: front według Street View
 
 ## 2026-12-20: Słowackiego, Konarskiego, 29 Listopada
 - [x] Słowackiego 1–46 (tools/slowackiego.py), Konarskiego 2–44 (tools/konarskiego.py), 29 Listopada 7, 11, 13, 15, 17 and the concrete frame 4b (tools/listopada.py).
@@ -343,3 +344,5 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [x] architecture.json holds one building a line: 46 MB instead of 80.
 - [x] Borki 3–29 (tools/borki.py, 16 houses). In the old view too: the log cottage by Borki 24 (way 440237082, no address on the map), Wioslarska 2, and Borki 5 in boards; ages estimated, outside the photographs of 1944.
 - [ ] Borki 1, 1a, 2, 3a, 14, 15, 17, 20, 20a, 22 and the house numbered 24 not seen; 11 and 13 are blurred.
+- [ ] Next for today: the estate on Obroncow Westerplatte (1, 1a, 3, 5, 7, 9, 11, 13, 15) and Sucharskiego (2-15), recipe estate_block as in Norwida 1-2 of tools/today.py. Seen: no. 1 has a beige end wall with a sage field and six floors of loggias at its side; no. 5 is white-grey with brown stair strips, a blue-grey field and a porch with a ramp; no. 7 beige with blue and grey squares; no. 11 and 13 white and yellow with stepped loggias and red roofs full of roof windows; Sucharskiego 8 a blue-grey corner house with an upper floor in sheet, beside it a house of bare pale block never finished; no. 9 under a hipped roof with solar panels behind thujas.
+- [ ] Parts of a house that lie wholly over the roadway are dropped by the builder: a porch standing 1.6 m out lost its doors at Wioslarska 12.

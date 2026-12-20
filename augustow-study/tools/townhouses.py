@@ -2545,19 +2545,41 @@ E.append(entry(245870129, "Dom, ul. Wojska Polskiego 7", [22.9780115, 53.8424995
     "cream plaster, the white two-storey middle risalit with a pediment and roundel, its balcony, two doors with steps, dark window frames, a grey sheet roof; bay positions.",
     [photo("7, Wojska Polskiego Street in Augustow.jpg", "Witia", WITIA, "2011-04-28")]))
 
+def street_view(where, date):
+    return {"name": f"Google Street View, {where} (screenshot supplied by the project author; visual reference only, not redistributed)",
+            "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": date, "status": "Estimated"}
+
+
+def _year_1889(t, y, color="#6f6552"):
+    """The year in the pediment, in strokes: 1 8 8 9."""
+    segs = {"1": "cf", "8": "abcdefg", "9": "abcdfg"}                     # the seven strokes of a figure
+    box = dict(a=(0, .22, .36, .4), g=(0, .22, .18, .22), d=(0, .22, 0, .04), f=(.18, .22, 0, .2), c=(.18, .22, .2, .4), e=(0, .04, 0, .2), b=(0, .04, .2, .4))
+    return [dict(rect_m=[round(t + .31 * k + box[q][0], 3), round(t + .31 * k + box[q][1], 3), -.09, -.05], from_m=y + box[q][2], to_m=y + box[q][3], color=color, top=color) for k, n in enumerate("1889") for q in segs[n]]
+
+
 E.append(entry(244878095, "Dom parafialny, ul. ks. Skorupki 8", [22.9807816, 53.8421689], dict(
-    eave_m=5.0, plinth_m=0.7,
-    colors=dict(wall="#d9d2c0", trim="#efebe0", plinth="#8d877b", roof="#7c8083", glass="#4a555a", door="#4a3527", stone="#9a968c"),
-    cornice=dict(height_m=0.35), 
-    storeys=[dict(sill_m=1.2, height_m=1.9, width_m=1.1, bays_t_m=[2.0, 4.8, 7.6, 11.2, 16.6, 20.2, 23.0, 25.8])],
-    front=dict(doors=[dict(t_m=13.9, width_m=1.5, height_m=2.7, steps=3)],
-               gables=[dict(t0_m=9.6, t1_m=18.2, eave_m=7.2, peak_m=8.8,
-                            window=dict(width_m=1.0, height_m=1.6, sill_m=4.9, count=3, spacing_m=2.4))]),
-    roof=dict(overhang_m=0.4, parts=[dict(kind="gable", ridge_m=8.8,
-                                          gable_windows=dict(count=2, width_m=0.8, height_m=1.3, sill_m=5.4, spacing_m=2.4))])),
-    "27.8 x 10.9 m plan, eaves about 5.0 m, ridge 8.8 m, a middle front gable 8.6 m wide reaching the ridge height.",
-    "nothing: no photograph was found, so the wall and roof colours, every opening and the door are placeholders to be replaced.",
-    []))
+    eave_m=5.2, plinth_m=0.6,
+    colors=dict(wall="#d8cfb4", trim="#e9e2cc", surround="#f3f1ea", plinth="#93806b", roof="#6a544b", glass="#55626a", door="#5a2f22", frame="#f1efe8", stone="#a5a198", chimney="#cfc6ae"),
+    cornice=dict(height_m=0.35), string_courses_m=[3.95],
+    storeys=[dict(sill_m=1.15, height_m=1.95, width_m=1.15, surround=True, bays_t_m=[2.0, 4.9, 10.4, 16.0, 21.6, 25.4])],
+    front=dict(doors=[dict(t_m=7.6, width_m=1.3, height_m=2.7, steps=1, color="#e6e5e0"), dict(t_m=12.9, width_m=1.2, height_m=2.7, steps=1)],
+               gables=[dict(t0_m=8.9, t1_m=18.9, eave_m=7.0, peak_m=8.8, plain=True,
+                            window=dict(width_m=0.95, height_m=1.4, sill_m=5.35, count=4, spacing_m=2.4, surround=True))]),
+    blocks=[*(dict(rect_m=[t - .55, t + .55, -.04, 0], from_m=4.2, to_m=4.45, color="#c5b896", top="#c5b896") for t in (2.0, 4.9, 21.6, 25.4)),
+            dict(rect_m=[13.85, 13.95, -.1, 0], from_m=5.3, to_m=6.85, color="#4a332a", top="#4a332a"), dict(rect_m=[13.5, 14.3, -.1, 0], from_m=6.3, to_m=6.4, color="#4a332a", top="#4a332a"),   # the iron cross between the upper windows
+            dict(rect_m=[13.25, 14.55, -.05, 0], from_m=7.15, to_m=7.7, color="#c5b896", top="#c5b896"), *_year_1889(13.3, 7.22),
+            dict(rect_m=[14.35, 15.0, -.06, 0], from_m=1.3, to_m=2.1, color="#b5b3a8", top="#b5b3a8"),
+            *(dict(rect_m=[1.0 + 2.6 * k, 1.12 + 2.6 * k, -1.5, -1.38], from_m=-.1, to_m=.95, color="#2f3033", top="#2f3033") for k in range(11)),                             # bollards with a chain along the kerb
+            *(dict(rect_m=[1.1 + 2.6 * k, 3.62 + 2.6 * k, -1.46, -1.42], from_m=.6, to_m=.65, color="#2f3033", top="#2f3033") for k in range(10))],
+    chimneys=[dict(t_m=8.0, d_m=5.6, top_m=9.5, size_m=[0.9, 0.6]), dict(t_m=20.4, d_m=5.6, top_m=9.5, size_m=[0.9, 0.6]), dict(t_m=26.9, d_m=5.6, top_m=9.6, size_m=[0.7, 0.6])],
+    roof=dict(overhang_m=0.4, parts=[                             # in three, so that the eaves stop at the middle gable
+        dict(rect_m=[0, 8.9, 0, 10.9], kind="gable", ridge="parallel", ridge_m=8.8, verge_m=[0.25, 0.0]),
+        dict(rect_m=[8.9, 18.9, 0, 10.9], kind="gable", ridge="parallel", ridge_m=8.8, overhang_m=0.0, verge_m=0.0),
+        dict(rect_m=[18.9, 27.8, 0, 10.9], kind="gable", ridge="parallel", ridge_m=8.8, verge_m=[0.0, 0.25])])),
+    "27.8 x 10.9 m plan, eaves about 5.2 m, ridge 8.8 m, a middle front gable about 10 m wide reaching the ridge height.",
+    "cream plaster with white window surrounds and a string course, the year 1889 in the pediment, an iron cross between four upper windows, a shop door at the left and a brown panelled door in the middle, "
+    "recessed panels under the eaves, bollards with chains; opening sizes are estimates. Shop signs are left out on purpose.",
+    [street_view("ul. ks. Skorupki 8", "2024-09")]))
 
 def _albatros():
     """Assemble the two street elevations of way 244266865 in the Mostowa frame."""
@@ -2852,27 +2874,25 @@ E.append(entry(245867436, "Dom z wieżyczką, ul. Wojska Polskiego 29A", [22.976
     "shop window to the right, a dark sheet roof; window sizes, the right side and the back are estimates.",
     [own("Wojska Polskiego 29 and 29A from the street")]))
 
-E.append(entry(244878099, "Dom ze sklepami (księgarnia Weritas), ul. Księdza Skorupki 9", [22.9813738, 53.8419417], dict(
-    eave_m=3.2, plinth_m=0.45,
-    colors=dict(wall="#b6b8ba", side="#b6b8ba", trim="#f1f1ee", plinth="#8a4c3c", roof="#4d5054", gable="#b6b8ba", glass="#6a6a5e",
-                door="#e9e9e4", frame="#f1f1ee", rail="#26282a", chimney="#3f4245", stone="#8a4c3c"),
-    cornice=dict(height_m=0.18),
-    storeys=[dict(sill_m=0.9, height_m=1.9, width_m=2.5, surround=True, bays_t_m=[5.6, 9.9])],
-    front=dict(bays_t_m=[5.6, 9.9], doors=[dict(t_m=2.3, width_m=0.95, height_m=2.3, steps=3)],
-               balconies=[dict(t_m=8.6, width_m=2.8, level_m=3.35, depth_m=0.9)],
-               gables=[dict(t0_m=5.2, t1_m=10.4, eave_m=5.0, peak_m=6.5,
-                            window=dict(width_m=0.8, height_m=1.3, sill_m=3.6, count=3, spacing_m=1.45))]),
-    chimneys=[dict(t_m=2.6, d_m=4.4, top_m=7.0, size_m=[0.6, 0.6]), dict(t_m=6.4, d_m=4.4, top_m=7.0, size_m=[0.6, 0.6])],
+E.append(entry(244878099, "Drewniany dom na rogu, ul. ks. Skorupki 9", [22.9813738, 53.8419417], dict(
+    eave_m=3.1, plinth_m=0.35, walls="timber",
+    colors=dict(wall="#a8743f", side="#a8743f", trim="#7a4f2c", plinth="#a09a8e", roof="#4f3a36", gable="#80583a", glass="#55626a", door="#8a3530", frame="#f1efe8", chimney="#a5563f", stone="#a5a198"),
+    storeys=[dict(sill_m=0.95, height_m=1.4, width_m=1.1, bays_t_m=[2.0, 4.5, 9.4, 11.0])],
+    facades=dict(left=dict(openings=[dict(at_m=2.3, width_m=1.05, sill_m=.95, height_m=1.45), dict(at_m=5.3, width_m=1.35, sill_m=.95, height_m=1.45), dict(at_m=4.0, width_m=.85, sill_m=3.95, height_m=1.1)]),
+                 right=dict(openings=[dict(at_m=2.4, width_m=1.0, sill_m=1.0, height_m=1.35), dict(at_m=5.6, width_m=.9, sill_m=1.0, height_m=1.35), dict(at_m=3.9, width_m=.6, sill_m=4.0, height_m=.7)])),
+    blocks=[*(dict(rect_m=[-.1, 0, 7.8 - at - w / 2, 7.8 - at + w / 2], from_m=2.45, to_m=2.62, color="#6b4426", top="#6b4426") for at, w in ((2.3, 1.5), (5.3, 1.8))),             # carved window heads
+            dict(rect_m=[-.12, 0, 0, 7.8], from_m=3.0, to_m=3.12, color="#5a3826", top="#5a3826"),
+            *(dict(rect_m=[-.05, 0, round(.3 + .3 * k, 2), round(.33 + .3 * k, 2)], from_m=3.12, to_m=round(3.15 + 2.75 * (1 - abs(.3 + .3 * k - 3.9) / 3.9), 2), color="#5f4029", top="#5f4029") for k in range(25) if abs(.3 + .3 * k - 3.8) > .5),
+            dict(rect_m=[6.1, 8.3, -1.25, 0], from_m=0, to_m=2.55, color="#dcc592", top="#4f3a36"), dict(rect_m=[5.9, 8.5, -1.5, .1], from_m=2.55, to_m=2.75, color="#4f3a36", top="#4f3a36"),          # the plastered porch
+            dict(rect_m=[6.7, 7.7, -1.3, -1.25], from_m=.1, to_m=2.2, color="#8a3530", top="#8a3530"), *(dict(rect_m=[a, a + .35, -1.29, -1.25], from_m=1.0, to_m=2.2, color="#8a3530", top="#8a3530") for a in (6.2, 7.85)),
+            dict(rect_m=[6.6, 7.8, -1.6, -1.25], from_m=-.1, to_m=.12, color="#a5a198", top="#a5a198"),
+            *(dict(rect_m=[-.05, 0, round(8.2 + .22 * k, 2), round(8.38 + .22 * k, 2)], from_m=0, to_m=1.75, color="#7d735f", top="#7d735f") for k in range(42))],                                  # the board fence along Sciegiennego
+    chimneys=[dict(t_m=8.3, d_m=4.2, top_m=6.9, size_m=[1.1, 0.5])],
     roof=dict(overhang_m=0.4, parts=[dict(kind="gable", ridge="parallel", ridge_m=6.0)])),
-    "11.9 x 7.8 m, eave about 3.2 m, ridge 6.0 m parallel to Skorupki street (the survey predates the present front gable).",
-    "grey plaster with white surrounds on a brick-red plinth, a door under a small canopy on the left, two shop windows, "
-    "a front gable with three windows and a balcony, a dark standing-seam roof with two chimneys; the gable size and "
-    "the other sides are estimates.",
-    [own("Skorupki 9 from across the street")]))
-
-def street_view(where, date):
-    return {"name": f"Google Street View, {where} (screenshot supplied by the project author; visual reference only, not redistributed)",
-            "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": date, "status": "Estimated"}
+    "11.9 x 7.8 m, eave about 3.1 m, ridge 6.0 m parallel to Skorupki street.",
+    "an old timber house on the corner of Sciegiennego: ochre boards laid level, brown upright boards in the gable, white windows under carved heads, a dark brown sheet roof with a brick chimney (September 2024); "
+    "the front with a small plastered porch is from September 2017, before the boards and the sheet were renewed, so its present dress is an estimate.",
+    [street_view("ul. ks. Skorupki 9 and ul. ks. Sciegiennego", "2024-09 and 2017-09")]))
 
 
 _P1, _F1 = "#7b7571", "#cfc8ba"

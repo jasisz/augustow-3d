@@ -2,7 +2,7 @@
 from maja import flat_opening
 from market import foliage, rail, writers
 from market import dates as _dates
-from plain import deeper, kit, pitched, shapes
+from plain import deeper, kit, pitched, shapes, spruce
 
 VIEW = {"name": "Google Street View, ulica Zarzecze, September 2017 and August-September 2024 (looked at in a browser; visual reference only, not copied)",
         "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": "2024-09", "status": "Observed"}
@@ -12,7 +12,10 @@ DATES = {"247409684": (1935, 1965, "house with a flat-topped dormer"), "24741024
          "247410242": (1985, 2000, "tall house with outside stairs"), "247410234": (1975, 1995, "long house in brick"), "247409680": (1935, 1965, "timber house, renewed"), "247409685": _CUBE, "247409695": _CUBE, "247409700": _CUBE, "247410243": (1975, 1992, "half of a narrow pair"), "247409696": _CUBE, "247410233": (1975, 1992, "half of a narrow pair"),
          "247410236": (1985, 2005, "tall white house, renewed"), "247409690": (1965, 1985, "house with a balcony"), "247409692": (1975, 1995, "house with loggias"), "247410246": (1995, 2010, "house with a gablet"), "247409694": (1965, 1985, "red house behind limes"), "247410240": (1950, 1980, "timber house on two floors"),
          "247409699": (1960, 1980, "long office building"), "247410239": (1935, 1970, "house under a hipped tiled roof"), "247409679": _CUBE, "247409683": (1960, 1985, "gabled house, rebuilt after 2015"), "247409688": (1975, 1992, "house with a gabled bay"), "247409693": (1970, 1988, "cube house with brick trim"), "247409687": (1975, 1995, "house with a timber lodge at the street"),
-         "247409698": (1995, 2008, "convent in dark timber")}
+         "247409698": (1995, 2008, "convent in dark timber"),
+         "439594717": (1925, 1944, "forest villa under a steep half-hipped roof, its form that of the years before the war")}
+
+FRESH = "#c9a66e"                                          # the boards nailed over the burnt gable of Zarzecze 20
 
 
 def entries(h):
@@ -108,6 +111,23 @@ def entries(h):
     town("247409698", "Dom zakonny, ul. Zarzecze 27", "a large convent house of dark red-brown timber under steep brown tiled roofs in several tiers, dormers and roof windows between them, a projecting stair front in the middle; hedges and brick piers, old limes.",
          dict(wall=dk, side=dk, gable=dk, trim="#4a2c25", plinth="#a5604d", roof="#7a4f45", frame=W, door="#4a2c25", glass=G, rail="#4a2c25", stone="#a5a198", chimney="#a5604d"), eave_m=6.2, plinth_m=.8, walls="timber", drop=("annexes",), roof=dict(dormers=[], parts=[dict(kind="hip", ridge="perpendicular", ridge_m=11.8, rect_m=[4.8, 18.2, 3.4, 21.6], overhang_m=.8), dict(kind="gable", ridge="parallel", ridge_m=9.0, rect_m=[0, 4.8, 15.2, 21.6], overhang_m=.5), dict(kind="gable", ridge="parallel", ridge_m=9.0, rect_m=[18.2, 21.7, 9.8, 15.2], overhang_m=.5)]), storeys=[], front=dict(doors=[]),
          blocks=[dict(rect_m=[10.1, 12.9, 0, 3.6], from_m=0, to_m=6.6, color=dk, top=dk, pattern="timber"), *pitched(11.5, 2.0, 6.5, 2.2, -.6, 7, dk, "#7a4f45", 16), *flat_opening(11.5, 1.4, .8, 3.0, "#4a2c25", W), *wins((11.5, 1.2, 4.0, 5.6)), *deeper(3.4, wins((6.8, 1.3, 1.6, 3.0), (8.8, 1.3, 1.6, 3.0), (14.4, 1.3, 1.6, 3.0), (16.6, 1.3, 1.6, 3.0), (6.8, 1.3, 4.2, 5.5), (8.8, 1.3, 4.2, 5.5), (14.4, 1.3, 4.2, 5.5), (16.6, 1.3, 4.2, 5.5))), *steps(10.3, 12.7, .8, 4, "#b5b2aa"), *(dict(rect_m=[t, t + .9, 5.0, 5.9], from_m=7.8, to_m=8.5, color="#3a3230", top="#8fa5b5") for t in (7.4, 14.8)), *foliage([(-3, 9.5, 0, 2.0), (13.5, 24, 0, 2.2)], d=-9.5, size=.5, colors=hedge), *(dict(rect_m=[t, t + .6, -10.4, -9.8], from_m=-.1, to_m=1.8, color="#b0704f", top="#8d5a42", pattern="brick") for t in (9.6, 13.0))])
+    # The house that burned in July 2023 (local knowledge, told to this project); in September 2024 it stands with its upper gable boarded up.
+    gw, gr, gt = "#c6c9d4", "#68504a", "#3f7a62"
+    at = lambda x, y: [round(22.981364 + x / 65660, 7), round(53.842906 + y / 111132, 7)]
+    low("439594717", "20", "Willa z zieloną werandą", "a large forest villa of pale blue-grey plaster under a steep brown sheet roof with clipped gables: a glazed veranda in peeling green and turquoise with steps before it, a balcony with a brown rail on top, the gable above boarded with fresh ochre panels after the fire; at the right a flat wing with a railed terrace and an outside stair. Pines all round, a green mesh fence.", gw, gr, [], eave=4.4, plinth=.5, plinth_color="#a9a8a4", gable="#d6cfc0", chimney="#4a3f3c",
+        anchors=dict(front=at(154.4, 1047.4)), storeys=[], drop=("annexes",), annexes=[dict(rect_m=[6.2, 12.8, 0, 3.0], height_m=3.2, color=gt), dict(rect_m=[20.0, 23.0, 3.0, 15.1], height_m=4.1), dict(rect_m=[23.0, 25.7, 7.1, 10.0], height_m=2.9)],
+        parts=[dict(kind="half_hip", ridge="parallel", ridge_m=10.3, rect_m=[0, 20.0, 3.0, 15.1], overhang_m=.45), dict(kind="half_hip", ridge="perpendicular", eave_m=6.7, ridge_m=9.6, rect_m=[6.4, 12.6, 2.45, 15.55], overhang_m=.45)], chimneys=((13.4, 8.4, 11.3), (15.4, 9.6, 11.0)),
+        facades=dict(left=dict(openings=[*(dict(at_m=t, width_m=1.2, sill_m=1.3, height_m=1.5, frame=W) for t in (3.6, 8.2)), *(dict(at_m=t, width_m=w, sill_m=4.8, height_m=h, frame=W) for t, w, h in ((1.7, .6, .7), (3.9, 1.1, 1.4), (7.0, 1.1, 1.4), (10.1, .6, .7)))])),
+        blocks=[*wins((4.5, 1.3, 1.3, 2.9), (14.9, 1.5, 1.3, 2.9), (17.8, 1.5, 1.3, 2.9), d=3.0), dict(rect_m=[6.5, 12.5, 2.45, 9.0], from_m=3.3, to_m=6.75, color="#d6cfc0", top="#d6cfc0"), *wins((10.9, 1.7, 3.6, 5.7), (8.3, 1.0, 4.3, 5.7), d=2.45), *(dict(rect_m=[t - .85, t + .85, 2.85, 3.0], from_m=1.15, to_m=1.28, color="#7a4a40", top="#7a4a40") for t in (14.9, 17.8)),
+                *(dict(rect_m=[a, b, -.05, 0], from_m=.25, to_m=1.0, color="#5fa08f", top="#5fa08f") for a, b in ((6.3, 7.6), (9.2, 10.9), (11.0, 12.7))), *(dict(rect_m=[6.32 + .46 * k, 6.7 + .46 * k, -.05, 0], from_m=1.1, to_m=2.75, color="#d9dfdc", top="#d9dfdc") for k in (0, 1, 2, 6, 7, 8, 9, 10, 11, 12, 13) if 6.7 + .46 * k <= 12.75),
+                *(dict(rect_m=[6.38 + .46 * k, 6.64 + .46 * k, -.08, -.05], from_m=1.2, to_m=2.65, color=G, top=G) for k in (0, 1, 2, 6, 7, 8, 9, 10, 11, 12, 13) if 6.7 + .46 * k <= 12.75), dict(rect_m=[7.85, 8.95, -.06, 0], from_m=.3, to_m=2.7, color="#7a4a35", top="#7a4a35"), dict(rect_m=[8.1, 8.7, -.09, -.06], from_m=1.2, to_m=2.5, color=G, top=G),
+                *(dict(rect_m=[*side, round(.15 + .55 * k, 2), round(.6 + .55 * k, 2)], from_m=1.1, to_m=2.75, color="#d9dfdc", top="#d9dfdc") for side in ((6.14, 6.2), (12.8, 12.86)) for k in range(5)), *(dict(rect_m=[*side, round(.23 + .55 * k, 2), round(.52 + .55 * k, 2)], from_m=1.2, to_m=2.65, color=G, top=G) for side in ((6.11, 6.14), (12.86, 12.89)) for k in range(5)),
+                dict(rect_m=[6.0, 13.0, -.25, 3.0], from_m=3.2, to_m=3.42, color="#2f6a52", top="#8a8a82"), *rail(6.1, 12.9, -.15, 3.42, .95, "#7a4a3c", .14, ends=3.0), *steps(7.6, 9.3, .5, 3, "#a5a198", 0),
+                dict(shape="panel", rect_m=[6.5, 12.5, 2.35, 2.45], from_m=6.1, to_m=8.2, line_m=[[6.5, 2.45], [12.5, 2.45]], outline_m=[[0, 6.1], [6.0, 6.1], [6.0, 6.75], [4.45, 8.2], [1.55, 8.2], [0, 6.75]], reach_m=[.02, .06], color=FRESH, top=FRESH),
+                *rail(20.0, 22.95, 3.08, 4.15, .95, "#5a5d60", .3), *(dict(rect_m=[22.9, 22.94, round(3.1 + .4 * k, 2), round(3.13 + .4 * k, 2)], from_m=4.15, to_m=5.1, color="#5a5d60", top="#5a5d60") for k in range(30)), dict(rect_m=[22.88, 22.96, 3.08, 15.0], from_m=5.06, to_m=5.12, color="#5a5d60", top="#5a5d60"),
+                *(dict(rect_m=[20.0, 20.05, a, b], from_m=lo, to_m=hi, color=c, top=c) for a, b, lo, hi, c in ((7.4, 8.7, 4.2, 6.5, W), (9.4, 10.7, 4.2, 6.5, W))), *(dict(rect_m=[20.05, 20.08, a, b], from_m=4.4, to_m=6.35, color=G, top=G) for a, b in ((7.55, 8.55), (9.55, 10.55))),
+                *(dict(rect_m=[23.2, 25.2, round(10.0 + .3 * k, 2), round(10.3 + .3 * k, 2)], from_m=-.1, to_m=round(1.5 - .25 * k, 2), color="#a5a198", top="#a5a198") for k in range(6)),
+                *rail(-3, 27, -3.0, .1, 1.2, "#3f7a55", .3), *foliage([(13.6, 17.6, 0, 1.0), (18.4, 22.6, 0, 1.7)], d=1.4, size=.6, colors=("#8a8f4a", "#6f8a3a", "#a5a05a")), *spruce(2.6, .2, 10.5, 2.4, "#3f5f3c", "#4f7048")])
     return out
 
 

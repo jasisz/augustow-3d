@@ -601,6 +601,8 @@ def main():
             m.update(params=params, evidence=known + m["evidence"], **(dict(name=name) if name else {}), **(dict(recipe="estate_block") if "bodies" in params else {}))
         elif way in drewniane.REBUILT and way not in rozebrane_ulice.SAME_IN_2012 and way != rozebrane_ulice.BRICK or way in (drewniane.CHERRY, drewniane.PORCH):
             drewniane.dress(m)
+        elif way == "439594717":                                                               # the boards over the burnt gable are of our time
+            m.update(params=dict(m["params"], blocks=[b for b in m["params"]["blocks"] if b.get("shape") != "panel"]))
         elif way == "245162697":
             m.update(params=dluga.halicki(m["params"]), evidence=dluga.HALICKI + m["evidence"])
         elif way == "245162694":
