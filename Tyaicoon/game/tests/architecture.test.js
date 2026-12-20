@@ -217,3 +217,13 @@ test('a steady observation deck does not light the matching finish at street lev
     }
   } finally {setNightLook();}
 });
+
+test('boards set aslant keep their own masonry codes and the windows get a daytime look', () => {
+  const codes = {timber_upright: 3, timber_rise: 4, timber_fall: 5};
+  for (const [pattern, code] of Object.entries(codes)) {
+    const mesh = assembleLandmark({origin: [0, 0], parts: [{...boards, pattern}]}, project, () => 0);
+    assert.deepEqual([...new Set(mesh.geometry.attributes.masonry.array)], [code]);
+  }
+  const mesh = assembleLandmark({origin: [0, 0], parts: [boards, pane]}, project, () => 0);
+  assert.match(shaderFor(mesh.material).fragmentShader, /lean \* vWallPosition\.y/);
+});

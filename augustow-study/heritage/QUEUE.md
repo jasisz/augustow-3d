@@ -379,3 +379,14 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 - [x] Uwaga mieszkanca: Partyzantow 2 i 34a byly zgadywane zza drzew i wyszly zle. Zrobione od nowa (tools/partyzantow_drewno.py). Stary Dom 34a to jeden budynek przeciety na mapie na dwie czesci (247404175 i 247404178).
 - [ ] Wniosek: przejrzec inne wpisy z "only glimpses", "hidden", "estimated" w opisie i obejrzec je z drugiej ulicy oraz ze starszych lat; sprawdzic, czy dom nie jest na mapie przeciety.
 - [ ] Turystyczna dalej: osiedle lesnikow 1-21 (trzy powtarzalne typy, nadlesnictwo pod 19), 23-31, 77, 79A, 81. Potem Bluszczowa.
+
+## 2026-12-20: Baraki, deskowanie, szyby; potem hotele i nowe bloki
+
+- [x] Zachodnie Baraki (tools/baraki_most.py): Warynskiego 17, 19 i sasiedzi, Sluzowa, Krotka, Flisakow, Stawy, Saperow, Retmanska, Karczma Kaktusik. Zostaly: Warynskiego 9, 11, 12, 23, 48-73; Sluzowa 3a, 6, 10; Stawy 8; Saperow 6A, 9; Retmanska 2A, 4, 7.
+- [x] Pomnik przy sluzie to kapliczka sw. Jana Nepomucena (wiedza miejscowa); podpis bierze nazwe z modelu.
+- [x] tools/deski.py: Tytoniowa 2 (szczyt na podcieniu), Rajgrodzka 21a (sparogi od Kwasnej), szczyty w jodelke: Partyzantow 5 i 10, skosne pola Nadrzeczna 9; pionowe deski pod oknami w domach drewnianych.
+- [ ] Deskowanie, dalsze sprawdzanie na Street View: Zygmuntowska 40, 44, 45, 47, 48, 64; Nadrzeczna 21, 23, 72; Kasztanowa 14, 28, 30, 38, 40; Skorupki 9; Kwasna 7, 38, 44; Rybacka 13; Kilinskiego 18, 20; Mostowa 6, 23; 3 Maja 58; Dabrowskiego 15; Kosciuszki 6, 13, 17, 23, 32 (opaski i okiennice). Szukac innych sparogow.
+- [x] Szyby w dzien: firanki i odbicie nieba zamiast czerni (silnik). Do przejrzenia okna szersze niz 1,2 m bez podzialu.
+- [ ] Tytoniowa 1 (430332414): jasny dom pod stromym zielonym dachem, zielone schody na pietro.
+- [ ] Wszystkie hotele, wiernie, kazdy recznie.
+- [ ] Nowe bloki: wyglad z katalogow deweloperow (tylko do ogladania).

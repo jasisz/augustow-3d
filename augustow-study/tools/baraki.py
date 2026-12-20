@@ -2634,7 +2634,7 @@ def baraki_cross():
             P.beam((x, y, .1), (x, y, 1.02), .02, .02, iron)
     for t, d, c in ((-.8, .95, "#b5353f"), (-.35, 1.05, "#4c7a3c"), (.2, 1.0, "#b5353f"), (.7, .95, "#4c7a3c"), (1.0, .2, "#5f8a4c"), (.95, -.4, "#c45a6a")):
         P.ball(at(t, d), (.5, .42), -.05, .5, c)
-    return dict(target="osm-node-9187941899-memorial-0", recipe="stacked_shapes", name="Pamiątka Przedmieścia Baraki", params=dict(parts=P),
+    return dict(target="osm-node-9187941899-memorial-0", recipe="stacked_shapes", name="Kapliczka św. Jana Nepomucena i pamiątka Przedmieścia Baraki", params=dict(parts=P),
                 evidence="The memorial of the Baraki suburb beside the lock and the bridge of ul. 29 Listopada: a wrought iron cross on a tapering obelisk of dark granite with a gilt inscription, and behind it a lantern shrine on a tall post, in a square iron fence with flowers. "
                          "It is not on the map: its place was worked out from two Street View points (May 2026) and is good to about a metre, the sizes to about 0.2 m. The words are left out, and so are the coloured ribbons that are hung on it in May. A hiking page dates the suburb's "
                          "keepsake to 1918 and the shrine to 1949; the dates were not checked.",

@@ -192,3 +192,9 @@ test('the approach clears a terrain crest behind each abutment and meets the dec
     }
   }
 });
+
+test('a memorial without a name on the map takes the name of its model', () => {
+  const stone = {properties: {kind: 'memorial'}};
+  assert.equal(describe('monument', stone, {name: 'Old shrine'}).title, 'Old shrine');
+  assert.equal(describe('monument', {properties: {...stone.properties, name: 'Mapped'}}, {name: 'Old shrine'}).title, 'Mapped');
+});

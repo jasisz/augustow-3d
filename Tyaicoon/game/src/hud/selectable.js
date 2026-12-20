@@ -98,7 +98,11 @@ export function describe(type, feature, architecture = null, moving = null) {
       const kind = tr(props.kind === 'vehicle' ? 'Vehicle' : STOPS[props.kind]?.replace(/ stop$| pier$/, '') ?? readable(props.kind));
       return name ? named(name, kind) : named(kind, '');
     }
-    case 'monument': return text(props.name) ? named(text(props.name), tr(readable(props.memorial ?? props.kind))) : named(tr(readable(props.memorial ?? props.kind)), text(props.inscription));
+    case 'monument': {
+      // Many small memorials have no name on the map; the one given with their model serves then.
+      const name = text(props.name) || text(architecture?.name);
+      return name ? named(name, tr(readable(props.memorial ?? props.kind))) : named(tr(readable(props.memorial ?? props.kind)), text(props.inscription));
+    }
     case 'fountain': return text(props.name) ? named(text(props.name), tr('Fountain')) : named(tr('Fountain'), '');
     case 'water': return named(text(props.name), tr(WATER[props.waterType] ?? 'Water'));
     default: return null;

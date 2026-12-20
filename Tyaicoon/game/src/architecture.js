@@ -35,7 +35,10 @@ if (vMasonry > .5 && abs(vWallNormal.y) < .25) {
   bool brick = vMasonry < 1.5;
   bool upright = vMasonry > 2.5;
   vec2 along = normalize(vec2(vWallNormal.z, -vWallNormal.x));
-  float row = upright ? dot(vWallPosition.xz, along) / .22 : vWallPosition.y / (brick ? .27 : .24);
+  // Boards set aslant rise (4) or fall (5) to the right of whoever faces the wall.
+  float lean = vMasonry < 3.5 ? 0. : vMasonry < 4.5 ? -1. : 1.;
+  float row = lean != 0. ? (dot(vWallPosition.xz, along) + lean * vWallPosition.y) / .29
+    : upright ? dot(vWallPosition.xz, along) / .22 : vWallPosition.y / (brick ? .27 : .24);
   float pixel = fwidth(row);
   float fade = 1. - smoothstep(.22, .6, pixel);
   // Boards read by the shadow under each lap, so their gap is drawn wider and darker than a mortar bed.
@@ -60,7 +63,7 @@ function installLandmarkSurface(material, lift) {
     toneAtNight(shader, lift);
     wallPatterns(shader);
   };
-  material.customProgramCacheKey = () => lift ? 'landmark-tone-4' : 'landmark-finish-tone-4';
+  material.customProgramCacheKey = () => lift ? 'landmark-tone-5' : 'landmark-finish-tone-5';
 }
 
 // Every landmark uses the same parameters, so they share one material instance.
@@ -223,7 +226,7 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
     if (!byFinish.has(finish)) byFinish.set(finish, []);
     const indices = byFinish.get(finish);
     const color = new THREE.Color(surface[finish] ?? part.color);
-    const pattern = {brick: 1, timber: 2, timber_upright: 3}[part.pattern] ?? 0;
+    const pattern = {brick: 1, timber: 2, timber_upright: 3, timber_rise: 4, timber_fall: 5}[part.pattern] ?? 0;
     const points = piece.getAttribute('position'), index = piece.getIndex();
     const expand = pattern !== 0 && part.kind === 'mesh' && sharesCrease(points, index);
     const count = expand ? index.count : points.count;
@@ -365,12 +368,23 @@ if (role > 9.5) {
   else if (role < 3.5) glow = diffuseColor.rgb * vec3(1.,.79,.55)*wash;
   else glow = vec3(.94,.49,.15);
 }
+// By day a pane is neither black nor flat: most rooms have a net curtain, and glass mirrors the sky or the ground.
+if (role > .5 && role < 1.5 && windowNight < 1.) {
+  vec3 room = floor(vNightSurface.yzw / vec3(3.,3.2,3.));
+  float hung = fract(sin(dot(room,vec3(12.1,78.2,39.4))+mod(vBuildingKey.y,997.))*4375.3);
+  float day = 1.-windowNight, net = hung < .3 ? .1 : mix(.22,.52,fract(hung*23.));
+  diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.40,.41,.39),vec3(.46,.40,.31),step(.8,fract(hung*61.))), net*day);
+  vec3 eye = normalize(vViewPosition), facing = normalize(normal);
+  float up = dot(reflect(-eye,facing),(viewMatrix*vec4(0.,1.,0.,0.)).xyz);
+  float mirror = .16+.6*pow(1.-clamp(dot(eye,facing),0.,1.),3.);
+  totalEmissiveRadiance += day*mirror*mix(vec3(.10,.12,.10),mix(vec3(.52,.60,.68),vec3(.30,.44,.62),clamp(up,0.,1.)),smoothstep(-.12,.10,up));
+}
 totalEmissiveRadiance += windowNight*glow;`);
     toneAtNight(shader, !base.map);
     // Overlay shells also use architectural lighting, but have no landmark attributes.
     if (base.userData.landmarkSurface) wallPatterns(shader);
   };
-  mat.customProgramCacheKey = () => base.customProgramCacheKey() + '|authored-building-light-7';
+  mat.customProgramCacheKey = () => base.customProgramCacheKey() + '|authored-building-light-9';
   nightMaterials.set(base,mat);
   return mat;
 }

@@ -36,7 +36,7 @@ Read the status together with the method and source. **Observed** means a source
 
 ### Landmark wall patterns
 
-Any part in `architecture[].parts`, including a merged `mesh`, can set `"pattern": "brick"`, `"pattern": "timber"` (horizontal boards) or `"pattern": "timber_upright"`. Omit the field for a plain finish. The pattern shades the part's existing colour on near-vertical faces. Brick courses are 0.27 m high with staggered joints every 0.65 m. Timber boards are 0.20 m high. Both fade at a distance.
+Any part in `architecture[].parts`, including a merged `mesh`, can set `"pattern": "brick"`, `"pattern": "timber"` (horizontal boards) `"pattern": "timber_upright"`, or boards set aslant with `"timber_rise"` and `"timber_fall"` (rising or falling to the right as one faces the wall; the two halves of a herringbone gable). Omit the field for a plain finish. The pattern shades the part's existing colour on near-vertical faces. Brick courses are 0.27 m high with staggered joints every 0.65 m. Timber boards are 0.20 m high. Both fade at a distance.
 
 The `estate_block` recipe builds stepped blocks of flats: a ground-floor base on the whole footprint, bodies of different heights, mansards, and vertical stacks of windows, balconies and staircase windows that land on whichever wall stands there. Its parameters are listed in `harness/landmark_estate.py`.
 

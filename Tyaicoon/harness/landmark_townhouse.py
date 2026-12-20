@@ -10,7 +10,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
     {"front_at": "front", "eave_m": 7.2, "blank": ["left"],              # sides without openings (party walls)
      "frame_turn_deg"?: 0,                                               # frame turned from the oriented rectangle
      "lit"?: true,                                  # glass parts glow at night
-     "walls"?: "brick" | "timber" | "timber_upright",  # optional pattern over the wall colours, plain if omitted
+     "walls"?: "brick" | "timber" | "timber_upright" | "timber_rise" | "timber_fall",  # optional pattern over the wall colours, plain if omitted
      "colors": {"wall", "roof", "trim"?, "plinth"?, "glass"?, "door"?, "ground"?, "surround"?, "chimney"?, "rail"?,
                 "gable"?, "stone"?, "side"?, "frame"?},              # side: wall colour away from the street
      "rustication": {"to_m": 4.2, "step_m"?: 0.45, "color"?}?,          # banded joints on the dressed sides
