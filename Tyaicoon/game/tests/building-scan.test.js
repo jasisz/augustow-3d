@@ -122,7 +122,7 @@ test('a flight prepares its destination without showing it early or blocking the
   }
 });
 
-test('only uncached leaf data can be transferred to a worker while picking retains features', async () => {
+test('adopted leaves transfer the original unless the raw cache retains it for a return', async () => {
   const tiles = [{column:0,row:0,file:'0.json'}];
   const manifest = {version:3,kind:'city-tiles',origin:[0,0],bbox:[-.01,-.01,.01,.01],tile_size_m:500,tiles};
   const cam = new THREE.PerspectiveCamera(42,1,1,200);
@@ -130,7 +130,7 @@ test('only uncached leaf data can be transferred to a worker while picking retai
   cam.position.set(250,100,251);
   cam.lookAt(target);
   cam.updateMatrixWorld(true);
-  for (const rawCacheBytes of [0,4096]) {
+  for (const rawCacheBytes of [0,64,4096]) {
     const data = {version:3,buildings:[{id:'house'}]};
     const buffer = new TextEncoder().encode(JSON.stringify(data)).buffer;
     let input;
@@ -138,17 +138,17 @@ test('only uncached leaf data can be transferred to a worker while picking retai
       acceptsLeafBytes:true, adoptPrefetched:async () => buffer,
       async build(render, {bytes}) {
         input = bytes;
-        if (bytes) {
-          assert.equal(render, null);
-          render = JSON.parse(new TextDecoder().decode(structuredClone(bytes,{transfer:[bytes]})));
-        } else assert.deepEqual(render, data);
+        assert.equal(render, null);
+        render = JSON.parse(new TextDecoder().decode(structuredClone(bytes,{transfer:[bytes]})));
         return {group:new THREE.Group(),bytes:1024,render};
       },
     }});
     manager.update(cam,target,180);
     await manager.ready();
-    assert.equal(input,rawCacheBytes ? null : buffer);
-    assert.equal(buffer.byteLength > 0, Boolean(rawCacheBytes));
+    const retained = rawCacheBytes === 4096;
+    assert.equal(input !== buffer, retained);
+    assert.equal(input.byteLength, 0);
+    assert.equal(buffer.byteLength > 0, retained);
     assert.deepEqual(manager.records.get('0,0').render, data);
     manager.dispose();
   }

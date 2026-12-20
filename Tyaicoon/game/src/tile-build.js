@@ -222,7 +222,7 @@ const STREET_KINDS = ['pavement', 'marking', 'kerb', 'asphalt', 'transit', 'wire
   'shelterRoof', 'signBack', 'signalCase', 'signalLens', 'roadSetts', 'roadPavers', 'cobbles', 'verge'];
 export const CANONICAL_MATERIALS = [
   'landmark', ...STREET_KINDS.map(kind => `street|main|${kind}`),
-  'veg:resources', ...['lime', 'broadleaf', 'birch', 'columnar', 'conifer', 'dead'].map(form => `veg:recipe:${form}`),
+  'veg:resources', ...['lime', 'broadleaf', 'birch', 'columnar', 'conifer', 'pine', 'dead'].map(form => `veg:recipe:${form}`),
   'fabric',
 ];
 
@@ -729,7 +729,7 @@ export function workerCount() {
 // parent leaves 160–580 MB of garbage in the worker's heap until its collector runs, and the next parent could
 // start on top of it (REPORT.md sections 22 and 26); a fresh worker gives that memory back at once. The
 // replacement loads its script while the other workers build (about 0.8 s on a phone-class CPU).
-export function createTileBuilder({manifest = {}, shared = createSharedResources(manifest), workers: poolSize = workerCount(),
+export function createTileBuilder({manifest = {}, shared = createSharedResources(manifest), workers: poolSize = workerCount(), survey = false,
   generator = GENERATOR, prefetchConcurrency = 16, recycleParentWorkers = false, recycleEvery = 0} = {}) {
   const useWorkers = poolSize > 0 && typeof Worker !== 'undefined';
   const useBaked = bakedParents(manifest, generator);
@@ -804,7 +804,7 @@ export function createTileBuilder({manifest = {}, shared = createSharedResources
       job.posted = performance.now();
       job.onPosted?.(Boolean(job.parent?.baked));
       if (job.bytes) {
-        slot.worker.postMessage({id: job.id, bytes: job.bytes, info: job.info}, [job.bytes]);
+        slot.worker.postMessage({id: job.id, bytes: job.bytes, info: job.info, survey}, [job.bytes]);
         continue;
       }
       if (inputsOf(job.parent)) {
@@ -876,23 +876,11 @@ export function createTileBuilder({manifest = {}, shared = createSharedResources
       // `before` (ordered streaming, screenshots): wait for the tiles requested earlier, so shared materials
       // and fabric layers are created in the same order on every run.
       const made = Promise.resolve(job.before?.()).then(async () => {
-        if (data.slim || data.source == null) {
-          if (moving()) await pause();
-          if (job.signal?.aborted || disposed) throw abortError();
-          if (data.slim) return makeParent(data.result, data.slim, shared, job.info, timings, assemble);
-          return assemble(data.result, job.tile, shared, {info: job.info, timings});
-        }
-        // Give input a chance between message delivery, parsing and assembly.
-        // Recheck after each yield so a cancelled leaf never starts the next step.
-        await pause();
+        if (moving()) await pause();
         if (job.signal?.aborted || disposed) throw abortError();
-        const start = performance.now();
-        const render = JSON.parse(data.source);
-        data.source = null;
-        if (performance.now() - start > 4) await pause();
-        if (job.signal?.aborted || disposed) throw abortError();
-        const result = await assemble(data.result, render, shared, {info: job.info, timings});
-        result.render = render;
+        if (data.slim) return makeParent(data.result, data.slim, shared, job.info, timings, assemble);
+        const result = await assemble(data.result, data.render ?? job.tile, shared, {info: job.info, timings});
+        if (data.render) result.render = data.render;
         return result;
       });
       made.then(job.resolve, job.reject);

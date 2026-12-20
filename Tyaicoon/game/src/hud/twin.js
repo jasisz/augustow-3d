@@ -5,6 +5,10 @@
 // new place and draws a picture only when some have arrived. A switch wakes it and lets it appear; the version that is
 // covered goes to sleep. Where there is no room (phones, little memory) the files of the other version near the camera
 // are fetched ahead instead, and the switch opens the page anew.
+import {within} from './version-url.js';
+import {createVersionPrefetch} from './version-prefetch.js';
+export {within};
+
 const FADE_MS = 350, WAIT_MS = 900, FOLLOW_MS = 400, START_MS = 1200, AHEAD_M = 450, PATIENCE_MS = 30000;
 const METRES_LAT = 111132, METRES_LON = 111320;       // as geometry.js
 
@@ -21,7 +25,6 @@ export function showAddress(url, {asleep = window.__version?.asleep ?? isTwin()}
 
 // May this device keep two versions open? `memory` in GB, undefined where the browser does not tell.
 export const roomForTwin = ({memory, touch, saveData, profile}) => profile === 'high' && !touch && !saveData && (memory ?? 8) >= 8;
-export const within = ([west, south, east, north] = [-180, -90, 180, 90], {lon, lat}) => lon >= west && lon <= east && lat >= south && lat <= north;
 
 // The tile files of `manifest` whose cells lie within `radius` metres of a place.
 export function tilesNear(manifest, {lon, lat}, radius = AHEAD_M) {
@@ -32,8 +35,10 @@ export function tilesNear(manifest, {lon, lat}, radius = AHEAD_M) {
 }
 
 // `view` is this page's city (main.js): state() → {url, key, camera, photo, time, names}, apply(state), settled(),
-// sleep(on) and bbox. `address()` is the other version's page, `sceneAddress` its scene.json.
-export function installTwin({view, address, sceneAddress, profile}) {
+// sleep(on) and bbox. For prefetch, onMove(listener) reports camera changes
+// and leaves(manifest, state) selects the other scene's visible leaf files.
+// `address()` is the other version's page, `sceneAddress` its scene.json.
+export function installTwin({view, address, sceneAddress, profile, bbox}) {
   const page = window.__version = {...view, asleep: false, ready: false, back: null,
     sleep: on => { page.asleep = on; view.sleep(on); }};
   const complete = Promise.resolve(window.__sceneReady).then(() => view.settled()).then(() => {
@@ -93,9 +98,21 @@ export function installTwin({view, address, sceneAddress, profile}) {
     given = state.key;
     to.apply(state);
   }
-  complete.then(() => new Promise(done => setTimeout(done, START_MS))).then(async () => {
-    const saveData = navigator.connection?.saveData;
-    if (roomForTwin({memory: navigator.deviceMemory, touch: matchMedia('(pointer: coarse)').matches, saveData, profile})) {
+  const canKeepOpen = () => roomForTwin({memory: navigator.deviceMemory, touch: matchMedia('(pointer: coarse)').matches,
+    saveData: navigator.connection?.saveData, profile});
+  let prefetch;
+  function ahead(intent) {
+    if (navigator.connection?.saveData) return;
+    prefetch ??= createVersionPrefetch({view, at: new URL(sceneAddress, location.href), bbox});
+    return prefetch(intent);
+  }
+  change.intent = () => {
+    if (frame || canKeepOpen()) return false;
+    ahead(true);
+    return true;
+  };
+  complete.then(() => new Promise(done => setTimeout(done, START_MS))).then(() => {
+    if (canKeepOpen()) {
       const url = address();
       url.searchParams.set('twin', '1');
       frame = document.createElement('iframe');
@@ -105,12 +122,7 @@ export function installTwin({view, address, sceneAddress, profile}) {
       frame.src = url;
       document.body.append(frame);
       setInterval(follow, FOLLOW_MS);
-    } else if (!saveData) {
-      const at = new URL(sceneAddress, location.href), manifest = await (await fetch(at, {priority: 'low'})).json();
-      const files = tilesNear(manifest, place(page.state()));
-      const next = async () => { for (let file; (file = files.shift());) await (await fetch(new URL(file, at), {priority: 'low'})).arrayBuffer(); };
-      await Promise.all([next(), next(), next(), next()]);
-    }
+    } else return ahead(false);
   }).catch(() => {});                                 // the plain switch still works
   return change;
 }

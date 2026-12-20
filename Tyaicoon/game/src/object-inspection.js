@@ -1,5 +1,6 @@
 import {tr} from './locale.js';
 import {lightState,nightLook,windowSpec} from './building-light.js';
+import {hasLitWindows} from './landmark-record.js';
 
 export const outdoorAdNames = {billboard: 'Billboard', panel: 'Advertising panel', banner: 'Advertising banner', 'poster-column': 'Poster column'};
 
@@ -27,7 +28,7 @@ export function buildingSummary(properties, row, source, architecture) {
   row('Building hours',a.hours);
   const state = document.createElement('span');
   const hasWindows = architecture
-    ? Boolean(nightLook.profiles?.workplaces?.[architecture.target] || architecture.parts?.some(part => part.illumination === 'window'))
+    ? Boolean(nightLook.profiles?.workplaces?.[architecture.target] || hasLitWindows(architecture))
     : Boolean(properties.fabric);
   state.dataset.buildingLighting = hasWindows ? 'windows' : 'shell';
   state.textContent = lightDescription(properties.buildingLight,hasWindows,architecture?.target);

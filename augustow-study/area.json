@@ -129698,6 +129698,53 @@
      37.2,
      0
     ]
+   },
+   {
+    "title": "Tratwy na Netcie, 1935",
+    "image": "tratwy-na-netcie-1935.jpg",
+    "credit": "Henryk Poddębski, Narodowe Archiwum Cyfrowe (domena publiczna)",
+    "aspect": 1.518,
+    "camera": [
+     22.993094,
+     53.842056,
+     4.825,
+     287.244,
+     -3.487,
+     27.596,
+     -0.187
+    ],
+    "url": "https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/21260847"
+   },
+   {
+    "title": "Brukowany brzeg Netty, 1935",
+    "image": "brzeg-netty-1935.jpg",
+    "credit": "Henryk Poddębski, Narodowe Archiwum Cyfrowe (domena publiczna)",
+    "aspect": 1.501,
+    "camera": [
+     22.992869,
+     53.841749,
+     4.753,
+     282.926,
+     -2.284,
+     27.883,
+     -1.316
+    ],
+    "url": "https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/21260847"
+   },
+   {
+    "title": "Ulica Tartaczna w sosnach, lata międzywojenne",
+    "image": "tartaczna-w-sosnach.jpg",
+    "credit": "Judel Rotsztejn, zbiory Muzeum Ziemi Augustowskiej",
+    "aspect": 1.643,
+    "camera": [
+     23.027477,
+     53.853184,
+     2.777,
+     69.87,
+     3.208,
+     25.544,
+     -0.777
+    ]
    }
   ]
  },

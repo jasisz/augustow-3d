@@ -38,7 +38,7 @@ def _finish(
     if form == "stump":
         height = None
         model_height = 0.28
-    spread = {"lime": 0.57, "columnar": 0.33, "conifer": 0.44, "birch": 0.46}.get(form, 0.62)
+    spread = {"lime": 0.57, "columnar": 0.33, "conifer": 0.44, "pine": 0.3, "birch": 0.46}.get(form, 0.62)
     model_trunk = trunk or max(0.055, model_height * (0.021 + 0.008 * scale))
     model_crown = crown or max(0.16, model_height * spread * (0.87 + 0.26 * scale))
     if form in {"dead", "stump"}:
@@ -170,7 +170,7 @@ def woodland_fill(land_cover, trees, project, unproject, sparse_woodlands=(), st
                     yield _finish(identifier, list(unproject(x, y)), props, "Synthetic", "Unknown", None, None, None)
 
 
-SURVEY_FORMS = {"broadleaf", "conifer", "birch", "lime", "columnar"}
+SURVEY_FORMS = {"broadleaf", "conifer", "pine", "birch", "lime", "columnar"}
 
 
 def surveyed_trees(document, mapped, bbox, land_cover, project, *, clearance=4.0):
@@ -199,7 +199,7 @@ def surveyed_trees(document, mapped, bbox, land_cover, project, *, clearance=4.0
         form = row[columns["form"]] if "form" in columns else None
         hits = wood_index.query(Point(lon, lat), predicate="within")
         leaf = woods[min(hits)]["properties"].get("leafType") if len(hits) else None
-        if leaf in {"broadleaved", "needleleaved"}:
+        if leaf in {"broadleaved", "needleleaved"} and form != "pine":
             form = "conifer" if leaf == "needleleaved" else "broadleaf"
         form = form or ("conifer" if _variation(identifier + "f") < 0.28 else "broadleaf")
         if form not in SURVEY_FORMS:

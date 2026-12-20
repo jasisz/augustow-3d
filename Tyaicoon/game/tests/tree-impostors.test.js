@@ -223,7 +223,7 @@ test('mid crown sources are the real vegetation.js overview meshes in unit space
   const sources = await midCrownSources();
   assert.deepEqual(
     sources.map((s) => s.name),
-    ['lime', 'broadleaf', 'birch', 'columnar', 'conifer', 'dead'],
+    ['lime', 'broadleaf', 'birch', 'columnar', 'conifer', 'pine', 'dead'],
   );
   for (const s of sources) {
     const b = crownBounds(s.geometry);

@@ -33,6 +33,7 @@ import z_lotu
 import chreptowicza
 import konopnickiej
 import lipowiec
+import tartaczna_dawniej
 import koszary  # noqa: E402
 import studzieniczna  # noqa: E402
 import swierkowa
@@ -90,7 +91,7 @@ NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kind
 
 
 # Standing houses with an older form known: way -> (form, name in the old view or None, evidence).
-OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE
+OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE
 
 
 def surely_later(way, t, plan, record, name):
@@ -603,7 +604,7 @@ def main():
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
     old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL | set(z_wiezy.BEFORE)
-    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything
+    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE, *tartaczna_dawniej.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything
     print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
     old -= {way for way, there in dated.items() if there is False}
     old |= timber | set(z_wiezy.BEFORE)
@@ -741,7 +742,7 @@ def main():
         wedges = []
         for photo in area.get("experience", {}).get("photos", []):
             lon, lat, high, heading, _tilt, fov = photo["camera"][:6]
-            if high > 15:
+            if high > 15 or photo.get("image") == "tartaczna-w-sosnach.jpg":       # the pines along that street are what the photograph shows
                 continue
             half = math.atan(math.tan(math.radians(fov) / 2) * photo.get("aspect", 1.5)) + .08
             x, y = project(lon, lat)
@@ -749,6 +750,7 @@ def main():
             wedges.append(Polygon([(x - 2 * math.sin(math.radians(heading)), y - 2 * math.cos(math.radians(heading))), *reach]))
         return wedges
     plans += sight(lambda lon, lat: metres([(lon, lat)])[0])
+    plans.append(Polygon(metres(tartaczna_dawniej.corridor())))                              # Tartaczna stood in a pine wood: today's garden trees go
     bare = STRtree(plans)
     near = lambda lon, lat: len(bare.query(Point(*metres([(lon, lat)])[0]), predicate="intersects")) > 0  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())
@@ -761,7 +763,18 @@ def main():
     kept_free = unary_union([kept_free, *sight(plan1944.metres)])                              # nobody grows cabbages on a grave
     fences, orchard = ploty.lay(root, list(stands.values()), water, kept_free, plan1944.treeless(), [plan1944.metres(*t[:2]) for t in trees["trees"]])
     ploty.attach(fences, [(m, stands[m["target"][17:]]) for m in rows if m["recipe"] in ("estate_block", "town_house") and m["target"][17:] in stands], plan1944.lonlat)
+    wood = Polygon([plan1944.metres(*p) for p in tartaczna_dawniej.corridor()])                 # no orchards in the pine wood of Tartaczna
+    orchard = [o for o in orchard if not wood.contains(Point(o[0], o[1]))]
     trees["trees"] += [[*(round(v, 6) for v in plan1944.lonlat(x, y)), high, crown, "broadleaf"] for x, y, high, crown in orchard]
+    houses = STRtree(list(stands.values()))
+    lines = [[plan1944.metres(*nodes[n.get("ref")]) for n in w.findall("nd") if n.get("ref") in nodes] for w in root.iter("way") if tags(w).get("highway")]
+    road = unary_union([LineString(line) for line in lines if len(line) > 1]).buffer(4.5)
+    def taken(lon, lat):
+        p = Point(*plan1944.metres(lon, lat))
+        return road.contains(p) or len(houses.query(p.buffer(3.0), predicate="intersects")) > 0
+    pines = tartaczna_dawniej.pines(taken)
+    trees["trees"] += pines
+    print(len(pines), "pines along ulica Tartaczna")
     print(len(orchard), "fruit trees and saplings planted")
     (HERE / "architecture-dawny.json").write_text(json.dumps(models, ensure_ascii=False, indent=1))
     (HERE / "city/trees-dawny.json").write_text(json.dumps(trees))

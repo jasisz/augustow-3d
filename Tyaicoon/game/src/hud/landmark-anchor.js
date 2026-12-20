@@ -3,6 +3,7 @@
 // the roof centre, at the height of the building's tallest part (the mapped height, or the highest part of a modelled
 // building). A landmark that is no building (a bridge, a square) keeps its estimate. Pure functions over the tile's
 // features, so they run in node tests.
+import {modelTop} from '../landmark-record.js';
 
 const area2 = ring => { let a = 0; for (let i = 0, n = ring.length - 1; i < n; i++) a += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]; return a; };
 
@@ -70,11 +71,7 @@ export function footprintsOf(features, project) {
 export function tallestPart(records, id) {
   let top = 0;
   for (const record of records ?? []) {
-    if (record.target !== id) continue;
-    for (const part of record.parts ?? []) {
-      const rise = part.height ?? part.size?.[1] ?? 0;
-      top = Math.max(top, (part.center?.[1] ?? 0) + rise / 2);
-    }
+    if (record.target === id) top = Math.max(top, modelTop(record));
   }
   return top;
 }

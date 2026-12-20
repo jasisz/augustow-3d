@@ -152,7 +152,7 @@ export function crownBounds(geometry) {
  * mid level is the branch scaffold with the wood material; `stump` has no mid level.
  * Replace with a direct export once vegetation.js exposes its recipes (see the integration notes).
  */
-export async function midCrownSources(names = ['lime', 'broadleaf', 'birch', 'columnar', 'conifer', 'dead']) {
+export async function midCrownSources(names = ['lime', 'broadleaf', 'birch', 'columnar', 'conifer', 'pine', 'dead']) {
   const {buildVegetation} = await import('./vegetation.js');
   const features = names.map((form, i) => ({
     id: 'impostor-' + form,

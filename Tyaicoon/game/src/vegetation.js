@@ -39,6 +39,8 @@ const forms = {
   birch: {bottom: 0.36, spread: 0.49, foliage: '#799164', bark: '#c5c6b7', lobes: 5},
   columnar: {bottom: 0.23, spread: 0.33, foliage: '#658353', bark: '#716d59', lobes: 7},
   conifer: {bottom: 0.19, spread: 0.48, foliage: '#46685b', bark: '#6f5344', lobes: 8},
+  // A pine of the woods: bare trunk to about two thirds of its height, a flat irregular crown on top, needles all year.
+  pine: {bottom: 0.66, spread: 0.3, foliage: '#4c6650', bark: '#71604f', lobes: 4, trunk: 0.016},
   dead: {bottom: 0.34, spread: 0.58, bark: '#7b7262', lobes: 5},
   stump: {bottom: 1, spread: 0.15, bark: '#685a49', lobes: 0},
 };
@@ -122,6 +124,7 @@ function silhouette(form, u, angle) {
   const irregular = 0.93 + 0.07 * Math.cos(lobes * angle + u * 4) + 0.04 * Math.sin(angle * 3 - u * 7);
   let profile;
   if (form === 'conifer') profile = (1 - u) ** 0.76 * (0.82 + 0.18 * Math.cos(u * TAU * 3));
+  else if (form === 'pine') profile = Math.sin(Math.PI * u ** 0.7) ** 0.45;
   else if (form === 'columnar') profile = Math.sin(Math.PI * u) ** 0.36;
   else if (form === 'lime') profile = Math.sin(Math.PI * u ** 0.83) ** 0.63;
   else profile = Math.sin(Math.PI * u) ** 0.53;
@@ -276,7 +279,7 @@ function sizeTree(feature, project, elevation, pavingAt) {
   const spec = forms[form];
   const height = p.height_m > 0 ? p.height_m : form === 'stump' ? 0.45 : 6 + seed() * 5;
   const width = p.crown_diameter_m > 0 ? p.crown_diameter_m : spec.spread * height;
-  const diameter = p.trunk_diameter_m > 0 ? p.trunk_diameter_m : Math.max(0.12, height * 0.028);
+  const diameter = p.trunk_diameter_m > 0 ? p.trunk_diameter_m : Math.max(0.12, height * (spec.trunk ?? 0.028));
   const [x, z] = project(feature.geometry.coordinates);
   const paving = pavingAt(x, z);
   const y = elevation(x, z) + (paving?.height ?? 0);
@@ -864,7 +867,7 @@ export function vegetationResources() {
   function recipe(form) {
     if (!recipes.has(form)) {
       const live = Boolean(forms[form].foliage);
-      const needles = form === 'conifer';
+      const needles = form === 'conifer' || form === 'pine';
       if (live && !maps.has(needles)) {
         const material = new THREE.MeshStandardMaterial({
           map: foliageTexture(needles),
@@ -1066,7 +1069,7 @@ function* vegetationSteps(cellList, resources, streamed) {
     for (const [form, trees] of byForm) {
       yield;
       const model = recipe(form);
-      if (stage.season !== 'summer' && form !== 'conifer') {
+      if (stage.season !== 'summer' && form !== 'conifer' && form !== 'pine') {
         const key = model.far ? 'leaf' : 'bark';
         const matrices = instanceArray(trees, 'matrix', 16);
         const source = instanceArray(trees, key, 3);

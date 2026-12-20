@@ -1,5 +1,6 @@
 // docs/MUNICIPAL.md: the compute part of one tile off the main thread. Receives {id, tile, info},
 // answers {id, result, timings} with every typed array transferred, or {id, error}.
+// A leaf sent as bytes also returns its picking record (the complete tile for Survey).
 // HLOD parents (3.1): {id, parent: {urls, buffers, level, column, row}, info} parses the leaves' render files
 // (`buffers`, prefetched and transferred by the main thread; fetched here where missing) and
 // runs hlod-bake.js parentOutput (merge, computeTile, light field); it answers with the result plus `slim`, the
@@ -12,6 +13,7 @@ import {geometryReady} from './geometry-optimize.js';
 import {parcelRaster, terrainParcels} from './land-cover.js';
 import {parentOutput, decodeBaked} from './hlod-bake.js';
 import {compactNormals, packTreeStubs, wrapV1} from './tile-build.js';
+import {leafRecord} from './landmark-record.js';
 
 const decoder = new TextDecoder();
 
@@ -101,12 +103,9 @@ self.onmessage = async ({data}) => {
       self.postMessage({id, result: output.result, slim: output.slim, timings}, [...transfers]);
       return;
     }
-    let tile = data.tile, fetchMs = 0, source = null;
+    let tile = data.tile, fetchMs = 0;
     if (data.bytes) {
-      // Return the original text for picking. Cloning the parsed graph would
-      // deserialize thousands of objects even when the camera has moved on.
-      source = decoder.decode(data.bytes);
-      tile = JSON.parse(source);
+      tile = JSON.parse(decoder.decode(data.bytes));
       fetchMs = performance.now() - t0;
     }
     if (data.url) {
@@ -126,7 +125,8 @@ self.onmessage = async ({data}) => {
     raster(result, result.landCover ? terrainParcels(tile) : null);
     if (info.lean && !tile.v1) compact(result);
     const t3 = performance.now();
-    self.postMessage({id, result, source, timings: {fetch: fetchMs, compute: t2 - t1, raster: t3 - t2}}, [...transferables(result)]);
+    const render = data.bytes ? (data.survey ? tile : leafRecord(tile)) : null;
+    self.postMessage({id, result, render, timings: {fetch: fetchMs, compute: t2 - t1, raster: t3 - t2}}, [...transferables(result)]);
   } catch (error) {
     self.postMessage({id, error: error?.stack ?? String(error)});
   }

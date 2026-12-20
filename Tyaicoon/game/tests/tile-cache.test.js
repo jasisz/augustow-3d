@@ -27,6 +27,36 @@ function fixture(options = {}) {
   return {manager, move, left: manager.records.get('0,0')};
 }
 
+test('a return after eviction transfers fresh copies of the same cached bytes', async t => {
+  const downloads = [], inputs = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    const body = new TextEncoder().encode(JSON.stringify({version: 3, url})).buffer;
+    downloads.push(body);
+    return {ok: true, arrayBuffer: async () => body};
+  });
+  const {manager, move, left} = fixture({
+    fetchJson: undefined, rawCacheBytes: 4096, keepRecentSelections: false,
+    builder: {
+      acceptsLeafBytes: true,
+      buildParent() { throw new Error('unexpected parent'); },
+      async build(render, {bytes}) {
+        assert.equal(render, null);
+        inputs.push(bytes);
+        const transferred = structuredClone(bytes, {transfer: [bytes]});
+        return {group: new THREE.Group(), render: JSON.parse(new TextDecoder().decode(transferred))};
+      },
+    },
+  });
+  t.after(() => manager.dispose());
+  for (const [i, x] of [250, 750, 250, 750, 250].entries()) await move(x, i * 5000);
+  assert.equal(manager.stats().rawHits, 3);
+  assert.equal(downloads.length, 2);
+  assert.ok(downloads.every(buffer => buffer.byteLength > 0));
+  assert.equal(new Set(inputs).size, 5);
+  assert.ok(inputs.every(buffer => !buffer.byteLength));
+  assert.match(left.render.url, /0\.json$/);
+});
+
 test('a short reversal reuses the prepared mesh without a second upload, then releases it on expiry', async () => {
   const {manager, move, left} = fixture();
   await move(425, 0);

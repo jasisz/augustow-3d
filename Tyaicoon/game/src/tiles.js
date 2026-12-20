@@ -302,6 +302,131 @@ function parentContentBox(leaves, frame) {
   return box.isEmpty() ? null : box;
 }
 
+// The stream and a preview of another scene start with identical, unbuilt bounds.
+function tileIndex(manifest, frame, {hlod = true, contentBounds = true, maxParentLevel = Infinity}) {
+  const records = new Map();
+  for (const entry of manifest.tiles ?? []) {
+    const [x0, z0, x1, z1] = tileSquare(frame, entry);
+    const box = new THREE.Box3(new THREE.Vector3(x0, UNBUILT_Y[0], z0), new THREE.Vector3(x1, UNBUILT_Y[1], z1));
+    const key = tileKey(entry.column ?? 0, entry.row ?? 0);
+    const reachBox = parentContentBox([{entry}], frame);
+    if (reachBox) {
+      reachBox.min.y = UNBUILT_Y[0];
+      reachBox.max.y = UNBUILT_Y[1];
+    }
+    records.set(key, {key, reachBox, entry, column: entry.column ?? 0, row: entry.row ?? 0, square: [x0, z0, x1, z1],
+      defaultBox: box, box, state: 'idle', wanted: false, lastWanted: -Infinity, lastWantedAt: -Infinity, controller: null, result: null,
+      bytes: 0, ids: null});
+  }
+  const single = records.size === 1;
+  // HLOD (docs/MUNICIPAL.md): parent nodes of the tile quadtree are records too, built by
+  // builder.buildParent from their leaves' files. `hlod: false` keeps the flat Phase 2 wanted set.
+  const tree = !single && hlod ? buildQuadtree(manifest.tiles ?? []) : null;
+  if (tree) {
+    for (const node of tree.values()) {
+      if (!node.level) {
+        records.get(node.key).node = node;
+        continue;
+      }
+      const leaves = node.leaves.map(entry => records.get(nodeKey(0, entry.column ?? 0, entry.row ?? 0)));
+      const box = new THREE.Box3();
+      for (const leaf of leaves) box.union(leaf.defaultBox);
+      const reachBox = new THREE.Box3();
+      for (const leaf of leaves) if (leaf.reachBox) reachBox.union(leaf.reachBox);
+      const square = [box.min.x, box.min.z, box.max.x, box.max.z];
+      records.set(node.key, {key: node.key, reachBox, node, entry: {parent: true, level: node.level, column: node.column, row: node.row, leaves: node.leaves},
+        contentBox: contentBounds && node.level <= maxParentLevel && !globalThis.__bisect?.has('noContentBounds')
+          ? parentContentBox(leaves, frame) : null,
+        column: node.column, row: node.row, level: node.level, square, defaultBox: box, box: box.clone(), state: 'idle', wanted: false,
+        lastWanted: -Infinity, lastWantedAt: -Infinity, controller: null, result: null, bytes: 0, ids: null});
+    }
+  }
+  return {records, tree, single};
+}
+
+const scratch = new THREE.PerspectiveCamera();
+const matrix = new THREE.Matrix4();
+function loadFrustum(camera, loadRadius, frustum) {
+  scratch.copy(camera, false);
+  scratch.near = 0.5;
+  scratch.far = Math.max(1, loadRadius);
+  scratch.updateProjectionMatrix();
+  matrix.multiplyMatrices(scratch.projectionMatrix, camera.matrixWorldInverse);
+  frustum.setFromProjectionMatrix(matrix);
+}
+
+// Quadtree selection: from the roots, a parent is taken where it may be shown (its drop size projects below
+// one pixel at its distance, from the live viewport height and field of view), otherwise its children.
+// Required leaves (presets on decks) split their ancestors down to themselves.
+function selectHlod({tree, records}, camera, loadRadius, frustum, maxParentLevel, required = [], inspectionLeaf = null) {
+  const height = camera.userData.viewportHeight ?? (globalThis.innerHeight ?? 1000) * (globalThis.devicePixelRatio ?? 1);
+  const scale = pixelScale(height, camera.fov);
+  const inView = box => box.distanceToPoint(camera.position) <= loadRadius && frustum.intersectsBox(box);
+  const reaches = record => record.reachBox && record.reachBox.distanceToPoint(camera.position) <= Math.min(REACH_M, loadRadius)
+    && frustum.intersectsBox(record.reachBox);
+  // Skipping the merge leaves a parent with only its grid box. A measured child (for example
+  // a river path) can reach into a close-up even when that entire grid box is offscreen.
+  function visible(node) {
+    const record = records.get(node.key);
+    if (inView(record.box)) return true;
+    if (reaches(record) && (!node.children.length || node.children.some(key => visible(tree.get(key))))) return true;
+    return record.contentBox && !record.builtBefore && node.children.some(key => visible(tree.get(key)));
+  }
+  let nodes = selectNodes(tree, {
+    visible,
+    distance: node => {
+      const record = records.get(node.key);
+      const distance = record.box.distanceToPoint(camera.position);
+      // A parent above the drawable level only leads to its children: near content must open it.
+      if (node.level > maxParentLevel && reaches(record)) return Math.min(distance, record.reachBox.distanceToPoint(camera.position));
+      return record.contentBox && !record.builtBefore
+        ? Math.min(distance, record.contentBox.distanceToPoint(camera.position)) : distance;
+    },
+    scale,
+    maxLevel: maxParentLevel,
+  }).map(node => node.key);
+  const inspectionBox = records.get(inspectionLeaf)?.box;
+  const keepInspection = inspectionBox && inspectionBox.distanceToPoint(camera.position) <= loadRadius && frustum.intersectsBox(inspectionBox);
+  for (const key of keepInspection ? [...required,inspectionLeaf] : required) {
+    if (!tree.has(key)) continue;
+    const chain = [];
+    for (let node = tree.get(key); node; node = node.parent && tree.get(node.parent)) chain.push(node.key);
+    const hit = chain.find(k => nodes.includes(k));
+    if (hit === key) continue;
+    nodes = nodes.filter(k => k !== hit);
+    // Replace the selected ancestor (if any) by its children along the chain, down to the leaf.
+    for (let i = hit ? chain.indexOf(hit) : 1; i > 0; i--) {
+      for (const child of tree.get(chain[i]).children) if (child !== chain[i - 1]) nodes.push(child);
+    }
+    nodes.push(key);
+  }
+  // Nearest first.
+  return nodes.sort((a, b) => records.get(a).box.distanceToPoint(camera.position) - records.get(b).box.distanceToPoint(camera.position));
+}
+
+// Preview the detailed download queue without starting a stream. Translate the
+// live camera relative to the orbit target (or the tripod itself), preserving
+// aspect, lens, roll and drawing-buffer height. Ground in the new scene is
+// unknown until its tiles arrive, just as for the provisional opening camera.
+export function visibleLeaves(manifest, camera, target, {camera: pose, photo}, loadRadius, maxParentLevel = Infinity) {
+  if (!manifest.tiles?.length || !manifest.bbox) return [];
+  const frame = sceneFrame(manifest);
+  const place = photo ?? pose;
+  const [x, z] = frame.project([place.lon, place.lat]);
+  const view = camera.clone(false);
+  view.position.sub(photo ? camera.position : target).add(new THREE.Vector3(x, photo?.height ?? pose.above ?? 0, z));
+  view.updateMatrixWorld();
+  const frustum = new THREE.Frustum();
+  loadFrustum(view, loadRadius, frustum);
+  const index = tileIndex(manifest, frame, {maxParentLevel});
+  if (index.single) {
+    const [leaf] = index.records.values();
+    return leaf.box.distanceToPoint(view.position) <= loadRadius && frustum.intersectsBox(leaf.box) ? [leaf.entry] : [];
+  }
+  return selectHlod(index, view, loadRadius, frustum, maxParentLevel)
+    .map(key => index.records.get(key).entry).filter(entry => !entry.parent && entry.file);
+}
+
 // Two consistent updates distinguish translation from a tap, rotation or teleport.
 // A speculative leaf may use spare capacity but never enters the visibility or ready sets.
 export function flightLead(previous, target, time, frame) {
@@ -445,44 +570,11 @@ export function createTileManager(options) {
   const idleUnloadMs = options.idleUnloadMs ?? Infinity;
   let nextReleaseAt = Infinity;
   const resolve = file => new URL(file, new URL(options.baseUrl ?? '.', globalThis.location?.href ?? 'http://localhost/')).href;
-  const records = new Map();
-  for (const entry of manifest.tiles ?? []) {
-    const [x0, z0, x1, z1] = tileSquare(frame, entry);
-    const box = new THREE.Box3(new THREE.Vector3(x0, UNBUILT_Y[0], z0), new THREE.Vector3(x1, UNBUILT_Y[1], z1));
-    const key = tileKey(entry.column ?? 0, entry.row ?? 0);
-    const reachBox = parentContentBox([{entry}], frame);
-    if (reachBox) {
-      reachBox.min.y = UNBUILT_Y[0];
-      reachBox.max.y = UNBUILT_Y[1];
-    }
-    records.set(key, {key, reachBox, entry, column: entry.column ?? 0, row: entry.row ?? 0, square: [x0, z0, x1, z1],
-      defaultBox: box, box, state: 'idle', wanted: false, lastWanted: -Infinity, lastWantedAt: -Infinity, controller: null, result: null,
-      bytes: 0, ids: null});
-  }
-  const single = records.size === 1;
-  // HLOD (docs/MUNICIPAL.md): parent nodes of the tile quadtree are records too, built by
-  // builder.buildParent from their leaves' files. `hlod: false` keeps the flat Phase 2 wanted set.
-  const tree = !single && options.hlod !== false && builder.buildParent ? buildQuadtree(manifest.tiles ?? []) : null;
+  const index = tileIndex(manifest, frame, {
+    hlod: options.hlod !== false && Boolean(builder.buildParent), contentBounds: ceilingBytes < Infinity, maxParentLevel,
+  });
+  const {records, tree, single} = index;
   const cacheTurns = Boolean(tree && keepRecentSelections && ceilingBytes === Infinity && !options.ordered);
-  if (tree) {
-    for (const node of tree.values()) {
-      if (!node.level) {
-        records.get(node.key).node = node;
-        continue;
-      }
-      const leaves = node.leaves.map(entry => records.get(nodeKey(0, entry.column ?? 0, entry.row ?? 0)));
-      const box = new THREE.Box3();
-      for (const leaf of leaves) box.union(leaf.defaultBox);
-      const reachBox = new THREE.Box3();
-      for (const leaf of leaves) if (leaf.reachBox) reachBox.union(leaf.reachBox);
-      const square = [box.min.x, box.min.z, box.max.x, box.max.z];
-      records.set(node.key, {key: node.key, reachBox, node, entry: {parent: true, level: node.level, column: node.column, row: node.row, leaves: node.leaves},
-        contentBox: ceilingBytes < Infinity && node.level <= maxParentLevel && !globalThis.__bisect?.has('noContentBounds')
-          ? parentContentBox(leaves, frame) : null,
-        column: node.column, row: node.row, level: node.level, square, defaultBox: box, box: box.clone(), state: 'idle', wanted: false,
-        lastWanted: -Infinity, lastWantedAt: -Infinity, controller: null, result: null, bytes: 0, ids: null});
-    }
-  }
   const ids = new Map();              // feature id / architecture target -> record (built tiles only)
   const featureOwners = new WeakMap();
   let detailsBytes = 0;
@@ -506,9 +598,7 @@ export function createTileManager(options) {
   let lastEye = new THREE.Vector3();
   const stats = {fetched: 0, built: 0, rebuilt: 0, rebuiltBytes: 0, preparedReturns: 0, rawHits: 0, rawEvicted: 0, cancelled: 0, evicted: 0, failed: 0, retried: 0, peakBytes: 0,
     limited: 0, limitedLeaf: false};
-  const scratch = new THREE.PerspectiveCamera();
   const frustum = new THREE.Frustum();
-  const matrix = new THREE.Matrix4();
 
   function tileUsage() {
     // The desktop budget applies to each pool. Adding per-tile maxima
@@ -717,7 +807,7 @@ export function createTileManager(options) {
   let rawCacheUsed = 0;
   const rawCacheBytes = options.rawCacheBytes ?? 0;
   function keepRaw(url, buffer) {
-    if (!rawCacheBytes || !buffer || buffer.byteLength > rawCacheBytes / 4) return;
+    if (!rawCacheBytes || !buffer || buffer.byteLength > rawCacheBytes / 4) return false;
     if (rawCache.has(url)) { rawCacheUsed -= rawCache.get(url).byteLength; rawCache.delete(url); }
     rawCache.set(url, buffer);
     rawCacheUsed += buffer.byteLength;
@@ -727,30 +817,33 @@ export function createTileManager(options) {
       rawCacheUsed -= old.byteLength;
       stats.rawEvicted++;
     }
+    return true;
+  }
+  // A transfer detaches the buffer. Only copy files the cache will reuse.
+  function leafInput(buffer, retained) {
+    if (builder.acceptsLeafBytes) return {render: null, bytes: retained ? buffer.slice(0) : buffer};
+    return {render: JSON.parse(textDecoder.decode(buffer))};
   }
   async function fetchLeaf(url, signal) {
-    // A turn cancels many queued leaves. Keep their bytes opaque until the
-    // worker has finished and the viewer still needs records for picking.
-    const transferable = builder.acceptsLeafBytes && !rawCacheBytes && !options.fetchJson;
+    if (signal.aborted) throw abortError();
     const cached = rawCache.get(url);
     if (cached) {
       rawCache.delete(url);
       rawCache.set(url, cached);  // most recently used
       stats.rawHits++;
-      return {render: JSON.parse(textDecoder.decode(cached))};
+      return leafInput(cached, true);
     }
     const adopted = builder.adoptPrefetched?.(url);
     let buffer = adopted ? await adopted.catch(() => null) : null;
     if (!buffer) {
       if (signal.aborted) throw abortError();
-      if (!transferable && (!rawCacheBytes || options.fetchJson)) return {render: await fetchJson(url, signal)};
+      if (options.fetchJson || (!builder.acceptsLeafBytes && !rawCacheBytes)) return {render: await fetchJson(url, signal)};
       const response = await fetch(url, {signal});
       if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
       buffer = await response.arrayBuffer();
     }
     if (signal.aborted) throw abortError();
-    keepRaw(url, buffer);
-    return transferable ? {render: null, bytes: buffer} : {render: JSON.parse(textDecoder.decode(buffer)), bytes: null};
+    return leafInput(buffer, keepRaw(url, buffer));
   }
 
   // Only rank leaves already in the opening view. Do not expand its memory budget.
@@ -1096,15 +1189,10 @@ export function createTileManager(options) {
   // The keys wanted for a camera, nearest first (no side effects).
   function select(camera, target, loadRadius) {
     if (single) return [...records.keys()];
-    scratch.copy(camera, false);
-    scratch.near = 0.5;
-    scratch.far = Math.max(1, loadRadius);
-    scratch.updateProjectionMatrix();
-    matrix.multiplyMatrices(scratch.projectionMatrix, camera.matrixWorldInverse);
-    frustum.setFromProjectionMatrix(matrix);
+    loadFrustum(camera, loadRadius, frustum);
     const size = frame.tileSize;
     const targetCell = size ? [Math.floor((target.x + frame.center[0]) / size), Math.floor((target.z + frame.center[1]) / size)] : null;
-    const keys = tree ? selectHlod(camera, loadRadius)
+    const keys = tree ? selectHlod(index, camera, loadRadius, frustum, maxParentLevel, required, inspectionLeaf)
       : selectWanted({tiles: [...records.values()], frustum, eye: camera.position, target, loadRadius, targetCell, required});
     if (!openingKeys.length) return keys;
     return [...openingKeys.filter(k => keys.includes(k)), ...keys.filter(k => !openingKeys.includes(k))];
@@ -1210,55 +1298,6 @@ export function createTileManager(options) {
     builder.prefetch(wantedRecords.filter(record => record.entry.parent && prefetchable(record)).map(parentInputs),
       {lead: (focus.length ? focus : leaves).map(record => resolve(record.entry.file))});
     return keys;
-  }
-
-  // Quadtree selection: from the roots, a parent is taken where it may be shown (its drop size projects below
-  // one pixel at its distance, from the live viewport height and field of view), otherwise its children.
-  // Required leaves (presets on decks) split their ancestors down to themselves.
-  function selectHlod(camera, loadRadius) {
-    const height = camera.userData.viewportHeight ?? (globalThis.innerHeight ?? 1000) * (globalThis.devicePixelRatio ?? 1);
-    const scale = pixelScale(height, camera.fov);
-    const inView = box => box.distanceToPoint(camera.position) <= loadRadius && frustum.intersectsBox(box);
-    const reaches = record => record.reachBox && record.reachBox.distanceToPoint(camera.position) <= Math.min(REACH_M, loadRadius)
-      && frustum.intersectsBox(record.reachBox);
-    // Skipping the merge leaves a parent with only its grid box. A measured child (for example
-    // a river path) can reach into a close-up even when that entire grid box is offscreen.
-    function visible(node) {
-      const record = records.get(node.key);
-      if (inView(record.box)) return true;
-      if (reaches(record) && (!node.children.length || node.children.some(key => visible(tree.get(key))))) return true;
-      return record.contentBox && !record.builtBefore && node.children.some(key => visible(tree.get(key)));
-    }
-    let nodes = selectNodes(tree, {
-      visible,
-      distance: node => {
-        const record = records.get(node.key);
-        const distance = record.box.distanceToPoint(camera.position);
-        // A parent above the drawable level only leads to its children: near content must open it.
-        if (node.level > maxParentLevel && reaches(record)) return Math.min(distance, record.reachBox.distanceToPoint(camera.position));
-        return record.contentBox && !record.builtBefore
-          ? Math.min(distance, record.contentBox.distanceToPoint(camera.position)) : distance;
-      },
-      scale,
-      maxLevel: maxParentLevel,
-    }).map(node => node.key);
-    const inspectionBox = records.get(inspectionLeaf)?.box;
-    const keepInspection = inspectionBox && inspectionBox.distanceToPoint(camera.position) <= loadRadius && frustum.intersectsBox(inspectionBox);
-    for (const key of keepInspection ? [...required,inspectionLeaf] : required) {
-      if (!tree.has(key)) continue;
-      const chain = [];
-      for (let node = tree.get(key); node; node = node.parent && tree.get(node.parent)) chain.push(node.key);
-      const hit = chain.find(k => nodes.includes(k));
-      if (hit === key) continue;
-      nodes = nodes.filter(k => k !== hit);
-      // Replace the selected ancestor (if any) by its children along the chain, down to the leaf.
-      for (let i = hit ? chain.indexOf(hit) : 1; i > 0; i--) {
-        for (const child of tree.get(chain[i]).children) if (child !== chain[i - 1]) nodes.push(child);
-      }
-      nodes.push(key);
-    }
-    // Nearest first.
-    return nodes.sort((a, b) => records.get(a).box.distanceToPoint(camera.position) - records.get(b).box.distanceToPoint(camera.position));
   }
 
   // What is drawn: each wanted node when built; otherwise its nearest built ancestor, or else its built
@@ -1806,7 +1845,7 @@ class TileRoot extends THREE.Group {
 }
 
 // onLimited (createTileManager), workers (pool size; 0 builds inline).
-export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingBytes, idleUnloadMs, graceMs, unloadFactor, maxParentLevel, maxParentBuilds, maxHeavyBuilds, heavyBuildBytes, startAllowanceBytes, ceilingMode, minShowMs, releaseStandIns, countFirstWave, ownCostParents, parentCost, prefetchHeldParents, keepPostedMerges, keepRecentSelections, panRelease, rawCacheBytes, recycleParentWorkers = false, recycleEvery = 0, onLimited, onEvent, workers, ordered = false}) {
+export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingBytes, idleUnloadMs, graceMs, unloadFactor, maxParentLevel, maxParentBuilds, maxHeavyBuilds, heavyBuildBytes, startAllowanceBytes, ceilingMode, minShowMs, releaseStandIns, countFirstWave, ownCostParents, parentCost, prefetchHeldParents, keepPostedMerges, keepRecentSelections, panRelease, rawCacheBytes, recycleParentWorkers = false, recycleEvery = 0, onLimited, onEvent, workers, ordered = false, survey = false}) {
   const frame = sceneFrame(manifest);
   const root = new TileRoot();
   root.name = 'Tiles';
@@ -1815,7 +1854,7 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
   const listeners = [];
   let model = null;
   const shared = createSharedResources(manifest);
-  const builder = createTileBuilder({manifest, shared, recycleParentWorkers, recycleEvery, ...(workers == null ? {} : {workers})});
+  const builder = createTileBuilder({manifest, shared, survey, recycleParentWorkers, recycleEvery, ...(workers == null ? {} : {workers})});
   let render = () => {};
   const advertising = createOutdoorAdvertising({project: frame.project, render: () => render()});
   const signs = createBusinessSigns({project: frame.project, mode: signsMode(globalThis.location?.search, globalThis.__deviceProfile)});

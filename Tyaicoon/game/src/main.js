@@ -56,7 +56,7 @@ import { createFacts, fetchJson as fetchFactsJson } from './hud/facts.js';
 import { SURFACE_WORDS, streetFactsFor } from './hud/details-kinds.js';
 import { flags as perfFlags, measureStream, createPerf, runBench, readScene, sceneReady, sceneFailed, exposeViewer, random as perfRandom, firstFrame, playable } from './perf.js';
 import {ROAD_TICK_MS} from './traffic-motion.js';
-import { createStreaming, openingTiles, warmTileDownloads, wrapScene } from './tiles.js';
+import { createStreaming, openingTiles, visibleLeaves, warmTileDownloads, wrapScene } from './tiles.js';
 import { BEAT_COLUMNS, FLIGHT_KEY, createFlightRecorder, describeBeat, describeFlight, flightReport } from './flight-recorder.js';
 import { startWalk } from './walk-autopilot.js';
 import { installWarmup, registerWarmup, warmObjects } from './warmup.js';
@@ -1605,6 +1605,11 @@ async function loadViewer(data, baseUrl) {
     hud = createHud({data, params, element, controls, camera, canvas: renderer.domElement, model, streaming, clock, graphics, motion,
       goTo: goToPlace, sceneUrl, profileName: profile.name,
       view: perfFlags.shots || perfFlags.bench ? null : {bbox: data.bbox, sleep: on => { asleep = on; render(); }, settled: () => window.__viewer.camera.settle(),
+        onMove: listener => controls.addEventListener('change', listener),
+        leaves(manifest, state) {
+          const distance = camera.position.distanceTo(controls.target);
+          return visibleLeaves(manifest, camera, controls.target, state, viewRadius(distance), parentLevelFor(profile, distance));
+        },
         stand: photo => window.__viewer.camera.stand(photo)}, frame: () => { drawGame(); return renderer.domElement; }, requestRender: () => render(), reducedMotion: reducedMotion || perfFlags.shots || perfFlags.bench});
   }
   if (hud && streaming.sceneFrame?.tileSize && citySettings.visitEffect) {
@@ -2911,7 +2916,7 @@ async function openTiles(data, baseUrl, scene, primeView = () => null, onStreami
   const poolCap = profile.tileWorkersMax < workerCount() ? profile.tileWorkersMax : undefined;
   const workers = params.has('workers') ? Number(params.get('workers')) : poolCap;
   const budgetMb = Number(params.get('tileBudgetMb')) > 0 ? Number(params.get('tileBudgetMb')) : profile.tileBudgetMb;
-  const streaming = createStreaming({manifest: data, baseUrl, scene, workers, ordered: perfFlags.shots,
+  const streaming = createStreaming({manifest: data, baseUrl, scene, workers, ordered: perfFlags.shots, survey: surveyMode,
     budgetBytes: budgetMb * 1048576, ceilingBytes: (Number(params.get('tileCeilingMb')) > 0 ? Number(params.get('tileCeilingMb')) : profile.tileCeilingMb) * 1048576,
     idleUnloadMs: profile.idleUnloadSeconds * 1000, graceMs: profile.tileGraceSeconds * 1000,
     unloadFactor: profile.unloadRadiusFactor, maxParentLevel: profile.maxParentLevel, maxParentBuilds: profile.maxParentBuilds,

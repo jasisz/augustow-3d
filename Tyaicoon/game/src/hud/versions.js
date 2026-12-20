@@ -107,8 +107,9 @@ export function installVersions(hud, {views, seasons, clock, sceneUrl, defaultSc
   // Two versions: the other one is kept open, or its files near by (twin.js).
   const far = views.length === 2 ? views.find(view => folderOf(sceneUrl) !== view.scene) : null;
   const away = view => versionUrl(String(currentUrl()), sceneUrl, defaultScene, view, currentCamera());
+  const manifestUrl = view => versionUrl(location.href, sceneUrl, defaultScene, view).searchParams.get('scene') ?? defaultScene;
   const switchOver = far && twinView && (isTwin() || window.parent === window) ? installTwin({view: twinView, profile, address: () => away(far),
-    sceneAddress: sceneUrl.replace(/[^/]+(?=\/scene\.json)/, far.scene)}) : () => false;
+    sceneAddress: manifestUrl(far), bbox: far.bbox}) : () => false;
   for (const view of views) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -116,8 +117,14 @@ export function installVersions(hud, {views, seasons, clock, sceneUrl, defaultSc
     const here = folderOf(sceneUrl) === view.scene;
     button.setAttribute('aria-pressed', String(here));
     if (!here) {
-      const address = versionUrl(location.href, sceneUrl, defaultScene, view).searchParams.get('scene') ?? defaultScene;
-      button.addEventListener('pointerenter', () => { fetch(address).catch(() => {}); }, {once: true});
+      let requested = false;
+      const intent = () => {
+        if (navigator.connection?.saveData || switchOver.intent?.() || requested) return;
+        requested = true;
+        fetch(manifestUrl(view)).catch(() => {});
+      };
+      button.addEventListener('pointerenter', intent);
+      button.addEventListener('touchstart', intent, {passive: true});
       button.addEventListener('click', () => {
         const open = () => {
           const url = away(view);
