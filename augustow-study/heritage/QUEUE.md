@@ -344,7 +344,7 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [x] architecture.json holds one building a line: 46 MB instead of 80.
 - [x] Borki 3–29 (tools/borki.py, 16 houses). In the old view too: the log cottage by Borki 24 (way 440237082, no address on the map), Wioslarska 2, and Borki 5 in boards; ages estimated, outside the photographs of 1944.
 - [ ] Borki 1, 1a, 2, 3a, 14, 15, 17, 20, 20a, 22 and the house numbered 24 not seen; 11 and 13 are blurred.
-- [ ] Next for today: the estate on Obroncow Westerplatte (1, 1a, 3, 5, 7, 9, 11, 13, 15) and Sucharskiego (2-15), recipe estate_block as in Norwida 1-2 of tools/today.py. Seen: no. 1 has a beige end wall with a sage field and six floors of loggias at its side; no. 5 is white-grey with brown stair strips, a blue-grey field and a porch with a ramp; no. 7 beige with blue and grey squares; no. 11 and 13 white and yellow with stepped loggias and red roofs full of roof windows; Sucharskiego 8 a blue-grey corner house with an upper floor in sheet, beside it a house of bare pale block never finished; no. 9 under a hipped roof with solar panels behind thujas.
+- [x] The estate on Obroncow Westerplatte (1, 1a, 3, 5, 7, 9, 11, 13, 15) and Sucharskiego (2-15), recipe estate_block as in Norwida 1-2 of tools/today.py. Seen: no. 1 has a beige end wall with a sage field and six floors of loggias at its side; no. 5 is white-grey with brown stair strips, a blue-grey field and a porch with a ramp; no. 7 beige with blue and grey squares; no. 11 and 13 white and yellow with stepped loggias and red roofs full of roof windows; Sucharskiego 8 a blue-grey corner house with an upper floor in sheet, beside it a house of bare pale block never finished; no. 9 under a hipped roof with solar panels behind thujas.
 - [ ] Parts of a house that lie wholly over the roadway are dropped by the builder: a porch standing 1.6 m out lost its doors at Wioslarska 12.
 
 ## Wypusty (Street View, August 2024): the trial of guessed fronts compared with the street
@@ -367,20 +367,9 @@ Guessing failed: the ten houses 58-40 were drawn as steep gables to the street; 
 - [x] Osada tartaczna z lat 20. (tools/robotnicza.py): Robotnicza 1, 2, 3, 5 z drugimi połowami; Leśna 4, 6, 8, 10, 12; Turystyczna 39; bloki Robotnicza 4, 6, 8; przy okazji Jeziorna 12 i 29, Turystyczna 79, Kolejowa 11, Wyszyńskiego 2 (hostel, błędnie przypisany wpis cerkwi) i 4 (żółta cegła). Leśna 4 zasłonięta drzewami, wzięta z bliźniaczej 6; tyły domów nieoglądane.
 - [ ] Dalej z ewidencji: Tartaczna 19 (440039855, czy nie pomylona z 440039663); bez adresu 440039651 (białe ściany, ciemny szczyt, brązowa dachówka), 440039735; Wojska Polskiego 18
 
-### Osiedle Westerplatte i Sucharskiego (w toku, obejrzane 2026-12-20)
+### Osiedle Westerplatte i Sucharskiego (zrobione 2026-12-20, tools/westerplatte.py)
 
-- Sucharskiego 15: basen. Białe ściany, niebieska blacha z załamaniem nad środkiem, zaokrąglony przeszklony wykusz z łososiowym pasem, niebieska zjeżdżalnia z lewej, donice z kwiatami.
-- Sucharskiego 4: pięć pięter, kremowy z pomarańczowym pasem klatki, na szczycie wielki mural (niebieski, biały, czerwony dół).
-- Sucharskiego 5: cztery piętra nad garażami, miętowy z błękitnymi polami, balkony na rogu, tuje przy wejściu. 11: kremowy, napis na szczycie. 13: cztery piętra nad garażami, beż z zieloną górą, schody i pochylnie z zieloną balustradą.
-- Sucharskiego 9: dwukondygnacyjny, miętowy i żółty, ciemny dach z panelami, tuje, huśtawka. 8C/6: apteka błękitna z łukowymi oknami, obok niedokończony dom z pustaków. 2: sklep, szare panele.
-- Westerplatte 3: szary szczyt z łososiowymi prostokątami i napisem. 5: kremowy z brązowymi klatkami i szarymi pasami. 11, 13: białe z czerwonym dachem i balkonami w drewnianych ramach.
-
-## Poprawki z 20 grudnia 2026 (od mieszkańca)
-- [x] Hospicjum zamiast szkoły w koszarach, łącznik współczesny, więc w „Dawniej" dwa osobne budynki (`tools/hospicjum.py`)
-- [x] Yacht Club w obu widokach, dziś prawie biały; kładka przez Nettę usunięta z „Dawniej"; kościół i plebania św. Jana na Borkach (1993–2000) tylko w „Dziś"
-- [x] Kasztanowa 12: biały dom z mansardą z czerwonej blachy
-- [x] W „Dawniej": młyn wodny, zielony dom i szopa przy 29 Listopada, organistówka przy Skorupki, drewniany dom na rogu Mostowej i Nadrzecznej (`tools/mlyn.py`)
-- [x] Wiszące okna nad niższymi częściami domów (`tools/wiszace.py`)
-- [ ] Wiszące okna jeszcze do obejrzenia: 247400029, 1414649447, 245865352, 250081596, 245272621, 247158805, 440042802, 440042791, 439609624, 439610539, 439610478
-- [ ] Drugi młyn (Kopernika/Szkolna); Mostowa na zdjęciu z 1957 r.; karty Gminnej Ewidencji Zabytków w BIP
-- [x] Okolica Przemysłowej, Armii Krajowej i 29 Listopada: 99 budynków (tools/przemyslowa.py, piwna.py, port.py), szkielet przy 29 Listopada ze schodami, kładka nad ulicą od nowa (tools/kladka.py). Zostały garaże i szopy z ogólnej recepty oraz większe: 439600695, 439594696, 466570855, Przemysłowa 7A i 17A, Kasztanowa 27–35A, Portowa 8 i 16A.
+Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharskiego 3, 4, 5, 7, 9, 11, 12, 13, 14, 15 (plywalnia).
+- Nie widziane: podworko Sucharskiego 7, tyl plywalni, boki Sucharskiego 9 od sasiadow. Westerplatte 7 we wrzesniu 2024 bylo w rusztowaniach: kolory do sprawdzenia.
+- Zostaly: Sucharskiego 2 (sklep, szare panele), 6 i 8 (szaroniebieski narozny, pietro w blasze), 8C (apteka blekitna z lukowymi oknami), obok niedokonczony dom z pustakow.
+- Pozniej, jezeli bedzie zrodlo: prawdziwa pogoda zamiast samej pory roku (setWeather w game/src/weather.js).
