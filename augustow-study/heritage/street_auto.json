@@ -130145,5 +130145,1945 @@
     "status": "Observed"
    }
   ]
+ },
+ {
+  "target": "building-osm-way-440237082",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9701286,
+    53.853254
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.39,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.37,
+      6.84
+     ]
+    },
+    {
+     "sill_m": 3.77,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.37,
+     4.1,
+     6.84
+    ],
+    "doors": [
+     {
+      "t_m": 4.1,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 6.19,
+      "rect_m": [
+       3.07,
+       8.21,
+       0.0,
+       7.12
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       0.0,
+       3.07,
+       4.17,
+       7.12
+      ],
+      "ridge_m": 5.99
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.87,
+     "d_m": 3.56,
+     "top_m": 7.09,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.2 m to Borki, depth 7.1 m, eave about 5.4 m, top 6.2 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440237082",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247018812",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9699954,
+    53.8507993
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.39,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.46,
+      4.38,
+      10.22
+     ]
+    },
+    {
+     "sill_m": 3.77,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.46,
+     4.38,
+     7.3,
+     10.22
+    ],
+    "doors": [
+     {
+      "t_m": 7.3,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 6.19,
+      "rect_m": [
+       2.13,
+       9.23,
+       0.0,
+       11.15
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       9.23,
+       11.68,
+       0.0,
+       4.04
+      ],
+      "ridge_m": 5.99
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       9.23,
+       11.68,
+       7.55,
+       11.15
+      ],
+      "ridge_m": 5.99
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       0.0,
+       2.13,
+       4.93,
+       8.68
+      ],
+      "ridge_m": 5.99
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.09,
+     "d_m": 6.3,
+     "top_m": 7.09,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.7 m to Borki, depth 12.6 m, eave about 5.4 m, top 6.2 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247018812",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247018813",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9701523,
+    53.850945
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.46,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.54,
+      7.7
+     ]
+    },
+    {
+     "sill_m": 3.81,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.54,
+     4.62,
+     7.7
+    ],
+    "doors": [
+     {
+      "t_m": 4.62,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 6.26,
+      "rect_m": [
+       0.0,
+       6.25,
+       0.0,
+       15.19
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       6.25,
+       9.24,
+       0.0,
+       9.98
+      ],
+      "ridge_m": 6.06
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.23,
+     "d_m": 7.59,
+     "top_m": 7.16,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.2 m to Borki, depth 15.2 m, eave about 5.5 m, top 6.3 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247018813",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247018648",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9699537,
+    53.8507616
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.5,
+      7.49
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.5,
+     4.5,
+     7.49
+    ],
+    "doors": [
+     {
+      "t_m": 4.5,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.02
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.15,
+     "d_m": 3.84,
+     "top_m": 9.92,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.0 m to Borki, depth 7.7 m, eave about 5.6 m, top 9.0 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247018648",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162226",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9703092,
+    53.8514631
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.74,
+      8.71
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.74,
+     5.23,
+     8.71
+    ],
+    "doors": [
+     {
+      "t_m": 5.23,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 8.69,
+      "rect_m": [
+       0.0,
+       10.46,
+       2.3,
+       11.51
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       2.35,
+       7.15,
+       0.0,
+       2.3
+      ],
+      "ridge_m": 6.37
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.66,
+     "d_m": 5.75,
+     "top_m": 9.59,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.5 m to Borki, depth 11.5 m, eave about 5.6 m, top 8.7 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162226",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162209",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9702,
+    53.852375
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.47,
+      4.4,
+      10.27
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.47,
+     4.4,
+     7.33,
+     10.27
+    ],
+    "doors": [
+     {
+      "t_m": 7.33,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 8.65
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.11,
+     "d_m": 6.15,
+     "top_m": 9.55,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.7 m to Borki, depth 12.3 m, eave about 5.6 m, top 8.7 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162209",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162198",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9701775,
+    53.852568
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.53,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.54,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.49,
+      7.43
+     ]
+    },
+    {
+     "sill_m": 4.34,
+     "height_m": 1.54,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.49,
+     4.46,
+     7.43
+    ],
+    "doors": [
+     {
+      "t_m": 4.46,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.28
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.12,
+     "d_m": 4.27,
+     "top_m": 10.18,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.9 m to Borki, depth 8.5 m, eave about 6.5 m, top 9.3 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162198",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162233",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9701487,
+    53.852902
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.39,
+      4.17,
+      9.74
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.39,
+     4.17,
+     6.96,
+     9.74
+    ],
+    "doors": [
+     {
+      "t_m": 6.96,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.32,
+      "rect_m": [
+       0.0,
+       11.13,
+       2.18,
+       11.25
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       8.18,
+       11.13,
+       11.25,
+       14.43
+      ],
+      "ridge_m": 6.2
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       3.72,
+       7.14,
+       0.0,
+       2.18
+      ],
+      "ridge_m": 6.2
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.89,
+     "d_m": 7.21,
+     "top_m": 8.22,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.1 m to Borki, depth 14.4 m, eave about 5.6 m, top 7.3 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162233",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162217",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9701322,
+    53.8531556
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.69
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.69,
+     5.08
+    ],
+    "doors": [
+     {
+      "t_m": 5.08,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 6.98
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.37,
+     "d_m": 5.56,
+     "top_m": 7.88,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 6.8 m to Borki, depth 11.1 m, eave about 5.6 m, top 7.0 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162217",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162230",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9701266,
+    53.8533248
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.31,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.27,
+      6.35
+     ]
+    },
+    {
+     "sill_m": 3.23,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.27,
+     3.81,
+     6.35
+    ],
+    "doors": [
+     {
+      "t_m": 3.81,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 5.11,
+      "rect_m": [
+       0.0,
+       4.96,
+       0.0,
+       6.76
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       4.96,
+       7.62,
+       2.5,
+       6.76
+      ],
+      "ridge_m": 4.91
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.67,
+     "d_m": 3.38,
+     "top_m": 6.01,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 7.6 m to Borki, depth 6.8 m, eave about 4.3 m, top 5.1 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162230",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162228",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9701389,
+    53.8535092
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.77,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.38,
+      4.15,
+      9.68
+     ]
+    },
+    {
+     "sill_m": 4.96,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.38,
+     4.15,
+     6.91,
+     9.68
+    ],
+    "doors": [
+     {
+      "t_m": 6.91,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.24
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.87,
+     "d_m": 4.79,
+     "top_m": 11.14,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.1 m to Borki, depth 9.6 m, eave about 7.8 m, top 10.2 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162228",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247159123",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9703138,
+    53.8514094
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.95,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.54,
+      7.72
+     ]
+    },
+    {
+     "sill_m": 4.55,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.54,
+     4.63,
+     7.72
+    ],
+    "doors": [
+     {
+      "t_m": 4.63,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.14
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.24,
+     "d_m": 6.63,
+     "top_m": 11.04,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.3 m to Borki, depth 13.3 m, eave about 6.9 m, top 10.1 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247159123",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162218",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9702296,
+    53.8521222
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.57,
+      4.72,
+      11.01,
+      14.16
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.57,
+     4.72,
+     7.86,
+     11.01,
+     14.16
+    ],
+    "doors": [
+     {
+      "t_m": 7.86,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.17
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 5.51,
+     "d_m": 4.84,
+     "top_m": 8.07,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 15.7 m to Borki, depth 9.7 m, eave about 5.6 m, top 7.2 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162218",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162229",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9702015,
+    53.8523628
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.73,
+      8.63
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.73,
+     5.18,
+     8.63
+    ],
+    "doors": [
+     {
+      "t_m": 5.18,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 8.15
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.63,
+     "d_m": 4.55,
+     "top_m": 9.05,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.4 m to Borki, depth 9.1 m, eave about 5.6 m, top 8.2 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162229",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162237",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.9701516,
+    53.852859
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.69,
+      8.46
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.69,
+     5.08,
+     8.46
+    ],
+    "doors": [
+     {
+      "t_m": 5.08,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 8.28,
+      "rect_m": [
+       0.0,
+       10.15,
+       2.15,
+       11.38
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       3.56,
+       6.91,
+       0.0,
+       2.15
+      ],
+      "ridge_m": 6.22
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.55,
+     "d_m": 5.69,
+     "top_m": 9.18,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.2 m to Borki, depth 11.4 m, eave about 5.6 m, top 8.3 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162237",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-247162214",
+  "recipe": "town_house",
+  "name": "Dom, ul. Borki",
+  "anchors": {
+   "front": [
+    22.970126,
+    53.8533432
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.31,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.34,
+      4.03,
+      9.41
+     ]
+    },
+    {
+     "sill_m": 4.73,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.34,
+     4.03,
+     6.72,
+     9.41
+    ],
+    "doors": [
+     {
+      "t_m": 6.72,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.72
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.76,
+     "d_m": 5.14,
+     "top_m": 10.62,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.8 m to Borki, depth 10.3 m, eave about 7.3 m, top 9.7 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Borki, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/247162214",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
  }
 ]

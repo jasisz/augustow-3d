@@ -27,6 +27,7 @@ def yard(town, street):
         t0, t1, d0, d1 = rect
         parts = [dict(kind=kind, ridge=way_of, ridge_m=top, rect_m=[t0, t1, d0, d1], overhang_m=over, **(dict(eave_m=eave) if kind == "flat" else {}))]
         parts += [dict(kind="flat", ridge="parallel", ridge_m=y + .1, eave_m=y, rect_m=[a, b, c, d]) for a, b, c, d, y in flats]
+        blocks = [*blocks, *(slab(a, b, c, d, 0, y + .16, "#b3aea3") for a, b, c, d, y in flats if y <= .5)]      # the open strip of the plan before the wall is paving, not roof
         cube(way, no, seen, wall, [], eave, roof_color=sheet, storeys=[], drop=("annexes",), plinth=more.pop("plinth", .9), trim=more.pop("trim", wall), parts=parts, blocks=[*wins(*openings, frame=frame, d=d0), *blocks], **more)
 
     def fence(d, color, t0=-6, t1=15, high=1.3, gap=.2, base=None):

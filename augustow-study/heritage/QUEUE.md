@@ -341,3 +341,5 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [ ] Wioślarska 2: a hut of dark logs, older than its street, outside the aerial photographs of 1944 - how old? Still standing after 2013?
 - [ ] Not seen: Nad Nettą 2; Żeglarska 6, 8, 16, 18, 27 (7 and 17 are blurred); Wioślarska 3 (the ground is empty on the height model), 15, 18, 20.
 - [x] architecture.json holds one building a line: 46 MB instead of 80.
+- [x] Borki 3–29 (tools/borki.py, 16 houses). In the old view too: the log cottage by Borki 24 (way 440237082, no address on the map), Wioslarska 2, and Borki 5 in boards; ages estimated, outside the photographs of 1944.
+- [ ] Borki 1, 1a, 2, 3a, 14, 15, 17, 20, 20a, 22 and the house numbered 24 not seen; 11 and 13 are blurred.
