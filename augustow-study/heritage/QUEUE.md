@@ -329,3 +329,15 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [ ] dziedzictworegionalne.pl: otwarte archiwum zdjęć regionu, przejrzeć Augustów
 - [ ] Do „Dawniej” ze starych fotografii na Facebooku (tylko do oglądania): dom Ślusarskich na Długiej ok. 1910, pierzeje rynku z 1915, biały budynek nad Neckiem 1933
 - [ ] Duży dom na Zarzeczu spalony w lipcu 2023: dokładny adres
+
+## 2026-12-20: Słowackiego, Konarskiego, 29 Listopada
+- [x] Słowackiego 1–46 (tools/slowackiego.py), Konarskiego 2–44 (tools/konarskiego.py), 29 Listopada 7, 11, 13, 15, 17 and the concrete frame 4b (tools/listopada.py).
+- [x] The red timber house Słowackiego 8 is of after the war: a field with shell holes on the aerial photograph of 1944.
+- [x] Trace of a foundation: the plot of the Great Synagogue is empty and fenced to this day; the ground model shows it 10–25 cm higher than the land around, the orthophotograph a pale strip along the street. The place of the evangelical church lies under a low modern building, nothing to be seen.
+- [ ] Not seen well from the street: Słowackiego 2b, 5, 17b, 17c, 21, 25, 26, 9B, 9C, 48–70; Konarskiego 46; 29 Listopada 9 (hotel), 2, 6–20.
+- [ ] 29 Listopada 7 stood in 1944: what was it, and how did it look?
+- [x] The Paszkowski collection in the Podlaska Digital Library: two panoramas from the tower already used; the rest of "Augustów i okolice" is lakes and woods of the sixties.
+- [x] Borki by the river: Nad Nettą 3–22 (tools/ulica_nad_netta.py), Żeglarska 1–25 (tools/zeglarska.py), Wioślarska 1–18A (tools/wioslarska.py).
+- [ ] Wioślarska 2: a hut of dark logs, older than its street, outside the aerial photographs of 1944 - how old? Still standing after 2013?
+- [ ] Not seen: Nad Nettą 2; Żeglarska 6, 8, 16, 18, 27 (7 and 17 are blurred); Wioślarska 3 (the ground is empty on the height model), 15, 18, 20.
+- [x] architecture.json holds one building a line: 46 MB instead of 80.

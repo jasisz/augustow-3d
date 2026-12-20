@@ -105,9 +105,11 @@ import baraki
 import studzieniczna  # noqa: E402
 E += studzieniczna.monuments()
 E += baraki.monuments()
+import listopada  # noqa: E402
+E.append(listopada.skeleton())
 path = "architecture.json"
 keep = [e for e in json.load(open(path)) if e["recipe"] not in ("stacked_shapes", "grave_field")]
 with open(f"{path}.{os.getpid()}.tmp", "w") as _out:  # a build may be reading the old file
-    json.dump(keep + E, _out, ensure_ascii=False, indent=1)
+    _out.write("[\n" + ",\n".join(json.dumps(_e, ensure_ascii=False, separators=(",", ":")) for _e in keep + E) + "\n]")  # one entry a line: half the size
 os.replace(_out.name, path)
 print(len(keep), "kept,", len(E), "monument entries written")
