@@ -390,5 +390,7 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 - [x] Tytoniowa 1 (430332414), Retmanska 4, Saperow 6A, Stawy 6A. Saperow 9 to pusta dzialka. Turystyczna 1-21 (tools/turystyczna_lesnicy.py); 13, 13A, 15A, 17 i 21 maja kolory zgadywane.
 - [x] Pionowe deski: Skorupki 9, Mostowa 23, Zygmuntowska 44; dwubarwny szczyt Nadrzecznej 21.
 - [x] Dawniej: cmentarz ewangelicki i inne cmentarze bez grzadek; seminarium biale, bez dzisiejszego podjazdu.
-- [ ] Wszystkie hotele, wiernie, kazdy recznie. Brakuje: Amber Bay (229430031), Karmel (247409681), MB Pensjonat (247156426), Wojciech 8 (440042668), Gosciniec Rospuda (491786683), Augustowia (364882089); kwatery Zeglarska 18 (247156436). Przy okazji perelka: Zacisze 7 (247406567), drewniany dom pod lamanym dachem.
-- [ ] Nowe bloki: wyglad z katalogow deweloperow (tylko do ogladania).
+- [x] Hotele (tools/hotele.py, tools/hotele_astra.py): Amber Bay, Augustowia z pawilonem, Karmel z pomnikiem morsa, Spacerowa 4, hotel w Wojciechu, Zacisze 7, Zeglarska 18. Gosciniec Rospuda lezy poza granica mapy.
+- [ ] Hotele nad Neckiem (tools/wczasowa.py): Laguna, BPIS, hotel przystani, Nadrzeczna 147A i 147B, 147C (1135268666 + 1135268676); Forest House z barem nad woda (nie ma go w OSM); domki letniskowe jako typ (tools/domki.py); Krolowa Woda nad Sajnem; Stacja Wypoczynkowa, Kolejowa 1.
+- [x] Nowe bloki (tools/ziolowa.py): Ziolowa 10, Ruciana 8, Mietowa 4 i 6 (Mietowa widziana tylko z daleka).
+- [ ] Nowe bloki dalej: Arnikowa 10B-10D i Miodowa 17 (tools/bloki_arnikowa.py), Villa Park przy Wypoczynkowej (tools/wczasowa.py), nowy blok przy Ziolowej (nie ma go w OSM, wyglad ze strony dewelopera: biale sciany, szara blacha na gorze, szczyty, szklane balkony).
