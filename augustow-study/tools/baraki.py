@@ -1733,7 +1733,6 @@ def pradzynskiego(h, today):
     thin = lambda c=iron, **k: dict(kind="bars", color=c, high=k.pop("high", 1.2), **k)
     brick = lambda **k: dict(kind="+bars", color=iron, post="#a5503f", base="#a5503f", high=1.4, **k)
 
-    guess("1", "Dom za szpalerem świerków", "a house with an attic behind a row of tall spruces on the corner.", "#d6cbb5", "#8a4038", (4.9, 7.3), cols=[(5.4, 1.4, "g"), (9.0, 1.6, "g")], lofts=[(9.0, 1.2, 5.2)], parts=[(0, 3.6, 4.6, 10, 4.4)], edge=dict(kind="mesh", color="#6f7d72", high=1.2))
 
     def prow(o):
         o.block(3.9, 7.7, -.35, 1.0, 7.0, 8.3, "#e6e4de", "#e6e4de")
@@ -1745,8 +1744,6 @@ def pradzynskiego(h, today):
         o.block(4.1, 8.2, -1.25, -1.0, 7.3, 7.5, "#b04a5a", "#c45a6a")
     home("2", "Biały dom z ostrym przesuniętym szczytem", "a white house of three floors: a steep dark gable with slopes of unequal length rises over the balconies of its right part like a sail.", "the front and the left side, " + then, "#e6e4de", "#34373c", "#b5afa5", [(1.9, 1.7, "w"), (1.9, 1.6, "g")], age="1975 to 1995 by its shape, renewed since.",
          b=.9, floors=3, peak=(8.4, 10.6), frame="#4a3a36", win=[(5.7, 1.2, 1.5, 2.8)], more=prow, left=[(.5, .9, (4.4, 5.6)), (.5, .9, (7.0, 8.2))], edge=dict(kind="+bars", color="#7a3f30", post="#8f7d72", base="#8f7d72", high=1.1, gate=(5.2, 6.8)))
-    home("3", "Dom w deskach pod czerwoną blachą z panelami", "a house with an attic in red-brown boards under bright red sheet, solar panels on the slope, its gable over a garden of hollyhocks.", "the gable from the side lane, " + then + " The front is an estimate.", "#8f4a2c", "#b53f38", "#8f877c", [(2.4, 1.4, "g"), (7.2, 1.4, "g", 2.0)], age=LATE, b=.5, floors=1, skin="timber",
-         peak=(4.1, 7.4), box=(0, 10.2, 2.0, 10.0), right=[(.3, 1.2, "g"), (.3, 1.2, (4.0, 5.2)), (.65, 1.1, (4.0, 5.2))], left=[(.4, 1.1, "g"), (.4, 1.1, (4.0, 5.2))], edge=dict(kind="+mesh", color="#4f7a55", post="#a5a5a0", high=1.2))
 
     def logs(o):
         corners(o, 3.6, 3.6, 0, 1, .25, 2.62, "#3f2e25")

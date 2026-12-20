@@ -8,6 +8,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from market import rail, stairs  # noqa: E402
+from mur import mur_pamieci  # noqa: E402
 
 GUGIK = {"name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
          "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
@@ -432,15 +433,13 @@ E.append(entry(245162694, "Dom Turka – Dom Pamięci Obławy Augustowskiej, ul.
               for d in [27.6 + 0.62 * k for k in range(10)]],
             *[dict(rect_m=[t, t + 0.12, 33.75, 33.93], from_m=0.3, to_m=10.0 + 2.4 * (1 - abs(t - 6.2) / 6.2), color=FIN, top=FIN)
               for t in [0.1 + 0.62 * k for k in range(20)]],
-            # the Mur Pamięci: concrete stelae along the far edge of the courtyard, lower towards the street
-            *[dict(rect_m=[-19.0, -18.55, d, d + 0.85], from_m=0.0, to_m=1.5 + 0.045 * d + 0.25 * (k % 3), color="#c9c8c2",
-                   top="#d6d5cf") for k, d in enumerate([3.0 + 1.0 * k for k in range(34)])]],
+            *mur_pamieci()],
     roof=dict(overhang_m=0.35, parts=[
         dict(rect_m=[0, 15.2, 0, 12.4], kind="gable", ridge_m=12.5,
              gable_windows=dict(count=2, width_m=0.8, height_m=1.3, sill_m=9.6, spacing_m=2.6)),
         dict(rect_m=[0, 12.3, 12.4, 33.6], kind="gable", ridge="perpendicular", ridge_m=12.0)])),
     "15.2 m front, front block 12.4 m deep with eave about 9.2 m and ridge 12.5 m, a 21 m rear wing 12.3 m wide with its ridge at 12.0 m (scan of 2025-05-13, after the rebuild).",
-    "the street front in exposed yellow brick with brick lesenes and red dentil friezes, the door with steps under a small balcony; the courtyard side in cream plaster with red brick lesenes and two doors with steps; grey sheet roof; the wing's end clad in zinc with vertical fins; the row of concrete memorial stelae along the courtyard (position, length and heights estimated from the aerial photograph); bay positions. The ramp, the glass railings and the paving are not modelled; the wall towards the basilica is blind.",
+    "the street front in exposed yellow brick with brick lesenes and red dentil friezes, the door with steps under a small balcony; the courtyard side in cream plaster with red brick lesenes and two doors with steps; grey sheet roof; the wing's end clad in zinc with vertical fins; the Mur Pamięci along the neighbour's side of the courtyard: two rows of thin pale plates set askew one behind another like the teeth of a comb, the tall row near the street stepping down, the low one carrying the names, and at the far end a smooth low wall curving across the courtyard (place and length read off the aerial photograph and the scan, heights off press photographs of 2023, the number of plates estimated); bay positions. The ramp and the glass railings are not modelled; the wall towards the basilica is blind.",
     TREMEND))
 
 # The new pavilion behind the courtyard (design: Tremend): a zinc-clad gabled hall, glazed ends and a glazed middle of
@@ -4335,7 +4334,7 @@ E += [_sienkiewicza7(), _parsonage(), _wojska13(), _rynek7()]
 # Streets walked house by house in Street View; each file holds its fronts and the date range of every house.
 import importlib.util
 import sys
-for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla", "rajgrodzka", "lipowiec", "konopnickiej", "swierkowa", "staszica", "koszary", "slowackiego", "konarskiego", "listopada", "ulica_nad_netta", "zeglarska", "wioslarska", "borki", "wypusty"):
+for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla", "rajgrodzka", "lipowiec", "konopnickiej", "swierkowa", "staszica", "koszary", "slowackiego", "konarskiego", "listopada", "ulica_nad_netta", "zeglarska", "wioslarska", "borki", "wypusty", "grzybieniowa", "uzdrowisko"):
     _spec = importlib.util.spec_from_file_location(_street, f"tools/{_street}.py")
     _module = sys.modules[_street] = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_module)

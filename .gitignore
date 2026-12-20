@@ -24,3 +24,6 @@ augustow-study/references/duchy/
 /tmp*/
 Tyaicoon/game/public/photos/
 augustow-study/photos/*.jpg
+
+# written by tools/rejestr.py from the built city
+augustow-study/heritage/rejestr.json

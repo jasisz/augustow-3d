@@ -136736,5 +136736,1684 @@
     "status": "Observed"
    }
   ]
+ },
+ {
+  "target": "building-osm-way-237779787",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 16",
+  "anchors": {
+   "front": [
+    22.9950477,
+    53.8327245
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#f0efec",
+    "side": "#f0efec",
+    "trim": "#f0efec",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#f0efec",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.69,
+      8.47
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.69,
+     5.08,
+     8.47
+    ],
+    "doors": [
+     {
+      "t_m": 5.08,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.95
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.56,
+     "d_m": 5.64,
+     "top_m": 11.85,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.2 m to Grzybieniowa, depth 11.3 m, eave about 8.3 m, top 10.9 m, roof gable (perpendicular ridge). Seen and estimated: a bright white house under a red steep gable, sharp and plain, four windows and a garage door half lost behind vines; red pickets between red brick piers. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779787",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779759",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 15",
+  "anchors": {
+   "front": [
+    22.9953421,
+    53.8327852
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.43,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#eeedea",
+    "side": "#eeedea",
+    "trim": "#eeedea",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#eeedea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.21,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.32,
+      6.59
+     ]
+    },
+    {
+     "sill_m": 4.01,
+     "height_m": 1.21,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.57,
+     "height_m": 1.21,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.32,
+     3.95,
+     6.59
+    ],
+    "doors": [
+     {
+      "t_m": 3.95,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 11.1
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.77,
+     "d_m": 5.02,
+     "top_m": 12.0,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 7.9 m to Grzybieniowa, depth 10.0 m, eave about 8.4 m, top 11.1 m, roof gable (perpendicular ridge). Seen and estimated: a white villa on a rose ground floor, a steep red gable over its left half with two balconies of brown boards behind flower boxes, the roof plunging to the neighbour's side; a maple and a bed of flowers in front. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779759",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779773",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 14",
+  "anchors": {
+   "front": [
+    22.9955505,
+    53.8328282
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9d0bb",
+    "side": "#d9d0bb",
+    "trim": "#d9d0bb",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d9d0bb",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.53,
+      7.67
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.53,
+     4.6,
+     7.67
+    ],
+    "doors": [
+     {
+      "t_m": 4.6,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.36,
+      "rect_m": [
+       0.0,
+       7.8,
+       0.0,
+       10.28
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       0.0,
+       5.03,
+       10.28,
+       13.35
+      ],
+      "ridge_m": 9.11
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.22,
+     "d_m": 6.67,
+     "top_m": 11.26,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.2 m to Grzybieniowa, depth 13.3 m, eave about 8.3 m, top 10.4 m, roof gable (perpendicular ridge). Seen and estimated: a cream cube gone grey beside a boarded gable with two balconies walled in rose-brown, the roof running out to the right on a timber post over the entrance; black gates, stone benches and tables shown on the lawn. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779773",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779747",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 13",
+  "anchors": {
+   "front": [
+    22.9957842,
+    53.832883
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#efeeea",
+    "side": "#efeeea",
+    "trim": "#efeeea",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#efeeea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.6,
+      7.98
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.6,
+     4.79,
+     7.98
+    ],
+    "doors": [
+     {
+      "t_m": 4.79,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 11.46
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.35,
+     "d_m": 5.15,
+     "top_m": 12.36,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.6 m to Grzybieniowa, depth 10.3 m, eave about 8.3 m, top 11.5 m, roof gable (perpendicular ridge). Seen and estimated: a broad white gable under a bright red roof that shelters a timber balcony on its left side and runs low on the right, with dormers let into it; brick and brown glazed doors below, a green sheet fence. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779747",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779763",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 12",
+  "anchors": {
+   "front": [
+    22.9959931,
+    53.8329371
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#eeedea",
+    "side": "#eeedea",
+    "trim": "#eeedea",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#eeedea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.48,
+      7.4
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.48,
+     4.44,
+     7.4
+    ],
+    "doors": [
+     {
+      "t_m": 4.44,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.8
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.11,
+     "d_m": 5.62,
+     "top_m": 11.7,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.9 m to Grzybieniowa, depth 11.2 m, eave about 8.3 m, top 10.8 m, roof gable (parallel ridge). Seen and estimated: a white house under a dark roof with its ridge along the street: two balconies of dark boards at the left, red flowers along the lower one, a garage under the window at the right, low iron fence the colour of sand. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779763",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779724",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 11",
+  "anchors": {
+   "front": [
+    22.9962101,
+    53.8329963
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#ddd5bd",
+    "side": "#ddd5bd",
+    "trim": "#ddd5bd",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#ddd5bd",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.47,
+      7.33
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.47,
+     4.4,
+     7.33
+    ],
+    "doors": [
+     {
+      "t_m": 4.4,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.89
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.08,
+     "d_m": 5.44,
+     "top_m": 11.79,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.8 m to Grzybieniowa, depth 10.9 m, eave about 8.3 m, top 10.9 m, roof gable (perpendicular ridge). Seen and estimated: the twin of number 10 in cream and red: the same little dormer, the same prow of dark boards with its roof running down over the balconies, brown window frames and a garden behind a clipped hedge. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779724",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779534",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 10",
+  "anchors": {
+   "front": [
+    22.9964378,
+    53.8330771
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.79,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#dfe4da",
+    "side": "#dfe4da",
+    "trim": "#dfe4da",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#dfe4da",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.33,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.53,
+      7.66
+     ]
+    },
+    {
+     "sill_m": 4.13,
+     "height_m": 1.33,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.81,
+     "height_m": 1.33,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.53,
+     4.6,
+     7.66
+    ],
+    "doors": [
+     {
+      "t_m": 4.6,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 11.41
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.22,
+     "d_m": 5.12,
+     "top_m": 12.31,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.2 m to Grzybieniowa, depth 10.2 m, eave about 8.8 m, top 11.4 m, roof gable (perpendicular ridge). Seen and estimated: the boldest house of the row: a pale cube under a small pointed dormer and beside it a steep gable sheathed in brown boards, thrust out like the bow of a ship, its roof sweeping down past the corner over two balconies on white posts; brick below, clipped balls of thuja, a red lattice fence. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779534",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779591",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 9",
+  "anchors": {
+   "front": [
+    22.9968263,
+    53.8332217
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.47,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#ebeae5",
+    "side": "#ebeae5",
+    "trim": "#ebeae5",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#ebeae5",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.51,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.4,
+      6.99
+     ]
+    },
+    {
+     "sill_m": 4.31,
+     "height_m": 1.51,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.4,
+     4.19,
+     6.99
+    ],
+    "doors": [
+     {
+      "t_m": 4.19,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.49
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.94,
+     "d_m": 6.63,
+     "top_m": 10.39,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.4 m to Grzybieniowa, depth 13.3 m, eave about 6.5 m, top 9.5 m, roof gable (parallel ridge). Seen and estimated: a white square house under a low brown hip, its balcony tucked in under a lid of its own at the left; apple trees, a glasshouse on the lawn, a silver fence in waves on a red kerb. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779591",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779631",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 5",
+  "anchors": {
+   "front": [
+    22.9975068,
+    53.8336272
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d9bd75",
+    "side": "#d9bd75",
+    "trim": "#d9bd75",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d9bd75",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.64,
+      4.91,
+      11.46
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.64,
+     4.91,
+     8.18,
+     11.46
+    ],
+    "doors": [
+     {
+      "t_m": 8.18,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 8.34
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.58,
+     "d_m": 5.69,
+     "top_m": 9.24,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.1 m to Grzybieniowa, depth 11.4 m, eave about 5.6 m, top 8.3 m, roof gable (perpendicular ridge). Seen and estimated: a yellow house with its gable to the street, broad and low, a balcony of pale boards wrapped round the left corner and a brown roof with solar panels running down far at the right; hedges and red flowers. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779631",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779572",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 6",
+  "anchors": {
+   "front": [
+    22.9973195,
+    53.8335051
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.76,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#e6e5e0",
+    "side": "#e6e5e0",
+    "trim": "#e6e5e0",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#e6e5e0",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.15,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.61,
+      8.06
+     ]
+    },
+    {
+     "sill_m": 3.95,
+     "height_m": 1.15,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.61,
+     4.83,
+     8.06
+    ],
+    "doors": [
+     {
+      "t_m": 4.83,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.35
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.38,
+     "d_m": 5.06,
+     "top_m": 10.25,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.7 m to Grzybieniowa, depth 10.1 m, eave about 5.8 m, top 9.3 m, roof gable (perpendicular ridge). Seen and estimated: a white house under a red-brown roof, seen only as one window and a garage between two tall spruces; dark gates on white piers, a thuja smothered in creeper. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779572",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779599",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 4",
+  "anchors": {
+   "front": [
+    22.9976944,
+    53.8337827
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.3,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#efeeea",
+    "side": "#efeeea",
+    "trim": "#efeeea",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#efeeea",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.69,
+      8.43
+     ]
+    },
+    {
+     "sill_m": 3.97,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    },
+    {
+     "sill_m": 6.48,
+     "height_m": 1.17,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.69,
+     5.06,
+     8.43
+    ],
+    "doors": [
+     {
+      "t_m": 5.06,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.8,
+      "rect_m": [
+       0.0,
+       10.11,
+       0.0,
+       9.86
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       2.73,
+       7.88,
+       9.86,
+       12.77
+      ],
+      "ridge_m": 9.33
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.54,
+     "d_m": 6.38,
+     "top_m": 12.7,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.1 m to Grzybieniowa, depth 12.8 m, eave about 8.3 m, top 11.8 m, roof gable (parallel ridge). Seen and estimated: a tall white house under a red seamed roof stepped in three: a lower lean-to at the left over the parlour, a little dormer beside it, the main slope above; brick ground floor with a timber door, a blue spruce before it, pink pickets between white piers. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779599",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779655",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 8",
+  "anchors": {
+   "front": [
+    22.9970943,
+    53.8333644
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 4.5,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#b0604a",
+    "side": "#b0604a",
+    "trim": "#b0604a",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#b0604a",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.4,
+      4.19,
+      6.98,
+      12.57,
+      15.36
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.4,
+     4.19,
+     6.98,
+     9.78,
+     12.57,
+     15.36
+    ],
+    "doors": [
+     {
+      "t_m": 9.78,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 8.97,
+      "rect_m": [
+       5.71,
+       16.76,
+       2.61,
+       16.86
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       0.0,
+       5.71,
+       4.27,
+       12.3
+      ],
+      "ridge_m": 6.81
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       9.03,
+       13.34,
+       0.0,
+       2.61
+      ],
+      "ridge_m": 5.56
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 5.87,
+     "d_m": 8.43,
+     "top_m": 9.87,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 16.8 m to Grzybieniowa, depth 16.9 m, eave about 4.5 m, top 9.0 m, roof gable (perpendicular ridge). Seen and estimated: a rambling house of red brick under orange clay tiles, roofs of three heights folded into one another and a chimney of round stones at its left end; box hedges, stone gate piers. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779655",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779513",
+  "recipe": "town_house",
+  "name": "Dom, ul. Grzybieniowa 3",
+  "anchors": {
+   "front": [
+    22.99801,
+    53.8341354
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 3.56,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#ebe9e2",
+    "side": "#ebe9e2",
+    "trim": "#ebe9e2",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#ebe9e2",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.46,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.58,
+      4.75,
+      11.08
+     ]
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.58,
+     4.75,
+     7.92,
+     11.08
+    ],
+    "doors": [
+     {
+      "t_m": 7.92,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 6.64,
+      "rect_m": [
+       3.48,
+       12.67,
+       1.2,
+       8.33
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       0.82,
+       2.53,
+       0.0,
+       3.67
+      ],
+      "ridge_m": 4.3
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.43,
+     "d_m": 4.16,
+     "top_m": 7.54,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.7 m to Grzybieniowa, depth 8.3 m, eave about 3.6 m, top 6.6 m, roof gable (parallel ridge). Seen and estimated: a storybook cottage: white walls under a deep roof of brown tiles, one gabled dormer with a white window, a little porch with its own gable and an oak door, a round room at its left end; thujas, spruces and lilies behind brown pickets. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779513",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-237779512",
+  "recipe": "town_house",
+  "name": "Biały dom z bloczków, ul. Grzybieniowa",
+  "anchors": {
+   "front": [
+    22.9977013,
+    53.8346487
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#dfe0de",
+    "side": "#dfe0de",
+    "trim": "#dfe0de",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#dfe0de",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.44,
+      7.21
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.44,
+     4.33,
+     7.21
+    ],
+    "doors": [
+     {
+      "t_m": 4.33,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 7.91
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.03,
+     "d_m": 7.2,
+     "top_m": 8.81,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.7 m to Grzybieniowa, depth 14.4 m, eave about 5.6 m, top 7.9 m, roof gable (perpendicular ridge). Seen and estimated: a tall plain gable of white cement blocks with grey blocks at the corners, round the windows and in a band between the floors. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Grzybieniowa, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/237779512",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
  }
 ]

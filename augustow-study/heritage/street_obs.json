@@ -11541,5 +11541,131 @@
   "storeys": 2,
   "wall": "#d8d2c4",
   "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 237779787,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 16",
+  "where": "Grzybieniowa",
+  "storeys": 3,
+  "wall": "#f0efec",
+  "seen": "a bright white house under a red steep gable, sharp and plain, four windows and a garage door half lost behind vines; red pickets between red brick piers."
+ },
+ {
+  "way": 237779759,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 15",
+  "where": "Grzybieniowa",
+  "storeys": 3,
+  "wall": "#eeedea",
+  "seen": "a white villa on a rose ground floor, a steep red gable over its left half with two balconies of brown boards behind flower boxes, the roof plunging to the neighbour's side; a maple and a bed of flowers in front."
+ },
+ {
+  "way": 237779773,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 14",
+  "where": "Grzybieniowa",
+  "storeys": 3,
+  "wall": "#d9d0bb",
+  "seen": "a cream cube gone grey beside a boarded gable with two balconies walled in rose-brown, the roof running out to the right on a timber post over the entrance; black gates, stone benches and tables shown on the lawn."
+ },
+ {
+  "way": 237779747,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 13",
+  "where": "Grzybieniowa",
+  "storeys": 3,
+  "wall": "#efeeea",
+  "seen": "a broad white gable under a bright red roof that shelters a timber balcony on its left side and runs low on the right, with dormers let into it; brick and brown glazed doors below, a green sheet fence."
+ },
+ {
+  "way": 237779763,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 12",
+  "where": "Grzybieniowa",
+  "storeys": 3,
+  "wall": "#eeedea",
+  "seen": "a white house under a dark roof with its ridge along the street: two balconies of dark boards at the left, red flowers along the lower one, a garage under the window at the right, low iron fence the colour of sand."
+ },
+ {
+  "way": 237779724,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 11",
+  "where": "Grzybieniowa",
+  "storeys": 3,
+  "wall": "#ddd5bd",
+  "seen": "the twin of number 10 in cream and red: the same little dormer, the same prow of dark boards with its roof running down over the balconies, brown window frames and a garden behind a clipped hedge."
+ },
+ {
+  "way": 237779534,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 10",
+  "where": "Grzybieniowa",
+  "storeys": 3,
+  "wall": "#dfe4da",
+  "seen": "the boldest house of the row: a pale cube under a small pointed dormer and beside it a steep gable sheathed in brown boards, thrust out like the bow of a ship, its roof sweeping down past the corner over two balconies on white posts; brick below, clipped balls of thuja, a red lattice fence."
+ },
+ {
+  "way": 237779591,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 9",
+  "where": "Grzybieniowa",
+  "storeys": 2,
+  "wall": "#ebeae5",
+  "seen": "a white square house under a low brown hip, its balcony tucked in under a lid of its own at the left; apple trees, a glasshouse on the lawn, a silver fence in waves on a red kerb."
+ },
+ {
+  "way": 237779631,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 5",
+  "where": "Grzybieniowa",
+  "storeys": 2,
+  "wall": "#d9bd75",
+  "seen": "a yellow house with its gable to the street, broad and low, a balcony of pale boards wrapped round the left corner and a brown roof with solar panels running down far at the right; hedges and red flowers."
+ },
+ {
+  "way": 237779572,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 6",
+  "where": "Grzybieniowa",
+  "storeys": 2,
+  "wall": "#e6e5e0",
+  "seen": "a white house under a red-brown roof, seen only as one window and a garage between two tall spruces; dark gates on white piers, a thuja smothered in creeper."
+ },
+ {
+  "way": 237779599,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 4",
+  "where": "Grzybieniowa",
+  "storeys": 3,
+  "wall": "#efeeea",
+  "seen": "a tall white house under a red seamed roof stepped in three: a lower lean-to at the left over the parlour, a little dormer beside it, the main slope above; brick ground floor with a timber door, a blue spruce before it, pink pickets between white piers."
+ },
+ {
+  "way": 237779655,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 8",
+  "where": "Grzybieniowa",
+  "storeys": 1,
+  "wall": "#b0604a",
+  "seen": "a rambling house of red brick under orange clay tiles, roofs of three heights folded into one another and a chimney of round stones at its left end; box hedges, stone gate piers."
+ },
+ {
+  "way": 237779513,
+  "street": "Grzybieniowa",
+  "name": "Dom, ul. Grzybieniowa 3",
+  "where": "Grzybieniowa",
+  "storeys": 1,
+  "wall": "#ebe9e2",
+  "seen": "a storybook cottage: white walls under a deep roof of brown tiles, one gabled dormer with a white window, a little porch with its own gable and an oak door, a round room at its left end; thujas, spruces and lilies behind brown pickets."
+ },
+ {
+  "way": 237779512,
+  "street": "Grzybieniowa",
+  "name": "Biały dom z bloczków, ul. Grzybieniowa",
+  "where": "Grzybieniowa",
+  "storeys": 2,
+  "wall": "#dfe0de",
+  "seen": "a tall plain gable of white cement blocks with grey blocks at the corners, round the windows and in a band between the floors."
  }
 ]

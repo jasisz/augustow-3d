@@ -278,7 +278,7 @@ def houses(ghost):
 def turek(today):
     """Dom Turka before the war: the walls that the conservators laid bare, without the museum's zinc, fins, pavilion and memorial."""
     p = dict(today)
-    p["blocks"] = [b for b in p["blocks"] if b["color"] == "#99503d" or b.get("shape") == "panel"]
+    p["blocks"] = [b for b in p["blocks"] if b["color"] == "#99503d" or (b.get("shape") == "panel" and b["rect_m"][1] > -2)]      # the plates of the memorial stand further out
     facades = {k: dict(v) for k, v in p["facades"].items()}
     left = facades["left"]
     left["bays_m"] = [2.6, 5.2, *left["bays_m"]]
