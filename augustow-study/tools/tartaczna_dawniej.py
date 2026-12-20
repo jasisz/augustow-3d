@@ -10,7 +10,7 @@ import random
 
 from rozebrane_ulice import Timber
 
-COTTAGES = {"440042655": "12", "440039647": "13", "440039827": "17", "440042796": "8", "440039884": "5", "440039864": "9", "440039665": "1"}
+COTTAGES = {"440042655": "12", "440039647": "13", "440039827": "17", "440042796": "8", "440039884": "5", "440039864": "9", "440039665": "1", "440042802": "4"}
 BOARDS, SHINGLE, CASING = "#8a7a66", "#6c655b", "#d9d2c2"
 
 # Camera of the photograph (Astra's fit, puzzle 13): lon, lat, height above ground, heading, tilt, vertical field, roll.
