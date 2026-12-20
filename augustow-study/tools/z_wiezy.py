@@ -580,6 +580,8 @@ def seminary(m):
     for b in p["blocks"]:
         if b["from_m"] == .55 and b["to_m"] == .75:                                                                  # today's red line above the foot
             b.update(color="#d8d2c5", top="#d8d2c5")
+    p["blocks"] = [b for b in p["blocks"] if b.get("top") != "#b1362f" and b["color"] != "#33302e"]                                             # today's ramp at the second door and a vent
+    p["blocks"] = [dict(b, color="#4a3d35", top="#4a3d35") if b["color"] == "#e3ded2" and b["to_m"] - b["from_m"] > 1.8 and b["rect_m"][3] < 10 and .9 < b["rect_m"][1] - b["rect_m"][0] < 2.2 else b for b in p["blocks"]]
     P = Pen()
     for t in (16.4, 28.4):
         p["roofs"].append(dict(kind="hip", ridge="perpendicular", rect_m=[t - 2, t + 2, 10.6, 16.5], eave_m=12.2, ridge_m=13.7, overhang_m=.35))

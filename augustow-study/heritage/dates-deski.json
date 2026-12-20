@@ -14,5 +14,37 @@
   ],
   "how": "looks",
   "note": "house with carved horse heads on its gable"
+ },
+ "430332414": {
+  "built": [
+   1992,
+   2010
+  ],
+  "how": "looks",
+  "note": "stadium house under a steep tile-sheet roof"
+ },
+ "439594699": {
+  "built": [
+   1960,
+   1990
+  ],
+  "how": "looks",
+  "note": "low house, altered later"
+ },
+ "1192582062": {
+  "built": [
+   1965,
+   1995
+  ],
+  "how": "looks",
+  "note": "outbuilding"
+ },
+ "439594853": {
+  "built": [
+   1950,
+   1985
+  ],
+  "how": "looks",
+  "note": "small house clad in pale boards"
  }
 }

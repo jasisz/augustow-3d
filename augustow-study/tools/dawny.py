@@ -373,6 +373,22 @@ def evangelical_church():
         "stone follows a photograph of July 1915 (fotopolska.eu b319981).")
 
 
+# The churchyard of the Evangelical church, off the aerial photograph of October 1944: bare pale ground cut off from the gardens behind it. Good to about four metres.
+CHURCHYARD = [(6, 43), (24, 26), (14, 3.4), (-2, -19), (-14, -32.6), (-28, -15), (-8.6, 27)]
+
+
+def hallowed(root, nodes):
+    """Graveyards and church grounds, where no gardens, fruit trees or yard fences are laid out. The war cemetery of the Soviet soldiers came only in 1949."""
+    out = [Polygon([plan1944.metres(22.9838 + x / KX, 53.8451 + y / KY) for x, y in CHURCHYARD])]
+    for way in root.iter("way"):
+        t = {k.get("k"): k.get("v") for k in way.findall("tag")}
+        if way.get("id") != "1314900512" and (t.get("landuse") in ("cemetery", "religious") or t.get("amenity") in ("grave_yard", "place_of_worship")):
+            ring = [plan1944.metres(*map(float, nodes[n.get("ref")][:2])) for n in way.findall("nd") if n.get("ref") in nodes]
+            if len(ring) > 3:
+                out.append(Polygon(ring).buffer(8 if "building" in t else 1))
+    return out
+
+
 def sawmill():
     """The sawmill in Lipowiec, measured on the GUGiK orthophotos of 2012-2020; walls and windows from press photographs."""
     place = lambda x, y: (23.0372 + x / KX, 53.8549 + y / KY)  # noqa: E731
@@ -659,6 +675,7 @@ def main():
     there = lambda ring: Polygon([plan1944.metres(*p) for p in ring]).buffer(0)  # noqa: E731
     stands = {w.get("id"): there([nodes[n.get("ref")] for n in w.findall("nd")]) for w, _, _ in ways if w.get("id") in inside} | {g["way"]: there(g["ring"]) for g in ghosts}
     kept_free = unary_union([Polygon(plan1944.SQUARE).buffer(6), Polygon(plywalnia.SAND), Polygon(kasyno.YARD), Polygon(kasyno.PARADE), Polygon(spartak.YARD), Polygon(sluza.YARD), *(Polygon(c) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR))])
+    kept_free = unary_union([kept_free, *hallowed(root, nodes)])                              # nobody grows cabbages on a grave
     fences, orchard = ploty.lay(root, list(stands.values()), water, kept_free, plan1944.treeless(), [plan1944.metres(*t[:2]) for t in trees["trees"]])
     ploty.attach(fences, [(m, stands[m["target"][17:]]) for m in rows if m["recipe"] in ("estate_block", "town_house") and m["target"][17:] in stands], plan1944.lonlat)
     trees["trees"] += [[*(round(v, 6) for v in plan1944.lonlat(x, y)), high, crown, "broadleaf"] for x, y, high, crown in orchard]

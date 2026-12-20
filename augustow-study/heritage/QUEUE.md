@@ -387,6 +387,8 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 - [x] tools/deski.py: Tytoniowa 2 (szczyt na podcieniu), Rajgrodzka 21a (sparogi od Kwasnej), szczyty w jodelke: Partyzantow 5 i 10, skosne pola Nadrzeczna 9; pionowe deski pod oknami w domach drewnianych.
 - [ ] Deskowanie, dalsze sprawdzanie na Street View: Zygmuntowska 40, 44, 45, 47, 48, 64; Nadrzeczna 21, 23, 72; Kasztanowa 14, 28, 30, 38, 40; Skorupki 9; Kwasna 7, 38, 44; Rybacka 13; Kilinskiego 18, 20; Mostowa 6, 23; 3 Maja 58; Dabrowskiego 15; Kosciuszki 6, 13, 17, 23, 32 (opaski i okiennice). Szukac innych sparogow.
 - [x] Szyby w dzien: firanki i odbicie nieba zamiast czerni (silnik). Do przejrzenia okna szersze niz 1,2 m bez podzialu.
-- [ ] Tytoniowa 1 (430332414): jasny dom pod stromym zielonym dachem, zielone schody na pietro.
-- [ ] Wszystkie hotele, wiernie, kazdy recznie.
+- [x] Tytoniowa 1 (430332414), Retmanska 4, Saperow 6A, Stawy 6A. Saperow 9 to pusta dzialka. Turystyczna 1-21 (tools/turystyczna_lesnicy.py); 13, 13A, 15A, 17 i 21 maja kolory zgadywane.
+- [x] Pionowe deski: Skorupki 9, Mostowa 23, Zygmuntowska 44; dwubarwny szczyt Nadrzecznej 21.
+- [x] Dawniej: cmentarz ewangelicki i inne cmentarze bez grzadek; seminarium biale, bez dzisiejszego podjazdu.
+- [ ] Wszystkie hotele, wiernie, kazdy recznie. Brakuje: Amber Bay (229430031), Karmel (247409681), MB Pensjonat (247156426), Wojciech 8 (440042668), Gosciniec Rospuda (491786683), Augustowia (364882089); kwatery Zeglarska 18 (247156436). Przy okazji perelka: Zacisze 7 (247406567), drewniany dom pod lamanym dachem.
 - [ ] Nowe bloki: wyglad z katalogow deweloperow (tylko do ogladania).

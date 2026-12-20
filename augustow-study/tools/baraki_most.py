@@ -128,7 +128,7 @@ def tools(h, street):
             stack(o, t, d, eave + .3, c, (.85, .55))
         if more:
             more(o)
-        add(o, int(way), f"{name}, ul. {addr}", anchor, [list(m)], dict(wall=wall, roof=sheet_, plinth=plinth[0]), f"{m[1] - m[0]:.1f} x {m[3] - m[2]:.1f} m, {eave:.1f} m to the eaves{'' if kind == 'flat' else f' and {top:.1f} m to the ridge'}.",
+        add(o, int(way), f"{name}, ul. {addr}", anchor, [list(b["rect_m"]) for b in o.bodies], dict(wall=wall, roof=sheet_, plinth=plinth[0]), f"{m[1] - m[0]:.1f} x {m[3] - m[2]:.1f} m, {eave:.1f} m to the eaves{'' if kind == 'flat' else f' and {top:.1f} m to the ridge'}.",
             look + " What fences and trees hide, and the sides not named, are drawn plainly.", age or "by its shape, see the date.", base=.0)
         E[-1]["_seen"] = seen
         return o
