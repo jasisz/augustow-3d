@@ -132085,5 +132085,4656 @@
     "status": "Observed"
    }
   ]
+ },
+ {
+  "target": "building-osm-way-440050076",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9811134,
+    53.8310554
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.43,
+      7.15
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.43,
+     4.29,
+     7.15
+    ],
+    "doors": [
+     {
+      "t_m": 4.29,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.75
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.0,
+     "d_m": 6.91,
+     "top_m": 11.65,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.6 m to Wypusty, depth 13.8 m, eave about 5.6 m, top 10.7 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050076",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050120",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9811689,
+    53.8311259
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.41,
+      7.04
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.41,
+     4.23,
+     7.04
+    ],
+    "doors": [
+     {
+      "t_m": 4.23,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.94
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.96,
+     "d_m": 6.92,
+     "top_m": 11.84,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.5 m to Wypusty, depth 13.8 m, eave about 5.6 m, top 10.9 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050120",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050019",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9812229,
+    53.8311947
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.43,
+      7.17
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.43,
+     4.3,
+     7.17
+    ],
+    "doors": [
+     {
+      "t_m": 4.3,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.76
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.01,
+     "d_m": 6.17,
+     "top_m": 11.66,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.6 m to Wypusty, depth 12.3 m, eave about 5.6 m, top 10.8 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050019",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050172",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9812759,
+    53.8312623
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.39,
+      6.96
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.39,
+     4.18,
+     6.96
+    ],
+    "doors": [
+     {
+      "t_m": 4.18,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.61
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.92,
+     "d_m": 6.15,
+     "top_m": 11.51,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.4 m to Wypusty, depth 12.3 m, eave about 5.6 m, top 10.6 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050172",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050037",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.98133,
+    53.8313312
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.41,
+      7.04
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.41,
+     4.23,
+     7.04
+    ],
+    "doors": [
+     {
+      "t_m": 4.23,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.67
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.96,
+     "d_m": 6.14,
+     "top_m": 11.57,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.5 m to Wypusty, depth 12.3 m, eave about 5.6 m, top 10.7 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050037",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050023",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9813829,
+    53.8313985
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.39,
+      6.96
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.39,
+     4.17,
+     6.96
+    ],
+    "doors": [
+     {
+      "t_m": 4.17,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.61
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.92,
+     "d_m": 6.15,
+     "top_m": 11.51,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.3 m to Wypusty, depth 12.3 m, eave about 5.6 m, top 10.6 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050023",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050060",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9814376,
+    53.8314681
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.44,
+      7.19
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.44,
+     4.31,
+     7.19
+    ],
+    "doors": [
+     {
+      "t_m": 4.31,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.78
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.02,
+     "d_m": 6.27,
+     "top_m": 11.68,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.6 m to Wypusty, depth 12.5 m, eave about 5.6 m, top 10.8 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050060",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050042",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9814898,
+    53.8315346
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.4,
+      7.02
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.4,
+     4.21,
+     7.02
+    ],
+    "doors": [
+     {
+      "t_m": 4.21,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.65
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.95,
+     "d_m": 6.27,
+     "top_m": 11.55,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.4 m to Wypusty, depth 12.5 m, eave about 5.6 m, top 10.7 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050042",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050213",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9815458,
+    53.8316059
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.39,
+      6.93
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.39,
+     4.16,
+     6.93
+    ],
+    "doors": [
+     {
+      "t_m": 4.16,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.54
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.91,
+     "d_m": 6.14,
+     "top_m": 11.44,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.3 m to Wypusty, depth 12.3 m, eave about 5.6 m, top 10.5 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050213",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050231",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9815966,
+    53.8316705
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.45,
+      7.23
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.45,
+     4.34,
+     7.23
+    ],
+    "doors": [
+     {
+      "t_m": 4.34,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.79,
+      "rect_m": [
+       0.0,
+       8.67,
+       4.38,
+       16.87
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       0.0,
+       4.02,
+       0.0,
+       4.38
+      ],
+      "ridge_m": 7.61
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.03,
+     "d_m": 8.44,
+     "top_m": 11.69,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.7 m to Wypusty, depth 16.9 m, eave about 5.6 m, top 10.8 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050231",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440049980",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9812867,
+    53.831276
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.12,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.38,
+      6.89
+     ]
+    },
+    {
+     "sill_m": 5.14,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.38,
+     4.13,
+     6.89
+    ],
+    "doors": [
+     {
+      "t_m": 4.13,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.25
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.89,
+     "d_m": 4.52,
+     "top_m": 11.15,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.3 m to Wypusty, depth 9.0 m, eave about 8.1 m, top 10.3 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440049980",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050153",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9813365,
+    53.8313393
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.09,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.37,
+      6.84
+     ]
+    },
+    {
+     "sill_m": 5.12,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.37,
+     4.1,
+     6.84
+    ],
+    "doors": [
+     {
+      "t_m": 4.1,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.07,
+      "rect_m": [
+       0.0,
+       8.21,
+       0.0,
+       9.02
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       5.07,
+       8.21,
+       9.02,
+       11.26
+      ],
+      "ridge_m": 8.69
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.87,
+     "d_m": 5.63,
+     "top_m": 10.97,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.2 m to Wypusty, depth 11.3 m, eave about 8.1 m, top 10.1 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050153",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564942",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9847395,
+    53.8354479
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.47,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.75,
+      8.73
+     ]
+    },
+    {
+     "sill_m": 4.81,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.75,
+     5.24,
+     8.73
+    ],
+    "doors": [
+     {
+      "t_m": 5.24,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.7
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.67,
+     "d_m": 5.15,
+     "top_m": 10.6,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.5 m to Wypusty, depth 10.3 m, eave about 7.5 m, top 9.7 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564942",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564891",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9845272,
+    53.8351707
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.55,
+      7.73
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.55,
+     4.64,
+     7.73
+    ],
+    "doors": [
+     {
+      "t_m": 4.64,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.52
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.25,
+     "d_m": 4.82,
+     "top_m": 10.42,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.3 m to Wypusty, depth 9.6 m, eave about 5.6 m, top 9.5 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564891",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564951",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9848591,
+    53.8356068
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.86,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.7,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.5,
+      7.52
+     ]
+    },
+    {
+     "sill_m": 4.5,
+     "height_m": 1.7,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.5,
+     4.51,
+     7.52
+    ],
+    "doors": [
+     {
+      "t_m": 4.51,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.03,
+      "rect_m": [
+       0.0,
+       9.03,
+       1.33,
+       9.27
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       2.86,
+       9.03,
+       9.27,
+       12.79
+      ],
+      "ridge_m": 8.27
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.16,
+     "d_m": 6.39,
+     "top_m": 10.93,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.0 m to Wypusty, depth 12.8 m, eave about 6.9 m, top 10.0 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564951",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440049956",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9810244,
+    53.830942
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.46,
+      4.38,
+      10.21
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.46,
+     4.38,
+     7.29,
+     10.21
+    ],
+    "doors": [
+     {
+      "t_m": 7.29,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.01
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.08,
+     "d_m": 6.67,
+     "top_m": 9.91,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 11.7 m to Wypusty, depth 13.3 m, eave about 5.6 m, top 9.0 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440049956",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440049858",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9808791,
+    53.830757
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 6.5,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.52,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.26,
+      6.29
+     ]
+    },
+    {
+     "sill_m": 4.33,
+     "height_m": 1.52,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.26,
+     3.77,
+     6.29
+    ],
+    "doors": [
+     {
+      "t_m": 3.77,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "flat",
+      "ridge": "parallel",
+      "ridge_m": 6.5
+     }
+    ]
+   }
+  },
+  "evidence": "Measured from the GUGiK surface model: front 7.5 m to Wypusty, depth 11.9 m, eave about 6.5 m, top 6.5 m, roof flat (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440049858",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564949",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.983558,
+    53.8339646
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.68,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.5,
+      7.51
+     ]
+    },
+    {
+     "sill_m": 4.92,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.5,
+     4.5,
+     7.51
+    ],
+    "doors": [
+     {
+      "t_m": 4.5,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.81,
+      "rect_m": [
+       0.0,
+       9.01,
+       1.39,
+       9.41
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       4.68,
+       9.01,
+       9.41,
+       11.53
+      ],
+      "ridge_m": 8.51
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.15,
+     "d_m": 5.77,
+     "top_m": 11.71,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.0 m to Wypusty, depth 11.5 m, eave about 7.7 m, top 10.8 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564949",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564927",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9836084,
+    53.8340264
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.68,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.44,
+      7.22
+     ]
+    },
+    {
+     "sill_m": 4.92,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.44,
+     4.33,
+     7.22
+    ],
+    "doors": [
+     {
+      "t_m": 4.33,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.81,
+      "rect_m": [
+       0.0,
+       8.67,
+       1.34,
+       9.42
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       0.0,
+       4.2,
+       9.42,
+       11.53
+      ],
+      "ridge_m": 8.5
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.03,
+     "d_m": 5.77,
+     "top_m": 11.71,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.7 m to Wypusty, depth 11.5 m, eave about 7.7 m, top 10.8 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564927",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564857",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9834346,
+    53.8338133
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.11,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.5,
+      7.49
+     ]
+    },
+    {
+     "sill_m": 5.13,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.5,
+     4.49,
+     7.49
+    ],
+    "doors": [
+     {
+      "t_m": 4.49,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.69
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.14,
+     "d_m": 5.99,
+     "top_m": 11.59,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.0 m to Wypusty, depth 12.0 m, eave about 8.1 m, top 10.7 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564857",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564832",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9832827,
+    53.8336271
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.54,
+      7.7
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.54,
+     4.62,
+     7.7
+    ],
+    "doors": [
+     {
+      "t_m": 4.62,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.32,
+      "rect_m": [
+       0.0,
+       6.19,
+       0.0,
+       13.79
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       6.19,
+       9.24,
+       0.0,
+       9.22
+      ],
+      "ridge_m": 7.12
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.23,
+     "d_m": 6.89,
+     "top_m": 10.22,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.2 m to Wypusty, depth 13.8 m, eave about 5.6 m, top 9.3 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564832",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564944",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9831356,
+    53.8334525
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.44,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.4,
+      7.0
+     ]
+    },
+    {
+     "sill_m": 4.8,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.4,
+     4.2,
+     7.0
+    ],
+    "doors": [
+     {
+      "t_m": 4.2,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.5,
+      "rect_m": [
+       0.0,
+       8.39,
+       1.32,
+       11.29
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       3.06,
+       8.39,
+       11.29,
+       15.63
+      ],
+      "ridge_m": 9.02
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.94,
+     "d_m": 7.82,
+     "top_m": 11.4,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.4 m to Wypusty, depth 15.6 m, eave about 7.4 m, top 10.5 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564944",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564844",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9837963,
+    53.8342581
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.34,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.37,
+      6.86
+     ]
+    },
+    {
+     "sill_m": 4.75,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.37,
+     4.12,
+     6.86
+    ],
+    "doors": [
+     {
+      "t_m": 4.12,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.49
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 2.88,
+     "d_m": 6.37,
+     "top_m": 10.39,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 8.2 m to Wypusty, depth 12.7 m, eave about 7.3 m, top 9.5 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564844",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564691",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9839034,
+    53.8343933
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 7.97,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.67,
+      5.0,
+      11.67
+     ]
+    },
+    {
+     "sill_m": 5.06,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.67,
+     5.0,
+     8.33,
+     11.67
+    ],
+    "doors": [
+     {
+      "t_m": 8.33,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 11.35,
+      "rect_m": [
+       4.37,
+       13.33,
+       1.4,
+       16.87
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       0.0,
+       4.37,
+       11.92,
+       16.87
+      ],
+      "ridge_m": 9.62
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.67,
+     "d_m": 8.9,
+     "top_m": 12.25,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.3 m to Wypusty, depth 17.8 m, eave about 8.0 m, top 11.4 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564691",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564909",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9842295,
+    53.8348049
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.53,
+      7.66
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.53,
+     4.59,
+     7.66
+    ],
+    "doors": [
+     {
+      "t_m": 4.59,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 9.21
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.22,
+     "d_m": 6.74,
+     "top_m": 10.11,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.2 m to Wypusty, depth 13.5 m, eave about 5.6 m, top 9.2 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564909",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564933",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9844139,
+    53.8350282
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.54,
+      7.72
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.54,
+     4.63,
+     7.72
+    ],
+    "doors": [
+     {
+      "t_m": 4.63,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.37,
+      "rect_m": [
+       0.0,
+       6.28,
+       1.36,
+       14.73
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       6.28,
+       9.26,
+       1.36,
+       9.44
+      ],
+      "ridge_m": 7.09
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.24,
+     "d_m": 7.37,
+     "top_m": 10.27,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.3 m to Wypusty, depth 14.7 m, eave about 5.6 m, top 9.4 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564933",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050182",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9809082,
+    53.830794
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.67,
+      8.37
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.67,
+     5.02,
+     8.37
+    ],
+    "doors": [
+     {
+      "t_m": 5.02,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.04,
+      "rect_m": [
+       0.0,
+       10.05,
+       0.93,
+       8.5
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       5.7,
+       10.05,
+       8.5,
+       13.61
+      ],
+      "ridge_m": 7.77
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.52,
+     "d_m": 6.81,
+     "top_m": 10.94,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.0 m to Wypusty, depth 13.6 m, eave about 5.6 m, top 10.0 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050182",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440050015",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9817448,
+    53.8318593
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.56,
+      4.67,
+      10.89
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.56,
+     4.67,
+     7.78,
+     10.89
+    ],
+    "doors": [
+     {
+      "t_m": 7.78,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.27
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.36,
+     "d_m": 5.44,
+     "top_m": 11.17,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.4 m to Wypusty, depth 10.9 m, eave about 5.6 m, top 10.3 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440050015",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564941",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9827649,
+    53.83303
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.39,
+      4.17,
+      9.74,
+      12.52
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.39,
+     4.17,
+     6.95,
+     9.74,
+     12.52
+    ],
+    "doors": [
+     {
+      "t_m": 6.95,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.58
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.87,
+     "d_m": 5.51,
+     "top_m": 10.48,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 13.9 m to Wypusty, depth 11.0 m, eave about 5.6 m, top 9.6 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564941",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564696",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9828551,
+    53.8331329
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.55,
+      4.64,
+      10.83
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.55,
+     4.64,
+     7.73,
+     10.83
+    ],
+    "doors": [
+     {
+      "t_m": 7.73,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 10.34,
+      "rect_m": [
+       0.0,
+       11.26,
+       1.62,
+       9.52
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       3.16,
+       11.26,
+       0.0,
+       1.62
+      ],
+      "ridge_m": 6.41
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.33,
+     "d_m": 5.58,
+     "top_m": 11.24,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 12.4 m to Wypusty, depth 11.2 m, eave about 5.6 m, top 10.3 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564696",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564915",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9829949,
+    53.8332921
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.31,
+      3.94,
+      9.2
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.31,
+     3.94,
+     6.57,
+     9.2
+    ],
+    "doors": [
+     {
+      "t_m": 6.57,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 7.97
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.68,
+     "d_m": 5.45,
+     "top_m": 8.87,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.5 m to Wypusty, depth 10.9 m, eave about 5.6 m, top 8.0 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564915",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564817",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9840621,
+    53.8345961
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.5,
+      7.52
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.5,
+     4.51,
+     7.52
+    ],
+    "doors": [
+     {
+      "t_m": 4.51,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 7.84
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.16,
+     "d_m": 5.79,
+     "top_m": 8.74,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.0 m to Wypusty, depth 11.6 m, eave about 5.6 m, top 7.8 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564817",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440049874",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9811807,
+    53.831141
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.52,
+      7.58
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.52,
+     4.55,
+     7.58
+    ],
+    "doors": [
+     {
+      "t_m": 4.55,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 11.97
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.18,
+     "d_m": 5.44,
+     "top_m": 12.87,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 9.1 m to Wypusty, depth 10.9 m, eave about 8.4 m, top 12.0 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/440049874",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564946",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9823425,
+    53.8325501
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.43,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.33,
+      4.0,
+      9.33
+     ]
+    },
+    {
+     "sill_m": 3.79,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.33,
+     4.0,
+     6.67,
+     9.33
+    ],
+    "doors": [
+     {
+      "t_m": 6.67,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 6.23
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 3.73,
+     "d_m": 4.25,
+     "top_m": 7.13,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 10.7 m to Wypusty, depth 8.5 m, eave about 5.4 m, top 6.2 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564946",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-484959412",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.98301,
+    53.8333093
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.91,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.23,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.53,
+      4.6,
+      7.66,
+      10.72,
+      16.85,
+      19.92,
+      22.98
+     ]
+    },
+    {
+     "sill_m": 4.03,
+     "height_m": 1.23,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.53,
+     4.6,
+     7.66,
+     10.72,
+     13.79,
+     16.85,
+     19.92,
+     22.98
+    ],
+    "doors": [
+     {
+      "t_m": 13.79,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 10.16
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 8.58,
+     "d_m": 6.63,
+     "top_m": 11.06,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 24.5 m to Wypusty, depth 13.3 m, eave about 5.9 m, top 10.2 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/484959412",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564812",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9842249,
+    53.834799
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.45,
+      4.36,
+      10.17,
+      13.07
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.45,
+     4.36,
+     7.26,
+     10.17,
+     13.07
+    ],
+    "doors": [
+     {
+      "t_m": 7.26,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 9.77,
+      "rect_m": [
+       3.44,
+       14.53,
+       0.0,
+       34.64
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       0.0,
+       3.44,
+       16.03,
+       20.31
+      ],
+      "ridge_m": 6.89
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 5.08,
+     "d_m": 17.32,
+     "top_m": 10.67,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.5 m to Wypusty, depth 34.6 m, eave about 5.6 m, top 9.8 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564812",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439564718",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9848851,
+    53.8356414
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 5.6,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.48,
+      4.43,
+      7.38,
+      10.33,
+      13.28,
+      16.23,
+      22.13,
+      25.08,
+      28.04,
+      30.99,
+      33.94,
+      36.89
+     ]
+    },
+    {
+     "sill_m": 3.88,
+     "height_m": 1.1,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.48,
+     4.43,
+     7.38,
+     10.33,
+     13.28,
+     16.23,
+     19.18,
+     22.13,
+     25.08,
+     28.04,
+     30.99,
+     33.94,
+     36.89
+    ],
+    "doors": [
+     {
+      "t_m": 19.18,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 7.44,
+      "rect_m": [
+       1.87,
+       32.64,
+       0.0,
+       35.47
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       32.64,
+       38.36,
+       5.71,
+       27.26
+      ],
+      "ridge_m": 6.2
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       0.0,
+       1.87,
+       10.96,
+       35.47
+      ],
+      "ridge_m": 6.2
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       10.72,
+       16.58,
+       35.47,
+       38.94
+      ],
+      "ridge_m": 6.2
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 13.43,
+     "d_m": 19.47,
+     "top_m": 8.34,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 38.4 m to Wypusty, depth 38.9 m, eave about 5.6 m, top 7.4 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/439564718",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-1085184698",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9767684,
+    53.8295679
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.53,
+      4.6,
+      7.66,
+      13.79,
+      16.85,
+      19.91
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.53,
+     4.6,
+     7.66,
+     10.72,
+     13.79,
+     16.85,
+     19.91
+    ],
+    "doors": [
+     {
+      "t_m": 10.72,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 13.07,
+      "rect_m": [
+       8.47,
+       21.44,
+       0.0,
+       37.66
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       6.16,
+       8.47,
+       29.99,
+       45.94
+      ],
+      "ridge_m": 9.23
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       0.0,
+       6.16,
+       34.59,
+       37.66
+      ],
+      "ridge_m": 9.5
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 7.51,
+     "d_m": 22.97,
+     "top_m": 13.97,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 21.4 m to Wypusty, depth 45.9 m, eave about 8.4 m, top 13.1 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/1085184698",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-1085184699",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wypusty",
+  "anchors": {
+   "front": [
+    22.9773217,
+    53.8295783
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "eave_m": 8.4,
+   "plinth_m": 0.5,
+   "colors": {
+    "wall": "#d8d2c4",
+    "side": "#d8d2c4",
+    "trim": "#d8d2c4",
+    "plinth": "#8f8b84",
+    "roof": "#6f6f73",
+    "gable": "#d8d2c4",
+    "glass": "#5c676c",
+    "door": "#4d3a30",
+    "frame": "#f1efe8",
+    "rail": "#34302e",
+    "chimney": "#8a4a3c",
+    "stone": "#8f8b84"
+   },
+   "cornice": {
+    "height_m": 0.25,
+    "dentils": false
+   },
+   "storeys": [
+    {
+     "sill_m": 1.45,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "bays_t_m": [
+      1.42,
+      4.27,
+      9.96,
+      12.81
+     ]
+    },
+    {
+     "sill_m": 5.28,
+     "height_m": 1.75,
+     "width_m": 1.15,
+     "surround": false
+    }
+   ],
+   "front": {
+    "bays_t_m": [
+     1.42,
+     4.27,
+     7.12,
+     9.96,
+     12.81
+    ],
+    "doors": [
+     {
+      "t_m": 7.12,
+      "width_m": 1.05,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.4,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 13.27
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.98,
+     "d_m": 20.21,
+     "top_m": 14.17,
+     "size_m": [
+      0.7,
+      0.6
+     ]
+    }
+   ]
+  },
+  "evidence": "Measured from the GUGiK surface model: front 14.2 m to Wypusty, depth 40.4 m, eave about 8.4 m, top 13.3 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, Wypusty, September 2024 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/1085184699",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
  }
 ]

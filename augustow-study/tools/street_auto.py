@@ -207,11 +207,19 @@ def build(o):
 
 
 obs = json.loads((study / "heritage/street_obs.json").read_text())
-out = []
+# Measuring a house takes a moment and its result changes only with the observation, the footprint or this file.
+import hashlib
+cache_file = study / "city/street_auto.cache.json"
+cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+code = hashlib.sha1(Path(__file__).read_bytes() + json.dumps(TYPES, sort_keys=True).encode()
+                    + json.dumps(sorted((n, g.wkt) for n, g in roads)).encode()).hexdigest()
+out, kept = [], {}
 for o in obs:
     if f"building-osm-way-{o['way']}" not in feats:
         print("missing in scene:", o["way"], o["name"]); continue
-    e = build(o); out.append(e)
+    key = hashlib.sha1((code + json.dumps(o, sort_keys=True) + json.dumps(feats[f"building-osm-way-{o['way']}"]["geometry"])).encode()).hexdigest()
+    e = kept[key] = cache.get(key) or build(o); out.append(e)
     p = e["params"]; print(o["way"], o["name"][:38], "| eave", p["eave_m"], "| roof", p["roof"]["parts"][0])
 (study / "heritage/street_auto.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+cache_file.write_text(json.dumps(kept, ensure_ascii=False))
 print(len(out), "street entries written")
