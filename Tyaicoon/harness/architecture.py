@@ -318,6 +318,18 @@ def compile_architecture(context, buildings, geography, terrain=None):
             parts, ground_cover = recipe(root, spec, feature, frame, compile_model)
         else:
             parts, ground_cover = compile_model()
+        if spec.get("fences"):
+            from .fences import draw
+            from .scene_tiles import elevation
+
+            base = elevation(terrain, 0, lon, lat) if terrain else 0.0
+
+            def ground(x, z):
+                return elevation(terrain, 0, lon + x / metres_lon, lat - z / METRES_PER_DEGREE_LAT) - base if terrain else 0.0
+
+            around = Model()
+            draw(around, spec["fences"], local, ground)
+            parts = [*parts, *around.parts]
         for ring in ground_cover:
             _clear_paths(Polygon([(lon + x / metres_lon, lat - z / 111132) for x, z in ring]), geography)
         result.append(

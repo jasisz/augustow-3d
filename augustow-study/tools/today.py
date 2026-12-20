@@ -26689,5 +26689,115 @@ def _chreptowicza_block(h):
     return E
 
 
+def _konopnickiej_blocks(h):
+    """Five blocks of one system with their painted ends to ul. Konopnickiej: ranges of mountains in warm tones, and a pair in a kayak on number 6."""
+    E, add, pane, leaf, stack, many, balcony, levels, place, face, disc, gable_mark, put = _blocks(h, "ul. Marii Konopnickiej, Augustów")
+    high = levels(16.6, 5, 2.82, 1.5)
+    # number: way, anchor, left and right edge of the end wall, length, tones from the sky down to the ground, rails
+    rows = {"6": (244225470, [22.9945649, 53.8481418], 0, 10.4, 59.5, ["#c9c3b2", "#c2b09c", "#bb9a8c"], ["#b5736a", "#a9a49a", "#b98a78"]),
+            "8": (244225469, [22.9947105, 53.8484535], 0, 11.0, 60.4, ["#cfcdb9", "#d3bfa3", "#cfa596", "#bd8580"], ["#b5654f", "#a85a4a", "#c98a70"]),
+            "10": (243158160, [22.9948561, 53.8487652], 0, 11.2, 59.6, ["#c9c7b0", "#c9b184", "#bd9152", "#8d5a45"], ["#a5584a", "#9c6a4a", "#b5764f"]),
+            "12": (243157986, [22.9950046, 53.8490828], 0, 11.3, 59.6, ["#d3cfb9", "#d6c5a0", "#d3a98a", "#c08570"], ["#c98a5f", "#b5654f", "#d6a57a"]),
+            "14": (243157983, [22.9951712, 53.8494356], 22.2, 34.2, 46.3, ["#d6d2b5", "#dcbf85", "#d99a62", "#c07a50"], ["#cf7f4a", "#d9a05f", "#b5654f"])}
+    for nr, (way, anchor, a, b, deep, tones, rails) in rows.items():
+        wide = b - a
+
+        def paint(o, a=a, b=b, deep=deep, tones=tones, nr=nr, wide=wide):
+            for k, tone in enumerate(tones[1:]):                                        # the walls turn darker towards the ground
+                top = (9.9, 7.1, 4.25)[k] if len(tones) == 4 else (7.1, 4.25)[k]
+                for side, line, p, q in (("left", a, 0, deep), ("right", b, 0, deep), ("back", deep, a, b)):
+                    o.box(side, line, p, q, 0, .012 + .004 * k, 1.15, top, tone)
+            if nr == "6":
+                blue, orange = "#8d9aa5", "#d96f3a"
+                o.box("front", 0, a, b, 0, .015, 1.15, 16.5, blue)
+                for k, y in enumerate((1.9, 2.9)):
+                    for i in range(8):
+                        o.shape("front", 0, disc(a + .9 + 1.1 * i + .5 * (k % 2), y, .24), "#dfe3e4", out=.03, rows=6)
+                for i in range(4):
+                    for k in range(3):
+                        o.shape("front", 0, disc(a + .8 + .9 * i, 9.6 + .9 * k, .2), "#6f7d88", out=.03, rows=6)
+                for k in range(5):                                                       # a white zigzag up the right edge
+                    y = 3.8 + 1.5 * k
+                    o.shape("front", 0, [(b - 1.6, y), (b - .9, y + .75), (b - 1.6, y + 1.5), (b - 1.15, y + 1.5), (b - .45, y + .75), (b - 1.15, y)], ("#e6e9e6", "#a9c9b8")[k % 2], out=.03, rows=10)
+                o.shape("front", 0, [(a + 1.0, 7.2), (a + 2.6, 6.2), (a + 7.6, 5.7), (a + 9.0, 6.4), (a + 8.2, 5.2), (a + 5.4, 4.9), (a + 2.2, 5.3)], "#5f7583", out=.032, rows=14)
+                o.shape("front", 0, [(a + 1.0, 8.6), (a + 3.0, 8.0), (a + 7.4, 8.0), (a + 9.2, 8.8), (a + 8.2, 7.0), (a + 5.5, 6.4), (a + 2.6, 6.9)], orange, out=.045, rows=18)
+                o.shape("front", 0, [(a + 1.9, 8.1), (a + 8.2, 8.2), (a + 8.0, 7.8), (a + 2.4, 7.7)], "#f0a56f", out=.055, rows=6)
+                for x, shirt, hair in ((a + 4.0, "#c9a58a", "#4a3530"), (a + 5.9, "#3f4a55", "#2f2a2a")):
+                    o.shape("front", 0, [(x - .7, 8.0), (x + .7, 8.0), (x + .5, 9.7), (x - .5, 9.7)], shirt, out=.05, rows=10)
+                    o.shape("front", 0, [(x - .4, 8.1), (x + .4, 8.1), (x + .38, 9.4), (x - .38, 9.4)], "#e0853f", out=.056, rows=8)
+                    o.shape("front", 0, disc(x, 10.25, .46, .55), hair, out=.05, rows=12)
+                    o.shape("front", 0, disc(x, 10.1, .33, .42), "#dcae90", out=.058, rows=10)
+                for x0, y0, x1, y1 in ((a + 1.9, 13.0, a + 5.2, 8.6), (a + 4.7, 8.5, a + 8.4, 11.2)):
+                    o.shape("front", 0, [(x0, y0), (x0 + .12, y0 + .1), (x1 + .12, y1 + .1), (x1, y1)], "#e8dfd0", out=.062, rows=26)
+                o.shape("front", 0, [(a + 1.4, 14.2), (a + 2.0, 14.0), (a + 2.3, 12.7), (a + 1.9, 12.6)], orange, out=.066, rows=12)
+                o.shape("front", 0, [(a + 8.1, 11.2), (a + 8.6, 10.9), (a + 9.2, 11.9), (a + 8.8, 12.1)], orange, out=.066, rows=10)
+            else:
+                tall = [(11.9, ((0, 11.2), (.2, 12.6), (.45, 10.6), (.7, 13.4), (1, 10.4))), (8.6, ((0, 8.4), (.3, 10.4), (.55, 7.8), (.8, 9.2), (1, 7.4))), (4.6, ((0, 4.0), (.25, 5.4), (.5, 7.2), (.75, 4.6), (1, 5.8)))]
+                for k, (_, ridge) in enumerate(tall):                                   # three ranges, the nearest the darkest
+                    o.shape("front", 0, [(a, 1.15), *((a + wide * u, y) for u, y in ridge), (b, 1.15)], tones[k + 1], out=.02 + .012 * k, rows=36)
+                o.text("front", 0, (a + b) / 2, 12.2 if nr == "10" else 14.6, .62, f"M. KONOPNICKIEJ {nr}", "#5f4a40", out=.07)
+            for t in ((.35, .7) if nr in "6814" else (.75,)):
+                pane(o, "front", 0, a + wide * t - .6, a + wide * t + .6, .25, 1.05, panes=2)
+            if nr == "14":
+                o.block(0, 29.1, 46.2, 55.3, -.5, 3.6, tones[0], "#6f6d6a")
+                for k in range(5):
+                    pane(o, "back", 55.3, 2 + 5.2 * k, 4.2 + 5.2 * k, 1.1, 2.6)
+        sunny = ". P W W P W W w P W W P W w W P W W P W P" if nr != "14" else ". P W W P W w P W W P W W P W P"
+        entry = "W W S w W W W S w W W W S w W W W S w W" if nr != "14" else "W W S w W W W S w W W W S w W W"
+        put(way, {"6": "Blok z kajakarzami na szczycie"}.get(nr, "Blok z malowanymi górami") + f", ul. Marii Konopnickiej {nr}", anchor, [(a, b, 0, deep, high)],
+            [("right", b, 0, deep, sunny, 0), ("left", a, 0, deep, entry, 0)],
+            dict(wall=tones[0], plinth="#6b4a44", rails=rails, out=1.0, slab="#b5afa2", glazed=5, porch=tones[-1], canopy="#5a4540", post="#5a4540", door="#6b4a40"),
+            f"{wide:.1f} x {deep:.1f} m, five storeys, 16.6 m to the edge of the flat roof.",
+            ("a block whose end wall to the street is one great painting: two people in an orange kayak on grey-blue water, white dots below and a zigzag up the edge. The words painted there are left out. " if nr == "6" else
+             "a block painted as a range of mountains: cream above, warm tones in jagged steps down to a brown plinth, the address high on the end wall. ")
+            + "Seen: the end to the street and the nearest third of both long sides; the order of cells further on is drawn regularly and is an estimate.", "1975 to 1990, blocks of large prefabricated slabs by their shape; insulated and painted between 2005 and 2024.", paint,
+            stacks=tuple(((a + b) / 2, deep * u, 16.8) for u in (.15, .4, .65, .88)))
+
+    # --- 11: the clinic in the forest, a slate-blue tower beside long walls of grey-green
+    o = _School(h)
+    slate, moss, dark = "#82868e", "#9c9c8c", "#3c4046"
+    o.body(.3, 11.5, 3.4, 17.6, 19.4, plinth_m=.3, color=slate)
+    o.body(11.4, 40.3, 5.5, 24.6, 15.4, plinth_m=.3)
+    o.body(40.2, 59.2, 11.6, 32.4, 15.2, plinth_m=.3)
+    o.body(21.6, 40.4, 24.5, 32.0, 15.1, plinth_m=.3)
+    o.body(2.4, 11.5, 17.5, 24.6, 15.5, plinth_m=.3)
+    o.block(5.0, 23.6, 24.5, 32.4, -.5, 4.6, moss, "#6f6d6a")
+    for a, b, c, d, y in ((.3, 11.5, 3.4, 17.6, 19.4), (11.5, 40.3, 5.5, 24.6, 15.4), (40.3, 59.2, 11.6, 32.4, 15.2)):
+        o.block(a - .1, b + .1, c - .1, d + .1, y, y + .2, "#4a4e52", "#6f6d6a")
+    o.block(30.0, 38.2, 5.45, 12, 15.3, 16.6, moss, "#6f6d6a")
+    o.block(30, 58.5, 18, 26, 15.3, 18.9, "#8d9294", "#6f6d6a")                       # the plant floor set back on the roof
+    o.block(30.0, 42.5, 0, 5.6, -.5, 4.2, dark, "#54585c")
+    pane(o, "front", 0, 30.6, 37.6, .2, 2.9, "#2f3338", panes=6)
+    o.box("front", 0, 37.9, 42.5, 0, .04, -.4, 4.2, "#2f3338")
+    floors = (1.1, 4.55, 8.0, 11.45)
+    for y in (*floors, 14.95):
+        for t in (6.6, 9.3):
+            pane(o, "front", 3.4, t - .75, t + .75, y, y + 1.9, "#4a4e52", panes=2)
+    for k in range(10):                                                                  # a chequered corner at the top of the tower
+        for r in range(2):
+            o.box("front", 3.4, .35 + .55 * k, .9 + .55 * k, 0, .03, 18.3 + .55 * r, 18.85 + .55 * r, ("#a5504a", "#d5d2cb")[(k + r) % 2])
+    for y in floors:
+        for t in (13.2, 15.9, 17.5, 21.0, 22.6, 25.2, 26.9):
+            pane(o, "front", 5.5, t - .65, t + .65, y, y + 1.75, "#33373c", panes=2)
+        if y > 4.6:
+            for t in (31.5, 33.2, 36.2):
+                pane(o, "front", 5.5, t - .65, t + .65, y, y + 1.75, "#33373c", panes=2)
+        for t in (42.4, 45.0, 48.2, 51.4, 54.4, 57.0):
+            pane(o, "front", 11.6, t - .6, t + .6, y, y + 1.6, "#33373c", panes=2)
+        for k in range(6):
+            pane(o, "right", 59.2, 13.2 + 3.2 * k, 14.6 + 3.2 * k, y, y + 1.6, "#33373c", panes=2)
+        for k in range(10):
+            pane(o, "back", 32.4 if k > 5 else 32.0, 23.4 + 3.6 * k, 24.8 + 3.6 * k, y, y + 1.6, "#33373c", panes=2)
+        for k in range(3):
+            pane(o, "left", .3, 5.2 + 4 * k, 6.6 + 4 * k, y, y + 1.7, "#33373c", panes=2)
+    o.box("front", 18, 52, 58.4, 0, .05, 16.0, 18.3, "#4f8078")                          # green glass up on the roof
+    for t in (19.2, 24.0, 28.6):
+        o.box("front", 5.5, t - .05, t + .05, 0, .1, 0, 15.3, "#4a4e52")
+    add(o, 540504600, "Szara klinika w lesie, ul. Marii Konopnickiej 11", [22.99585, 53.850896], [[.3, 11.5, 3.4, 17.6], [11.5, 40.3, 5.5, 24.6], [40.3, 59.2, 11.6, 32.4]], dict(wall=moss, roof="#6a6866", plinth="#6f7376"),
+        "59 x 33 m in several wings, four storeys of 15.3 m, a tower of five storeys 19.4 m high at the southern end, a floor of machinery set back on the roof up to 18.9 m.",
+        "a hospital of grey walls behind a trimmed hedge: a slate-blue tower with a row of red and white chequers at its top corner, long grey-green walls with dark paired windows, a black porch with glass, green glazing up at the northern end. Signs are left out. Seen: the whole front and the tower's corner; the northern wall and the rear are estimates.", "2005 to 2015 in its present form.", base=0.0)
+    return E
+
+
 def entries(h):
-    return _clear_eaves(_tartaczna(h) + _chreptowicza(h) + _rajgrodzka(h) + _szkoly(h) + _kilinskiego(h) + _sienkiewicza(h) + _zabia(h) + _polna(h) + _wierzbna(h) + _mlynska(h) + _koscielna(h) + _skorupki(h) + _hoza(h) + _kopernika(h) + _mickiewicza(h) + _nowomiejska(h) + _zlota(h) + _mlodosci(h) + _wilcza(h) + _srodmiescie(h) + _osiedlowa(h) + _chwalczewskiego(h) + _wilcza_more(h) + _licealna(h) + _norwida(h) + _orzeszkowej(h) + _sosnowa(h) + _rajgrodzka_west(h) + _rajgrodzka_west2(h) + _rajgrodzka_west3(h) + _rajgrodzka_west4(h) + _storczykowa(h) + _studzieniczna_rest(h) + _wiejska_barn(h) + _rear_houses(h) + _chreptowicza_block(h))
+    return _clear_eaves(_tartaczna(h) + _chreptowicza(h) + _rajgrodzka(h) + _szkoly(h) + _kilinskiego(h) + _sienkiewicza(h) + _zabia(h) + _polna(h) + _wierzbna(h) + _mlynska(h) + _koscielna(h) + _skorupki(h) + _hoza(h) + _kopernika(h) + _mickiewicza(h) + _nowomiejska(h) + _zlota(h) + _mlodosci(h) + _wilcza(h) + _srodmiescie(h) + _osiedlowa(h) + _chwalczewskiego(h) + _wilcza_more(h) + _licealna(h) + _norwida(h) + _orzeszkowej(h) + _sosnowa(h) + _rajgrodzka_west(h) + _rajgrodzka_west2(h) + _rajgrodzka_west3(h) + _rajgrodzka_west4(h) + _storczykowa(h) + _studzieniczna_rest(h) + _wiejska_barn(h) + _rear_houses(h) + _chreptowicza_block(h) + _konopnickiej_blocks(h))

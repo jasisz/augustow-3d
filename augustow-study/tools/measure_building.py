@@ -10,16 +10,17 @@ from shapely.geometry import shape
 from shapely.ops import transform
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent))
-from gugik_heights import read_window, bilinear
+from gugik_heights import mosaic, bilinear
 
 study = Path(sys.argv[1]); scene = json.loads(Path(sys.argv[2]).read_text())
 t = Transformer.from_crs(4326, 2180, always_xy=True)
 feats = {b["id"]: b for b in scene["buildings"]["features"]}
 polys = {w: transform(t.transform, shape(feats[f"building-osm-way-{w}"]["geometry"])) for w in sys.argv[3:]}
-W_, S_, E_, N_ = [f(v) for f, v in zip((min, min, max, max), zip(*[p.bounds for p in polys.values()]))]
-gx, gy, ground, _ = read_window(study / "gugik/nmt.asc", W_ - 30, S_ - 30, E_ + 30, N_ + 30)
-sx, sy, surf, _ = read_window(study / "gugik/nmpt.asc", W_ - 30, S_ - 30, E_ + 30, N_ + 30)
+NMT = [study / "gugik/nmt.asc", *sorted((study / "city/gugik").glob("nmt_*.asc"))]
+NMPT = [study / "gugik/nmpt.asc", *sorted((study / "city/gugik").glob("nmpt_*.asc"))]
 for way, poly in polys.items():
+    window = [v + s for v, s in zip(poly.bounds, (-30, -30, 30, 30))]
+    gx, gy, ground, _, _ = mosaic(NMT, *window); sx, sy, surf, _, _ = mosaic(NMPT, *window)
     rect = list(poly.minimum_rotated_rectangle.exterior.coords)[:4]
     e = [np.array(rect[(i + 1) % 4]) - np.array(rect[i]) for i in range(4)]
     i = int(np.argmax([np.linalg.norm(v) for v in e[:2]]))

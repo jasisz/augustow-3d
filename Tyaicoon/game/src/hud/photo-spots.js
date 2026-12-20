@@ -52,7 +52,14 @@ export function installPhotoSpots(hud, {photos, controls, model, canvas, standin
   hud.append(outline, card);
   const print = document.createElement('img');
   print.hidden = true;
-  print.addEventListener('error', () => { print.hidden = true; });
+  // A dropped connection must not lose the picture: ask again a few times, and only then show the city alone.
+  let asked = 0, again = 0;
+  const load = src => { clearTimeout(again); asked = 0; print.src = src; };
+  print.addEventListener('error', () => {
+    if (asked++ >= 3) { print.hidden = true; return; }
+    const src = print.getAttribute('src');
+    again = setTimeout(() => { print.removeAttribute('src'); print.src = src; }, 400 * 2 ** asked);
+  });
   outline.append(print);
   let shown = null, turn = 0;
 
@@ -88,7 +95,8 @@ export function installPhotoSpots(hud, {photos, controls, model, canvas, standin
     card.replaceChildren(text);
     print.hidden = !(photo.image && photo.aspect);
     if (!print.hidden) {
-      Object.assign(print, {src: `${import.meta.env?.BASE_URL ?? '/'}photos/${photo.image}`, alt: photo.title});
+      print.alt = photo.title;
+      load(`${import.meta.env?.BASE_URL ?? '/'}photos/${photo.image}`);
       const fade = document.createElement('label'), slider = document.createElement('input');
       fade.className = 'photo-fade';
       Object.assign(slider, {type: 'range', min: 0, max: 100, value: 100, ariaLabel: tr('Fade between the city and the photograph')});

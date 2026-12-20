@@ -97,6 +97,8 @@ ROOFS = [
 ]
 
 MORE = json.loads((Path(__file__).resolve().parents[1] / "heritage/roofs-1944.json").read_text())["roofs"]
+MISREAD = {"H172",                                                        # a pale path on the river bank by Spartak, not a roof
+           "H049"}                                                        # the house that still stands at Chreptowicza 10: the photograph lies some metres off there
 GREY = ["#6f675a", "#625a4e", "#7b7161", "#5a5148"]
 TYPE = (" The photograph from the air proves that it stood; boards, windows and roofing follow the ordinary timber buildings of the town and are an estimate.")
 
@@ -163,6 +165,8 @@ def houses(ghost, taken=(), kept=()):
     rows = [(n, key, ring, high, where, None) for n, (key, ring, high, where) in enumerate(ROOFS, 314)]
     rows += [(n, f"H{n - 499:03d}", r["corners"], None, "second survey, exposure " + r["photo"], r) for n, r in enumerate(MORE, 500)]
     for number, key, ring, high, where, more in rows:
+        if key in MISREAD:
+            continue
         a, b, w, deep, inward = frame(ring)
         for d in (max(deep, min(9, deep * 1.5)), deep):
             corners = [a, b, (b[0] + inward[0] * d, b[1] + inward[1] * d), (a[0] + inward[0] * d, a[1] + inward[1] * d)]

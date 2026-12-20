@@ -192,6 +192,39 @@ def statue():
                 sources=[OSM("node", 3867385463), LOOKED])
 
 
+WELL = (23.097082, 53.8600617)
+
+
+def old_well(ghost):
+    """The well as it stood between the wars: four posts under an open frame of rafters, and a statue of stone beside it."""
+    P = _Parts()
+    beam, post, ring, stone = "#b08d62", "#a5835a", "#8d8980", "#a39d92"
+    for x in (-1.3, 1.3):
+        for y in (-1.3, 1.3):
+            P.box((x, y), (.2, .2), -.3, 2.75, post, 0)
+            P.beam((x * 1.12, y * 1.12, 2.8), (0, 0, 4.3), .16, .16, beam)
+    for s in (-1.3, 1.3):
+        P.beam((-1.55, s, 2.8), (1.55, s, 2.8), .18, .2, beam)
+        P.beam((s, -1.55, 2.8), (s, 1.55, 2.8), .18, .2, beam)
+    P.box((0, 0), (.12, .12), 4.15, 5.0, post, 0)
+    P.beam((-.25, 0, 4.8), (.25, 0, 4.8), .06, .06, post)
+    P.drum(.52, .5, -.2, .95, ring, sides=20)
+    P.drum(.42, .42, .9, .96, "#2e3234", sides=20)
+    at = (2.9, 1.1)                                                    # the statue on its tapering pedestal
+    P.box(at, (1.2, 1.2), -.3, .18, stone, 0)
+    P.drum(.52, .42, .18, 1.35, stone, at, 4)
+    P.drum(.42, .34, 1.35, 2.2, stone, at, 4)
+    P.drum(.26, .2, 2.2, 3.1, "#8a857b", at, 12)
+    P.drum(.24, .1, 3.1, 3.5, "#8a857b", at, 12)
+    P.ball(at, (.24, .24), 3.45, 3.75, "#8a857b")
+    g = ghost(708, "Studzienka w Studzienicznej", WELL, (0, -1), 4, 4, {}, "")
+    g["entry"].update(recipe="stacked_shapes", params=dict(parts=P),
+                      evidence="From one photograph of the years between the wars (National Digital Archive; looked at, not copied): four squared posts, an open frame of rafters without any roofing, a concrete ring, "
+                               "and beside it a statue on a tapering stone pedestal. The place is that of today's well; the sizes and the colours are estimates.")
+    g["entry"].pop("anchors")
+    return [g]
+
+
 def monuments():
     return [altar(), well(), statue()]
 

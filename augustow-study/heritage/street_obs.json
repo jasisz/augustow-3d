@@ -9120,5 +9120,761 @@
   "storeys": 2,
   "wall": "#d8d2c4",
   "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039856,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039927,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039834,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 1085122220,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042804,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039907,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039815,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042800,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039919,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039757,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042762,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042737,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042797,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042780,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042674,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042806,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 1085122157,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042812,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042709,
+  "street": "Tartaczna",
+  "name": "Dom, ul. Tartaczna",
+  "where": "Tartaczna",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039896,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039857,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039935,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 1191273973,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039946,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039932,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039906,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039921,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039915,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039911,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039703,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039849,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039876,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039923,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039660,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039943,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039924,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440039888,
+  "street": "Klubowa",
+  "name": "Dom, ul. Klubowa",
+  "where": "Klubowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247399579,
+  "street": "Konopnickiej",
+  "name": "Dom, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247399580,
+  "street": "Konopnickiej",
+  "name": "Dom, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247399581,
+  "street": "Konopnickiej",
+  "name": "Dom, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247399582,
+  "street": "Konopnickiej",
+  "name": "Dom, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247399578,
+  "street": "Konopnickiej",
+  "name": "Dom, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247399583,
+  "street": "Konopnickiej",
+  "name": "Dom, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247399584,
+  "street": "Konopnickiej",
+  "name": "Dom, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247399587,
+  "street": "Konopnickiej",
+  "name": "Dom, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247407874,
+  "street": "Konopnickiej",
+  "name": "Dom, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439594905,
+  "street": "Konopnickiej",
+  "name": "Pawilon, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 439594848,
+  "street": "Konopnickiej",
+  "name": "Pawilon, ul. Marii Konopnickiej",
+  "where": "Marii Konopnickiej",
+  "storeys": 1,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042676,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042726,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042679,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042653,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042753,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042716,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 1085122153,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042663,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 1085122163,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 440042808,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 1085122164,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 1085122154,
+  "street": "Świerkowa",
+  "name": "Dom, ul. Świerkowa",
+  "where": "Świerkowa",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162945,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162933,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162934,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162951,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162930,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162936,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162943,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162942,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162947,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162949,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162950,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162932,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162939,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162946,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162941,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162937,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162935,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162929,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162944,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247163047,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247163045,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247163046,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247163050,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
+ },
+ {
+  "way": 247162931,
+  "street": "Staszica",
+  "name": "Dom, ul. Stanisława Staszica",
+  "where": "Stanisława Staszica",
+  "storeys": 2,
+  "wall": "#d8d2c4",
+  "seen": "measured only; the front is written in tools/."
  }
 ]

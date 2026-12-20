@@ -4315,7 +4315,7 @@ E += [_sienkiewicza7(), _parsonage(), _wojska13(), _rynek7()]
 # Streets walked house by house in Street View; each file holds its fronts and the date range of every house.
 import importlib.util
 import sys
-for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla", "rajgrodzka"):
+for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla", "rajgrodzka", "lipowiec", "konopnickiej", "swierkowa", "staszica", "koszary"):
     _spec = importlib.util.spec_from_file_location(_street, f"tools/{_street}.py")
     _module = sys.modules[_street] = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_module)
@@ -4344,6 +4344,10 @@ _spec.loader.exec_module(_baraki)
 _new = _studzieniczna.houses(globals(), _today) + _wskazane.houses(globals(), _today) + _podworka.houses(globals(), _today) + _baraki.houses(globals(), _today)
 import willa  # noqa: E402
 _new += willa.houses(globals(), _today)
+import z_profilu  # noqa: E402
+_new += z_profilu.entries(entry)
+import chreptowicza  # noqa: E402
+_new += chreptowicza.entries(entry)
 E = [e for e in E if e["target"] not in {n["target"] for n in _new}] + _new
 
 # Whole streets recorded house by house (tools/street_auto.py); a hand-made entry above always wins.
@@ -4354,7 +4358,7 @@ if os.path.exists("heritage/street_auto.json"):
 
 # Roofs whose ridge the height model shows running the other way (tools/roof_check.py).
 for _way, _parts, _ridge in (("244872038", (1,), "parallel"), ("241440043", (0, 2), "parallel"), ("244870154", (0,), "parallel"), ("245869499", (0,), "parallel"),
-                             ("245868093", (0,), "parallel"), ("244877279", (0,), "parallel"), ("244877280", (0,), "parallel"), ("245272661", (0,), "perpendicular")):
+                             ("245868093", (0,), "parallel"), ("244877279", (0,), "parallel"), ("244877280", (0,), "parallel")):
     for _e in E:
         if _e["target"].endswith("-" + _way):
             for _k in _parts:

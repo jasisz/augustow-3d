@@ -220,7 +220,7 @@ def treeless():
 def sides(root):
     """The strips along the streets of the old centre, where today's lawns lie and only trodden earth did."""
     roads = [LineString(line) for way, line in lines(root).values() if tags(way).get("highway") in ROADS[:7] and len(line) > 1]
-    return unary_union([r.intersection(TOWN).buffer(13) for r in roads if r.intersects(TOWN)])
+    return unary_union([r.intersection(TOWN).buffer(8.5) for r in roads if r.intersects(TOWN)])
 
 
 def cover(document, bbox, houses, strip):

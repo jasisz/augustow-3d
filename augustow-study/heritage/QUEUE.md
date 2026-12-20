@@ -236,7 +236,7 @@ Punkty widokowe: 309 ścian w centrum (Rynek, 3 Maja, Mostowa, Wojska Polskiego,
 Zrobione (tools/sides.py): Rynek, 3 Maja, Mostowa, Wojska Polskiego, Kościelna, ks. Skorupki, Hoża, Zygmuntowska, Kilińskiego, Sienkiewicza, Młyńska, Wybickiego (większość boków za drzewami), Rybacka, na ile widać boki. W toku: Nadrzeczna, Portowa, Wierzbna (zmierzone najlepiej widoczne ściany; zostały ukośne widoki). DALEJ: pozostałe ulice, od centrum na zewnątrz.
 
 ## Dawniej: do odtworzenia z pamięci mieszkańca
-- **Spartak** – przypomniany dwa razy; miejsce i wygląd do ustalenia.
+- **Spartak** – zrobiony 2026-12-20 (`tools/spartak.py`).
 - **Stodoła nad Neckiem** – PRL (podane przez mieszkańca); miejsce, lata i wygląd do ustalenia.
 - **Motel** – powojenny, dziś go nie ma; miejsce i lata do ustalenia. Powojenny, więc nie pasuje do widoku przedwojennego: osobna decyzja, jak pokazywać budynki PRL-u.
 
@@ -315,3 +315,17 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [x] Białe, niepewne domy porównane po kolei ze zdjęciami z 1944: 61 z dachem zostaje w kolorze, 256 bez dachu wypada; na biało zostały tylko okolice poza zdjęciami (około 60, głównie wsie za lasem)
 - [x] Trzecie przejście: razem 177 zaginionych domów i stodół w `heritage/roofs-1944.json`; w mieście nie widać już pominiętych dachów
 - [x] Drugi przegląd zdjęć z 1944: 146 kolejnych domów i stodół, których dziś nie ma (`heritage/roofs-1944.json`); zwykłe zaginione domy pokazane w deskach, nie na biało
+- [x] Ulice w „Dawniej” przestały być łyse: 42 km płotów, bram i słupów, ok. 4 tys. drzewek, grządki (`tools/ploty.py`, silnik `harness/fences.py`)
+- [x] Spartak (`tools/spartak.py`), śluza ze zwodzonym mostem i tratwami (`tools/sluza.py`), spalony dom Kościelna 16 w „Dawniej” (`tools/z_profilu.py`)
+- [x] „Dziś”: Klubowa i Tartaczna (`tools/lipowiec.py`), chatki Chreptowicza (`tools/chreptowicza.py`; w 1944 stał tylko nr 10), Konopnickiej (`tools/konopnickiej.py`, bloki i klinika w `tools/today.py`), Świerkowa (`tools/swierkowa.py`)
+- [x] Konopnickiej 3 (ewidencja, lata 30.) w obu widokach
+- [ ] Konopnickiej 16 (ewidencja aug-034, ok. 1930): pod tym numerem nie ma budynku na mapie; ustalić, który to dom
+- [x] Długi dom robotników tartaku, Tartaczna 30 (55 m, stał w 1944), w obu widokach (`tools/swierkowa.py`)
+- [x] „Dziś”: Staszica, 24 domy (`tools/staszica.py`); zostają 3, 7, 40–46
+- [x] Ratusz z trzech pocztówek: wieża przy froncie, skrzydła pod przyczółkami (`tools/dawny.py`)
+- [x] Koszary 1, 3, 5, 11, 13, 15 odwrócone frontem we właściwą stronę (`tools/koszary.py`); ceglane w „Dawniej” parterowe, bo piętro jest z innej cegły (oszacowanie)
+- [x] Wielka Synagoga w rozmiarze z murów widocznych w 1944 (36 × 20 m), Jatke z gankiem, nowy Bejt Midrasz po drugiej stronie Zygmuntowskiej (miejsce oszacowane), studzienka w Studzienicznej sprzed wojny
+- [ ] Koszary nr 17 i 19 (szkoła): obejrzeć fronty tak samo
+- [ ] dziedzictworegionalne.pl: otwarte archiwum zdjęć regionu, przejrzeć Augustów
+- [ ] Do „Dawniej” ze starych fotografii na Facebooku (tylko do oglądania): dom Ślusarskich na Długiej ok. 1910, pierzeje rynku z 1915, biały budynek nad Neckiem 1933
+- [ ] Duży dom na Zarzeczu spalony w lipcu 2023: dokładny adres
