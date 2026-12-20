@@ -394,3 +394,21 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 - [ ] Hotele nad Neckiem (tools/wczasowa.py): Laguna, BPIS, hotel przystani, Nadrzeczna 147A i 147B, 147C (1135268666 + 1135268676); Forest House z barem nad woda (nie ma go w OSM); domki letniskowe jako typ (tools/domki.py); Krolowa Woda nad Sajnem; Stacja Wypoczynkowa, Kolejowa 1.
 - [x] Nowe bloki (tools/ziolowa.py): Ziolowa 10, Ruciana 8, Mietowa 4 i 6 (Mietowa widziana tylko z daleka).
 - [ ] Nowe bloki dalej: Arnikowa 10B-10D i Miodowa 17 (tools/bloki_arnikowa.py), Villa Park przy Wypoczynkowej (tools/wczasowa.py), nowy blok przy Ziolowej (nie ma go w OSM, wyglad ze strony dewelopera: biale sciany, szara blacha na gorze, szczyty, szklane balkony).
+- [ ] Dawniej: pusty plac wzdluz 3 Maja zaraz za rynkiem (uwaga uzytkownika, stare zdjecia pokazuja zabudowe) - sprawdzic lotnicze 1944 i widoki z wiezy.
+- [ ] Laznia miejska: dziwny budynek z boku poczatku Laziennej (pamiec miejscowa, niepewne) - sprawdzic i ewentualnie wstawic do Dawniej. Ulica Szkolna: przejsc cala, dzis i dawniej.
+
+## Podrzucone 20 grudnia 2026 (odhaczać po kolei)
+
+- [ ] Dziura wzdłuż 3 Maja od rynku w „Dawniej”: na zdjęciu z 1944 długie cienie dwóch piętrowych domów, mniej więcej na miejscu dzisiejszych nr 4 i 6. Postawić białe domy, sprawdzić pocztówkę z wieży.
+- [ ] Każda „dziura” przy głównych ulicach w „Dawniej” jest podejrzana: przejść Rynek, 3 Maja, Mostową, Wojska Polskiego, Kościelną, Skorupki, Młyńską ze zdjęciem z 1944.
+- [ ] Dawna łaźnia miejska, Łazienna 8 (powojenna, tylko „Dziś”); w „Dawniej” mykwa przy Łaziennej 6 (rozebrana 1968–69).
+- [ ] Szkolna cała, dziś i dawniej. Perełka: Szkolna 5, dom z czerwonej cegły w żółte pasy (stoi na zdjęciu z 1944, więc i do „Dawniej”).
+- [ ] Skośne płoty w „Dawniej”: poprawione w tools/ploty.py (płot idzie linią ulicy i załamuje się pod kątem prostym); obejrzeć.
+- [ ] Powiatowy Urząd Pracy (Mickiewicza 2, relacja 3302017) wyrzucić z „Dawniej”, a w „Dziś” go zrobić.
+- [ ] Ulica Gęsia w „Dawniej” jako prawdziwa ulica (dziś chodnik 300179570).
+- [ ] Bloki-statki: Młyńska 26, 28, 30 i Gęsia 2: nadbudówki, bulaje, dziób nad szczytem (tools/flota.py).
+- [ ] 3 Maja 39: jeden blok, który mapa tnie wzdłuż na dwa (tools/flota.py).
+- [ ] Inne takie sklejki, duże niezrobione bryły przy zrobionych domach: 245471695 i 245474245 (za Mostową 12A i 12B), 245869498 (Wojska Polskiego 6), 245848015 (Wilcza 2), 1389162666 (3 Maja 54A), 245866532 (WP 30A), 439575966 (Partyzantów 40), 440236400 (Kopernika 4), 245272618 (Tytoniowa 6), 440039755 (Robotnicza 1), 440236424 (Jaćwieska 18), 1085184711 (Mostowa 10), 439564903 (WP 32), 1085184762 (Skorupki 9).
+- [ ] Nowy blok przy Ziołowej według obrazka dewelopera; reszta hoteli i pensjonatów (lista wyżej).
+- [ ] Drewniane synagogi: przy dawnej drodze do stodół między 3 Maja a Skorupki oraz na Mostowej.
+- [ ] Turystyczna 12A (1191552931), blok z 2017–23, siedzi w „Dawniej” przez pomyłkę.

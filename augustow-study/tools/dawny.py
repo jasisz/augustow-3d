@@ -41,7 +41,8 @@ import z_wiezy
 import rozebrane_ulice
 import willa
 import wskazane
-from shapely.geometry import Point, Polygon
+from shapely.affinity import translate
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
@@ -442,6 +443,59 @@ def sawmill():
     return [tall, *pale, chimney]
 
 
+STREETS = ("primary", "secondary", "tertiary", "residential", "unclassified", "living_street")
+
+
+def clear_the_streets(root, ghosts, standing, old, metres):
+    """No house stands on a carriageway. A lost house read from the air or from the tower lies within a few metres of its true place, so it steps aside;
+    one that finds no room goes. A standing house with nothing to show its age, on a street of 1944, is of after the war: its way is returned."""
+    tags = lambda e: {t.get("k"): t.get("v") for t in e.findall("tag")}  # noqa: E731
+    nodes = {n.get("id"): (float(n.get("lon")), float(n.get("lat"))) for n in root.iter("node")}
+    axes = {}
+    for way in root.iter("way"):
+        if tags(way).get("highway") in STREETS:
+            points = [nodes[n.get("ref")] for n in way.findall("nd") if n.get("ref") in nodes]
+            if len(points) > 1:
+                axes[way] = LineString(metres(points))
+    # A nameless street read off the photographs that runs beside a known one, or through houses that stood, is a misread track.
+    read = [w for w in axes if w.get("id").startswith("98000") and not tags(w).get("name")]
+    firm = unary_union([line for w, line in axes.items() if w not in read]).buffer(26)
+    for way in read:
+        line = axes[way]
+        if line.intersection(firm).length > .65 * line.length and line.length > 60 or sum(p.intersection(line.buffer(2.6, cap_style=2)).area for w, p in standing if w in old and p.distance(line) < 3) > 15:
+            print("misread track:", way.get("id"), round(line.length), "m")
+            root.remove(way)
+            del axes[way]
+    lines = [line.buffer(2.6, cap_style=2) for line in axes.values()]
+    roads = STRtree(lines)
+    covered = lambda plan: sum(lines[i].intersection(plan).area for i in roads.query(plan))  # noqa: E731
+    late = {way for way, plan in standing if way not in old and covered(plan) > 5}
+    print("undated houses on a street of 1944, left out:", sorted(late))
+    plans = {way: plan for way, plan in standing if way not in late} | {g["way"]: Polygon(metres(g["ring"])) for g in ghosts}
+    for g in list(ghosts):
+        number, plan = int(g["way"]) - 9_000_000_000, plans[g["way"]]
+        if not 200 <= number <= 800 or number in (287, 288, 289, 702) or covered(plan) < 2:
+            continue
+        near = [p for way, p in plans.items() if way != g["way"] and p.distance(plan) < 12]
+        here = sum(p.intersection(plan).area for p in near)
+        for far, turn in ((r, a) for r in range(1, 10) for a in range(16)):
+            dx, dy = far * math.cos(turn * math.pi / 8), far * math.sin(turn * math.pi / 8)
+            moved = translate(plan, dx, dy)
+            if covered(moved) < .5 and sum(p.intersection(moved).area for p in near) <= here + 1:
+                step = lambda p: (p[0] + dx / KX, p[1] + dy / KY)  # noqa: E731, B023
+                g["ring"] = [step(p) for p in g["ring"]]
+                g["entry"]["anchors"] = {k: list(step(v)) for k, v in g["entry"]["anchors"].items()}
+                plans[g["way"]] = moved
+                print("off the street:", number, far, "m")
+                break
+        else:
+            print("no room beside the street:", number, round(covered(plan)), "m2")
+            if number >= 300:
+                ghosts.remove(g)
+                del plans[g["way"]]
+    return late
+
+
 def main():
     area = json.loads((HERE / "area.json").read_text())
     # The terrain grid must cover exactly the area: cut whole cells out and move the bounds onto them.
@@ -517,8 +571,10 @@ def main():
             else:
                 for tag in element.findall("tag"):
                     element.remove(tag)
-        elif element.tag == "relation" and t.get("amenity") == "parking":
+        elif element.tag == "relation" and (t.get("amenity") == "parking" or "building" in t):          # the one building drawn so is the employment office, of after the war
             root.remove(element)
+        elif "building" in t and re.match(r"Starostwo|Żagielek|Augustów Ag1|Dom zakonny|Plebania|Urząd", t.get("name", "")):          # who is in the house today
+            element.remove(next(x for x in element.findall("tag") if x.get("k") == "name"))
         elif "highway" in t and (name := OLD_NAMES.get(t.get("name"))):
             next(x for x in element.findall("tag") if x.get("k") == "name").set("v", name)
     root[:] = [e for e in root if not (e.tag == "node" and tags(e).get("historic") in ("monument", "memorial"))]
@@ -537,6 +593,9 @@ def main():
     for g in ghosts:
         plan = Polygon(metres(g["ring"])).buffer(1)
         gone |= {ways[i][0].get("id") for i in tree.query(plan) if ways[i][2].intersects(plan)}
+        # A house that has stood since then is no hole: a lost one that merely touches it from the side leaves it alone.
+        if int(g["way"]) >= 9_000_000_200:
+            gone -= {way for way, shape in still if (m := Polygon(metres(list(shape.exterior.coords)))).intersects(plan) and m.intersection(plan).area < .2 * m.area}
     gone -= z_wiezy.BESIDE                                                                     # they share a wall with a lost house and still stand
     print("replaced by lost buildings:", sorted(gone))
     modelled = {m["target"][17:]: m["name"] for m in json.loads((HERE / "architecture.json").read_text())}
@@ -557,12 +616,22 @@ def main():
     for way in root.iter("way"):
         if way.get("id") in nadnetta.UNPAVED:
             next(x for x in way.findall("tag") if x.get("k") == "surface").set("v", "ground")
+    goose = [nodes[n.get("ref")] for n in next(w for w in root.iter("way") if w.get("id") == "300179570").findall("nd")]
     plan1944.modern(root)
     water, dug, filled = plan1944.shores(root)
     plan1944.streets(root, water)
     plan1944.suburbs(root, [plan.centroid for w, _, plan in ways if w.get("id") not in gone and not (known.get(w.get("id"), {}).get("built", [None])[0] or 0) > 1944], metres)
+    # Gesia: a street then, a walk between the blocks now (told by a resident), on the line of that walk.
+    lane, spots = ET.Element("way", id="9800009000", version="1", timestamp="2026-12-20T00:00:00Z"), goose
+    for k, (lon, lat) in enumerate(spots):
+        root.insert(0, ET.Element("node", id=f"98000090000{k:02}", version="1", timestamp="2026-12-20T00:00:00Z", lat=f"{lat:.7f}", lon=f"{lon:.7f}"))
+        ET.SubElement(lane, "nd", ref=f"98000090000{k:02}")
+    for key, value in (("highway", "residential"), ("name", "Gęsia"), ("surface", "ground"), ("width", "5"), ("lanes", "1")):
+        ET.SubElement(lane, "tag", k=key, v=value)
+    root.append(lane)
     for way in root.iter("way"):
         z_wiezy.old_street(way)
+    gone |= clear_the_streets(root, ghosts, [(w.get("id"), plan) for w, _, plan in ways if w.get("id") not in gone], old, metres)
     root[:] = [e for e in root if not (e.tag == "way" and z_wiezy.old_walk(e))]
     z_wiezy.pave(root)
     # Shops, offices and other places of today say nothing about the old town; house numbers and streets stay.

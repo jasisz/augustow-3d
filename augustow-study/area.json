@@ -23251,23 +23251,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-217424476": {
-   "height_m": 15.6,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "kamienica",
-    "wall_color": "#e8e2d2",
-    "roof_color": "#626262",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-217424477": {
    "height_m": 16.6,
    "height_status": "Derived",
@@ -129719,6 +129702,10 @@
  "surveyed_trees_file": "trees.json",
  "surveyed_cover_file": "lawns.json",
  "gone_ways": [
+  {
+   "way": "217424476",
+   "evidence": "The rear strip of the block at 3 Maja 39, drawn twice too deep on the map; the whole block is modelled on way 440237139 (tools/flota.py)."
+  },
   {
    "way": "71001897",
    "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."

@@ -31,7 +31,7 @@ CLEAR = [((-296, 78), (-318, 150), (-243, 243), (-222, 222), (-262, 78)), ((-60,
          ((1127, 408), (1200, 388), (1222, 486), (1142, 505)),                                                      # the bare slope before the seminary
          ((2812, 1192), (2862, 1166), (2888, 1215), (2868, 1256), (2838, 1248)),
          ((204, -70), (290, -126), (304, -105), (218, -48))]                                                          # Długa before the three lost houses                                     # the clearing before the villa with the turret
-NAMES = dict(R03="Jasna kamienica z balkonem, Rynek 40", R04="Niski dom z podestem, Rynek 39", R05="Niski dom ze schodami, Rynek 38", R06="Niski jasny dom, Rynek 36", R07="Dom z wysokim szczytem, Rynek 34",
+NAMES = dict(C11="Łaźnia żydowska (mykwa), ul. Łazienna 6 (nie istnieje)", R03="Jasna kamienica z balkonem, Rynek 40", R04="Niski dom z podestem, Rynek 39", R05="Niski dom ze schodami, Rynek 38", R06="Niski jasny dom, Rynek 36", R07="Dom z wysokim szczytem, Rynek 34",
              R08="Mały biały domek, Rynek 33", R09="Budka przy rynku", F02="Ciemny dom ze szczytem, Rynek przy Wierzbnej", M="Młyn parowy", C01="Narożny dom ze ściętym rogiem, Rynek 24",
              C02="Niski sklep pod drzewem, Rynek 25", C04="Dom ze szczytem, Rynek 27", C05="Dom z balkonem pod szczytem, Rynek 27", C07="Druga kamienica w paski, w podwórzu",
              B01="Ciemny dom pod jasną blachą, ul. Młyńska", B05="Narożny sklep, 3 Maja 23 (przed przebudową)", B08="Długi drewniany dom, ul. Skorupki", B19="Biały dom z siedmioma oknami, ul. Młyńska")
@@ -798,6 +798,8 @@ def houses(ghost, taken=(), kept=()):
             extra["left"] = extra["right"] = extra.pop("sides")
         k.update(extra)
         name = NAMES.get(key) or ("Szopa" if shed else "Jasny dom" if pale else "Drewniany dom") + {"A": " przy Mostowej", "B": " między 3 Maja a Młyńską", "C": " za rynkiem", "R": " przy rynku"}[b["view"]]
+        if key == "C11":
+            b = dict(b, notes=(b["notes"] or "").rstrip(".") + ". A roof stands here on the aerial photograph of 1944 too; the ritual bath with a bathhouse stood at Lazienna 6 between the wars and was pulled down in 1968 or 1969 (Virtual Shtetl), so this long house is most likely it")
         seen = f"Seen on {WHERE[b['view']]}: {(b['notes'] or '').rstrip('.')}. Place, size and heights worked out from the perspective ({b['confidence']} confidence)."
         g = house(ghost, number, name, corner, f, w, d, e, max(r, e + .8), seen, **k)
         g["entry"]["evidence"] = seen + " No measurements survive: the hidden sides and the colours are estimated."

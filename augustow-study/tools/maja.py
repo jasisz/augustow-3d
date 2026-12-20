@@ -17,7 +17,7 @@ DATES = {
     "244949321": (1895, 1930, "yellow brick with a gabled attic"), "244949311": (1925, 1960, "public building with an arched attic"),
     "244949319": (1880, 1930, "single-storey house with a niche in its gable"), "244949315": (1880, 1935, "plain single-storey house"),
     "244949313": (1850, 1920, "low house with a steep roof"), "217424465": (1870, 1935, "long public building on a fieldstone foot"),
-    "217424476": (1955, 1970, "three-storey block of flats"), "245877675": (1920, 1965, "public building, dormers and entrance later"),
+    "245877675": (1920, 1965, "public building, dormers and entrance later"),
     "245877674": (1950, 1975, "cube house with a balcony"), "245877676": (1900, 1945, "two-storey house with two doors"),
     "245877218": (1992, 2008, "new brick house with a bay"), "245877217": (1900, 1939, "two-storey house with wide window frames"),
     "245877216": (1930, 1975, "two-storey house, front redone"), "245877212": (1970, 1995, "tall narrow house on a brick foot"),
@@ -157,13 +157,6 @@ def entries(h):
          storeys=[dict(sill_m=1.7, height_m=1.75, width_m=1.2, bays_t_m=[t for k, t in enumerate(long) if k not in (3, 4)]), dict(sill_m=5.3, height_m=1.6, width_m=1.2, bays_t_m=long)],
          front=dict(doors=[]), blocks=[*stairs(10.0, 14.4, .9, 5, "#b3ada2", pad=1.3), *flat_opening(12.1, 2.3, .95, 3.5, "#c9c6bd", "#dcdcd5"), *flat_opening(12.1, 1.5, .95, 3.2, "#4f463f", "#c9c6bd", .1), *rail(10.0, 10.04, -1.25, .9, color="#6d4a3f"), *rail(14.4, 25.0, -1.4, .7, color="#6d4a3f", step=1.4),
                                        dict(rect_m=[14.4, 25.0, -1.45, 0], from_m=-.4, to_m=.55, color="#b3ada2", top="#b3ada2"), dict(rect_m=[0, 40.4, -.06, 0], from_m=0, to_m=.9, color="#a08c7a", top="#a08c7a")])
-    flats = [1.5 + 2.63 * k for k in range(18)]
-    pairs = (4, 5, 9, 10, 14, 15)
-    town("217424476", "Blok, ul. 3 Maja 39", "three storeys of flats in peach plaster, a brown foot, white windows in pale frames and pairs of small balconies with iron railings.",
-         dict(wall="#e8cdb2", trim="#efe9dd", plinth="#7a4a3e", roof="#6a5048", frame="#f6f5f0", door="#8a5a48", glass="#56636a", rail="#4b3630", chimney="#7a4436"), plinth_m=.7, cornice=dict(height_m=.35),
-         storeys=[dict(sill_m=y, height_m=1.45, width_m=1.3, bays_t_m=flats) for y in (1.5, 4.2, 6.9)],
-         front=dict(doors=[], balconies=[dict(t_m=flats[k], width_m=1.8, level_m=y, depth_m=.75) for k in pairs for y in (3.75, 6.45)]),
-         facades=dict(back=dict(bays_m=flats, doors=[dict(t_m=t, width_m=1.4, height_m=2.4, steps=2) for t in (9.4, 22.5, 36)], color="#e8cdb2")), chimneys=[dict(t_m=t, d_m=5.6, top_m=15.2, size_m=[1.2, .7]) for t in (13, 18, 24, 33)])
     ten = [1.6, 4.6, 7.4, 10.0, 12.8, 15.6, 18.4, 21.2, 24.0]
     town("245877675", "Gmach, ul. 3 Maja 43", "a white office building: ten windows with small blocks under the sills, four red dormers at the left, a red brick foot and a wide brown canopy over the entrance steps at the right.",
          dict(wall="#f0efeb", trim="#d9d7d0", surround="#e3e1da", plinth="#a8503c", roof="#7d4a40", frame="#f8f7f3", door="#50585c", stone="#b5a595", glass="#56646c", chimney="#8a5040"), eave_m=8.2, plinth_m=1.0, cornice=dict(height_m=.35), string_courses_m=[1.05],

@@ -96,6 +96,37 @@ ROOFS = [
     ('G089', [(-393.6, -421.4), (-380.1, -428.9), (-376.9, -423.2), (-390.4, -415.7)], None, 'Wojska Polskiego'),
 ]
 
+# Roofs missed by both surveys, found by laying the rebuilt old town over the photographs: holes in the frontages of the main streets and behind them.
+GAPS = [
+    ('K01', [(-65.5, 109.7), (-51, 100), (-46.5, 106.7), (-60.8, 116.5)], 9, '3 Maja, the first house off the market'),
+    ('K02', [(-46, 95), (-29, 83.5), (-24.5, 90.5), (-42, 102)], 9, '3 Maja, the second house off the market'),
+    ('K03', [(-15.2, 108.7), (-6.2, 102.7), (-1.2, 110.2), (-10.2, 116.2)], 7, '3 Maja, north side'),
+    ('K04', [(61.2, 53.4), (69.7, 47.9), (73.7, 54.4), (65.2, 59.9)], None, '3 Maja, north side'),
+    ('K05', [(177.5, -56.6), (183.0, -60.1), (188.0, -50.6), (182.0, -46.6)], None, '3 Maja, south side'),
+    ('K06', [(255.5, -43.1), (270.5, -54.1), (274.5, -48.6), (259.5, -37.6)], 5, 'Hoża'),
+    ('K07', [(54.6, 235.1), (63.6, 228.1), (67.6, 233.1), (58.6, 240.1)], None, 'behind Mostowa'),
+    ('K08', [(15.6, 158.1), (26.6, 151.1), (30.6, 157.6), (20.1, 164.6)], 5, 'Młyńska'),
+    ('K09', [(65, 124), (80, 114.5), (84, 120.5), (69, 130)], 6, 'Kilińskiego'),
+    ('K10', [(66.3, 315.9), (74.8, 326.4), (68.7, 331.6), (60.2, 321.1)], 5, 'Mostowa'),
+    ('K11', [(109.6, 336.4), (123.3, 327.9), (128.3, 334.9), (115.3, 343.4)], 6, 'Mostowa, corner of Sienkiewicza'),
+    ('K12', [(85.3, 310.4), (91.3, 318.4), (97.3, 313.9), (91.3, 305.9)], None, 'Mostowa'),
+    ('K13', [(109.3, 285.4), (122.3, 275.4), (126.3, 281.4), (113.3, 291.4)], 4, 'behind Mostowa'),
+    ('K14', [(88.3, 262.4), (99.3, 255.4), (102.3, 260.4), (91.3, 267.4)], None, 'behind Mostowa'),
+    ('K15', [(-161, -24), (-151, -30.8), (-146.5, -24), (-156.5, -17)], 6, 'Wojska Polskiego, off the market'),
+    ('K16', [(-150.5, -31.1), (-140, -38.2), (-135.5, -31.5), (-146, -24.4)], 6, 'Wojska Polskiego, off the market'),
+    ('K17', [(-162, -39), (-152, -46.5), (-147, -40), (-157, -32)], 4, 'yard off the market'),
+    ('K18', [(-162, -57), (-137, -73), (-133.5, -67.5), (-158.5, -51.5)], 4, 'yard off the market'),
+    ('K19', [(-136, -17), (-124, -24), (-120.5, -18), (-132.5, -11)], None, 'Wojska Polskiego, off the market'),
+    ('K20', [(-132, -54), (-123, -60), (-119.5, -55), (-128, -49)], None, 'yard off the market'),
+    ('K21', [(-330, -101), (-318, -108), (-315, -103), (-327, -96)], 4, 'Wojska Polskiego'),
+    ('K22', [(34, -51), (48.5, -61.6), (52.5, -56.2), (38, -45.6)], 5, 'Skorupki'),
+    ('K23', [(21, -71), (31, -77.5), (36.5, -69), (27, -63)], 6, 'Skorupki'),
+    ('K24', [(-316.7, -0.3), (-294.7, -14.3), (-289.7, -6.3), (-311.7, 7.7)], 7, 'Żabia'),
+    ('K25', [(-292.7, -16.3), (-281.7, -23.3), (-277.7, -16.3), (-288.7, -9.3)], 6, 'Żabia'),
+    ('K26', [(-365.7, -6.3), (-354.7, -13.3), (-350.7, -6.3), (-361.7, 0.7)], None, 'Żabia'),
+    ('K27', [(-190.9, 228.7), (-178.9, 220.6), (-173.7, 228.8), (-185.7, 236.8)], 6, 'north-western side of the market'),
+]
+
 MORE = json.loads((Path(__file__).resolve().parents[1] / "heritage/roofs-1944.json").read_text())["roofs"]
 MISREAD = {"H172",                                                        # a pale path on the river bank by Spartak, not a roof
            "H049"}                                                        # the house that still stands at Chreptowicza 10: the photograph lies some metres off there
@@ -164,6 +195,7 @@ def houses(ghost, taken=(), kept=()):
     out = []
     rows = [(n, key, ring, high, where, None) for n, (key, ring, high, where) in enumerate(ROOFS, 314)]
     rows += [(n, f"H{n - 499:03d}", r["corners"], None, "second survey, exposure " + r["photo"], r) for n, r in enumerate(MORE, 500)]
+    rows += [(n, key, ring, high, where, None) for n, (key, ring, high, where) in enumerate(GAPS, 720)]
     for number, key, ring, high, where, more in rows:
         if key in MISREAD:
             continue

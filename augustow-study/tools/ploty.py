@@ -2,7 +2,7 @@
 
 The views from the basilica tower (z_wiezy.py) show every street of the town closed this way: pickets and blind boards from one house to the next, gates to the yards,
 gardens with low trees behind, saplings by the pavement and poles with cross arms along the paved streets. The aerial photographs of October 1944 show the
-same dark lines between the plots. Where exactly each fence ran is an estimate: from the corner of a house to the corner of its neighbour.
+same dark lines between the plots. Where exactly each fence ran is an estimate: from the corner of a house along the street and square back to its neighbour.
 """
 import math
 import random
@@ -138,17 +138,27 @@ def lay(root, plans, water, closed, open_fields, trees):
                 kind = "boards" if pick.random() < (.75 if long < 12 else .3) else "pickets"
                 height = round(pick.uniform(1.6, 1.95) if kind == "boards" else pick.uniform(1.05, 1.35), 2)
                 d0, d1 = max(d0, half + 1.6), max(d1, half + 1.6)
-                d = lambda s: d0 + (d1 - d0) * (s - s0) / long  # noqa: B023, E731
+                # Two houses at unequal distances from the street: the fence keeps to the street and turns square back to the farther one, it never cuts across the plots.
+                step = (d0, d1) if abs(d1 - d0) > 1.2 else None
                 if long < 4.2:
-                    fence(beside(line, side, s0, s1, d0, d1), "gate", 1.9, colour)
+                    e0, e1 = (max(step),) * 2 if step else (d0, d1)
+                    fence(beside(line, side, s0, s1, e0, e1), "gate", 1.9, colour)
                     continue
+                if step:
+                    d0 = d1 = min(step)
+                d = lambda s: d0 + (d1 - d0) * (s - s0) / long  # noqa: B023, E731
                 g = s0 + .8 if pick.random() < .5 else s1 - 4.0                                                      # the gate to the yard beside a house
                 gate = beside(line, side, g, g + 3.2, d(g), d(g + 3.2))
                 fence(gate, "gate", 1.9 if kind == "boards" else 1.5, colour, 2.4)
                 for a, b in ((s0, g), (g + 3.2, s1)):
                     if b - a > .6:
                         taken_before = len(taken)
-                        part = clear(beside(line, side, a, b, d(a), d(b)))
+                        run = list(beside(line, side, a, b, d(a), d(b)).coords)
+                        if step and a == s0 and step[0] > d0 + .3:
+                            run.insert(0, beside(line, side, s0, s0 + .5, step[0], step[0]).coords[0])
+                        if step and b == s1 and step[1] > d1 + .3:
+                            run.append(beside(line, side, s1, s1 + .5, step[1], step[1]).coords[0])
+                        part = clear(LineString(run))
                         for old in taken[:taken_before]:
                             if old.intersects(part) and not old.buffer(-1.3).intersects(gate):
                                 part = part.difference(old)
