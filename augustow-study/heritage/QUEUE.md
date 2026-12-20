@@ -371,5 +371,5 @@ Guessing failed: the ten houses 58-40 were drawn as steep gables to the street; 
 
 Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharskiego 3, 4, 5, 7, 9, 11, 12, 13, 14, 15 (plywalnia).
 - Nie widziane: podworko Sucharskiego 7, tyl plywalni, boki Sucharskiego 9 od sasiadow. Westerplatte 7 we wrzesniu 2024 bylo w rusztowaniach: kolory do sprawdzenia.
-- Zostaly: Sucharskiego 2 (sklep, szare panele), 6 i 8 (szaroniebieski narozny, pietro w blasze), 8C (apteka blekitna z lukowymi oknami), obok niedokonczony dom z pustakow.
+- [x] Dokonczone: Sucharskiego 2 (blok nad sklepem), 6, 8c (apteka), 8d (niedokonczony dom z pustakow), 8e (narozny sklep), 10, 10a z przybudowka; Westerplatte 1a i 1b; biurowiec z wygietym narozem przy Brzostowskiego (237779587). Nieogladane: podworko Sucharskiego 2 i 8e, wejscia Westerplatte 1a, dlugie boki biurowca. Zostal automat: niski budynek 629977917 przed 1b, garaze 245272767 i 245274324, sklep 1086560757.
 - Pozniej, jezeli bedzie zrodlo: prawdziwa pogoda zamiast samej pory roku (setWeather w game/src/weather.js).
