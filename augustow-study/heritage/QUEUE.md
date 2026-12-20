@@ -375,4 +375,7 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 - Pozniej, jezeli bedzie zrodlo: prawdziwa pogoda zamiast samej pory roku (setWeather w game/src/weather.js).
 - Przewiez (59 budynkow, glownie domki nad woda): brak Street View na calej ulicy (sprawdzone 2026-12-20 w pieciu miejscach). Czeka na zdjecia; frontow nie zgadywac.
 - [x] Turystyczna 43-69 (tools/turystyczna.py): 43, 45, 47, 49, 51, 53, 55, 57, 63, 65, 67, 69 z plotami. 41 zamazany w Street View; 49A, 59 i 61 w glebi, prawie niewidoczne.
-- [ ] Turystyczna dalej: bloki 6, 8, 10, 12, 12A; 1-31 (czesc za drzewami), 77, 79A, 81. Potem Bluszczowa.
+- [x] Turystyczna 6, 8, 10, 12 (punktowce) i bialy blok 12A z dwoma skrzydlami.
+- [x] Uwaga mieszkanca: Partyzantow 2 i 34a byly zgadywane zza drzew i wyszly zle. Zrobione od nowa (tools/partyzantow_drewno.py). Stary Dom 34a to jeden budynek przeciety na mapie na dwie czesci (247404175 i 247404178).
+- [ ] Wniosek: przejrzec inne wpisy z "only glimpses", "hidden", "estimated" w opisie i obejrzec je z drugiej ulicy oraz ze starszych lat; sprawdzic, czy dom nie jest na mapie przeciety.
+- [ ] Turystyczna dalej: osiedle lesnikow 1-21 (trzy powtarzalne typy, nadlesnictwo pod 19), 23-31, 77, 79A, 81. Potem Bluszczowa.

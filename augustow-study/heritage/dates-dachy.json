@@ -5278,5 +5278,29 @@
   ],
   "how": "aerial",
   "note": "no roof of this plan on the aerial photographs of October 1944 (compared by eye)"
+ },
+ "247404175": {
+  "built": [
+   null,
+   1944
+  ],
+  "how": "aerial",
+  "note": "the photographs of October 1944 show one long shadow of about 17 m here, longer than those of the neighbours: the whole two-storey house, which the map cuts in two"
+ },
+ "247404178": {
+  "built": [
+   null,
+   1944
+  ],
+  "how": "aerial",
+  "note": "the photographs of October 1944 show one long shadow of about 17 m here, longer than those of the neighbours: the whole two-storey house, which the map cuts in two"
+ },
+ "247404170": {
+  "built": [
+   null,
+   1944
+  ],
+  "how": "aerial",
+  "note": "a roof with its shadow stands at this place on the photographs of October 1944"
  }
 }
