@@ -23,6 +23,7 @@ import plywalnia
 import dates
 import drewniane
 import garrison
+import robotnicza  # noqa: E402
 import rozebrane
 import nadnetta
 import widok
@@ -603,6 +604,8 @@ def main():
             drewniane.dress(m)
         elif way == "439594717":                                                               # the boards over the burnt gable are of our time
             m.update(params=dict(m["params"], blocks=[b for b in m["params"]["blocks"] if b.get("shape") != "panel"]))
+        elif way in robotnicza.DATES:
+            robotnicza.before(m)
         elif way == "245162697":
             m.update(params=dluga.halicki(m["params"]), evidence=dluga.HALICKI + m["evidence"])
         elif way == "245162694":

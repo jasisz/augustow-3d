@@ -4,35 +4,19 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 2527 | 0 | 88 | 5986 |
-| boki | 2 | 980 | 1633 | 5986 |
-| tył | 0 | 44 | 2571 | 5986 |
-| wiek | 109 | 3227 | 5040 | 225 |
+| front | 2550 | 0 | 88 | 5963 |
+| boki | 2 | 980 | 1656 | 5963 |
+| tył | 0 | 44 | 2594 | 5963 |
+| wiek | 112 | 3227 | 5037 | 225 |
 
 ## Zabytki
 
 | Budynek | Czego brakuje | Skąd wygląd | Skąd wiek | Gdzie |
 |---|---|---|---|---|
-| Aleja Kardynała Stefana Wyszyńskiego 2 (245272610) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85791, 23.00510 |
 | ul. Tartaczna 19 (440039855) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85414, 23.03103 |
-| Aleja Kardynała Stefana Wyszyńskiego 4 (198310970) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85913, 23.00549 |
 | budynek bez adresu (440039735) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85606, 23.02911 |
-| ul. Turystyczna 39 (440039821) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85345, 23.02696 |
-| ul. Leśna 4 (440039783) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85395, 23.02630 |
-| ul. Robotnicza 5 (440039700) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85536, 23.02797 |
-| ul. Leśna 10 (440039677) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85545, 23.02742 |
-| ul. Leśna 12 (440039732) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85582, 23.02791 |
-| ul. Robotnicza 3 (440039920) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85497, 23.02782 |
 | budynek bez adresu (440039651) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85631, 23.02870 |
-| ul. Jeziorna 29 (440039887) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85586, 23.03136 |
-| ul. Robotnicza 2 (440039854) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85452, 23.02814 |
-| ul. Robotnicza 1 (440039850) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85400, 23.02738 |
-| ul. Jeziorna 12 (440039900) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85511, 23.03325 |
-| ul. Turystyczna 79 (1191273904) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85392, 23.04918 |
 | ul. Wojska Polskiego 18 (245868092) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.84172, 22.97681 |
-| ul. Kolejowa 11 (289952370) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85240, 23.02525 |
-| ul. Leśna 8 (440039809) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85501, 23.02701 |
-| ul. Leśna 6 (440039799) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85429, 23.02653 |
 | Bazylika Najświętszego Serca Pana Jezusa (220584432) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84291, 22.98136 |
 | Szkoła w dawnych koszarach, ul. 1 Pułku Ułanów Krechowieckich 19 (245272741) | boki, tył | Street View | rejestr zabytków | 53.85798, 23.00888 |
 | Dom Turysty (Zajazd Hetman), ul. Sportowa 1 (245170407) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.86200, 22.99923 |
@@ -43,6 +27,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dawne koszary z dwiema ceglanymi wieżami, ul. 1 Pułku Ułanów Krechowieckich 3 (245272661) | boki, tył | Street View | rejestr zabytków | 53.85848, 23.00587 |
 | Budynek b. Zarządu Wodnego, ul. 29 Listopada 5 (247400029) | boki, tył | zdjęcia z Wikimedia Commons, panoramy | rejestr zabytków | 53.84285, 22.99270 |
 | Dawne koszary z ceglaną wieżą, ul. 1 Pułku Ułanów Krechowieckich 1 (245272682) | boki, tył | Street View | rejestr zabytków | 53.85863, 23.00521 |
+| Dom z żółtej cegły przy koszarach, ul. Wyszyńskiego 4 (198310970) | boki, tył | Street View | rejestr zabytków | 53.85913, 23.00549 |
 | Dworzec kolejowy Augustów, ul. Kolejowa 13 (70993213) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.85239, 23.02615 |
 | Dwie kamienice, Rynek Zygmunta Augusta 15 (244868322) | boki, tył | Street View, panoramy | rejestr zabytków | 53.84325, 22.97780 |
 | Dom Drzewiarza, ul. Tartaczna 19 (440039663) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.85397, 23.03078 |
@@ -56,23 +41,38 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Stara Poczta – budynek główny, ul. Wybickiego 1 (246273171) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.83994, 22.99235 |
 | Kamienica (poczta), Rynek Zygmunta Augusta 3 (244869344) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84378, 22.98009 |
 | Kamienica, ul. 3 Maja 25 (244949310) | boki, tył | Street View | rejestr zabytków | 53.84296, 22.98370 |
+| Dom robotników tartaku, ul. Turystyczna 39 (440039821) | boki, tył | Street View | rejestr zabytków | 53.85345, 23.02696 |
 | Yacht Klub Polski (Willa Prezydenta), Dąbek 6 (245272671) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.86008, 23.01957 |
 | Dom parterowy, Rynek Zygmunta Augusta 21 (róg Polnej) (241440043) | boki, tył | Street View, panoramy | rejestr zabytków | 53.84410, 22.97608 |
 | Stara Poczta – oficyna w podwórzu (246273166) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84008, 22.99269 |
+| Dom robotników tartaku, ul. Leśna 4 (440039783) | boki, tył | Street View | rejestr zabytków | 53.85395, 23.02630 |
 | Kamienica sklepowa, Rynek Zygmunta Augusta 7 (244869487) | boki, tył | panoramy, zdjęcia z Map Google | rejestr zabytków | 53.84350, 22.97971 |
+| Dom robotników tartaku, ul. Robotnicza 5 (440039700) | boki, tył | Street View | rejestr zabytków | 53.85536, 23.02797 |
 | Dwa domy, Rynek Zygmunta Augusta 30 (244872037) | boki, tył | Street View, panoramy | rejestr zabytków | 53.84511, 22.97839 |
 | Budynek, ul. 1 Pułku Ułanów Krechowieckich 17 (430333953) | boki, tył | Street View | rejestr zabytków | 53.85717, 23.01049 |
 | Kamienica, Rynek Zygmunta Augusta 9 (244870153) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84331, 22.97930 |
+| Dom robotników tartaku, ul. Leśna 10 (440039677) | boki, tył | Street View | rejestr zabytków | 53.85545, 23.02742 |
+| Dom robotników tartaku, ul. Leśna 12 (440039732) | boki, tył | Street View | rejestr zabytków | 53.85582, 23.02791 |
+| Dom robotników tartaku, ul. Robotnicza 3 (połowa południowa) (440039882) | boki, tył | Street View | rejestr zabytków | 53.85464, 23.02763 |
+| Dom robotników tartaku, ul. Robotnicza 2 (połowa południowa) (440039847) | boki, tył | Street View | rejestr zabytków | 53.85429, 23.02802 |
 | Dom, ul. 3 Maja 24 (245162689) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84244, 22.98398 |
+| Dom robotników tartaku, ul. Robotnicza 3 (440039920) | boki, tył | Street View | rejestr zabytków | 53.85497, 23.02782 |
 | Dom, ul. Wojska Polskiego 7 (245870129) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84238, 22.97831 |
+| Zielona willa w lesie, ul. Jeziorna 29 (440039887) | boki, tył | Street View | rejestr zabytków | 53.85586, 23.03136 |
 | Dom z wieżyczką, ul. Turystyczna 33 (440039740) | boki, tył | Street View | rejestr zabytków | 53.85401, 23.02487 |
 | Kamienica, ul. 3 Maja 27 (244949321) | boki, tył | Street View | rejestr zabytków | 53.84284, 22.98400 |
+| Dom robotników tartaku, ul. Robotnicza 2 (440039854) | boki, tył | Street View | rejestr zabytków | 53.85452, 23.02814 |
 | Dom z noclegami i sklepami, ul. Wojska Polskiego 13 (245869187) | boki, tył | Street View | rejestr zabytków | 53.84206, 22.97785 |
+| Dom robotników tartaku, ul. Robotnicza 1 (440039850) | boki, tył | Street View | rejestr zabytków | 53.85400, 23.02738 |
 | Biały Domek, ul. Turystyczna 1A (439594691) | boki, tył | Fotopolska, zdjęcia z Map Google | rejestr zabytków | 53.86033, 23.00743 |
 | Kamienica, Rynek Zygmunta Augusta 8 (244870156) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84341, 22.97953 |
 | Kamienica, Rynek Zygmunta Augusta 14 (244868320) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84317, 22.97802 |
 | Kamienica, Rynek Zygmunta Augusta 16 (244868319) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84340, 22.97747 |
 | Kamienica, ul. Wojska Polskiego 5 (1085184675) | boki, tył | Street View | rejestr zabytków | 53.84251, 22.97833 |
+| Dom parterowy, ul. 3 Maja 31 (244949319) | boki, tył | Street View | rejestr zabytków | 53.84257, 22.98473 |
+| Dom ze sklepem, ul. Wojska Polskiego 9 (245870128) | boki, tył | Street View | rejestr zabytków | 53.84229, 22.97810 |
+| Drewniany dom, ul. Jeziorna 12 (440039900) | boki, tył | Street View | rejestr zabytków | 53.85511, 23.03325 |
+| Dom, ul. Wojska Polskiego 11 (245869278) | boki, tył | Street View | rejestr zabytków | 53.84218, 22.97791 |
 
 ## Domy zrobione ręcznie, ale z frontem zgadniętym
 
@@ -163,26 +163,10 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Budynek | Czego brakuje | Skąd wygląd | Skąd wiek | Gdzie |
 |---|---|---|---|---|
-| Aleja Kardynała Stefana Wyszyńskiego 2 (245272610) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85791, 23.00510 |
 | ul. Tartaczna 19 (440039855) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85414, 23.03103 |
-| Aleja Kardynała Stefana Wyszyńskiego 4 (198310970) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85913, 23.00549 |
 | budynek bez adresu (440039735) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85606, 23.02911 |
-| ul. Turystyczna 39 (440039821) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85345, 23.02696 |
-| ul. Leśna 4 (440039783) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85395, 23.02630 |
-| ul. Robotnicza 5 (440039700) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85536, 23.02797 |
-| ul. Leśna 10 (440039677) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85545, 23.02742 |
-| ul. Leśna 12 (440039732) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85582, 23.02791 |
-| ul. Robotnicza 3 (440039920) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85497, 23.02782 |
 | budynek bez adresu (440039651) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85631, 23.02870 |
-| ul. Jeziorna 29 (440039887) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85586, 23.03136 |
-| ul. Robotnicza 2 (440039854) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85452, 23.02814 |
-| ul. Robotnicza 1 (440039850) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85400, 23.02738 |
-| ul. Jeziorna 12 (440039900) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85511, 23.03325 |
-| ul. Turystyczna 79 (1191273904) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85392, 23.04918 |
 | ul. Wojska Polskiego 18 (245868092) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.84172, 22.97681 |
-| ul. Kolejowa 11 (289952370) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85240, 23.02525 |
-| ul. Leśna 8 (440039809) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85501, 23.02701 |
-| ul. Leśna 6 (440039799) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85429, 23.02653 |
 
 ## Największe budynki z ogólnego przepisu
 
