@@ -1,11 +1,16 @@
 """Houses that stand on the aerial photographs of 26 and 30 October 1944 (NARA, RG 373, GX 12391) and are gone today.
 
-Only the sunlit slope and the shadow can be read: the place within a few metres, the length, sometimes the height. So they are all white, and the far slope is guessed.
+Only the sunlit slope and the shadow can be read: the place within a few metres, the length, sometimes the height. That a house stood there is certain, its looks are not:
+the low ones are dressed by type, as the boarded houses, barns and sheds that fill the old photographs of the town; the few high ones stay white.
 """
+import json
 import math
+import random
+from pathlib import Path
 
 from shapely.geometry import Polygon
 
+import drewniane
 from dluga import colors
 from kasyno import lonlat
 from rajgrodzka import Pen
@@ -91,9 +96,35 @@ ROOFS = [
     ('G089', [(-393.6, -421.4), (-380.1, -428.9), (-376.9, -423.2), (-390.4, -415.7)], None, 'Wojska Polskiego'),
 ]
 
+MORE = json.loads((Path(__file__).resolve().parents[1] / "heritage/roofs-1944.json").read_text())["roofs"]
+GREY = ["#6f675a", "#625a4e", "#7b7161", "#5a5148"]
+TYPE = (" The photograph from the air proves that it stood; boards, windows and roofing follow the ordinary timber buildings of the town and are an estimate.")
 
-def lost(ghost, number, key, plan, high, where):
+
+def barn(number, w, d):
+    """A barn or shed of upright boards: a plank gate in the long side, no windows, shingles."""
+    pick = random.Random(number)
+    wall, roof = pick.choice(GREY), pick.choice(["#6a6256", "#5b554c", "#4f4a43"])
+    eave = 2.4 if w < 9 else 2.9
+    ridge = eave + min(.5 * d, 3.6)
+    at, half = w * pick.choice((.35, .5, .65)), 1.35 if w > 9 else .8
+    blocks = [dict(rect_m=[at - half, at + half, -.1, .02], from_m=.05, to_m=eave - .35, color="#4c443a", top="#4c443a", pattern="timber_upright")]
+    blocks += [dict(rect_m=[at - half, at + half, -.15, -.09], from_m=y, to_m=y + .14, color=wall, top=wall) for y in (.5, eave - .95)]
+    blocks += [dict(rect_m=[x - .06, x + .06, -.13, .02], from_m=0, to_m=eave - .25, color=roof, top=roof) for x in (at - half, at, at + half)]
+    return dict(colors=colors(wall, roof, plinth="#8c877c"), bodies=[dict(rect_m=[0, w, 0, d], height_m=eave, plinth_m=.1, color=wall, pattern="timber_upright")],
+                roofs=[dict(rect_m=[0, w, 0, d], kind="gable", ridge="parallel", eave_m=eave, ridge_m=ridge, overhang_m=.35, color=roof, verge_m=.2, gable=wall, pattern="timber_upright")], stacks=[], blocks=blocks)
+
+
+def timber(number, w, d):
+    return drewniane.old(str(number), dict(front_at="front", bodies=[dict(rect_m=[0, w, 0, d], height_m=2.8)]))
+
+
+def lost(ghost, number, key, plan, high, where, yard=False):
     (ax, ay), (bx, by), w, d, face, mid = plan
+    if (high or 5) < 6:
+        shed = yard or w < 8 or w > 19
+        return ghost(number, "Dawna stodoła lub szopa (nie istnieje)" if shed else "Dawny dom drewniany (nie istnieje)", lonlat(*mid), face, w, d, (barn if shed else timber)(number, w, d),
+                     f"Roof {key} of the survey of the aerial photographs of October 1944 ({where}): the place within a few metres and the length are read." + TYPE)
     rise = max(1.4, min(3.4, d * .38))
     eave = max(2.6, (high or 5) - rise)
     floors = 2 if eave > 5 else 1
@@ -129,7 +160,9 @@ def houses(ghost, taken=(), kept=()):
     """`taken`: plans of lost houses known better; `kept`: (way, plan) of old houses that still stand. Those come first."""
     known = [(n, p) for n, p in (*taken, *kept)]
     out = []
-    for number, (key, ring, high, where) in enumerate(ROOFS, 314):
+    rows = [(n, key, ring, high, where, None) for n, (key, ring, high, where) in enumerate(ROOFS, 314)]
+    rows += [(n, f"H{n - 499:03d}", r["corners"], None, "second survey, exposure " + r["photo"], r) for n, r in enumerate(MORE, 500)]
+    for number, key, ring, high, where, more in rows:
         a, b, w, deep, inward = frame(ring)
         for d in (max(deep, min(9, deep * 1.5)), deep):
             corners = [a, b, (b[0] + inward[0] * d, b[1] + inward[1] * d), (a[0] + inward[0] * d, a[1] + inward[1] * d)]
@@ -141,6 +174,9 @@ def houses(ghost, taken=(), kept=()):
             print("from the air:", key, "gives way to", clash[:3])
             continue
         mid = (sum(p[0] for p in corners) / 4, sum(p[1] for p in corners) / 4)
-        out.append(lost(ghost, number, key, (a, b, w, d, (-inward[0], -inward[1]), mid), high, where))
+        face = (-inward[0], -inward[1])
+        if more and (more["street_at"][0] - mid[0]) * face[0] + (more["street_at"][1] - mid[1]) * face[1] < 0:      # the door looks to the street
+            a, b, face = b, a, inward
+        out.append(lost(ghost, number, key, (a, b, w, d, face, mid), high, where, bool(more) and more["street_m"] > 30))
         known.append((key, plan))
     return out
