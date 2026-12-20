@@ -1,4 +1,22 @@
 {
+ "1414649447": {
+  "built": [
+   1993,
+   2000
+  ],
+  "corrects": true,
+  "how": "register",
+  "note": "kościół i plebania św. Jana Chrzciciela: parafia od 1992, budowa od 1993, konsekracja 18 czerwca 2000"
+ },
+ "244227221": {
+  "built": [
+   1993,
+   2000
+  ],
+  "corrects": true,
+  "how": "register",
+  "note": "kościół i plebania św. Jana Chrzciciela: parafia od 1992, budowa od 1993, konsekracja 18 czerwca 2000"
+ },
  "245272610": {
   "built": [
    1955,
@@ -7,6 +25,24 @@
   "corrects": true,
   "how": "looks",
   "note": "three-storey slab now a hostel; the register entry for Wyszynskiego 2 is the former garrison church next to it"
+ },
+ "247402150": {
+  "built": [
+   1925,
+   1939
+  ],
+  "corrects": true,
+  "how": "aerial",
+  "note": "dach o tym obrysie stoi na zdjęciu lotniczym z 30 października 1944; kształt willi z lat 20. i 30."
+ },
+ "303728338": {
+  "built": [
+   1930,
+   1938
+  ],
+  "corrects": true,
+  "how": "photo",
+  "note": "fotografie z lat 1935-1938 (Narodowe Archiwum Cyfrowe); porównanie ze zdjęciem lotniczym z 1944 było tu błędne"
  },
  "440039791": {
   "built": [

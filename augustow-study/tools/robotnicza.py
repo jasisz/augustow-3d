@@ -155,7 +155,7 @@ def entries(h):
     return out
 
 
-MESH = {"#3f6f4f", "#416f50", "#3f7a5a", "#44795c", "#3f6f5a", "#446e5b", "#8a8d8f", "#2f5a4c", "#335a4d", "#a8a68c", "#694c3b", "#486b8d"}   # fences and screens of our time, as written and as toned down
+MESH = {"#3f6f4f", "#416f50", "#3f7a5a", "#44795c", "#3f6f5a", "#446e5b", "#416f5b", "#8a8d8f", "#2f5a4c", "#335a4d", "#a8a68c", "#694c3b", "#486b8d"}   # fences and screens of our time, as written and as toned down
 
 
 def before(entry):

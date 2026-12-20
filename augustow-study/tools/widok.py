@@ -22,6 +22,10 @@ def colors(wall, roof, **more):
                      side=wall, gable=wall), **more)
 
 
+def lonlat_of(x, y):
+    return O[0] + x / KX, O[1] + y / KY
+
+
 def house(ghost, number, name, corner, facing, w, d, eave, ridge, seen, wall=WOOD, roof=SHINGLE, kind="gable", along="parallel", front=(), left=(), right=(), back=(), door=None,
           sill=.95, high=1.3, wide=.95, pattern="timber", gable=None, chimneys=(), blocks=(), parts=(), more=(), bodies=()):
     """A plain house: `corner` is its front left corner in metres from the basilica."""

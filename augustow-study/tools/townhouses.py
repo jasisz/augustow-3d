@@ -2230,8 +2230,8 @@ def _officers_club():
 
     j = _Joinery()
     block, face = j.block, j.face
-    yellow, buff, white, glass = "#e8c67f", "#d9cdb8", "#f4f1e7", "#434a4b"
-    stone, slate, roof, copper, steel = "#98918a", "#696662", "#665c56", "#894f39", "#403934"
+    yellow, buff, white, glass = "#eceae3", "#b5aea3", "#f4f1e7", "#434a4b"          # painted off-white with grey surrounds since the yellow of 2011
+    stone, slate, roof, copper, steel = "#98918a", "#696662", "#665c56", "#7a4a40", "#403934"
 
     def drum(t, d, r, low, high, color):
         block(t - r, t + r, d - r, d + r, low, high, color, shape="column")
@@ -2250,7 +2250,7 @@ def _officers_club():
     block(49.58, 58.8, 12.4, 29.26, -3.4, 0.86, stone)
     for d in (15.27, 21.23, 26.77):
         j.window("left", 49.58, d, 1.24, -1.02, 0.18, white, glass, transom=None)
-    block(40.98, 44.06, 3.2, 15.15, -3.5, 0.83, buff, roof)
+    block(40.98, 44.06, 3.2, 15.15, -3.5, 0.83, yellow, roof)
     coping(40.98, 44.06, 3.2, 15.15, 0.94)
     for d in (4.39, 5.84, 7.29, 8.74, 10.19, 12.38, 13.83):
         j.window("left", 40.98, d, 1.17, -1.72, 0.32, white, glass, transom=0.73)
@@ -2430,7 +2430,7 @@ E.append(entry(303728338, "Oficerski Yacht Club", [23.0052151, 53.8610687], _off
     "under a 7.8 m roof, lookout at t=55 m, d=33 m with roof at 22 m, mast near 24 m.",
     "The W service drive, falling ground and round stair identify the garage and shop below the corner balcony. "
     "The path from the north turning circle ends at the curved stone entrance below the railed lookout. Pier steps "
-    "lie beyond the opposite glazed bow. Yellow render and pale surrounds follow the 2011 views. Estimated glazing, "
+    "lie beyond the opposite glazed bow. Off-white render with grey window surrounds and dark red copings follow a photograph of August 2025 on Google Maps; in 2011 the walls were still yellow. Estimated glazing, "
     "rails, entrance curve, steps, rooftop setbacks and south pavilion. Lettering, gate, lodge and boathouse omitted. "
     "The undated harbour view shows an earlier garage arrangement.",
     [photo("7660 October 2021 in Augustów.jpg", "Rakoon", "CC0", "2021-10-30"),
@@ -4334,7 +4334,7 @@ E += [_sienkiewicza7(), _parsonage(), _wojska13(), _rynek7()]
 # Streets walked house by house in Street View; each file holds its fronts and the date range of every house.
 import importlib.util
 import sys
-for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla", "rajgrodzka", "lipowiec", "konopnickiej", "swierkowa", "staszica", "koszary", "slowackiego", "konarskiego", "listopada", "ulica_nad_netta", "zeglarska", "wioslarska", "borki", "wypusty", "grzybieniowa", "uzdrowisko", "robotnicza"):
+for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla", "rajgrodzka", "lipowiec", "konopnickiej", "swierkowa", "staszica", "koszary", "slowackiego", "konarskiego", "listopada", "ulica_nad_netta", "zeglarska", "wioslarska", "borki", "wypusty", "grzybieniowa", "uzdrowisko", "robotnicza", "hospicjum"):
     _spec = importlib.util.spec_from_file_location(_street, f"tools/{_street}.py")
     _module = sys.modules[_street] = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_module)
@@ -4413,6 +4413,15 @@ for _e in E:                                       # walls out of sight: furnish
 import smooth  # noqa: E402
 
 _smoothed = smooth.apply(E)
+
+import wiszace  # noqa: E402
+
+_plans, _moved = wiszace.outlines("district.osm"), {}
+for _e in E:                                       # windows drawn in the line of the front where the wall stands back
+    _ring = _plans.get(_e["target"].rsplit("-", 1)[-1], [])
+    if _e["recipe"] == "town_house" and len(_ring) > 3 and (_n := wiszace.settle(_e, _ring)):
+        _moved[_e["name"]] = _n
+print(sum(_moved.values()), "windows put back on the wall of", len(_moved), "houses")
 print(sum(_smoothed.values()), "slices smoothed on", len(_smoothed), "houses")
 
 path = "architecture.json"

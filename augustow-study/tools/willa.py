@@ -163,6 +163,8 @@ def before(_params):
     side = ((13.4, 2.0), (13.4, 9.0))
     P.window(*side, 4.8, .95, 4.9, 6.6, 2, 2, frame, GLASS, trim)
     # ---- the low wing at the right behind its porch, the small porch at the left
+    P.box(13.2, 18.4, 8.2, 13.2, .4, 3.4, board, board, **lay)                # beyond today's outline, so blocks and not a body: a body would be cut at the outline
+    P.box(13.2, 18.45, 8.15, 13.25, -.2, .4, "#8d8478")
     P.box(13.4, 18.4, 6.4, 8.2, .05, .4, "#9a8c7a", "#a89880")
     for t, arms in ((13.55, (1,)), (15.2, (-1, 1)), (16.8, (-1, 1)), (18.3, (-1,))):
         post(P, t, 6.55, .4, 2.95, trim, arms)
@@ -182,7 +184,7 @@ def before(_params):
         P.box(t - .3, t + .3, d - .25, d + .25, low, high, "#b98a70", "#6b5a4c")
     wood = lambda t0, t1, d0, d1, high: dict(rect_m=[t0, t1, d0, d1], height_m=high, plinth_m=.4, color=board, **lay)  # noqa: E731
     return dict(front_at="front", base_m=.25, colors=dict(wall=board, trim=trim, frame=frame, glass=GLASS, plinth="#8d8478", base=board, sheet=sheet, roof=sheet, accent=trim),
-                bodies=[wood(2.2, 4.6, 2.3, 5.0, 3.45), wood(2.2, 9.2, 4.9, 14.0, 6.6), wood(9.2, 13.4, 2.0, 9.0, 7.5), wood(9.2, 13.4, 9.0, 14.0, 3.4), wood(13.4, 18.4, 8.2, 13.2, 3.3)],
+                bodies=[wood(2.2, 4.6, 2.3, 5.0, 3.45), wood(2.2, 9.2, 4.9, 14.0, 6.6), wood(9.2, 13.4, 2.0, 9.0, 7.5), wood(9.2, 13.4, 9.0, 14.0, 3.4)],
                 roofs=[dict(rect_m=[2.2, 9.2, 4.9, 14.0], kind="gable", ridge="parallel", eave_m=6.65, ridge_m=8.0, overhang_m=.35, verge_m=.3, color=sheet, gable=board, **lay),
                        dict(rect_m=[9.2, 13.4, 2.0, 9.0], kind="gable", ridge="perpendicular", eave_m=7.5, ridge_m=9.5, overhang_m=.6, verge_m=.6, color=sheet, gable=dark, pattern="timber_upright"),
                        dict(rect_m=[9.2, 18.4, 8.2, 14.0], kind="gable", ridge="parallel", eave_m=3.4, ridge_m=4.3, overhang_m=.35, verge_m=.3, color=sheet, gable=board, **lay)],

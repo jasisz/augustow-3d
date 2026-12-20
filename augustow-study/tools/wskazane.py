@@ -13,6 +13,8 @@ def yacht_club(params):
     wall, brick, plaster = params["colors"]["wall"], "#b08d78", "#e9e3d3"
     blocks = [dict(b, color=plaster) if b.get("color") == wall and b["from_m"] > -2 or b.get("color") == wall and b.get("shape") == "column" else dict(b, color=brick) if b.get("color") == wall else b
               for b in params["blocks"]]
+    grey, pale = params["colors"]["trim"], "#ddd6c6"
+    blocks = [dict(b, color=pale) if b.get("color") == grey else b for b in blocks]
     return dict(params, walls="brick", colors=dict(params["colors"], wall=brick, trim="#ddd6c6"), blocks=blocks)
 
 
