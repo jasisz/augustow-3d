@@ -176,3 +176,80 @@ test('a tile counts from where its content reaches, not only from its square', a
     manager.dispose();
   }
 });
+
+test('a parent that may not be drawn still opens for a child that reaches near', () => {
+  const tiles = [0, 1, 2, 3, 4].map(column => ({column, row: 0, file: column + '.json', bytes: 10}));
+  tiles[2].content_bounds = [.002, -.0045, .014, 0];
+  const camera = new THREE.PerspectiveCamera(42, 1, 1, 5000), target = new THREE.Vector3(250, 0, 250);
+  camera.position.set(250, 100, 251);
+  camera.lookAt(target);
+  camera.updateMatrixWorld(true);
+  camera.userData.viewportHeight = 1000;
+  for (const maxParentLevel of [0, 1]) {
+    const {manager} = fixture({maxParentLevel, ceilingBytes: 192 * 2 ** 20,
+      manifest: {version: 3, kind: 'city-tiles', origin: [0,0], bbox: [-.02,-.02,.02,.02], tile_size_m: 500, tiles},
+      builder: {prefetch() {}, build() {}, buildParent() {}}});
+    assert.deepEqual(manager.prefetchFor(camera, target, 700), ['0,0', '2,0']);
+    manager.dispose();
+  }
+});
+
+test('a disposed manager asks for nothing more', async () => {
+  let asked = 0;
+  const errors = console.error;
+  console.error = () => {};
+  const {manager} = fixture({retryFailedMs: 1, fetchJson: async () => { asked++; throw new TypeError('Failed to fetch'); }});
+  try {
+    const camera = new THREE.PerspectiveCamera(20, 1, 1, 200), target = new THREE.Vector3(250, 0, 250);
+    camera.position.set(250, 100, 251);
+    camera.lookAt(target);
+    camera.updateMatrixWorld(true);
+    manager.update(camera, target, 130);
+    await manager.ready();
+    manager.dispose();
+    assert.equal(asked, 1);
+    await new Promise(resolve => setTimeout(resolve, 100));
+    assert.equal(asked, 1);
+  } finally {
+    console.error = errors;
+  }
+});
+
+test('a tile that arrived has all its tries again on the next visit', async () => {
+  let asked = 0, time = 0;
+  const errors = console.error;
+  console.error = () => {};
+  // Requests 1 to 6 and the first one of the second visit are dropped.
+  const {manager, left} = fixture({retryFailedMs: 1, keepRecentSelections: false, now: () => time, fetchJson: async url => {
+    if (url.endsWith('0.json') && (++asked < 7 || asked === 8)) throw new TypeError('Failed to fetch');
+    return {version: 3, buildings: []};
+  }});
+  const camera = new THREE.PerspectiveCamera(20, 1, 1, 200);
+  const look = (x, ms) => {
+    time = ms;
+    const target = new THREE.Vector3(x, 0, 250);
+    camera.position.set(x, 100, 251);
+    camera.lookAt(target);
+    camera.updateMatrixWorld(true);
+    manager.update(camera, target, 130);
+  };
+  const until = async done => {
+    for (let k = 0; k < 400 && !done(); k++) await new Promise(resolve => setTimeout(resolve, 5));
+  };
+  try {
+    look(250, 0);
+    await until(() => left.state === 'built');
+    assert.equal(asked, 7);
+    look(850, 60000);
+    await manager.ready();
+    assert.equal(left.state, 'idle');
+    look(250, 120000);
+    await until(() => asked >= 9 && left.state === 'built');
+    assert.equal(asked, 9);
+    assert.equal(left.state, 'built');
+    assert.equal(manager.stats().retried, 7);
+  } finally {
+    console.error = errors;
+    manager.dispose();
+  }
+});

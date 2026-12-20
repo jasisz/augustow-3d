@@ -373,3 +373,6 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 - Nie widziane: podworko Sucharskiego 7, tyl plywalni, boki Sucharskiego 9 od sasiadow. Westerplatte 7 we wrzesniu 2024 bylo w rusztowaniach: kolory do sprawdzenia.
 - [x] Dokonczone: Sucharskiego 2 (blok nad sklepem), 6, 8c (apteka), 8d (niedokonczony dom z pustakow), 8e (narozny sklep), 10, 10a z przybudowka; Westerplatte 1a i 1b; biurowiec z wygietym narozem przy Brzostowskiego (237779587). Nieogladane: podworko Sucharskiego 2 i 8e, wejscia Westerplatte 1a, dlugie boki biurowca. Zostal automat: niski budynek 629977917 przed 1b, garaze 245272767 i 245274324, sklep 1086560757.
 - Pozniej, jezeli bedzie zrodlo: prawdziwa pogoda zamiast samej pory roku (setWeather w game/src/weather.js).
+- Przewiez (59 budynkow, glownie domki nad woda): brak Street View na calej ulicy (sprawdzone 2026-12-20 w pieciu miejscach). Czeka na zdjecia; frontow nie zgadywac.
+- [x] Turystyczna 43-69 (tools/turystyczna.py): 43, 45, 47, 49, 51, 53, 55, 57, 63, 65, 67, 69 z plotami. 41 zamazany w Street View; 49A, 59 i 61 w glebi, prawie niewidoczne.
+- [ ] Turystyczna dalej: bloki 6, 8, 10, 12, 12A; 1-31 (czesc za drzewami), 77, 79A, 81. Potem Bluszczowa.
