@@ -312,5 +312,6 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [x] 18 stojących domów odnalezionych na zdjęciach z 1944 (`heritage/dates-dachy.json`): Tartaczna 22A, 30, 32, 34, Klubowa 5, 29 Listopada 7, Skorupki 9 i inne
 - [x] Domy bez dat ocenione po wyglądzie (`heritage/old-by-look.json`): stare w kolorze, przebudowane w deskach, późniejsze tylko w „Dziś”
 - [ ] „Dziś”: Tartaczna (pozostałe domy), 29 Listopada, Słowackiego, Staszica, Konarskiego, Borki; potrzebny podgląd ulic
-- [ ] Białe, niepewne domy w „Dawniej”: około 390, głównie niskie budynki w podwórkach i wsie za lasem
+- [x] Białe, niepewne domy porównane po kolei ze zdjęciami z 1944: 61 z dachem zostaje w kolorze, 256 bez dachu wypada; na biało zostały tylko okolice poza zdjęciami (około 60, głównie wsie za lasem)
+- [x] Trzecie przejście: razem 177 zaginionych domów i stodół w `heritage/roofs-1944.json`; w mieście nie widać już pominiętych dachów
 - [x] Drugi przegląd zdjęć z 1944: 146 kolejnych domów i stodół, których dziś nie ma (`heritage/roofs-1944.json`); zwykłe zaginione domy pokazane w deskach, nie na biało

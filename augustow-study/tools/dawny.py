@@ -33,7 +33,7 @@ from shapely.strtree import STRtree
 
 HERE = Path(__file__).resolve().parent.parent
 BBOX = [22.9595, 53.8345, 23.1120, 53.8670]        # from the old houses of Rajgrodzka west of the market to the chapel of Studzieniczna, north to the barracks and the yacht club, south to the first streets of Baraki
-YEAR = 1939
+YEAR = 1944                                                        # the aerial photographs of October 1944 are the latest witness
 KX, KY = 111320 * math.cos(math.radians(53.844)), 111132
 SE, NE = (.819, -.574), (.574, .819)              # the two directions of the town's old grid
 minus = lambda v: (-v[0], -v[1])  # noqa: E731
@@ -548,6 +548,9 @@ def main():
         elif way in widok.BEFORE:
             form, known = widok.BEFORE[way]
             m.update(params=form(m["params"]), evidence=known + m["evidence"])
+    for m in kept:                                                                             # no solar panels in the old town
+        if any(b.get("color") == rozebrane_ulice.PANELS for b in m["params"].get("blocks", [])):
+            m["params"] = rozebrane_ulice._no_panels(m["params"])
     rows[:] = [*kept, *(g["entry"] for g in ghosts)]
     (HERE / "architecture-dawny.json").write_text(json.dumps(models, ensure_ascii=False, indent=1))
 
@@ -556,7 +559,7 @@ def main():
         way = target.rsplit("-", 1)[1]
         if target.startswith("building-osm-way-") and way in inside:
             overrides[target] = record if way in old else dict(record, finish=dict(PALE, **faded(record.get("finish") or {})))
-            if way in old and way in drewniane.LOOK["stood"] and way not in modelled:      # its roof is on the photographs of 1944; boards and roofing by type
+            if way in old and way in drewniane.LOOK["stood"] and way not in modelled and record.get("height_m", 0) < 7.5:      # its roof is on the photographs of 1944; boards and roofing by type
                 pick = random.Random(int(way))
                 overrides[target] = dict(record, finish=dict(record.get("finish") or {}, family="timber", wall_color=pick.choice(drewniane.WALLS), roof_color=pick.choice(drewniane.ROOFS)))
     ground.update(bbox=bbox, columns=c1 - c0 + 1, rows=r1 - r0 + 1,
