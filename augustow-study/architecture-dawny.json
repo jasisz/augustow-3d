@@ -175806,7 +175806,7 @@
     "kind": "pickets",
     "height_m": 1.03,
     "color": "#7d6a55",
-    "seed": 3879
+    "seed": 3870
    }
   ]
  },
@@ -182680,7 +182680,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#9b9384",
-    "seed": 3705
+    "seed": 3696
    },
    {
     "line": [
@@ -182696,7 +182696,7 @@
     "kind": "boards",
     "height_m": 1.86,
     "color": "#9b9384",
-    "seed": 3706
+    "seed": 3697
    },
    {
     "line": [
@@ -182712,7 +182712,7 @@
     "kind": "boards",
     "height_m": 1.86,
     "color": "#9b9384",
-    "seed": 3707
+    "seed": 3698
    }
   ]
  },
@@ -205181,7 +205181,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#9b9384",
-    "seed": 3873
+    "seed": 3864
    }
   ]
  },
@@ -205669,7 +205669,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#857c6e",
-    "seed": 3870
+    "seed": 3861
    },
    {
     "line": [
@@ -205685,7 +205685,7 @@
     "kind": "pickets",
     "height_m": 1.32,
     "color": "#857c6e",
-    "seed": 3872
+    "seed": 3863
    }
   ]
  },
@@ -206364,7 +206364,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#92897a",
-    "seed": 3869
+    "seed": 3860
    },
    {
     "line": [
@@ -206380,7 +206380,7 @@
     "kind": "pickets",
     "height_m": 1.32,
     "color": "#857c6e",
-    "seed": 3871
+    "seed": 3862
    },
    {
     "line": [
@@ -206396,7 +206396,7 @@
     "kind": "pickets",
     "height_m": 1.01,
     "color": "#6a6156",
-    "seed": 3921
+    "seed": 3912
    }
   ]
  },
@@ -206557,7 +206557,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#dcd8cb",
-    "seed": 3868
+    "seed": 3859
    }
   ]
  },
@@ -208143,7 +208143,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#9b9384",
-    "seed": 3865
+    "seed": 3856
    },
    {
     "line": [
@@ -208159,7 +208159,7 @@
     "kind": "boards",
     "height_m": 1.86,
     "color": "#9b9384",
-    "seed": 3867
+    "seed": 3858
    }
   ]
  },
@@ -208459,7 +208459,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#7d6a55",
-    "seed": 3863
+    "seed": 3854
    },
    {
     "line": [
@@ -208475,7 +208475,7 @@
     "kind": "boards",
     "height_m": 1.86,
     "color": "#9b9384",
-    "seed": 3866
+    "seed": 3857
    }
   ]
  },
@@ -209522,7 +209522,7 @@
     "kind": "pickets",
     "height_m": 1.16,
     "color": "#7d6a55",
-    "seed": 3864
+    "seed": 3855
    }
   ]
  },
@@ -209940,7 +209940,7 @@
     "kind": "pickets",
     "height_m": 1.01,
     "color": "#6a6156",
-    "seed": 3861
+    "seed": 3852
    },
    {
     "line": [
@@ -209956,7 +209956,7 @@
     "kind": "pickets",
     "height_m": 1.12,
     "color": "#92897a",
-    "seed": 3915
+    "seed": 3906
    }
   ]
  },
@@ -210478,7 +210478,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#dcd8cb",
-    "seed": 3854
+    "seed": 3845
    },
    {
     "line": [
@@ -210498,7 +210498,7 @@
     "kind": "pickets",
     "height_m": 1.16,
     "color": "#dcd8cb",
-    "seed": 3856
+    "seed": 3847
    },
    {
     "line": [
@@ -210514,7 +210514,7 @@
     "kind": "pickets",
     "height_m": 1.23,
     "color": "#7d6a55",
-    "seed": 3857
+    "seed": 3848
    },
    {
     "line": [
@@ -210530,7 +210530,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#766d60",
-    "seed": 3858
+    "seed": 3849
    },
    {
     "line": [
@@ -210546,7 +210546,7 @@
     "kind": "pickets",
     "height_m": 1.34,
     "color": "#766d60",
-    "seed": 3859
+    "seed": 3850
    },
    {
     "line": [
@@ -210562,7 +210562,7 @@
     "kind": "pickets",
     "height_m": 1.34,
     "color": "#766d60",
-    "seed": 3860
+    "seed": 3851
    },
    {
     "line": [
@@ -210578,7 +210578,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3862,
+    "seed": 3853,
     "width_m": 8.3
    }
   ]
@@ -211192,7 +211192,7 @@
     "kind": "boards",
     "height_m": 1.66,
     "color": "#857c6e",
-    "seed": 3852
+    "seed": 3843
    },
    {
     "line": [
@@ -211208,7 +211208,7 @@
     "kind": "pickets",
     "height_m": 1.03,
     "color": "#9b9384",
-    "seed": 3853
+    "seed": 3844
    },
    {
     "line": [
@@ -211224,7 +211224,7 @@
     "kind": "pickets",
     "height_m": 1.16,
     "color": "#dcd8cb",
-    "seed": 3855
+    "seed": 3846
    },
    {
     "line": [
@@ -211240,7 +211240,7 @@
     "kind": "pickets",
     "height_m": 1.21,
     "color": "#7d6a55",
-    "seed": 3909
+    "seed": 3900
    }
   ]
  },
@@ -211886,7 +211886,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#857c6e",
-    "seed": 3850
+    "seed": 3841
    },
    {
     "line": [
@@ -211902,7 +211902,7 @@
     "kind": "boards",
     "height_m": 1.66,
     "color": "#857c6e",
-    "seed": 3851
+    "seed": 3842
    }
   ]
  },
@@ -212707,7 +212707,7 @@
     "kind": "boards",
     "height_m": 1.68,
     "color": "#92897a",
-    "seed": 3845
+    "seed": 3836
    },
    {
     "line": [
@@ -212723,7 +212723,7 @@
     "kind": "pickets",
     "height_m": 1.03,
     "color": "#9b9384",
-    "seed": 3846
+    "seed": 3837
    },
    {
     "line": [
@@ -212739,7 +212739,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#6a6156",
-    "seed": 3849
+    "seed": 3840
    },
    {
     "line": [
@@ -212755,7 +212755,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#766d60",
-    "seed": 3902
+    "seed": 3893
    },
    {
     "line": [
@@ -212771,7 +212771,7 @@
     "kind": "pickets",
     "height_m": 1.14,
     "color": "#766d60",
-    "seed": 3903
+    "seed": 3894
    }
   ]
  },
@@ -213073,7 +213073,7 @@
     "kind": "boards",
     "height_m": 1.65,
     "color": "#6a6156",
-    "seed": 3920
+    "seed": 3911
    },
    {
     "line": [
@@ -213089,7 +213089,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#9b9384",
-    "seed": 3923
+    "seed": 3914
    },
    {
     "line": [
@@ -213105,7 +213105,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#857c6e",
-    "seed": 3924
+    "seed": 3915
    },
    {
     "line": [
@@ -213125,7 +213125,7 @@
     "kind": "pickets",
     "height_m": 1.19,
     "color": "#857c6e",
-    "seed": 3925
+    "seed": 3916
    },
    {
     "line": [
@@ -213141,7 +213141,7 @@
     "kind": "pickets",
     "height_m": 1.19,
     "color": "#857c6e",
-    "seed": 3926
+    "seed": 3917
    },
    {
     "line": [
@@ -213157,7 +213157,7 @@
     "kind": "pickets",
     "height_m": 1.19,
     "color": "#857c6e",
-    "seed": 3927
+    "seed": 3918
    },
    {
     "line": [
@@ -213173,7 +213173,7 @@
     "kind": "pickets",
     "height_m": 1.03,
     "color": "#6a6156",
-    "seed": 3931
+    "seed": 3922
    }
   ]
  },
@@ -214068,7 +214068,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 3911
+    "seed": 3902
    },
    {
     "line": [
@@ -214084,7 +214084,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#6a6156",
-    "seed": 3913
+    "seed": 3904
    },
    {
     "line": [
@@ -214100,7 +214100,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#6a6156",
-    "seed": 3914
+    "seed": 3905
    },
    {
     "line": [
@@ -214116,7 +214116,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#6a6156",
-    "seed": 3918
+    "seed": 3909
    },
    {
     "line": [
@@ -214132,7 +214132,7 @@
     "kind": "boards",
     "height_m": 1.65,
     "color": "#6a6156",
-    "seed": 3919
+    "seed": 3910
    },
    {
     "line": [
@@ -214148,7 +214148,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#9b9384",
-    "seed": 3922
+    "seed": 3913
    }
   ]
  },
@@ -221350,7 +221350,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#92897a",
-    "seed": 3906
+    "seed": 3897
    },
    {
     "line": [
@@ -221370,7 +221370,7 @@
     "kind": "boards",
     "height_m": 1.75,
     "color": "#92897a",
-    "seed": 3908
+    "seed": 3899
    },
    {
     "line": [
@@ -221386,7 +221386,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 3910,
+    "seed": 3901,
     "width_m": 7.2
    },
    {
@@ -221403,7 +221403,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#6a6156",
-    "seed": 3912
+    "seed": 3903
    },
    {
     "line": [
@@ -221419,7 +221419,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3917,
+    "seed": 3908,
     "width_m": 7.6
    }
   ]
@@ -221625,7 +221625,7 @@
     "kind": "pickets",
     "height_m": 1.14,
     "color": "#766d60",
-    "seed": 3904
+    "seed": 3895
    },
    {
     "line": [
@@ -221641,7 +221641,7 @@
     "kind": "pickets",
     "height_m": 1.13,
     "color": "#92897a",
-    "seed": 3905
+    "seed": 3896
    },
    {
     "line": [
@@ -221657,7 +221657,7 @@
     "kind": "boards",
     "height_m": 1.75,
     "color": "#92897a",
-    "seed": 3907
+    "seed": 3898
    }
   ]
  },
@@ -221868,7 +221868,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#7d6a55",
-    "seed": 3840
+    "seed": 3831
    },
    {
     "line": [
@@ -221884,7 +221884,7 @@
     "kind": "boards",
     "height_m": 1.62,
     "color": "#7d6a55",
-    "seed": 3842
+    "seed": 3833
    },
    {
     "line": [
@@ -221900,7 +221900,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#92897a",
-    "seed": 3843
+    "seed": 3834
    },
    {
     "line": [
@@ -221916,7 +221916,7 @@
     "kind": "boards",
     "height_m": 1.68,
     "color": "#92897a",
-    "seed": 3844
+    "seed": 3835
    },
    {
     "line": [
@@ -221932,7 +221932,7 @@
     "kind": "pickets",
     "height_m": 1.01,
     "color": "#6a6156",
-    "seed": 3847
+    "seed": 3838
    },
    {
     "line": [
@@ -221948,7 +221948,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3848,
+    "seed": 3839,
     "width_m": 6.6
    }
   ]
@@ -222662,7 +222662,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#857c6e",
-    "seed": 3835
+    "seed": 3826
    },
    {
     "line": [
@@ -222678,7 +222678,7 @@
     "kind": "boards",
     "height_m": 1.73,
     "color": "#857c6e",
-    "seed": 3837
+    "seed": 3828
    },
    {
     "line": [
@@ -222694,7 +222694,7 @@
     "kind": "boards",
     "height_m": 1.62,
     "color": "#7d6a55",
-    "seed": 3841
+    "seed": 3832
    }
   ]
  },
@@ -223212,7 +223212,7 @@
     "kind": "boards",
     "height_m": 1.77,
     "color": "#7d6a55",
-    "seed": 3832
+    "seed": 3823
    },
    {
     "line": [
@@ -223228,7 +223228,7 @@
     "kind": "pickets",
     "height_m": 1.18,
     "color": "#857c6e",
-    "seed": 3833
+    "seed": 3824
    },
    {
     "line": [
@@ -223248,7 +223248,7 @@
     "kind": "boards",
     "height_m": 1.73,
     "color": "#857c6e",
-    "seed": 3836
+    "seed": 3827
    },
    {
     "line": [
@@ -223264,7 +223264,7 @@
     "kind": "pickets",
     "height_m": 1.01,
     "color": "#6a6156",
-    "seed": 3838
+    "seed": 3829
    },
    {
     "line": [
@@ -223280,7 +223280,7 @@
     "kind": "pickets",
     "height_m": 1.07,
     "color": "#857c6e",
-    "seed": 3839
+    "seed": 3830
    }
   ]
  },
@@ -223876,7 +223876,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#6a6156",
-    "seed": 3829
+    "seed": 3820
    },
    {
     "line": [
@@ -223892,7 +223892,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#7d6a55",
-    "seed": 3830
+    "seed": 3821
    },
    {
     "line": [
@@ -223908,7 +223908,7 @@
     "kind": "boards",
     "height_m": 1.77,
     "color": "#7d6a55",
-    "seed": 3831
+    "seed": 3822
    },
    {
     "line": [
@@ -223924,7 +223924,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 3834,
+    "seed": 3825,
     "width_m": 9.2
    },
    {
@@ -223941,7 +223941,7 @@
     "kind": "pickets",
     "height_m": 1.23,
     "color": "#6a6156",
-    "seed": 3900
+    "seed": 3891
    }
   ]
  },
@@ -224707,7 +224707,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#6a6156",
-    "seed": 3826
+    "seed": 3817
    },
    {
     "line": [
@@ -224723,7 +224723,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 3827
+    "seed": 3818
    },
    {
     "line": [
@@ -224739,7 +224739,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#6a6156",
-    "seed": 3828
+    "seed": 3819
    }
   ]
  },
@@ -225062,7 +225062,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#92897a",
-    "seed": 3824
+    "seed": 3815
    },
    {
     "line": [
@@ -225078,7 +225078,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#857c6e",
-    "seed": 3825
+    "seed": 3816
    }
   ]
  },
@@ -226177,7 +226177,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#766d60",
-    "seed": 3816
+    "seed": 3807
    },
    {
     "line": [
@@ -226197,7 +226197,7 @@
     "kind": "pickets",
     "height_m": 1.33,
     "color": "#766d60",
-    "seed": 3818
+    "seed": 3809
    },
    {
     "line": [
@@ -226213,7 +226213,7 @@
     "kind": "pickets",
     "height_m": 1.19,
     "color": "#9b9384",
-    "seed": 3820
+    "seed": 3811
    },
    {
     "line": [
@@ -226229,7 +226229,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#92897a",
-    "seed": 3822
+    "seed": 3813
    },
    {
     "line": [
@@ -226249,7 +226249,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#92897a",
-    "seed": 3823
+    "seed": 3814
    }
   ]
  },
@@ -226909,7 +226909,7 @@
     "kind": "pickets",
     "height_m": 1.07,
     "color": "#7d6a55",
-    "seed": 3814
+    "seed": 3805
    },
    {
     "line": [
@@ -226925,7 +226925,7 @@
     "kind": "pickets",
     "height_m": 1.33,
     "color": "#766d60",
-    "seed": 3817
+    "seed": 3808
    },
    {
     "line": [
@@ -226941,7 +226941,7 @@
     "kind": "pickets",
     "height_m": 1.23,
     "color": "#6a6156",
-    "seed": 3819
+    "seed": 3810
    },
    {
     "line": [
@@ -226957,7 +226957,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 3821,
+    "seed": 3812,
     "width_m": 7.8
    }
   ]
@@ -227634,7 +227634,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#857c6e",
-    "seed": 3809
+    "seed": 3800
    },
    {
     "line": [
@@ -227650,7 +227650,7 @@
     "kind": "pickets",
     "height_m": 1.02,
     "color": "#92897a",
-    "seed": 3810
+    "seed": 3801
    },
    {
     "line": [
@@ -227666,7 +227666,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#7d6a55",
-    "seed": 3812
+    "seed": 3803
    },
    {
     "line": [
@@ -227682,7 +227682,7 @@
     "kind": "pickets",
     "height_m": 1.07,
     "color": "#7d6a55",
-    "seed": 3813
+    "seed": 3804
    },
    {
     "line": [
@@ -227698,7 +227698,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#857c6e",
-    "seed": 3815
+    "seed": 3806
    }
   ]
  },
@@ -229252,7 +229252,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#92897a",
-    "seed": 3801
+    "seed": 3792
    },
    {
     "line": [
@@ -229268,7 +229268,7 @@
     "kind": "pickets",
     "height_m": 1.12,
     "color": "#92897a",
-    "seed": 3803
+    "seed": 3794
    },
    {
     "line": [
@@ -229284,7 +229284,7 @@
     "kind": "pickets",
     "height_m": 1.22,
     "color": "#7d6a55",
-    "seed": 3805
+    "seed": 3796
    },
    {
     "line": [
@@ -229300,7 +229300,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 3806,
+    "seed": 3797,
     "width_m": 8.0
    },
    {
@@ -229317,7 +229317,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#857c6e",
-    "seed": 3807
+    "seed": 3798
    },
    {
     "line": [
@@ -229333,7 +229333,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#857c6e",
-    "seed": 3808
+    "seed": 3799
    },
    {
     "line": [
@@ -229349,7 +229349,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3811,
+    "seed": 3802,
     "width_m": 6.2
    }
   ]
@@ -230019,7 +230019,7 @@
     "kind": "pickets",
     "height_m": 1.12,
     "color": "#92897a",
-    "seed": 3802
+    "seed": 3793
    },
    {
     "line": [
@@ -230035,7 +230035,7 @@
     "kind": "pickets",
     "height_m": 1.22,
     "color": "#7d6a55",
-    "seed": 3804
+    "seed": 3795
    },
    {
     "line": [
@@ -230055,7 +230055,7 @@
     "kind": "boards",
     "height_m": 1.7,
     "color": "#9b9384",
-    "seed": 3939
+    "seed": 3930
    },
    {
     "line": [
@@ -230071,7 +230071,7 @@
     "kind": "pickets",
     "height_m": 1.22,
     "color": "#92897a",
-    "seed": 3941
+    "seed": 3932
    },
    {
     "line": [
@@ -230087,7 +230087,7 @@
     "kind": "pickets",
     "height_m": 1.22,
     "color": "#92897a",
-    "seed": 3942
+    "seed": 3933
    }
   ]
  },
@@ -230282,7 +230282,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#9b9384",
-    "seed": 3938
+    "seed": 3929
    },
    {
     "line": [
@@ -230298,7 +230298,7 @@
     "kind": "boards",
     "height_m": 1.7,
     "color": "#9b9384",
-    "seed": 3940
+    "seed": 3931
    },
    {
     "line": [
@@ -230314,7 +230314,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 3943,
+    "seed": 3934,
     "width_m": 7.0
    },
    {
@@ -230331,7 +230331,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#766d60",
-    "seed": 3944
+    "seed": 3935
    },
    {
     "line": [
@@ -230347,7 +230347,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#766d60",
-    "seed": 3945
+    "seed": 3936
    },
    {
     "line": [
@@ -230363,7 +230363,7 @@
     "kind": "boards",
     "height_m": 1.69,
     "color": "#92897a",
-    "seed": 3950
+    "seed": 3941
    },
    {
     "line": [
@@ -230379,7 +230379,7 @@
     "kind": "pickets",
     "height_m": 1.13,
     "color": "#6a6156",
-    "seed": 3951
+    "seed": 3942
    }
   ]
  },
@@ -230814,7 +230814,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#766d60",
-    "seed": 3946
+    "seed": 3937
    },
    {
     "line": [
@@ -230830,7 +230830,7 @@
     "kind": "pickets",
     "height_m": 1.13,
     "color": "#9b9384",
-    "seed": 3948
+    "seed": 3939
    },
    {
     "line": [
@@ -230846,7 +230846,7 @@
     "kind": "pickets",
     "height_m": 1.18,
     "color": "#7d6a55",
-    "seed": 3949
+    "seed": 3940
    }
   ]
  },
@@ -231677,7 +231677,7 @@
     "kind": "pickets",
     "height_m": 1.22,
     "color": "#9b9384",
-    "seed": 3888
+    "seed": 3879
    },
    {
     "line": [
@@ -231693,7 +231693,7 @@
     "kind": "pickets",
     "height_m": 1.17,
     "color": "#7d6a55",
-    "seed": 3890
+    "seed": 3881
    },
    {
     "line": [
@@ -231709,7 +231709,7 @@
     "kind": "pickets",
     "height_m": 1.06,
     "color": "#766d60",
-    "seed": 3893
+    "seed": 3884
    },
    {
     "line": [
@@ -231725,7 +231725,7 @@
     "kind": "pickets",
     "height_m": 1.11,
     "color": "#766d60",
-    "seed": 3895
+    "seed": 3886
    }
   ]
  },
@@ -232018,7 +232018,7 @@
     "kind": "boards",
     "height_m": 1.67,
     "color": "#857c6e",
-    "seed": 3883
+    "seed": 3874
    },
    {
     "line": [
@@ -232034,7 +232034,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#9b9384",
-    "seed": 3886
+    "seed": 3877
    },
    {
     "line": [
@@ -232050,7 +232050,7 @@
     "kind": "pickets",
     "height_m": 1.22,
     "color": "#9b9384",
-    "seed": 3887
+    "seed": 3878
    },
    {
     "line": [
@@ -232066,7 +232066,7 @@
     "kind": "pickets",
     "height_m": 1.17,
     "color": "#7d6a55",
-    "seed": 3889
+    "seed": 3880
    },
    {
     "line": [
@@ -232082,7 +232082,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 3891,
+    "seed": 3882,
     "width_m": 9.2
    }
   ]
@@ -233156,7 +233156,7 @@
     "kind": "pickets",
     "height_m": 1.26,
     "color": "#9b9384",
-    "seed": 3934
+    "seed": 3925
    },
    {
     "line": [
@@ -233172,7 +233172,7 @@
     "kind": "pickets",
     "height_m": 1.26,
     "color": "#9b9384",
-    "seed": 3935
+    "seed": 3926
    },
    {
     "line": [
@@ -233188,7 +233188,7 @@
     "kind": "pickets",
     "height_m": 1.12,
     "color": "#7d6a55",
-    "seed": 3936
+    "seed": 3927
    },
    {
     "line": [
@@ -233204,7 +233204,7 @@
     "kind": "pickets",
     "height_m": 1.12,
     "color": "#7d6a55",
-    "seed": 3937
+    "seed": 3928
    },
    {
     "line": [
@@ -233220,7 +233220,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#7d6a55",
-    "seed": 3952
+    "seed": 3943
    },
    {
     "line": [
@@ -233236,7 +233236,7 @@
     "kind": "boards",
     "height_m": 1.69,
     "color": "#7d6a55",
-    "seed": 3953
+    "seed": 3944
    },
    {
     "line": [
@@ -233252,7 +233252,7 @@
     "kind": "boards",
     "height_m": 1.69,
     "color": "#7d6a55",
-    "seed": 3954
+    "seed": 3945
    },
    {
     "line": [
@@ -233268,7 +233268,7 @@
     "kind": "pickets",
     "height_m": 1.1,
     "color": "#92897a",
-    "seed": 3955
+    "seed": 3946
    },
    {
     "line": [
@@ -233284,7 +233284,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#857c6e",
-    "seed": 3956
+    "seed": 3947
    },
    {
     "line": [
@@ -233300,7 +233300,7 @@
     "kind": "boards",
     "height_m": 1.61,
     "color": "#857c6e",
-    "seed": 3957
+    "seed": 3948
    },
    {
     "line": [
@@ -233316,7 +233316,7 @@
     "kind": "boards",
     "height_m": 1.61,
     "color": "#857c6e",
-    "seed": 3958
+    "seed": 3949
    }
   ]
  },
@@ -237349,7 +237349,7 @@
     "kind": "pickets",
     "height_m": 1.04,
     "color": "#7d6a55",
-    "seed": 4016
+    "seed": 4007
    },
    {
     "line": [
@@ -237365,7 +237365,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 4020,
+    "seed": 4011,
     "width_m": 7.1
    }
   ]
@@ -248236,7 +248236,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#9b9384",
-    "seed": 3775
+    "seed": 3766
    }
   ]
  },
@@ -257703,7 +257703,7 @@
     "kind": "pickets",
     "height_m": 1.16,
     "color": "#766d60",
-    "seed": 3686
+    "seed": 3677
    },
    {
     "line": [
@@ -257719,7 +257719,7 @@
     "kind": "pickets",
     "height_m": 1.35,
     "color": "#857c6e",
-    "seed": 3708
+    "seed": 3699
    },
    {
     "line": [
@@ -257735,7 +257735,7 @@
     "kind": "pickets",
     "height_m": 1.35,
     "color": "#857c6e",
-    "seed": 3709
+    "seed": 3700
    },
    {
     "line": [
@@ -257751,7 +257751,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 3710
+    "seed": 3701
    },
    {
     "line": [
@@ -257771,7 +257771,7 @@
     "kind": "pickets",
     "height_m": 1.17,
     "color": "#6a6156",
-    "seed": 3711
+    "seed": 3702
    }
   ]
  },
@@ -275746,7 +275746,7 @@
     "kind": "pickets",
     "height_m": 1.29,
     "color": "#92897a",
-    "seed": 3980
+    "seed": 3971
    },
    {
     "line": [
@@ -275762,7 +275762,7 @@
     "kind": "pickets",
     "height_m": 1.08,
     "color": "#766d60",
-    "seed": 3981
+    "seed": 3972
    },
    {
     "line": [
@@ -275778,7 +275778,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3982,
+    "seed": 3973,
     "width_m": 7.2
    }
   ]
@@ -291321,7 +291321,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#9b9384",
-    "seed": 3787
+    "seed": 3778
    },
    {
     "line": [
@@ -291337,7 +291337,7 @@
     "kind": "pickets",
     "height_m": 1.27,
     "color": "#9b9384",
-    "seed": 3788
+    "seed": 3779
    },
    {
     "line": [
@@ -291353,7 +291353,7 @@
     "kind": "pickets",
     "height_m": 1.27,
     "color": "#9b9384",
-    "seed": 3789
+    "seed": 3780
    },
    {
     "line": [
@@ -291369,7 +291369,7 @@
     "kind": "pickets",
     "height_m": 1.15,
     "color": "#9b9384",
-    "seed": 3790
+    "seed": 3781
    },
    {
     "line": [
@@ -291385,7 +291385,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3791,
+    "seed": 3782,
     "width_m": 6.9
    },
    {
@@ -291402,7 +291402,7 @@
     "kind": "boards",
     "height_m": 1.6,
     "color": "#92897a",
-    "seed": 3793
+    "seed": 3784
    },
    {
     "line": [
@@ -291418,7 +291418,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#766d60",
-    "seed": 3795
+    "seed": 3786
    }
   ]
  },
@@ -293271,7 +293271,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#92897a",
-    "seed": 3792
+    "seed": 3783
    },
    {
     "line": [
@@ -293287,7 +293287,7 @@
     "kind": "boards",
     "height_m": 1.6,
     "color": "#92897a",
-    "seed": 3794
+    "seed": 3785
    },
    {
     "line": [
@@ -293303,7 +293303,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 3796,
+    "seed": 3787,
     "width_m": 6.9
    },
    {
@@ -293320,7 +293320,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 3797
+    "seed": 3788
    },
    {
     "line": [
@@ -293336,7 +293336,7 @@
     "kind": "pickets",
     "height_m": 1.1,
     "color": "#6a6156",
-    "seed": 3798
+    "seed": 3789
    },
    {
     "line": [
@@ -293352,7 +293352,7 @@
     "kind": "pickets",
     "height_m": 1.1,
     "color": "#6a6156",
-    "seed": 3799
+    "seed": 3790
    },
    {
     "line": [
@@ -293368,7 +293368,7 @@
     "kind": "pickets",
     "height_m": 1.04,
     "color": "#7d6a55",
-    "seed": 3800
+    "seed": 3791
    }
   ]
  },
@@ -365183,7 +365183,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#92897a",
-    "seed": 4069
+    "seed": 4060
    },
    {
     "line": [
@@ -365199,7 +365199,7 @@
     "kind": "boards",
     "height_m": 1.83,
     "color": "#92897a",
-    "seed": 4070
+    "seed": 4061
    },
    {
     "line": [
@@ -365215,7 +365215,7 @@
     "kind": "boards",
     "height_m": 1.83,
     "color": "#92897a",
-    "seed": 4071
+    "seed": 4062
    },
    {
     "line": [
@@ -365231,7 +365231,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#7d6a55",
-    "seed": 4072
+    "seed": 4063
    },
    {
     "line": [
@@ -365247,7 +365247,7 @@
     "kind": "boards",
     "height_m": 1.92,
     "color": "#7d6a55",
-    "seed": 4073
+    "seed": 4064
    },
    {
     "line": [
@@ -365263,7 +365263,7 @@
     "kind": "boards",
     "height_m": 1.92,
     "color": "#7d6a55",
-    "seed": 4074
+    "seed": 4065
    }
   ]
  },
@@ -366359,7 +366359,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#766d60",
-    "seed": 4075
+    "seed": 4066
    }
   ]
  },
@@ -369456,7 +369456,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 4076
+    "seed": 4067
    },
    {
     "line": [
@@ -369472,7 +369472,7 @@
     "kind": "pickets",
     "height_m": 1.11,
     "color": "#6a6156",
-    "seed": 4077
+    "seed": 4068
    },
    {
     "line": [
@@ -369488,7 +369488,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#857c6e",
-    "seed": 4078
+    "seed": 4069
    },
    {
     "line": [
@@ -369504,7 +369504,7 @@
     "kind": "pickets",
     "height_m": 1.16,
     "color": "#857c6e",
-    "seed": 4079
+    "seed": 4070
    },
    {
     "line": [
@@ -369520,7 +369520,7 @@
     "kind": "pickets",
     "height_m": 1.16,
     "color": "#857c6e",
-    "seed": 4080
+    "seed": 4071
    },
    {
     "line": [
@@ -369536,7 +369536,7 @@
     "kind": "pickets",
     "height_m": 1.14,
     "color": "#857c6e",
-    "seed": 4081
+    "seed": 4072
    }
   ]
  },
@@ -417480,7 +417480,7 @@
     "kind": "boards",
     "height_m": 1.75,
     "color": "#766d60",
-    "seed": 4066
+    "seed": 4057
    }
   ]
  },
@@ -449387,7 +449387,7 @@
     "kind": "pickets",
     "height_m": 1.13,
     "color": "#9b9384",
-    "seed": 4014
+    "seed": 4005
    },
    {
     "line": [
@@ -449403,7 +449403,7 @@
     "kind": "pickets",
     "height_m": 1.16,
     "color": "#92897a",
-    "seed": 4017
+    "seed": 4008
    },
    {
     "line": [
@@ -449419,7 +449419,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 4018,
+    "seed": 4009,
     "width_m": 8.9
    },
    {
@@ -449436,7 +449436,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 4019,
+    "seed": 4010,
     "width_m": 7.5
    }
   ]
@@ -525976,7 +525976,7 @@
     "kind": "boards",
     "height_m": 1.81,
     "color": "#6a6156",
-    "seed": 3878
+    "seed": 3869
    }
   ]
  },
@@ -528629,7 +528629,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#dcd8cb",
-    "seed": 3723
+    "seed": 3714
    },
    {
     "line": [
@@ -528645,7 +528645,7 @@
     "kind": "pickets",
     "height_m": 1.11,
     "color": "#dcd8cb",
-    "seed": 3725
+    "seed": 3716
    },
    {
     "line": [
@@ -528661,7 +528661,7 @@
     "kind": "pickets",
     "height_m": 1.11,
     "color": "#dcd8cb",
-    "seed": 3726
+    "seed": 3717
    },
    {
     "line": [
@@ -528677,7 +528677,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#92897a",
-    "seed": 3730
+    "seed": 3721
    },
    {
     "line": [
@@ -528693,7 +528693,7 @@
     "kind": "boards",
     "height_m": 1.74,
     "color": "#92897a",
-    "seed": 3731
+    "seed": 3722
    },
    {
     "line": [
@@ -528709,7 +528709,7 @@
     "kind": "pickets",
     "height_m": 1.09,
     "color": "#dcd8cb",
-    "seed": 4003
+    "seed": 3994
    },
    {
     "line": [
@@ -528725,7 +528725,7 @@
     "kind": "pickets",
     "height_m": 1.09,
     "color": "#dcd8cb",
-    "seed": 4004
+    "seed": 3995
    },
    {
     "line": [
@@ -528741,7 +528741,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#7d6a55",
-    "seed": 4005
+    "seed": 3996
    },
    {
     "line": [
@@ -528757,7 +528757,7 @@
     "kind": "boards",
     "height_m": 1.92,
     "color": "#7d6a55",
-    "seed": 4006
+    "seed": 3997
    }
   ]
  },
@@ -530208,7 +530208,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#9b9384",
-    "seed": 3719
+    "seed": 3710
    },
    {
     "line": [
@@ -530224,7 +530224,7 @@
     "kind": "pickets",
     "height_m": 1.14,
     "color": "#9b9384",
-    "seed": 3720
+    "seed": 3711
    },
    {
     "line": [
@@ -530240,7 +530240,7 @@
     "kind": "pickets",
     "height_m": 1.14,
     "color": "#9b9384",
-    "seed": 3721
+    "seed": 3712
    },
    {
     "line": [
@@ -530256,7 +530256,7 @@
     "kind": "pickets",
     "height_m": 1.17,
     "color": "#7d6a55",
-    "seed": 3722
+    "seed": 3713
    },
    {
     "line": [
@@ -530272,7 +530272,7 @@
     "kind": "pickets",
     "height_m": 1.11,
     "color": "#dcd8cb",
-    "seed": 3724
+    "seed": 3715
    },
    {
     "line": [
@@ -530288,7 +530288,7 @@
     "kind": "pickets",
     "height_m": 1.14,
     "color": "#6a6156",
-    "seed": 3727
+    "seed": 3718
    },
    {
     "line": [
@@ -530304,7 +530304,7 @@
     "kind": "pickets",
     "height_m": 1.1,
     "color": "#857c6e",
-    "seed": 3728
+    "seed": 3719
    },
    {
     "line": [
@@ -530320,7 +530320,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#857c6e",
-    "seed": 4038
+    "seed": 4029
    },
    {
     "line": [
@@ -530340,7 +530340,7 @@
     "kind": "pickets",
     "height_m": 1.32,
     "color": "#6a6156",
-    "seed": 4040
+    "seed": 4031
    },
    {
     "line": [
@@ -530356,7 +530356,7 @@
     "kind": "pickets",
     "height_m": 1.13,
     "color": "#6a6156",
-    "seed": 4043
+    "seed": 4034
    },
    {
     "line": [
@@ -530376,7 +530376,7 @@
     "kind": "pickets",
     "height_m": 1.21,
     "color": "#766d60",
-    "seed": 4044
+    "seed": 4035
    },
    {
     "line": [
@@ -530392,7 +530392,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 4045,
+    "seed": 4036,
     "width_m": 7.5
    }
   ]
@@ -533211,7 +533211,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#766d60",
-    "seed": 3685
+    "seed": 3676
    },
    {
     "line": [
@@ -533227,7 +533227,7 @@
     "kind": "pickets",
     "height_m": 1.16,
     "color": "#766d60",
-    "seed": 3687
+    "seed": 3678
    },
    {
     "line": [
@@ -533243,7 +533243,7 @@
     "kind": "pickets",
     "height_m": 1.03,
     "color": "#9b9384",
-    "seed": 3688
+    "seed": 3679
    },
    {
     "line": [
@@ -533259,7 +533259,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 3689,
+    "seed": 3680,
     "width_m": 9.4
    },
    {
@@ -533276,7 +533276,7 @@
     "kind": "pickets",
     "height_m": 1.19,
     "color": "#766d60",
-    "seed": 3691
+    "seed": 3682
    },
    {
     "line": [
@@ -533292,7 +533292,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 3696,
+    "seed": 3687,
     "width_m": 6.1
    }
   ]
@@ -534000,7 +534000,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#7d6a55",
-    "seed": 3694
+    "seed": 3685
    },
    {
     "line": [
@@ -534016,7 +534016,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 3697,
+    "seed": 3688,
     "width_m": 7.6
    },
    {
@@ -534033,7 +534033,7 @@
     "kind": "pickets",
     "height_m": 1.17,
     "color": "#6a6156",
-    "seed": 3712
+    "seed": 3703
    },
    {
     "line": [
@@ -534049,7 +534049,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3714,
+    "seed": 3705,
     "width_m": 8.7
    },
    {
@@ -534066,7 +534066,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#92897a",
-    "seed": 3715
+    "seed": 3706
    },
    {
     "line": [
@@ -534082,7 +534082,7 @@
     "kind": "pickets",
     "height_m": 1.11,
     "color": "#92897a",
-    "seed": 3716
+    "seed": 3707
    },
    {
     "line": [
@@ -534098,7 +534098,7 @@
     "kind": "pickets",
     "height_m": 1.11,
     "color": "#92897a",
-    "seed": 3717
+    "seed": 3708
    },
    {
     "line": [
@@ -534114,7 +534114,7 @@
     "kind": "pickets",
     "height_m": 1.12,
     "color": "#766d60",
-    "seed": 3718
+    "seed": 3709
    }
   ]
  },
@@ -556926,7 +556926,7 @@
     "kind": "pickets",
     "height_m": 1.1,
     "color": "#9b9384",
-    "seed": 4002
+    "seed": 3993
    }
   ]
  },
@@ -558318,7 +558318,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#766d60",
-    "seed": 3999
+    "seed": 3990
    },
    {
     "line": [
@@ -558334,7 +558334,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#766d60",
-    "seed": 4000
+    "seed": 3991
    },
    {
     "line": [
@@ -558350,7 +558350,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#766d60",
-    "seed": 4001
+    "seed": 3992
    }
   ]
  },
@@ -664559,7 +664559,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#92897a",
-    "seed": 3973
+    "seed": 3964
    },
    {
     "line": [
@@ -664575,7 +664575,7 @@
     "kind": "pickets",
     "height_m": 1.11,
     "color": "#92897a",
-    "seed": 3975
+    "seed": 3966
    },
    {
     "line": [
@@ -664591,7 +664591,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 3977,
+    "seed": 3968,
     "width_m": 7.0
    },
    {
@@ -664608,7 +664608,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#92897a",
-    "seed": 3978
+    "seed": 3969
    },
    {
     "line": [
@@ -664624,7 +664624,7 @@
     "kind": "pickets",
     "height_m": 1.29,
     "color": "#92897a",
-    "seed": 3979
+    "seed": 3970
    },
    {
     "line": [
@@ -664640,7 +664640,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 3994
+    "seed": 3985
    },
    {
     "line": [
@@ -664656,7 +664656,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#6a6156",
-    "seed": 3995
+    "seed": 3986
    },
    {
     "line": [
@@ -664676,7 +664676,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#6a6156",
-    "seed": 3996
+    "seed": 3987
    },
    {
     "line": [
@@ -664692,7 +664692,7 @@
     "kind": "pickets",
     "height_m": 1.08,
     "color": "#766d60",
-    "seed": 3997
+    "seed": 3988
    },
    {
     "line": [
@@ -664708,7 +664708,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 3998,
+    "seed": 3989,
     "width_m": 9.5
    }
   ]
@@ -666247,7 +666247,7 @@
     "kind": "pickets",
     "height_m": 1.11,
     "color": "#92897a",
-    "seed": 3974
+    "seed": 3965
    },
    {
     "line": [
@@ -666263,7 +666263,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#857c6e",
-    "seed": 3976
+    "seed": 3967
    },
    {
     "line": [
@@ -666279,7 +666279,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#9b9384",
-    "seed": 3988
+    "seed": 3979
    },
    {
     "line": [
@@ -666295,7 +666295,7 @@
     "kind": "pickets",
     "height_m": 1.17,
     "color": "#9b9384",
-    "seed": 3990
+    "seed": 3981
    },
    {
     "line": [
@@ -666315,7 +666315,7 @@
     "kind": "pickets",
     "height_m": 1.17,
     "color": "#9b9384",
-    "seed": 3991
+    "seed": 3982
    }
   ]
  },
@@ -670575,7 +670575,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#7d6a55",
-    "seed": 3735
+    "seed": 3726
    },
    {
     "line": [
@@ -670591,7 +670591,7 @@
     "kind": "boards",
     "height_m": 1.91,
     "color": "#7d6a55",
-    "seed": 3736
+    "seed": 3727
    },
    {
     "line": [
@@ -670607,7 +670607,7 @@
     "kind": "boards",
     "height_m": 1.91,
     "color": "#7d6a55",
-    "seed": 3737
+    "seed": 3728
    },
    {
     "line": [
@@ -670623,7 +670623,7 @@
     "kind": "pickets",
     "height_m": 1.04,
     "color": "#7d6a55",
-    "seed": 3738
+    "seed": 3729
    },
    {
     "line": [
@@ -670639,7 +670639,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 3739,
+    "seed": 3730,
     "width_m": 6.8
    },
    {
@@ -670656,7 +670656,7 @@
     "kind": "boards",
     "height_m": 1.66,
     "color": "#766d60",
-    "seed": 3741
+    "seed": 3732
    }
   ]
  },
@@ -671400,7 +671400,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#766d60",
-    "seed": 3740
+    "seed": 3731
    },
    {
     "line": [
@@ -671416,7 +671416,7 @@
     "kind": "boards",
     "height_m": 1.66,
     "color": "#766d60",
-    "seed": 3742
+    "seed": 3733
    },
    {
     "line": [
@@ -671432,7 +671432,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#857c6e",
-    "seed": 3743
+    "seed": 3734
    },
    {
     "line": [
@@ -671448,7 +671448,7 @@
     "kind": "pickets",
     "height_m": 1.27,
     "color": "#857c6e",
-    "seed": 3744
+    "seed": 3735
    },
    {
     "line": [
@@ -671464,7 +671464,7 @@
     "kind": "pickets",
     "height_m": 1.27,
     "color": "#857c6e",
-    "seed": 3745
+    "seed": 3736
    },
    {
     "line": [
@@ -671480,7 +671480,7 @@
     "kind": "pickets",
     "height_m": 1.0,
     "color": "#6a6156",
-    "seed": 3746
+    "seed": 3737
    }
   ]
  },
@@ -672335,7 +672335,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#7d6a55",
-    "seed": 3983
+    "seed": 3974
    },
    {
     "line": [
@@ -672351,7 +672351,7 @@
     "kind": "pickets",
     "height_m": 1.08,
     "color": "#7d6a55",
-    "seed": 3984
+    "seed": 3975
    },
    {
     "line": [
@@ -672367,7 +672367,7 @@
     "kind": "pickets",
     "height_m": 1.08,
     "color": "#7d6a55",
-    "seed": 3985
+    "seed": 3976
    },
    {
     "line": [
@@ -672383,7 +672383,7 @@
     "kind": "pickets",
     "height_m": 1.08,
     "color": "#7d6a55",
-    "seed": 3986
+    "seed": 3977
    },
    {
     "line": [
@@ -672399,7 +672399,7 @@
     "kind": "pickets",
     "height_m": 1.08,
     "color": "#766d60",
-    "seed": 3987
+    "seed": 3978
    },
    {
     "line": [
@@ -672419,7 +672419,7 @@
     "kind": "pickets",
     "height_m": 1.17,
     "color": "#9b9384",
-    "seed": 3989
+    "seed": 3980
    },
    {
     "line": [
@@ -672435,7 +672435,7 @@
     "kind": "pickets",
     "height_m": 1.09,
     "color": "#766d60",
-    "seed": 3992
+    "seed": 3983
    },
    {
     "line": [
@@ -672451,7 +672451,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 3993,
+    "seed": 3984,
     "width_m": 6.4
    }
   ]
@@ -702449,7 +702449,7 @@
     "kind": "pickets",
     "height_m": 1.22,
     "color": "#857c6e",
-    "seed": 3963
+    "seed": 3954
    },
    {
     "line": [
@@ -702465,7 +702465,7 @@
     "kind": "pickets",
     "height_m": 1.06,
     "color": "#6a6156",
-    "seed": 3972
+    "seed": 3963
    }
   ]
  },
@@ -744291,7 +744291,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#857c6e",
-    "seed": 4012
+    "seed": 4003
    }
   ]
  },
@@ -746309,7 +746309,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#9b9384",
-    "seed": 4061
+    "seed": 4052
    },
    {
     "line": [
@@ -746325,7 +746325,7 @@
     "kind": "pickets",
     "height_m": 1.1,
     "color": "#9b9384",
-    "seed": 4062
+    "seed": 4053
    },
    {
     "line": [
@@ -746341,7 +746341,7 @@
     "kind": "pickets",
     "height_m": 1.03,
     "color": "#7d6a55",
-    "seed": 4063
+    "seed": 4054
    }
   ]
  },
@@ -842779,7 +842779,7 @@
     "kind": "pickets",
     "height_m": 1.19,
     "color": "#857c6e",
-    "seed": 3928
+    "seed": 3919
    },
    {
     "line": [
@@ -842795,7 +842795,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#6a6156",
-    "seed": 3929
+    "seed": 3920
    },
    {
     "line": [
@@ -842811,7 +842811,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#6a6156",
-    "seed": 3930
+    "seed": 3921
    },
    {
     "line": [
@@ -842827,7 +842827,7 @@
     "kind": "pickets",
     "height_m": 1.03,
     "color": "#6a6156",
-    "seed": 3932
+    "seed": 3923
    },
    {
     "line": [
@@ -842843,7 +842843,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3933,
+    "seed": 3924,
     "width_m": 7.5
    }
   ]
@@ -843563,7 +843563,7 @@
     "kind": "pickets",
     "height_m": 1.22,
     "color": "#766d60",
-    "seed": 3874
+    "seed": 3865
    },
    {
     "line": [
@@ -843579,7 +843579,7 @@
     "kind": "pickets",
     "height_m": 1.16,
     "color": "#92897a",
-    "seed": 3875
+    "seed": 3866
    },
    {
     "line": [
@@ -843595,7 +843595,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#6a6156",
-    "seed": 3876
+    "seed": 3867
    },
    {
     "line": [
@@ -843611,7 +843611,7 @@
     "kind": "boards",
     "height_m": 1.81,
     "color": "#6a6156",
-    "seed": 3877
+    "seed": 3868
    },
    {
     "line": [
@@ -843627,7 +843627,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3880,
+    "seed": 3871,
     "width_m": 6.2
    }
   ]
@@ -851427,418 +851427,371 @@
   ]
  },
  {
-  "target": "building-osm-way-9000000006",
+  "target": "building-osm-way-9000000800",
   "recipe": "estate_block",
-  "name": "Tartak na Lipowcu, hala (rozebrana w 2021)",
+  "name": "Tartak na Lipowcu, kotłownia i maszynownia (1916)",
   "anchors": {
    "front": [
-    23.038907446702165,
-    53.85428898382104
+    23.038898248407648,
+    53.85422478615277
    ]
   },
   "params": {
    "front_at": "front",
-   "base_m": -1.4,
+   "base_m": -0.4,
    "colors": {
-    "wall": "#e4dfd1",
-    "roof": "#5c5a57",
-    "trim": "#efece2",
-    "glass": "#46525a",
-    "sheet": "#5c5a57",
-    "plinth": "#a59f92",
-    "base": "#e4dfd1",
-    "door": "#4a3a2c",
-    "frame": "#ece8dc",
-    "accent": "#efece2",
+    "wall": "#9a5d44",
+    "roof": "#6d6a64",
+    "trim": "#e6dfcf",
+    "glass": "#3d4448",
+    "sheet": "#6d6a64",
+    "plinth": "#6f6a60",
+    "base": "#9a5d44",
+    "door": "#3e342a",
+    "frame": "#e6dfcf",
+    "accent": "#e6dfcf",
     "rail": "#2f2d2b"
    },
    "bodies": [
     {
      "rect_m": [
       0,
-      3.4,
-      1,
-      17.3
-     ],
-     "height_m": 3.3
-    },
-    {
-     "rect_m": [
-      3.4,
-      21.8,
+      34.542902310025916,
       0,
-      17.3
+      42.90225635091918
      ],
-     "height_m": 5.4
+     "height_m": 6.1,
+     "pattern": "brick"
     },
     {
      "rect_m": [
-      3.4,
-      24.4,
-      17.3,
-      39
+      15.571451155012959,
+      18.971451155012957,
+      7.722406143165452,
+      18.87699279440444
      ],
-     "height_m": 8.4
+     "height_m": 10.5,
+     "pattern": "timber_upright",
+     "color": "#8b7c68"
     },
     {
      "rect_m": [
-      3.4,
-      24.4,
-      39,
-      62.7
+      15.571451155012959,
+      18.971451155012957,
+      24.025263556514744,
+      35.179850207753724
      ],
-     "height_m": 9.2
-    },
-    {
-     "rect_m": [
-      24.4,
-      33.2,
-      35,
-      61.3
-     ],
-     "height_m": 4.6
+     "height_m": 10.5,
+     "pattern": "timber_upright",
+     "color": "#8b7c68"
     }
    ],
    "roofs": [
     {
      "rect_m": [
-      3.4,
-      21.8,
       0,
-      17.3
+      34.542902310025916,
+      0,
+      42.90225635091918
      ],
      "kind": "barrel",
      "ridge": "perpendicular",
-     "eave_m": 5.4,
-     "ridge_m": 8.3,
-     "overhang_m": 0.3,
-     "color": "#5c5a57"
+     "eave_m": 6.1,
+     "ridge_m": 9.3,
+     "overhang_m": 0.4,
+     "color": "#6d6a64"
     },
     {
      "rect_m": [
-      3.4,
-      24.4,
-      17.3,
-      39
+      15.571451155012959,
+      18.971451155012957,
+      7.722406143165452,
+      18.87699279440444
      ],
-     "kind": "barrel",
+     "kind": "gable",
      "ridge": "perpendicular",
-     "eave_m": 8.4,
-     "ridge_m": 12.8,
+     "eave_m": 10.5,
+     "ridge_m": 11.4,
      "overhang_m": 0.3,
-     "color": "#74423a"
+     "color": "#6d6a64"
     },
     {
      "rect_m": [
-      3.4,
-      24.4,
-      39,
-      62.7
+      15.571451155012959,
+      18.971451155012957,
+      24.025263556514744,
+      35.179850207753724
      ],
-     "kind": "barrel",
+     "kind": "gable",
      "ridge": "perpendicular",
-     "eave_m": 9.2,
-     "ridge_m": 13.8,
+     "eave_m": 10.5,
+     "ridge_m": 11.4,
      "overhang_m": 0.3,
-     "color": "#74423a"
-    }
-   ],
-   "caps": [
-    {
-     "kind": "chimney",
-     "t_m": 12.6,
-     "d_m": 37,
-     "base_m": 12.4,
-     "width_m": 1.7,
-     "top_m": 1.7,
-     "height_m": 1.7,
-     "color": "#7c463a"
+     "color": "#6d6a64"
     }
    ],
    "stacks": [
     {
-     "side": "front",
-     "at_m": 6.6,
-     "sill_m": 1.4,
-     "height_m": 1.5,
-     "width_m": 3.2
-    },
-    {
-     "side": "front",
-     "at_m": 12.6,
-     "sill_m": 1.4,
-     "height_m": 1.5,
-     "width_m": 3.2
-    },
-    {
-     "side": "front",
-     "at_m": 18.6,
-     "sill_m": 1.4,
-     "height_m": 1.5,
-     "width_m": 3.2
-    },
-    {
-     "side": "front",
-     "at_m": 8.8,
-     "sill_m": 5.9,
-     "height_m": 1.2,
-     "width_m": 1.75,
-     "wall_m": 5.3
-    },
-    {
-     "side": "front",
-     "at_m": 10.7,
-     "sill_m": 5.9,
-     "height_m": 1.2,
-     "width_m": 1.75,
-     "wall_m": 5.3
-    },
-    {
-     "side": "front",
-     "at_m": 12.6,
-     "sill_m": 5.9,
-     "height_m": 1.2,
-     "width_m": 1.75,
-     "wall_m": 5.3
-    },
-    {
-     "side": "front",
-     "at_m": 14.5,
-     "sill_m": 5.9,
-     "height_m": 1.2,
-     "width_m": 1.75,
-     "wall_m": 5.3
-    },
-    {
-     "side": "front",
-     "at_m": 16.4,
-     "sill_m": 5.9,
-     "height_m": 1.2,
-     "width_m": 1.75,
-     "wall_m": 5.3
-    },
-    {
-     "side": "front",
-     "at_m": 12.6,
-     "from_m": 16.3,
-     "sill_m": 10.6,
-     "height_m": 0.8,
-     "width_m": 0.6,
-     "wall_m": 8.2
-    },
-    {
-     "side": "front",
-     "at_m": 15.2,
-     "from_m": 16.3,
-     "sill_m": 10.6,
-     "height_m": 0.8,
-     "width_m": 0.6,
-     "wall_m": 8.2
+     "side": "left",
+     "kind": "window",
+     "at_m": 2.681391021932449,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "left",
-     "at_m": 2.4,
-     "sill_m": 4.2,
-     "height_m": 0.9,
-     "width_m": 1.5,
-     "wall_m": 4.6
+     "kind": "window",
+     "at_m": 8.044173065797347,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "left",
-     "at_m": 5.4,
-     "sill_m": 4.2,
-     "height_m": 0.9,
-     "width_m": 1.5,
-     "wall_m": 4.6
+     "kind": "window",
+     "at_m": 13.406955109662244,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "left",
-     "at_m": 8.4,
-     "sill_m": 4.2,
-     "height_m": 0.9,
-     "width_m": 1.5,
-     "wall_m": 4.6
+     "kind": "window",
+     "at_m": 18.769737153527142,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "left",
-     "at_m": 11.4,
-     "sill_m": 4.2,
-     "height_m": 0.9,
-     "width_m": 1.5,
-     "wall_m": 4.6
+     "kind": "window",
+     "at_m": 24.13251919739204,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "left",
-     "at_m": 14.4,
-     "sill_m": 4.2,
-     "height_m": 0.9,
-     "width_m": 1.5,
-     "wall_m": 4.6
+     "kind": "window",
+     "at_m": 29.495301241256936,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "left",
-     "at_m": 3,
-     "sill_m": 1.2,
-     "height_m": 1.5,
-     "width_m": 2.2
+     "kind": "window",
+     "at_m": 34.858083285121836,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "left",
-     "at_m": 7,
-     "sill_m": 1.2,
-     "height_m": 1.5,
-     "width_m": 2.2
-    },
-    {
-     "side": "left",
-     "at_m": 11,
-     "sill_m": 1.2,
-     "height_m": 1.5,
-     "width_m": 2.2
-    },
-    {
-     "side": "left",
-     "at_m": 15,
-     "sill_m": 1.2,
-     "height_m": 1.5,
-     "width_m": 2.2
-    },
-    {
-     "side": "left",
-     "at_m": 19.8,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
-    },
-    {
-     "side": "left",
-     "at_m": 23.4,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
-    },
-    {
-     "side": "left",
-     "at_m": 27,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
-    },
-    {
-     "side": "left",
-     "at_m": 30.6,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
-    },
-    {
-     "side": "left",
-     "at_m": 34.2,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
-    },
-    {
-     "side": "left",
-     "at_m": 42,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
-    },
-    {
-     "side": "left",
-     "at_m": 46,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
-    },
-    {
-     "side": "left",
-     "at_m": 50,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
-    },
-    {
-     "side": "left",
-     "at_m": 54,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
-    },
-    {
-     "side": "left",
-     "at_m": 58,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
+     "kind": "window",
+     "at_m": 40.22086532898673,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "right",
-     "at_m": 19.8,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
+     "kind": "window",
+     "at_m": 2.681391021932449,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "right",
-     "at_m": 23.4,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
+     "kind": "window",
+     "at_m": 8.044173065797347,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "right",
-     "at_m": 27,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
+     "kind": "window",
+     "at_m": 13.406955109662244,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "right",
-     "at_m": 30.6,
-     "sill_m": 2.2,
-     "height_m": 4.6,
-     "width_m": 1.1
+     "kind": "window",
+     "at_m": 18.769737153527142,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "right",
-     "at_m": 38,
-     "sill_m": 1.6,
-     "height_m": 1.2,
-     "width_m": 2.0
+     "kind": "window",
+     "at_m": 24.13251919739204,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "right",
-     "at_m": 43,
-     "sill_m": 1.6,
-     "height_m": 1.2,
-     "width_m": 2.0
+     "kind": "window",
+     "at_m": 29.495301241256936,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "right",
-     "at_m": 48,
-     "sill_m": 1.6,
-     "height_m": 1.2,
-     "width_m": 2.0
+     "kind": "window",
+     "at_m": 34.858083285121836,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
      "side": "right",
-     "at_m": 53,
-     "sill_m": 1.6,
-     "height_m": 1.2,
-     "width_m": 2.0
+     "kind": "window",
+     "at_m": 40.22086532898673,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
     },
     {
-     "side": "right",
-     "at_m": 58,
-     "sill_m": 1.6,
-     "height_m": 1.2,
-     "width_m": 2.0
+     "side": "front",
+     "kind": "window",
+     "at_m": 5.757150385004319,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 11.514300770008639,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 23.028601540017277,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 28.785751925021597,
+     "levels": [
+      0
+     ],
+     "sill_m": 1.3,
+     "height_m": 3.6,
+     "width_m": 1.6,
+     "arched": true
+    },
+    {
+     "side": "front",
+     "kind": "door",
+     "at_m": 17.271451155012958,
+     "width_m": 3.6,
+     "height_m": 4.2,
+     "sill_m": 0
+    },
+    {
+     "side": "front",
+     "kind": "window",
+     "at_m": 17.271451155012958,
+     "sill_m": 6.3999999999999995,
+     "height_m": 1.6,
+     "width_m": 4.5,
+     "arched": true,
+     "wall_m": 7.1
     }
    ]
   },
-  "evidence": "Plan and roofs from the GUGiK orthophotos of 2012-2020, walls from press photographs of 2021-2024 (augustow.org, Radio Bialystok; looked at, not copied). The sources disagree on the beginning: 1937 by Radio Bialystok.  No measurements survive: the plan, the heights and the colours are estimated.",
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: medium. No measurements survive: the plan, the heights and the colours are estimated.",
   "sources": [
    {
     "name": "Old photographs, Wikimedia Commons (visual reference only)",
@@ -851850,519 +851803,1103 @@
   ]
  },
  {
-  "target": "building-osm-way-9000000007",
+  "target": "building-osm-way-9000000801",
   "recipe": "estate_block",
-  "name": "Tartak na Lipowcu, hala od ulicy",
+  "name": "Tartak na Lipowcu, hala traków (1916)",
   "anchors": {
    "front": [
-    23.038214663860657,
-    53.85511865799229
+    23.03735970840538,
+    53.85413994997555
    ]
   },
   "params": {
    "front_at": "front",
    "base_m": -0.4,
+   "colors": {
+    "wall": "#a8977c",
+    "roof": "#6d6a64",
+    "trim": "#d8d0bf",
+    "glass": "#3d4448",
+    "sheet": "#6d6a64",
+    "plinth": "#6f6a60",
+    "base": "#a8977c",
+    "door": "#3e342a",
+    "frame": "#d8d0bf",
+    "accent": "#a8977c",
+    "rail": "#2f2d2b"
+   },
    "bodies": [
     {
      "rect_m": [
       0,
-      21,
+      25.66895790638952,
       0,
-      19.4
+      65.40917672620563
      ],
-     "height_m": 5.6
+     "height_m": 3.4,
+     "pattern": "timber"
     },
     {
      "rect_m": [
-      21,
-      46,
-      0,
-      19.4
+      10.634478953194758,
+      15.03447895319476,
+      3,
+      62.40917672620563
      ],
-     "height_m": 8.2
-    },
-    {
-     "rect_m": [
-      46,
-      76,
-      0,
-      19.4
-     ],
-     "height_m": 6.6
-    },
-    {
-     "rect_m": [
-      76,
-      92,
-      0,
-      19.4
-     ],
-     "height_m": 5.0
+     "height_m": 7.1,
+     "pattern": "timber_upright",
+     "color": "#5e5245"
     }
    ],
    "roofs": [
     {
      "rect_m": [
       0,
-      21,
+      25.66895790638952,
       0,
-      19.4
+      65.40917672620563
      ],
-     "kind": "gable",
-     "eave_m": 5.6,
-     "ridge_m": 6.8999999999999995,
-     "overhang_m": 0.3
+     "kind": "barrel",
+     "ridge": "perpendicular",
+     "eave_m": 3.4,
+     "ridge_m": 6.0,
+     "overhang_m": 0.5,
+     "color": "#6d6a64"
     },
     {
      "rect_m": [
-      21,
-      46,
-      0,
-      19.4
+      10.634478953194758,
+      15.03447895319476,
+      3,
+      62.40917672620563
      ],
      "kind": "gable",
-     "eave_m": 8.2,
-     "ridge_m": 9.5,
-     "overhang_m": 0.3
-    },
-    {
-     "rect_m": [
-      46,
-      76,
-      0,
-      19.4
-     ],
-     "kind": "gable",
-     "eave_m": 6.6,
-     "ridge_m": 7.8999999999999995,
-     "overhang_m": 0.3
-    },
-    {
-     "rect_m": [
-      76,
-      92,
-      0,
-      19.4
-     ],
-     "kind": "gable",
-     "eave_m": 5.0,
-     "ridge_m": 6.3,
-     "overhang_m": 0.3
+     "ridge": "perpendicular",
+     "eave_m": 7.1,
+     "ridge_m": 8.0,
+     "overhang_m": 0.4,
+     "color": "#6d6a64"
     }
    ],
    "stacks": [
     {
      "side": "front",
-     "kind": "window",
-     "at_m": 2.3,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
+     "kind": "door",
+     "at_m": 12.83447895319476,
+     "width_m": 3.2,
+     "height_m": 3.1,
+     "sill_m": 0
     },
     {
-     "side": "front",
+     "side": "left",
      "kind": "window",
-     "at_m": 6.8999999999999995,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 3.2704588363102816,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "left",
      "kind": "window",
-     "at_m": 11.5,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 9.811376508930845,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "left",
      "kind": "window",
-     "at_m": 16.099999999999998,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 16.352294181551407,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "left",
      "kind": "window",
-     "at_m": 20.7,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 22.893211854171973,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "left",
      "kind": "window",
-     "at_m": 25.3,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 29.434129526792532,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "left",
      "kind": "window",
-     "at_m": 29.9,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 35.9750471994131,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "left",
      "kind": "window",
-     "at_m": 34.49999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 42.515964872033656,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "left",
      "kind": "window",
-     "at_m": 39.099999999999994,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 49.05688254465422,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "left",
      "kind": "window",
-     "at_m": 43.699999999999996,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 55.59780021727479,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "left",
      "kind": "window",
-     "at_m": 48.3,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 62.13871788989535,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "right",
      "kind": "window",
-     "at_m": 52.89999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 3.2704588363102816,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "right",
      "kind": "window",
-     "at_m": 57.49999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 9.811376508930845,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "right",
      "kind": "window",
-     "at_m": 62.099999999999994,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 16.352294181551407,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "right",
      "kind": "window",
-     "at_m": 66.69999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 22.893211854171973,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "right",
      "kind": "window",
-     "at_m": 71.3,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 29.434129526792532,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "right",
      "kind": "window",
-     "at_m": 75.89999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 35.9750471994131,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "right",
      "kind": "window",
-     "at_m": 80.49999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 42.515964872033656,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "right",
      "kind": "window",
-     "at_m": 85.1,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 49.05688254465422,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "front",
+     "side": "right",
      "kind": "window",
-     "at_m": 89.69999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 55.59780021727479,
      "levels": [
       0
-     ]
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
     },
     {
-     "side": "back",
+     "side": "right",
      "kind": "window",
-     "at_m": 2.3,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
+     "at_m": 62.13871788989535,
      "levels": [
       0
-     ]
-    },
+     ],
+     "sill_m": 1.4,
+     "height_m": 1.2,
+     "width_m": 1.6
+    }
+   ]
+  },
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: medium. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000802",
+  "recipe": "estate_block",
+  "name": "Tartak na Lipowcu, wieża ciśnień",
+  "anchors": {
+   "front": [
+    23.03822312275358,
+    53.85478979584638
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#e2dccd",
+    "roof": "#6d6a64",
+    "trim": "#e2dccd",
+    "glass": "#3d4448",
+    "sheet": "#6d6a64",
+    "plinth": "#a39d90",
+    "base": "#e2dccd",
+    "door": "#3e342a",
+    "frame": "#e2dccd",
+    "accent": "#e2dccd",
+    "rail": "#2f2d2b"
+   },
+   "bodies": [
     {
-     "side": "back",
-     "kind": "window",
-     "at_m": 6.8999999999999995,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 11.5,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 16.099999999999998,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 20.7,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 25.3,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 29.9,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 34.49999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 39.099999999999994,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 43.699999999999996,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 48.3,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 52.89999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 57.49999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 62.099999999999994,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 66.69999999999999,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "back",
-     "kind": "window",
-     "at_m": 71.3,
-     "sill_m": 1.6,
-     "height_m": 2.2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
+     "rect_m": [
+      0,
+      6.2,
+      0,
+      6.2
+     ],
+     "height_m": 0.3
     }
    ],
-   "colors": {
-    "wall": "#e0ded7",
-    "roof": "#b8b6b1",
-    "trim": "#e4e1dc",
-    "glass": "#b4b3af",
-    "sheet": "#b8b6b1",
-    "plinth": "#cdcac4",
-    "base": "#e0ded7",
-    "door": "#b1ada6",
-    "frame": "#e3e0da",
-    "accent": "#e4e1dc",
-    "rail": "#aba8a3"
-   }
+   "caps": [
+    {
+     "kind": "chimney",
+     "t_m": 3.1,
+     "d_m": 3.1,
+     "base_m": 0.2,
+     "width_m": 4.0,
+     "top_m": 3.6,
+     "height_m": 17.2,
+     "color": "#e2dccd",
+     "rings_m": [
+      0.8
+     ]
+    },
+    {
+     "kind": "chimney",
+     "t_m": 3.1,
+     "d_m": 3.1,
+     "base_m": 17.3,
+     "width_m": 6.1,
+     "top_m": 6.1,
+     "height_m": 4.5,
+     "color": "#e2dccd",
+     "rings_m": [
+      0.3,
+      4.2
+     ]
+    },
+    {
+     "kind": "spire",
+     "t_m": 3.1,
+     "d_m": 3.1,
+     "base_m": 21.8,
+     "width_m": 6.1,
+     "height_m": 2.6,
+     "top_m": 0.6,
+     "octagon": true,
+     "overhang_m": 0.35,
+     "color": "#6d6a64",
+     "finial": {
+      "height_m": 1.0,
+      "color": "#6d6a64",
+      "radius_m": 0.06
+     }
+    }
+   ]
   },
-  "evidence": "Plan and roofs from the GUGiK orthophotos of 2012-2020, walls from press photographs of 2021-2024 (augustow.org, Radio Bialystok; looked at, not copied). The sources disagree on the beginning: 1937 by Radio Bialystok. The age of this part is unknown, so it stands pale like the later buildings. No measurements survive: the plan, the heights and the colours are estimated.",
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: low. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000803",
+  "recipe": "estate_block",
+  "name": "Tartak na Lipowcu, drewniana wieża",
+  "anchors": {
+   "front": [
+    23.038843553564043,
+    53.85411344159194
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#5e5245",
+    "roof": "#3f3b37",
+    "trim": "#d8d0bf",
+    "glass": "#3d4448",
+    "sheet": "#3f3b37",
+    "plinth": "#6f6a60",
+    "base": "#5e5245",
+    "door": "#3e342a",
+    "frame": "#d8d0bf",
+    "accent": "#5e5245",
+    "rail": "#2f2d2b"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      13.999571422011542,
+      0,
+      11.995882626968578
+     ],
+     "height_m": 1.2,
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [],
+   "stacks": [
+    {
+     "side": "front",
+     "kind": "door",
+     "at_m": 6.999785711005771,
+     "width_m": 3.2,
+     "height_m": 0.8999999999999999,
+     "sill_m": 0
+    }
+   ],
+   "caps": [
+    {
+     "kind": "spire",
+     "t_m": 6.999785711005771,
+     "d_m": 5.997941313484289,
+     "base_m": 1.2,
+     "width_m": 9.596706101574863,
+     "height_m": 17.5,
+     "top_m": 6.4,
+     "color": "#8b7c68"
+    },
+    {
+     "kind": "spire",
+     "t_m": 6.999785711005771,
+     "d_m": 5.997941313484289,
+     "base_m": 18.7,
+     "width_m": 6.8,
+     "height_m": 2.2,
+     "top_m": 0.4,
+     "overhang_m": 0.3,
+     "color": "#3f3b37"
+    }
+   ]
+  },
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: medium. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000804",
+  "recipe": "estate_block",
+  "name": "Tartak na Lipowcu, szopa suszarni",
+  "anchors": {
+   "front": [
+    23.036255861815665,
+    53.8538166015066
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#8b7c68",
+    "roof": "#3f3b37",
+    "trim": "#d8d0bf",
+    "glass": "#3d4448",
+    "sheet": "#3f3b37",
+    "plinth": "#6f6a60",
+    "base": "#8b7c68",
+    "door": "#3e342a",
+    "frame": "#d8d0bf",
+    "accent": "#8b7c68",
+    "rail": "#2f2d2b"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      8.999222188611585,
+      0,
+      37.58427995851466
+     ],
+     "height_m": 3.3,
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      8.999222188611585,
+      0,
+      37.58427995851466
+     ],
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "eave_m": 3.3,
+     "ridge_m": 4.5,
+     "overhang_m": 0.5,
+     "color": "#3f3b37"
+    }
+   ],
+   "stacks": [
+    {
+     "side": "front",
+     "kind": "door",
+     "at_m": 4.499611094305792,
+     "width_m": 3.2,
+     "height_m": 3.0,
+     "sill_m": 0
+    }
+   ]
+  },
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: medium. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000805",
+  "recipe": "estate_block",
+  "name": "Tartak na Lipowcu, długi warsztat",
+  "anchors": {
+   "front": [
+    23.039430741172538,
+    53.85337571539199
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#5e5245",
+    "roof": "#3f3b37",
+    "trim": "#d8d0bf",
+    "glass": "#3d4448",
+    "sheet": "#3f3b37",
+    "plinth": "#6f6a60",
+    "base": "#5e5245",
+    "door": "#3e342a",
+    "frame": "#d8d0bf",
+    "accent": "#5e5245",
+    "rail": "#2f2d2b"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      8.243312441003239,
+      0,
+      63.94207378557566
+     ],
+     "height_m": 4.9,
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      8.243312441003239,
+      0,
+      63.94207378557566
+     ],
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "eave_m": 4.9,
+     "ridge_m": 7.4,
+     "overhang_m": 0.5,
+     "color": "#3f3b37"
+    }
+   ],
+   "stacks": [
+    {
+     "side": "front",
+     "kind": "door",
+     "at_m": 4.121656220501619,
+     "width_m": 3.2,
+     "height_m": 3.4,
+     "sill_m": 0
+    }
+   ]
+  },
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: low. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000806",
+  "recipe": "estate_block",
+  "name": "Tartak na Lipowcu, wiata sortowni",
+  "anchors": {
+   "front": [
+    23.03854966277136,
+    53.85411754930046
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#8b7c68",
+    "roof": "#3f3b37",
+    "trim": "#d8d0bf",
+    "glass": "#3d4448",
+    "sheet": "#3f3b37",
+    "plinth": "#6f6a60",
+    "base": "#8b7c68",
+    "door": "#3e342a",
+    "frame": "#d8d0bf",
+    "accent": "#8b7c68",
+    "rail": "#2f2d2b"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      5.501454353168885,
+      0,
+      17.00084997875116
+     ],
+     "height_m": 3.6,
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      5.501454353168885,
+      0,
+      17.00084997875116
+     ],
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "eave_m": 3.6,
+     "ridge_m": 4.9,
+     "overhang_m": 0.5,
+     "color": "#3f3b37"
+    }
+   ],
+   "stacks": [
+    {
+     "side": "front",
+     "kind": "door",
+     "at_m": 2.7507271765844425,
+     "width_m": 3.2,
+     "height_m": 3.3000000000000003,
+     "sill_m": 0
+    }
+   ]
+  },
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: low. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000807",
+  "recipe": "estate_block",
+  "name": "Tartak na Lipowcu, wiata sortowni",
+  "anchors": {
+   "front": [
+    23.03866484710732,
+    53.85409313068655
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#8b7c68",
+    "roof": "#3f3b37",
+    "trim": "#d8d0bf",
+    "glass": "#3d4448",
+    "sheet": "#3f3b37",
+    "plinth": "#6f6a60",
+    "base": "#8b7c68",
+    "door": "#3e342a",
+    "frame": "#d8d0bf",
+    "accent": "#8b7c68",
+    "rail": "#2f2d2b"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      5.0049675323622465,
+      0,
+      8.999222188611794
+     ],
+     "height_m": 3.6,
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      5.0049675323622465,
+      0,
+      8.999222188611794
+     ],
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "eave_m": 3.6,
+     "ridge_m": 5.4,
+     "overhang_m": 0.5,
+     "color": "#3f3b37"
+    }
+   ],
+   "stacks": [
+    {
+     "side": "front",
+     "kind": "door",
+     "at_m": 2.5024837661811232,
+     "width_m": 3.2,
+     "height_m": 3.3000000000000003,
+     "sill_m": 0
+    }
+   ]
+  },
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: low. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000808",
+  "recipe": "estate_block",
+  "name": "Tartak na Lipowcu, wiata sortowni",
+  "anchors": {
+   "front": [
+    23.03848150675395,
+    53.85409659018425
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#8b7c68",
+    "roof": "#3f3b37",
+    "trim": "#d8d0bf",
+    "glass": "#3d4448",
+    "sheet": "#3f3b37",
+    "plinth": "#6f6a60",
+    "base": "#8b7c68",
+    "door": "#3e342a",
+    "frame": "#d8d0bf",
+    "accent": "#8b7c68",
+    "rail": "#2f2d2b"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      4.2043429926684555,
+      0,
+      5.0049675323622465
+     ],
+     "height_m": 3.7,
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      4.2043429926684555,
+      0,
+      5.0049675323622465
+     ],
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "eave_m": 3.7,
+     "ridge_m": 5.25,
+     "overhang_m": 0.5,
+     "color": "#3f3b37"
+    }
+   ],
+   "stacks": [
+    {
+     "side": "front",
+     "kind": "door",
+     "at_m": 2.1021714963342277,
+     "width_m": 3.2,
+     "height_m": 3.4,
+     "sill_m": 0
+    }
+   ]
+  },
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: low. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000809",
+  "recipe": "estate_block",
+  "name": "Tartak na Lipowcu, szopa przy wieży",
+  "anchors": {
+   "front": [
+    23.039037039089223,
+    53.85393467738281
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#5e5245",
+    "roof": "#3f3b37",
+    "trim": "#d8d0bf",
+    "glass": "#3d4448",
+    "sheet": "#3f3b37",
+    "plinth": "#6f6a60",
+    "base": "#5e5245",
+    "door": "#3e342a",
+    "frame": "#d8d0bf",
+    "accent": "#5e5245",
+    "rail": "#2f2d2b"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      9.495709557479215,
+      0,
+      22.998791272586306
+     ],
+     "height_m": 4.9,
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      9.495709557479215,
+      0,
+      22.998791272586306
+     ],
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "eave_m": 4.9,
+     "ridge_m": 7.5,
+     "overhang_m": 0.5,
+     "color": "#3f3b37"
+    }
+   ],
+   "stacks": [
+    {
+     "side": "front",
+     "kind": "door",
+     "at_m": 4.747854778739607,
+     "width_m": 3.2,
+     "height_m": 3.4,
+     "sill_m": 0
+    }
+   ]
+  },
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: low. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000810",
+  "recipe": "estate_block",
+  "name": "Tartak na Lipowcu, szopa",
+  "anchors": {
+   "front": [
+    23.03663814315772,
+    53.85350544503305
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#5e5245",
+    "roof": "#3f3b37",
+    "trim": "#d8d0bf",
+    "glass": "#3d4448",
+    "sheet": "#3f3b37",
+    "plinth": "#6f6a60",
+    "base": "#5e5245",
+    "door": "#3e342a",
+    "frame": "#d8d0bf",
+    "accent": "#5e5245",
+    "rail": "#2f2d2b"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      11.995882626968378,
+      0,
+      33.99708369845891
+     ],
+     "height_m": 4.0,
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      11.995882626968378,
+      0,
+      33.99708369845891
+     ],
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "eave_m": 4.0,
+     "ridge_m": 5.4,
+     "overhang_m": 0.5,
+     "color": "#3f3b37"
+    }
+   ],
+   "stacks": [
+    {
+     "side": "front",
+     "kind": "door",
+     "at_m": 5.997941313484189,
+     "width_m": 3.2,
+     "height_m": 3.4,
+     "sill_m": 0
+    }
+   ]
+  },
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: low. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000811",
+  "recipe": "estate_block",
+  "name": "Tartak na Lipowcu, wiata",
+  "anchors": {
+   "front": [
+    23.039116801307465,
+    53.85477479117486
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#5e5245",
+    "roof": "#3f3b37",
+    "trim": "#d8d0bf",
+    "glass": "#3d4448",
+    "sheet": "#3f3b37",
+    "plinth": "#6f6a60",
+    "base": "#5e5245",
+    "door": "#3e342a",
+    "frame": "#d8d0bf",
+    "accent": "#5e5245",
+    "rail": "#2f2d2b"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      11.002908706337472,
+      0,
+      64.00027656190231
+     ],
+     "height_m": 3.4,
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      11.002908706337472,
+      0,
+      64.00027656190231
+     ],
+     "kind": "gable",
+     "ridge": "perpendicular",
+     "eave_m": 3.4,
+     "ridge_m": 4.4,
+     "overhang_m": 0.5,
+     "color": "#3f3b37"
+    }
+   ],
+   "stacks": [
+    {
+     "side": "front",
+     "kind": "door",
+     "at_m": 5.501454353168736,
+     "width_m": 3.2,
+     "height_m": 3.1,
+     "sill_m": 0
+    }
+   ]
+  },
+  "evidence": "Plan from the aerial photographs of 26 October 1944, fitted to six interwar photographs of the works (Muzeum Ziemi Augustowskiej; looked at, not copied) and tied to the foot of the chimney measured on the orthophotos of 2012-2020. Confidence in the plan: low. No measurements survive: the plan, the heights and the colours are estimated.",
   "sources": [
    {
     "name": "Old photographs, Wikimedia Commons (visual reference only)",
@@ -852376,34 +852913,18 @@
    {
     "line": [
      [
-      23.0375804,
-      53.8550378
+      23.038247,
+      53.8552598
      ],
      [
-      23.0376237,
-      53.855051
+      23.0385176,
+      53.8553424
      ]
     ],
-    "kind": "gate",
-    "height_m": 1.9,
-    "color": "#9b9384",
-    "seed": 3625
-   },
-   {
-    "line": [
-     [
-      23.0375696,
-      53.8550345
-     ],
-     [
-      23.0375804,
-      53.8550378
-     ]
-    ],
-    "kind": "boards",
-    "height_m": 1.62,
-    "color": "#9b9384",
-    "seed": 3626
+    "kind": "pickets",
+    "height_m": 1.35,
+    "color": "#857c6e",
+    "seed": 3630
    },
    {
     "line": [
@@ -852420,336 +852941,6 @@
     "height_m": 1.15,
     "color": "#857c6e",
     "seed": 3631
-   },
-   {
-    "line": [
-     [
-      23.0373369,
-      53.8547681
-     ],
-     [
-      23.0373801,
-      53.8547814
-     ]
-    ],
-    "kind": "gate",
-    "height_m": 1.9,
-    "color": "#7d6a55",
-    "seed": 3676
-   },
-   {
-    "line": [
-     [
-      23.0373262,
-      53.8547647
-     ],
-     [
-      23.0373369,
-      53.8547681
-     ]
-    ],
-    "kind": "boards",
-    "height_m": 1.81,
-    "color": "#7d6a55",
-    "seed": 3677
-   },
-   {
-    "line": [
-     [
-      23.0373801,
-      53.8547814
-     ],
-     [
-      23.0376479,
-      53.8548635
-     ]
-    ],
-    "kind": "boards",
-    "height_m": 1.81,
-    "color": "#7d6a55",
-    "seed": 3678
-   },
-   {
-    "line": [
-     [
-      23.0374458,
-      53.8547503
-     ],
-     [
-      23.0375133,
-      53.8546744
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#6e5a48",
-    "seed": 3679,
-    "width_m": 6.2
-   },
-   {
-    "line": [
-     [
-      23.0389029,
-      53.8552489
-     ],
-     [
-      23.0389462,
-      53.8552621
-     ]
-    ],
-    "kind": "gate",
-    "height_m": 1.5,
-    "color": "#857c6e",
-    "seed": 3680
-   },
-   {
-    "line": [
-     [
-      23.0388937,
-      53.8552461
-     ],
-     [
-      23.0389029,
-      53.8552489
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.08,
-    "color": "#857c6e",
-    "seed": 3681
-   },
-   {
-    "line": [
-     [
-      23.0389462,
-      53.8552621
-     ],
-     [
-      23.0392168,
-      53.8553447
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.08,
-    "color": "#857c6e",
-    "seed": 3682
-   },
-   {
-    "line": [
-     [
-      23.0392266,
-      53.8553335
-     ],
-     [
-      23.0393743,
-      53.8551643
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.12,
-    "color": "#92897a",
-    "seed": 3683
-   },
-   {
-    "line": [
-     [
-      23.0390189,
-      53.8552351
-     ],
-     [
-      23.0391046,
-      53.855137
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#6e5a48",
-    "seed": 3684,
-    "width_m": 9.4
-   }
-  ]
- },
- {
-  "target": "building-osm-way-9000000011",
-  "recipe": "estate_block",
-  "name": "Tartak na Lipowcu, skrzydło",
-  "anchors": {
-   "front": [
-    23.038153553629492,
-    53.85446140220639
-   ]
-  },
-  "params": {
-   "front_at": "front",
-   "base_m": -0.4,
-   "bodies": [
-    {
-     "rect_m": [
-      0,
-      17.6,
-      0,
-      27.5
-     ],
-     "height_m": 5
-    }
-   ],
-   "roofs": [
-    {
-     "rect_m": [
-      0,
-      17.6,
-      0,
-      27.5
-     ],
-     "kind": "gable",
-     "ridge": "perpendicular",
-     "eave_m": 5,
-     "ridge_m": 6.2,
-     "overhang_m": 0.3
-    }
-   ],
-   "stacks": [
-    {
-     "side": "left",
-     "kind": "window",
-     "at_m": 2.3,
-     "sill_m": 1.6,
-     "height_m": 2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "left",
-     "kind": "window",
-     "at_m": 6.8999999999999995,
-     "sill_m": 1.6,
-     "height_m": 2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "left",
-     "kind": "window",
-     "at_m": 11.5,
-     "sill_m": 1.6,
-     "height_m": 2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "left",
-     "kind": "window",
-     "at_m": 16.099999999999998,
-     "sill_m": 1.6,
-     "height_m": 2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "left",
-     "kind": "window",
-     "at_m": 20.7,
-     "sill_m": 1.6,
-     "height_m": 2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "right",
-     "kind": "window",
-     "at_m": 2.3,
-     "sill_m": 1.6,
-     "height_m": 2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "right",
-     "kind": "window",
-     "at_m": 6.8999999999999995,
-     "sill_m": 1.6,
-     "height_m": 2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "right",
-     "kind": "window",
-     "at_m": 11.5,
-     "sill_m": 1.6,
-     "height_m": 2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "right",
-     "kind": "window",
-     "at_m": 16.099999999999998,
-     "sill_m": 1.6,
-     "height_m": 2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "right",
-     "kind": "window",
-     "at_m": 20.7,
-     "sill_m": 1.6,
-     "height_m": 2,
-     "width_m": 1.6,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "door",
-     "at_m": 8.8,
-     "width_m": 3.4,
-     "height_m": 3.4,
-     "sill_m": 0
-    }
-   ],
-   "colors": {
-    "wall": "#e0ded7",
-    "roof": "#b8b6b1",
-    "trim": "#e4e1dc",
-    "glass": "#b4b3af",
-    "sheet": "#b8b6b1",
-    "plinth": "#cdcac4",
-    "base": "#e0ded7",
-    "door": "#b1ada6",
-    "frame": "#e3e0da",
-    "accent": "#e4e1dc",
-    "rail": "#aba8a3"
-   }
-  },
-  "evidence": "Plan and roofs from the GUGiK orthophotos of 2012-2020, walls from press photographs of 2021-2024 (augustow.org, Radio Bialystok; looked at, not copied). The sources disagree on the beginning: 1937 by Radio Bialystok. The age of this part is unknown, so it stands pale like the later buildings. No measurements survive: the plan, the heights and the colours are estimated.",
-  "sources": [
-   {
-    "name": "Old photographs, Wikimedia Commons (visual reference only)",
-    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
-    "license": "See the file pages",
-    "date": "2026-12-18",
-    "status": "Estimated"
    }
   ]
  },
@@ -853073,6 +853264,38 @@
    {
     "line": [
      [
+      23.0375804,
+      53.8550378
+     ],
+     [
+      23.0376237,
+      53.855051
+     ]
+    ],
+    "kind": "gate",
+    "height_m": 1.9,
+    "color": "#9b9384",
+    "seed": 3625
+   },
+   {
+    "line": [
+     [
+      23.0375696,
+      53.8550345
+     ],
+     [
+      23.0375804,
+      53.8550378
+     ]
+    ],
+    "kind": "boards",
+    "height_m": 1.62,
+    "color": "#9b9384",
+    "seed": 3626
+   },
+   {
+    "line": [
+     [
       23.0376237,
       53.855051
      ],
@@ -853121,22 +853344,6 @@
    {
     "line": [
      [
-      23.038247,
-      53.8552598
-     ],
-     [
-      23.0385176,
-      53.8553424
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.35,
-    "color": "#857c6e",
-    "seed": 3630
-   },
-   {
-    "line": [
-     [
       23.0382285,
       53.8553147
      ],
@@ -853150,191 +853357,6 @@
     "color": "#775f4a",
     "seed": 3632,
     "width_m": 8.8
-   }
-  ]
- },
- {
-  "target": "building-osm-way-9000000009",
-  "recipe": "estate_block",
-  "name": "Tartak na Lipowcu, hala północna",
-  "anchors": {
-   "front": [
-    23.037400714955915,
-    53.855193711982146
-   ]
-  },
-  "params": {
-   "front_at": "front",
-   "base_m": -0.4,
-   "bodies": [
-    {
-     "rect_m": [
-      0,
-      27,
-      0,
-      25.6
-     ],
-     "height_m": 5.2
-    }
-   ],
-   "roofs": [
-    {
-     "rect_m": [
-      0,
-      27,
-      0,
-      25.6
-     ],
-     "kind": "barrel",
-     "ridge": "perpendicular",
-     "eave_m": 5.2,
-     "ridge_m": 9.4,
-     "overhang_m": 0.3,
-     "color": "#b9b7b3"
-    }
-   ],
-   "stacks": [
-    {
-     "side": "left",
-     "kind": "window",
-     "at_m": 2.5,
-     "sill_m": 2.2,
-     "height_m": 1.6,
-     "width_m": 2.2,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "left",
-     "kind": "window",
-     "at_m": 7.5,
-     "sill_m": 2.2,
-     "height_m": 1.6,
-     "width_m": 2.2,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "left",
-     "kind": "window",
-     "at_m": 12.5,
-     "sill_m": 2.2,
-     "height_m": 1.6,
-     "width_m": 2.2,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "left",
-     "kind": "window",
-     "at_m": 17.5,
-     "sill_m": 2.2,
-     "height_m": 1.6,
-     "width_m": 2.2,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "left",
-     "kind": "window",
-     "at_m": 22.5,
-     "sill_m": 2.2,
-     "height_m": 1.6,
-     "width_m": 2.2,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "right",
-     "kind": "window",
-     "at_m": 2.5,
-     "sill_m": 2.2,
-     "height_m": 1.6,
-     "width_m": 2.2,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "right",
-     "kind": "window",
-     "at_m": 7.5,
-     "sill_m": 2.2,
-     "height_m": 1.6,
-     "width_m": 2.2,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "right",
-     "kind": "window",
-     "at_m": 12.5,
-     "sill_m": 2.2,
-     "height_m": 1.6,
-     "width_m": 2.2,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "right",
-     "kind": "window",
-     "at_m": 17.5,
-     "sill_m": 2.2,
-     "height_m": 1.6,
-     "width_m": 2.2,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "right",
-     "kind": "window",
-     "at_m": 22.5,
-     "sill_m": 2.2,
-     "height_m": 1.6,
-     "width_m": 2.2,
-     "levels": [
-      0
-     ]
-    },
-    {
-     "side": "front",
-     "kind": "door",
-     "at_m": 13.5,
-     "width_m": 4,
-     "height_m": 3.8,
-     "sill_m": 0
-    }
-   ],
-   "colors": {
-    "wall": "#e0ded7",
-    "roof": "#b8b6b1",
-    "trim": "#e4e1dc",
-    "glass": "#b4b3af",
-    "sheet": "#b8b6b1",
-    "plinth": "#cdcac4",
-    "base": "#e0ded7",
-    "door": "#b1ada6",
-    "frame": "#e3e0da",
-    "accent": "#e4e1dc",
-    "rail": "#aba8a3"
-   }
-  },
-  "evidence": "Plan and roofs from the GUGiK orthophotos of 2012-2020, walls from press photographs of 2021-2024 (augustow.org, Radio Bialystok; looked at, not copied). The sources disagree on the beginning: 1937 by Radio Bialystok. The age of this part is unknown, so it stands pale like the later buildings. No measurements survive: the plan, the heights and the colours are estimated.",
-  "sources": [
-   {
-    "name": "Old photographs, Wikimedia Commons (visual reference only)",
-    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
-    "license": "See the file pages",
-    "date": "2026-12-18",
-    "status": "Estimated"
    }
   ]
  },
@@ -853384,8 +853406,7 @@
      "width_m": 4.2,
      "top_m": 2.6,
      "height_m": 49.7,
-     "color": "#96583f",
-     "pattern": "brick",
+     "color": "#d6cfc1",
      "rings_m": [
       3.2,
       6.4,
@@ -869161,7 +869182,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#7d6a55",
-    "seed": 3959
+    "seed": 3950
    },
    {
     "line": [
@@ -869177,7 +869198,7 @@
     "kind": "boards",
     "height_m": 1.68,
     "color": "#7d6a55",
-    "seed": 3960
+    "seed": 3951
    },
    {
     "line": [
@@ -869193,7 +869214,7 @@
     "kind": "boards",
     "height_m": 1.68,
     "color": "#7d6a55",
-    "seed": 3961
+    "seed": 3952
    },
    {
     "line": [
@@ -869209,7 +869230,7 @@
     "kind": "pickets",
     "height_m": 1.22,
     "color": "#857c6e",
-    "seed": 3962
+    "seed": 3953
    },
    {
     "line": [
@@ -869225,7 +869246,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#92897a",
-    "seed": 3964
+    "seed": 3955
    },
    {
     "line": [
@@ -869241,7 +869262,7 @@
     "kind": "pickets",
     "height_m": 1.09,
     "color": "#92897a",
-    "seed": 3965
+    "seed": 3956
    },
    {
     "line": [
@@ -869257,7 +869278,7 @@
     "kind": "pickets",
     "height_m": 1.09,
     "color": "#92897a",
-    "seed": 3966
+    "seed": 3957
    },
    {
     "line": [
@@ -869273,7 +869294,7 @@
     "kind": "pickets",
     "height_m": 1.23,
     "color": "#6a6156",
-    "seed": 3967
+    "seed": 3958
    },
    {
     "line": [
@@ -869289,7 +869310,7 @@
     "kind": "pickets",
     "height_m": 1.17,
     "color": "#857c6e",
-    "seed": 3968
+    "seed": 3959
    },
    {
     "line": [
@@ -869305,7 +869326,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#6a6156",
-    "seed": 3969
+    "seed": 3960
    },
    {
     "line": [
@@ -869321,7 +869342,7 @@
     "kind": "pickets",
     "height_m": 1.19,
     "color": "#857c6e",
-    "seed": 3970
+    "seed": 3961
    },
    {
     "line": [
@@ -869337,7 +869358,7 @@
     "kind": "pickets",
     "height_m": 1.06,
     "color": "#6a6156",
-    "seed": 3971
+    "seed": 3962
    }
   ]
  },
@@ -875594,7 +875615,7 @@
     "kind": "pickets",
     "height_m": 1.12,
     "color": "#92897a",
-    "seed": 3947
+    "seed": 3938
    }
   ]
  },
@@ -888641,7 +888662,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#92897a",
-    "seed": 4082
+    "seed": 4073
    },
    {
     "line": [
@@ -888657,7 +888678,7 @@
     "kind": "boards",
     "height_m": 1.85,
     "color": "#92897a",
-    "seed": 4083
+    "seed": 4074
    },
    {
     "line": [
@@ -888673,7 +888694,7 @@
     "kind": "boards",
     "height_m": 1.85,
     "color": "#92897a",
-    "seed": 4084
+    "seed": 4075
    },
    {
     "line": [
@@ -888689,7 +888710,7 @@
     "kind": "pickets",
     "height_m": 1.11,
     "color": "#6a6156",
-    "seed": 4085
+    "seed": 4076
    },
    {
     "line": [
@@ -888705,7 +888726,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 4086,
+    "seed": 4077,
     "width_m": 6.4
    }
   ]
@@ -1225290,22 +1225311,6 @@
    {
     "line": [
      [
-      22.9807762,
-      53.8443823
-     ],
-     [
-      22.9821919,
-      53.8454617
-     ]
-    ],
-    "kind": "poles",
-    "height_m": 7.2,
-    "color": "#5d5348",
-    "seed": 417
-   },
-   {
-    "line": [
-     [
       22.9812204,
       53.8448176
      ],
@@ -1225634,6 +1225639,22 @@
     "color": "#64513f",
     "seed": 387,
     "width_m": 6.0
+   },
+   {
+    "line": [
+     [
+      22.9807762,
+      53.8443823
+     ],
+     [
+      22.9821919,
+      53.8454617
+     ]
+    ],
+    "kind": "poles",
+    "height_m": 7.2,
+    "color": "#5d5348",
+    "seed": 417
    }
   ]
  },
@@ -1238650,7 +1238671,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 4039
+    "seed": 4030
    },
    {
     "line": [
@@ -1238666,7 +1238687,7 @@
     "kind": "pickets",
     "height_m": 1.32,
     "color": "#6a6156",
-    "seed": 4041
+    "seed": 4032
    },
    {
     "line": [
@@ -1238682,7 +1238703,7 @@
     "kind": "pickets",
     "height_m": 1.32,
     "color": "#6a6156",
-    "seed": 4042
+    "seed": 4033
    },
    {
     "line": [
@@ -1238698,7 +1238719,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 4046,
+    "seed": 4037,
     "width_m": 7.3
    },
    {
@@ -1238715,7 +1238736,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 4047,
+    "seed": 4038,
     "width_m": 6.7
    },
    {
@@ -1238732,7 +1238753,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 4048
+    "seed": 4039
    },
    {
     "line": [
@@ -1238748,7 +1238769,7 @@
     "kind": "pickets",
     "height_m": 1.1,
     "color": "#6a6156",
-    "seed": 4049
+    "seed": 4040
    },
    {
     "line": [
@@ -1238764,7 +1238785,7 @@
     "kind": "pickets",
     "height_m": 1.1,
     "color": "#6a6156",
-    "seed": 4050
+    "seed": 4041
    },
    {
     "line": [
@@ -1238780,7 +1238801,7 @@
     "kind": "pickets",
     "height_m": 1.18,
     "color": "#857c6e",
-    "seed": 4051
+    "seed": 4042
    },
    {
     "line": [
@@ -1238796,7 +1238817,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 4052,
+    "seed": 4043,
     "width_m": 9.1
    }
   ]
@@ -1239209,7 +1239230,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#7d6a55",
-    "seed": 3786
+    "seed": 3777
    }
   ]
  },
@@ -1239468,7 +1239489,7 @@
     "kind": "pickets",
     "height_m": 1.27,
     "color": "#9b9384",
-    "seed": 3781
+    "seed": 3772
    },
    {
     "line": [
@@ -1239484,7 +1239505,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#92897a",
-    "seed": 3782
+    "seed": 3773
    },
    {
     "line": [
@@ -1239500,7 +1239521,7 @@
     "kind": "pickets",
     "height_m": 1.15,
     "color": "#92897a",
-    "seed": 3783
+    "seed": 3774
    },
    {
     "line": [
@@ -1239516,7 +1239537,7 @@
     "kind": "pickets",
     "height_m": 1.15,
     "color": "#92897a",
-    "seed": 3784
+    "seed": 3775
    },
    {
     "line": [
@@ -1239532,7 +1239553,7 @@
     "kind": "pickets",
     "height_m": 1.15,
     "color": "#92897a",
-    "seed": 3785
+    "seed": 3776
    }
   ]
  },
@@ -1240324,7 +1240345,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 4056,
+    "seed": 4047,
     "width_m": 6.7
    }
   ]
@@ -1242954,7 +1242975,7 @@
     "kind": "boards",
     "height_m": 1.74,
     "color": "#92897a",
-    "seed": 3732
+    "seed": 3723
    }
   ]
  },
@@ -1243715,7 +1243736,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 4053
+    "seed": 4044
    },
    {
     "line": [
@@ -1243731,7 +1243752,7 @@
     "kind": "pickets",
     "height_m": 1.25,
     "color": "#6a6156",
-    "seed": 4054
+    "seed": 4045
    },
    {
     "line": [
@@ -1243747,7 +1243768,7 @@
     "kind": "pickets",
     "height_m": 1.25,
     "color": "#6a6156",
-    "seed": 4055
+    "seed": 4046
    },
    {
     "line": [
@@ -1243763,7 +1243784,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#7d6a55",
-    "seed": 4057
+    "seed": 4048
    },
    {
     "line": [
@@ -1243779,7 +1243800,7 @@
     "kind": "boards",
     "height_m": 1.67,
     "color": "#7d6a55",
-    "seed": 4058
+    "seed": 4049
    }
   ]
  },
@@ -1277241,7 +1277262,7 @@
     "kind": "boards",
     "height_m": 1.67,
     "color": "#7d6a55",
-    "seed": 4059
+    "seed": 4050
    },
    {
     "line": [
@@ -1277257,7 +1277278,7 @@
     "kind": "pickets",
     "height_m": 1.09,
     "color": "#92897a",
-    "seed": 4060
+    "seed": 4051
    }
   ]
  },
@@ -1278120,7 +1278141,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#857c6e",
-    "seed": 3881
+    "seed": 3872
    },
    {
     "line": [
@@ -1278136,7 +1278157,7 @@
     "kind": "boards",
     "height_m": 1.67,
     "color": "#857c6e",
-    "seed": 3882
+    "seed": 3873
    },
    {
     "line": [
@@ -1278152,7 +1278173,7 @@
     "kind": "pickets",
     "height_m": 1.03,
     "color": "#92897a",
-    "seed": 3884
+    "seed": 3875
    },
    {
     "line": [
@@ -1278168,7 +1278189,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3885,
+    "seed": 3876,
     "width_m": 9.0
    }
   ]
@@ -1305713,7 +1305734,7 @@
     "kind": "pickets",
     "height_m": 1.12,
     "color": "#92897a",
-    "seed": 3916
+    "seed": 3907
    }
   ]
  },
@@ -1306466,7 +1306487,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#6a6156",
-    "seed": 3779
+    "seed": 3770
    }
   ]
  },
@@ -1307117,7 +1307138,7 @@
     "kind": "pickets",
     "height_m": 1.13,
     "color": "#9b9384",
-    "seed": 4015
+    "seed": 4006
    },
    {
     "line": [
@@ -1307133,7 +1307154,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#dcd8cb",
-    "seed": 4021
+    "seed": 4012
    },
    {
     "line": [
@@ -1307153,7 +1307174,7 @@
     "kind": "pickets",
     "height_m": 1.29,
     "color": "#dcd8cb",
-    "seed": 4022
+    "seed": 4013
    },
    {
     "line": [
@@ -1307169,7 +1307190,7 @@
     "kind": "pickets",
     "height_m": 1.13,
     "color": "#92897a",
-    "seed": 4025
+    "seed": 4016
    },
    {
     "line": [
@@ -1307185,7 +1307206,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 4026,
+    "seed": 4017,
     "width_m": 6.6
    }
   ]
@@ -1308945,7 +1308966,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#6a6156",
-    "seed": 4029
+    "seed": 4020
    },
    {
     "line": [
@@ -1308961,7 +1308982,7 @@
     "kind": "boards",
     "height_m": 1.83,
     "color": "#6a6156",
-    "seed": 4030
+    "seed": 4021
    },
    {
     "line": [
@@ -1308977,7 +1308998,7 @@
     "kind": "boards",
     "height_m": 1.83,
     "color": "#6a6156",
-    "seed": 4031
+    "seed": 4022
    },
    {
     "line": [
@@ -1308993,7 +1309014,7 @@
     "kind": "pickets",
     "height_m": 1.06,
     "color": "#766d60",
-    "seed": 4032
+    "seed": 4023
    },
    {
     "line": [
@@ -1309009,7 +1309030,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 4033,
+    "seed": 4024,
     "width_m": 6.2
    },
    {
@@ -1309026,7 +1309047,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 4034
+    "seed": 4025
    },
    {
     "line": [
@@ -1309042,7 +1309063,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#6a6156",
-    "seed": 4035
+    "seed": 4026
    },
    {
     "line": [
@@ -1309058,7 +1309079,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#6a6156",
-    "seed": 4036
+    "seed": 4027
    }
   ]
  },
@@ -1311836,7 +1311857,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#766d60",
-    "seed": 3690
+    "seed": 3681
    },
    {
     "line": [
@@ -1311852,7 +1311873,7 @@
     "kind": "pickets",
     "height_m": 1.19,
     "color": "#766d60",
-    "seed": 3692
+    "seed": 3683
    },
    {
     "line": [
@@ -1311872,7 +1311893,7 @@
     "kind": "pickets",
     "height_m": 1.19,
     "color": "#766d60",
-    "seed": 3693
+    "seed": 3684
    },
    {
     "line": [
@@ -1311888,7 +1311909,7 @@
     "kind": "pickets",
     "height_m": 1.09,
     "color": "#766d60",
-    "seed": 3695
+    "seed": 3686
    },
    {
     "line": [
@@ -1311904,7 +1311925,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3698,
+    "seed": 3689,
     "width_m": 7.3
    },
    {
@@ -1311921,7 +1311942,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 3699,
+    "seed": 3690,
     "width_m": 9.4
    },
    {
@@ -1311938,7 +1311959,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#dcd8cb",
-    "seed": 3700
+    "seed": 3691
    },
    {
     "line": [
@@ -1311954,7 +1311975,7 @@
     "kind": "pickets",
     "height_m": 1.13,
     "color": "#dcd8cb",
-    "seed": 3701
+    "seed": 3692
    },
    {
     "line": [
@@ -1311970,7 +1311991,7 @@
     "kind": "pickets",
     "height_m": 1.13,
     "color": "#dcd8cb",
-    "seed": 3702
+    "seed": 3693
    },
    {
     "line": [
@@ -1311986,7 +1312007,7 @@
     "kind": "pickets",
     "height_m": 1.13,
     "color": "#dcd8cb",
-    "seed": 3703
+    "seed": 3694
    }
   ]
  },
@@ -1327732,7 +1327753,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#9b9384",
-    "seed": 3776
+    "seed": 3767
    },
    {
     "line": [
@@ -1327748,7 +1327769,7 @@
     "kind": "boards",
     "height_m": 1.69,
     "color": "#9b9384",
-    "seed": 3777
+    "seed": 3768
    },
    {
     "line": [
@@ -1327764,7 +1327785,7 @@
     "kind": "boards",
     "height_m": 1.69,
     "color": "#9b9384",
-    "seed": 3778
+    "seed": 3769
    },
    {
     "line": [
@@ -1327780,7 +1327801,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 3780,
+    "seed": 3771,
     "width_m": 7.6
    }
   ]
@@ -1333653,7 +1333674,7 @@
     "kind": "pickets",
     "height_m": 1.29,
     "color": "#dcd8cb",
-    "seed": 4023
+    "seed": 4014
    },
    {
     "line": [
@@ -1333669,7 +1333690,7 @@
     "kind": "pickets",
     "height_m": 1.21,
     "color": "#6a6156",
-    "seed": 4024
+    "seed": 4015
    },
    {
     "line": [
@@ -1333685,7 +1333706,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#6a6156",
-    "seed": 4027
+    "seed": 4018
    },
    {
     "line": [
@@ -1333701,7 +1333722,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#6a6156",
-    "seed": 4028
+    "seed": 4019
    }
   ]
  },
@@ -1337408,7 +1337429,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#766d60",
-    "seed": 3892
+    "seed": 3883
    },
    {
     "line": [
@@ -1337428,7 +1337449,7 @@
     "kind": "pickets",
     "height_m": 1.06,
     "color": "#766d60",
-    "seed": 3894
+    "seed": 3885
    },
    {
     "line": [
@@ -1337444,7 +1337465,7 @@
     "kind": "pickets",
     "height_m": 1.2,
     "color": "#9b9384",
-    "seed": 3896
+    "seed": 3887
    },
    {
     "line": [
@@ -1337460,7 +1337481,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#766d60",
-    "seed": 3897
+    "seed": 3888
    },
    {
     "line": [
@@ -1337476,7 +1337497,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#766d60",
-    "seed": 3898
+    "seed": 3889
    },
    {
     "line": [
@@ -1337492,7 +1337513,7 @@
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#766d60",
-    "seed": 3899
+    "seed": 3890
    },
    {
     "line": [
@@ -1337508,7 +1337529,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#6e5a48",
-    "seed": 3901,
+    "seed": 3892,
     "width_m": 8.5
    }
   ]
@@ -1338010,7 +1338031,7 @@
     "kind": "pickets",
     "height_m": 1.1,
     "color": "#857c6e",
-    "seed": 3729
+    "seed": 3720
    },
    {
     "line": [
@@ -1338026,7 +1338047,7 @@
     "kind": "pickets",
     "height_m": 1.16,
     "color": "#9b9384",
-    "seed": 3733
+    "seed": 3724
    },
    {
     "line": [
@@ -1338042,7 +1338063,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#64513f",
-    "seed": 3734,
+    "seed": 3725,
     "width_m": 9.2
    },
    {
@@ -1338063,7 +1338084,7 @@
     "kind": "boards",
     "height_m": 1.92,
     "color": "#7d6a55",
-    "seed": 4007
+    "seed": 3998
    },
    {
     "line": [
@@ -1338079,7 +1338100,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#92897a",
-    "seed": 4008
+    "seed": 3999
    },
    {
     "line": [
@@ -1338099,7 +1338120,7 @@
     "kind": "pickets",
     "height_m": 1.32,
     "color": "#92897a",
-    "seed": 4009
+    "seed": 4000
    },
    {
     "line": [
@@ -1338115,7 +1338136,7 @@
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#857c6e",
-    "seed": 4011
+    "seed": 4002
    }
   ]
  },
@@ -1340065,7 +1340086,7 @@
     "kind": "pickets",
     "height_m": 1.04,
     "color": "#766d60",
-    "seed": 3704
+    "seed": 3695
    }
   ]
  },
@@ -1340852,7 +1340873,7 @@
     "kind": "pickets",
     "height_m": 1.32,
     "color": "#92897a",
-    "seed": 4010
+    "seed": 4001
    },
    {
     "line": [
@@ -1340868,7 +1340889,7 @@
     "kind": "gate",
     "height_m": 1.5,
     "color": "#9b9384",
-    "seed": 4013
+    "seed": 4004
    }
   ]
  },
@@ -1341955,7 +1341976,7 @@
     "kind": "pickets",
     "height_m": 1.09,
     "color": "#766d60",
-    "seed": 4037
+    "seed": 4028
    }
   ]
  },
@@ -1343492,7 +1343513,7 @@
     "kind": "pickets",
     "height_m": 1.03,
     "color": "#766d60",
-    "seed": 3713
+    "seed": 3704
    }
   ]
  },
@@ -1374445,7 +1374466,7 @@
     "kind": "gate",
     "height_m": 1.9,
     "color": "#766d60",
-    "seed": 4064
+    "seed": 4055
    },
    {
     "line": [
@@ -1374461,7 +1374482,7 @@
     "kind": "boards",
     "height_m": 1.75,
     "color": "#766d60",
-    "seed": 4065
+    "seed": 4056
    },
    {
     "line": [
@@ -1374477,7 +1374498,7 @@
     "kind": "pickets",
     "height_m": 1.02,
     "color": "#857c6e",
-    "seed": 4067
+    "seed": 4058
    },
    {
     "line": [
@@ -1374493,7 +1374514,7 @@
     "kind": "beds",
     "height_m": 0.2,
     "color": "#775f4a",
-    "seed": 4068,
+    "seed": 4059,
     "width_m": 9.3
    }
   ]

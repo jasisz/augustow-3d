@@ -10704,6 +10704,14 @@
     "family": "timber",
     "wall_color": "#9c773f"
    }
+  },
+  "building-osm-way-440042683": {
+   "absent": true,
+   "evidence": "Sawmill hall pulled down: empty ground on Street View of August 2024 and 0-1 m above ground in the GUGiK survey of 2025-05-13.",
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#cbc9c4"
+   }
   }
  },
  "sources": [

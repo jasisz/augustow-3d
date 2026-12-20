@@ -34,6 +34,7 @@ import chreptowicza
 import konopnickiej
 import lipowiec
 import tartaczna_dawniej
+import tartak_dawniej
 import koszary  # noqa: E402
 import studzieniczna  # noqa: E402
 import swierkowa
@@ -411,13 +412,6 @@ def sawmill():
     st += [dict(side="right", at_m=d, sill_m=1.6, height_m=1.2, width_m=2.0) for d in (38, 43, 48, 53, 58)]
     roof = lambda rect, eave, ridge, color: dict(rect_m=rect, kind="barrel", ridge="perpendicular", eave_m=eave, ridge_m=ridge,  # noqa: E731
                                                  overhang_m=.3, color=color)
-    tall = ghost(6, "Tartak na Lipowcu, hala (rozebrana w 2021)", place(94, -33), south, W, D, dict(base_m=-1.4,
-        colors=colors(plaster, sheet, "#efece2", "#a59f92"),
-        bodies=[dict(rect_m=[0, 3.4, 1, low], height_m=3.3), dict(rect_m=[3.4, 21.8, 0, low], height_m=5.4),
-                dict(rect_m=[3.4, 24.4, low, mid], height_m=8.4), dict(rect_m=[3.4, 24.4, mid, D], height_m=9.2),
-                dict(rect_m=[24.4, W, 35, 61.3], height_m=4.6)],
-        roofs=[roof([3.4, 21.8, 0, low], 5.4, 8.3, sheet), roof([3.4, 24.4, low, mid], 8.4, 12.8, rust), roof([3.4, 24.4, mid, D], 9.2, 13.8, rust)],
-        caps=[dict(kind="chimney", t_m=12.6, d_m=37, base_m=12.4, width_m=1.7, top_m=1.7, height_m=1.7, color="#7c463a")], stacks=st), press)
     pale = []
     A, B, L, M = 17.6, 27.5, 92, 19.4
     for number, name, at, face, w, d, params in (
@@ -438,10 +432,11 @@ def sawmill():
                           press + "The age of this part is unknown, so it stands pale like the later buildings."))
     chimney = ghost(10, "Komin tartaku na Lipowcu (50 m, wysadzony 26 czerwca 2024)", place(113.1, -27.3), south, 4.9, 4.9, dict(
         colors=colors(brick, "#8f8a80", "#efece2"), bodies=[dict(rect_m=[0, 4.9, 0, 4.9], height_m=.35)],
-        caps=[dict(kind="chimney", t_m=2.45, d_m=2.45, base_m=.3, width_m=4.2, top_m=2.6, height_m=49.7, color=brick, pattern="brick",
+        caps=[dict(kind="chimney", t_m=2.45, d_m=2.45, base_m=.3, width_m=4.2, top_m=2.6, height_m=49.7, color="#d6cfc1",
                    rings_m=[3.2 * k for k in range(1, 15)], gallery_m=23.5)]),
         press + "The height of 50 m is reported; the foot is where the leaning shaft and its shadow meet on the orthophotos of 2012, 2019 and 2020.")
-    return [tall, *pale, chimney]
+    northern = [p for p in pale if p["way"] == str(9_000_000_008)]   # the only later hall that may have had a predecessor by 1944
+    return [*tartak_dawniej.houses(ghost), *northern, chimney]
 
 
 STREETS = ("primary", "secondary", "tertiary", "residential", "unclassified", "living_street")
@@ -750,7 +745,8 @@ def main():
             wedges.append(Polygon([(x - 2 * math.sin(math.radians(heading)), y - 2 * math.cos(math.radians(heading))), *reach]))
         return wedges
     plans += sight(lambda lon, lat: metres([(lon, lat)])[0])
-    plans.append(Polygon(metres(tartaczna_dawniej.corridor())))                              # Tartaczna stood in a pine wood: today's garden trees go
+    plans.append(Polygon(metres(tartaczna_dawniej.corridor())))
+    plans.append(Polygon(metres(tartak_dawniej.yard())))                              # Tartaczna stood in a pine wood: today's garden trees go
     bare = STRtree(plans)
     near = lambda lon, lat: len(bare.query(Point(*metres([(lon, lat)])[0]), predicate="intersects")) > 0  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())
@@ -764,7 +760,8 @@ def main():
     fences, orchard = ploty.lay(root, list(stands.values()), water, kept_free, plan1944.treeless(), [plan1944.metres(*t[:2]) for t in trees["trees"]])
     ploty.attach(fences, [(m, stands[m["target"][17:]]) for m in rows if m["recipe"] in ("estate_block", "town_house") and m["target"][17:] in stands], plan1944.lonlat)
     wood = Polygon([plan1944.metres(*p) for p in tartaczna_dawniej.corridor()])                 # no orchards in the pine wood of Tartaczna
-    orchard = [o for o in orchard if not wood.contains(Point(o[0], o[1]))]
+    works = Polygon([plan1944.metres(*p) for p in tartak_dawniej.yard()])
+    orchard = [o for o in orchard if not wood.contains(Point(o[0], o[1])) and not works.contains(Point(o[0], o[1]))]
     trees["trees"] += [[*(round(v, 6) for v in plan1944.lonlat(x, y)), high, crown, "broadleaf"] for x, y, high, crown in orchard]
     houses = STRtree(list(stands.values()))
     lines = [[plan1944.metres(*nodes[n.get("ref")]) for n in w.findall("nd") if n.get("ref") in nodes] for w in root.iter("way") if tags(w).get("highway")]
