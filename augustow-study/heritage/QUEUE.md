@@ -383,4 +383,4 @@ Guessing failed: the ten houses 58-40 were drawn as steep gables to the street; 
 - [x] Wiszące okna nad niższymi częściami domów (`tools/wiszace.py`)
 - [ ] Wiszące okna jeszcze do obejrzenia: 247400029, 1414649447, 245865352, 250081596, 245272621, 247158805, 440042802, 440042791, 439609624, 439610539, 439610478
 - [ ] Drugi młyn (Kopernika/Szkolna); Mostowa na zdjęciu z 1957 r.; karty Gminnej Ewidencji Zabytków w BIP
-- [ ] Okolica Przemysłowej, Armii Krajowej i 29 Listopada: w toku
+- [x] Okolica Przemysłowej, Armii Krajowej i 29 Listopada: 99 budynków (tools/przemyslowa.py, piwna.py, port.py), szkielet przy 29 Listopada ze schodami, kładka nad ulicą od nowa (tools/kladka.py). Zostały garaże i szopy z ogólnej recepty oraz większe: 439600695, 439594696, 466570855, Przemysłowa 7A i 17A, Kasztanowa 27–35A, Portowa 8 i 16A.

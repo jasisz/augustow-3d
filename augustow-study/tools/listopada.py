@@ -40,13 +40,29 @@ def skeleton(way="217424519"):
         for j in range(5):
             x, z = spot(-long_ / 2 + .3 + (long_ - .6) * i / 7, -deep / 2 + .3 + (deep - .6) * j / 4)
             P.beam((x, z, -.3), (x, z, floor * 4), .45, .45, concrete)
-    for i, j in ((1, -1), (5, 1)):                                   # two stair shafts walled in block, the only walls there are
-        s, d = -long_ / 2 + (long_ - .6) * (i + .5) / 7, j * deep * .22
-        P.beam((*spot(s - 2.2, d), floor * 2 + .4), (*spot(s + 2.2, d), floor * 2 + .4), 4.2, floor * 4 + .8, "#9b958a")
-    for s in (-1, 1):                                                # a parapet above the last floor
-        P.beam((*spot(-long_ / 2, s * (deep / 2 - .1)), floor * 4 + .5), (*spot(long_ / 2, s * (deep / 2 - .1)), floor * 4 + .5), .2, .9, concrete)
+    block_, pale = "#b9b7b0", "#c6c4bd"
+    put = lambda t, d: spot(long_ / 2 - t, d - deep / 2)  # noqa: E731  # t from the left end as seen from the street, d from the street
+    wall = lambda t0, d0, t1, d1, y, high, wide=.3, color=block_: P.beam((*put(t0, d0), y), (*put(t1, d1), y), wide, high, color)  # noqa: E731
+    for t0, t1 in ((.2, 13), (15, 27.5), (30, long_ - .2)):          # only the lowest floor was ever closed in with pale blocks
+        wall(t0, .25, t1, .25, 1.3, 2.6)
+    wall(.2, .2, .2, deep * .55, 1.6, 3.2)
+    wall(.2, deep * .7, .2, deep - .2, 1.6, 3.2)
+    right = long_ - 2.6                                              # the pier of blocks beside the stair, a small square hole in every floor
+    for d0, d1 in ((.1, .4), (4.6, 4.9)):
+        wall(right, (d0 + d1) / 2, long_ - .1, (d0 + d1) / 2, floor * 2 + .6, floor * 4 + 1.2, .3, pale)
+    wall(long_ - .25, .2, long_ - .25, 4.8, floor * 2 + .6, floor * 4 + 1.2, .3, pale)
+    for k in range(4):
+        wall(right + .8, .22, right + 1.8, .22, floor * k + 1.9, 1.0, .4, "#4a4a48")
+    wall(right + .3, .6, long_ - .3, .6, floor * 4 + 1.4, 1.0, .9, pale)
+    for k in range(4):                                               # two flights to a floor, seen through the open bay
+        y = floor * k + .2
+        P.beam((*put(right - 4.2, 1.2), y), (*put(right - .6, 1.2), y + floor / 2), 1.2, .3, shade)
+        P.beam((*put(right - .6, 2.6), y + floor / 2), (*put(right - 4.2, 2.6), y + floor), 1.2, .3, shade)
+        P.beam((*put(right - .6, .6), y + floor / 2), (*put(right - .6, 3.2), y + floor / 2), 1.2, .2, concrete)
+    for s in (-1, 1):                                                # the deep beam round the top
+        P.beam((*spot(-long_ / 2, s * (deep / 2 - .1)), floor * 4 + .25), (*spot(long_ / 2, s * (deep / 2 - .1)), floor * 4 + .25), .25, .6, concrete)
     return dict(target=f"building-osm-way-{way}", recipe="stacked_shapes", name="Niedokończony budynek, ul. 29 Listopada 4b", params=dict(parts=P),
-                evidence="Street View of May 2026 shows a bare concrete frame of four floors, columns and slabs without walls, standing in young trees; size from the map outline and the GUGiK surface model (about 14.5 m). The number of columns and the two shafts are estimates.",
+                evidence="Street View of May 2026 shows a bare concrete frame of four floors, columns and slabs without walls, standing in young trees; the lowest floor closed with pale blocks, a stair beside a pier of blocks at the end towards the water; size from the map outline and the GUGiK surface model (about 14.5 m). The number of columns is an estimate. The banner on it is left out.",
                 sources=[VIEW])
 
 

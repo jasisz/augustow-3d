@@ -129548,6 +129548,7 @@
  "memorial_nodes": [
   "846078373",
   "8976895080",
+  "846040438",
   "8976900689",
   "5369171543",
   "3867385463",
@@ -129718,6 +129719,46 @@
  "surveyed_trees_file": "trees.json",
  "surveyed_cover_file": "lawns.json",
  "gone_ways": [
+  {
+   "way": "71001897",
+   "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."
+  },
+  {
+   "way": "991346443",
+   "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."
+  },
+  {
+   "way": "991346444",
+   "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."
+  },
+  {
+   "way": "991346445",
+   "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."
+  },
+  {
+   "way": "991346446",
+   "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."
+  },
+  {
+   "way": "991346447",
+   "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."
+  },
+  {
+   "way": "991346448",
+   "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."
+  },
+  {
+   "way": "991346449",
+   "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."
+  },
+  {
+   "way": "991346450",
+   "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."
+  },
+  {
+   "way": "991346451",
+   "evidence": "The footbridge over ul. 29 Listopada is modelled as one object (tools/kladka.py)."
+  },
   {
    "way": "70995179",
    "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
