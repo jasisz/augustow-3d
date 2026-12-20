@@ -3,7 +3,9 @@
 // coordinates (experience.views: [{label, scene: folder, bbox}]), so a switch reopens the present view in the other one.
 import {tr} from '../locale.js';
 import {folderOf, versionUrl} from './version-url.js';
-import {SEASONS, season, seasonDay, seasonOf} from '../season.js';
+import {calendarFor, SEASONS, season, seasonDay, seasonOf} from '../season.js';
+import {citySettings} from '../city-settings.js';
+import {validDate} from '../start-time.js';
 import {installTwin, isTwin, navigate} from './twin.js';
 import './versions.css';
 
@@ -42,13 +44,14 @@ function leave(url, label, frame) {
 const SIGNS = {spring: '🌱', summer: '☀️', autumn: '🍂', winter: '❄️'};
 const NAMES = {spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter'};
 // The calendar: a field with the shown day, and a mark for each season that turns to a typical day of it.
-function installSeasons(hud, {today, sceneUrl, defaultScene, currentUrl, currentCamera, frame}) {
+function installSeasons(hud, {today, starts, sceneUrl, defaultScene, currentUrl, currentCamera, frame}) {
   const group = document.createElement('div');
   group.className = 'hud-versions hud-seasons';
   group.setAttribute('role', 'group');
   group.setAttribute('aria-label', tr('Date and season'));
   function open(date, name) {
     const url = versionUrl(String(currentUrl()), sceneUrl, defaultScene, {scene: folderOf(sceneUrl)}, currentCamera());
+    url.searchParams.delete('season');
     url.searchParams.set('date', date);
     leave(url, tr(NAMES[name]), frame);
   }
@@ -59,9 +62,11 @@ function installSeasons(hud, {today, sceneUrl, defaultScene, currentUrl, current
     button.title = tr(NAMES[name]);
     button.setAttribute('aria-label', tr(NAMES[name]));
     button.setAttribute('aria-pressed', String(name === season));
-    if (name !== season) button.addEventListener('click', () => {
+    button.addEventListener('click', () => {
+      const date = seasonDay(name, today(), starts);
+      if (name === season && date === today() && !new URLSearchParams(location.search).has('season')) return;
       for (const other of group.querySelectorAll('button')) other.setAttribute('aria-pressed', String(other === button));
-      open(seasonDay(name, today()), name);
+      open(date, name);
     });
     group.append(button);
   }
@@ -72,18 +77,28 @@ function installSeasons(hud, {today, sceneUrl, defaultScene, currentUrl, current
   field.setAttribute('aria-label', tr('Date'));
   // Typing passes through half-written dates: go when the field is left, or Enter or the calendar has settled it.
   let typing = false;
-  const go = () => { if (/^[12]\d{3}-/.test(field.value) && field.value !== today()) open(field.value, seasonOf(field.value)); };
+  const go = () => {
+    if (/^[12]\d{3}-/.test(field.value) && validDate(field.value) && field.value !== today())
+      open(field.value, seasonOf(field.value, starts));
+  };
   field.addEventListener('keydown', event => { event.stopPropagation(); typing = event.key !== 'Enter'; if (!typing) go(); });
   field.addEventListener('change', () => { if (!typing) go(); });
   field.addEventListener('blur', go);
-  document.addEventListener('city-time-change', () => { if (document.activeElement !== field) field.value = today(); });
+  let selected = season;
+  document.addEventListener('city-time-change', () => {
+    if (document.activeElement !== field) field.value = today();
+    if (selected === season) return;
+    selected = season;
+    SEASONS.forEach((name, i) => group.children[i].setAttribute('aria-pressed', String(name === season)));
+  });
   group.append(field);
   hud.append(group);
 }
 
 export function installVersions(hud, {views, seasons, clock, sceneUrl, defaultScene, currentUrl, currentCamera, frame, twinView, profile}) {
   arrive();
-  if (seasons && clock) installSeasons(hud, {today: () => clock.day().date, sceneUrl, defaultScene, currentUrl, currentCamera, frame});
+  if (seasons && clock) installSeasons(hud, {today: () => clock.date,
+    starts: calendarFor(seasons, citySettings.seasons), sceneUrl, defaultScene, currentUrl, currentCamera, frame});
   if (!(views?.length > 1)) return;
   const group = document.createElement('div');
   group.className = 'hud-versions';

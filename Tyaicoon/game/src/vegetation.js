@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {bareInWinter, paintLeaves} from './season.js';
+import {isBare, foliage, paintCrown, treeRank} from './foliage.js';
 import {
   addDitherFade,
   bakeImpostorAtlasAsync,
@@ -264,14 +264,6 @@ function scaffold(form) {
         Math.sin(angle + side * 0.45) * endRadius * 0.82,
       );
       limb(elbow.clone().lerp(end, 0.35), tip, 0.006, 0.0013);
-      if (!bareInWinter(form) || form === 'dead') continue;
-      // A living crown without its leaves: a spray of fine twigs along each bough, out to the leaves' outline.
-      for (let k = 0; k < 5; k++) {
-        const from = elbow.clone().lerp(k % 2 ? tip : end, 0.25 + 0.17 * k), turn = angle + side * (0.2 + 0.22 * k) + next() * 0.3;
-        const height = Math.min(0.99, from.y + 0.05 + 0.09 * next());
-        const reach = silhouette(form, THREE.MathUtils.clamp((height - spec.bottom) / (1 - spec.bottom), 0.05, 0.96), turn) * (0.7 + 0.3 * next());
-        limb(from, vector(Math.cos(turn) * reach, height, Math.sin(turn) * reach), 0.0042, 0.0012);
-      }
     }
   }
   return geometry(vertices, indices);
@@ -341,6 +333,12 @@ function instanceArray(trees, key, size) {
     const values = trees[0]?.packed?.[key];
     if (!values) {
       for (let i = 0; i < trees.length; i++) trees[i][key].toArray(out, i * size);
+    } else if (trees[0].packed.regroup) {
+      // At a change of day the new batch may span several old batches.
+      for (let i = 0; i < trees.length; i++) {
+        const {packed, index} = trees[i];
+        for (let j = 0; j < size; j++) out[i * size + j] = packed[key][index * size + j];
+      }
     } else if (values.length === out.length) {
       out.set(values);
     } else {
@@ -374,7 +372,7 @@ function packedSpheres(out, sphere, trees, transform, packed, src) {
 function part(shape, material, trees, transform, tint, name, {flags, cast, receiveShadow = true} = {}) {
   const n = trees.length;
   const src = instanceArray(trees, transform, 16);
-  const colors = tint ? instanceArray(trees, tint, 3) : null;
+  const colors = tint ? (_shared.get(trees).get('paint:' + tint) ?? instanceArray(trees, tint, 3)) : null;
   if (!shape.boundingSphere) shape.computeBoundingSphere();
   const spheres = sharedArray(trees, 's:' + transform + ':' + shape.id, 4, out => {
     const packed = trees[0]?.packed?.[transform];
@@ -387,7 +385,7 @@ function part(shape, material, trees, transform, tint, name, {flags, cast, recei
   });
   const full = flags === undefined;
   if (full) flags = new Uint8Array(n).fill(1);
-  const tp = {name, shape, material, trees, n, src, colors, spheres, flags, cast: cast ?? [flags, flags, flags],
+  const tp = {name, shape, material, trees, transform, n, src, colors, spheres, flags, cast: cast ?? [flags, flags, flags],
     receiveShadow, version: 0, main: null, shadows: []};
   if (flags) {
     tp.main = instanced(tp, name, false, full);
@@ -818,7 +816,6 @@ export function unpackVegetation(packed, resolve) {
 function* readCells(packed, resolve, views) {
   const cells = [];
   for (const cell of packed) {
-    paintLeaves(cell, formNames);
     const entries = [];
     // Dense legacy and baked cells keep their original indexing.
     const sparseStems = cell.stem.length < cell.n * 16;
@@ -866,7 +863,7 @@ export function vegetationResources() {
   const pitShape = new THREE.BoxGeometry(1, 0.018, 1);
   function recipe(form) {
     if (!recipes.has(form)) {
-      const live = Boolean(forms[form].foliage) && !bareInWinter(form);
+      const live = Boolean(forms[form].foliage);
       const needles = form === 'conifer';
       if (live && !maps.has(needles)) {
         const material = new THREE.MeshStandardMaterial({
@@ -1031,19 +1028,16 @@ function* vegetationSteps(cellList, resources, streamed) {
   const state = {parts: [], bounds: new THREE.Box3(), attached: false, cascaded: false, hadShadowPass: false};
   const settings = resources.trees ?? {mode: 'two', detailDistance};
   const prepareLevels = streamed && settings.mode === 'impostor' && settings.impostors?.ready;
+  let stage = foliage;
   const cells = new Map();
   for (const {tx, tz, size = tileSize, entries} of cellList) {
     // The near test uses the trees' own extent (cells may be unbounded).
     const box = {x0: Infinity, z0: Infinity, x1: -Infinity, z1: -Infinity};
-    const byForm = new Map();
     for (let i = 0; i < entries.length; i++) {
       if (i && !(i & 8191)) yield;
       const t = entries[i];
       box.x0 = Math.min(box.x0, t.x); box.x1 = Math.max(box.x1, t.x);
       box.z0 = Math.min(box.z0, t.z); box.z1 = Math.max(box.z1, t.z);
-      if (t.form === 'stump') continue;
-      if (!byForm.has(t.form)) byForm.set(t.form, []);
-      byForm.get(t.form).push(t);
     }
     const cell = {tx, tz, size, box, entries, lod: [], forms: [], hadNear: false};
     cells.set(tx + ',' + tz, cell);
@@ -1053,13 +1047,41 @@ function* vegetationSteps(cellList, resources, streamed) {
     yield;
     const pits = entries.filter((t) => t.paving);
     if (pits.length) addPart(group, state, part(pitShape, pitMaterial, pits, 'pit', null, 'Tree pits', {cast: [null, null, null]}));
+    yield* crowns(cell, prepareLevels);
+  }
+
+  function* crowns(cell, defer) {
+    // Use the existing leafless scaffold and its atlas slot. The tree keeps its
+    // own species, dimensions, trunk, feature and picking identity at every LOD.
+    const byForm = new Map();
+    for (let i = 0; i < cell.entries.length; i++) {
+      if (i && !(i & 8191)) yield;
+      const t = cell.entries[i];
+      if (t.form === 'stump') continue;
+      const rank = stage.bare > 0 && stage.bare < 1 ? treeRank(t.feature?.id, t.x, t.z) : 0;
+      const form = stage.bare && isBare(t.form, rank, stage) ? 'dead' : t.form;
+      if (!byForm.has(form)) byForm.set(form, []);
+      byForm.get(form).push(t);
+    }
     for (const [form, trees] of byForm) {
       yield;
       const model = recipe(form);
+      if (stage.season !== 'summer' && form !== 'conifer') {
+        const key = model.far ? 'leaf' : 'bark';
+        const matrices = instanceArray(trees, 'matrix', 16);
+        const source = instanceArray(trees, key, 3);
+        const colors = sharedArray(trees, 'paint:' + key, 3, out => out.set(source));
+        for (let i = 0; i < trees.length; i++) {
+          if (i && !(i & 4095)) yield;
+          const t = trees[i];
+          const rank = model.far ? treeRank(t.feature?.id, t.x, t.z) : 0;
+          paintCrown(colors, i * 3, t.form, rank, matrices[i * 16 + 5], stage);
+        }
+      }
       // When the atlas is ready the first camera pass chooses every level.
       // No full overview buffer is needed just to clear it again.
       const distant = addPart(group, state, part(model.far ?? model.branches, model.far ? model.material : wood, trees,
-        'matrix', model.far ? 'leaf' : 'bark', form + ' overview', prepareLevels ? {flags: new Uint8Array(trees.length)} : undefined));
+        'matrix', model.far ? 'leaf' : 'bark', form + ' overview', defer ? {flags: new Uint8Array(trees.length)} : undefined));
       if (model.far) cell.lod.push({form, trees, model, distant, near: []});
       cell.forms.push({form, trees, model, distant});
     }
@@ -1071,7 +1093,31 @@ function* vegetationSteps(cellList, resources, streamed) {
     attach(group, state);
     // Let a new group set up its meshes for shader warm-up. Once ready, leave
     // its last eye and flags intact until the tile is drawn again.
-    if (levels && !visibleGroup(group)) return;
+    if ((levels || stage !== foliage) && !visibleGroup(group)) return;
+    if (stage !== foliage) {
+      stage = foliage;
+      // Only a new leaf stage can change the batches. Keep stems and pits, retire
+      // the old instances and reuse the same recipes, textures and impostor atlas.
+      state.parts = state.parts.filter(tp => {
+        if (tp.transform !== 'matrix') return true;
+        for (const mesh of [tp.main, ...tp.shadows]) retireInstances(mesh);
+        return false;
+      });
+      for (const cell of cells.values()) {
+        for (const {trees, distant} of cell.forms) {
+          if (trees[0].packed !== null) continue;
+          // Impostors have released the worker cell. Reuse its compact, unpainted
+          // instance data until the new levels take over in this same update.
+          const packed = {regroup: true, matrix: distant.src,
+            leaf: instanceArray(trees, 'leaf', 3), bark: instanceArray(trees, 'bark', 3)};
+          trees.forEach((t, i) => { t.packed = packed; t.index = i; });
+        }
+        cell.forms.length = cell.lod.length = 0;
+        complete(crowns(cell, Boolean(levels)));
+      }
+      levels = null;
+      previous.set(Infinity, Infinity, Infinity);
+    }
     // worldToLocal updates the group's matrix through every parent (tile groups).
     eye.copy(camera.position);
     group.worldToLocal(eye);
@@ -1218,7 +1264,11 @@ function* impostorLevels(group, state, cells, resources) {
     }
     // All parts and crown tests have their own arrays now. The two-level
     // path still needs its source until this one-way switch has finished.
-    if (cell.entries[0]?.packed) for (const tree of cell.entries) tree.packed = null;
+    if (cell.entries[0]?.packed !== undefined) {
+      // A bare batch has no sprays yet. Keep its original leaf colours for spring.
+      for (const {form, trees} of cell.forms) if (form === 'dead') instanceArray(trees, 'leaf', 3);
+      for (const tree of cell.entries) tree.packed = null;
+    }
   }
   // New tiles can finish shader preparation before their first shadow pass.
   // Only an earlier pass can leave old casters behind, even for a tile now hidden.

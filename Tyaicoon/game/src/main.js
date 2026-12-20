@@ -21,7 +21,9 @@ import {platformPicker} from './transport-stops.js';
 import {facadeName, factRows} from './fabric-materials.js';
 import {entryColors} from './building-fabric.js';
 import * as THREE from 'three';
-import {dressTheSeason} from './season.js';
+import {calendarFor, dressTheSeason, followSeasons} from './season.js';
+import {onWeatherChange} from './weather.js';
+import {installSnow} from './snow.js';
 import { createCameraRig } from './camera-rig.js';
 import {formatTag, language, tr, trData, trn} from './locale.js';
 import { resolveExperience } from './experience.js';
@@ -68,6 +70,7 @@ import { fadePartner } from './hlod-fade.js';
 import { deferCreatives } from './outdoor-advertising.js';
 import './style.css';
 import {citySettings} from './city-settings.js';
+installSnow();
 dressTheSeason();
 
 const element = id => document.getElementById(id);
@@ -673,7 +676,10 @@ async function loadViewer(data, baseUrl) {
   // Start in time (game/README.md): the light of the clock's first paint, known as soon as the scene file is
   // read: the early base frame, the page behind it and the viewer before the clock starts are lit with it, not
   // with a fixed noon. Survey mode keeps its flat research background until the clock paints.
-  const opening = surveyMode ? null : startLight(clockData);
+  const firstLight = startLight(clockData);
+  const showDate = followSeasons(params, calendarFor(data.experience?.seasons, citySettings.seasons));
+  showDate(firstLight?.date);
+  const opening = surveyMode ? null : firstLight;
   if (opening) {
     scene.background.setHex(opening.background);
     scene.fog.color.copy(scene.background);
@@ -1021,6 +1027,7 @@ async function loadViewer(data, baseUrl) {
   }
   let dirty = true, framesDrawn = 0;   // framesDrawn: renders so far (checks count draw calls per frame, not per time window)
   const render = () => { dirty = true; };
+  onWeatherChange(render);
   base?.setRenderCallback(render);
   nearGround?.setRender(render);
   let nameLabel = null;  // game view only: the selected thing's name on the map, created with the picking code below
@@ -1224,7 +1231,7 @@ async function loadViewer(data, baseUrl) {
     seasonButton('water-season', 'Open summer ferry scene', hydro.view);
   }
   streaming.onVisualChange(render);
-  const clock = startClock(clockData,scene,renderer,cascades,hemisphere,lighting,model,render,streaming.advertising);
+  const clock = startClock(clockData,scene,renderer,cascades,hemisphere,lighting,model,render,streaming.advertising,showDate);
   let fleetPreview, scheduled, displayBodies=[];
   const ride = !surveyMode && params.get('hud') !== '0' ? createRide({
     controls, camera, reducedMotion, button:element('ride-button'),

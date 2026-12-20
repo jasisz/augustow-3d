@@ -13,6 +13,7 @@ whether it was derived or configured, and how.
       "bounds": {"bbox": [w, s, e, n], "source"},
       "zoom": {"min_distance_m", "source"},          # optional "max_distance_m", "strategic_distance_m"
       "default_hour": "HH:MM", "default_hour_source": "...",
+      "seasons": {"spring": "MM-DD", "summer": "MM-DD", "autumn": "MM-DD", "winter": "MM-DD"},  # optional
       "places": [{"id", "kind": "landmark" | "district", "name", "lon", "lat", "distance_m", "heading_deg",
                   "tilt_deg", "view"}],             # optional: what the game lists and searches, in order
       "origin": {"home": "derived" | "configured", ...}
@@ -344,6 +345,10 @@ def derive(scene, overrides=None, districts=None):
     origin["zoom"] = "configured" if overrides.get("zoom") else "derived"
 
     block = dict(version=VERSION, home=home, bounds=bounds, zoom=zoom, origin=origin)
+    # Older profiles use a boolean to enable the season menu with the default calendar.
+    if "seasons" in overrides and overrides["seasons"] is not False:
+        block["seasons"] = overrides["seasons"]
+        origin["seasons"] = "configured"
     places, places_source = derive_places(scene, bounds["bbox"], home, overrides, districts or [])
     if places:
         block["places"] = places
@@ -355,9 +360,6 @@ def derive(scene, overrides=None, districts=None):
     if overrides.get("photos"):         # where known photographs were taken (game/src/hud/photo-spots.js): [{"title", "credit"?, "url"?, "aspect"?, "camera": [lon, lat, height_m, heading_deg, tilt_deg, fov_deg, roll_deg?], "image"?}]
         block["photos"] = overrides["photos"]
         origin["photos"] = "configured"
-    if overrides.get("seasons"):        # a switch between spring, summer, autumn and winter (game/src/season.js)
-        block["seasons"] = True
-        origin["seasons"] = "configured"
     if "default_hour" in overrides:
         block["default_hour"] = overrides["default_hour"]
         block["default_hour_source"] = "configured"
@@ -369,6 +371,23 @@ def derive(scene, overrides=None, districts=None):
         block["default_hour_source"] = note
         origin["default_hour"] = "derived"
     return block
+
+
+def validate_seasons(starts):
+    names = ("spring", "summer", "autumn", "winter")
+    if not isinstance(starts, dict) or set(starts) != set(names):
+        raise ValueError("experience.seasons needs spring, summer, autumn and winter")
+    days = [starts[name] for name in names]
+    for name, day in zip(names, days):
+        try:
+            # An annual start must exist in a non-leap year. Exclude ISO week dates.
+            if Date.fromisoformat("2001-" + day).isoformat()[5:] != day:
+                raise ValueError
+        except (TypeError, ValueError):
+            raise ValueError(f"experience.seasons.{name} must be an annual date in MM-DD form") from None
+    # Exactly one transition crosses New Year. All other starts must increase strictly.
+    if sum(a >= b for a, b in zip(days, days[1:] + days[:1])) != 1:
+        raise ValueError("experience.seasons must have distinct dates in seasonal order")
 
 
 def validate(block, scene):
@@ -417,6 +436,8 @@ def validate(block, scene):
         raise ValueError("experience.default_hour must be HH:MM")
     if "default_hour" not in block:
         warnings.append("no default hour (the scene has no clock); the game keeps the present time")
+    if "seasons" in block and not isinstance(block["seasons"], bool):
+        validate_seasons(block["seasons"])
     places = block.get("places")
     if places is not None:
         if not isinstance(places, list):
@@ -485,7 +506,8 @@ def command(args):
             raise ValueError(f"{path} has no experience block (run ./city municipal experience {args.area})")
         warnings = validate(block, scene)
         stale = {
-            k for k in ("home", "bounds", "zoom", "default_hour", "places") if block.get(k) != derived.get(k)
+            k for k in ("home", "bounds", "zoom", "default_hour", "seasons", "places")
+            if block.get(k) != derived.get(k)
         }
         if stale:
             warnings.append("differs from a fresh derivation in: " + ", ".join(sorted(stale)))

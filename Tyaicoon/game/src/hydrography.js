@@ -1,5 +1,5 @@
-import {freeze} from './season.js';
 import * as THREE from 'three';
+import {weather} from './weather.js';
 import {subdivideTriangle} from './roofs.js';
 import {bankMaterial} from './shoreline.js';
 
@@ -76,14 +76,14 @@ function nearestSegment(edges) {
 function waterMaterial(style, clock) {
   const material = new THREE.MeshStandardMaterial({color: style?.base ?? '#48574a', side: THREE.DoubleSide,
     roughness: .47, metalness: .06});
-  freeze(material);
   material.onBeforeCompile = shader => {
     shader.uniforms.waterTime = clock;
     shader.uniforms.skyTint = {value: new THREE.Color(style?.sky ?? '#82969a')};
     shader.uniforms.glint = {value: style?.glint ?? .12};
     shader.vertexShader = 'attribute vec2 current; varying vec2 waterPoint; varying vec2 drift;\n' +
       shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nwaterPoint=position.xz; drift=current;');
-    shader.fragmentShader = `uniform float waterTime, glint;
+    shader.fragmentShader = `#define SNOW_WATER
+      uniform float waterTime, glint;
       uniform vec3 skyTint;
       varying vec2 waterPoint, drift;
       float hashPoint(vec2 v) { return fract(sin(dot(mod(v,193.),vec2(57.17,113.51)))*4375.13); }
@@ -101,6 +101,7 @@ function waterMaterial(style, clock) {
         float w=mix(waves(waterPoint-drift*cycle*.80,t*.44*stillness),
                     waves(waterPoint-drift*mod(cycle+8.,16.)*.80,t*.44*stillness),blend);
         float detail=1.-smoothstep(.2,2.,max(fwidth(waterPoint.x),fwidth(waterPoint.y)));
+        detail*=1.-cityWeather.ice;
         float fresnel=pow(1.-abs(dot(normalize(vViewPosition),mat3(viewMatrix)*vec3(0.,1.,0.))),2.);
         float reflection=.12+fresnel*(.20+.32*noiseAt(waterPoint*.073));
         diffuseColor.rgb=mix(diffuseColor.rgb,skyTint,reflection);
@@ -326,7 +327,7 @@ function* waterSteps(layer, model, scene, datum, summer, fixedFrame, ground) {
   const frustum = new THREE.Frustum(), matrix = new THREE.Matrix4();
   building = false;
   return {pickable, surfaces, heightAt: (x, z) => wetAt(x, z)?.height(x, z), tick(ms,camera) {
-    if (!pickable.length || ms-previous<40) return false;
+    if (!pickable.length || ms-previous<40 || (weather.ice === 1 && !boats.length)) return false;
     const dt = Number.isFinite(previous) ? Math.min((ms-previous)/1000,.25) : 0;
     previous=ms;
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));

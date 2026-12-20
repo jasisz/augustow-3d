@@ -10,6 +10,7 @@
 .game-view .hud .hud-versions button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
 .game-view .hud .hud-seasons { top: 64px; }
 .game-view .hud .hud-seasons button { min-height: 34px; min-width: 40px; padding: 0 8px; }
+.game-view .hud .hud-seasons button[aria-pressed="true"] { cursor: pointer; }
 .game-view .hud .hud-seasons input {
   min-height: 34px; padding: 0 10px 0 8px; border: 0; background: none; color: #f4efe2; color-scheme: dark; font: 600 15px/1 var(--ui-font);
 }

@@ -108,7 +108,7 @@ export function createHud({view = null, profileName, data, params, element, cont
     if (ownScene) url.searchParams.set('scene', ownScene); else url.searchParams.delete('scene');
     // A chosen hour without a date opens on the scene's own summer day: name the day, or the season is lost on the way.
     if (clock && openedDay) {
-      const {date} = clock.day();
+      const {date} = clock;
       if (!time?.live()) url.searchParams.set('date', date);
       else if (url.searchParams.get('date') === date) url.searchParams.delete('date');
     }
@@ -118,10 +118,11 @@ export function createHud({view = null, profileName, data, params, element, cont
   // What the other version of the city takes over at a switch (twin.js).
   function state() {
     const camera = currentCamera(), photo = currentPhoto(), time_ = time?.live() ? null : clock?.time() ?? null;
+    const date = time_ && openedDay ? clock.date : undefined;
     return {url: currentUrl().href, camera: {...camera, above: controls.pose().target.y - model.elevation(controls.pose().target.x, controls.pose().target.z)},
-      photo, time: time_, names: namesOn, key: JSON.stringify([camera, photo, time_, namesOn])};
+      photo, time: time_, date, names: namesOn, key: JSON.stringify([camera, photo, time_, date, namesOn])};
   }
-  function apply({camera, photo, time: hour, names}) {
+  function apply({camera, photo, time: hour, date, names}) {
     if (photo) view.stand(photo);
     else {
       const [x, z] = model.project([camera.lon, camera.lat]);
@@ -129,7 +130,7 @@ export function createHud({view = null, profileName, data, params, element, cont
     }
     if (clock) {
       time?.follow(hour === null);
-      if (hour !== null) { if (clock.time() !== hour || clock.live) clock.seek(hour); }
+      if (hour !== null) { if (clock.time() !== hour || clock.live || (date && date !== clock.date)) clock.seek(hour, date); }
       else if (!clock.live) clock.goLive();
     }
     if (names !== namesOn) setNames(names);
