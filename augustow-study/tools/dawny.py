@@ -736,6 +736,19 @@ def main():
     plans += [Polygon(metres([kasyno.lonlat(*p) for p in yard])) for yard in (kasyno.YARD, spartak.YARD, sluza.YARD)]
     plans += [Polygon(metres([plan1944.lonlat(*p) for p in part.exterior.coords])) for part in plan1944.pieces(plan1944.treeless(), "Polygon")]
     plans.append(Polygon(metres([plan1944.lonlat(*p) for p in [(67.7, 40.7), (90.1, 19.3), (77.3, 5.2), (54.5, 27.0)]])))     # tall trees of today before no. 12: the postcard shows its gable clear
+    # Nothing grows between a photograph taken from the street and what it shows: a wedge of 45 m before each low viewpoint.
+    def sight(project):
+        wedges = []
+        for photo in area.get("experience", {}).get("photos", []):
+            lon, lat, high, heading, _tilt, fov = photo["camera"][:6]
+            if high > 15:
+                continue
+            half = math.atan(math.tan(math.radians(fov) / 2) * photo.get("aspect", 1.5)) + .08
+            x, y = project(lon, lat)
+            reach = [(x + 45 * math.sin(math.radians(heading) + a), y + 45 * math.cos(math.radians(heading) + a)) for a in (-half, -half / 2, 0, half / 2, half)]
+            wedges.append(Polygon([(x - 2 * math.sin(math.radians(heading)), y - 2 * math.cos(math.radians(heading))), *reach]))
+        return wedges
+    plans += sight(lambda lon, lat: metres([(lon, lat)])[0])
     bare = STRtree(plans)
     near = lambda lon, lat: len(bare.query(Point(*metres([(lon, lat)])[0]), predicate="intersects")) > 0  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())
@@ -744,7 +757,8 @@ def main():
     there = lambda ring: Polygon([plan1944.metres(*p) for p in ring]).buffer(0)  # noqa: E731
     stands = {w.get("id"): there([nodes[n.get("ref")] for n in w.findall("nd")]) for w, _, _ in ways if w.get("id") in inside} | {g["way"]: there(g["ring"]) for g in ghosts}
     kept_free = unary_union([Polygon(plan1944.SQUARE).buffer(6), Polygon(plywalnia.SAND), Polygon(kasyno.YARD), Polygon(kasyno.PARADE), Polygon(spartak.YARD), Polygon(sluza.YARD), *(Polygon(c) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR))])
-    kept_free = unary_union([kept_free, *hallowed(root, nodes)])                              # nobody grows cabbages on a grave
+    kept_free = unary_union([kept_free, *hallowed(root, nodes)])
+    kept_free = unary_union([kept_free, *sight(plan1944.metres)])                              # nobody grows cabbages on a grave
     fences, orchard = ploty.lay(root, list(stands.values()), water, kept_free, plan1944.treeless(), [plan1944.metres(*t[:2]) for t in trees["trees"]])
     ploty.attach(fences, [(m, stands[m["target"][17:]]) for m in rows if m["recipe"] in ("estate_block", "town_house") and m["target"][17:] in stands], plan1944.lonlat)
     trees["trees"] += [[*(round(v, 6) for v in plan1944.lonlat(x, y)), high, crown, "broadleaf"] for x, y, high, crown in orchard]
