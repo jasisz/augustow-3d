@@ -72,7 +72,7 @@ export function startLight(data, {search = globalThis.location?.search ?? '', st
 }
 
 // `cascades` is the sun from cascades.js (setSun / setLight); `sky` the hemisphere light.
-export function startClock(data, scene, renderer, cascades, sky, lighting, model, render, advertising, onDate) {
+export function startClock(data, scene, renderer, cascades, sky, lighting, model, render, advertising, airfield, onDate) {
   const {latitude, longitude, bundled, profile, spec} = clockSite(data);
   if (!spec) return null;
   const get = (id) => document.getElementById(id);
@@ -136,6 +136,7 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
       const dim = 1 - 0.18 * smooth(0, 1, hour) * (1 - smooth(4, 5, hour));
       lighting.setIntensity(get('street-lights-on').checked ? power * dim : 0);
       advertising?.setNight(power);
+      airfield?.setNight(power);
       const stopNight = power > 0.5;
       if (lastStopNight !== stopNight) {
         lastStopNight = stopNight;
@@ -228,9 +229,10 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
     seek,
     goLive,
     get live() { return live; },
-    get date() { return shownDate; },
     // For the time control (hud/time-of-day.js): the local time, and the sun of the shown day by local minute.
     time: () => civilParts(instant, formatter).time,
+    // The local date shown (YYYY-MM-DD), e.g. the service day of live transit updates (transit-live.js).
+    date: () => civilParts(instant, formatter).date,
     day() {
       const date = civilParts(instant, formatter).date;
       const next = new Date(Date.parse(date + 'T12:00Z') + dayMs).toISOString().slice(0, 10);

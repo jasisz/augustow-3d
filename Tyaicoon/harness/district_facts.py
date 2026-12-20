@@ -66,15 +66,20 @@ def compile_facts(bundle, scene, config, *, cache=None):
     )
     if cache:
         # The scene pointer changes with render tiles. The fact records do not depend on models.
-        facts_key = build_cache.fingerprint([
-            manifest["origin"], manifest["tile_size_m"], scene["title"], source, stories,
-            scene["buildings"], scene["geography"],
-        ])
+        facts_key = build_cache.fingerprint(
+            [
+                manifest["origin"],
+                manifest["tile_size_m"],
+                scene["title"],
+                source,
+                stories,
+                scene["buildings"],
+                scene["geography"],
+            ]
+        )
         previous = build_cache.load(cache / "facts", facts_key)
         if previous and all(
-            not (folder / ref["file"]).is_symlink()
-            and (folder / ref["file"]).is_file()
-            and digest(folder / ref["file"]) == ref["sha256"]
+            build_cache.matches(folder / ref["file"], ref["sha256"])
             for ref in [previous["sources"], previous["city"], previous["routes"], *previous["tiles"].values()]
         ):
             data = city_facts.encoded(previous | base)

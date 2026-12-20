@@ -118,7 +118,7 @@ export function createHud({view = null, profileName, data, params, element, cont
   // What the other version of the city takes over at a switch (twin.js).
   function state() {
     const camera = currentCamera(), photo = currentPhoto(), time_ = time?.live() ? null : clock?.time() ?? null;
-    const date = time_ && openedDay ? clock.date : undefined;
+    const date = time_ && openedDay ? clock.date() : undefined;
     return {url: currentUrl().href, camera: {...camera, above: controls.pose().target.y - model.elevation(controls.pose().target.x, controls.pose().target.z)},
       photo, time: time_, date, names: namesOn, key: JSON.stringify([camera, photo, time_, date, namesOn])};
   }
@@ -130,7 +130,7 @@ export function createHud({view = null, profileName, data, params, element, cont
     }
     if (clock) {
       time?.follow(hour === null);
-      if (hour !== null) { if (clock.time() !== hour || clock.live || (date && date !== clock.date)) clock.seek(hour, date); }
+      if (hour !== null) { if (clock.time() !== hour || clock.live || (date && date !== clock.date())) clock.seek(hour, date); }
       else if (!clock.live) clock.goLive();
     }
     if (names !== namesOn) setNames(names);

@@ -39,7 +39,7 @@ Jeśli coś się nie zgadza albo masz stare zdjęcie, załóż zgłoszenie w zak
 
 | Folder | Zawartość |
 |---|---|
-| `Tyaicoon/` | silnik [Tyaicoon](https://github.com/shalenchanka/Tyaicoon) w wersji `721dc5d`, z naszymi zmianami |
+| `Tyaicoon/` | silnik [Tyaicoon](https://github.com/shalenchanka/Tyaicoon) w wersji `7f7c882`, z naszymi zmianami |
 | `augustow-study/` | dane Augustowa: opisy budynków, daty, źródła, narzędzia pomiarowe |
 | `augustow-study/tools/` | skrypty, z których powstają opisy; `dawny.py` składa widok „Dawniej” |
 | `augustow-study/heritage/` | lista zabytków, daty budynków, dziennik prac i zburzone domy |
@@ -50,11 +50,10 @@ Najważniejsze zmiany w silniku:
 - tryb fotografa: kamera w dowolnym punkcie, z dowolnym obiektywem (`game/src/camera-rig.js`, `game/src/hud/photo-spots.js`),
 - przełącznik wersji miasta i pory roku (`game/src/hud/versions.js`, `game/src/season.js`),
 - polski interfejs i wyszukiwarka (`game/src/locale.js`, `harness/search_index.py`),
-- mosty, pomosty i brzegi wody (`harness/water_structures.py`, `game/src/shoreline.js`),
-- pamięć podręczna budowania (`harness/build_cache.py`).
+- mosty, pomosty i brzegi wody (`harness/water_structures.py`, `game/src/shoreline.js`).
 
 Rzeczy przydatne innym miastom zgłaszamy do oryginału:
-[tryb fotografa](https://github.com/shalenchanka/Tyaicoon/pull/29) i szybsze budowanie ([42](https://github.com/shalenchanka/Tyaicoon/pull/42), [43](https://github.com/shalenchanka/Tyaicoon/pull/43)).
+[tryb fotografa](https://github.com/shalenchanka/Tyaicoon/pull/29), [pory roku](https://github.com/shalenchanka/Tyaicoon/pull/63) i szybsze budowanie ([42](https://github.com/shalenchanka/Tyaicoon/pull/42), [43](https://github.com/shalenchanka/Tyaicoon/pull/43)).
 
 ## Jak zbudować lokalnie
 

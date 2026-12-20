@@ -2,14 +2,19 @@
 """Incremental district builds on fictional, local inputs."""
 
 import json
+import shutil
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from test_cli import CityCommands
+
 from harness import build_cache
 from harness.architecture import compile_architecture
+from harness.context import ROOT, digest
 from harness.landmark_generic import GENERIC
 
 
@@ -166,3 +171,70 @@ class FactCacheTests(unittest.TestCase):
                 edited = build("red", "Second")
                 self.assertEqual(write.call_count, 2)
                 self.assertNotEqual(changed["tiles"], edited["tiles"])
+
+
+class DistrictCacheTests(CityCommands):
+    def misses(self, name):
+        report = json.loads((self.output / name / "stages.json").read_bytes())
+        return {row["name"] for row in report["stages"] if not row["hit"]}
+
+    def test_tile_size_change_rebuilds_the_bundle(self):
+        folder = shutil.copytree(ROOT / "examples" / "orchard", self.root / "profile")
+        profile = folder / "area.json"
+        config = json.loads(profile.read_text())
+        self.build(profile, "--tiles")
+        profile.write_text(json.dumps(dict(config, tile_size_m=40)))
+        self.build(profile, "--tiles")
+        bundle = self.output / "orchard-tiles"
+        self.assertEqual(json.loads((bundle / "scene.json").read_bytes())["tile_size_m"], 40)
+        self.cli("verify", bundle, "--against", self.output / "orchard" / "scene.json")
+
+    def test_damaged_receipts_and_outputs_recover(self):
+        self.build("harbor", "--tiles")
+        bundle = self.output / "harbor-tiles"
+
+        def contents():
+            return {p.relative_to(bundle): digest(p) for p in bundle.rglob("*.json")}
+
+        expected = contents()
+        stages = self.cache / ".stages" / "harbor"
+        next(stages.glob("architecture/*/*.json.gz")).write_bytes(b"partial")
+        next(stages.glob("terrain/*/*.deps.json")).write_text("{}")
+        next(stages.glob("buildings/*/*.json.gz")).unlink()
+        next((bundle / "facts").glob("facts-*.json")).write_bytes(b"damaged")
+        next(bundle.glob("props-*.json")).unlink()
+        self.build("harbor", "--tiles")
+        self.assertEqual(self.misses("harbor"), {"architecture", "terrain", "buildings"})
+        self.assertEqual(contents(), expected)
+        self.build("harbor", "--tiles")
+        self.assertFalse(self.misses("harbor"))
+
+        # Bypassing the cache must neither read nor repair an old receipt.
+        receipt = next(self.cache.rglob("tiles"))
+        receipt.write_bytes(b"partial")
+        log = self.build("harbor", "--tiles", "--no-stage-cache")
+        self.assertNotIn("reused", log.lower())
+        self.assertEqual(receipt.read_bytes(), b"partial")
+        self.assertEqual(contents(), expected)
+        count = len(json.loads((bundle / "scene.json").read_bytes())["tiles"])
+        self.assertIn(f"0/{count} tile pairs reused", self.build("harbor", "--tiles"))
+        self.assertIn(f"{count}/{count} tile pairs reused", self.build("harbor", "--tiles"))
+
+    def test_competing_builds_publish_one_complete_district(self):
+        folder = shutil.copytree(ROOT / "examples" / "orchard", self.root / "profile")
+        config = json.loads((folder / "area.json").read_text())
+
+        def build(size):
+            path = folder / f"{size}.json"
+            path.write_text(json.dumps(dict(config, tile_size_m=size, elevation_m=size, facts=True)))
+            self.build(path, "--tiles", "--cache", self.root / f"cache-{size}")
+
+        # Different profiles, caches and tile sets, but a single output.
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            list(pool.map(build, [20, 25]))
+        scene = self.output / "orchard"
+        bundle = self.output / "orchard-tiles"
+        self.cli("verify", scene)
+        self.cli("verify", bundle, "--against", scene)
+        size = json.loads((bundle / "scene.json").read_bytes())["tile_size_m"]
+        self.assertEqual(json.loads((scene / "scene.json").read_bytes())["terrain"]["elevations"], [size] * 4)

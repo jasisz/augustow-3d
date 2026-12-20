@@ -127,14 +127,18 @@ def _coordinates(way, nodes):
     return [nodes[ref.get("ref")] for ref in way.findall("nd")]
 
 
+def area_extract_path(context):
+    """The OSM extract of the area: the configured `osm_file`, else the cached bounding-box download."""
+    if context.config.get("osm_file"):
+        return context.reference(context.config["osm_file"])
+    key = bbox_key(context.bbox)
+    coordinates = ",".join(map(str, context.bbox))
+    return context.fetch(f"osm-{key}.xml", f"{OSM_API}/map?bbox={coordinates}")
+
+
 def area_document(context, include_points=False):
     chosen = set(context.config.get("memorial_nodes", []))    # named by the area file, tagged or not
-    if context.config.get("osm_file"):
-        document = _document(context.reference(context.config["osm_file"]), include_points, chosen)
-    else:
-        key = bbox_key(context.bbox)
-        coordinates = ",".join(map(str, context.bbox))
-        document = _document(context.fetch(f"osm-{key}.xml", f"{OSM_API}/map?bbox={coordinates}"), include_points, chosen)
+    document = _document(area_extract_path(context), include_points, chosen)
     # Ways that the map still shows but that are gone, such as a footbridge since rebuilt; "evidence" in the area file says how it is known.
     gone = {str(record["way"]) for record in context.config.get("gone_ways", [])}
     if not gone:

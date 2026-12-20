@@ -219,7 +219,7 @@ test('clock paints advance the city date at midnight and a version can follow a 
   globalThis.location = {search};
   try {
     show(startLight(scene, {search}).date);
-    const clock = startClock(scene, null, null, null, null, null, null, () => {}, null, date => {
+    const clock = startClock(scene, null, null, null, null, null, null, () => {}, null, null, date => {
       days.push(date);
       show(date);
     });
@@ -230,7 +230,7 @@ test('clock paints advance the city date at midnight and a version can follow a 
     assert.equal(weather.snow, snowCover(1));
     assert.equal(openedDay, '2026-12-01');
     clock.seek('09:30', '2027-01-20');
-    assert.equal(clock.date, '2027-01-20');
+    assert.equal(clock.date(), '2027-01-20');
     assert.equal(weather.snow, 1);
     clock.seek('10:00');
     assert.equal(clock.day().date, '2027-01-20');

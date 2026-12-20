@@ -302,7 +302,7 @@ export function createTimeControl({clock, elements, reducedMotion = false, onUse
     chosen = false;
     driver.halt(parseMinutes(clock.time()) ?? minute);
     clock.goLive();   // the clock runs on the city's time again, and tells us the minute
-    if (day.date !== clock.date) { prepare(); layoutArc(); }
+    if (day.date !== clock.date()) { prepare(); layoutArc(); }
     readout(parseMinutes(clock.time()) ?? minute, {thumbToo: true});
   });
 
@@ -319,7 +319,7 @@ export function createTimeControl({clock, elements, reducedMotion = false, onUse
     if (dragging || driver.busy) return;
     const now = parseMinutes(clock.time());
     if (now == null) return;
-    if (day.date !== clock.date) { prepare(); layoutArc(); }
+    if (day.date !== clock.date()) { prepare(); layoutArc(); }
     driver.sync(now);
     readout(now, {thumbToo: true});
   });

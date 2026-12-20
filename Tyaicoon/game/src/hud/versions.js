@@ -97,7 +97,7 @@ function installSeasons(hud, {today, starts, sceneUrl, defaultScene, currentUrl,
 
 export function installVersions(hud, {views, seasons, clock, sceneUrl, defaultScene, currentUrl, currentCamera, frame, twinView, profile}) {
   arrive();
-  if (seasons && clock) installSeasons(hud, {today: () => clock.date,
+  if (seasons && clock) installSeasons(hud, {today: () => clock.date(),
     starts: calendarFor(seasons, citySettings.seasons), sceneUrl, defaultScene, currentUrl, currentCamera, frame});
   if (!(views?.length > 1)) return;
   const group = document.createElement('div');

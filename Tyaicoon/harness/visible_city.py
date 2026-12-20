@@ -58,6 +58,28 @@ def process(scene, key, profile, passes, facts=None, fabric=None):
     return logs
 
 
+def use_property(settings):
+    """The place a supplied use is kept in scenes built before `fabric.use` existed (see building_fabric.UseProperty):
+    `fabric_use_property`, a dotted path into the building's properties, and optionally `fabric_use_map`, an object
+    from the values found there to the uses the rules read. None when the settings name no property."""
+    from .building_fabric import UseProperty
+    from .osm_activity import USES
+
+    path, values = settings.get("fabric_use_property"), settings.get("fabric_use_map")
+    if path is None:
+        if values is not None:
+            raise ValueError("fabric_use_map needs fabric_use_property")
+        return None
+    if not isinstance(path, str) or not path or "" in path.split("."):
+        raise ValueError("fabric_use_property must be the dotted name of a building property, such as 'register.use'")
+    if values is not None:
+        if not isinstance(values, dict) or not values or not all(
+            isinstance(k, str) and v in USES for k, v in values.items()
+        ):
+            raise ValueError(f"fabric_use_map must map values to uses ({', '.join(USES)})")
+    return UseProperty(path, values)
+
+
 def fabric_options(settings, config, base, city):
     """The fabric pass keeps the contexts a joined atlas already carries and the notable buildings, unless the settings
     say `"fabric_context": "derive"` or `"fabric_notable": "derive"`. The notable buildings come from the city facts
@@ -68,8 +90,10 @@ def fabric_options(settings, config, base, city):
         if modes[name] not in ("keep", "derive"):
             raise ValueError(f"{name} must be 'keep' or 'derive'")
     options = dict(derive_context=modes["fabric_context"] == "derive", notable=set())
+    if (where := use_property(settings)) is not None:
+        options["use_property"] = where
     if modes["fabric_notable"] == "keep":
-        folder = config.parent / settings["notable_facts"] if settings.get("notable_facts") else base / (city + "-facts")
+        folder = facts_folder(settings, config, base, city)
         if settings.get("notable_facts") and not folder.is_dir():
             raise ValueError(f"notable_facts: no facts bundle at {folder}")
         if folder.is_dir():
@@ -79,6 +103,83 @@ def fabric_options(settings, config, base, city):
         else:
             print("No facts bundle at", folder, "- notable buildings are not protected", flush=True)
     return options
+
+
+def facts_folder(settings, config, base, city):
+    """The city facts bundle of the run: `notable_facts` (relative to the settings file), else `BASE/<city>-facts`."""
+    return config.parent / settings["notable_facts"] if settings.get("notable_facts") else base / (city + "-facts")
+
+
+def guard_options(settings, config, base, city, options):
+    """The guards of the fabric pass, read and checked before any district is: the change table (`trace`), the allowed
+    transitions, the sample sheet settings and the reference places (`fabric_reference`, a file relative to the
+    settings file). Adds `trace` and `reference` to the options of the pass and returns the rest."""
+    from .fabric_changes import Changes, load_samples, load_transitions
+    from .fabric_reference import Check, bundle_streets, load_file, street_names
+
+    allowed = load_transitions(settings.get("fabric_transitions"))
+    samples = load_samples(settings.get("fabric_samples"))
+    reference = None
+    if settings.get("fabric_reference"):
+        path = config.parent / settings["fabric_reference"]
+        if not path.is_file():
+            raise ValueError(f"fabric_reference: no file at {path}")
+        loaded = load_file(path)
+        streets = {}
+        folder = facts_folder(settings, config, base, city)
+        if loaded["streets"] and folder.is_dir():
+            streets = bundle_streets(folder, street_names(loaded))
+        reference = Check(loaded, streets)
+    options.update(trace=Changes(), reference=reference)
+    return dict(allowed=allowed, samples=samples, reference=reference)
+
+
+def write_files(folder, files):
+    """Write the guard artefacts ({name: text or document}) into a folder."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, content in files.items():
+        if isinstance(content, str):
+            (folder/name).write_text(content, encoding="utf-8")
+        else:
+            write_json(folder/name, content)
+
+
+def gate(options, guards, strict, report=None):
+    """The change table and the reference check, printed before anything else of the pass. Returns the files to write
+    beside evidence.json, as {name: text or document}; with a `report` folder they are written there at once, so a run
+    that changes nothing or fails the gate still leaves them. In strict mode a transition the settings do not allow, or a
+    reference mismatch or unmatched entry, stops the run with the offending rows."""
+    from . import fabric_reference
+    from .fabric_changes import document, judge, render, samples, samples_markdown
+
+    changes = options["trace"]
+    rows, failures = judge(changes.all_rows(), guards["allowed"], changes.reviewed)
+    print(render(changes, rows, failures, guards["allowed"]), flush=True)
+    files = {"fabric-changes.json": document(changes, rows, failures, guards["allowed"])}
+    sheet = samples(changes, guards["samples"])
+    if sheet["transitions"]:
+        files["fabric-samples.json"] = sheet
+        files["fabric-samples.md"] = samples_markdown(sheet)
+        print(f"Sample sheet: {len(sheet['transitions'])} transitions of at least {sheet['min']} buildings "
+              f"(fabric-samples.md)", flush=True)
+    else:
+        print(f"No transition reached {sheet['min']} buildings: no sample sheet.", flush=True)
+    problems = []
+    if failures:
+        problems.append(f"{sum(f['count'] for f in failures)} buildings change in a way fabric_transitions does not allow")
+    if guards["reference"] is not None:
+        mismatches, unmatched = guards["reference"].result()
+        not_decided = guards["reference"].not_rule_decided()
+        print(fabric_reference.render(mismatches, unmatched, strict, not_decided), flush=True)
+        if fabric_reference.failed(mismatches, unmatched, True):
+            problems.append(f"{len(mismatches)} reference mismatches and {len(unmatched)} unmatched reference entries")
+        files["fabric-reference.json"] = dict(mismatches=mismatches, unmatched=unmatched, not_rule_decided=not_decided)
+    if report is not None:
+        write_files(report, files)
+        print(f"Guard files written to {report}", flush=True)
+    if strict and problems:
+        raise ValueError("Strict fabric check failed: " + "; ".join(problems) + ". Nothing was written.")
+    return files
 
 
 def geometry_option(settings, config):
@@ -133,18 +234,22 @@ def validate_targets(profile, passes, owners, models):
             raise ValueError(f"Unresolved {name} targets: {sorted(missing)}")
 
 
-def assemble(config, base, out, passes=None):
+def assemble(config, base, out, passes=None, strict=False, report=None):
+    """`strict` stops a fabric pass whose change table has a transition `fabric_transitions` does not allow, or whose
+    reference places do not match (see fabric_changes.py and fabric_reference.py). `report` is a folder that receives
+    the guard files (the change table, the reference result, the sample sheet) in every run, also one that changes
+    nothing or fails the gate and so writes no output."""
     if out.exists() or base.resolve() in out.resolve().parents:
         raise ValueError("Choose a fresh output directory outside the baseline")
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as temp:
         stage = Path(temp) / "build"
-        _assemble(config, base, stage, passes)
+        _assemble(config, base, stage, passes, strict, report)
         stage.rename(out)
     return out
 
 
-def _assemble(config, base, out, passes):
+def _assemble(config, base, out, passes, strict=False, report=None):
     settings = read(config)
     city = component(settings["city"])
     profile = {k:config.parent / v for k,v in settings["profiles"].items()}
@@ -158,6 +263,7 @@ def _assemble(config, base, out, passes):
         from .visible_fabric import load_facts
         facts = load_facts(config.parent / settings["building_facts"])
     options = fabric_options(settings, config, base, city) if "fabric" in passes else None
+    guards = guard_options(settings, config, base, city, options) if options is not None else None
     old, src = base/city, base/(city+"-tiles")
     atlas, dest = out/old.name, out/src.name
     joined, manifest = read(old/"scene.json"), read(src/"scene.json")
@@ -256,6 +362,7 @@ def _assemble(config, base, out, passes):
         d.update(scene=filename,sha256=digest)
         details[key]["sha256"] = digest
         read_detail(atlas,d)
+    guarded = gate(options, guards, strict, report) if guards else {}
     print("Details patched",len(logs),"targets",len(owners),flush=True)
     if not owners:
         if not (block and block["changed"]):
@@ -278,6 +385,7 @@ def _assemble(config, base, out, passes):
         logs["_geometry"] = block
         set_geometry(manifest, block["after"])
     write_json(out/"evidence.json",logs)
+    write_files(out, guarded)
     update_tiles(out,src,dest,manifest,frame,changed,models,added,owners,before_counts,cleared)
     return out
 
@@ -423,10 +531,15 @@ def register(parser):
     parser.add_argument("base", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--passes", nargs="+", choices=sorted(PASSES))
+    parser.add_argument("--strict", action="store_true",
+                        help="Fail the fabric pass on a transition the settings do not allow or a reference mismatch.")
+    parser.add_argument("--report", type=Path, metavar="DIR",
+                        help="Write the change table, reference result and sample sheet of the fabric pass here, "
+                             "also when the run changes nothing or fails and writes no output.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     register(parser)
     args = parser.parse_args()
-    assemble(args.profile, args.base, args.output, args.passes)
+    assemble(args.profile, args.base, args.output, args.passes, args.strict, args.report)

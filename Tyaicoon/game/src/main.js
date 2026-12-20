@@ -5,8 +5,9 @@ import {streetTransit} from './transit-street.js';
 import {prefetchService} from './transit-service.js';
 import {installFleet} from './fleet-demo.js';
 import {buildStreetLighting} from './street-lighting.js';
-import {installFountains} from './fountains.js';
-import {installWater, installWaterSliced, pointInRings} from './hydrography.js';
+import {pointInRings} from './hydrography.js';
+import {setupWater} from './water-setup.js';
+import {remeasureOnBase} from './fountains.js';
 import {EDGE_SKIRT_COLOR, edgeSkirtMesh, tileEdgeSkirt} from './edge-skirt.js';
 import {startClock, startLight} from './city-clock.js';
 import {hexColor} from './start-time.js';
@@ -15,8 +16,7 @@ import {applyNightLook, nightStructures} from './night-look.js';
 import {skyLook} from './sun.js';
 import {setBuildingTime} from './building-light.js';
 import {createNightStructures} from './night-structures.js';
-import {createCascades} from './cascades.js';
-import {TREE_CASCADE_LAYERS, TREE_LAYERS, treeOptions} from './vegetation.js';
+import {createHemisphere, setupSkyLight} from './sky-light.js';
 import {platformPicker} from './transport-stops.js';
 import {facadeName, factRows} from './fabric-materials.js';
 import {entryColors} from './building-fabric.js';
@@ -43,6 +43,7 @@ import { loadMassing } from './massing.js';
 import { prepareIntro, shotCamera, startIntro } from './intro.js';
 import './intro.css';
 import { HAZE2, haze2Length, patchFogChunk } from './haze2.js';
+import { createHaze } from './haze.js';
 import { createSkyDome } from './sky-dome.js';
 import { nearPlane } from './tiles.js';
 import { statuses } from './geometry.js';
@@ -65,7 +66,7 @@ import { GUARD_KEY, PROFILES, crashGuard, onPageDiscard, drawingHeight, hazeFor,
 import { graphicsSettings, motionMeter, readGraphics, withoutMassing } from './graphics.js';
 import { BUILD, buildLabel } from './build-id.js';
 import { carryOver, decide, fetchLatest, reloadUrl, restoreHop } from './version-check.js';
-import { setLeanTiles, workerCount } from './tile-build.js';
+import { pauseFrame, setLeanTiles, workerCount } from './tile-build.js';
 import { fadePartner } from './hlod-fade.js';
 import { deferCreatives } from './outdoor-advertising.js';
 import './style.css';
@@ -651,20 +652,9 @@ async function loadViewer(data, baseUrl) {
   // a world-matrix multiply on every static building, even in hidden cached tiles.
   scene.matrixAutoUpdate = false;
   scene.background = new THREE.Color('#dce5e9');
-  // One fog object for the whole session (docs/MUNICIPAL.md, shader warm-up): fog is part of every
-  // program key, so assigning or clearing scene.fog recompiled every material at once. Views without fog
-  // move it beyond any depth, where its factor is exactly 0. Streaming still sees `null` for those views.
-  scene.fog = new THREE.Fog(scene.background, 1e9, 2e9);
-  // Survey views keep their fixed fog band (road, water and stop views). The game replaces it with haze that
-  // scales with the camera (updateHaze below, game/README.md). Either way the same fog object is reused.
-  let fogOn = false;
-  const setFog = (on, near = 1e9, far = 2e9) => {
-    fogOn = on;
-    scene.fog.color.copy(scene.background);
-    if (!surveyMode) return;
-    scene.fog.near = on ? near : 1e9;
-    scene.fog.far = on ? far : 2e9;
-  };
+  // Fog and haze (haze.js): one fog object for the session, the survey views' fixed band and the game's haze.
+  const {setFog, fogOn, updateHaze} = createHaze({scene, params, surveyMode, hazeRange, haze2, haze2Cap,
+    view: () => ({camera, controls, experience, introRun})});
   const hydro = data.hydrography;
   const summerDate = hydro?.scenarioDate ?? data.fountains?.scenarioDate;
   const summer = Boolean(summerDate) && params.get('season') === 'summer';
@@ -695,7 +685,7 @@ async function loadViewer(data, baseUrl) {
   const hasService = profile.transit && clockData.liveTransit && clockData.liveTransit.date === clockData.clock?.date;
   const startNetworkLoads = (later = null) => {
     if (!clockData.clock) return;
-    if (laneTraffic) loadTrafficState(clockData,baseUrl,driverLimits)?.catch(() => {});
+    if (laneTraffic) loadTrafficState(clockData,baseUrl,driverLimits,{pause:pauseFrame})?.catch(() => {});
     if (hasService) {
       if (later) later.then(() => prefetchService(clockData.liveTransit,baseUrl));
       else prefetchService(clockData.liveTransit,baseUrl);
@@ -746,13 +736,10 @@ async function loadViewer(data, baseUrl) {
     const provisional = new THREE.Scene();
     provisional.background = scene.background;
     provisional.fog = scene.fog;
-    const hemisphereLight = new THREE.HemisphereLight('#eef2fa', '#78766e', 2.12);
+    const hemisphereLight = createHemisphere(opening);
     const sun = new THREE.DirectionalLight('#fff6ea', 2.13);
     sun.position.copy(openingSun);
     if (opening) {
-      hemisphereLight.color.setHex(opening.hemisphere.sky);
-      hemisphereLight.groundColor.setHex(opening.hemisphere.ground);
-      hemisphereLight.intensity = opening.hemisphere.intensity;
       sun.color.setHex(opening.sunLight.color);
       // Off below the horizon, as cascades.js turns the clock's sun off.
       sun.intensity = opening.state.sunVisible ? opening.sunLight.intensity : 0;
@@ -768,7 +755,7 @@ async function loadViewer(data, baseUrl) {
     provisional.add(sky.mesh);
     const base = createBaseLayer({manifest: data, baseUrl, frame: streaming.sceneFrame, manager: streaming.manager, renderer,
       scene: provisional, labels: globalThis.__bisect.has('noLabels') ? null : element('district-labels'), render: () => { if (early) early.dirty = true; }, textureSize: profile.baseTextureSize,
-      releaseTextureData: profile.leanTiles && params.get('releaseTextures') !== '0'});
+      releaseTextureData: profile.leanTiles && params.get('releaseTextures') !== '0', pause: perfFlags.shots ? null : pauseFrame});
     if (!base) { releaseBaseWorker(); return; }
     // Far HLOD parents download after the base file (R8): the playable frame needs it.
     streaming.builder.holdPrefetch?.(base.downloaded);
@@ -908,31 +895,10 @@ async function loadViewer(data, baseUrl) {
   const viewport = element('viewport');
   const renderer = early?.renderer ?? createRenderer();
 
-  const hemisphere = new THREE.HemisphereLight('#eef2fa', '#78766e', 2.12);
-  if (opening) {
-    hemisphere.color.setHex(opening.hemisphere.sky);
-    hemisphere.groundColor.setHex(opening.hemisphere.ground);
-    hemisphere.intensity = opening.hemisphere.intensity;
-  }
-  scene.add(hemisphere);
-  // Cached cascaded sun shadows (docs/MUNICIPAL.md Phase 4): the clock moves the sun; without a clock
-  // the sun keeps the fixed survey direction. Vehicles live on cascades.layer (cascade 0 only); scheduled
-  // transit also casts into cascade 1 through box stand-ins (cascades.setTransit, docs/MUNICIPAL.md
-  // section 11, R4).
-  // Tree quality (docs/MUNICIPAL.md): impostor level and far crossed-quad casters are the default
-  // (Class B, approved 2026-12-05); ?trees=two restores the near + mid pair; ?treeDetail=<m> moves the near-detail distance (default 70 m).
-  const trees = treeOptions(params);
-  if (profile.treeDetailMetres && !params.has('treeDetail')) trees.detailDistance = profile.treeDetailMetres;
-  const vegetationResources = streaming.builder.shared.vegetation();
-  vegetationResources.configureTrees({detailDistance: trees.detailDistance});
-  if (trees.mode === 'impostor') vegetationResources.enableImpostors(renderer, {requestRender: () => render(), ...(params.has('treeA2C') ? {coverage: params.get('treeA2C') === '1'} : {}), ...(params.has('treeFill') ? {coverageFill: Number(params.get('treeFill'))} : {}), ...(params.has('treeShadow') ? {shadowNear: params.get('treeShadow')} : {})});
-  const cascades = createCascades(renderer, scene, opening ? opening.sunLight : {color: '#fff6ea', intensity: 2.13},
-    trees.mode === 'impostor' ? {layersPerCascade: TREE_CASCADE_LAYERS} : {});
-  // The sky dome follows the sun the clock sets.
-  const sunVector = openingSun.clone();
-  const setCascadeSun = cascades.setSun.bind(cascades);
-  cascades.setSun = vector => { sunVector.copy(vector); return setCascadeSun(vector); };
-  cascades.setSun(openingSun.clone());
+  // Hemisphere light, tree quality, cascaded sun shadows and the sky (sky-light.js).
+  const skyLight = setupSkyLight({scene, renderer, params, profile, opening, openingSun, shared: streaming.builder.shared,
+    render: () => render()});
+  const {hemisphere, cascades, sunVector, vegetation: vegetationResources} = skyLight;
   const perf = perfFlags.enabled ? createPerf(renderer) : null;
   // This load's tile troubles in the ?perf=1 panel (the flight panel shows the previous load's): ceiling holds,
   // failed and retried tiles, and whether shader waits were given up.
@@ -973,8 +939,9 @@ async function loadViewer(data, baseUrl) {
   // ?base=0 leaves the base layer out (for comparisons and budgets).
   const base = early?.base ?? (surveyMode || params.get('base') === '0' ? null : createBaseLayer({manifest: data, baseUrl, frame: streaming.sceneFrame,
     manager: streaming.manager, renderer, scene, labels: globalThis.__bisect.has('noLabels') ? null : element('district-labels'), render: () => render(),
-    textureSize: profile.baseTextureSize, releaseTextureData: profile.leanTiles && params.get('releaseTextures') !== '0'}));
-  const sky = surveyMode ? null : early?.sky ?? createSkyDome();
+    textureSize: profile.baseTextureSize, releaseTextureData: profile.leanTiles && params.get('releaseTextures') !== '0',
+    pause: perfFlags.shots ? null : pauseFrame}));
+  const sky = skyLight.sky({surveyMode, early});
   if (base && !early) model.setBaseElevation(base.elevation, base.blendElevation);
   // The far plane reaches the base ground still visible through the haze.
   // If the optional massing index fails, restore the normal detailed horizon.
@@ -1000,8 +967,7 @@ async function loadViewer(data, baseUrl) {
     return !haze2 && scene.fog.far < 1e8 ? Math.min(reach, scene.fog.far * 1.05) : reach;
   });
   streaming.setRenderer?.(renderer, camera);  // HLOD: pre-upload and pre-compile arriving tiles (3.1)
-  camera.layers.enable(cascades.layer);
-  if (trees.mode === 'impostor') for (const layer of [TREE_LAYERS.main, TREE_LAYERS.trunk]) camera.layers.enable(layer);
+  skyLight.enableLayers(camera);
   // Camera rig (camera-rig.js, game/README.md). It keeps the OrbitControls interface that streaming,
   // traffic, transit follow, the fleet yard and the benchmark read: `target`, update() and the change event.
   const controls = createCameraRig(camera, renderer.domElement, {
@@ -1065,40 +1031,12 @@ async function loadViewer(data, baseUrl) {
   }
   // Buildings arrive and leave with their tiles: forget the cached roof height.
   streaming.onChange(() => { surfaceCache = {key: '', height: 0}; });
-  // Haze (game/README.md): near and far are multiples of the camera distance to the ground point under
-  // the screen centre, so zooming out never greys the city; it fades toward top-down and is off in the
-  // strategic view. Survey views keep their fixed band (setFog).
-  const hazeAngle = THREE.MathUtils.degToRad(20), clearAngle = THREE.MathUtils.degToRad(55);
-  const hazeOff = params.get('haze') === '0';
-  function updateHaze() {
-    if (surveyMode) return;
-    // During the opening sequence the haze is that of the home view the sequence lands on (the shot looks across
-    // the city at a low angle, and the city behind the landmark must stay visible).
-    const introHaze = introRun?.active() ? introRun.streamView?.() : null;
-    const d = introHaze ? introHaze.distance : camera.position.distanceTo(controls.target);
-    const polar = introHaze ? introHaze.polar : controls.getPolarAngle();
-    const tiltShare = THREE.MathUtils.smoothstep(polar, hazeAngle, clearAngle);
-    const heightShare = 1 - THREE.MathUtils.smoothstep(d, experience.strategicDistance * 0.5, experience.strategicDistance);
-    const strength = tiltShare * heightShare;
-    const {near, far} = hazeRange(d);
-    // ?haze=0: debug only, for judging far content without the haze (the traffic draw limits follow the fog).
-    if (hazeOff) { scene.fog.near = 1e9; scene.fog.far = 2e9; return; }
-    // Haze 2: −L selects the aerial-perspective formula (haze2.js). fogFar keeps today's far edge only for the car
-    // and transit draw limits, so they stay exactly where they are today; no shader reads it under haze 2.
-    if (haze2) {
-      scene.fog.near = -haze2Length(d, HAZE2.target, haze2Cap);
-      scene.fog.far = strength > 0.02 ? far / strength : 2e9;
-      return;
-    }
-    scene.fog.near = strength > 0.02 ? near / strength : 1e9;
-    scene.fog.far = strength > 0.02 ? far / strength : 2e9;
-  }
   // Tiles to load: a radius from the camera distance (never from the fog). Survey views without haze keep
   // every tile in the frustum, as before.
   // The bench route's stops on a tiled scene (bench-route.js) load by radius in survey mode too: no stop looks at the whole city.
   let benchRadius = false;
   const loadRadius = () => {
-    if (surveyMode && !fogOn && !benchRadius) return null;
+    if (surveyMode && !fogOn() && !benchRadius) return null;
     const distance = camera.position.distanceTo(controls.target);
     streaming.manager.setMaxParentLevel(parentLevelFor(profile, distance));
     return viewRadius(distance);
@@ -1114,54 +1052,15 @@ async function loadViewer(data, baseUrl) {
   const resize = new ResizeObserver(resizeCanvas);
   resize.observe(viewport);
   const lighting = streaming.v1Scene ? buildStreetLighting(streaming.v1Scene,model,scene) : streaming.lighting;
-  const datum = data.terrain?.datum_m ?? data.terrain?.elevations?.find(Number.isFinite) ?? 0;
-  // Water banks and fountains take their heights from the terrain loaded when they are built: they wait for every
-  // tile of the opening view (streaming.openingBuilt), which the game view no longer waits for before it opens
-  // (docs/MUNICIPAL.md R8). Built at once when those tiles are already there (Survey mode).
-  // Deferred, the water is built in slices (no long task after playable) on a snapshot of the terrain loaded when
-  // the opening tiles are in, so tiles arriving meanwhile do not change it. Fountains follow the live terrain
-  // (their tick re-grounds them).
-  let water = null, fountains = null;
-  function placeFountains() {
-    fountains = installFountains(data.fountains, model, scene, {summer, fixedFrame: perfFlags.shots, waterElevation: water?.heightAt});
-    if (fountains && summerDate) {
-      seasonButton('fountain-season', 'Preview summer fountains', data.fountain_views?.[0]?.id);
-      element('fountain-panel').hidden = false;
-    }
-  }
-  const openingTiles = streaming.openingBuilt?.();
-  // Meanwhile a provisional water on the terrain loaded so far (the near tiles, the base layer elsewhere), so the
-  // rivers in the playable frame are not holes; replaced at once by the final water when that is built.
-  let provisionalWater = null;
-  if (openingTiles && hydro) {
-    provisionalWater = new THREE.Group();
-    provisionalWater.name = 'Provisional water';
-    scene.add(provisionalWater);
-    water = installWater(hydro,model,provisionalWater,datum,summer,perfFlags.shots);
-  }
-  // Until the base is ready, elevation outside the opening tiles comes from the nearest
-  // loaded edge, possibly kilometres away. Never freeze that estimate into permanent river banks.
-  const waterInstalled = openingTiles ? Promise.all([openingTiles, base?.ready.catch(() => false)]).then(async () => {
-    const started = performance.now();
-    const ground = model.elevationSnapshot?.() ?? model.elevation;
-    const staged = new THREE.Group();
-    const built = await installWaterSliced(hydro,model,staged,datum,summer,perfFlags.shots,{ground});
-    if (provisionalWater) {
-      provisionalWater.removeFromParent();
-      provisionalWater.traverse(object => object.geometry?.dispose());
-    }
-    for (const child of [...staged.children]) scene.add(child);
-    water = built;
-    placeFountains();
-    performance.measure?.('water and fountains', {start: started, end: performance.now()});
-    warmObjects(scene);
-    render();
-  }) : null;
-  if (!openingTiles) {
+  // Water, wet-bank walls and fountains (water-setup.js): `aquatic.water` and `aquatic.fountains` once built.
+  const aquatic = setupWater({data, model, scene, streaming, base, render, summer, summerDate, seasonButton});
+  // The first frame waits for the provisional water (the next lines run after it).
+  if (aquatic.provisional) await aquatic.provisional;
+  const waterInstalled = aquatic.installFinal();
+  if (!waterInstalled) {
     // The opening set can already be complete while the base worker is still loading.
-    if (hydro && base) await base.ready.catch(() => false);
-    water = installWater(hydro,model,scene,datum,summer,perfFlags.shots);
-    placeFountains();
+    const baseReady = hydro && base ? await base.ready.catch(() => false) : undefined;
+    aquatic.installNow(baseReady);
   }
   // Tile edge skirts where a tile's ground and the base beside it differ in height (edge-skirt.js, REPORT.md
   // section 36): without them the sky shows through the step until the neighbour is drawn. ?edgeSkirt=0 leaves
@@ -1171,9 +1070,9 @@ async function loadViewer(data, baseUrl) {
     const edges = new Map();
     // Water surfaces whose bounds reach the square, so each sample tests a few rings, not the whole city's.
     const wetNear = square => {
-      if (!water?.surfaces) return null;
+      if (!aquatic.water?.surfaces) return null;
       const [x0, z0, x1, z1] = square, near = [];
-      for (const surface of water.surfaces) {
+      for (const surface of aquatic.water.surfaces) {
         const b = surface.bounds;
         if (b[0] <= x1 && b[2] >= x0 && b[1] <= z1 && b[3] >= z0) near.push(surface.rings);
       }
@@ -1231,7 +1130,7 @@ async function loadViewer(data, baseUrl) {
     seasonButton('water-season', 'Open summer ferry scene', hydro.view);
   }
   streaming.onVisualChange(render);
-  const clock = startClock(clockData,scene,renderer,cascades,hemisphere,lighting,model,render,streaming.advertising,showDate);
+  const clock = startClock(clockData,scene,renderer,cascades,hemisphere,lighting,model,render,streaming.advertising,streaming.airfield,showDate);
   let fleetPreview, scheduled, displayBodies=[];
   const ride = !surveyMode && params.get('hud') !== '0' ? createRide({
     controls, camera, reducedMotion, button:element('ride-button'),
@@ -1256,7 +1155,7 @@ async function loadViewer(data, baseUrl) {
   async function installTraffic() {
     loadStep('Loading road traffic');
     // null, not false, without the lane simulation: the estimated flow and transit test it with ?. (road-traffic.js).
-    const loadedTraffic=(clock && laneTraffic && await loadTrafficState(clockData,baseUrl,driverLimits).catch(error=>{
+    const loadedTraffic=(clock && laneTraffic && await loadTrafficState(clockData,baseUrl,driverLimits,{pause:pauseFrame}).catch(error=>{
       if(!localLanes && !deferFleet)throw error;
       console.warn('Using estimated traffic after a lane load failure',error.message);
       return null;
@@ -1338,7 +1237,7 @@ async function loadViewer(data, baseUrl) {
   });
   // Picking BVHs (pick-bvh.js), built in a worker for everything pickAt() intersects.
   const ensurePickBVH = roots => queuePickBVH(roots, profile.leanTiles);
-  const pickRoots = () => [...model.selectables, ...(water?.pickable ?? []), ...(fountains?.pickable ?? []), ...(surveyMode ? lighting.meshes : []), model.streetSpace];  // the game view does not pick lamps
+  const pickRoots = () => [...model.selectables, ...(aquatic.water?.pickable ?? []), ...(aquatic.fountains?.pickable ?? []), ...(surveyMode ? lighting.meshes : []), model.streetSpace];  // the game view does not pick lamps
   // What picking keeps in memory: the serialised bounding-volume hierarchies on the pickable geometries (pick-bvh.js).
   // Selecting adds nothing to them; the classification reads the feature records the tiles hold anyway.
   function pickMemory() {
@@ -1396,16 +1295,42 @@ async function loadViewer(data, baseUrl) {
     framesDrawn++;
     dirty = false;
   }
+  // Idle frame rate (device profile idleFrames): with the camera still, the scenery that animates on its own (water,
+  // fountains, HLOD and lamp-field fades, the far traffic boxes) redraws every nearMs or farMs instead of every road
+  // tick. Vehicles and transit keep the full beat: a still camera is usually someone watching the traffic (#45). Any
+  // change of the camera's pose (orbit, flight, following a bus, a ride) restores the full rate at once. Off in
+  // captures, benchmarks and continuous runs, and with ?idle=0.
+  const idleFrames = !continuous && !perfFlags.shots && params.get('idle') !== '0' ? profile.idleFrames : null;
+  const stillPosition = new THREE.Vector3(), stillQuaternion = new THREE.Quaternion();
+  let stillSince = -Infinity;
+  function frameInterval(time) {
+    if (!idleFrames) return ROAD_TICK_MS;
+    if (!camera.position.equals(stillPosition) || !camera.quaternion.equals(stillQuaternion)) {
+      stillPosition.copy(camera.position); stillQuaternion.copy(camera.quaternion); stillSince = time;
+      return ROAD_TICK_MS;
+    }
+    if (time - stillSince < idleFrames.afterMs || introRun?.active()) return ROAD_TICK_MS;
+    const near = camera.position.distanceTo(controls.target) <= idleFrames.nearMetres;
+    return Math.max(ROAD_TICK_MS, near ? idleFrames.nearMs : idleFrames.farMs);
+  }
+  // One beat for everything that animates on its own: each used its own 40 ms timer, out of phase with the others, so a
+  // still view drew 40 to 50 frames a second instead of 25. Vehicles move on every beat (ROAD_TICK_MS); the scenery
+  // beat is a beat at the idle interval, so both always fall on the same frames.
+  let lastBeat = -Infinity, lastScenery = -Infinity;
   renderer.setAnimationLoop(time => {
     if (asleep) { drawAsleep(time); return; }
     clock?.tick(time);
-    if (water?.tick(time,camera)) render();
-    if (fountains?.tick(time, camera)) render();
+    const beat = time - lastBeat >= ROAD_TICK_MS - 4;  // a few ms of slack: frames arrive at the display's own rate
+    if (beat) lastBeat = time;
+    const scenery = beat && time - lastScenery >= frameInterval(time) - 4;
+    if (scenery) lastScenery = time;
+    if (scenery && aquatic.water?.tick(time, camera, 0)) render();
+    if (scenery && aquatic.fountains?.tick(time, camera, 0)) render();
     const yard=fleetPreview?.tick(time);
     let moved=false;
     // Commit both fleets together; a newly available bus pose also invalidates
     // the car layout when the clock is paused.
-    if(!yard && time-lastRoadFrame>=ROAD_TICK_MS){
+    if(!yard && beat){
       lastRoadFrame=time;
       const t0=roadCost?performance.now():0;
       moved=Boolean(scheduled?.tick(time));
@@ -1430,17 +1355,19 @@ async function loadViewer(data, baseUrl) {
       lastTransitBodies = transitBodies;
       if (cascades.setTransit(transitBodies)) cascades.markMoved();
     }
-    if (cascades.pending()) dirty = true;
+    // A shadow cascade left for a later frame (cascades.js) is drawn on the next beat, not on a frame of its own.
+    // Captures (no idleFrames) keep one cascade per frame, which settleShadows waits for.
+    if (cascades.pending() && (beat || !idleFrames)) dirty = true;  // vehicle shadows: the vehicles' beat
     const postcard=window.__postcard?.player;
     if (!shadersReady) return;
     if (postcard) dirty=true;
-    if (streaming.animating?.()) dirty = true;  // HLOD cross-fade in progress
+    if (scenery && streaming.animating?.()) dirty = true;  // HLOD cross-fade or a lamp field blending in
     if (massing?.animating()) dirty = true;  // a building arriving (?arrive, massing-arrive.js)
     if (introRun?.active()) dirty = true;  // the opening sequence (intro.js)
     for (const box of streaming.fadingBoxes?.() ?? []) { cascades.invalidateBox(box); dirty = true; }  // fading shadows (3.1)
     if (farTraffic) farTraffic.group.visible=traffic.enabled();
     if (farTraffic?.group.visible && farTraffic.frame(camera, clock?.seconds() ?? 43200, sunVector, renderer.domElement.height, time,
-      clock?.speed ?? 0) && time - lastFarFrame >= 40) { lastFarFrame = time; dirty = true; }
+      clock?.speed ?? 0) && scenery) { lastFarFrame = time; dirty = true; }
     // Let a stationary view shed hidden tiles after their grace period, even with the clock stopped.
     if (secrets?.animate(time)) dirty=true;
     if (visitEffect && visitEffect(controls.target, yard || introRun?.active() || !showBuildings.checked, time) === false) visitEffect = null;
@@ -1488,7 +1415,7 @@ async function loadViewer(data, baseUrl) {
   const stations = (data.fuel_views ?? []).filter(inside);
   element('fuel-panel').hidden = !stations.length;
   const fountainViews = (data.fountain_views ?? []).filter(inside);
-  element('fountain-panel').hidden = !fountainViews.length && !(fountains && summerDate);
+  element('fountain-panel').hidden = !fountainViews.length && !(aquatic.fountains && summerDate);
   const monuments = (data.monument_views ?? []).filter(inside);
   const pools = {'1': landmarks, monuments, streets, roads: roads.filter(view => !view.comparison), corridors: roads.filter(view => view.comparison)};
   const roadStudy = mode => mode === 'roads' || mode === 'corridors';
@@ -1540,6 +1467,8 @@ async function loadViewer(data, baseUrl) {
         renderer, scene, labels: globalThis.__bisect.has('noLabels') ? null : element('district-labels'), render});
       if (surveyFountainBase) {
         model.setBaseElevation(surveyFountainBase.elevation);
+        // Survey's own base: fountains measure again now and when its heights arrive (a tick may come in between).
+        remeasureOnBase(() => aquatic.fountains, surveyFountainBase.ready);
         surveyFountainBase.ready.then(() => {
           surveyFountainBase.group.visible = showSurveyFountainBase;
           if (showSurveyFountainBase) setView(activeKey, false, true);
@@ -1919,7 +1848,7 @@ async function loadViewer(data, baseUrl) {
       }
     }
     if (pickScene === scene) {
-      const meshes = [...model.selectables, ...(water?.pickable ?? []), ...(fountains?.pickable ?? [])].filter(visibleObject);
+      const meshes = [...model.selectables, ...(aquatic.water?.pickable ?? []), ...(aquatic.fountains?.pickable ?? [])].filter(visibleObject);
       for (const hit of ray.intersectObjects(meshes, false)) {
         const owner = hit.object.userData;
         const entry = owner.entryAt?.(hit), feature = entry?.feature || owner.feature || owner.featureAt?.(hit);
@@ -2096,7 +2025,7 @@ async function loadViewer(data, baseUrl) {
     const hits = [];
     if (dynamicHit) hits.push({hit:dynamicHit,moving:movingFeature(dynamicHit)});
     if (pickScene === scene) {
-      const meshes = [...model.selectables,...(water?.pickable ?? []), ...(fountains?.pickable ?? [])].filter(visibleObject);
+      const meshes = [...model.selectables,...(aquatic.water?.pickable ?? []), ...(aquatic.fountains?.pickable ?? [])].filter(visibleObject);
       for (const hit of ray.intersectObjects(meshes,false)) {
         const owner = hit.object.userData;
         const entry = owner.entryAt?.(hit), feature = entry?.feature || owner.feature || owner.featureAt?.(hit);
@@ -2280,7 +2209,9 @@ async function loadViewer(data, baseUrl) {
       if (sel.type === 'stop') {
         const lookup = lookupOf(), at = sel.feature?.geometry?.coordinates, name = props.name;
         const platformId = env.thing?.stop?.value?.stop ?? props.gtfsId;
-        if (lookup && (name || platformId) && Array.isArray(at)) env.transit = lookup.atStop(name, at[0], at[1], env.seconds, 4, platformId);
+        // Live delays (transit-live.js) give predicted times on the board while the feed is fresh and the clock live.
+        const delayOf = scheduled?.live ? id => scheduled.live.delayOf(id) : null;
+        if (lookup && (name || platformId) && Array.isArray(at)) env.transit = lookup.atStop(name, at[0], at[1], env.seconds, 4, platformId, delayOf);
       }
     }
     if (fc.city?.cards && (sel.type === 'vehicle' || sel.type === 'stop')) {
@@ -2712,6 +2643,11 @@ async function loadViewer(data, baseUrl) {
       // paths when the lane simulation is off.
       follow:profile.transitFollow!==false && new URLSearchParams(location.search).get('transitFollow')!=='0',
       trafficDisplayTime:()=>traffic?.displayTime(clock.seconds()),
+      // Live vehicle positions where the scene has a feed (scene.liveTransit.realtime): with ?live=1, or by default where
+      // the area sets realtime.onByDefault; ?live=0 keeps the timetable (docs/LIVE_TRANSIT.md, limits).
+      realtime:(()=>{const ask=new URLSearchParams(location.search).get('live'),feed=data.liveTransit?.realtime;
+        return feed && (ask==='1' || (ask!=='0' && feed.onByDefault===true)) ? feed : null;})(),
+      liveMinInterval:profile.liveTransitMinInterval ?? 0,
 
       roads:streaming.v1Scene ? sceneFeatures('geography') : () => sceneFeatures('geography'),camera,controls,clock}).catch(error => {
         if (!deferFleet) throw error;
@@ -2799,6 +2735,8 @@ async function loadViewer(data, baseUrl) {
     hazeColor: () => '#' + scene.fog.color.getHexString(),
     // Near-ground state (default; null with ?ground=1): tiles attached, class maps loaded, bytes, GPU bytes, atlas size and build time.
     nearGround: () => nearGround?.stats() ?? null,
+    // Airfield lights: tiles with lights, lights loaded and drawn, the device cap, draw calls (airfield-lights.js).
+    airfieldLights: () => streaming.airfield.stats(),
     loadSteps: () => loadSteps.map(entry => ({...entry})),
     // Where a stop's marker belongs on the screen (CSS px, page coordinates): over its own shelter or sign, whatever stands in front of it.
     stopAnchor: id => {
@@ -2917,7 +2855,7 @@ async function loadViewer(data, baseUrl) {
   };
 
   if (perfFlags.enabled) window.__viewer.debug = {camera, controls, streaming, render, renderer, THREE, scene, cascades,
-    farTraffic: () => farTraffic?.stats() ?? null, massing:()=>massing,intro:()=>introRun?.stats()??null, traffic:{simulation:operatingTraffic,snapshot:()=>traffic?.snapshot()??[],cost:()=>({...roadCost}),recordDrawn:on=>traffic?.recordDrawn?.(on),drawn:()=>traffic?.drawn?.()??[],busFootprints:()=>scheduled?.footprints()??[],transitStats:()=>scheduled?.stats?.(),transitState:id=>scheduled?.stateOf?.(id),transitTrips:()=>scheduled?.trips?.()??[],seconds:()=>clock?.seconds(),
+    farTraffic: () => farTraffic?.stats() ?? null, massing:()=>massing,intro:()=>introRun?.stats()??null, traffic:{simulation:operatingTraffic,snapshot:()=>traffic?.snapshot()??[],cost:()=>({...roadCost}),recordDrawn:on=>traffic?.recordDrawn?.(on),drawn:()=>traffic?.drawn?.()??[],busFootprints:()=>scheduled?.footprints()??[],transitStats:()=>scheduled?.stats?.(),transitState:id=>scheduled?.stateOf?.(id),transitTrips:()=>scheduled?.trips?.()??[],transitLive:()=>{const l=scheduled?.live;return l?{active:l.active,matched:l.matched.size,error:l.error?String(l.error):null,drawn:scheduled.stats?.()}:null},seconds:()=>clock?.seconds(),
     // Draw distance from the camera per kind (check-vehicle-continuity.mjs measures pops inside it).
     drawDistance:kind=>kind==='car' ? traffic?.drawDistance?.() ?? profile.vehicleDrawMetres : Math.min(profile.vehicleDrawMetres,scene.fog?.far ?? Infinity)}};
 

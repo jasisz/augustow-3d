@@ -96,13 +96,12 @@ def _build_locked(args, config, directory):
     context = BuildContext(config, args.cache, offline=True)
     stage_cache = root = None
     if not args.no_stage_cache:
-        version = build_cache.source_key()
-        scope = build_cache.fingerprint([
-            str(context.cache), list(map(str, context.roots)), config["_directory"], str(directory.resolve()),
-        ])
-        root = build_cache.CACHE / scope / version
+        stage_cache = stages.StageStore(stages.default_root(context.cache))
+        scope = build_cache.fingerprint(
+            [build_cache.source_key(), config["_directory"], list(map(str, context.roots))]
+        )
+        root = stage_cache.root / ".build" / config["id"] / scope
         context.build_cache = root
-        stage_cache = stages.StageStore(root / "stages")
     state = {}
     rows = AREA.run(context, state, args, store=stage_cache)
     scene, lanes = scene_of(state, config)
@@ -134,7 +133,7 @@ def _build_locked(args, config, directory):
         from .presentation import compile_presentation
 
         scene["presentation"] = compile_presentation(context, scene)
-    # The canonical writer below rejects non-finite numbers during encoding.
+    # The canonical writer rejects non-finite numbers when encoding the scene.
     validate_scene(scene, check_json=False)
     if lanes:
         reference = store(directory, "traffic-network", lanes)
@@ -147,6 +146,16 @@ def _build_locked(args, config, directory):
         archive = context.reference(feed["file"])
         schedule = service(archive, digest(archive), feed["date"], feed["url"], feed["terms"])
         scene["liveTransit"] = dict(**store(directory, "transit", schedule), version=1, date=schedule["date"])
+        if realtime := feed.get("realtime"):
+            # Live vehicle positions (game/src/transit-live.js, docs/LIVE_TRANSIT.md): a JSON feed of the
+            # GTFS-Realtime VehiclePositions, read by the browser. Only the address is stored; nothing is fetched here.
+            if not isinstance(realtime.get("url"), str) or not realtime["url"]:
+                raise ValueError("transit.realtime needs a url")
+            scene["liveTransit"]["realtime"] = {
+                k: realtime[k]
+                for k in ("url", "interval", "attribution", "onByDefault", "hideUnreported")
+                if k in realtime
+            }
         if model_file := config.get("live_transit_fleet"):
             from .live_transit import service_models
             from .vehicle_fleet import resolve_liveries
@@ -173,6 +182,9 @@ def _build_locked(args, config, directory):
         inputs["fleet"] = digest(context.reference(profile).parent / fleet)
     if feed:
         scene["sources"].append(dict(name="GTFS", url=feed["url"], license=feed["terms"], date=feed["date"]))
+        if realtime := feed.get("realtime"):
+            scene["sources"].append(dict(name="Live vehicle positions", url=realtime.get("source", realtime["url"]),
+                                         license=realtime.get("attribution", "")))
         inputs["transit"] = schedule["source"]["sha256"]
         if config.get("live_transit_fleet"):
             inputs["transit_fleet"] = digest(context.reference(config["live_transit_fleet"]))
@@ -203,6 +215,10 @@ def _build_locked(args, config, directory):
         f"{len(scene['vegetation']['features'])} trees"
     )
     print(f"{hits}/{len(rows)} stages cached  |  SHA-256 {scene_hash}")
+    if lights := scene["metrics"].get("airfield_lights"):
+        kinds = ", ".join(f"{kind} {count}" for kind, count in lights["byKind"].items())
+        statuses = ", ".join(f"{count} {status}" for status, count in lights["byStatus"].items())
+        print(f"Airfield lights: {lights['count']} ({kinds}); {statuses}")
     print(path)
     if args.tiles:
         bundle = directory.with_name(directory.name + "-tiles")
@@ -215,8 +231,11 @@ def _build_locked(args, config, directory):
 
                 compile_facts(bundle, scene, config, cache=root)
             verify_manifest(
-                bundle, json.loads((bundle / "scene.json").read_bytes()), primary,
-                validated=True, receipts=writer,
+                bundle,
+                json.loads((bundle / "scene.json").read_bytes()),
+                primary,
+                validated=True,
+                receipts=writer,
             )
         print(scene_tiles.summary(manifest, bundle))
         print(f"Verified {bundle / 'scene.json'}")
@@ -268,8 +287,9 @@ def main():
     builder.add_argument("--preview", action="store_true", help="Write an illustrated SVG map.")
     builder.add_argument("--output", type=Path, default=OUTPUT)
     builder.add_argument("--cache", type=Path, default=os.environ.get("CITY_CACHE", DEFAULT_CACHE))
-    builder.add_argument("--no-stage-cache", "--no-cache", action="store_true",
-                         help="Recompute all stages, models, tiles and facts without the build cache.")
+    builder.add_argument(
+        "--no-stage-cache", action="store_true", help="Recompute all stages, models, tiles and facts."
+    )
     builder.add_argument("--offline", action="store_true", help="Local inputs only (the default).")
     commands.add_parser("stages", help="List stages, versions and their dependencies.")
     from . import fabric_review
@@ -306,7 +326,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "refine":
-            visible_city.assemble(args.profile, args.base, args.output, args.passes)
+            visible_city.assemble(args.profile, args.base, args.output, args.passes, args.strict, args.report)
             return
         if args.command == "qa":
             parser.exit(quality.command(args))

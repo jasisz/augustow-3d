@@ -24,7 +24,7 @@ import {language, tr, trn} from '../locale.js';
 import {sourceLine, sourceKey, numberSources, statusOf, floorsText, rankText, number, km, ordinal, about, dateText, seriesAt} from './fact-text.js';
 import {streetGloss} from './walk.js';
 import {discovery, rideRows} from './discovery.js';
-import {metresBetween} from './transit-lookup.js';
+import {metresBetween, departureTime} from './transit-lookup.js';
 import {poolFor, chooseCity} from './city-pool.js';
 
 // Only an estimate carries a sign; a derived value is cited in its source line ("counted from …", "derived from …").
@@ -157,7 +157,12 @@ function stopLines(c) {
   if (!t.stop) return {thing, place};          // no match in the timetable: place lines only (and the city line)
   const routes = val(t.routes) ?? {}, live = c.transit;
   const tt = sceneFact('Derived', 'gtfs', c.serviceDate ?? t.stop?.date);
-  if (live?.next?.length) thing.push(line(c, 'next', 'Next', live.next.map(d => `${d.route} ${d.time}`).join(' · '), tt, {why: tr('Scheduled departures after the city time now; real delays are not known here.')}));
+  if (live?.next?.length) {
+    const predicted = live.next.some(d => d.expected != null || d.cancelled);
+    thing.push(line(c, 'next', 'Next', live.next.map(d => `${d.route} ${departureTime(d)}`).join(' · '), tt, {why: predicted
+      ? tr('Live where a time is followed by "sched." or "(live)" (vehicle positions and the operator\'s predictions), or marked "cancelled" by the operator; the others are scheduled departures.')
+      : tr('Scheduled departures after the city time now; real delays are not known here.')}));
+  }
   const refs = routeList(routes);
   if (refs.length) {
     const routeAction = ({ref, mode}) => {
@@ -331,7 +336,7 @@ export function buildDetails(sel) {
   if (lead?.length) {
     const ids = new Set(lead.map(l => l.id));
     if (ids.has('discover-due')) {
-      const later = c.transit.next.slice(1).map(d => d.route + ' ' + d.time).join(' · ');
+      const later = c.transit.next.slice(1).map(d => d.route + ' ' + departureTime(d)).join(' · ');
       thing = thing.flatMap(item => item.id !== 'next' ? [item] : later ? [{...item, label:tr('Later'), text:later}] : []);
     }
     // A local comparison has priority in the preview. Keep its direct ride in More.

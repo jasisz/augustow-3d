@@ -7,28 +7,28 @@ import os
 import sys
 import zlib
 from collections import defaultdict, deque
-from concurrent.futures import ProcessPoolExecutor
-from multiprocessing import get_context
+from concurrent.futures import ThreadPoolExecutor
 
 import shapely
 
 from .context import ROOT, digest, write_bytes
 
-CACHE = ROOT / "generated" / ".cache"
-
 
 def write_scene(path, scene):
     """Encode once, hashing the shared tile inputs as we write the canonical v1 scene."""
     encoder = json.JSONEncoder(ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":"))
-    fields = []
+    raw = bytearray(b"{")
     shared = {}
-    for name in sorted(scene):
+    for index, name in enumerate(sorted(scene)):
+        if index:
+            raw.extend(b",")
+        raw.extend(encoder.encode(name).encode() + b":")
         data = encoder.encode(scene[name]).encode()
-        fields.append(encoder.encode(name).encode() + b":" + data)
+        raw.extend(data)
         # Models and terrain samples are keyed separately for each leaf. No tile reads the search index.
         if name not in ("architecture", "terrain", "search"):
             shared[name] = hashlib.sha256(data).hexdigest()
-    raw = b"{" + b",".join(fields) + b"}\n"
+    raw.extend(b"}\n")
     write_bytes(path, raw)
     return hashlib.sha256(raw).hexdigest(), shared
 
@@ -41,6 +41,7 @@ def fingerprint(value):
 
 def source_key(folder=ROOT / "harness"):
     """Include lazy imports, data tables, and the runtime that writes geometry and gzip sizes."""
+    # Only the top level: every module and table lives there today. Walk subfolders here if data moves into them.
     files = [(p.name, digest(p)) for p in sorted(folder.iterdir()) if p.suffix in {".py", ".json"}]
     return fingerprint(
         [files, sys.version, shapely.__version__, shapely.geos_version, zlib.ZLIB_RUNTIME_VERSION]
@@ -64,6 +65,10 @@ def load(path, key):
     return value if recorded == key else None
 
 
+def matches(path, checksum):
+    return not path.is_symlink() and path.is_file() and digest(path) == checksum
+
+
 def recipe(root, spec, feature, frame, compile_model):
     """Cache only the pure recipe. Path/deck edits run in catalogue order even on hits."""
     path = root / "models" / fingerprint(spec["target"])
@@ -72,13 +77,6 @@ def recipe(root, spec, feature, frame, compile_model):
         result = compile_model()
         save(path, key, result)
     return result
-
-
-def _write_pair(directory, cell, render, props):
-    from .scene_tiles import store
-
-    prefix = f"{cell[0]}-{cell[1]}"
-    return store(directory, "tile-" + prefix, render), store(directory, "props-" + prefix, props)
 
 
 class TileWriter:
@@ -110,13 +108,14 @@ class TileWriter:
         # the sampled window (with datum) after expanding it to the model bounds.
         key = fingerprint(
             [cell, tile["architecture"], tile["props"]["architecture"], tile["bounds"], terrain]
+            + ([tile["lights"]] if tile.get("lights") else [])
         )
         self.keys[cell] = key
         if record := self.previous.get(key):
             row, render_hash, props_hash = record
             for field, checksum in (("file", render_hash), ("props", props_hash)):
                 path = self.directory / row[field]
-                if path.is_symlink() or not path.is_file() or digest(path) != checksum:
+                if not matches(path, checksum):
                     return None
             # A receipt is published only after a successful round trip. Both files
             # still match it, so their records need no second decode or merge.
@@ -126,41 +125,34 @@ class TileWriter:
             for section, features in tile["unrendered"].items():
                 self.covered[section].update(features)
             self.covered["architecture"].update(m["target"] for m in tile["architecture"])
+            self.covered["airfield_lights"].update(row[0] for row in tile.get("lights", ()))
             self.hits += 1
             self.current[key] = record
             return row
         return None
 
     def write(self, cell, row, render, props):
-        # Don't start interpreters for small scenes or an occasional changed cell.
-        workers = self.workers
-        if self.pool is None and workers > 1 and self.misses >= 32:
-            self.pool = ProcessPoolExecutor(max_workers=workers, mp_context=get_context("spawn"))
+        from .scene_tiles import store_pair
+
+        # Overlap compression and file I/O without copying large tiles to child processes.
+        if self.pool is None and self.workers > 1 and self.misses >= 32:
+            self.pool = ThreadPoolExecutor(max_workers=self.workers)
         self.misses += 1
-        args = self.directory, cell, render, props
+        args = self.directory, cell, row, render, props
         if self.pool is None:
-            self._finish(cell, row, _write_pair(*args))
+            self._record(cell, store_pair(*args))
         else:
-            self.pending.append((cell, row, self.pool.submit(_write_pair, *args)))
-            if len(self.pending) >= 3 * workers:
+            self.pending.append((cell, self.pool.submit(store_pair, *args)))
+            if len(self.pending) >= 3 * self.workers:
                 self._drain()
 
     def _drain(self):
-        cell, row, job = self.pending.popleft()
-        self._finish(cell, row, job.result())
+        cell, job = self.pending.popleft()
+        self._record(cell, job.result())
 
-    def _finish(self, cell, row, result):
-        (name, raw, packed, sha), (props, props_raw, props_packed, props_sha) = result
-        row.update(
-            file=name,
-            bytes=raw,
-            gzip_bytes=packed,
-            props=props,
-            props_bytes=props_raw,
-            props_gzip_bytes=props_packed,
-        )
+    def _record(self, cell, record):
         if self.root:
-            self.current[self.keys[cell]] = [row, sha, props_sha]
+            self.current[self.keys[cell]] = record
 
     def finish(self):
         while self.pending:

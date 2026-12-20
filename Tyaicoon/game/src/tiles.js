@@ -19,6 +19,7 @@ export {warmTileDownloads} from './tile-build.js';
 import {createTileLighting} from './tile-lighting.js';
 import {installStaticRanges} from './static-ranges.js';
 import {createOutdoorAdvertising} from './outdoor-advertising.js';
+import {createAirfieldLights} from './airfield-lights.js';
 import {createBusinessSigns, signsMode} from './business-signs.js';
 import {sharedUploads, needsTextureUpload, requestFrame, setUploadRenderer, SLICE_BYTES, textureUploader} from './gpu-upload.js';
 import {compileTile, tileGeometryUploader, tileTextures} from './gpu-streaming.js';
@@ -1567,13 +1568,13 @@ export function createTileModel(manager, manifest) {
     }
     return null;
   }
-  function elevationIn(loaded, x, z, fallback = baseElevation) {
+  function elevationIn(loaded, x, z, fallback = baseElevation, blend = blendElevation) {
     // Fast path: the first loaded record (in loaded() order) whose square contains the point, found through a
     // grid of the loaded squares; the same record the scan below would stop at (docs/MUNICIPAL.md R8).
     const containing = containingRecord(x, z, loaded);
     if (containing) {
       const h = containing.result.elevation ? containing.result.elevation(x, z) : 0;
-      return blendElevation ? blendElevation(x, z, h) : h;
+      return blend ? blend(x, z, h) : h;
     }
     // A grid miss means the point is outside loaded terrain. Ask the base
     // before searching every tile for the nearest edge.
@@ -1715,8 +1716,8 @@ export function createTileModel(manager, manifest) {
       // The manager reuses records and clears result on eviction, including while sliced water is built.
       // Keep just the terrain lookup, so the snapshot does not retain the meshes of evicted tiles.
       const loaded = manager.loaded().map(({square, result}) => ({square, result: {elevation: result.elevation}}));
-      const fallback = baseElevation;
-      return (x, z) => elevationIn(loaded, x, z, fallback);
+      const fallback = baseElevation, blend = blendElevation;
+      return (x, z) => elevationIn(loaded, x, z, fallback, blend);
     },
     setBaseElevation(fn, blend = null) { baseElevation = fn; blendElevation = blend; },
     // Called by the manager owner when a tile is attached: bring it to the current toggle state.
@@ -1806,6 +1807,9 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
   let render = () => {};
   const advertising = createOutdoorAdvertising({project: frame.project, render: () => render()});
   const signs = createBusinessSigns({project: frame.project, mode: signsMode(globalThis.location?.search, globalThis.__deviceProfile)});
+  // Airfield lights (airfield-lights.js): one point layer for every loaded leaf, lit by the clock's night.
+  const airfield = createAirfieldLights({scene, manifest, project: frame.project, render: () => render(), profile: globalThis.__deviceProfile,
+    elevation: (x, z) => model.elevation(x, z)});
   // Pre-upload and pre-compile before a tile is shown (setRenderer gives the renderer; until then tiles show
   // as soon as they are built).
   let gpu = null;
@@ -1891,6 +1895,8 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
       // look for water and lighting receivers in scene.children). Its single tile is never evicted.
       if (event.type === 'added' && manifest.wrapped) for (const child of [...result.group.children]) scene.add(child);
       if (event.type === 'added') model.adopt(result);
+      if (event.type === 'added') airfield.add(event.record);
+      if (event.type === 'removed') airfield.remove(event.record);
       if (lighting && event.type === 'added') lighting.add(event.record);
       if (lighting && event.type === 'removed') lighting.remove(event.record);
       for (const listener of listeners) listener(event);
@@ -1950,7 +1956,7 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
     scene.add(proxy);
   }
   return {
-    manager, model, root, sceneFrame: frame, lighting, advertising, signs,
+    manager, model, root, sceneFrame: frame, lighting, advertising, signs, airfield,
     v1Scene: manifest.wrapped ? manifest.tiles[0].scene : null,
     builder,
     onChange: listener => listeners.push(listener),

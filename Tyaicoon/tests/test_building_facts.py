@@ -11,7 +11,7 @@ from shapely.geometry import box, mapping
 from test_building_fabric import props, town_osm
 from test_cli import CityCommands
 
-from harness import build_cache, fabric_review
+from harness import fabric_review
 from harness.building_fabric import (
     DEFAULT_ROOFS,
     FAMILIES,
@@ -470,7 +470,7 @@ class TownFacts(CityCommands):
         self.assertEqual(json.loads((self.output / "lindenmere" / "stages.json").read_text())["runs"], 0)
         files = {
             name
-            for deps in build_cache.CACHE.rglob("lindenmere/architecture/*/*.deps.json")
+            for deps in self.cache.rglob("architecture/*/*.deps.json")
             for name in json.loads(deps.read_text())["files"]
         }
         self.assertIn("config:facts.json", files)

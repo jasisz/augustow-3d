@@ -16,7 +16,7 @@ from types import SimpleNamespace
 from shapely.geometry import Polygon, box
 from test_cli import CityCommands
 
-from harness import build_cache, fabric_review
+from harness import fabric_review
 from harness.building_fabric import (
     Profile,
     assign_fabric,
@@ -261,15 +261,21 @@ class RuleOperators(unittest.TestCase):
         self.assertFalse(self.fires(dict(floors=[1, 9])))
         self.assertFalse(self.fires(dict(kind=["house"]), kind=None))
 
-    def test_use_comes_from_activity_then_hint_then_the_mapped_use(self):
+    def test_use_comes_from_a_supplied_use_then_the_mapped_use_and_never_from_the_activity_stage(self):
+        # The same order in a build (no activity yet) and in a pass over the finished scene.
         self.assertEqual(
-            use_of(dict(activity=dict(use="office"), use_hint=dict(use="retail"), use="public")), "office"
+            use_of(dict(activity=dict(use="office"), use_hint=dict(use="retail"), use="public")), "retail"
         )
         self.assertEqual(use_of(dict(use_hint=dict(use="retail"), use="public")), "retail")
-        self.assertEqual(use_of(dict(activity=dict(use="unknown"), use_hint=dict(use="retail"))), "retail")
+        self.assertEqual(use_of(dict(use_hint=dict(use="unknown"), use="public")), "public")
+        self.assertEqual(use_of(dict(activity=dict(use="office"), use="public")), "public")
         self.assertEqual(use_of(dict(use="public")), "public")
         self.assertIsNone(use_of(dict(use="unknown")))
+        self.assertIsNone(use_of(dict(activity=dict(use="office"))))
         self.assertIsNone(use_of({}))
+        # Without the stored `use` the use of the mapped type stands.
+        self.assertEqual(use_of(dict(building_type="apartments")), "residential")
+        self.assertIsNone(use_of(dict(building_type="no-such-type")))
 
     def test_eras_follow_the_profile_and_a_year_outside_every_era_has_none(self):
         profile = load_profile(
@@ -1248,7 +1254,7 @@ class TownBuild(CityCommands):
         self.assertEqual(json.loads((self.output / "lindenmere" / "stages.json").read_text())["runs"], 0)
         files = {
             name
-            for deps in build_cache.CACHE.rglob("lindenmere/architecture/*/*.deps.json")
+            for deps in self.cache.rglob("architecture/*/*.deps.json")
             for name in json.loads(deps.read_text())["files"]
         }
         self.assertIn("root:harness/fabric_rules.json", files)
