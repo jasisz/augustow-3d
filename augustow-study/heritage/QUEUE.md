@@ -441,3 +441,7 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 ## Schematy → Street View (agent w tle, gałąź schematy)
 - [x] Paczka 1 (tools/klubowa.py, tools/wojska_bloki.py): zabytki tartaku — długi dom drewniany Tartaczna 19 od Klubowej (440039855), dom z ok. 1917 przy Robotniczej (440039735), zielony dom ze schodami na strych przy Jeziornej (440039651); dom z dwiema wieżyczkami Jeziorna 31 (440039752); blok Wojska Polskiego 43 (245272672). Wojska Polskiego 18 (245868092) zamazany w Street View 2017 — czeka na zdjęcie.
 - [x] Paczka 2 (tools/wojska_domy.py, tools/cegla.py, tools/wojska_bloki.py): zabytek Wojska Polskiego 18 (245868092) ze zdjęcia właściciela z czerwca 2023 — odsłonięta cegła w jasne pasy, nowy wspólny pomocnik `banded_brick` w tools/cegla.py; bloki Wojska Polskiego 41 (245272746), 45 (245272697, L), 49a (245272664), 49b (245272577) ze Street View z września 2024. Do zrobienia: przerobić ręczne pasy (3 Maja 20, Szkolna, Baraki 22) na `banded_brick`; przeliczyć dawny.py, żeby WP 18 pojawił się w „Dawniej” (bez stalowego balkonu).
+
+## 2026-12-21 · Dawniej: chałupki ze zdjęć lotniczych w całym mieście
+- [ ] Baraki (zagadka24, Astra): dachy z 1944 → białe biedne chałupki.
+- [ ] Potem tak samo reszta miasta, sektor po sektorze (Zarzecze, Lipowiec, Rajgrodzka, Nowomiejska, Partyzantów, Turystyczna, Klonownica, Szkolna/Łazienna, Kolejowa): każdy dach z 1944 bez budynku w „Dawniej” dostaje białą chałupkę, nieco bogatszą niż na Barakach (ganek, okiennice, komin, czasem szczyt deskowany).
