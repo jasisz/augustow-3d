@@ -52,7 +52,7 @@ for (const level of String(args.levels).split(',').map(Number)) {
         const w = v?.isTexture ? (v.image?.width ?? 0) : 0, h = v?.isTexture ? (v.image?.height ?? 0) : 0;
         if (w * h > (texture?.w ?? 0) * (texture?.h ?? 0)) texture = {w, h};
       } });
-      return {state: r.state, leaves: r.entry.leaves?.length ?? 0, files: (r.entry.leaves ?? []).reduce((s, l) => s + (l.bytes ?? 0), 0),
+      return {state: r.state, leaves: r.entry.leaves?.length ?? 0, files: (r.entry.leaves ?? []).reduce((s, l) => s + (l.json_bytes ?? l.bytes ?? 0), 0),
         bytes: r.peakBytes ?? r.bytes, resident: r.bytes, gpu: r.gpuBytes, heap: r.heapBytes, texture};
     }, key);
     if (info.state !== 'built') continue;

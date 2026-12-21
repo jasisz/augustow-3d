@@ -14,6 +14,7 @@ from shapely.geometry import box
 from .base_layer import undelta_rows
 from .context import write_json
 from .scene_tiles import Frame
+from .tile_binary import load
 from .terrain_audit import sample_base, sample_tile
 
 MASK_STEP = 20
@@ -113,7 +114,7 @@ def audit(bundle, spacing=20):
     samples, patch_samples, patches = [], [], []
     for key, rect in bounds.items():
         column, row = map(int, key.split(","))
-        tile = json.loads((bundle / entries[(column, row)]["file"]).read_text())
+        tile = load(bundle / entries[(column, row)]["file"])
         patch = tile.get("terrain_detail_height")
         if patch:
             patches.append((key, box(*frame.metric(patch["bbox"])).intersection(box(*rect))))

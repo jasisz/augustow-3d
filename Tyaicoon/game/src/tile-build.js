@@ -8,7 +8,8 @@ import {streamedVegetation, vegetationResources} from './vegetation.js';
 import {terrainBankMaterial, landCoverMaterial, landCoverGrain, terrainParcels, parcelRaster} from './land-cover.js';
 import {paintPlaza} from './plaza-material.js';
 import {batchMesh, featureOutlineGeometries} from './building-fabric.js';
-import {pointInRings} from './hydrography.js';
+import {pointInParcel} from './parcel-rings.js';
+import {parseTile} from './tile-binary.js';
 import {streetTexture} from './terrain-palette.js';
 import {waterSurface} from './shoreline.js';
 import {entryIndexAt} from './feature-ranges.js';
@@ -468,8 +469,7 @@ function* makeTileSteps(computed, tile, shared, {info = tile.v1 ? tileInfo(tile.
         const frame = tileFrame(tile,info);
         mesh.userData.featureAt = hit => {
           const [x,y] = frame.unproject(hit.point.x-ox,hit.point.z-oz);
-          return parcels.find(f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates)
-            .some(rings => pointInRings(x,y,rings)));
+          return parcels.find(f => pointInParcel(x,y,f.geometry));
         };
       }
       if (!item.list && (mesh.userData.feature || mesh.userData.featureAt)) surfaces.push(mesh);
@@ -987,7 +987,7 @@ export function createTileBuilder({manifest = {}, shared = createSharedResources
       }
     }
     if (!output) {
-      const children = await Promise.all(parent.urls.map(url => fetchTile(url).then(response => response.json())));
+      const children = await Promise.all(parent.urls.map(url => fetchTile(url).then(response => response.arrayBuffer()).then(parseTile)));
       if (signal?.aborted) throw abortError();
       output = parentOutput(children, parent, info);
     }

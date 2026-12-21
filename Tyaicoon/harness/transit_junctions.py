@@ -31,6 +31,7 @@ from shapely.ops import unary_union
 from .city_defaults import JUNCTION_DECKS, JUNCTION_NODES, JUNCTION_TROLLEY_MARKER
 from .geo import NorthFrame
 from .geo import cumulative as _cumulative
+from .tile_binary import load
 from .transit_sweep import BODIES as BODIES
 
 STAGE_NODES = JUNCTION_NODES
@@ -796,7 +797,7 @@ def _tile_features(bundle, scene, bbox):
         tx0, ty0, tx1, ty1 = tile["bbox"]
         if tx1 < x0 or tx0 > x1 or ty1 < y0 or ty0 > y1:
             continue
-        data = json.loads((bundle / tile["file"]).read_text())
+        data = load(bundle / tile["file"])
         for f in data.get("geography", []):
             if (
                 f["properties"].get("kind") == "road"
@@ -1396,7 +1397,7 @@ def carriageway_area(bundle, scene, frame, ways, nodes_xy, rules, decks=None, ex
             tx0, ty0, tx1, ty1 = t["bbox"]
             if tx1 < bbox[0] or tx0 > bbox[2] or ty1 < bbox[1] or ty0 > bbox[3]:
                 continue
-            for f in json.loads((bundle / t["file"]).read_text()).get("geography", []):
+            for f in load(bundle / t["file"]).get("geography", []):
                 if f.get("id") == deck["outline"] and f["geometry"]["type"] == "Polygon":
                     outline = Polygon([frame.to(c) for c in f["geometry"]["coordinates"][0]])
                     axis = LineString([frame.to(c) for c in f["properties"]["deck_axis"]])

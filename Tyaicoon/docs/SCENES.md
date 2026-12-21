@@ -73,9 +73,11 @@ for tile in manifest["tiles"]:
         print(tile["column"], tile["row"], building["id"], extra)
 ```
 
+In a bundle with `binary_tiles` in its manifest the render files are [binary tiles](TILE-FORMAT.md), `.ctb`. `harness.tile_binary.load(path)` reads either kind into the record above, so use it in place of `json.loads` for `tile["file"]`. Ground parcels in it can be pieces with a `kept` list, and a terrain sample far from the tile can be `None`.
+
 Tile indices increase east and south from the manifest's `origin`. Read `tile_size_m` from the manifest. The default is 500 m. The examples use 125 m. An object's owner tile can contain geometry crossing its borders. Nearby roads may also be copied as context. Count owned records when calculating totals.
 
-A leaf with a `pack` entry (`{"file", "tile": [offset, length], "props": [offset, length]}`, the area option `tile_packs` in [BUILD.md](BUILD.md)) has no files of its own: its render and properties files are those byte ranges of the pack file, a JSON array of its members' files. `harness.tile_packs.Reader(folder).json(tile)` and `.json(tile, "props")` read either kind; `harness.tile_packs.unpack(folder)` turns a bundle back into single files.
+A leaf with a `pack` entry (`{"file", "tile": [offset, length], "props": [offset, length]}`, the area option `tile_packs` in [BUILD.md](BUILD.md)) has no files of its own: its render and properties files are those byte ranges of the pack file (a JSON array of its members' files, or a binary pack of binary tiles). `harness.tile_packs.Reader(folder).json(tile)` and `.json(tile, "props")` read either kind; `harness.tile_packs.unpack(folder)` turns a bundle back into single files.
 
 For a lossless join of the supported feature collections, use `harness.scene_tiles.reassemble(folder)`. It returns the manifest, collections indexed by feature ID, and architecture indexed by target. Geometry and descriptive records can contain nested attributes, so a shallow dictionary update is insufficient.
 
@@ -83,7 +85,7 @@ A tile's render file carries the light rows it owns as `airfield_lights[]`, the 
 
 The collection check covers `buildings`, `geography`, `vegetation`, `land_cover`, `street_lighting`, `outdoor_advertising` and `business_signs`. Check other layers such as fountains separately in your application.
 
-`./city verify harbor-tiles` checks referenced tile and sidecar hashes. Adding `--against harbor` also compares the reconstructed feature collections and architecture with the original scene. This check covers the feature split. It does not certify external measurements, legal rights, rendering quality or byte equality of the two scene formats.
+`./city verify harbor-tiles` checks referenced tile and sidecar hashes. Adding `--against harbor` also compares the reconstructed feature collections and architecture with the original scene; binary tiles are compared with the scene rounded to their units. This check covers the feature split. It does not certify external measurements, legal rights, rendering quality or byte equality of the two scene formats.
 
 ### Piers and road bridges
 

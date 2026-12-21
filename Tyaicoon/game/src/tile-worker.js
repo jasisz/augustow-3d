@@ -17,13 +17,12 @@ import {leafRecord} from './landmark-record.js';
 import {packTerrainMosaic} from './terrain-transfer.js';
 import {HIDE_ALL_PARTS_M, packCoarseLamps} from './lamp-transfer.js';
 import {fetchTile} from './tile-pack.js';
+import {parseTile, releaseTile} from './tile-binary.js';
 
-const decoder = new TextDecoder();
-
-async function fetchJson(url) {
+async function fetchRecord(url) {
   const response = await fetchTile(url);
   if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
-  return response.json();
+  return parseTile(await response.arrayBuffer());
 }
 
 // The parcel map is rasterised here; the RGBA bytes (alpha is the detail class, so they must stay
@@ -88,7 +87,7 @@ self.onmessage = async ({data}) => {
         // `buffers`: the inputs the main thread prefetched (parent-prefetch.js), transferred; null entries
         // (failed downloads) are fetched here.
         const {buffers} = data.parent;
-        const children = await Promise.all(urls.map((url, i) => buffers?.[i] ? JSON.parse(decoder.decode(buffers[i])) : fetchJson(url)));
+        const children = await Promise.all(urls.map((url, i) => buffers?.[i] ? parseTile(buffers[i]) : fetchRecord(url)));
         const fetched = performance.now();
         output = parentOutput(children, {level, column, row}, info);
         output.timings.fetch = fetched - t0;
@@ -113,11 +112,11 @@ self.onmessage = async ({data}) => {
     }
     let tile = data.tile, fetchMs = 0;
     if (data.bytes) {
-      tile = JSON.parse(decoder.decode(data.bytes));
+      tile = parseTile(data.bytes);
       fetchMs = performance.now() - t0;
     }
     if (data.url) {
-      const scene = await fetchJson(data.url);
+      const scene = await fetchRecord(data.url);
       if (scene?.version !== 1 || !scene.buildings) {
         self.postMessage({id, notScene: true});
         return;
@@ -134,7 +133,9 @@ self.onmessage = async ({data}) => {
     if (info.lean && !tile.v1) compact(result);
     const t3 = performance.now();
     const render = data.bytes ? (data.survey ? tile : leafRecord(tile)) : null;
-    self.postMessage({id, result, render, timings: {fetch: fetchMs, compute: t2 - t1, raster: t3 - t2}}, [...transferables(result)]);
+    const transfers = transferables(result);
+    if (render) releaseTile(render, transfers);
+    self.postMessage({id, result, render, timings: {fetch: fetchMs, compute: t2 - t1, raster: t3 - t2}}, [...transfers]);
   } catch (error) {
     self.postMessage({id, error: error?.stack ?? String(error)});
   }

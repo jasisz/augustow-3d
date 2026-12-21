@@ -24,6 +24,7 @@ from shapely.geometry import LineString, Point, box, mapping, shape
 from .atlas_io import read_detail
 from .buildings import _as_polygon
 from .context import ROOT, area, write_bytes, write_json
+from . import parcel_trim, tile_binary
 from .geo import METRES_PER_DEGREE_LAT as METRES_LAT, METRES_PER_DEGREE_LON_EQUATOR as METRES_LON_EQUATOR, LocalFrame
 
 VERSION = 3
@@ -842,25 +843,28 @@ def encode(value):
     )
 
 
-def store(directory, prefix, value):
-    data = encode(value)
+def store(directory, prefix, value, binary=None):
+    """Write a record under a name made from its content: JSON, or with `binary` (tile_binary.settings) a binary tile."""
+    data = tile_binary.encode(value, binary["mesh_units_per_m"]) if binary else encode(value)
     checksum = hashlib.sha256(data).hexdigest()
-    name = f"{prefix}-{checksum[:16]}.json"
+    name = f"{prefix}-{checksum[:16]}{tile_binary.SUFFIX if binary else '.json'}"
     path = directory / name
     if path.is_symlink() or not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
         write_bytes(path, data)
     return name, len(data), len(gzip.compress(data, compresslevel=6, mtime=0)), checksum
 
 
-def store_pair(directory, cell, entry, render, props):
+def store_pair(directory, cell, entry, render, props, binary=None):
     """Fill one manifest entry and retain the full checksums for the next build."""
     suffix = f"{cell[0]}-{cell[1]}"
-    name, raw, packed, sha = store(directory, "tile-" + suffix, render)
+    name, raw, packed, sha = store(directory, "tile-" + suffix, render, binary)
     props_name, props_raw, props_packed, props_sha = store(directory, "props-" + suffix, props)
     entry.update(
         file=name,
         bytes=raw,
         gzip_bytes=packed,
+        # The viewer predicts what a tile will cost in memory from the size of its JSON (game/src/tiles.js).
+        **({"json_bytes": len(encode(render))} if binary else {}),
         props=props_name,
         props_bytes=props_raw,
         props_gzip_bytes=props_packed,
@@ -989,11 +993,14 @@ def export(
     margin_streets=None,
     writer=None,
     deck_features=None,
+    binary_tiles=None,
 ):
     """Write a version 3 bundle for one or more version 1 scenes. Returns the manifest.
 
     margin_streets: render-only street features for the ground margin outside every district (margin_streets.py),
-    each placed like a district's street and attributed to the nearest district."""
+    each placed like a district's street and attributed to the nearest district.
+    binary_tiles: tile_binary.settings(...) writes the render files as binary tiles, their ground parcels cut to what each
+    tile can show (parcel_trim.py)."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     frame = Frame(origin, size)
@@ -1447,6 +1454,12 @@ def export(
                 tiles[cell]["props"]["land_cover"][feature["id"]] = rest
     for tile in tiles.values():
         tile["render"]["land_cover"].sort(key=lambda row: row["order"])
+    if binary_tiles:
+        parcel_trim.trim(
+            {cell: [row for row in tile["render"]["land_cover"] if row.get("geometry")] for cell, tile in tiles.items()},
+            {cell: grow(frame.square(*cell), cover_halo_m) for cell in tiles},
+            frame.project,
+        )
 
     # Context: render roads and paths of other tiles within CONTEXT_RADIUS_M of the tile's street features
     # and trees (the only radius queries: mappedPath, platform orientation, pavingAt), road junction
@@ -1513,7 +1526,7 @@ def export(
     order = {fid: i for i, fid in enumerate(rendered)}
     shoreline_index = STRtree(shorelines) if shorelines else None
     if writer:
-        writer.start(origin, size)
+        writer.start(origin, size, binary_tiles)
     for cell in sorted(tiles):
         tile = tiles[cell]
         column, row = cell
@@ -1682,7 +1695,7 @@ def export(
         if writer:
             writer.write(cell, manifest_tiles[-1], render, props)
         else:
-            store_pair(directory, cell, manifest_tiles[-1], render, props)
+            store_pair(directory, cell, manifest_tiles[-1], render, props, binary_tiles)
     if writer:
         writer.finish()
 
@@ -1729,6 +1742,7 @@ def export(
         title=title or first.get("title"),
         bbox=bbox or first["bbox"],
         tiles=manifest_tiles,
+        **({"binary_tiles": dict(binary_tiles, version=tile_binary.VERSION)} if binary_tiles else {}),
         has_architecture=bool(specs),
         has_water_or_bridge=any(
             f["properties"].get("kind") in {"water", "bridge"} for f in geography.values()
@@ -1924,6 +1938,7 @@ MANIFEST_FIELDS = {
     "title",
     "bbox",
     "tiles",
+    "binary_tiles",
     "has_architecture",
     "has_water_or_bridge",
     "totals",
@@ -1981,7 +1996,7 @@ def merged_manifest(sources):
     return result
 
 
-TILE_NAME = re.compile(r"^(tile|props|unplaced|pack)-(-?\d+--?\d+-)?[0-9a-f]{16}\.json$")
+TILE_NAME = re.compile(r"^((tile|props|unplaced|pack)-(-?\d+--?\d+-)?[0-9a-f]{16}\.json|(tile|pack)-(-?\d+--?\d+-)[0-9a-f]{16}\.ctb)$")
 
 
 def prune(directory, manifest):
@@ -2027,9 +2042,10 @@ def merge_tile(render, props, result, architecture, rows=None):
             )
         for feature in records:
             assert not feature.get("context")
-            result[section][feature["id"]] = merge_feature(
-                feature, props.get(section, {}).get(feature["id"])
-            )
+            whole = merge_feature(feature, props.get(section, {}).get(feature["id"]))
+            if section == "land_cover" and (known := result[section].get(feature["id"])):
+                whole = parcel_trim.join(known, whole)  # each binary tile has the vertices it needs of a parcel
+            result[section][feature["id"]] = whole
     for spec in render["architecture"]:
         architecture[spec["target"]] = merge(spec, props.get("architecture", {}).get(spec["target"], {}))
     for section, records in props.get("unrendered", {}).items():
@@ -2272,6 +2288,7 @@ def export_path(scene_path, out, city=DEFAULT_CITY, origin_kind=None, cache=None
         margin_streets=margin,
         writer=writer,
         deck_features=deck_features,
+        binary_tiles=tile_binary.settings(config.get("binary_tiles")),
         **extra,
     )
     if margin_report is not None:

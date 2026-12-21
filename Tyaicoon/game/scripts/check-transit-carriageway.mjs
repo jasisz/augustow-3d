@@ -33,6 +33,7 @@ const {host, required} = checkProfile('transit-carriageway');
 import {readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {parseArgs} from './lib/browser.mjs';
+import {parseTile} from '../src/tile-binary.js';
 
 const metresPerDegree = lat => 111320 * Math.cos(lat * Math.PI / 180);
 const opts = parseArgs(process.argv.slice(2), {scene: host.scene, new: '3'});
@@ -74,7 +75,7 @@ const walking = new Set(['footway', 'path', 'cycleway', 'steps', 'pedestrian']);
 const belowGround = p => p.tunnel || p.indoor || p.location === 'underground';
 let roads = 0, pavements = 0, sweeps = 0;
 for (const tile of scene.tiles) {
-  for (const f of read(tile.file).geography ?? []) {
+  for (const f of parseTile(readFileSync(join(dir, tile.file))).geography ?? []) {
     const p = f.properties;
     // Swept turn sectors for long bodies (harness street_space stage, kind transitSweep): carriageway.
     if (p.kind === 'transitSweep' && f.geometry.type === 'Polygon' && !seen.has(f.id)) {

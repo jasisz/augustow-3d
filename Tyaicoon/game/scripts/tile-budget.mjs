@@ -15,6 +15,7 @@ import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads'
 import {fileURLToPath} from 'node:url';
 import {computeTile, transferables} from '../src/geometry.js';
 import {tileInfo} from '../src/tile-build.js';
+import {parseTile} from '../src/tile-binary.js';
 import {geometryReady} from '../src/geometry-optimize.js';
 import {generatorHash} from './lib/generator-hash.mjs';
 
@@ -39,7 +40,7 @@ export function leafGeometry(result) {
 
 function measure(dir, info, entry) {
   const started = performance.now();
-  const result = computeTile(JSON.parse(fs.readFileSync(path.join(dir, entry.file), 'utf8')), info);
+  const result = computeTile(parseTile(fs.readFileSync(path.join(dir, entry.file))), info);
   return {...leafGeometry(result), ms: Math.round(performance.now() - started)};
 }
 

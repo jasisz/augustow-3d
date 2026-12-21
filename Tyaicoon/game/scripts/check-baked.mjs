@@ -35,8 +35,8 @@ try {
   await page.route('**/check-baked.html', route => route.fulfill({contentType: 'text/html', body: '<!doctype html><meta charset="utf-8">'}));
   await page.goto(new URL('check-baked.html', base).href);
   await page.evaluate(async () => {
-    const [{buildQuadtree, parentInfo}, {tileInfo}, {parentOutput, decodeBaked}] = await Promise.all(
-      ['/src/hlod.js', '/src/tile-build.js', '/src/hlod-bake.js'].map(url => import(url)));
+    const [{buildQuadtree, parentInfo}, {tileInfo}, {parentOutput, decodeBaked}, {parseTile}] = await Promise.all(
+      ['/src/hlod.js', '/src/tile-build.js', '/src/hlod-bake.js', '/src/tile-binary.js'].map(url => import(url)));
     // Walks both outputs together; collects every path where they differ, with the number of differing elements
     // and the largest absolute difference for numbers and typed arrays.
     function compare(a, b) {
@@ -88,7 +88,7 @@ try {
       for (const node of buildQuadtree(manifest.tiles).values()) {
         if (!node.level || (only && !only.includes(node.key))) continue;
         const entry = manifest.hlod.parents[node.key];
-        const children = await Promise.all(node.leaves.map(leaf => fetch('/bundle/' + leaf.file).then(r => r.json())));
+        const children = await Promise.all(node.leaves.map(leaf => fetch('/bundle/' + leaf.file).then(r => r.arrayBuffer()).then(parseTile)));
         const t0 = performance.now();
         const runtime = parentOutput(children, node, parentInfo(info, node));
         const t1 = performance.now();
