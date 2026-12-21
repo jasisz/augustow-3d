@@ -4,9 +4,9 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 3163 | 0 | 93 | 5344 |
-| boki | 2 | 980 | 2274 | 5344 |
-| tył | 0 | 75 | 3181 | 5344 |
+| front | 3171 | 0 | 94 | 5335 |
+| boki | 2 | 980 | 2283 | 5335 |
+| tył | 0 | 84 | 3181 | 5335 |
 | wiek | 117 | 3251 | 5018 | 214 |
 
 ## Zabytki
@@ -131,6 +131,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Partyzantów (247405245) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84787, 22.99152 |
 | Dom, ul. Juliusza Słowackiego (439564835) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83633, 22.97285 |
 | Kremowy dom z ceglanymi lizenami, ul. Wojska Polskiego 55B (439567028) | front, boki, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.83583, 22.97065 |
+| Beżowy dom pod brązową blachą, ul. Zakątek 5 (246799383) | front, boki, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.85033, 22.97224 |
 | Dom, ul. Wybickiego (246273490) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83881, 22.99369 |
 | Dom, ul. Juliusza Słowackiego (439564709) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83660, 22.97183 |
 | Dom, ul. Kasztanowa (247403331) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84611, 22.99528 |
@@ -157,7 +158,6 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Kasztanowa (247403324) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84613, 22.99283 |
 | Dom, ul. Portowa (247401197) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84562, 22.99218 |
 | Dom pod zielonym dachem na rogu ul. Słowackiego, ul. Storczykowa 2 (439564850) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83616, 22.97357 |
-| Dom, ul. Portowa (247401271) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84761, 22.98731 |
 
 ## Stare domy bez pewnego frontu
 

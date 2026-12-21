@@ -94,5 +94,77 @@
   ],
   "how": "looks",
   "note": "house of one storey and an attic, later clad in siding"
+ },
+ "247160651": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "cube of three storeys with balconies"
+ },
+ "247160660": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "cube of two storeys over a raised basement"
+ },
+ "247160646": {
+  "built": [
+   1990,
+   2015
+  ],
+  "how": "looks",
+  "note": "unfinished house of bare blocks"
+ },
+ "440236238": {
+  "built": [
+   1975,
+   2000
+  ],
+  "how": "looks",
+  "note": "long outbuilding of blocks"
+ },
+ "247160654": {
+  "built": [
+   1975,
+   1995
+  ],
+  "how": "looks",
+  "note": "house of two storeys with a balcony"
+ },
+ "246799401": {
+  "built": [
+   1960,
+   1975
+  ],
+  "how": "looks",
+  "note": "brick house with a wall dormer and balcony"
+ },
+ "246799383": {
+  "built": [
+   1960,
+   1980
+  ],
+  "how": "looks",
+  "note": "house of one storey and a tall attic"
+ },
+ "246799399": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "cube of two storeys, later clad in siding"
+ },
+ "246799385": {
+  "built": [
+   1965,
+   1985
+  ],
+  "how": "looks",
+  "note": "house with a bay and a balcony on it"
  }
 }
