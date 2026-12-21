@@ -658,4 +658,83 @@ def entries(h):
                   (4.6, 1.6, 8.5, .5, 2), (8.2, 1.6, 8.5, .5, 2)],
          balconies=[(6.0, 11.3, 3.1, 1.1, "bars", "#e6e4de"), (6.0, 11.3, 5.8, 1.1, "bars", "#e6e4de")],
          blocks=[slab(6.0 + .4 * k, 6.35 + .4 * k, -1.18, -1.05, 3.1, 3.35, "#d0508a") for k in range(13)])
+    # --- Borki (October 2023 and August 2024): the houses not drawn yet in borki.py that can be seen from the street; 11 and 13
+    # are blurred in every panorama and stay on the generic recipe, 1, 1a, 2, 3a, 14, 20 and 20a stand behind other houses.
+    BO = view("ulica Borki", "2023-10 and 2024-08")
+    townb, _ = writers(out, DATES, BO, "Street front read off Street View")
+    brick17 = "#9a4c3a"
+    townb("247162199", "Ceglany dom pod rdzawą blachą falistą, ul. Borki 17",
+          "an old house of one storey in bare red brick, its long side to the street, under a gable roof of grey corrugated sheet "
+          "streaked with rust, a brick chimney, white windows of four lights; the southern end rendered in yellow. Seen: the street "
+          "side and the southern end at a slant from the street, October 2023, half behind a pine; the back is a guess.",
+          dict(wall=brick17, side=brick17, gable=brick17, trim=brick17, plinth="#6a4a40", roof="#8a8c8a", frame=WHITE, door=BROWN, glass="#4d5a62", chimney="#8a4a3a"),
+          walls="brick", eave_m=3.6, plinth_m=.4, anchors=dict(front=[22.9700881, 53.8521534]),
+          storeys=[dict(sill_m=.9, height_m=1.3, width_m=1.3, bays_t_m=[2.4, 5.6, 8.8])], front=dict(doors=[], balconies=[]),
+          roof=dict(overhang_m=.4, parts=[dict(kind="gable", ridge="parallel", ridge_m=7.1, rect_m=[0, 11.0, 0, 9.0], color="#8a8c8a")], dormers=[]),
+          facades=dict(left=dict(color="#d9b86a", openings=[dict(at_m=4.5, width_m=1.1, sill_m=.9, height_m=1.3, frame=WHITE)])),
+          blocks=[], chimneys=[dict(t_m=6.0, d_m=4.0, top_m=8.0)])
+    white15 = "#e8e6df"
+    townb("247162225", "Niski biały dom pod szarą blachą falistą, ul. Borki 15",
+          "a low house of one storey in white render under a gable roof of grey corrugated sheet with a chimney, its gable end with a "
+          "door towards the street, a dark timber barn beside it. Seen: from the street over the garden, October 2023; the far sides "
+          "are guesses.",
+          dict(wall=white15, side=white15, gable=white15, trim=white15, plinth="#8f8a84", roof="#8c8f90", frame=WHITE, door="#5a4a3a", glass="#4d5a62"),
+          eave_m=2.9, plinth_m=.3, anchors=dict(front=[22.9698736, 53.8519562]),
+          storeys=[dict(sill_m=.9, height_m=1.1, width_m=1.0, bays_t_m=[1.6])], front=dict(doors=[dict(t_m=4.6, width_m=.9, height_m=2.0, steps=1)], balconies=[]),
+          roof=dict(overhang_m=.35, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=4.6, rect_m=[0, 6.7, 0, 12.2], color="#8c8f90")], dormers=[]),
+          facades=dict(left=dict(openings=[dict(at_m=a, width_m=1.0, sill_m=.9, height_m=1.1, frame=WHITE) for a in (3.0, 8.0)])),
+          blocks=[], chimneys=[dict(t_m=3.4, d_m=6.0, top_m=5.6)])
+    coral = "#e6a495"
+    townb("247162211", "Koralowy dom pod ciemnoszarym dachem, ul. Borki 22",
+          "a house of two storeys in coral pink render under a dark grey roof with a lower lean-to at the left, its gable towards the "
+          "street with brown windows. Seen: down the drive from the street, August 2024, the ground floor behind thujas; the other "
+          "sides are guesses.",
+          dict(wall=coral, side=coral, gable=coral, trim=coral, plinth="#8f8a84", roof="#4a4c50", frame=BROWN, door=BROWN, glass="#4d5a62"),
+          eave_m=6.6, plinth_m=.4, anchors=dict(front=[22.9708307, 53.8531185]),
+          storeys=[dict(sill_m=1.0, height_m=1.4, width_m=1.3, bays_t_m=[3.0, 6.8]), dict(sill_m=3.8, height_m=1.4, width_m=1.4, bays_t_m=[4.85]),
+                   dict(sill_m=6.8, height_m=1.0, width_m=1.0, bays_t_m=[4.85])], front=dict(doors=[], balconies=[]),
+          roof=dict(overhang_m=.5, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=9.1, rect_m=[0, 9.7, 0, 9.2], color="#4a4c50")], dormers=[]),
+          blocks=[], chimneys=[dict(t_m=7.0, d_m=5.0, top_m=10.0)])
+    grey24 = "#d6d0c4"
+    townb("247162235", "Szarobeżowy dom pod czerwonym dachem czterospadowym, ul. Borki 24",
+          "a house of two storeys in greyish beige render under a hipped roof of red-brown sheet, white windows, a balcony on a dark "
+          "railing at the first floor. Seen: over the log cottage and the yard from the street, August 2024; the other sides are "
+          "guesses.",
+          dict(wall=grey24, side=grey24, gable=grey24, trim=grey24, plinth="#8f8a84", roof="#8a3e32", frame=WHITE, door=BROWN, glass="#4d5a62"),
+          eave_m=6.4, plinth_m=.5, anchors=dict(front=[22.9705788, 53.8532302]),
+          storeys=[dict(sill_m=1.0, height_m=1.4, width_m=1.3, bays_t_m=[2.5, 6.6, 10.8]), dict(sill_m=3.9, height_m=1.4, width_m=1.3, bays_t_m=[2.5, 6.6]),
+                   dict(sill_m=3.6, height_m=2.1, width_m=1.0, bays_t_m=[10.8])],
+          front=dict(doors=[], balconies=[dict(t_m=10.8, width_m=3.0, level_m=3.5, depth_m=1.0)]),
+          roof=dict(overhang_m=.5, parts=[dict(kind="hip", ridge="parallel", ridge_m=9.6, rect_m=[0, 13.3, 0, 10.6], color="#8a3e32")], dormers=[]),
+          blocks=[], chimneys=[dict(t_m=6.6, d_m=5.3, top_m=10.4)])
+
+    # --- Kręta (Street View July 2012, the only pass along this stretch): 17 and 19. 17a is a narrow shed far back in the plot and
+    # 9A was only seen at a slant from the corner; both wait.
+    KR = view("ulica Kręta", "2012-07")
+    townk, _ = writers(out, DATES, KR, "Street front read off Street View")
+    blocks17 = "#d9d7d0"
+    townk("247161239", "Dom z szarych pustaków szczytem do ulicy, ul. Kręta 17",
+          "a house of one storey with an attic, its gable to the street, built of bare grey silicate blocks never rendered, a brown "
+          "garage door in the ground floor of the gable and a brown window of two lights in the attic above, a brown roof. Seen: the "
+          "gable and the left side at a slant from the street, July 2012, behind the drive; the far side and the back are guesses.",
+          dict(wall=blocks17, side=blocks17, gable=blocks17, trim=blocks17, plinth="#a8a49c", roof="#6e4a3c", frame=BROWN, door="#7a3a30", glass="#4d5a62"),
+          walls="brick", eave_m=3.6, plinth_m=.3, anchors=dict(front=[22.9687700, 53.8519304]),
+          storeys=[dict(sill_m=4.2, height_m=1.2, width_m=1.2, bays_t_m=[4.2])], front=dict(doors=[], balconies=[]),
+          roof=dict(overhang_m=.4, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=6.8, rect_m=[0, 8.4, 0, 15.2], color="#6e4a3c")], dormers=[]),
+          facades=dict(left=dict(openings=[dict(at_m=a, width_m=1.2, sill_m=1.0, height_m=1.3, frame=BROWN) for a in (5.0, 10.0)])),
+          blocks=[slab(2.4, 5.0, -.05, 0, 0, 2.3, "#7a3a30")] + [slab(2.4, 5.0, -.07, -.05, y, y + .03, "#5a2a22") for y in (.6, 1.2, 1.8)],
+          chimneys=[dict(t_m=5.4, d_m=9.0, top_m=7.8)])
+    red19 = "#9a3a30"
+    townk("247161243", "Czerwony dom z desek pod eternitem, ul. Kręta 19",
+          "an old timber house of one storey boarded horizontally and painted dark red, on a grey plinth, under a gable roof of grey "
+          "corrugated asbestos sheet with a brick chimney, its gable to the east; white windows of three lights with a high transom, a "
+          "garden lattice before it. Seen: the street side and the eastern gable from the street, July 2012; the rear wing is a guess.",
+          dict(wall=red19, side=red19, gable=red19, trim=red19, plinth="#a8a49c", roof="#9a9890", frame=WHITE, door="#6a2a24", glass="#4d5a62", chimney="#8a4a3a"),
+          walls="timber", eave_m=3.3, plinth_m=.7, anchors=dict(front=[22.9691838, 53.8519660]),
+          storeys=[dict(sill_m=1.4, height_m=1.4, width_m=1.1, bays_t_m=[1.8, 5.0])], front=dict(doors=[], balconies=[]),
+          roof=dict(overhang_m=.35, parts=[dict(kind="gable", ridge="parallel", ridge_m=5.7, rect_m=[0, 7.0, 0, 8.1], color="#9a9890"),
+                                          dict(kind="gable", ridge="perpendicular", ridge_m=5.0, rect_m=[5.3, 10.7, 2.9, 10.8], color="#9a9890")], dormers=[]),
+          facades=dict(left=dict(openings=[dict(at_m=4.0, width_m=1.0, sill_m=1.4, height_m=1.3, frame=WHITE)]),
+                       right=dict(openings=[dict(at_m=a, width_m=1.0, sill_m=1.4, height_m=1.3, frame=WHITE) for a in (4.6, 8.0)])),
+          blocks=[], chimneys=[dict(t_m=3.5, d_m=4.0, top_m=6.6)])
     return out
