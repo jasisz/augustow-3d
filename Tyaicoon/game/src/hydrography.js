@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {weather} from './weather.js';
 import {subdivideTriangle} from './roofs.js';
-import {bankMaterial} from './shoreline.js';
+import {weather} from './weather.js';
+import {TERRAIN_WATER_LIFT, bankMaterial} from './shoreline.js';
 import {bankSections} from './city-ranges.js';
 
 export function pointInRings(x, y, rings) {
@@ -174,7 +174,7 @@ function* waterSteps(layer, model, scene, datum, summer, fixedFrame, ground) {
         const edge = nearestProfile(x, z);
         return THREE.MathUtils.lerp(edge.a[2], edge.b[2], fractionAlong(x, z, edge));
       }
-      if (!planeOrigin) return terrain(x, z) + .22;
+      if (!planeOrigin) return terrain(x, z) + TERRAIN_WATER_LIFT;
       const [ox, oz] = planeOrigin;
       return level.elevation - datum + (x-ox)*level.east - (z-oz)*level.north;
     };
@@ -187,21 +187,23 @@ function* waterSteps(layer, model, scene, datum, summer, fixedFrame, ground) {
     const nearestCurrent = nearestSegment(edges);
     // Keep a single sample for every shared corner and subdivision midpoint.
     // Emit the same unindexed triangles so normals and picking stay unchanged.
-    const boundary = new Map(), maxEdge = profile.length ? 12 : edges.length ? 55 : Infinity;
+    // A plane survives coarse triangulation. A profiled reach needs samples around bends.
+    const maxEdge = profile.length ? 12 : edges.length ? 55 : Infinity;
     const corners = new Array(pos.count);
     const corner = i => corners[i] ??= new THREE.Vector2().fromBufferAttribute(pos,i);
+    // The edges of the triangulation used by one triangle only: the shore, islands included, as actually drawn.
+    // Each is divided as subdivideTriangle divides it, so the bank meets the surface's own vertices.
+    const boundary = new Map();
     for (let i=0;i<flat.index.count;i+=3) {
       yield;
       const indices = [0, 1, 2].map(j => flat.index.getX(i + j));
       const tri = indices.map(corner);
-      // Cancel shared edges. A profiled or terrain-relative bank must use the
-      // water triangle's own subdivision, including on an island.
       const longest = Math.max(...tri.map((p, j) => p.distanceTo(tri[(j + 1) % 3])));
       const steps = 2 ** Math.max(0, Math.ceil(Math.log2(longest / maxEdge)));
       for (let j = 0; j < 3; j++) {
-        const k = (j + 1) % 3, a = indices[j], b = indices[k];
-        const key = Math.min(a, b) * pos.count + Math.max(a, b);
-        if (!boundary.delete(key)) boundary.set(key, {a: tri[j], b: tri[k], steps});
+        const k = (j + 1) % 3, from = indices[j], to = indices[k];
+        const key = Math.min(from, to) * pos.count + Math.max(from, to);
+        if (!boundary.delete(key)) boundary.set(key, {from, to, a: tri[j], b: tri[k], steps});
       }
       subdivideTriangle(...tri, maxEdge, (...points)=>{
         for (const point of points) {
@@ -217,36 +219,51 @@ function* waterSteps(layer, model, scene, datum, summer, fixedFrame, ground) {
         }
       });
     }
-    // Close only below the water. Higher shores are closed by the tile's
-    // own cut terrain, including tiles loaded after this water was built.
-    let newRing = true;
-    for (const {a, b, steps} of boundary.values()) {
-      yield;
-      const cut = f.properties.waterType === 'river' && a.distanceTo(b) > 18 &&
-        (Math.abs(a.x - b.x) < .001 || Math.abs(a.y - b.y) < .001);
-      const depth = cut ? 10 : .75;
-      const bankAt = i => {
-        const x = THREE.MathUtils.lerp(a.x, b.x, i / steps), z = -THREE.MathUtils.lerp(a.y, b.y, i / steps);
-        const top = height(x, z);
-        return {x, z, top, land: ground(x, z)};
-      };
-      // A long straight edge can cross a hollow between its two corners.
-      // Keep terrain samples close together without bending the top edge.
-      const samples = Math.ceil(a.distanceTo(b) / steps / 3);
-      let p = bankAt(0);
-      for (let i = 1; i <= steps; i++) {
-        const q = bankAt(i);
-        let low = Math.min(p.land, q.land, p.top, q.top);
-        for (let j = 1; j < samples; j++) {
-          const t = j / samples;
-          low = Math.min(low, ground(THREE.MathUtils.lerp(p.x, q.x, t), THREE.MathUtils.lerp(p.z, q.z, t)));
+    // Close the bank below the water only: from the surface's edge down past the terrain under it. Where the ground
+    // stands higher, the tile's own ground is cut along the shore and closes it (shoreline.js), so the bank follows
+    // the detailed terrain of each tile, including tiles loaded after this water was built.
+    // The triangles wind consistently, so the boundary edges chain into rings: walk them in order so each section
+    // of the bank index (city-ranges.js bankSections) covers one stretch of shore.
+    const leaving = new Map();
+    for (const edge of boundary.values()) {
+      if (!leaving.has(edge.from)) leaving.set(edge.from, []);
+      leaving.get(edge.from).push(edge);
+    }
+    for (const first of boundary.values()) {
+      let edge = first, newRing = true;
+      while (edge && !edge.done) {
+        edge.done = true;
+        yield;
+        const {a, b, steps} = edge;
+        // A clipped river may meet lower terrain beyond the detailed surface.
+        // Continue the vertical face deeper beneath long, axis-aligned cuts
+        // so a low camera cannot see the background under the water.
+        const cut = f.properties.waterType === 'river' && a.distanceTo(b) > 18 &&
+          (Math.abs(a.x - b.x) < .001 || Math.abs(a.y - b.y) < .001);
+        const depth = cut ? 10 : .75;
+        const bankAt = i => {
+          const x = THREE.MathUtils.lerp(a.x, b.x, i / steps), z = -THREE.MathUtils.lerp(a.y, b.y, i / steps);
+          return {x, z, top: height(x, z), land: ground(x, z)};
+        };
+        // A long straight edge can cross a hollow between its two corners.
+        // Keep terrain samples close together without bending the top edge.
+        const samples = Math.ceil(a.distanceTo(b) / steps / 3);
+        let p = bankAt(0);
+        for (let i = 1; i <= steps; i++) {
+          const q = bankAt(i);
+          let low = Math.min(p.land, q.land, p.top, q.top);
+          for (let j = 1; j < samples; j++) {
+            const t = j / samples;
+            low = Math.min(low, ground(THREE.MathUtils.lerp(p.x, q.x, t), THREE.MathUtils.lerp(p.z, q.z, t)));
+          }
+          const bottom = low - depth;
+          sections.segment(banks.length / 3, {x: p.x, z: p.z, bottom, top: p.top}, {x: q.x, z: q.z, bottom, top: q.top}, newRing);
+          newRing = false;
+          banks.push(p.x,bottom,p.z, p.x,p.top,p.z, q.x,bottom,q.z,
+            q.x,bottom,q.z, p.x,p.top,p.z, q.x,q.top,q.z);
+          p = q;
         }
-        const bottom = low - depth;
-        sections.segment(banks.length / 3, {x: p.x, z: p.z, bottom, top: p.top}, {x: q.x, z: q.z, bottom, top: q.top}, newRing);
-        newRing = false;
-        banks.push(p.x,bottom,p.z, p.x,p.top,p.z, q.x,bottom,q.z,
-          q.x,bottom,q.z, p.x,p.top,p.z, q.x,q.top,q.z);
-        p = q;
+        edge = leaving.get(edge.to)?.find(next => !next.done);
       }
     }
     flat.dispose(); makeSurface(f,coords,currents);

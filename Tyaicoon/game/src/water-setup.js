@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// When and on which terrain the viewer builds its water and the fountains (loadViewer in
-// main.js; hydrography.js and fountains.js build them).
+// When and on which terrain the viewer builds its water and the fountains (loadViewer in main.js; hydrography.js
+// and fountains.js build them).
 //
 // Water banks and fountains take their heights from the terrain loaded when they are built: they wait for every
 // tile of the opening view (streaming.openingBuilt), which the game view no longer waits for before it opens
 // (docs/MUNICIPAL.md R8). Built at once when those tiles are already there (Survey mode).
 // Deferred, the water is built in slices (no long task after playable) on a snapshot of the terrain loaded when
 // the opening tiles are in, so tiles arriving meanwhile do not change it. Fountains follow the live terrain
-// (their tick re-grounds them). The banks belong to the ground of each tile (shoreline.js).
+// (their tick re-grounds them). Above the water, each tile's ground brings its own bank (shoreline.js).
 import * as THREE from 'three';
 import {installFountains, remeasureOnBase} from './fountains.js';
 import {installWater, installWaterSliced} from './hydrography.js';
@@ -50,7 +50,7 @@ export function setupWater({data, model, scene, streaming, base, render, summer,
     scene.add(provisionalWater);
     const started = performance.now(), staged = new THREE.Group();
     state.provisional = installWaterSliced(hydro,model,staged,datum,summer,perfFlags.shots,
-      {ground:model.elevationSnapshot?.() ?? model.elevation, provisional:true, pause:pauseFrame}).then(built => {
+      {ground:model.elevationSnapshot?.() ?? model.elevation, pause:pauseFrame}).then(built => {
       state.water = built;
       for (const child of [...staged.children]) provisionalWater.add(child);
       performance.measure?.('provisional water', {start: started, end: performance.now()});
@@ -60,11 +60,11 @@ export function setupWater({data, model, scene, streaming, base, render, summer,
   // loaded edge, possibly kilometres away. Never freeze that estimate into permanent river banks.
   // Returns the promise of the final water, or null when there are no deferred opening tiles (then `installNow`).
   function installFinal() {
-    state.installed = openingTiles ? Promise.all([openingTiles, base?.ready.catch(() => false)]).then(async ([, baseReady]) => {
+    state.installed = openingTiles ? Promise.all([openingTiles, base?.ready.catch(() => false)]).then(async () => {
       const started = performance.now();
       const ground = model.elevationSnapshot?.() ?? model.elevation;
       const staged = new THREE.Group();
-      const built = await installWaterSliced(hydro,model,staged,datum,summer,perfFlags.shots,{ground, provisional:baseReady === false});
+      const built = await installWaterSliced(hydro,model,staged,datum,summer,perfFlags.shots,{ground});
       if (provisionalWater) {
         provisionalWater.removeFromParent();
         provisionalWater.traverse(object => object.geometry?.dispose());
@@ -78,10 +78,10 @@ export function setupWater({data, model, scene, streaming, base, render, summer,
     }) : null;
     return state.installed;
   }
-  // Without deferred opening tiles: built at once. baseReady is the base's readiness the caller awaited (the
-  // opening set can already be complete while the base worker is still loading).
-  function installNow(baseReady) {
-    state.water = installWater(hydro,model,scene,datum,summer,perfFlags.shots,{provisional:baseReady === false});
+  // Without deferred opening tiles: built at once, after the caller awaited the base's readiness (the opening set
+  // can already be complete while the base worker is still loading).
+  function installNow() {
+    state.water = installWater(hydro,model,scene,datum,summer,perfFlags.shots);
     placeFountains();
   }
   return state;
