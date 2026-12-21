@@ -10,7 +10,8 @@ async function grid(at) {
   if (!response.ok) throw new Error('Version manifest unavailable');
   const {origin, bbox, tile_size_m, tiles} = await response.json();
   return {origin, bbox, tile_size_m, tiles: (tiles ?? []).map(
-    ({column, row, bbox, content_bounds, file, bytes, gzip_bytes}) => ({column, row, bbox, content_bounds, file, bytes, gzip_bytes}))};
+    // A packed leaf (tile-pack.js) has no file of its own to warm: left out.
+    ({column, row, bbox, content_bounds, file, bytes, gzip_bytes, pack}) => ({column, row, bbox, content_bounds, file: pack ? null : file, bytes, gzip_bytes}))};
 }
 
 // Charge requests at dispatch, even if a pan interrupts a partial download.

@@ -25,6 +25,9 @@
  },
  "traffic": false,
  "tile_size_m": 125,
+ "tile_packs": {
+  "block": 4
+ },
  "architecture_file": "architecture-dawny.json",
  "intro_file": "intro.json",
  "building_overrides": {

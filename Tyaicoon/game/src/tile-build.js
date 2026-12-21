@@ -19,6 +19,7 @@ import {releaseAfterUpload, requestFrame} from './gpu-upload.js';
 import {parentInfo} from './hlod.js';
 import {parentOutput, decodeBaked, BAKE_FORMAT} from './hlod-bake.js';
 import {createPrefetcher, workerFetch} from './parent-prefetch.js';
+import {fetchTile} from './tile-pack.js';
 
 // docs/MUNICIPAL.md, the make part of the tile pipeline. computeTile (geometry.js) turns one tile into
 // typed arrays, in a worker (tile-worker.js) or inline; makeTile turns that into meshes with shared
@@ -988,7 +989,7 @@ export function createTileBuilder({manifest = {}, shared = createSharedResources
       }
     }
     if (!output) {
-      const children = await Promise.all(parent.urls.map(url => fetch(url).then(response => response.json())));
+      const children = await Promise.all(parent.urls.map(url => fetchTile(url).then(response => response.json())));
       if (signal?.aborted) throw abortError();
       output = parentOutput(children, parent, info);
     }

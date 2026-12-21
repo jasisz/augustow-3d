@@ -34,6 +34,9 @@
  },
  "traffic": true,
  "tile_size_m": 125,
+ "tile_packs": {
+  "block": 4
+ },
  "architecture_file": "architecture.json",
  "stories_file": "stories.json",
  "intro_file": "intro.json",

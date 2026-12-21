@@ -18,7 +18,9 @@ from .validation import validate_scene, verify
 
 
 def runtime_files(manifest):
-    names = {tile[key] for tile in manifest["tiles"] for key in ("file", "props")}
+    # A packed leaf (harness/tile_packs.py) travels inside its pack, not as its own files.
+    names = {tile[key] for tile in manifest["tiles"] if not tile.get("pack") for key in ("file", "props")}
+    names |= {tile["pack"]["file"] for tile in manifest["tiles"] if tile.get("pack")}
     if ref := manifest.get("unplaced"):
         names.add(ref["file"])
     if any(not TILE_NAME.fullmatch(name) for name in names):
