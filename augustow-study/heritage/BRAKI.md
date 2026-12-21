@@ -4,9 +4,9 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 3188 | 0 | 94 | 5318 |
-| boki | 2 | 980 | 2300 | 5318 |
-| tył | 0 | 100 | 3182 | 5318 |
+| front | 3195 | 0 | 94 | 5311 |
+| boki | 2 | 980 | 2307 | 5311 |
+| tył | 0 | 106 | 3183 | 5311 |
 | wiek | 117 | 3251 | 5018 | 214 |
 
 ## Zabytki

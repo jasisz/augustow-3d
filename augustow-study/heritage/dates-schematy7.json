@@ -285,7 +285,7 @@
    1955
   ],
   "how": "looks",
-  "note": "old cottage under a hipped roof"
+  "note": "old cottage under a gable roof"
  },
  "247161230": {
   "built": [
@@ -302,5 +302,61 @@
   ],
   "how": "looks",
   "note": "small timber house"
+ },
+ "246799396": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "half of a twin cube with an ornamental balcony"
+ },
+ "246799403": {
+  "built": [
+   1965,
+   1985
+  ],
+  "how": "looks",
+  "note": "cube with brick corners"
+ },
+ "247160721": {
+  "built": [
+   1995,
+   2010
+  ],
+  "how": "looks",
+  "note": "house with a balcony in its gable over a garage"
+ },
+ "247160720": {
+  "built": [
+   1990,
+   2005
+  ],
+  "how": "looks",
+  "note": "clinker brick house with a cross gable"
+ },
+ "247160649": {
+  "built": [
+   1955,
+   1980
+  ],
+  "how": "looks",
+  "note": "long house with a wall dormer"
+ },
+ "247160662": {
+  "built": [
+   1985,
+   2000
+  ],
+  "how": "looks",
+  "note": "house of three storeys with balconies"
+ },
+ "247161245": {
+  "built": [
+   1990,
+   2010
+  ],
+  "how": "looks",
+  "note": "house with two boarded gables under a green roof"
  }
 }
