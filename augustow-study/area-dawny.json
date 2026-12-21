@@ -28,6 +28,7 @@
  "tile_packs": {
   "block": 4
  },
+ "binary_tiles": true,
  "architecture_file": "architecture-dawny.json",
  "intro_file": "intro.json",
  "building_overrides": {
