@@ -47,6 +47,14 @@ export function citySources(data, facts = {}) {
     const reference = /\breference|assessment|citation|factual data/i.test([s.name,s.license].join(' '));
     add(reference ? 'Building & design references' : 'Map & survey data',s);
   }
+  // What the browser asks for while the city is open (experience.weather). Open-Meteo is credited also where the city names
+  // no source; written out here, as importing its settings would split the start of the page into one more file.
+  for (const [name, block] of [['Snow cover reports', data.experience?.weather?.snow], ['Weather reports', data.experience?.weather?.report]]) {
+    const known = block?.provider === 'open-meteo';
+    const attribution = block?.attribution ?? (known ? 'Weather data by Open-Meteo.com' : undefined);
+    const url = block?.source ?? (known ? 'https://open-meteo.com/' : undefined);
+    if (attribution || url) add('Map & survey data', {name, url, attribution});
+  }
   if (data.base?.ground_imagery?.source) add('Map & survey data',data.base.ground_imagery.source);
   for (const s of Object.values(facts)) if (s.url) add('Addresses, stories & timetables',s);
   const road = data.roadTraffic ?? {};

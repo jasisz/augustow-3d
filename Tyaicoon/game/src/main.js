@@ -1155,7 +1155,17 @@ async function loadViewer(data, baseUrl) {
   // and pinned views keep the calendar.
   if (!surveyMode) followSnowReports({settings: snowSettings(data.experience, sceneCentre(data)), params, clock});
   // The shared weather report (experience.weather.report): only its snow is drawn for now, unless the snow block gives it.
-  if (!surveyMode) followWeatherReports({settings: reportSettings(data.experience, sceneCentre(data)), params, clock});
+  // A pinned view (?date= and the like) asks for it once Now has left the date; the covered version of two (hud/twin.js) when
+  // it is first uncovered.
+  const weatherReport = surveyMode ? null : reportSettings(data.experience, sceneCentre(data));
+  let weatherFollowed = false, covered = isTwin();
+  function followWeather() {
+    if (weatherReport && !weatherFollowed && !covered)
+      weatherFollowed = Boolean(followWeatherReports({settings: weatherReport, params: new URLSearchParams(location.search), clock}));
+  }
+  const wake = () => { covered = false; followWeather(); };
+  followWeather();
+  document.addEventListener('city-time-change', followWeather);
   let fleetPreview, scheduled, displayBodies=[];
   // Aircraft and paint are optional. A scene without a timetable requests no flight modules.
   let flights=null,flightError=null,journey=null;
@@ -1659,7 +1669,7 @@ async function loadViewer(data, baseUrl) {
   if (!surveyMode && params.get('hud') !== '0') {
     hud = createHud({data, params, element, controls, camera, canvas: renderer.domElement, model, streaming, clock, graphics, motion,
       goTo: goToPlace, sceneUrl, profileName: profile.name,
-      view: perfFlags.shots || perfFlags.bench ? null : {bbox: data.bbox, sleep: on => { asleep = on; render(); }, settled: () => window.__viewer.camera.settle(),
+      view: perfFlags.shots || perfFlags.bench ? null : {bbox: data.bbox, sleep: on => { asleep = on; if (!on) wake(); render(); }, settled: () => window.__viewer.camera.settle(),
         onMove: listener => controls.addEventListener('change', listener),
         leaves(manifest, state) {
           const distance = camera.position.distanceTo(controls.target);
@@ -1667,9 +1677,11 @@ async function loadViewer(data, baseUrl) {
         },
         stand: photo => window.__viewer.camera.stand(photo)}, frame: () => { drawGame(); return renderer.domElement; }, requestRender: () => render(), reducedMotion: reducedMotion || perfFlags.shots || perfFlags.bench});
     // The weather button and panel, only for a city with a weather report (experience.weather.report, docs/WEATHER.md).
-    const centre = sceneCentre(data);
-    if (reportSettings(data.experience, centre)) {
-      installWeatherPanel({hud: element('hud'), seasons: showDate, pinned: !liveSnowWanted(params),
+    // With the season menu on (experience.seasons, hud/versions.js) the panel leaves the season to it.
+    if (weatherReport) {
+      const centre = sceneCentre(data);
+      installWeatherPanel({hud: element('hud'), seasons: data.experience?.seasons ? null : showDate,
+        pinned: () => !weatherFollowed || clock?.live === false, goLive: clock && (() => element('time-now').click()),
         isNight: now => centre ? sunDirection(now * 1000, centre.lat, centre.lon).geometricElevation < -0.833 : false,
         onLayout: () => queueMicrotask(() => hud.refresh())});
       hud.refresh();

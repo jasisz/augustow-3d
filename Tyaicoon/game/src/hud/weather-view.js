@@ -2,6 +2,7 @@
 // What the weather button and panel show (weather-panel.js), worked out without a page: the icon, the temperature,
 // the mode (live, calendar or manual), the rows a report gives and the sources with their age. Fields a report does
 // not give are left out, never shown as zero.
+import {formatTag} from '../locale.js';
 import {modelled, weatherNow} from '../weather-report.js';
 import {say} from './weather-text.js';
 
@@ -37,7 +38,7 @@ export function iconSvg(name, night = false) {
 const MINUS = '\u2212';
 const signed = text => text.replace(/^-/, MINUS);
 const roundTemperature = value => signed(`${Math.round(value) === 0 ? 0 : Math.round(value)}°`);
-const exactTemperature = value => signed(`${(Math.round(value * 10) / 10).toLocaleString('en-GB', {maximumFractionDigits: 1})} °C`);
+const exactTemperature = value => signed(`${(Math.round(value * 10) / 10).toLocaleString(formatTag(), {maximumFractionDigits: 1})} °C`);
 
 export function age(seconds) {
   if (!(seconds >= 0) || seconds < 90) return say('justNow');
@@ -66,7 +67,7 @@ function snowText(snow) {
   if (!snow) return null;
   if (snow.state === 'clear' || snow.cover === 0) return say('noSnow');
   if (Number.isFinite(snow.depth) && snow.depth > 0) {
-    return say('snowDepth', {depth: (Math.round(snow.depth * 10) / 10).toLocaleString('en-GB')});
+    return say('snowDepth', {depth: (Math.round(snow.depth * 10) / 10).toLocaleString(formatTag())});
   }
   return say('snowCover', {percent: Math.round(snow.cover * 100)});
 }
@@ -122,7 +123,7 @@ export function weatherView({live, mode, manual = null, pinned = false, now, nig
   const groups = [];
   rowField.forEach((name, index) => {
     const source = live.sources?.[live[name].from] ?? {};
-    const entry = {name: source.station ?? source.provider ?? live[name].from,
+    const entry = {name: source.station ?? (source.provider ? say(source.provider) : live[name].from),
       kind: say(modelled(live, name) ? 'modelled' : 'observed'), attribution: source.attribution ?? '', url: source.source ?? ''};
     const id = JSON.stringify(entry);
     let group = groups.find(item => item.id === id);

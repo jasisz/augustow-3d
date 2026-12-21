@@ -2,7 +2,8 @@
 // The weather button and panel (docs/WEATHER.md): one compact button on the right shows the live conditions and the
 // temperature; it opens a panel with what the report says, where it comes from and how old it is, and with manual
 // controls (season and snow cover) and a way back to live weather. The map draws only the snow on the ground, and the
-// panel says so. Only a city with experience.weather.report gets the button (main.js).
+// panel says so. Only a city with experience.weather.report gets the button (main.js). Without `seasons` the panel has no
+// choice of season: a host with a season menu of its own keeps the two from saying different things.
 import {SEASONS} from '../season.js';
 import {liveWeather, manualWeather, onWeatherState, setManualWeather, weather, weatherMode} from '../weather.js';
 import {iconSvg, weatherView} from './weather-view.js';
@@ -10,8 +11,9 @@ import {say} from './weather-text.js';
 import './weather.css';
 
 // Builds the button and the panel into the HUD. `seasons` is season.js's follower (with choose), `pinned` whether
-// the view keeps the calendar (live weather off), `isNight(now)` whether the sun is down at the city.
-export function installWeatherPanel({hud, seasons = null, pinned = false, isNight = () => false,
+// the view keeps the calendar (live weather off), a value or a function, `goLive()` leaves such a view for the live one,
+// `isNight(now)` whether the sun is down at the city.
+export function installWeatherPanel({hud, seasons = null, pinned = false, goLive = null, isNight = () => false,
   now = () => Date.now() / 1000, timers = globalThis, onLayout = () => {}}) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -48,6 +50,8 @@ export function installWeatherPanel({hud, seasons = null, pinned = false, isNigh
   $('#weather-manual-heading').textContent = say('manualHeading');
   $('.weather-seasons legend').textContent = say('season');
   $('.weather-snow span').textContent = say('snowAmount');
+  const isPinned = typeof pinned === 'function' ? pinned : () => pinned;
+  $('.weather-seasons').hidden = !seasons;
   const seasonInputs = ['calendar', ...SEASONS].map(name => {
     const label = document.createElement('label');
     label.innerHTML = `<input type="radio" name="weather-season" value="${name}"><span>${say(name)}</span>`;
@@ -56,8 +60,8 @@ export function installWeatherPanel({hud, seasons = null, pinned = false, isNigh
   });
 
   function render() {
-    const manual = manualWeather();
-    const view = weatherView({live: liveWeather(), mode: weatherMode(), manual, pinned, now: now(), night: isNight(now()),
+    const manual = manualWeather(), held = isPinned();
+    const view = weatherView({live: liveWeather(), mode: weatherMode(), manual, pinned: held, now: now(), night: isNight(now()),
       snow: weather.snow});
     button.querySelector('.weather-icon').innerHTML = iconSvg(view.icon, view.night);
     button.querySelector('.weather-temperature').textContent = view.temperature ?? '';
@@ -93,8 +97,9 @@ export function installWeatherPanel({hud, seasons = null, pinned = false, isNigh
     for (const input of seasonInputs) input.checked = input.value === (chosen ?? 'calendar');
     if (document.activeElement !== range) range.value = String(manual?.snow != null ? Math.round(manual.snow * 100) : view.snow);
     $('.weather-snow output').textContent = `${range.value}%`;
-    back.textContent = view.backLabel;
-    back.hidden = !view.manual;
+    const leave = held && goLive && !view.manual;
+    back.textContent = leave ? say('useLive') : view.backLabel;
+    back.hidden = !view.manual && !leave;
   }
 
   function open() {
@@ -129,8 +134,13 @@ export function installWeatherPanel({hud, seasons = null, pinned = false, isNigh
     setManualWeather({snow: Number(range.value) / 100, season: manualWeather()?.season ?? null});
   });
   back.addEventListener('click', () => {
-    seasons?.choose?.(null);
-    setManualWeather(null);
+    if (manualWeather()) {
+      seasons?.choose?.(null);
+      setManualWeather(null);
+    } else {
+      goLive?.();
+      render();
+    }
     $('#weather-title').focus({preventScroll: true});
   });
   const unsubscribe = onWeatherState(render);

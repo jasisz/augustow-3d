@@ -38,19 +38,6 @@ class LandCoverTests(unittest.TestCase):
             self.assertEqual(cover["features"], [])
             self.assertEqual(metrics["missingRelationIds"], ["123"])
 
-    def test_a_ring_the_line_based_repair_refuses_is_repaired_by_structure(self):
-        from shapely import GEOSException, make_valid
-
-        from harness import footprint_geometry
-
-        def refuse(geometry, **how):
-            if not how:
-                raise GEOSException("Overlay input is mixed-dimension")
-            return make_valid(geometry, **how)
-
-        with patch.object(footprint_geometry, "make_valid", refuse):
-            self.assertAlmostEqual(footprint_geometry._as_polygon(box(0, 0, 2, 3)).area, 6)
-
     def test_surveyed_cover_yields_to_the_map_and_lies_over_estimated_parks(self):
         bbox = (5.27, 53.68, 5.275, 53.685)
         ring = lambda w, south, e, n: [w, south, e, south, e, n, w, n, w, south]

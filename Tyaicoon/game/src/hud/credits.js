@@ -158,7 +158,7 @@ export function openCredits({profile,data,scene,reducedMotion,title}) {
   const play = find('.film-play'), next = find('.film-next');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const hasReel = !!(profile?.groups || profile?.cards?.length);
-  find('.film-title').textContent = title || profile?.city || data.title;
+  find('.film-title').textContent = profile?.city || title || data.title;
   if (hasReel) compose(roll,profile,__CREDIT_PEOPLE__);
   let frame = 0, loaded = false;
   function pause() {

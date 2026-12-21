@@ -36,6 +36,7 @@
 .weather-dialog .weather-drawn { margin: 0 0 14px; color: var(--ui-ink-faint); font-size: 14px; }
 .weather-dialog .weather-manual { border-top: 1px solid #ffffff1c; padding-top: 12px; display: grid; gap: 10px; }
 .weather-dialog h3 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ui-ink-soft); }
+.weather-dialog fieldset[hidden] { display: none; }
 .weather-dialog fieldset { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; border: 0; min-width: 0; }
 .weather-dialog legend { padding: 0; margin-bottom: 6px; font-size: 15px; color: var(--ui-ink-soft); }
 .weather-dialog fieldset label { position: relative; cursor: pointer; }

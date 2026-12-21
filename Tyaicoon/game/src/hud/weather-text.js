@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Every text of the weather button and panel (weather-panel.js), in English, in one place. A host that speaks another
-// language replaces the entries before the panel is built: Object.assign(weatherText, {...}). {name} marks a blank.
+import {words} from '../locale.js';
+
+// Every text of the weather button and panel (weather-panel.js), in English, in one place. The page's language has
+// its own under `weather` in its dictionary (locale/<tag>.js), and a host can replace the entries before the panel is
+// built: Object.assign(weatherText, {...}). {name} marks a blank.
 export const weatherText = {
   button: 'Weather',
   buttonLive: 'Weather now: {conditions}, {temperature}. Open weather settings',
@@ -63,6 +66,6 @@ export const weatherText = {
 
 // The entry with its blanks filled; the key itself when the table has none.
 export function say(key, params) {
-  const text = weatherText[key] ?? key;
+  const text = words('weather')[key] ?? weatherText[key] ?? key;
   return params ? text.replace(/\{(\w+)\}/g, (all, name) => params[name] ?? all) : text;
 }
