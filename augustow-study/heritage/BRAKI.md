@@ -4,21 +4,18 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 2550 | 0 | 88 | 5963 |
-| boki | 2 | 980 | 1656 | 5963 |
-| tył | 0 | 44 | 2594 | 5963 |
-| wiek | 112 | 3227 | 5037 | 225 |
+| front | 3116 | 0 | 87 | 5397 |
+| boki | 2 | 980 | 2221 | 5397 |
+| tył | 0 | 45 | 3158 | 5397 |
+| wiek | 117 | 3251 | 5018 | 214 |
 
 ## Zabytki
 
 | Budynek | Czego brakuje | Skąd wygląd | Skąd wiek | Gdzie |
 |---|---|---|---|---|
-| ul. Tartaczna 19 (440039855) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85414, 23.03103 |
-| budynek bez adresu (440039735) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85606, 23.02911 |
-| budynek bez adresu (440039651) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85631, 23.02870 |
-| ul. Wojska Polskiego 18 (245868092) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.84172, 22.97681 |
+| ul. Wojska Polskiego 18 (245868092) | front, boki, tył | zamazany w Street View (wrzesień 2017, jedyny rocznik), brak zdjęcia na Commons | rejestr zabytków | 53.84172, 22.97681 |
 | Bazylika Najświętszego Serca Pana Jezusa (220584432) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84291, 22.98136 |
-| Szkoła w dawnych koszarach, ul. 1 Pułku Ułanów Krechowieckich 19 (245272741) | boki, tył | Street View | rejestr zabytków | 53.85798, 23.00888 |
+| Hospicjum w dawnych koszarach, ul. 1 Pułku Ułanów Krechowieckich 17 (245272741) | boki, tył | Street View | rejestr zabytków | 53.85798, 23.00888 |
 | Dom Turysty (Zajazd Hetman), ul. Sportowa 1 (245170407) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.86200, 22.99923 |
 | Urząd Miejski w Augustowie, ul. Młyńska 35 (228291564) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84279, 22.98677 |
 | Gmach, ul. 3 Maja 37 (217424465) | boki, tył | Street View | rejestr zabytków | 53.84222, 22.98578 |
@@ -27,12 +24,16 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dawne koszary z dwiema ceglanymi wieżami, ul. 1 Pułku Ułanów Krechowieckich 3 (245272661) | boki, tył | Street View | rejestr zabytków | 53.85848, 23.00587 |
 | Budynek b. Zarządu Wodnego, ul. 29 Listopada 5 (247400029) | boki, tył | zdjęcia z Wikimedia Commons, panoramy | rejestr zabytków | 53.84285, 22.99270 |
 | Dawne koszary z ceglaną wieżą, ul. 1 Pułku Ułanów Krechowieckich 1 (245272682) | boki, tył | Street View | rejestr zabytków | 53.85863, 23.00521 |
+| Plebania i lewa nawa kościoła św. Jana Chrzciciela (244227221) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.85272, 22.96350 |
+| Długi dom drewniany tartaku, ul. Tartaczna 19 (od Klubowej) (440039855) | boki, tył | Street View | rejestr zabytków | 53.85414, 23.03103 |
 | Dom z żółtej cegły przy koszarach, ul. Wyszyńskiego 4 (198310970) | boki, tył | Street View | rejestr zabytków | 53.85913, 23.00549 |
 | Dworzec kolejowy Augustów, ul. Kolejowa 13 (70993213) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.85239, 23.02615 |
+| Kościół pw. św. Jana Chrzciciela, al. Jana Pawła II 14 (1414649447) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.85265, 22.96328 |
 | Dwie kamienice, Rynek Zygmunta Augusta 15 (244868322) | boki, tył | Street View, panoramy | rejestr zabytków | 53.84325, 22.97780 |
 | Dom Drzewiarza, ul. Tartaczna 19 (440039663) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.85397, 23.03078 |
 | Dom ze sklepami, ul. 3 Maja 19 (244949318) | boki, tył | Street View | rejestr zabytków | 53.84335, 22.98264 |
 | Kamienica Halickiego, ul. 3 Maja 12 (245162697) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84290, 22.98269 |
+| Dom tartaku z około 1917 roku, ul. Robotnicza (440039735) | boki, tył | Street View | rejestr zabytków | 53.85606, 23.02911 |
 | Dom z arkadowym gankiem, ul. Tartaczna 25 (440039702) | boki, tył | Street View | rejestr zabytków | 53.85422, 23.03455 |
 | Stara Poczta – oficyna przy ul. Wybickiego (246273175) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.83971, 22.99230 |
 | Dom z dwoma pawilonami, ul. Wojska Polskiego 2 (244868315) | boki, tył | Street View | rejestr zabytków | 53.84288, 22.97821 |
@@ -58,6 +59,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. 3 Maja 24 (245162689) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84244, 22.98398 |
 | Dom robotników tartaku, ul. Robotnicza 3 (440039920) | boki, tył | Street View | rejestr zabytków | 53.85497, 23.02782 |
 | Dom, ul. Wojska Polskiego 7 (245870129) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84238, 22.97831 |
+| Zielony dom ze schodami na strych, ul. Jeziorna (440039651) | boki, tył | Street View | rejestr zabytków | 53.85631, 23.02870 |
 | Zielona willa w lesie, ul. Jeziorna 29 (440039887) | boki, tył | Street View | rejestr zabytków | 53.85586, 23.03136 |
 | Dom z wieżyczką, ul. Turystyczna 33 (440039740) | boki, tył | Street View | rejestr zabytków | 53.85401, 23.02487 |
 | Kamienica, ul. 3 Maja 27 (244949321) | boki, tył | Street View | rejestr zabytków | 53.84284, 22.98400 |
@@ -66,13 +68,11 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom robotników tartaku, ul. Robotnicza 1 (440039850) | boki, tył | Street View | rejestr zabytków | 53.85400, 23.02738 |
 | Biały Domek, ul. Turystyczna 1A (439594691) | boki, tył | Fotopolska, zdjęcia z Map Google | rejestr zabytków | 53.86033, 23.00743 |
 | Kamienica, Rynek Zygmunta Augusta 8 (244870156) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84341, 22.97953 |
+| Willa Zasztowta, ul. Zarzecze 30 (439594803) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.85306, 22.98691 |
 | Kamienica, Rynek Zygmunta Augusta 14 (244868320) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84317, 22.97802 |
 | Kamienica, Rynek Zygmunta Augusta 16 (244868319) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84340, 22.97747 |
 | Kamienica, ul. Wojska Polskiego 5 (1085184675) | boki, tył | Street View | rejestr zabytków | 53.84251, 22.97833 |
 | Dom parterowy, ul. 3 Maja 31 (244949319) | boki, tył | Street View | rejestr zabytków | 53.84257, 22.98473 |
-| Dom ze sklepem, ul. Wojska Polskiego 9 (245870128) | boki, tył | Street View | rejestr zabytków | 53.84229, 22.97810 |
-| Drewniany dom, ul. Jeziorna 12 (440039900) | boki, tył | Street View | rejestr zabytków | 53.85511, 23.03325 |
-| Dom, ul. Wojska Polskiego 11 (245869278) | boki, tył | Street View | rejestr zabytków | 53.84218, 22.97791 |
 
 ## Domy zrobione ręcznie, ale z frontem zgadniętym
 
@@ -84,11 +84,8 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Portowa (439594738) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84582, 22.99275 |
 | Dom, ul. Nadrzeczna (244856026) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.85373, 22.97287 |
 | Dom, ul. Wybickiego (237779767) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.83761, 22.99562 |
-| Dom, ul. Kasztanowa (247402140) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84663, 22.99331 |
-| Dom, ul. Kasztanowa (247403337) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84606, 22.99553 |
 | Dom, ul. Kościuszki (250091696) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84793, 22.97033 |
 | Dom, ul. Nadrzeczna (246795308) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.85633, 22.97185 |
-| Dom, ul. Partyzantów (247405245) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84787, 22.99152 |
 | Dom, ul. Portowa (247401195) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84567, 22.99182 |
 | Dom, ul. Wybickiego (246273489) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.83903, 22.99300 |
 | Dom, ul. Kasztanowa (247403336) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84628, 22.99398 |
@@ -98,7 +95,6 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Wybickiego (246273486) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.83875, 22.99377 |
 | Dom, ul. Łazienna (250086545) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84871, 22.96950 |
 | Dom, ul. Wybickiego (246273840) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.83819, 22.99487 |
-| Dom, ul. Kasztanowa (247402153) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84724, 22.98939 |
 | Dom, ul. Zarzecze (247410248) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84992, 22.98606 |
 | Dom, ul. Zygmuntowska (250105486) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84692, 22.96702 |
 | Dom, ul. Stanisława Konarskiego (247163789) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.85552, 22.96985 |
@@ -124,9 +120,11 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Długi niski dom za starymi drzewami, ul. Prądzyńskiego 38a (440236420) | front, boki, tył | zasłonięty drzewami w Street View z 2012 i 2019, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83233, 22.99207 |
 | Dom, ul. Łazienna (250085192) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84800, 22.97066 |
 | Dom, ul. Juliusza Słowackiego (440049744) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83077, 22.97201 |
+| Dom, ul. Kasztanowa (247402140) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84663, 22.99331 |
 | Dom za pasem drzew nad kanałem, ul. Prądzyńskiego 40C (440236460) | front, boki, tył | zasłonięty drzewami w Street View z 2012 i 2019, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83062, 22.98768 |
+| Dom, ul. Kasztanowa (247403337) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84606, 22.99553 |
+| Dom, ul. Partyzantów (247405245) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84787, 22.99152 |
 | Dom, ul. Juliusza Słowackiego (439564835) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83633, 22.97285 |
-| Dom, ul. Kasztanowa (247402150) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84749, 22.98835 |
 | Dom, ul. Wybickiego (246273490) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83881, 22.99369 |
 | Dom, ul. Juliusza Słowackiego (439564709) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83660, 22.97183 |
 | Dom, ul. Kasztanowa (247403331) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84611, 22.99528 |
@@ -140,6 +138,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Kasztanowa (247402168) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84663, 22.99199 |
 | Dom, ul. Portowa (247401211) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84596, 22.99168 |
 | Dom, ul. Kasztanowa (247403326) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84619, 22.99469 |
+| Dom, ul. Kasztanowa (247402153) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84724, 22.98939 |
 | Biała połowa bliźniaka z tarasem, ul. Nowomiejska 70 (247017172) | front, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84918, 22.97337 |
 | Dom za drewnianą bramą, ul. Prądzyńskiego 40 (440237153) | front, boki, tył | zasłonięty drzewami w Street View z 2012 i 2019, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83227, 22.99180 |
 | Ochrowy dom szczytem do ulicy, z trójkątnymi oknami, ul. Rajgrodzka 87 (439610431) | front, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84927, 22.96004 |
@@ -158,15 +157,13 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Pomarańczowy dom w szare pola, ul. Młodości 7 (439567132) | front, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84216, 22.97164 |
 | Dom, ul. Juliusza Słowackiego (440049988) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83324, 22.97399 |
 | Dom w ogrodzie na końcu ulicy, ul. Prądzyńskiego 38 (440237348) | front, boki, tył | zasłonięty drzewami w Street View z 2012 i 2019, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83275, 22.99247 |
+| Dom, ul. Juliusza Słowackiego (440049818) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83200, 22.97278 |
 
 ## Stare domy bez pewnego frontu
 
 | Budynek | Czego brakuje | Skąd wygląd | Skąd wiek | Gdzie |
 |---|---|---|---|---|
-| ul. Tartaczna 19 (440039855) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85414, 23.03103 |
-| budynek bez adresu (440039735) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85606, 23.02911 |
-| budynek bez adresu (440039651) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.85631, 23.02870 |
-| ul. Wojska Polskiego 18 (245868092) | front, boki, tył | ogólny przepis | rejestr zabytków | 53.84172, 22.97681 |
+| ul. Wojska Polskiego 18 (245868092) | front, boki, tył | zamazany w Street View (wrzesień 2017, jedyny rocznik), brak zdjęcia na Commons | rejestr zabytków | 53.84172, 22.97681 |
 
 ## Największe budynki z ogólnego przepisu
 
@@ -188,14 +185,12 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | budynek bez adresu (978800622) | front, boki, tył, wiek | ogólny przepis | ocena po wyglądzie | 53.86131, 22.91454 |
 | budynek bez adresu (299640542) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85229, 23.01619 |
 | budynek bez adresu (440042774) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.84937, 23.04085 |
-| Amber Bay (229430031) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85859, 23.03551 |
 | Kaufland (232050097) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.83859, 22.97178 |
 | budynek bez adresu (1085184724) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.82863, 22.96337 |
 | budynek bez adresu (1529402830) | front, boki, tył, wiek | ogólny przepis | ocena po wyglądzie | 53.85356, 23.05193 |
 | budynek bez adresu (1563108059) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85328, 23.05154 |
 | budynek bez adresu (440050021) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.82923, 22.97187 |
 | budynek bez adresu (1169817501) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.84018, 22.96848 |
-| ul. Ruciana 8 (439564821) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.83164, 22.98496 |
 | ul. Ziemiańska 1B (1085184729) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.83518, 22.96561 |
 | budynek bez adresu (1223695401) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.82924, 22.96739 |
 | ul. Tytoniowa 6 (245272722) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85451, 23.00690 |
@@ -203,11 +198,9 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | budynek bez adresu (466550195) | front, boki, tył, wiek | ogólny przepis | ocena po wyglądzie | 53.83493, 22.91609 |
 | budynek bez adresu (375500625) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85039, 23.03407 |
 | budynek bez adresu (440042684) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85320, 23.03753 |
-| ul. Ziołowa 10 (439564828) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.83222, 22.98596 |
 | budynek bez adresu (291376922) | front, boki, tył, wiek | ogólny przepis | ocena po wyglądzie | 53.85554, 22.92508 |
 | budynek bez adresu (375501011) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85131, 23.03665 |
 | XO Boat Poland Sp. z o.o. (268867019) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.82828, 22.96161 |
-| ul. Majora Henryka Sucharskiego 15 (244224116) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.83710, 22.99264 |
 | budynek bez adresu (466546115) | front, boki, tył, wiek | ogólny przepis | ocena po wyglądzie | 53.86209, 22.91339 |
 | ul. Ziemiańska 1C (1168894632) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.83468, 22.96606 |
 | budynek bez adresu (364436717) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85363, 23.00892 |
@@ -230,5 +223,9 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | ul. Ziemiańska 1 (1168894614) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.83540, 22.96706 |
 | budynek bez adresu (466546117) | front, boki, tył, wiek | ogólny przepis | ocena po wyglądzie | 53.86099, 22.91557 |
 | Aldi (1456108900) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.83480, 22.96883 |
-| budynek bez adresu (245272683) | front, boki, tył, wiek | ogólny przepis | nieznany | 53.85439, 23.00497 |
+| budynek bez adresu (245272683) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85439, 23.00497 |
 | Arhelan (245272701) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85461, 23.00992 |
+| Oddział Celny w Augustowie (439594667) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85485, 23.01378 |
+| ul. Mazurska 1b (217424488) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.83760, 22.97046 |
+| budynek bez adresu (364436698) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.85398, 23.01120 |
+| Lidl (245171293) | front, boki, tył | ogólny przepis | zdjęcie lotnicze z 1944 | 53.84162, 22.97544 |
