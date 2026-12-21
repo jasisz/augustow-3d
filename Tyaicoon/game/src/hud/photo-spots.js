@@ -11,7 +11,10 @@ import {decodePhoto} from './share.js';
 import {fittingFov, fittingPose, printCorners, quadTransform} from './photo-print.js';
 import './photo-spots.css';
 
-const M_PER_DEGREE = 111320, TOGETHER_M = 15, SEEN_M = 2600;
+// Markers reach farther the higher the camera: from the street only the nearby ones show, so they do not crowd a
+// view taken from the ground; from above the town all of them do.
+const M_PER_DEGREE = 111320, TOGETHER_M = 15, SEEN_M = 2600, NEAR_M = 120, REACH = 8;
+export const markerReach = above => Math.min(SEEN_M, Math.max(NEAR_M, above * REACH));
 const metresApart = (a, b) => Math.hypot((a.lon - b.lon) * M_PER_DEGREE * Math.cos(a.lat * Math.PI / 180), (a.lat - b.lat) * M_PER_DEGREE);
 
 // Entries with a readable camera; photographs taken from one spot share a marker.
@@ -173,9 +176,10 @@ export function installPhotoSpots(hud, {photos, controls, model, canvas, standin
     } else outline.hidden = true;
     const away = controls.held();
     const eye = controls.object.position, box = hud.getBoundingClientRect();
+    const reach = markerReach(eye.y - model.elevation(eye.x, eye.z));
     for (const {button, point: {x, z}, height} of markers) {
       const y = model.elevation(x, z) + height, at = away ? null : controls.projectToClient({x, y, z});
-      button.hidden = !at || at.behind || Math.hypot(eye.x - x, eye.y - y, eye.z - z) > SEEN_M ||
+      button.hidden = !at || at.behind || Math.hypot(eye.x - x, eye.y - y, eye.z - z) > reach ||
         at.x < box.left - 30 || at.x > box.right + 30 || at.y < box.top - 30 || at.y > box.bottom + 50;
       if (!button.hidden) button.style.transform = `translate(${(at.x - box.left).toFixed(1)}px, ${(at.y - box.top).toFixed(1)}px)`;
     }

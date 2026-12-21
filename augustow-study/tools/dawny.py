@@ -798,6 +798,20 @@ def main():
     trees["trees"] += cmentarz.pines()                                                        # and pine wood beyond its fence
     print(len(pines), "pines along ulica Tartaczna")
     print(len(orchard), "fruit trees and saplings planted")
+    for m in models:                                                                         # the barracks on Komunalna (later ZSZ nr 2) without the
+        if m.get("target") == "building-osm-way-291358448":                                  # plastered post-war wings at its east end (looks: plaster, windows)
+            q = m["params"]
+            for key in ("bodies", "blocks", "roofs"):
+                q[key] = [b for b in q.get(key, []) if not ("rect_m" in b and b["rect_m"][0] >= (97.25 if key == "bodies" else 97.45))]
+            q["paint"] = [b for b in q.get("paint", []) if b.get("side") != "right" and b.get("from_m", 0) < 97.25]
+            q["stacks"] = [b for b in q.get("stacks", []) if b.get("side") != "right" and b.get("at_m", 0) < 97.25]   # windows and doors
+    models = [m for m in models if m.get("target") != "osm-way-9001900000-memorial-0"]
+    models.append({"target": "osm-way-9001900000-memorial-0", "recipe": "grave_field", "name": "Cmentarz żydowski (macewy)",
+                   "params": {"style": "jewish", "fill": 0.5, "spacing_m": 2.3, "row_gap_m": 3.3, "scatter_m": 0.45, "turn_deg": 8,
+                              "clearing_m": 16, "clearings": 0.38, "aisle_every": 5},
+                   "evidence": "About 3 ha founded about 1820 (Polish Wikipedia). Stones thinned out, uneven rows and bare patches are an "
+                               "illustration: individual graves were not surveyed and only eight matzevot survive.",
+                   "sources": ["https://pl.wikipedia.org/wiki/Nowy_cmentarz_%C5%BCydowski_w_Augustowie"]})
     (HERE / "architecture-dawny.json").write_text(json.dumps(models, ensure_ascii=False, indent=1))
     (HERE / "city/trees-dawny.json").write_text(json.dumps(trees))
     for node in list(root.iter("node")):

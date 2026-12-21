@@ -12,7 +12,9 @@ Local metres: x east, z south, heights above local ground. A catalogue can overr
                      "row_gap_m"?: 3.0, "spacing_m"?: 1.8, "margin_m"?: 2.0, "fill"?: 0.85,
                      "aisle_every"?: 6,  # every n-th row is left as a walk, 0 to disable
                      "slab_m"?: [1, 2.2, 0.21], "stone_m"?: [0.76, 0.14, 0.86], "colors"?: [hex, ...],
-                     "crosses"?: 0.25, "cross_color"?: hex}
+                     "crosses"?: 0.25, "cross_color"?: hex,
+                     "scatter_m"?: 0.09, "turn_deg"?: 2.6,  # random offset and turn of each grave in its row
+                     "clearing_m"?: 0, "clearings"?: 0}     # empty patches: this share of square cells of that size stays bare
 
 The locations and grave forms are illustrative, not a record of individual burials.
 """
@@ -194,6 +196,8 @@ def grave_field(model, frame):
     fill, aisle = float(p.get("fill", 0.85)), int(p.get("aisle_every", 6))
     crosses = float(p.get("crosses", 0.68 if style == "old" else 0.25))
     margin = float(p.get("margin_m", 2))
+    scatter, turn = float(p.get("scatter_m", 0.09)), float(p.get("turn_deg", 2.6)) * pi / 180
+    cell, clearings = float(p.get("clearing_m", 0)), float(p.get("clearings", 0))
     if min(spacing, gap, width, length, height, *stone) <= 0 or margin < 0:
         raise ValueError("Grave dimensions and spacing must be positive and the margin non-negative")
     outline = Polygon(frame["ring"], frame.get("courtyards", [])).buffer(0).buffer(-margin)
@@ -238,10 +242,12 @@ def grave_field(model, frame):
 
             family = form == "family"
             span = width * (2.12 if family else 1)
-            u = (x0 + x1 + (2 * col + 1 + family - columns) * spacing) / 2 + rng.uniform(-0.09, 0.09)
-            v = v0 + rng.uniform(-0.085, 0.085)
+            u = (x0 + x1 + (2 * col + 1 + family - columns) * spacing) / 2 + rng.uniform(-scatter, scatter)
+            v = v0 + rng.uniform(-scatter * 0.95, scatter * 0.95)
+            if cell > 0 and clearings > 0 and Random(f"{frame['id']}:clearing:{int(u // cell)}:{int(v // cell)}").random() < clearings:
+                continue
             x, z = round(u * ux - v * uz, 3), round(u * uz + v * ux, 3)
-            yaw = round(-angle + rng.uniform(-0.046, 0.046), 4)
+            yaw = round(-angle + rng.uniform(-turn, turn), 4)
             sx = round(rng.uniform(0.89, 1.1), 3)
             sy = round(rng.uniform(0.68, 1.33) if jewish else rng.uniform(0.8, 1.15), 3)
             sz = round(rng.uniform(0.93, 1.04), 3)
