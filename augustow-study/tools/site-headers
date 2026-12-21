@@ -5,3 +5,5 @@
   Cache-Control: public, max-age=31536000, immutable
 /generated/:scene/props-*
   Cache-Control: public, max-age=31536000, immutable
+/generated/:scene/pack-*
+  Cache-Control: public, max-age=31536000, immutable
