@@ -51,6 +51,10 @@ The stages track configuration values, code, files and upstream results. Changin
 
 A repeated `--tiles` build checks the contents of the existing render, properties and fact files before reusing them. Keep the output directory between runs. A changed model or terrain window can rebuild just the affected tiles. Large batches of changed tiles are compressed and written in parallel. Builds targeting the same district directory run one at a time.
 
+### Fewer files to publish
+
+Static hosts limit the number of files of one site (Cloudflare Workers static assets: 20,000 per version), and every leaf is two files. A large area of small tiles is mostly woods, fields and water, so the area option `"tile_packs": {"block": 4}` joins the leaves without buildings or architecture into packs of up to 4 × 4 tiles of the grid (`"max_bytes"` caps one pack, 8 MiB by default; `true` takes both defaults). Leaves with buildings stay single files. Packing is the last step of a `--tiles` build, after the round trip has been verified; the build then checks every packed file against its name again, and the next build unpacks first, so the tile receipts above still apply. Format and readers: [harness/tile_packs.py](../harness/tile_packs.py) and [game/src/tile-pack.js](../game/src/tile-pack.js). A pack file is named by its hash like the tiles, so a host can cache it for good. Off by default.
+
 Stage-cache entries written before entry ids covered the stored contents are not read: the first build of every district after that update runs cold once.
 
 Use `--no-stage-cache` to recompute stages, models, tiles and facts without reading or updating build receipts. Use `--cache` or `CITY_CACHE` to select an external directory you own. The defaults are `~/Library/Application Support/Tyaicoon/sources` on macOS and `$XDG_DATA_HOME/tyaicoon/sources` on Linux, falling back to `~/.local/share/tyaicoon/sources`. Intermediate data lives under `.stages/`. Keep the cache local and separate from any files you publish.
