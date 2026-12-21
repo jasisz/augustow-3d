@@ -4,16 +4,15 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 3116 | 0 | 87 | 5397 |
-| boki | 2 | 980 | 2221 | 5397 |
-| tył | 0 | 45 | 3158 | 5397 |
+| front | 3121 | 0 | 87 | 5392 |
+| boki | 2 | 980 | 2226 | 5392 |
+| tył | 0 | 45 | 3163 | 5392 |
 | wiek | 117 | 3251 | 5018 | 214 |
 
 ## Zabytki
 
 | Budynek | Czego brakuje | Skąd wygląd | Skąd wiek | Gdzie |
 |---|---|---|---|---|
-| ul. Wojska Polskiego 18 (245868092) | front, boki, tył | zamazany w Street View (wrzesień 2017, jedyny rocznik), brak zdjęcia na Commons | rejestr zabytków | 53.84172, 22.97681 |
 | Bazylika Najświętszego Serca Pana Jezusa (220584432) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84291, 22.98136 |
 | Hospicjum w dawnych koszarach, ul. 1 Pułku Ułanów Krechowieckich 17 (245272741) | boki, tył | Street View | rejestr zabytków | 53.85798, 23.00888 |
 | Dom Turysty (Zajazd Hetman), ul. Sportowa 1 (245170407) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.86200, 22.99923 |
@@ -73,6 +72,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Kamienica, Rynek Zygmunta Augusta 16 (244868319) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84340, 22.97747 |
 | Kamienica, ul. Wojska Polskiego 5 (1085184675) | boki, tył | Street View | rejestr zabytków | 53.84251, 22.97833 |
 | Dom parterowy, ul. 3 Maja 31 (244949319) | boki, tył | Street View | rejestr zabytków | 53.84257, 22.98473 |
+| Dom ze sklepem, ul. Wojska Polskiego 9 (245870128) | boki, tył | Street View | rejestr zabytków | 53.84229, 22.97810 |
 
 ## Domy zrobione ręcznie, ale z frontem zgadniętym
 
@@ -163,7 +163,6 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Budynek | Czego brakuje | Skąd wygląd | Skąd wiek | Gdzie |
 |---|---|---|---|---|
-| ul. Wojska Polskiego 18 (245868092) | front, boki, tył | zamazany w Street View (wrzesień 2017, jedyny rocznik), brak zdjęcia na Commons | rejestr zabytków | 53.84172, 22.97681 |
 
 ## Największe budynki z ogólnego przepisu
 

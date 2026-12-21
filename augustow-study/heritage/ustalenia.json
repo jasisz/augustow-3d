@@ -85,10 +85,18 @@
  },
  "245868092": {
   "front": [
-   0,
-   "zamazany w Street View (wrzesień 2017, jedyny rocznik), brak zdjęcia na Commons"
+   3,
+   "zdjęcie właściciela z czerwca 2023, na wprost z drugiej strony ulicy"
   ],
-  "note": "zabytek: potrzebne zdjęcie frontu od Wojska Polskiego"
+  "sides": [
+   1,
+   "nie widziane: szczyty zgadnięte"
+  ],
+  "back": [
+   1,
+   "nie widziany, zgadnięty"
+  ],
+  "note": "zabytek: odsłonięta cegła w jasne pasy (styl augustowski), front ze zdjęcia; boki i tył zgadnięte"
  },
  "440039735": {
   "sides": [
