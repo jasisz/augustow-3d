@@ -7,3 +7,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /generated/:scene/pack-*
   Cache-Control: public, max-age=31536000, immutable
+# Binary tiles (.ctb): Cloudflare compresses by content type, and this is the binary one on its list.
+/generated/:scene/*.ctb
+  Content-Type: application/x-protobuf

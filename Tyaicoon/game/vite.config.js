@@ -1,3 +1,4 @@
+import {buildCredits} from './scripts/lib/credit-build.mjs';
 import {execFileSync,execSync} from 'node:child_process';
 import {createReadStream, mkdtempSync, readdirSync, readFileSync, rmSync, statSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -134,20 +135,20 @@ function demoSite() {
       run('package',id,'--out',join(temp,'site'));
       server.middlewares.use('/generated/', (req,res) => {
         const path = req.url.split('?')[0];
-        if (!/^\/?[a-z0-9-]+-tiles\/(facts\/)?[a-z0-9-]+\.json$/.test(path)) {
+        if (!/^\/?[a-z0-9-]+-tiles\/((facts\/)?[a-z0-9-]+\.json|[a-z0-9-]+\.ctb)$/.test(path)) {
           res.writeHead(404).end();
           return;
         }
         const file = join(temp,'site','generated',path);
         if (!statSync(file,{throwIfNoEntry:false})?.isFile()) return res.writeHead(404).end();
-        res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});
+        res.writeHead(200,{'Content-Type':path.endsWith('.json') ? 'application/json' : 'application/octet-stream','Cache-Control':'no-store'});
         createReadStream(file).pipe(res);
       });
     },
   };
 }
 
-export default defineConfig(({command,mode}) => {
+export default defineConfig(async ({command,mode}) => {
   const build = command === 'build' ? buildId() : null;
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const scene = process.env.VITE_DEFAULT_SCENE || '/generated/harbor-tiles/scene.json';
@@ -174,7 +175,8 @@ export default defineConfig(({command,mode}) => {
     // Workers are classic scripts, which cannot be split into chunks: the roof simplifier that the tile worker loads
     // with import() (geometry-optimize.js) is bundled into it. `worker.format: 'es'` would keep it a lazy chunk.
     worker: {rollupOptions: {output: {inlineDynamicImports: true}}},
-    define: build ? {__TILE_GENERATOR__: JSON.stringify(generatorHash()), __BUILD__: JSON.stringify(build)} : {},
+    define: {__CREDIT_PEOPLE__:JSON.stringify(await buildCredits(root)),
+      ...(build ? {__TILE_GENERATOR__: JSON.stringify(generatorHash()), __BUILD__: JSON.stringify(build)} : {})},
     plugins: [demoSite(),pageLanguage(manifest?.language, manifest?.page_title),startPageScript(opening, initialClock),
       process.env.VITE_CITY_TRAVEL==='1' && {name:'city-travel',
         transformIndexHtml:()=>[{tag:'meta',attrs:{name:'tyaicoon-city',content:'1'},injectTo:'head'}]},

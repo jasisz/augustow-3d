@@ -28,6 +28,7 @@
  "tile_packs": {
   "block": 4
  },
+ "binary_tiles": true,
  "architecture_file": "architecture-dawny.json",
  "intro_file": "intro.json",
  "building_overrides": {
@@ -3726,6 +3727,18 @@
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-246792064": {
+   "height_m": 4.9,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#bcb7b0",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   }
   },
   "building-osm-way-246793169": {
    "height_m": 5.7,
@@ -7832,11 +7845,9 @@
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "finish": {
-    "roof_color": "#6a6256",
+    "roof_color": "#929394",
     "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)",
-    "family": "timber",
-    "wall_color": "#87775f"
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
   },
   "building-osm-way-439610312": {
@@ -9180,6 +9191,23 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
+  "building-osm-way-440236572": {
+   "height_m": 7.3,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#b8b9b2",
+    "roof_color": "#bfbdb7",
+    "family": "timber",
+    "type": "drewniany",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
   "building-osm-way-440236578": {
    "height_m": 6.4,
    "height_status": "Derived",
@@ -9651,6 +9679,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-440237242": {
+   "absent": true,
+   "evidence": "Not a building: the map keeps here the rest of an older outline cut by the newer one of 3 Maja 51, an angle four metres deep along its front; Street View of September 2024 shows the bare pavement before the white front of no. 51, and nothing else stands there.",
    "height_m": 10.2,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",

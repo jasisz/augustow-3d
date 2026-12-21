@@ -14,7 +14,8 @@
 
 import * as THREE from 'three';
 import {measureStream} from './perf.js';
-import {fetchTile, tileFileUrl} from './tile-pack.js';
+import {createPackSource, packMember, tileFileUrl} from './tile-pack.js';
+import {parseTile} from './tile-binary.js';
 import {createSharedResources, createTileBuilder, wrapV1} from './tile-build.js';
 export {warmTileDownloads} from './tile-build.js';
 import {createTileLighting} from './tile-lighting.js';
@@ -205,6 +206,9 @@ export function estimateBytes(root, shared = new Set()) {
 // pick BVHs (built later in idle time, so estimated from the triangle count), plus JS objects measured
 // once with heap snapshots: about 2 kB per tree (records, matrices, colours, per-part arrays) and up to
 // 3 bytes per byte of a parsed render file (1.2-3.3x for the Tyaicoon and pilot tiles).
+// These figures, and the costs below, were measured against JSON render files. A binary tile (tile-binary.js) is a fraction
+// of that size and builds the same geometry, so its manifest entry has the size of its JSON as well (`json_bytes`).
+export const renderSize = entry => entry.json_bytes ?? entry.bytes;
 export const HEAP_PER_TREE = 2048;
 export const HEAP_PER_RENDER_BYTE = 3;
 // A tile's cost before it is built (the ceiling, phones): max(GPU, heap) per byte of its render file, measured on
@@ -277,9 +281,9 @@ export function heapBytes(result, {shared = new Set(), renderBytes = 0} = {}) {
 const abortError = () => Object.assign(new Error('Tile load cancelled'), {name: 'AbortError'});
 
 async function defaultFetchJson(url, signal) {
-  const response = await fetchTile(url, {signal});
+  const response = await fetch(url, {signal});
   if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
-  return response.json();
+  return parseTile(await response.arrayBuffer());
 }
 
 // A long street belongs to one tile and can run far beyond its square. Within this distance of the eye, a tile is
@@ -465,7 +469,10 @@ const FAILED_TRIES = 6;  // a weak connection drops the same tile more than once
 export function createTileManager(options) {
   const {manifest, builder, parent, onChange = () => {}} = options;
   const frame = options.frame ?? sceneFrame(manifest);
-  const fetchJson = options.fetchJson ?? defaultFetchJson;
+  // A member of a tile pack comes from the builder's download worker, which holds each pack once (tile-pack.js).
+  const fetchPacked = builder.fetchPacked ?? createPackSource().fetchMember;
+  const fetchJson = options.fetchJson ?? (async (url, signal) => packMember(url)
+    ? parseTile(await fetchPacked(url, signal)) : defaultFetchJson(url, signal));
   const maxFetches = options.maxFetches ?? 6;
   // Phones (device profile): parents above maxParentLevel are never selected, and at most maxParentBuilds
   // parents load at once (a parent build merges several leaves' render files in a worker: two at a time held
@@ -594,7 +601,7 @@ export function createTileManager(options) {
   const idleUnloadMs = options.idleUnloadMs ?? Infinity;
   let nextReleaseAt = Infinity;
   const resolve = file => new URL(file, new URL(options.baseUrl ?? '.', globalThis.location?.href ?? 'http://localhost/')).href;
-  // A leaf's render file; a packed leaf's is a slice of its pack (tile-pack.js).
+  // A leaf's render file; for a packed leaf, its slice of the pack (tile-pack.js).
   const leafUrl = entry => tileFileUrl(entry, 'file', resolve);
   const index = tileIndex(manifest, frame, {
     hlod: options.hlod !== false && Boolean(builder.buildParent), contentBounds: ceilingBytes < Infinity, maxParentLevel,
@@ -652,7 +659,7 @@ export function createTileManager(options) {
     return model * Math.max(1, measured?.scale ?? 1) * PARENT_COST_MARGIN;
   }
   function measureParent(record) {
-    const files = (record.entry.leaves ?? []).reduce((sum, leaf) => sum + (leaf.bytes ?? 0), 0);
+    const files = (record.entry.leaves ?? []).reduce((sum, leaf) => sum + (renderSize(leaf) ?? 0), 0);
     const scale = record.bytes / parentCostModel(record.level, files);
     const measured = parentMeasures.get(record.level);
     parentMeasures.set(record.level, measured
@@ -666,10 +673,10 @@ export function createTileManager(options) {
     if (record.lastBytes) return record.lastBytes;
     const entry = record.entry;
     if (entry.parent) {
-      const files = (entry.leaves ?? []).reduce((sum, leaf) => sum + (leaf.bytes ?? 0), 0);
+      const files = (entry.leaves ?? []).reduce((sum, leaf) => sum + (renderSize(leaf) ?? 0), 0);
       if (parentCost === 'level') return predictedParentBytes(record.level, files);
       if (files) return files * PARENT_COST_PER_LEAF_FILE_BYTE;
-    } else if (entry.bytes) return entry.bytes * LEAF_COST_PER_FILE_BYTE;
+    } else if (renderSize(entry)) return renderSize(entry) * LEAF_COST_PER_FILE_BYTE;
     let built = 0, sum = 0;
     for (const other of loaded()) { built++; sum += other.bytes; }
     return built ? sum / built : 0;
@@ -790,7 +797,7 @@ export function createTileManager(options) {
 
   const sharedSet = () => (typeof options.shared === 'function' ? options.shared() : options.shared) ?? new Set();
   function measure(record) {
-    const renderBytes = record.entry.parent ? 0 : record.entry.bytes ?? 0;
+    const renderBytes = record.entry.parent ? 0 : renderSize(record.entry) ?? 0;
     record.heapBytes = heapBytes(record.result, {shared: sharedSet(), renderBytes});
     record.bytes = Math.max(record.gpuBytes ?? 0, record.heapBytes);
   }
@@ -833,7 +840,6 @@ export function createTileManager(options) {
   }
 
   // A leaf's render file; one already downloaded (or downloading) as a parent input is taken from the builder.
-  const textDecoder = new TextDecoder();
   // Raw bytes of recently loaded leaf files, kept up to rawCacheBytes (device profile), least recently used first out:
   // a camera walking the same ground released and fetched the same leaves again every pass (REPORT.md section 31).
   // Bounded per profile, so it does not grow with the city.
@@ -856,7 +862,7 @@ export function createTileManager(options) {
   // A transfer detaches the buffer. Only copy files the cache will reuse.
   function leafInput(buffer, retained) {
     if (builder.acceptsLeafBytes) return {render: null, bytes: retained ? buffer.slice(0) : buffer};
-    return {render: JSON.parse(textDecoder.decode(buffer))};
+    return {render: parseTile(buffer)};
   }
   async function fetchLeaf(url, signal) {
     if (signal.aborted) throw abortError();
@@ -872,9 +878,12 @@ export function createTileManager(options) {
     if (!buffer) {
       if (signal.aborted) throw abortError();
       if (options.fetchJson || (!builder.acceptsLeafBytes && !rawCacheBytes)) return {render: await fetchJson(url, signal)};
-      const response = await fetchTile(url, {signal});
-      if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
-      buffer = await response.arrayBuffer();
+      if (packMember(url)) buffer = await fetchPacked(url, signal);
+      else {
+        const response = await fetch(url, {signal});
+        if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
+        buffer = await response.arrayBuffer();
+      }
     }
     if (signal.aborted) throw abortError();
     return leafInput(buffer, keepRaw(url, buffer));

@@ -5,6 +5,7 @@ import {surface, streetTexture} from './terrain-palette.js';
 import {entryIndexAt, entryTriangles} from './feature-ranges.js';
 import {LANDMARK_BASE_SHARE, LANDMARK_TIER_SIZES, tierOfSize, tieredEntryIndexAt, tieredEntryRange} from './landmark-tiers.js';
 import {meshElements, orientedSecondExtent, partElementSize} from './landmark-elements.js';
+import {meshArrays} from './mesh-arrays.js';
 
 // Selection tint. Must stay equal to the emissive colour the viewer used before materials were shared.
 export const LANDMARK_HIGHLIGHT_EMISSIVE = 0x1a2924;
@@ -119,8 +120,8 @@ export function setLandmarkHighlight(object, on) {
   }
 }
 
-// Each assembled landmark has one draw call and one picking target.
-function geometryForPart(part) {
+// Each assembled landmark has one draw call and one picking target. `mesh` is meshArrays(part) of a mesh part.
+function geometryForPart(part, mesh) {
   let geometry;
   switch (part.kind) {
     case 'fascia-letters':
@@ -128,8 +129,8 @@ function geometryForPart(part) {
       break;
     case 'mesh':
       geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.Float32BufferAttribute(part.vertices.flat(), 3));
-      geometry.setIndex(part.faces.flat());
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(mesh.xyz, 3));
+      geometry.setIndex(new THREE.BufferAttribute(mesh.index, 1));
       break;
     case 'beam': {
       const start = new THREE.Vector3(...part.start);
@@ -166,27 +167,53 @@ function geometryForPart(part) {
 // normals there would skew the joint spacing or make the wall fail the vertical test.
 // The recipe surface batches already use distinct vertices per face and stay indexed.
 function sharesCrease(points, index) {
-  const normals = [];
-  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const normals = new Float64Array(points.count * 3), known = new Uint8Array(points.count);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), normal = new THREE.Vector3();
   for (let i = 0; i < index.count; i += 3) {
     a.fromBufferAttribute(points, index.getX(i));
     b.fromBufferAttribute(points, index.getX(i + 1));
     c.fromBufferAttribute(points, index.getX(i + 2));
-    const normal = THREE.Triangle.getNormal(a, b, c, new THREE.Vector3());
+    THREE.Triangle.getNormal(a, b, c, normal);
     for (let j = i; j < i + 3; j++) {
-      const v = index.getX(j);
-      if (normals[v] && normals[v].dot(normal) < .99999) return true;
-      normals[v] = normal;
+      const v = index.getX(j), n = 3 * v;
+      if (known[v] && normals[n] * normal.x + normals[n + 1] * normal.y + normals[n + 2] * normal.z < .99999) return true;
+      known[v] = 1;
+      normals[n] = normal.x; normals[n + 1] = normal.y; normals[n + 2] = normal.z;
     }
   }
   return false;
 }
 
+// THREE.BufferGeometry.computeVertexNormals for an indexed geometry, number for number (sums in single precision, a corner
+// used twice by one triangle keeps the last), without a method call per coordinate.
+function vertexNormals(p, index) {
+  const normals = new Float32Array(p.length);
+  for (let i = 0; i < index.length; i += 3) {
+    const a = 3 * index[i], b = 3 * index[i + 1], c = 3 * index[i + 2];
+    const cx = p[c] - p[b], cy = p[c + 1] - p[b + 1], cz = p[c + 2] - p[b + 2];
+    const ax = p[a] - p[b], ay = p[a + 1] - p[b + 1], az = p[a + 2] - p[b + 2];
+    const x = cy * az - cz * ay, y = cz * ax - cx * az, z = cx * ay - cy * ax;
+    if (a === b || b === c || a === c) {
+      const sums = [a, b, c].map(v => [normals[v] + x, normals[v + 1] + y, normals[v + 2] + z]);
+      [a, b, c].forEach((v, k) => normals.set(sums[k], v));
+      continue;
+    }
+    normals[a] += x; normals[a + 1] += y; normals[a + 2] += z;
+    normals[b] += x; normals[b + 1] += y; normals[b + 2] += z;
+    normals[c] += x; normals[c + 1] += y; normals[c + 2] += z;
+  }
+  for (let i = 0; i < normals.length; i += 3) {
+    const x = normals[i], y = normals[i + 1], z = normals[i + 2], scale = 1 / (Math.sqrt(x * x + y * y + z * z) || 1);
+    normals[i] = x * scale; normals[i + 1] = y * scale; normals[i + 2] = z * scale;
+  }
+  return normals;
+}
+
 // The element size in metres (landmark-elements.js) behind each triangle of one part's piece: a number when the whole part
 // is one element, else a Float64Array with one size per triangle (a mesh part is judged per connected component).
-function partSizes(part, piece, triangles) {
+function partSizes(part, mesh, piece, triangles) {
   if (part.kind === 'mesh') {
-    const {triangleElement, sizes} = meshElements(part.vertices, part.faces.flat());
+    const {triangleElement, sizes} = meshElements(mesh.xyz, mesh.index);
     const out = new Float64Array(triangles).fill(Infinity);
     for (let t = 0; t < triangles; t++) if (triangleElement[t] >= 0) out[t] = sizes[triangleElement[t]];
     return out;
@@ -203,15 +230,16 @@ function partSizes(part, piece, triangles) {
 // everything else are unchanged. A model with finishes (textured) is all base; `tiers` is null when nothing is below the base.
 export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {dropBelow = 0, tiers = false} = {}) {
   const [originX, originZ] = project(spec.origin);
-  const positions = [], colors = [], masonry = [], byFinish = new Map();
   const textured = spec.parts.some(p => p.street_finish);
-  const uvs = [];
-  const illumination = spec.parts.some(p => p.illumination) ? [] : null;
+  const lit = spec.parts.some(p => p.illumination);
   const roles = {'window':1,'cool wash':2,'warm wash':3,'warm aperture':4};
   const tierSizes = tiers && !textured ? (Array.isArray(tiers) ? tiers : LANDMARK_TIER_SIZES) : null;
-  const tierBy = tierSizes ? new Map() : null;
+  // The pieces first, so that every array below is made once, at its size.
+  const pieces = [], byFinish = new Map();
+  let vertices = 0, corners = 0;
   for (const part of spec.parts) {
-    const piece = geometryForPart(part);
+    const mesh = part.kind === 'mesh' ? meshArrays(part) : null;
+    const piece = geometryForPart(part, mesh);
     if (!piece) continue;
     if (dropBelow) {
       piece.computeBoundingBox();
@@ -221,76 +249,88 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
         continue;
       }
     }
-    const offset = positions.length / 3;
-    const finish = part.street_finish;
-    if (!byFinish.has(finish)) byFinish.set(finish, []);
-    const indices = byFinish.get(finish);
-    const color = new THREE.Color(surface[finish] ?? part.color);
     const pattern = {brick: 1, timber: 2, timber_upright: 3, timber_rise: 4, timber_fall: 5}[part.pattern] ?? 0;
     const points = piece.getAttribute('position'), index = piece.getIndex();
     const expand = pattern !== 0 && part.kind === 'mesh' && sharesCrease(points, index);
-    const count = expand ? index.count : points.count;
-    for (let vertex = 0; vertex < count; vertex++) {
-      const i = expand ? index.getX(vertex) : vertex;
-      const x = points.getX(i) + originX, z = points.getZ(i) + originZ;
-      positions.push(x, points.getY(i) + baseAt(x, z), z);
-      colors.push(color.r, color.g, color.b);
-      masonry.push(pattern);
-      if (illumination) {
-        // `samples` (one per vertex of a mesh part) keeps each pane of a merged glass mesh lit or dark as a whole.
-        const sample = part.center || (part.samples?.length === points.count ? part.samples[i] : null) || [points.getX(i),points.getY(i),points.getZ(i)];
-        illumination.push(roles[part.illumination] || 0,...sample);
+    const count = expand ? index.count : points.count, length = index?.count ?? points.count;
+    const finish = part.street_finish;
+    if (!byFinish.has(finish)) byFinish.set(finish, {length: 0, pieces: []});
+    const group = byFinish.get(finish);
+    const entry = {part, mesh, piece, points, index: index?.array ?? null, expand, pattern, count, length, offset: vertices};
+    pieces.push(entry);
+    group.pieces.push(entry);
+    group.length += length;
+    vertices += count;
+    corners += length;
+  }
+  const positions = new Float32Array(3 * vertices), colors = new Float32Array(3 * vertices), masonry = new Uint8Array(vertices);
+  const uvs = textured ? new Float32Array(2 * vertices) : null, illumination = lit ? new Float32Array(4 * vertices) : null;
+  for (const {part, mesh, points, index, expand, pattern, count, offset} of pieces) {
+    const color = new THREE.Color(surface[part.street_finish] ?? part.color);
+    const role = roles[part.illumination] || 0, source = points.array;
+    // `samples` (one per vertex of a mesh part) keeps each pane of a merged glass mesh lit or dark as a whole.
+    const samples = lit && !part.center ? mesh?.samples ?? null : null;
+    masonry.fill(pattern, offset, offset + count);
+    for (let vertex = 0, v = offset; vertex < count; vertex++, v++) {
+      const i = 3 * (expand ? index[vertex] : vertex);
+      const x = source[i] + originX, z = source[i + 2] + originZ;
+      positions[3 * v] = x; positions[3 * v + 1] = source[i + 1] + baseAt(x, z); positions[3 * v + 2] = z;
+      colors[3 * v] = color.r; colors[3 * v + 1] = color.g; colors[3 * v + 2] = color.b;
+      if (lit) {
+        const from = part.center ?? samples ?? source, at = part.center ? 0 : i;
+        illumination[4 * v] = role;
+        illumination[4 * v + 1] = from[at]; illumination[4 * v + 2] = from[at + 1]; illumination[4 * v + 3] = from[at + 2];
       }
-      if (textured) uvs.push((x + uvOrigin[0]) / 1.5, (z + uvOrigin[1]) / 1.5);
+      if (textured) { uvs[2 * v] = (x + uvOrigin[0]) / 1.5; uvs[2 * v + 1] = (z + uvOrigin[1]) / 1.5; }
     }
-    for (let i = 0; i < (index?.count ?? points.count); i++) {
-      indices.push(offset + (index && !expand ? index.getX(i) : i));
-    }
-    if (tierBy) {
-      if (!tierBy.has(finish)) tierBy.set(finish, []);
-      const list = tierBy.get(finish), triangles = (index?.count ?? points.count) / 3;
-      const size = partSizes(part, piece, triangles);
-      for (let t = 0; t < triangles; t++) list.push(typeof size === 'number' ? size : size[t]);
-    }
-    piece.dispose();
   }
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   // Keep the vertex layout identical so plain and patterned landmarks batch together.
-  geometry.setAttribute('masonry', new THREE.Uint8BufferAttribute(masonry, 1));
-  if (illumination) geometry.setAttribute('nightSurface',new THREE.Float32BufferAttribute(illumination,4));
-  if (textured) geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  let offset = 0;
-  const finishes = [];
-  for (const [name, indices] of byFinish) {
-    if (textured) geometry.addGroup(offset, indices.length, finishes.length);
-    offset += indices.length;
+  geometry.setAttribute('masonry', new THREE.BufferAttribute(masonry, 1));
+  if (lit) geometry.setAttribute('nightSurface', new THREE.BufferAttribute(illumination, 4));
+  if (textured) geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  // 65535 restarts a primitive, so an index that would hold it is written in 32 bits.
+  const Index = vertices > 65535 ? Uint32Array : Uint16Array;
+  const order = new Index(corners), finishes = [], sizeOf = tierSizes ? new Float64Array(corners / 3) : null;
+  let at = 0;
+  for (const [name, group] of byFinish) {
+    if (textured) geometry.addGroup(at, group.length, finishes.length);
     finishes.push(name ?? null);
+    for (const {part, mesh, piece, index, expand, length, offset} of group.pieces) {
+      if (sizeOf) {
+        const size = partSizes(part, mesh, piece, length / 3);
+        if (typeof size === 'number') sizeOf.fill(size, at / 3, (at + length) / 3);
+        else sizeOf.set(size, at / 3);
+      }
+      for (let i = 0; i < length; i++) order[at++] = offset + (index && !expand ? index[i] : i);
+      piece.dispose();
+    }
   }
-  const order = [...byFinish.values()].flat();
-  geometry.setIndex(order);
-  geometry.computeVertexNormals();
+  geometry.setIndex(new THREE.BufferAttribute(order, 1));
+  geometry.setAttribute('normal', new THREE.BufferAttribute(vertexNormals(positions, order), 3));
   if (!tierSizes) return {geometry, finishes: textured ? finishes : null};
   // The normals are summed in the original triangle order above, so they do not depend on the tiers; only the index changes.
   // A model keeps its own largest elements whatever their absolute size: everything at least LANDMARK_BASE_SHARE of the
   // model's largest element is base, so a small memorial made only of small pieces never loses its body far away.
-  const sizeOf = [...tierBy.values()].flat();
   let largest = 0;
   for (const size of sizeOf) if (Number.isFinite(size) && size > largest) largest = size;
-  const tierOf = sizeOf.map(size => (size >= largest * LANDMARK_BASE_SHARE ? 0 : tierOfSize(size, tierSizes)));
-  const counts = new Array(tierSizes.length + 1).fill(0);
-  for (const tier of tierOf) counts[tier]++;
+  const tierOf = new Uint8Array(sizeOf.length), counts = new Array(tierSizes.length + 1).fill(0);
+  for (let t = 0; t < tierOf.length; t++) {
+    tierOf[t] = sizeOf[t] >= largest * LANDMARK_BASE_SHARE ? 0 : tierOfSize(sizeOf[t], tierSizes);
+    counts[tierOf[t]]++;
+  }
   if (counts[0] === tierOf.length || tierOf.length * 3 !== order.length) return {geometry, finishes: null, tiers: null};
-  const starts = [], sorted = new Array(order.length);
+  const starts = [], sorted = new Index(order.length);
   let run = 0;
   for (const count of counts) { starts.push(run); run += count * 3; }
   for (let t = 0; t < tierOf.length; t++) {
-    const at = starts[tierOf[t]];
+    const to = starts[tierOf[t]];
     starts[tierOf[t]] += 3;
-    sorted[at] = order[3 * t]; sorted[at + 1] = order[3 * t + 1]; sorted[at + 2] = order[3 * t + 2];
+    sorted[to] = order[3 * t]; sorted[to + 1] = order[3 * t + 1]; sorted[to + 2] = order[3 * t + 2];
   }
-  geometry.setIndex(sorted);
+  geometry.setIndex(new THREE.BufferAttribute(sorted, 1));
   return {geometry, finishes: null, tiers: {counts, sizes: tierSizes}};
 }
 

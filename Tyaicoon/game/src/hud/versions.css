@@ -17,10 +17,13 @@
 .game-view .hud:has(.hud-versions) .entry-hint { top: 74px; }
 .game-view .hud:has(.hud-seasons) .entry-hint { top: 118px; }
 .game-view .hud:has(.hud-search[data-open="true"]) .hud-versions { opacity: 0; pointer-events: none; }
+/* The weather panel (weather.css) opens below the bars where it would lie over them. */
+@media (max-width: 1120px) and (min-height: 501px) { .game-view .hud:has(.hud-seasons) .weather-dialog { top: 118px; max-height: calc(100% - 246px); } }
 @media (max-width: 620px) {
   .game-view .hud .hud-versions { left: 8px; top: 62px; transform: none; }
   .game-view .hud:has(.hud-versions) .entry-hint { top: 22px; }
   .game-view .hud .hud-seasons { top: 114px; }
+  .game-view .hud:has(.hud-seasons) .weather-dialog { top: 166px; max-height: calc(100% - 288px); }
 }
 
 #version-fade { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 1; transition: opacity 1.8s ease-in-out; }

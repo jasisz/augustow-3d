@@ -16,6 +16,7 @@ from tempfile import TemporaryDirectory
 
 from .atlas_io import read_detail
 from .context import write_json
+from .tile_binary import is_binary, loads
 from .scene_tiles import (Frame, encode, layer_index, merge_feature, spec_bounds,
                           split_feature, split_spec, store, union)
 
@@ -433,6 +434,8 @@ def geometry_only(out, old, src, atlas, dest, manifest, block, logs):
 
 
 def update_tiles(out, src, dest, manifest, frame, changes, models, additions, owners, before_counts, cleared):
+    if any(t.get("pack") for t in manifest["tiles"]):
+        raise ValueError("Unpack the tile packs first: python -m harness.tile_packs unpack <bundle>")
     removed = set()
     touched, seen_hosts, seen_models = [],set(),set()
     def cell(f):
@@ -445,9 +448,10 @@ def update_tiles(out, src, dest, manifest, frame, changes, models, additions, ow
     for t in manifest["tiles"]:
         x,z = t["column"], t["row"]
         raw = (src/component(t["file"])).read_bytes()
-        if (x,z) not in cells and not pattern.search(raw):
+        # A binary tile keeps no text for the identifiers that follow from a position, so it is always read.
+        if (x,z) not in cells and not is_binary(raw) and not pattern.search(raw):
             continue
-        tile = json.loads(raw)
+        tile = loads(raw)
         bs = {f["id"]:i for i,f in enumerate(tile["buildings"])}
         geo = {f["id"] for f in tile["geography"]}
         new = [f for f in additions.values() if cell(f)==(x,z)]
@@ -503,7 +507,9 @@ def update_tiles(out, src, dest, manifest, frame, changes, models, additions, ow
         for category in ("geography","architecture","buildings","vegetation"):
             manifest["totals"][category] += len(tile[category])-t["counts"][category]
             t["counts"][category] = len(tile[category])
-        t["file"],t["bytes"],t["gzip_bytes"],_ = store(dest,f"tile-{x}-{z}",tile)
+        t["file"],t["bytes"],t["gzip_bytes"],_ = store(dest,f"tile-{x}-{z}",tile,manifest.get("binary_tiles"))
+        if "json_bytes" in t:
+            t["json_bytes"] = len(encode(tile))
         t["props"],t["props_bytes"],t["props_gzip_bytes"],_ = store(dest,f"props-{x}-{z}",props)
         touched.append(f"{x},{z}")
     if cleared != removed:

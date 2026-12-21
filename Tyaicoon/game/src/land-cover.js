@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {surface} from './terrain-palette.js';
 import {toneAtNight} from './building-light.js';
 import {bankMaterial} from './shoreline.js';
+import {eachPolygon} from './parcel-rings.js';
 import overlays from '../../configs/terrain/overlays.json' with {type: 'json'};
 
 const overlayTextures = new Map();
@@ -83,21 +84,16 @@ export function rasterParcels(features, bbox, width, height, makeCanvas = defaul
   for (const feature of features) {
     const style = materials[feature.properties.cover];
     if (!style) continue;
-    const geometry = feature.geometry;
-    const polygons = geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates];
-    for (const rings of polygons) {
+    eachPolygon(feature.geometry, polygon => {
       const path = new Path2D();
-      for (const ring of rings) {
-        ring.forEach(([lon, lat], index) => {
-          const x = (lon - west) / (east - west) * width - left;
-          const y = (north - lat) / (north - south) * height - top;
-          if (index === 0) path.moveTo(x, y);
-          else path.lineTo(x, y);
-        });
-        path.closePath();
-      }
+      polygon((lon, lat, index) => {
+        const x = (lon - west) / (east - west) * width - left;
+        const y = (north - lat) / (north - south) * height - top;
+        if (index === 0) path.moveTo(x, y);
+        else path.lineTo(x, y);
+      }, () => path.closePath());
       paths.push([path, style, PAINT_COVERS.has(feature.properties.cover), isAirfieldParcel(feature)]);
-    }
+    });
   }
   const bleed = bleedWidth(bbox, width);
   function draw(styleIndex) {
