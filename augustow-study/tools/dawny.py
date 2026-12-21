@@ -824,7 +824,9 @@ def main():
     area.setdefault("gone_ways", []).append(dict(way="1314900512", evidence="The Soviet war cemetery opened in 1949, after this view."))
     area.update(id="augustow-dawny", title="Domy Augustowa · dawniej", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
                 water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides,
-                grave_field={"style": "old"})
+                grave_field={"style": "old"},
+                # tiles without buildings (forest, fields, lakes) are joined into packs: far fewer files to publish
+                tile_packs=area.get("tile_packs") or {"block": 4})
     # Winters were longer then: snow from late November to the first days of April (the cold years before the 1950s), so the old
     # view keeps its snow longer than today's calendar
     area.setdefault("experience", {})["seasons"] = {"spring": "04-05", "summer": "06-10", "autumn": "09-10", "winter": "11-20"}

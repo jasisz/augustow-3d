@@ -21,6 +21,7 @@
 // concurrency: downloads started at once. Above the browser's six connections per host on purpose: the next
 // download starts from a main-thread callback, which waits while the main thread is busy at start-up, so a
 // deeper queue keeps the link busy (with 6 the link idled between downloads).
+import {fetchTile} from './tile-pack.js';
 export function createPrefetcher({fetch: fetchBody = defaultFetch, concurrency = 16, onReady = () => {}} = {}) {
   const entries = new Map();  // url -> {state: queued|loading|done|failed|taken, buffer, controller, claims, rank}
   let loading = 0;
@@ -176,7 +177,7 @@ export function createPrefetcher({fetch: fetchBody = defaultFetch, concurrency =
 }
 
 async function defaultFetch(url, signal) {
-  const response = await fetch(url, {signal});
+  const response = await fetchTile(url, {signal});
   if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
   return response.arrayBuffer();
 }
