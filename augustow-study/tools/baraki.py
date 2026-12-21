@@ -3,6 +3,7 @@
 Plans come from OpenStreetMap, heights from the national elevation model (GUGiK), looks from Street View, which is a visual reference only: nothing of it is kept here.
 Most houses of the 1970s and 1980s follow a few types, so one call describes a house: its measured box and roof stand in the tables below, the call adds colours, rows of windows, balconies and the fence.
 """
+from cegla import banded_brick
 
 # number: (way, longitude, latitude, plot edge (distance of both front corners from the middle of the road, width, distance of the fence, ground there), main box, eaves, ridge, roof, ridge direction, other parts)
 WAWRA = {
@@ -1872,9 +1873,11 @@ def pradzynskiego(h, today):
     home("21", "Niski biały dom przy samym chodniku", "a low white house right at the pavement under a broad roof of dark corrugated sheet, two windows in a long smooth wall.", "the front, " + then, "#dcdad5", "#4a4c50", "#b5b0a6", [(2.6, 1.4, "g"), (8.2, 1.3, "g")], age="1945 to 1970 by its form, renewed since.", b=.3, floors=1, high=1.5, box=(0, 10.7, 0, 9.1), peak=(3.2, 6.9), over=.6, frame="#b5aaa0", chim=[(5.2, 6.0, 7.1)], edge=[dict(kind="bars", color="#8a4a40", high=1.4, a=-5, b=-.4)])
 
     def brick22(o):
-        for k in range(22):
-            for d, a, b in ((0, 1.3, 7.6), (3.3, 7.6, 9.9)):
-                o.box("front", d, a, b, 0, .012, 1.9 + .32 * k, 1.95 + .32 * k, "#cda58f") if 1.9 + .32 * k < (8.3 if d == 0 else 7.6) else None
+        put = lambda side, line, *a, pattern=None: o.box(side, line, *a, pattern=pattern)  # noqa: E731
+        for d, a, b, top, seed in ((0, 1.3, 7.6, 8.35, 221), (3.3, 7.6, 9.9, 7.65, 222)):    # thin cream courses, the Augustów way (cegla.py)
+            banded_brick("front", d, a, b, top, seed=seed, plinth=None, cornice=False, arches=False, low=1.9, brick="#a5503c",
+                         creams=("#cda58f", "#d2ae8a", "#c9a27e"), mottle=("#97452f", "#ad5a42", "#9b4a3a", "#b4624a"),
+                         band=(.05, .09), spacing=(.22, .3), broken=.5, patches=.6, pale=.8, put=put)
         o.block(-.2, 1.4, -.3, 3.0, 4.5, 4.65, "#8f857a", "#a59d92")
         o.rail("front", -.25, -.2, 1.35, 0, 4.65, iron, .95, .16)
         leaf(o, "front", .9, .7, 1.0, 1.8, 3.9, "#8a3030", white)

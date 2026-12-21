@@ -2780,9 +2780,12 @@ def own(what):
             "date": "2026-12-18", "status": "Estimated"}
 
 
+from cegla import banded_brick  # noqa: E402
+
 _Y, _R = "#d2b983", "#8c3b30"
 E.append(entry(245162696, "Dom ceglany, ul. 3 Maja 20", [22.9838466, 53.8426956], dict(
-    eave_m=7.4, plinth_m=0.5, blank=["left", "right"],
+    eave_m=7.4, plinth_m=0.5, facades=dict(left=dict(plain=True, openings=[]), right=dict(plain=True, openings=[])),  # not party walls: the
+    # banded brick shows on both; the east gable's own windows are blocks below, after the monument card
     colors=dict(wall=_R, side=_R, trim=_Y, plinth="#74322a", roof="#7f868a", gable=_R, glass="#5f6c73", door="#e8e6df",
                 frame="#f1efe8", rail="#2f2a28", chimney="#8a4034", stone="#74322a"),
     cornice=dict(height_m=0.4, dentils=True), string_courses_m=[3.95],
@@ -2790,15 +2793,28 @@ E.append(entry(245162696, "Dom ceglany, ul. 3 Maja 20", [22.9838466, 53.8426956]
              dict(sill_m=4.6, height_m=1.6, width_m=0.95, bays_t_m=[1.3, 3.15, 5.0])],
     front=dict(bays_t_m=[1.3, 3.15, 5.0], doors=[dict(t_m=3.15, width_m=1.0, height_m=2.4, steps=4)],
                balconies=[dict(t_m=4.0, width_m=3.0, level_m=4.3, depth_m=0.9)]),
+    # The front is clean red brick with a yellow frieze and banded corner piers; the side walls above the neighbours are
+    # banded the Augustów way (cegla.banded_brick), in the redder brick and paler yellow of this house.
     blocks=[dict(rect_m=[0.0, 6.3, -0.04, 0.0], from_m=6.5, to_m=7.0, color=_Y, top=_Y)] +
-           [dict(rect_m=[t0, t1, 0.0, 13.4], from_m=h, to_m=h + 0.22, color=_Y, top=_Y)
-            for t0, t1 in ((-0.04, 0.0), (6.3, 6.34)) for h in (4.5, 5.1, 5.7, 6.3, 6.9)],
+           banded_brick("left", 0.0, 0.0, 13.4, 7.2, [(2.5, .6, 2.6, 1.0), (2.5, .6, 6.2, 4.6), (4.6, .6, 9.0, 8.0), (8.8, .6, 9.0, 8.0)], seed=201, plinth=None,
+                        cornice=False, low=1.0, brick=_R, creams=(_Y, "#d8c08a", "#c9ad74"), mottle=("#7f3329", "#963f33", "#a24a38", "#843a2e"),
+                        band=(.14, .26), spacing=(.35, .5), upper=[(0.0, 13.4, 7.2, 10.7)], clip=lambda y: (6.7 - 6.7 * (11.0 - y) / 3.6, 6.7 + 6.7 * (11.0 - y) / 3.6)) +
+           banded_brick("right", 6.33, 0.0, 13.4, 7.2, seed=202, plinth=None, cornice=False, arches=False, low=4.45, brick=_R,          # the blind west wall above no. 22
+                        creams=(_Y, "#d8c08a", "#c9ad74"), mottle=("#7f3329", "#963f33", "#a24a38", "#843a2e"), band=(.14, .26), spacing=(.35, .5)) +
+           [dict(rect_m=[-o, 0.0, at - w / 2 - e, at + w / 2 + e], from_m=y0 - e, to_m=y1 + e, color=c, top=c)       # the east gable: one window a storey, two in the gable
+            for at, w, y0, y1 in ((2.5, .6, 1.0, 2.6), (2.5, .6, 4.6, 6.2), (4.6, .6, 8.0, 9.0), (8.8, .6, 8.0, 9.0)) for o, e, c in ((.05, .05, "#f1efe8"), (.07, 0, "#5f6c73"))] +
+           [b for a in (0.0, 5.8) for b in banded_brick("front", 0.0, a, a + 0.5, 6.5, seed=203, plinth=None, cornice=False, arches=False, low=.6,
+                                                         brick=_R, creams=(_Y, "#d8c08a"), band=(.15, .16), spacing=(.15, .17), broken=0, patches=0, pale=0)],
     chimneys=[dict(t_m=4.7, d_m=6.2, top_m=12.0, size_m=[0.8, 0.6])],
     roof=dict(overhang_m=0.35, parts=[dict(kind="gable", ridge="parallel", ridge_m=11.0)])),
     "6.3 x 13.4 m, eave about 7.4 m, ridge 11.0 m parallel to the street.",
-    "red brick with yellow brick bands and frieze, two arched shop windows beside a middle door on steps, three upper "
+    "red brick with yellow brick bands on its corner piers and its east gable and a yellow frieze, the gable with one window a storey and two "
+    "in the gable as the municipal monument card of 2025 describes (places estimated), two arched shop windows beside a middle door on steps, three upper "
     "windows with an iron balcony, a grey sheet roof; the band spacing, the right side and the back are estimates.",
-    [own("3 Maja 20 from the street")]))
+    [own("3 Maja 20 from the street"),
+     {"name": "Gminna ewidencja zabytków, karta adresowa (Urząd Miejski w Augustowie), 2025: 3 Maja 20",
+      "url": "https://bip.um.augustow.pl/gminna-ewidencja-zabytkow/komunikaty_1/budynek-3-maja-20.html",
+      "license": "public record; consulted as reference", "date": "2025-08", "status": "Observed"}]))
 
 _W39, _B39, _T39 = "#d8b596", "#e6dccb", "#6a4a37"
 E.append(entry(245272660, "Dom z lukarnami, ul. Wojska Polskiego 39", [22.9756168, 53.8403950], dict(
@@ -4334,7 +4350,7 @@ E += [_sienkiewicza7(), _parsonage(), _wojska13(), _rynek7()]
 # Streets walked house by house in Street View; each file holds its fronts and the date range of every house.
 import importlib.util
 import sys
-for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla", "rajgrodzka", "lipowiec", "konopnickiej", "swierkowa", "staszica", "koszary", "slowackiego", "konarskiego", "listopada", "ulica_nad_netta", "zeglarska", "wioslarska", "borki", "wypusty", "grzybieniowa", "uzdrowisko", "robotnicza", "hospicjum", "przemyslowa", "piwna", "port", "westerplatte", "turystyczna", "partyzantow_drewno", "baraki_most", "deski", "turystyczna_lesnicy", "hotele", "hotele_astra", "ziolowa", "bloki_arnikowa", "wczasowa", "domki", "szkolna", "flota", "biura", "klubowa", "wojska_bloki", "wojska_domy"):
+for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla", "rajgrodzka", "lipowiec", "konopnickiej", "swierkowa", "staszica", "koszary", "slowackiego", "konarskiego", "listopada", "ulica_nad_netta", "zeglarska", "wioslarska", "borki", "wypusty", "grzybieniowa", "uzdrowisko", "robotnicza", "hospicjum", "przemyslowa", "piwna", "port", "westerplatte", "turystyczna", "partyzantow_drewno", "baraki_most", "deski", "turystyczna_lesnicy", "hotele", "hotele_astra", "ziolowa", "bloki_arnikowa", "wczasowa", "domki", "szkolna", "flota", "biura", "klubowa", "wojska_bloki", "wojska_domy", "schematy3"):
     _spec = importlib.util.spec_from_file_location(_street, f"tools/{_street}.py")
     _module = sys.modules[_street] = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_module)
@@ -4405,6 +4421,9 @@ import sides  # noqa: E402
 
 sides.SIDES = mellow(sides.SIDES)
 sides.apply(E)
+import karty  # noqa: E402
+
+print("walls after the monument cards:", karty.apply(E))
 
 for _e in E:                                       # walls out of sight: furnished like the front, not by an even row of bays
     _p = _e["params"]

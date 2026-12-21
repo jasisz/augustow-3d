@@ -1,6 +1,7 @@
 """Four cottages in a row at the eastern end of ul. Chreptowicza, and the striped brick house where Stawy meets Saperow. Both were shown by domy_augustowa, a local profile of the town's houses."""
 from rozebrane_ulice import Timber
 from z_profilu import PROFILE
+from cegla import banded_brick
 
 VIEW = dict(name="Google Street View, ul. Chreptowicza, October 2023 and May 2026, ul. Stawy and ul. Saperow, July 2012 and September 2024 (visual reference only, not redistributed)", url="https://www.google.com/maps", license="Google terms", date="2026-12-20", status="Observed")
 NO12, NO16, NO10, NO18, STRIPES = "246129604", "237779670", "246129608", "237779720", "439594711"
@@ -108,11 +109,11 @@ def stripes():
     h = Timber((2.6, 12.5, 0, 11.0), 4.2, 8.4, brick, sheet, along="perpendicular", gable=brick, plinth=.9, stone="#a5a198", pattern="brick")
     h.roofs[0]["pattern"] = "brick"
     h.roofs[0]["overhang_m"] = .25
-    for k in range(6):
-        y = 4.35 + .62 * k
-        half = 4.95 * (8.4 - y - .3) / 4.2
-        if half > .4:
-            h.on("front", 7.55 - half, 7.55 + half, y, y + .28, grey, .02, pattern="brick")
+    half = lambda y: 4.95 * (8.4 - y - .3) / 4.2  # noqa: E731
+    banded_brick("front", 0, 2.6, 12.5, 8.1, [(7.55, 1.6, 6.5, 5.0), (9.9, .4, 6.0, 5.5)], seed=401, plinth=None, cornice=False, arches=False,   # the gable, the Augustów way (cegla.py) in grey lime brick
+                 low=4.35, creams=(grey, "#a9a092", "#bcb3a6"), mottle=("#a85c42", "#bd7052", "#9f5540", "#c27a5a"), band=(.22, .32), spacing=(.28, .4),
+                 broken=.4, patches=.7, pale=.6, clip=lambda y: (7.55 - half(y), 7.55 + half(y)) if half(y) > .4 else None,
+                 put=lambda side, line, u0, u1, o0, o1, y0, y1, c, pattern=None: h.on(side, u0, u1, y0, y1, c, o1, o0, pattern=pattern))
     for a, b in ((2.7, 5.6), (9.5, 12.4)):                                           # flat-topped lofts in both slopes, banded too
         h.bar(a, b, 3.4, 9.6, 4.2, 6.1, brick, pattern="brick")
         for k in range(3):
