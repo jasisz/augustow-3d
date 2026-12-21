@@ -22,5 +22,13 @@
   ],
   "how": "looks",
   "note": "large house with a half-hipped roof and solar panels"
+ },
+ "245848015": {
+  "built": [
+   1995,
+   2010
+  ],
+  "how": "looks",
+  "note": "shop building of clinker and render with a corner turret"
  }
 }

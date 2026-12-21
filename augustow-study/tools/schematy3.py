@@ -1,5 +1,6 @@
 """Buildings that took their look from the generic recipe, read off Street View of August and September 2024: the shop
-building at Wojska Polskiego 42b and 42c and the big house at Rajgrodzka 82 seen across the gardens. The plans from the
+building at Wojska Polskiego 42b and 42c, the corner house with a turret at Wojska Polskiego 40D and the big house at
+Rajgrodzka 82 seen across the gardens. The plans from the
 map, the eaves and ridges from the GUGiK surface model; walls that were not seen are guessed and say so."""
 from market import dates as _dates
 from market import writers
@@ -7,7 +8,8 @@ from market import writers
 VIEW = {"name": "Google Street View, ulica Wojska Polskiego, September 2024, and ulica Rajgrodzka, August 2024 (looked at in a browser; visual reference only, not copied)",
         "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": "2024-09", "status": "Observed"}
 DATES = {"245844098": (1995, 2010, "shop building of yellow clinker with wall dormers"), "245844103": (1995, 2010, "shop building of yellow clinker with wall dormers"),
-         "440236645": (1995, 2015, "large house with a half-hipped roof and solar panels")}
+         "440236645": (1995, 2015, "large house with a half-hipped roof and solar panels"),
+         "245848015": (1995, 2010, "shop building of clinker and render with a corner turret")}
 W = "#f1efe8"
 
 
@@ -93,4 +95,36 @@ def entries(h):
                                  [dict(at_m=6.25, width_m=1.6, sill_m=6.6, height_m=2.0, frame=W)],
                             balconies=[dict(t_m=6.25, width_m=2.4, level_m=6.5, depth_m=.8)])),
          chimneys=[dict(t_m=7.5, d_m=5.0, top_m=12.6), dict(t_m=15.0, d_m=7.5, top_m=12.4)], blocks=blocks)
+
+    # --- Wojska Polskiego 40D on the corner of Wilcza (September 2024): two storeys under a brown tiled hipped roof with four roof
+    # windows; red clinker below and on the western half of the first floor, cream render on the eastern half, which rounds the
+    # corner towards Wojska Polskiego in a bay that rises into a little turret with a curved balcony. Brown frames, shop windows
+    # below, a balcony with a thin copper-coloured rail across the middle of the first floor. The front runs straight for 14.5 m and then
+    # curves round to Wojska Polskiego; the frame is its oriented rectangle, t from the west along Wilcza.
+    clinker, cream, brown = "#a3553e", "#e6dcc3", "#5a3226"
+    wide = 20.3
+    blocks = [slab(a, b, -.05, 0, 3.6, 7.2, clinker, "brick") for a, b in ((0, 1.25), (3.55, 4.55), (6.85, 8.0))]     # clinker round the first-floor windows
+    blocks += [slab(0, 8.0, -.05, 0, y0, y1, clinker, "brick") for y0, y1 in ((3.6, 4.05), (6.65, 7.2))] + [slab(0, wide, -.12, 0, 3.45, 3.6, "#c9c0b0")]
+    blocks += [slab(8.4, 14.2, -1.1, 0, 3.6, 3.72, "#c9c0b0"), slab(8.4, 14.2, -1.1, -1.07, 4.66, 4.7, "#9a6a40")]
+    blocks += [slab(8.4 + k * .4, 8.43 + k * .4, -1.1, -1.07, 3.72, 4.7, "#9a6a40") for k in range(15)]
+    blocks += [slab(a, a + .7, 2.0 + .9 * k, 2.7 + .9 * k, 8.9, 9.05, "#3f4a52") for a in (6.0, 8.4, 10.8, 13.2) for k in (0,)]   # roof windows
+    blocks += [dict(rect_m=[16.2, 19.0, 2.2, 5.0], from_m=0, to_m=9.3, color=cream, top=cream, shape="column"),                           # the corner bay
+               dict(rect_m=[15.9, 19.3, 1.9, 5.3], from_m=9.3, to_m=10.9, color="#6b4a3c", top="#6b4a3c", shape="cone"),
+               dict(rect_m=[15.7, 19.5, 1.2, 3.2], from_m=7.25, to_m=7.35, color="#c9c0b0", top="#c9c0b0"),
+               dict(rect_m=[15.7, 19.5, 1.2, 1.23], from_m=8.25, to_m=8.3, color="#8a5a3a", top="#8a5a3a")]
+    for at, w, y0, y1, dw in ((9.1, 1.7, .6, 3.0, .2), (12.7, 1.7, .6, 3.0, .7), (9.7, 2.2, 4.1, 6.6, .25), (13.4, 1.6, 4.1, 6.6, .7)):   # on the slanting part
+        blocks += pane(at, w, y0, y1, brown, 2, out=-dw)
+    blocks += [slab(15.7 + k * .3, 15.72 + k * .3, 1.2, 1.23, 7.35, 8.25, "#8a5a3a") for k in range(13)]
+    town("245848015", "Narożny dom z wieżyczką, ul. Wojska Polskiego 40D",
+         "a two-storey shop building on the corner of Wilcza: red clinker below and on the western half of the first floor, cream render on the "
+         "eastern half, which rounds the corner in a bay rising into a little turret with a curved balcony; brown frames, shop windows below, tall "
+         "windows and a balcony with a thin rail above, a brown tiled hipped roof with four roof windows. Seen from Wilcza; the side to Wojska "
+         "Polskiego in part, the back not at all (guessed).",
+         dict(wall=cream, side=clinker, gable=cream, trim=cream, ground=clinker, plinth="#6a3a2c", roof="#6b4a3c", frame=brown, door=brown, glass="#4d5a62"),
+         eave_m=7.3, plinth_m=.3, ground_m=3.6, ground_walls="brick", anchors=dict(front=[22.9740411, 53.8396438]),
+         storeys=[dict(sill_m=.6, height_m=2.4, width_m=1.7, bays_t_m=[2.1, 5.2, 9.1, 12.7]), dict(sill_m=4.1, height_m=2.5, width_m=2.2, bays_t_m=[2.4, 5.7, 9.7, 13.4])],
+         front=dict(doors=[dict(t_m=7.2, width_m=1.2, height_m=2.4, steps=1)], balconies=[]),
+         roof=dict(overhang_m=.6, parts=[dict(kind="hip", ridge="parallel", ridge_m=12.0, color="#6b4a3c")]),
+         facades=dict(back=dict(plain=True, openings=[dict(at_m=m, width_m=1.2, sill_m=s, height_m=1.4, frame=brown) for m in (4.0, 10.0, 16.0) for s in (1.0, 4.4)])),
+         blocks=blocks)
     return out
