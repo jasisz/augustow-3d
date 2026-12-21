@@ -36320,6 +36320,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-245844333": {
+   "absent": true,
+   "evidence": "Not standing: a garden of lawn and conifers behind a low fence of brick and iron bars on Wojska Polskiego on Street View of August 2024, where the map has a house; the GUGiK survey of 2025-05-13 reads only trees there.",
    "height_m": 5.8,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
@@ -129093,6 +129095,8 @@
    }
   },
   "building-osm-way-439610475": {
+   "absent": true,
+   "evidence": "Not standing: an empty fenced lot behind a fence of blue sheet on Street View of August 2024 and 0-1 m above ground in the GUGiK survey of 2025-05-13, though the map still has it.",
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
    "finish": {
     "roof_color": "#6a6c66",
