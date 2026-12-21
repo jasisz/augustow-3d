@@ -19,7 +19,7 @@ test('a camera above the roofs keeps the near plane well out, and short of every
   const {camera, frustum} = look([60, 120, 300], [60, 0, 60]);
   const boxes = [box(0, 0, 20), box(0, -125, 20)];
   const near = nearPlane(120, clearanceOf(camera, boxes, 120, frustum));
-  assert.ok(near > 20, `${near}`);
+  assert.ok(near > 12, `${near}`);
   const nearest = Math.min(...boxes.map(b => b.distanceToPoint(camera.position)));
   assert.ok(near < nearest / 2);
 });
@@ -35,6 +35,6 @@ test('among the houses nothing changes', () => {
   const {camera, frustum} = look([60, 8, 60], [60, 2, 0]);
   assert.equal(clearanceOf(camera, [box(0, 0, 20)], 8, frustum), 0);
   assert.equal(nearPlane(8, 0), 0.5);
-  assert.equal(nearPlane(100), 2);
+  assert.equal(nearPlane(100), 5);
   assert.equal(nearPlane(NaN, clearanceOf(camera, [box(0, 0, 20)], NaN, frustum)), 0.5);
 });

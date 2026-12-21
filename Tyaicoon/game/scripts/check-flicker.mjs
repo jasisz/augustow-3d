@@ -12,6 +12,7 @@ import path from 'node:path';
 import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads';
 import {fileURLToPath} from 'node:url';
 import {modelFlicker} from '../src/flicker-audit.js';
+import {parseTile} from '../src/tile-binary.js';
 import {createPackCache, tileFileUrl} from '../src/tile-pack.js';
 import {parseArgs} from './lib/browser.mjs';
 
@@ -20,7 +21,7 @@ if (!isMainThread) {
   const {fetchTile} = createPackCache({fetchImpl: async file => new Response(fs.readFileSync(file))});
   parentPort.on('message', async entry => {
     try {
-      const tile = await (await fetchTile(tileFileUrl(entry, 'file', name => path.join(dir, name)))).json();
+      const tile = parseTile(await (await fetchTile(tileFileUrl(entry, 'file', name => path.join(dir, name)))).arrayBuffer());
       const models = (tile.architecture ?? []).filter(spec => !only || `${spec.target} ${spec.name}`.includes(only));
       parentPort.postMessage({models: models.length, found: models.flatMap(spec => {
         const rows = modelFlicker(spec, {gap, minWidth: width});

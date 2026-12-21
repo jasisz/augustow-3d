@@ -118,15 +118,15 @@ export function selectWanted({tiles, frustum, eye, target, loadRadius, targetCel
 // Depth range (2.5): near from the height above ground, far from the farthest corner of the wanted tiles.
 // `clearance` (clearanceOf below) lets a camera above the roofs keep the plane much farther out.
 export function nearPlane(heightAboveGround, clearance = 0) {
-  return Math.max(0.5, 0.02 * (Number.isFinite(heightAboveGround) ? heightAboveGround : 0), NEAR_SHARE * clearance);
+  return Math.max(0.5, 0.05 * (Number.isFinite(heightAboveGround) ? heightAboveGround : 0), NEAR_SHARE * clearance);
 }
 
 // How far the eye is from anything drawn in view, in metres along the line of sight: from the measured boxes of the tiles in
 // view and the ground below. A 24 bit depth buffer spends its steps next to the near plane, so at half a metre it no
-// longer tells apart faces a centimetre from each other a few hundred metres away, and they flicker. Boxes grow by
-// LOOSE_M for what moves about on the ground of a tile and is not in its box (vehicles, lamps, people), and
+// longer tells apart faces a centimetre from each other a few hundred metres away, and they flicker. What a box leaves
+// out is allowed for: trees up to TREE_M over the highest thing measured, and LOOSE_M around for vehicles and the like.
 // NEAR_SHARE leaves the greater part of the way free besides.
-const LOOSE_M = 6, NEAR_SHARE = 0.4;
+const LOOSE_M = 6, TREE_M = 30, NEAR_SHARE = 0.4;
 const roomy = new THREE.Box3();
 export function clearanceOf(camera, boxes, heightAboveGround, frustum) {
   let distance = Math.max(0, heightAboveGround - LOOSE_M);
@@ -134,6 +134,7 @@ export function clearanceOf(camera, boxes, heightAboveGround, frustum) {
     if (!distance) return 0;
     if (box.isEmpty()) continue;
     roomy.copy(box).expandByScalar(LOOSE_M);
+    roomy.max.y = box.max.y + TREE_M;
     if (frustum.intersectsBox(roomy)) distance = Math.min(distance, roomy.distanceToPoint(camera.position));
   }
   // The near plane is measured straight ahead; the corner of the picture sees past it at a slant.

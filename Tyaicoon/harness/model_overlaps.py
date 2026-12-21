@@ -322,7 +322,9 @@ def _without(shape, cover, margin):
     left = [g for g in _areal(left) if not _narrow(g, 0.0005)]
     if not left:
         return Polygon()
-    rest = shapely.remove_repeated_points(shapely.union_all(left), 1e-6).buffer(margin, join_style="mitre", mitre_limit=2).intersection(shape)
+    with np.errstate(divide="ignore", invalid="ignore"):     # a mitre at a hairpin corner divides by zero before it is limited
+        rest = shapely.remove_repeated_points(shapely.union_all(left), 1e-6).buffer(margin, join_style="mitre", mitre_limit=2)
+    rest = rest.intersection(shape)
     return shapely.union_all([g for g in _areal(rest) if not _narrow(g, 0.0005)])
 
 
