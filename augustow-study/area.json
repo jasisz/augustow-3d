@@ -129580,7 +129580,7 @@
   },
   "seasons": true,
   "weather": {
-   "snow": {
+   "report": {
     "provider": "open-meteo",
     "lat": 53.8436,
     "lon": 22.9797,

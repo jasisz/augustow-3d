@@ -832,7 +832,7 @@ def main():
     # Winters were longer then: snow from late November to the first days of April (the cold years before the 1950s), so the old
     # view keeps its snow longer than today's calendar
     area.setdefault("experience", {})["seasons"] = {"spring": "04-05", "summer": "06-10", "autumn": "09-10", "winter": "11-20"}
-    # Live snow on the ground is today's: the old view keeps the snow of its calendar and asks no weather service
+    # Live weather is today's: the old view keeps the snow of its calendar, asks no weather service and has no weather button
     area["experience"].pop("weather", None)
     (HERE / "area-dawny.json").write_text(json.dumps(area, ensure_ascii=False, indent=1))
     print(len(inside), "buildings today,", len(old & inside), "known from before 1940,", len(kept), "of them modelled; no building found for:",
