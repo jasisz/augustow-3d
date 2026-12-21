@@ -136,10 +136,16 @@ BLOCKS = [
 ]
 
 
+# Blocks of 1944 that still stand, today's building on the same plan (the vocational school no. 2 is block S5): they are kept as they are, not drawn white.
+STANDING = {"S5": "291358448", "S2": "245272623", "S3": "245272657", "E1": "430333953", "E2": "430333952", "E4": "702193619", "W5": "245272683", "W7": "245272674", "M2": "430332410", "M3": "245272648"}
+
+
 def barracks(ghost):
     """The other lost blocks, white: only their plan and, roughly, their height are known."""
     out = []
     for number, (key, ring, high, roof) in enumerate(BLOCKS, 295):
+        if key in STANDING:
+            continue
         (ax, ay), (bx, by), (cx, cy), _ = ring
         if math.dist((ax, ay), (bx, by)) < math.dist((bx, by), (cx, cy)):
             (ax, ay), (bx, by), (cx, cy) = ring[1], ring[2], ring[3]

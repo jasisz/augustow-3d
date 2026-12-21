@@ -36,6 +36,7 @@ import lipowiec
 import tartaczna_dawniej
 import tartak_dawniej
 import od_mostu
+import cmentarz
 import koszary  # noqa: E402
 import studzieniczna  # noqa: E402
 import swierkowa
@@ -93,7 +94,7 @@ NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kind
 
 
 # Standing houses with an older form known: way -> (form, name in the old view or None, evidence).
-OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE
+OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE
 
 
 def surely_later(way, t, plan, record, name):
@@ -609,6 +610,12 @@ def main():
         w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), modelled.get(w.get("id")))}
     print(len(later), "buildings of after the war left out")
     later |= (set(drewniane.LOOK["later"]) - timber) | kasyno.built_later(ways, metres) - old
+    reread = {way for way, r in json.loads((HERE / "heritage/dates-partyzantow.json").read_text()).items() if r["built"][1] == YEAR}
+    restyled = reread & set(drewniane.LOOK["later"])           # a roof of this plan stood in 1944, the house looks later: rebuilt or refaced, so white
+    later -= restyled
+    later -= set(koszary.ADDED)
+    old |= set(koszary.ADDED)
+    old -= restyled
     gone |= later | nadnetta.ABSENT | nadnetta.PATHS
     for way in root.iter("way"):
         if way.get("id") in nadnetta.UNPAVED:
@@ -664,6 +671,14 @@ def main():
             ET.SubElement(patch, "nd", ref=ref)
         ET.SubElement(patch, "tag", k="natural", v=cover)
         root.append(patch)
+    for way in root.iter("way"):                                                              # the Mostowa bridge was of timber before the war (photograph of 1934)
+        if way.get("id") == "41336330":
+            ET.SubElement(way, "tag", k="bridge:material", v="wood")
+    for element in [e for e in root if e.tag in ("way", "relation")]:                          # no pier, marina or slipway of today anywhere in the old view
+        t = {x.get("k"): x.get("v") for x in element.findall("tag")}
+        if t.get("man_made") == "pier" or t.get("leisure") in ("marina", "slipway"):
+            root.remove(element)
+    cmentarz.shrink(root)                                                                     # the cemetery of 1944 was smaller
     (HERE / "city").mkdir(exist_ok=True)
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
 
@@ -674,6 +689,7 @@ def main():
 
     models = json.loads((HERE / "architecture.json").read_text())
     rows = models if isinstance(models, list) else next(v for v in models.values() if isinstance(v, list))
+    rows += koszary.added_rows({m["target"] for m in rows})                                    # barracks built up into flats later
     kept = [m if m["target"][17:] in old else dict(m, **{k: faded(v) for k, v in m.items() if k in ("params", "parts", "model")})
             for m in rows if m["target"].startswith("building-osm-way-") and m["target"][17:] in inside]
     for m in kept:                                               # standing buildings that once looked different
@@ -747,6 +763,7 @@ def main():
         return wedges
     plans += sight(lambda lon, lat: metres([(lon, lat)])[0])
     plans.append(Polygon(metres(tartaczna_dawniej.corridor())))
+    plans.append(Polygon(tartaczna_dawniej.WOOD44))                                          # and the whole wood about it in 1944
     plans.append(Polygon(metres(tartak_dawniej.yard())))                              # Tartaczna stood in a pine wood: today's garden trees go
     bare = STRtree(plans)
     near = lambda lon, lat: len(bare.query(Point(*metres([(lon, lat)])[0]), predicate="intersects")) > 0  # noqa: E731
@@ -762,7 +779,8 @@ def main():
     ploty.attach(fences, [(m, stands[m["target"][17:]]) for m in rows if m["recipe"] in ("estate_block", "town_house") and m["target"][17:] in stands], plan1944.lonlat)
     wood = Polygon([plan1944.metres(*p) for p in tartaczna_dawniej.corridor()])                 # no orchards in the pine wood of Tartaczna
     works = Polygon([plan1944.metres(*p) for p in tartak_dawniej.yard()])
-    orchard = [o for o in orchard if not wood.contains(Point(o[0], o[1])) and not works.contains(Point(o[0], o[1]))]
+    forest44 = Polygon(tartaczna_dawniej.WOOD44)
+    orchard = [o for o in orchard if not wood.contains(Point(o[0], o[1])) and not works.contains(Point(o[0], o[1])) and not forest44.contains(Point(o[0], o[1]))]
     trees["trees"] += [[*(round(v, 6) for v in plan1944.lonlat(x, y)), high, crown, "broadleaf"] for x, y, high, crown in orchard]
     houses = STRtree(list(stands.values()))
     lines = [[plan1944.metres(*nodes[n.get("ref")]) for n in w.findall("nd") if n.get("ref") in nodes] for w in root.iter("way") if tags(w).get("highway")]
@@ -771,7 +789,12 @@ def main():
         p = Point(*plan1944.metres(lon, lat))
         return road.contains(p) or len(houses.query(p.buffer(3.0), predicate="intersects")) > 0
     pines = tartaczna_dawniej.pines(taken)
+    wet = water if hasattr(water, "contains") else unary_union(water)
+    pines += tartaczna_dawniej.wood(lambda lon, lat: taken(lon, lat) or wet.contains(Point(*plan1944.metres(lon, lat))), lambda x, y: wood.contains(Point(x, y)))
     trees["trees"] += pines
+    sky = [plan1944.lonlat(x, y) for x, y in nadnetta.SKY]
+    trees["trees"] = [t for t in trees["trees"] if not any(abs(t[0] - a) * 65660 < 2 and abs(t[1] - b) * 111132 < 2 for a, b in sky)]
+    trees["trees"] += cmentarz.pines()                                                        # and pine wood beyond its fence
     print(len(pines), "pines along ulica Tartaczna")
     print(len(orchard), "fruit trees and saplings planted")
     (HERE / "architecture-dawny.json").write_text(json.dumps(models, ensure_ascii=False, indent=1))
@@ -782,7 +805,7 @@ def main():
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
     for name in ("stories_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file"):
         area.pop(name, None)
-    area.update(id="augustow-dawny", title="Dawny Augustów", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
+    area.update(id="augustow-dawny", title="Domy Augustowa · dawniej", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
                 water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides)
     (HERE / "area-dawny.json").write_text(json.dumps(area, ensure_ascii=False, indent=1))
     print(len(inside), "buildings today,", len(old & inside), "known from before 1940,", len(kept), "of them modelled; no building found for:",

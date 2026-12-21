@@ -2,7 +2,8 @@
 
 The photograph shows Biala Gora, the 17 m sandy scarp of the east shore (named by a resident; the tourist house was built on it later), the only bank
 of that height on the lake, and the reedy headland of the west shore.
-The angles between them give the place on the south shore, within some tens of metres, and the direction of the view. The pool was measured from the
+The angles between them give the place on the south shore, within some tens of metres, and the direction of the view; within that, it is put
+by the shallow water of the town beach (a resident's view), not on the deep water behind the reeds. The pool was measured from the
 eye height of people on the deck. The aerial photograph of 30 October 1944 shows no trace of it.
 """
 from dluga import colors
@@ -39,7 +40,7 @@ def pool(ghost):
     for t in (31.2, 32.4):                                                  # the ladder into the shallow side
         P.solid("prism", [(t, -1.1), (t + .12, -1.1), (t + .12, .1), (t, .1)], .1, .35, SIDE)
         P.box(t, t + .12, -.15, .05, .1, 1.5, POST)
-    x, y = 140, 1353
+    x, y = 205, 1300                    # moved 85 m towards the town beach: a resident doubts it stood in deep water behind the reeds, and the angles allow it
     return ghost(293, "Drewniana pływalnia na jeziorze Necko (nie istnieje)", (O[0] + x / KX, O[1] + y / KY), (-.21, -.978), W, D,
                  dict(colors=colors(SIDE, DECK),
                       bodies=[dict(rect_m=[W - 2.5, W - .1, D - 4.5, D - .1], height_m=.6, plinth_m=.1, color=SIDE)], roofs=[], stacks=[], blocks=P.blocks),

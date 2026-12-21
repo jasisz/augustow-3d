@@ -189,6 +189,9 @@ def attach_water_structures(features, layer, bbox):
             sides = [max(half, d) for d in sides]
             leader = outline
             leader["properties"].update(deck_axis=road["geometry"]["coordinates"], deck_sides_m=sides)
+            # The outline owns the structure while the road owns its wearing surface.
+            if "wood" in (rp.get("bridge_material"), leader["properties"].get("bridge_material")):
+                rp["bridge_material"] = leader["properties"]["bridge_material"] = "wood"
             rp["deck_outline_id"] = leader["id"]
             used = set()
             for f, path in members:

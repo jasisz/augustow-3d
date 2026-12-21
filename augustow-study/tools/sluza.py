@@ -53,7 +53,8 @@ def bridge(ghost):
 
 
 # middle of each group on the old water, the direction of its logs (degrees from east) and how many rafts
-GROUPS = [(703, 672, -78, -38, 5), (704, 606, -62, 62, 4), (705, 842, 88, -35, 4), (706, 588, 196, -48, 4)]
+# 703, 704 and 850, 851: the field of rafts on a photograph by Henryk Poddebski of 1935, triangulated (zagadka20): some 126 by 39 m along the bank
+GROUPS = [(703, 666, -33, -38, 5), (704, 690, -51, -38, 5), (850, 713, -70, -38, 5), (851, 737, -88, -38, 5), (705, 842, 88, -35, 4), (706, 588, 196, -48, 4)]
 
 
 def rafts(ghost, number, x, y, angle, count):

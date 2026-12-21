@@ -82,3 +82,29 @@ def pines(taken):
             out.append([round(lon, 6), round(lat, 6), round(pick.uniform(20, 28), 1), round(pick.uniform(4.0, 6.5), 1), "pine"])
         s += step
     return out
+
+
+# The pine wood beside the street on the aerial photograph of 1944 (frame 150): close crowns from the street to the lake and over the second row
+# of houses; only the sidings on the other side were open. Traced by eye, good to some 20 m; metres east and north of the basilica point.
+WOOD44 = [[3469.7, 1293.7], [3285.6, 1262.7], [2923.4, 1183.2], [2868.6, 1174.2], [2581.4, 1359.4], [2560.9, 1432.0], [3290.4, 1648.0], [3347.7, 1502.2], [3432.6, 1412.9]]
+
+
+def wood(taken, inside):
+    """Pines over the whole wood of 1944 outside the street's own strip: one to about 70 m2, trunks 18-27 m.
+    `taken(lon, lat)` as for pines(); `inside(x, y)` tells whether a point in metres is already in the street's strip."""
+    from shapely.geometry import Point, Polygon
+    area, pick, out = Polygon(WOOD44), random.Random(1944), []
+    x0, y0, x1, y1 = area.bounds
+    y = y0
+    while y < y1:
+        x = x0
+        while x < x1:
+            px, py = x + pick.uniform(-3.5, 3.5), y + pick.uniform(-3.5, 3.5)
+            x += 8.4
+            if not area.contains(Point(px, py)) or inside(px, py) or pick.random() < .08:
+                continue
+            lon, lat = lonlat(px, py)
+            if not taken(lon, lat):
+                out.append([round(lon, 6), round(lat, 6), round(pick.uniform(18, 27), 1), round(pick.uniform(4.0, 6.5), 1), "pine"])
+        y += 8.4
+    return out

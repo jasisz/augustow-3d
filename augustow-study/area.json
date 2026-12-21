@@ -1,8 +1,8 @@
 {
  "id": "augustow-rynek",
- "title": "Augustów · śródmieście, port, Zarzecze, Lipowiec i Borki",
+ "title": "Domy Augustowa",
  "language": "pl",
- "page_title": "Augustów w 3D",
+ "page_title": "Domy Augustowa",
  "search_file": "search.json",
  "bbox": [
   22.91,
@@ -129690,8 +129690,8 @@
     "credit": "Judel Rotsztejn, zbiory Mieczysława Orłowicza, Biblioteka Narodowa (Polona)",
     "aspect": 1.394,
     "camera": [
-     22.983039,
-     53.854766,
+     22.984029,
+     53.854289,
      4.1,
      37.5,
      -4.85,

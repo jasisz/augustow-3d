@@ -141,7 +141,7 @@ export function createStreetMaterials() {
 }
 // A batch can include paths and carriageways with the same finish. Keep their shared surface clear.
 const cleared = new Set(['asphalt', 'stone', 'lightSetts', 'pavement', 'concrete', 'gravel', 'earth', 'sand', 'lawn',
-  'roadSetts', 'roadPavers', 'cobbles', 'marking', 'transit', 'cycle', 'cyclePavers', 'wire', 'stopSign']);
+  'roadSetts', 'roadPavers', 'cobbles', 'timber', 'marking', 'transit', 'cycle', 'cyclePavers', 'wire', 'stopSign']);
 // Street surfaces of different kinds overlap at the same height where mapped ways cross or run side by
 // side (a cycleway over a footway, a footway over an earth path, light setts over setts). Their depths then
 // differ only by rounding, so the visible surface flickered and depended on draw order. A depth-only offset
@@ -152,7 +152,7 @@ const cleared = new Set(['asphalt', 'stone', 'lightSetts', 'pavement', 'concrete
 // Strips that only ever appear as thin lines (markings, kerbs, trolley wires).
 const thinKinds = new Set(['marking', 'kerb', 'wire']);
 const texturedKinds = new Set(['stone', 'lightSetts', 'pavement', 'cyclePavers', 'platform', 'asphalt',
-  'concrete', 'transit', 'cycle', 'gravel', 'roadSetts', 'roadPavers', 'cobbles']);
+  'concrete', 'transit', 'cycle', 'gravel', 'roadSetts', 'roadPavers', 'cobbles', 'timber']);
 // Distances along `line` at which a strip from `start` to `end` is sampled: the mapped vertices in between and at
 // most `spacing` metres apart, evenly within each stretch. `locked[i]` marks a sample that is a junction node of the
 // way (`line.junctions`), which a simplified strip keeps.
@@ -397,7 +397,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
         return [xx, y, zz];
       });
     }
-    const textured = ['lightSetts', 'stone', 'pavement', 'cyclePavers', 'platform'].includes(kind);
+    const textured = ['lightSetts', 'stone', 'pavement', 'cyclePavers', 'platform', 'timber'].includes(kind);
     // A mapped stone route crossing a plaza can wind along a steep slope. Finer
     // samples keep the strip close to the terrain between OSM vertices.
     const {distances, locked} = samples ?? stripSamples(line, start, end, localStonePaths.has(f) && kind === 'lightSetts' ? 1 : 3.5);
@@ -419,7 +419,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
           radius = (right - left) / 2;
         indexSegment(paving, from, to, radius, {from, to, radius, height});
       }
-      // Walkways follow the path. Carriageways share world UVs with junctions and adjacent ways.
+      // Walkways and transverse deck boards follow the way. Paved roads share world UVs with junctions.
       const u = left / 1.5,
         v = right / 1.5,
         s = previous / 1.5,
@@ -524,8 +524,9 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       }
       continue;
     }
-    const material = roadMaterial(p.surface) ?? 'asphalt';
-    const paint = !unpaved(material);
+    const timber = p.bridge_material === 'wood';
+    const material = timber ? 'timber' : roadMaterial(p.surface) ?? 'asphalt';
+    const paint = !timber && !unpaved(material);
     // Junction nodes of the way stay in a simplified thin strip (thinKeep).
     if (tolerance) line.junctions = new Set(pts.flatMap((v, i) => (segmentNodes.get(key(v, p.layer)).degree > 2 ? [line.distances[i]] : [])));
     strip(line, f, material, -half, half, base);
@@ -622,7 +623,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
           const path = walk?.properties;
           const finish = path?.footSurface ?? p.sidewalkSurface?.[side] ??
             (path?.surface === 'asphalt' && path.highway !== 'cycleway' ? 'paving_stones' : path?.surface);
-          strip(line, walk ?? f, sidewalk ? surfaceMaterial(finish, 'pavement') : material,
+          strip(line, walk ?? f, sidewalk && !timber ? surfaceMaterial(finish, 'pavement') : material,
             sign < 0 ? -outer : half, sign < 0 ? -half : outer, base + (sidewalk ? .12 : 0), a, b);
           if (sidewalk) {
             const k = (half + .09) * sign;
@@ -648,7 +649,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
           strip(
             line,
             f,
-            surfaceMaterial(p.sidewalkSurface?.[side], 'pavement'),
+            timber ? material : surfaceMaterial(p.sidewalkSurface?.[side], 'pavement'),
             offset - 1.25,
             offset + 1.25,
             base + 0.12,

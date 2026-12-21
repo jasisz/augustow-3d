@@ -103,13 +103,16 @@ def draw(scene):
             continue
         for part in pieces(shape(feature["geometry"])):
             if kind in {"pier", "bridge"}:
-                color = "#b88d61" if kind == "pier" else "#b7bab8"
+                timber = kind == "pier" or (
+                    props.get("bridge_material") == "wood" and (part.geom_type == "LineString" or "deck_sides_m" in props)
+                )
+                color = "#b88d61" if timber else "#b7bab8"
                 if part.geom_type == "Polygon":
                     decks.append(surface(part, color))
                 elif part.geom_type == "LineString":
                     path = [frame.project(*p) for p in part.coords]
                     width = scale * float(props.get("width") or 2)
-                    if kind == "bridge" and not props.get("deck_side"):
+                    if not timber and not props.get("deck_side"):
                         roads.append((path, width))
                     else:
                         decks.append(stroke(path, color, max(1, width)))

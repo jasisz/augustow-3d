@@ -41,11 +41,13 @@ function post(out, [x, y, z], base, width) {
   beam(out, [x - width / 2, y, z], [x + width / 2, y, z], width, y - base);
 }
 
-function railing(out, edge, height) {
+function railing(out, edge, height, timber = false) {
   for (const [i, p] of edge.entries()) {
-    post(out, up(p, height - .04), p[1] - .04, .09);
+    post(out, up(p, height - .04), p[1] - .04, timber ? .14 : .09);
     if (!i) continue;
-    for (const h of [height * .52, height]) beam(out, up(edge[i - 1], h), up(p, h), .085, .075);
+    for (const h of [height * .52, height]) {
+      beam(out, up(edge[i - 1], h), up(p, h), timber ? .12 : .085, timber ? .11 : .075);
+    }
   }
 }
 
@@ -186,12 +188,8 @@ export function addPier(feature, batches, {project, elevation, datum, dropBelow,
 
 // A road and any separately mapped footways share one longitudinal grade and one cross section.
 // Keep the road surface in street-space.js so materials, lane markings, picking and night lighting agree.
-export function waterBridge(leader, members, project, elevation, datum, withClearance, crossers = []) {
-  const p = leader.properties;
-  const road = members.find(f => !f.properties.deck_side);
-  if (!road) return;
-  const coords = road.geometry.coordinates;
-  const line = alignment(coords, project);
+export function bridgeSection(road, project, members = [], widths) {
+  const line = alignment(road.geometry.coordinates, project);
   if (!line) return;
   const half = widthOf(road.properties) / 2;
   const sides = {};
@@ -199,10 +197,20 @@ export function waterBridge(leader, members, project, elevation, datum, withClea
     const walk = members.find(f => f.properties.deck_side === side);
     const tag = road.properties.sidewalk?.[side];
     const mapped = ['yes', 'both', 'sidewalk'].includes(tag);
-    const outer = p.deck_sides_m?.[i] ?? half + (mapped ? 2.5 : 0);
+    const outer = widths?.[i] ?? half + (mapped ? 2.5 : 0);
     const sidewalk = Boolean(walk || mapped || (tag == null && outer - half >= 1.2));
     sides[side] = {outer, walk, sidewalk};
   }
+  return {road, sides, line, timber: road.properties.bridge_material === 'wood'};
+}
+
+export function waterBridge(leader, members, project, elevation, datum, withClearance, crossers = []) {
+  const p = leader.properties;
+  const road = members.find(f => !f.properties.deck_side);
+  if (!road) return;
+  const section = bridgeSection(road, project, members, p.deck_sides_m);
+  if (!section) return;
+  const {line, sides} = section;
   const water = Number.isFinite(p.water_level_m) ? p.water_level_m - datum
     : Math.max(...p.water_spans.map(([a, b]) => elevation(...line.at(line.end * (a + b) / 2)) + .2));
   // On flat terrain leave room for the slab and an opening underneath it. Bank heights
@@ -235,19 +243,21 @@ export function waterBridge(leader, members, project, elevation, datum, withClea
   const [x0, z0] = line.at(0), [x1, z1] = line.at(line.end);
   const dx = x1 - x0, dz = z1 - z0, length2 = dx * dx + dz * dz || 1;
   const grade = (x, z) => THREE.MathUtils.lerp(...ends, THREE.MathUtils.clamp(((x - x0) * dx + (z - z0) * dz) / length2, 0, 1));
-  const height = withClearance(coords.map(project), grade);
-  return {road, sides, line, height, water, spans: p.water_spans};
+  const height = withClearance(road.geometry.coordinates.map(project), grade);
+  return {...section, height, water, spans: p.water_spans};
 }
 
-export function addWaterBridge({line, height, sides, spans, water}, batches, dropBelow) {
-  const slab = batches.bridge;
+export function addRoadBridge({line, height, sides, spans = [[0, 1]], water, timber, elevation}, batches, dropBelow) {
+  const slab = timber ? batches.pile : batches.bridge;
+  const bottom = timber ? -.24 : -.72;
+  const detail = dropBelow < .5;
   const rows = stations(line, 2.5).map(s => line.at(s));
   const point = (row, v, h) => {
     const [x, z] = move(row, v);
     return [x, height(x, z) + h, z];
   };
   const left = -sides.left.outer, right = sides.right.outer;
-  const underside = row => [point(row, left - .22, -.72), point(row, right + .22, -.72)];
+  const underside = row => [point(row, left - .22, bottom), point(row, right + .22, bottom)];
   for (let i = 1; i < rows.length; i++) quad(slab, ...underside(rows[i]), ...underside(rows[i - 1]));
   for (const row of [rows[0], rows.at(-1)]) {
     quad(slab, ...underside(row), point(row, left - .22, streetOffset), point(row, right + .22, streetOffset));
@@ -256,17 +266,45 @@ export function addWaterBridge({line, height, sides, spans, water}, batches, dro
     const top = streetOffset + (side.sidewalk ? .12 : 0);
     const edges = rows.map(row => [
       point(row, v, top), point(row, v, top + .16), point(row, v + sign * .22, top + .16),
-      point(row, v + sign * .22, -.72),
+      point(row, v + sign * .22, bottom),
     ]);
     for (let i = 1; i < edges.length; i++) {
       const a = edges[i - 1], b = edges[i];
       for (let j = 1; j < a.length; j++) quad(slab, a[j - 1], a[j], b[j - 1], b[j]);
     }
-    if (dropBelow < .5) railing(batches.railing, rows.map(row => point(row, v + sign * .11, top + .16)), .98);
+    if (detail) {
+      const edge = rows.map(row => point(row, v + sign * .11, top + .16));
+      railing(timber ? batches.pile : batches.railing, edge, .98, timber);
+    }
+  }
+  // Cap each transverse row of piles and brace its opposite faces. Spacing is a visual estimate.
+  function timberBent(row) {
+    const inset = Math.min(.38, (right - left) * .15);
+    const lo = left + inset, hi = right - inset;
+    beam(slab, point(row, left, bottom + .04), point(row, right, bottom + .04), .4, .32);
+    const gaps = Math.max(2, Math.ceil((hi - lo) / 1.8));
+    for (let i = 0; i <= gaps; i++) {
+      const head = point(row, THREE.MathUtils.lerp(lo, hi, i / gaps), bottom - .24);
+      const level = water ?? elevation(head[0], head[2]);
+      post(slab, head, Math.min(head[1], level) - 1, .26);
+    }
+    if (!detail || water == null) return;
+    const [x, z, nx, nz] = row;
+    for (const sign of [-1, 1]) {
+      const face = [x + sign * .17 * nz, z - sign * .17 * nx, nx, nz];
+      const high = point(face, sign < 0 ? lo : hi, bottom - .26);
+      const [u, v] = move(face, sign < 0 ? hi : lo);
+      if (high[1] > water + .72) beam(slab, high, [u, water + .22, v], .12, .17);
+    }
   }
   // Bank walls and in-water bents follow each wet interval independently, leaving islands clear.
   for (const [a, b] of spans) {
     const start = a * line.end, end = b * line.end;
+    if (timber) {
+      const bays = Math.ceil((end - start) / 7);
+      for (let i = 0; i <= bays; i++) timberBent(line.at(THREE.MathUtils.lerp(start, end, i / bays)));
+      continue;
+    }
     const support = (s, inset, thickness) => {
       const row = line.at(s);
       const u = point(row, left + inset, -.65), v = point(row, right - inset, -.65);

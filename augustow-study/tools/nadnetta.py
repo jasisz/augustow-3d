@@ -73,7 +73,7 @@ def tenement(ghost):
     pickets(P, -1.0, 10.4, -3.6)
     pickets(P, 11.2, 21.5, -3.6)
     P.solid("prism", [(-1.2, -4.0), (-1.0, -3.6), (-24.0, 9.4), (-24.2, 9.0)], -.4, 1.9, "#e8e3d6", "#d6cfbf")
-    return ghost(160, "Piętrowy dom drewniany nad Nettą (przed 1935 – nie istnieje)", centre((513.5, -36.0), f, W, D), f, W, D, dict(
+    return ghost(160, "Piętrowy dom drewniany nad Nettą (przed 1935 – nie istnieje)", centre((530.0, -38.2), f, W, D), f, W, D, dict(
         colors=colors(wall, "#7a7266", trim=frame), bodies=[dict(rect_m=[0, W, 0, D], height_m=6.6, plinth_m=.35, color=wall, pattern="timber")],
         roofs=[dict(rect_m=[0, W, 0, D], kind="hip", ridge="parallel", eave_m=6.6, ridge_m=9.0, overhang_m=.5, color="#7a7266")], blocks=P.blocks, ground_reach_m=36),
         "A two-storey timber house on the towpath, where the steamers moored: horizontal boards, a triple window with a glazed door at each end of both floors, two light balconies, a door in the middle and a low hipped roof. " + NOTE)
@@ -197,16 +197,24 @@ def terraced(ghost):
 
 
 # What stands, grows or is paved here today and is on neither view.
-ABSENT = {"245892651", "245892652", "245892653", "440237341", "1106006144", "1067357627", "1067357561", "1067357562", "1067357573", *(str(1067357579 + k) for k in range(6))}
+ABSENT = {"245895265", "245895260", "245892651", "245892652", "245892653", "440237341", "1106006144", "1067357627", "1067357561", "1067357562", "1067357573", *(str(1067357579 + k) for k in range(6))}
+# Crowns that stand in clear sky on the photographs of 1935 from the bank (zagadka20), metres from O: not there then.
+SKY = [[-41.4, 223.7], [-54.4, -25.6], [-43.7, -31.1], [-37.6, -9.4], [-38.5, -45.5], [-33.0, -17.7], [-30.4, -24.9], [-29.0, -34.0], [-26.5, -44.1], [-18.5, -44.6], [-17.3, -58.6], [1.5, 277.3], [-3.0, -53.5], [1.3, -64.7], [6.8, -57.0], [40.3, 381.1], [46.3, 397.7], [47.7, 388.7], [51.1, 395.5], [30.1, -32.2], [55.9, 392.2], [64.1, 394.7], [42.1, -15.0], [46.8, -19.2], [69.8, 389.4], [60.1, 4.0], [65.7, 13.7], [85.3, 149.6], [147.1, 184.1], [155.8, 177.6], [159.6, 174.4], [165.2, 274.1], [179.6, 247.3], [188.3, 258.8], [189.3, 276.7], [194.2, 273.5], [196.5, 279.4], [200.7, 249.0], [203.5, 297.9], [206.5, 244.8], [210.8, 285.5], [215.8, -33.7], [232.9, 38.3], [252.1, 96.2], [258.0, 94.9], [270.4, 101.2], [259.5, -163.1], [274.2, 98.0], [280.9, 181.6], [279.0, 94.7], [283.3, 118.5], [296.7, 71.7], [304.1, 79.3], [330.5, 210.8], [317.9, -102.5], [322.2, -96.7], [325.6, -35.9], [325.9, -65.9], [330.3, -40.2], [343.9, 111.0], [337.0, -46.6], [345.2, -59.0], [364.7, 196.9], [353.6, -105.5], [367.8, 128.7], [356.3, -94.6], [357.4, -74.7], [357.7, -86.7], [361.3, -110.9], [367.6, -107.2], [394.5, 159.1], [382.9, -101.1], [398.2, -78.0], [400.9, -82.1], [411.8, 111.2], [430.1, -95.8], [469.9, 132.9], [472.4, 141.8], [461.9, -117.6], [490.0, -97.1], [499.1, -76.7], [511.6, 108.6], [502.3, -90.9], [511.2, -93.4], [516.6, -102.7], [520.9, -97.9], [531.7, -83.6], [534.1, -93.7], [548.5, -104.5], [549.7, -82.6], [551.1, -93.6], [561.9, -79.2], [561.6, -102.2], [567.4, -105.6], [569.1, -147.6], [574.9, -150.9], [576.5, -140.0], [579.8, -117.2], [580.2, -126.2], [590.9, -113.8], [602.9, -132.5], [433.6, -84.2], [445.6, -86.5], [440.4, -83.5], [436.2, -80.8]]
 PATHS = {"1067357626", "1067396878", "1067357587", "1067357619", "1067357621", "1067357600", "1067357601", "1067357602"}
 UNPAVED = {"245892649", "623116501", "244865332"}
 CLEAR = [((372, -75), (565, -75), (565, 78), (372, 50)), ((590, -45), (730, -20), (730, 10), (590, 75))]        # the bank with its gardens, and the line of sight from the lock
 
 
+# Moves read off the two photographs of 1935 by Henryk Poddebski, triangulated on the spires and the school (zagadka20, about 1.5 px):
+# the store, and the cottages of the bank, stood nearer the landing than first placed. N20 (169) and N19 (170) stay: one would cross today's bank.
+SHIFT = {163: (6.5, 2.0), 165: (21.9, -3.0), 166: (27.5, -4.8), 167: (39.0, -4.9), 168: (9.3, 3.5), 171: (7.0, 3.4)}
+
+
 def houses(ghost):
     north, south = (.976, -.218), (.97, .243)
     def H(number, name, corner, facing, w, d, eave, ridge, seen, **k):  # noqa: E306
-        g = house(ghost, number, name, corner, facing, w, d, eave, ridge, seen, **k)
+        dx, dy = SHIFT.get(number, (0, 0))
+        g = house(ghost, number, name, (corner[0] + dx, corner[1] + dy), facing, w, d, eave, ridge, seen, **k)
         g["entry"]["evidence"] = seen + " " + NOTE + " No measurements survive: the plan, the heights and the colours are estimated."
         return g
     porch = lambda t, e: [dict(rect_m=[t - 1.0, t + 1.0, -1.4, 0], from_m=0, to_m=2.2, color="#efece2", top="#efece2"), dict(  # noqa: E731

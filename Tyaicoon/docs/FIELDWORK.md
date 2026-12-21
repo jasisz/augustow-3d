@@ -71,6 +71,8 @@ Follow the [water guide](WATER.md) before placing buildings and bridges. Check b
 
 Which mapped piers reach the bank, and which float offshore? Check line widths, platform outlines, entrances and the water height at each landing. For road bridges, compare the deck outline with the carriageway, parallel footways and approaches. Review the [derived supports](SCENES.md#piers-and-road-bridges) against any navigation channel and paths along the banks.
 
+Does a dated side view show timber piles or solid piers? Check the railing and the wearing surface separately. For a timber road bridge, set `bridge:material=wood` on the bridge way in the local extract. Rebuild the tiles and check the plank direction, rail height and pile spacing from the roadway and from water level.
+
 ## 3. Decide what makes the place recognisable
 
 ```sh

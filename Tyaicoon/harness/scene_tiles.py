@@ -76,6 +76,7 @@ RENDER_ALLOWLIST = {
         "water_level_m",
         "shore_join",
         "water_spans",
+        "bridge_material",
         "deck_sides_m",
         "deck_side",
         "structure",

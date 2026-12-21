@@ -13,7 +13,7 @@ from harness.validation import validate_scene
 from harness.water_structures import attach_water_structures
 
 
-def crossing(folder):
+def crossing(folder, timber=False):
     config = json.loads((ROOT / "examples/orchard/area.json").read_text())
     config.update(id="crossing", title="River crossing fixture", facts=True)
     _, to_lonlat = projection(config["bbox"])
@@ -37,7 +37,8 @@ def crossing(folder):
     way(10, rect(-45, -80, 45, 80), natural="water", water="river")
     way(11, rect(-52, -7, 52, 5), man_made="bridge", layer="1")
     road = dict(highway="tertiary", surface="sett", width="6")
-    way(12, [(-52, 0), (52, 0)], bridge="yes", layer="1", **road)
+    material = {"bridge:material": "wood"} if timber else {}
+    way(12, [(-52, 0), (52, 0)], bridge="yes", layer="1", **road, **material)
     way(13, [(-90, -2), (-52, 0)], **road)
     way(14, [(52, 0), (90, 2)], **road)
     way(15, [(52, 4), (-52, 4)], highway="footway", bridge="yes", layer="1", surface="asphalt")
@@ -50,6 +51,14 @@ def crossing(folder):
     way(23, [(45, 34), (31, 34)], man_made="pier", width="nan")
     way(24, [(200, 30), (300, 30)], man_made="pier")
     way(25, [(2, 45), (2, 45)], man_made="pier")
+    if timber:
+        way(30, [(-52, 60), (52, 60)], bridge="yes", material="wood", **road)
+        way(31, [(52, 60), (90, 60)], material="wood", **road)
+        steel = {"bridge:material": "steel", "material": "wood"}
+        way(32, [(-52, -60), (52, -60)], bridge="yes", **steel, **road)
+        way(33, [(-52, 70), (52, 70)], highway="footway", bridge="yes", material="wood")
+        way(34, rect(-52, -53, 52, -47), man_made="bridge", material="wood")
+        way(35, [(-52, -50), (52, -50)], bridge="yes", **road)
     (folder / "district.osm").write_bytes(ET.tostring(osm))
     path = folder / "area.json"
     path.write_text(json.dumps(config))
@@ -57,6 +66,27 @@ def crossing(folder):
 
 
 class WaterStructures(CityCommands):
+    def test_timber_road_bridge_tags_reach_the_render_tile(self):
+        profile = crossing(self.root, timber=True)
+        self.build(profile, "--tiles", "--preview")
+        plain, tiles = self.output / "crossing", self.output / "crossing-tiles"
+        self.cli("verify", tiles, "--against", plain)
+        scene = json.loads((plain / "scene.json").read_text())
+        features = {f["properties"]["osmId"]: f for f in scene["geography"]["features"]}
+        manifest = json.loads((tiles / "scene.json").read_text())
+        packed = {
+            f["id"]: f["properties"]
+            for tile in manifest["tiles"]
+            for f in json.loads((tiles / tile["file"]).read_text())["geography"]
+        }
+        for key in (11, 12, 30, 34, 35):
+            self.assertEqual(packed[features[key]["id"]]["bridge_material"], "wood")
+        self.assertIn("water_spans", packed[features[30]["id"]])
+        self.assertEqual(features[12]["properties"]["surface"], "sett")
+        for key in (13, 15, 31, 32, 33):
+            self.assertNotIn("bridge_material", packed[features[key]["id"]])
+        self.assertNotIn('fill="#b7bab8"', (plain / "preview.svg").read_text())
+
     def test_import_tiles_facts_and_warm_build(self):
         profile = crossing(self.root)
         self.build(profile, "--tiles", "--preview")

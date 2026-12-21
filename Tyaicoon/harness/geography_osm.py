@@ -71,6 +71,12 @@ def public_art_candidate(tags):
     return tags.get("historic") in {"monument", "memorial"} or tags.get("tourism") == "artwork"
 
 
+def _bridge_material(tags):
+    if tags.get("bridge:material", tags.get("material")) == "wood":
+        return {"bridge_material": "wood"}
+    return {}
+
+
 def _pier_properties(tags, linear):
     props = {}
     if tags.get("surface"):
@@ -531,7 +537,7 @@ def build_vectors(context):
                     {"Polygon"},
                     name=name or (tags.get("name") if not bridge else None),
                     **(
-                        {"structure": "deck-outline", **road_decks.get(osm_id, {})}
+                        {"structure": "deck-outline", **_bridge_material(tags), **road_decks.get(osm_id, {})}
                         if bridge
                         else attributes(tags)
                     ),
@@ -604,6 +610,8 @@ def build_vectors(context):
             bridge = tags.get("bridge") not in {None, "no"}
             kind = "bridge" if bridge else ("path" if highway in PATHS else "road")
             deck_properties = {"standalone_deck": True} if osm_id in standalone_decks else {}
+            if bridge and highway in ROADS:
+                deck_properties.update(_bridge_material(tags))
             profile_coordinates = coordinates
             if osm_id in straight_deck_rises:
                 rises = straight_deck_rises[osm_id]

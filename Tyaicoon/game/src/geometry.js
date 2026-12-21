@@ -3,7 +3,7 @@ import {frontageFinish, addRoofRuns} from './roof-plans.js';
 import * as THREE from 'three';
 import { modeledRoof, subdivideTriangle } from './roofs.js';
 import { approachBlend, computeStreetSpace, streetOffset } from './street-space.js';
-import { addPier, addWaterBridge, waterBridge } from './water-structures.js';
+import { addPier, addRoadBridge, bridgeSection, waterBridge } from './water-structures.js';
 import { adDimensions } from './outdoor-advertising.js';
 import { computeVegetation, packVegetation } from './vegetation.js';
 import { surface } from './terrain-palette.js';
@@ -643,7 +643,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     stadium: { color: '#596c58', width: 1, offset: 0.17 },
     plaza: { color: surface.plaza, width: 1, offset: 0.2 },
     water: { color: surface.water, width: 3.2, offset: 1.15 },
-    pier: { color: '#b88d61' },
+    pier: { color: surface.timber },
     pile: { color: '#70513a' },
     railing: { color: '#40565a' },
     road: { color: surface.asphalt, width: 4.5, offset: streetOffset },
@@ -945,7 +945,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
   // Decks without their own model are drawn as streets (docs/FIELDWORK.md): every bridge centerline with a
   // deck profile gets a deck street like a standalone deck, unless it or the outline it lies in has an architecture
   // recipe; an outline without an axis that holds such streets becomes their slab (outlineStreets).
-  const streetDecks = new Map(), outlineStreets = new Map();
+  const streetDecks = new Map(), outlineStreets = new Map(), timberOutlines = new Set();
   {
     const outlineRings = geography.filter(f => f.properties.structure === 'deck-outline' && f.geometry.type === 'Polygon' && !f.properties.deck_axis)
       .map(f => ({f, ring: f.geometry.coordinates[0].map(project)}));
@@ -959,7 +959,10 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
         outlineRings.find(o => o.f.properties.name && o.f.properties.name === p0.name && namedDecks.has(p0.name));
       if (outline && architecture.has(outline.f.id)) continue;
       streetDecks.set(f.id, {feature: f, inOutline: Boolean(outline)});
-      if (outline) outlineStreets.set(outline.f.id, [...(outlineStreets.get(outline.f.id) ?? []), points]);
+      if (outline) {
+        if (p0.bridge_material === 'wood') timberOutlines.add(outline.f.id);
+        else outlineStreets.set(outline.f.id, [...(outlineStreets.get(outline.f.id) ?? []), points]);
+      }
     }
   }
   const roofAccessByBuilding = new Map();
@@ -1083,7 +1086,16 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
         continue;
       }
       if (waterBridges.has(feature.id)) {
-        addWaterBridge(waterBridges.get(feature.id), positionsByKind, dropBelow);
+        addRoadBridge(waterBridges.get(feature.id), positionsByKind, dropBelow);
+        continue;
+      }
+      // Suppress a duplicate slab and parapets only when no other street uses the outline.
+      if (structure === 'deck-outline' && timberOutlines.has(feature.id) && !paved(feature)) continue;
+      // Without a mapped water surface, keep the existing deck grade and sink piles into terrain.
+      if (feature.properties.bridge_material === 'wood' && structure === 'centerline' &&
+          (streetDecks.has(feature.id) || feature.properties.standalone_deck) && !architecture.has(feature.id)) {
+        const section = bridgeSection(feature, project);
+        if (section) addRoadBridge({...section, height: roadDecks.get(feature.id), elevation}, positionsByKind, dropBelow);
         continue;
       }
       const modeledStair = roadDecks.has(feature.properties.deck_stair?.target);

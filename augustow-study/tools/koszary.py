@@ -149,6 +149,25 @@ def brick_block(long, deep, bays, door, ends, rail, ridge, old=False, inside=Fal
 FORMS = {"245272621": lambda old=False: brick_block(28.0, 14.5, [2.2, 4.5, 6.8, 9.1, 11.2, 16.9, 19.6, 22.3, 25.2], 14.0, ((.4, 3.6), (11.0, 14.2)), "#3f6a58", 10.2, old),
          "245272575": lambda old=False: brick_block(28.05, 13.8, [2.0, 4.1, 6.2, 8.3, 10.4, 16.2, 18.7, 21.2, 23.6, 26.0], 13.2, ((.4, 3.4), (10.4, 13.4)), "#c9b48d", 9.9, old),
          "245272655": lambda old=False: brick_block(32.5, 13.9, [4.2, 6.3, 8.4, 10.5, 12.6, 18.4, 20.9, 23.4, 25.8, 28.2], 15.4, ((.5, 3.5), (10.5, 13.5)), "#b5ab95", 10.1, old, True)}
+def _bays(long, door):
+    return [round(2.0 + 2.3 * k, 2) for k in range(int((long - 4.0) / 2.3) + 1) if abs(2.0 + 2.3 * k - door) > 2.4]
+
+
+# Nos 7 and 9: blocks of flats today, but by a resident's word barracks like 5, 11 and 15, built up later; a photograph of 1915 (private collection,
+# looked at, not copied) shows such a block from the side: one storey of pale yellow brick, arched heads, a brick frieze, a hipped sheet roof, the lake behind.
+# Plan from today's outline; everything else as on nos 11 and 15 (estimate).
+ADDED = {"245272562": ("7", [23.0064028, 53.8581075], lambda old=True: brick_block(35.4, 11.8, _bays(35.4, 17.7), 17.7, ((.4, 3.2), (8.6, 11.4)), "#b5ab95", 9.6, True)),
+         "245272586": ("9", [23.00666, 53.8584528], lambda old=True: brick_block(22.6, 15.3, _bays(22.6, 11.3), 11.3, ((.4, 3.6), (11.7, 14.9)), "#b5ab95", 9.6, True))}
+FORMS.update({way: form for way, (_, _, form) in ADDED.items()})
+BRICKS.update({way: number for way, (number, _, _) in ADDED.items()})
+
+
+def added_rows(have):
+    """Entries for the blocks that have no model of today, so that the old form has something to take the place of."""
+    return [dict(target=f"building-osm-way-{way}", recipe="town_house", name=f"Koszary ułanów, {STREET} {number}", anchors=dict(front=anchor), params={},
+                 evidence="Plan from the OpenStreetMap outline. ", sources=[VIEW]) for way, (number, anchor, _) in ADDED.items() if f"building-osm-way-{way}" not in have]
+
+
 BEFORE = {way: (lambda p, form=form: dict(form(True), front_at="front"), f"Koszary ułanów, {STREET} {BRICKS[way]}",
                 "The barracks before their upper floor: the ground floor is of worn yellow brick with relieving arches, the floor above of another, smooth grey brick, so it is taken for a later addition and left out here, as are the balconies (estimate). Today: ")
           for way, form in FORMS.items()}

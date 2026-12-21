@@ -95,6 +95,78 @@ test('landing overlaps dry ground and the fallback clears draped water', () => {
 
 const bridge = {kind: 'bridge', structure: 'centerline', layer: '1', bridge: true};
 const road = {highway: 'tertiary', surface: 'sett', width: 6};
+test('timber replaces cobbles, metal rails and solid supports only on the tagged bridge', () => {
+  const props = {...bridge, ...road, surface: 'cobblestone', lanes: 2, bridge_material: 'wood',
+    water_spans: [[.125, .375], [.625, .875]], water_level_m: 100};
+  const features = [
+    line('deck', props, [-28, 0], [28, 0]),
+    line('bank', {kind: 'road', ...road, surface: props.surface, end_deck_join: {target: 'deck'}}, [-50, 0], [-28, 0]),
+  ];
+  for (const tiled of [false, true]) {
+    const {tile, info} = fixture(features, tiled);
+    const out = computeTile(tile, info);
+    assert.ok(out.street.surfaces.some(s => s.kind === 'cobbles'));
+    assert.ok(!batch(out, 'bridge') && !batch(out, 'railing'));
+    const surfaces = out.decks[0].street.surfaces;
+    assert.ok(!surfaces.some(s => ['cobbles', 'asphalt', 'marking'].includes(s.kind)));
+    const boards = surfaces.find(s => s.kind === 'timber');
+    const top = points(boards);
+    assert.ok(close(area(top), 56 * 6));
+    const uv = boards.geometry.attributes.uv.array;
+    assert.ok(top.every(([x], i) => close(uv[2 * i + 1], (x + 28) / 1.5)), 'boards run across the road');
+    const shared = createSharedResources(tile.manifest);
+    const finish = shared.material('street|deck:deck|timber');
+    assert.equal(finish.color.getHexString(), 'b88d61');
+    assert.ok(finish.map.generateMipmaps);
+    shared.dispose();
+
+    const frame = points(batch(out, 'pile'));
+    const feet = frame.filter(([, y]) => y < 0);
+    const rows = new Set(feet.map(([x]) => Math.round(x)));
+    assert.ok(rows.size >= 6 && [...rows].every(x => Math.abs(x) >= 7 && Math.abs(x) <= 21));
+    for (const x of rows) {
+      const piles = new Set(feet.filter(([u]) => Math.round(u) === x).map(([, , z]) => Math.round(z)));
+      assert.ok(piles.size >= 3, 'each bent spans the deck width');
+    }
+    const level = top[0][1] + .16;
+    for (const sign of [-1, 1]) {
+      const edge = frame.filter(([, y, z]) => sign * z > 3 && y > level);
+      for (const rise of [.98 * .52, .98]) assert.ok(edge.some(([, y]) => close(y, level + rise)));
+    }
+  }
+});
+
+test('a timber bridge without mapped water keeps its grade and replaces the outline parapet', () => {
+  const props = {...bridge, ...road, bridge_material: 'wood'};
+  const {tile, info} = fixture([
+    line('dry', props, [0, -10], [0, 10]),
+    polygon('outline', {kind: 'bridge', structure: 'deck-outline'}, rect(-3, -10, 6, 20)),
+  ]);
+  const out = computeTile(tile, info);
+  const boards = out.decks[0].street.surfaces.find(s => s.kind === 'timber');
+  assert.ok(points(boards).every(([, y]) => close(y, streetOffset)));
+  assert.ok(points(batch(out, 'pile')).some(([, y]) => y > streetOffset + 1));
+  assert.ok(!batch(out, 'bridge'));
+});
+
+test('a shared timber deck follows the outline, keeps the footway pick and leaves its neighbour alone', () => {
+  const leader = {kind: 'bridge', structure: 'deck-outline', deck_axis: [at(-15, 0), at(15, 0)],
+    deck_sides_m: [5, 3], water_spans: [[.1, .9]], bridge_material: 'wood'};
+  const {tile, info} = fixture([
+    polygon('deck', leader, rect(-15, -5, 30, 8)),
+    line('road', {...bridge, ...road, bridge_material: 'wood', deck_outline_id: 'deck'}, [-15, 0], [15, 0]),
+    line('walk', {...bridge, highway: 'footway', deck_side: 'left', deck_outline_id: 'deck'}, [-15, -4], [15, -4]),
+    line('other', {...bridge, ...road, water_spans: [[.1, .9]]}, [-15, 25], [15, 25]),
+  ], true);
+  const out = computeTile(tile, info);
+  const boards = out.decks.find(d => d.id === 'deck').street.surfaces.find(s => s.kind === 'timber');
+  assert.deepEqual(range(points(boards), 2), [-5, 3]);
+  assert.equal(new Set(boards.features).size, 2);
+  assert.ok(out.decks.find(d => d.id === 'other').street.surfaces.some(s => s.kind === 'roadSetts'));
+  assert.ok(points(batch(out, 'pile')).every(([, , z]) => z < 4));
+  for (const kind of ['bridge', 'railing']) assert.ok(points(batch(out, kind)).every(([, , z]) => z > 21));
+});
+
 test('a sett carriageway and two separately pickable paved sidewalks above a 90 m wet span', () => {
   const leader = {kind: 'bridge', structure: 'deck-outline', deck_axis: [at(-50, 0), at(50, 0)],
     deck_sides_m: [5, 7], water_spans: [[.05, .95]], water_level_m: 100.22};
