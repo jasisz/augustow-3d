@@ -37,6 +37,7 @@
  "tile_packs": {
   "block": 4
  },
+ "binary_tiles": true,
  "architecture_file": "architecture.json",
  "stories_file": "stories.json",
  "intro_file": "intro.json",

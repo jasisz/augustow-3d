@@ -826,7 +826,9 @@ def main():
                 water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides,
                 grave_field={"style": "old"},
                 # tiles without buildings (forest, fields, lakes) are joined into packs: far fewer files to publish
-                tile_packs=area.get("tile_packs") or {"block": 4})
+                tile_packs=area.get("tile_packs") or {"block": 4},
+                # tiles as small binary files instead of JSON: far less to download and to parse on a phone
+                binary_tiles=area.get("binary_tiles") or True)
     # Winters were longer then: snow from late November to the first days of April (the cold years before the 1950s), so the old
     # view keeps its snow longer than today's calendar
     area.setdefault("experience", {})["seasons"] = {"spring": "04-05", "summer": "06-10", "autumn": "09-10", "winter": "11-20"}
