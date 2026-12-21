@@ -5,10 +5,10 @@
  "page_title": "Domy Augustowa",
  "search_file": "search.json",
  "bbox": [
-  22.9594769,
-  53.834505,
+  22.9504949,
+  53.82798,
   23.112018,
-  53.866995
+  53.86848
  ],
  "osm_file": "city/dawny.osm",
  "source": {
@@ -89,6 +89,23 @@
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
+  },
+  "building-osm-way-1104997300": {
+   "height_m": 4.7,
+   "height_status": "Derived",
+   "height_method": "Median of GUGiK NMPT 0.5 m surface minus NMT 1 m ground (canopy suspected over the roof)",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#d5d4cc",
+    "roof_color": "#c2c0bb",
+    "family": "plaster",
+    "type": "dom",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-1104997306": {
    "height_m": 6.9,
@@ -238,6 +255,40 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
+  "building-osm-way-1104997369": {
+   "height_m": 6.5,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#d1d0cc",
+    "roof_color": "#c3c1bc",
+    "family": "plaster",
+    "type": "dom",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-1104997370": {
+   "height_m": 4.6,
+   "height_status": "Derived",
+   "height_method": "Median of GUGiK NMPT 0.5 m surface minus NMT 1 m ground (canopy suspected over the roof)",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "hipped",
+   "finish": {
+    "wall_color": "#e0dcd4",
+    "roof_color": "#b3b2ad",
+    "family": "plaster",
+    "type": "dom",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
   "building-osm-way-1104997374": {
    "height_m": 5.9,
    "height_status": "Derived",
@@ -326,6 +377,23 @@
     "wall_color": "#9c773f"
    }
   },
+  "building-osm-way-1156582351": {
+   "height_m": 5.2,
+   "height_status": "Derived",
+   "height_method": "Median of GUGiK NMPT 0.5 m surface minus NMT 1 m ground (canopy suspected over the roof)",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#b6b2ab",
+    "roof_color": "#aeaca8",
+    "family": "timber",
+    "type": "drewniany",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
   "building-osm-way-1191273904": {
    "height_m": 7.8,
    "height_status": "Derived",
@@ -382,6 +450,19 @@
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
   },
+  "building-osm-way-1281373650": {
+   "height_m": 2.8,
+   "height_status": "Estimated",
+   "height_method": "default for a small building: the measured surface (GUGiK NMPT minus NMT) is far taller than the footprint is wide, which reads as a tree crown over the roof",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "measured_m": 81.2,
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#b9b7b3",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   }
+  },
   "building-osm-way-1308484266": {
    "height_m": 2.8,
    "height_status": "Estimated",
@@ -399,6 +480,23 @@
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
+  },
+  "building-osm-way-1492635377": {
+   "height_m": 6.0,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#e0ded7",
+    "roof_color": "#b9b7b2",
+    "family": "plaster",
+    "type": "dom",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-1551117490": {
    "height_m": 6.2,
@@ -503,6 +601,35 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
+  "building-osm-way-237779544": {
+   "height_m": 4.7,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "family": "timber",
+    "type": "drewniany",
+    "wall_color": "#4f6b58",
+    "roof_color": "#777674",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-237779557": {
+   "height_m": 3.6,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#b6b4af",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   }
+  },
   "building-osm-way-237779683": {
    "height_m": 6.9,
    "height_status": "Derived",
@@ -514,6 +641,35 @@
     "type": "drewniany",
     "wall_color": "#4f6b58",
     "roof_color": "#7c443c",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-237779701": {
+   "height_m": 4.9,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#b1afaa",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   }
+  },
+  "building-osm-way-237779766": {
+   "height_m": 6.7,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "family": "plaster",
+    "type": "dom",
+    "wall_color": "#e6dfcd",
+    "roof_color": "#492837",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -780,40 +936,6 @@
     "type": "kamienica",
     "wall_color": "#b9c1ab",
     "roof_color": "#8d5e4a",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-244850495": {
-   "height_m": 7.8,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e9d9b8",
-    "roof_color": "#4e4f51",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-244850496": {
-   "height_m": 7.0,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#96584a",
-    "roof_color": "#676969",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -2493,57 +2615,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-245481821": {
-   "height_m": 7.9,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#cfc9b8",
-    "roof_color": "#5a5659",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-245484521": {
-   "height_m": 7.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e9d9b8",
-    "roof_color": "#747576",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-245484522": {
-   "height_m": 8.4,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#d8d4c8",
-    "roof_color": "#999393",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-245772715": {
    "height_m": 5.5,
    "height_status": "Derived",
@@ -2704,23 +2775,6 @@
     "type": "cegla",
     "wall_color": "#a5604a",
     "roof_color": "#5a5a5b",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-245868497": {
-   "height_m": 8.1,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#b98a4e",
-    "roof_color": "#808283",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -3823,23 +3877,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-247011863": {
-   "height_m": 7.4,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#6f8466",
-    "roof_color": "#9b9d9e",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-247012519": {
    "height_m": 7.1,
    "height_status": "Derived",
@@ -3851,23 +3888,6 @@
     "type": "cegla",
     "wall_color": "#96584a",
     "roof_color": "#999392",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247012524": {
-   "height_m": 6.7,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e9d9b8",
-    "roof_color": "#999b9d",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -3891,57 +3911,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-247013780": {
-   "height_m": 6.9,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e6dfcd",
-    "roof_color": "#5d595b",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247013792": {
-   "height_m": 7.5,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#f1e6c8",
-    "roof_color": "#6e6f70",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247013801": {
-   "height_m": 6.6,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#d9b56a",
-    "roof_color": "#5e5e5f",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-247013818": {
    "height_m": 5.0,
    "height_status": "Derived",
@@ -3959,74 +3928,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-247013837": {
-   "height_m": 9.1,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e8cf8a",
-    "roof_color": "#635d5f",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247013846": {
-   "height_m": 8.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#efe9da",
-    "roof_color": "#807d7d",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247013849": {
-   "height_m": 8.4,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#f2f0e8",
-    "roof_color": "#783836",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247013859": {
-   "height_m": 5.8,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#a2503a",
-    "roof_color": "#68686a",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-247013866": {
    "height_m": 5.6,
    "height_status": "Derived",
@@ -4038,23 +3939,6 @@
     "type": "cegla",
     "wall_color": "#cfc9b8",
     "roof_color": "#8a8683",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247013876": {
-   "height_m": 7.1,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#c9c5b8",
-    "roof_color": "#67454f",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -4747,40 +4631,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-247402137": {
-   "height_m": 7.9,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#f1e6c8",
-    "roof_color": "#844948",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247402142": {
-   "height_m": 8.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e9d9b8",
-    "roof_color": "#686363",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-247402150": {
    "height_m": 9.9,
    "height_status": "Derived",
@@ -4815,23 +4665,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-247402154": {
-   "height_m": 8.4,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e8cf8a",
-    "roof_color": "#656364",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-247402155": {
    "height_m": 7.5,
    "height_status": "Derived",
@@ -4860,40 +4693,6 @@
     "type": "dom",
     "wall_color": "#e9d9b8",
     "roof_color": "#7a7676",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247403323": {
-   "height_m": 8.0,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#c2a25e",
-    "roof_color": "#7b5e59",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247403325": {
-   "height_m": 6.7,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#cfc9b8",
-    "roof_color": "#686568",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -4985,23 +4784,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-247403653": {
-   "height_m": 7.6,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#f1e6c8",
-    "roof_color": "#6c6f6f",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-247404170": {
    "height_m": 8.2,
    "height_status": "Derived",
@@ -5030,23 +4812,6 @@
     "type": "dom",
     "wall_color": "#d7c9a8",
     "roof_color": "#79565b",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247404173": {
-   "height_m": 8.4,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#d8d4c8",
-    "roof_color": "#7a7576",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -5098,23 +4863,6 @@
     "type": "kostka",
     "wall_color": "#d9d4c6",
     "roof_color": "#853d38",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247404182": {
-   "height_m": 8.1,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#b9c4a4",
-    "roof_color": "#7b7e7d",
-    "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    },
@@ -5239,23 +4987,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-247405546": {
-   "height_m": 8.0,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#efe9da",
-    "roof_color": "#654146",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-247405548": {
    "height_m": 8.5,
    "height_status": "Derived",
@@ -5335,23 +5066,6 @@
     "type": "drewniany",
     "wall_color": "#b98a4e",
     "roof_color": "#706c6c",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-247409682": {
-   "height_m": 7.9,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#c9c5b8",
-    "roof_color": "#888a8c",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -5511,23 +5225,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-250088277": {
-   "height_m": 8.4,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#f2f0e8",
-    "roof_color": "#75484a",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-250088278": {
    "height_m": 6.1,
    "height_status": "Derived",
@@ -5556,91 +5253,6 @@
     "type": "dom",
     "wall_color": "#e8cf8a",
     "roof_color": "#6c353c",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250091708": {
-   "height_m": 8.3,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#efe9da",
-    "roof_color": "#636061",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250091709": {
-   "height_m": 5.8,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#c2a25e",
-    "roof_color": "#636666",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250091716": {
-   "height_m": 6.4,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#b0705a",
-    "roof_color": "#9fa1a2",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250091718": {
-   "height_m": 6.3,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#cfc9b8",
-    "roof_color": "#929597",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250091725": {
-   "height_m": 7.5,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e9d9b8",
-    "roof_color": "#746e6e",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -5764,22 +5376,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-250098919": {
-   "height_m": 7.9,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "flat",
-   "finish": {
-    "family": "plaster",
-    "type": "kostka",
-    "wall_color": "#c4b89c",
-    "roof_color": "#858886",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-250100790": {
    "height_m": 5.5,
    "height_status": "Derived",
@@ -5797,23 +5393,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-250101333": {
-   "height_m": 6.1,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#96584a",
-    "roof_color": "#666969",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-250101334": {
    "height_m": 7.1,
    "height_status": "Derived",
@@ -5825,23 +5404,6 @@
     "type": "cegla",
     "wall_color": "#a5604a",
     "roof_color": "#753d40",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250101336": {
-   "height_m": 6.3,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#6f8466",
-    "roof_color": "#7a7b7c",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -5910,56 +5472,6 @@
     "type": "dom",
     "wall_color": "#d9b56a",
     "roof_color": "#6a4442",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250101916": {
-   "height_m": 7.5,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#d7c9a8",
-    "roof_color": "#724236",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250101919": {
-   "height_m": 7.1,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "flat",
-   "finish": {
-    "family": "plaster",
-    "type": "kostka",
-    "wall_color": "#d9d4c6",
-    "roof_color": "#8a5c57",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250101920": {
-   "height_m": 8.1,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#d7c9a8",
-    "roof_color": "#762b31",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -6306,23 +5818,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-250105484": {
-   "height_m": 9.7,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#d9b56a",
-    "roof_color": "#a6a8a9",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-250115279": {
    "height_m": 6.7,
    "height_status": "Derived",
@@ -6368,23 +5863,6 @@
     "type": "dom",
     "wall_color": "#b9c4a4",
     "roof_color": "#612d32",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250115284": {
-   "height_m": 7.9,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#d8d4c8",
-    "roof_color": "#6f7274",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -6459,40 +5937,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-250115296": {
-   "height_m": 9.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#a9b3b8",
-    "roof_color": "#949697",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250115297": {
-   "height_m": 6.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#b98a4e",
-    "roof_color": "#514e51",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-250115300": {
    "height_m": 6.9,
    "height_status": "Derived",
@@ -6521,40 +5965,6 @@
     "type": "drewniany",
     "wall_color": "#5d4a3a",
     "roof_color": "#644641",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250115306": {
-   "height_m": 6.6,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#96584a",
-    "roof_color": "#a1a2a1",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-250115307": {
-   "height_m": 6.7,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#d7c9a8",
-    "roof_color": "#524f51",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -6870,23 +6280,6 @@
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
   },
-  "building-osm-way-377719014": {
-   "height_m": 6.0,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#b98a4e",
-    "roof_color": "#646566",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-377720977": {
    "height_m": 6.1,
    "height_status": "Derived",
@@ -6932,6 +6325,23 @@
     "type": "dom",
     "wall_color": "#b9c4a4",
     "roof_color": "#813b2e",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-384184420": {
+   "height_m": 3.0,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#e5e3dd",
+    "roof_color": "#c1bfb9",
+    "family": "plaster",
+    "type": "dom",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -7077,6 +6487,52 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
+  "building-osm-way-439075630": {
+   "height_m": 3.5,
+   "height_status": "Derived",
+   "height_method": "Median of GUGiK NMPT 0.5 m surface minus NMT 1 m ground (canopy suspected over the roof)",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#ded9cd",
+    "roof_color": "#b3b1ac",
+    "family": "plaster",
+    "type": "dom",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-439075632": {
+   "height_m": 6.3,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#c5c5c0",
+    "roof_color": "#bdbbb6",
+    "family": "timber",
+    "type": "drewniany",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-439075633": {
+   "height_m": 4.3,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#b2b0ab",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   }
+  },
   "building-osm-way-439564758": {
    "height_m": 5.8,
    "height_status": "Derived",
@@ -7105,23 +6561,6 @@
     "type": "drewniany",
     "wall_color": "#a2503a",
     "roof_color": "#6f3d39",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-439567047": {
-   "height_m": 7.1,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e2b79c",
-    "roof_color": "#7e4842",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -7675,23 +7114,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-439609685": {
-   "height_m": 7.7,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#a9b3b8",
-    "roof_color": "#66696b",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-439609698": {
    "height_m": 7.7,
    "height_status": "Derived",
@@ -7703,23 +7125,6 @@
     "type": "dom",
     "wall_color": "#e9d9b8",
     "roof_color": "#5d5b5d",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-439609715": {
-   "height_m": 7.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#f2f0e8",
-    "roof_color": "#565657",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -8020,23 +7425,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-439610238": {
-   "height_m": 6.7,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#efe9da",
-    "roof_color": "#6d6a6b",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-439610256": {
    "height_m": 4.7,
    "height_status": "Derived",
@@ -8049,23 +7437,6 @@
     "family": "timber",
     "wall_color": "#87775f"
    }
-  },
-  "building-osm-way-439610263": {
-   "height_m": 7.5,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#a9b3b8",
-    "roof_color": "#5d5b5d",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-439610312": {
    "height_m": 7.4,
@@ -8332,23 +7703,6 @@
     "wall_color": "#c9b48c",
     "roof_color": "#7a4a3e",
     "roof_material": "metal"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-440039665": {
-   "height_m": 7.2,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e2b79c",
-    "roof_color": "#acadae",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
@@ -8739,23 +8093,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-440039884": {
-   "height_m": 7.1,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "brick",
-    "type": "cegla",
-    "wall_color": "#a5604a",
-    "roof_color": "#80635f",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-440039887": {
    "height_m": 7.2,
    "height_status": "Derived",
@@ -8852,23 +8189,6 @@
     "type": "dom",
     "wall_color": "#b9c4a4",
     "roof_color": "#727373",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-440042662": {
-   "height_m": 8.9,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#e9d9b8",
-    "roof_color": "#8c8988",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -9074,57 +8394,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-440042795": {
-   "height_m": 8.0,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#8a6b4a",
-    "roof_color": "#b4b5b5",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-440042796": {
-   "height_m": 6.9,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#8a6b4a",
-    "roof_color": "#5e5d5f",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
-  "building-osm-way-440042802": {
-   "height_m": 8.1,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "hipped",
-   "finish": {
-    "family": "plaster",
-    "type": "dom",
-    "wall_color": "#b9c4a4",
-    "roof_color": "#777a7c",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-440042813": {
    "height_m": 8.6,
    "height_status": "Derived",
@@ -9153,6 +8422,59 @@
     "type": "cegla",
     "wall_color": "#cfc9b8",
     "roof_color": "#5b5758",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-440049803": {
+   "height_m": 4.6,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#cbc9c4",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   }
+  },
+  "building-osm-way-440049865": {
+   "height_m": 3.3,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#c1beb9",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   }
+  },
+  "building-osm-way-440049962": {
+   "height_m": 3.8,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#bdbab6",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   }
+  },
+  "building-osm-way-440050081": {
+   "height_m": 10.5,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "family": "plaster",
+    "type": "dom",
+    "wall_color": "#a9b3b8",
+    "roof_color": "#5e5e5f",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -9645,23 +8967,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-440236990": {
-   "height_m": 6.3,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "roof_shape": "gabled",
-   "finish": {
-    "family": "timber",
-    "type": "drewniany",
-    "wall_color": "#7d8f93",
-    "roof_color": "#704742",
-    "roof_material": "metal",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
-  },
   "building-osm-way-440237023": {
    "height_m": 6.3,
    "height_status": "Derived",
@@ -10019,6 +9324,52 @@
     "wall_color": "#71614f"
    }
   },
+  "building-osm-way-562034765": {
+   "height_m": 5.5,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#c2b7b0",
+    "roof_color": "#b1afaa",
+    "family": "timber",
+    "type": "drewniany",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-562034766": {
+   "height_m": 3.7,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#bfbcb8",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   }
+  },
+  "building-osm-way-562035069": {
+   "height_m": 6.3,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#dad7d0",
+    "roof_color": "#b7b2ad",
+    "family": "brick",
+    "type": "cegla",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
   "building-osm-way-597322066": {
    "height_m": 6.3,
    "height_status": "Derived",
@@ -10081,6 +9432,23 @@
     "roof_color": "#c2c0ba",
     "family": "timber",
     "type": "drewniany",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-638348957": {
+   "height_m": 5.6,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#dad7d0",
+    "roof_color": "#bfbdb8",
+    "family": "brick",
+    "type": "cegla",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -10552,6 +9920,67 @@
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
+  },
+  "building-osm-way-896967338": {
+   "height_m": 5.3,
+   "height_status": "Derived",
+   "height_method": "Median of GUGiK NMPT 0.5 m surface minus NMT 1 m ground (canopy suspected over the roof)",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#b8b9b2",
+    "roof_color": "#bdb4ae",
+    "family": "timber",
+    "type": "drewniany",
+    "roof_material": "metal"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-896967350": {
+   "height_m": 3.0,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "finish": {
+    "wall_color": "#dddbd5",
+    "roof_color": "#b9b7b2",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   }
+  },
+  "building-osm-way-896967360": {
+   "height_m": 3.9,
+   "height_status": "Derived",
+   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#c4bbb4",
+    "roof_color": "#c4c2bd",
+    "family": "brick",
+    "type": "cegla",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+  },
+  "building-osm-way-897141397": {
+   "height_m": 3.8,
+   "height_status": "Derived",
+   "height_method": "Median of GUGiK NMPT 0.5 m surface minus NMT 1 m ground (canopy suspected over the roof)",
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "roof_shape": "gabled",
+   "finish": {
+    "wall_color": "#dbd7cf",
+    "roof_color": "#b1afaa",
+    "family": "plaster",
+    "type": "dom",
+    "roof_material": "metal",
+    "roof_color_status": "Derived",
+    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
+   },
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-247017184": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",

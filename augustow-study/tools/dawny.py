@@ -52,7 +52,7 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 HERE = Path(__file__).resolve().parent.parent
-BBOX = [22.9595, 53.8345, 23.1120, 53.8670]        # from the old houses of Rajgrodzka west of the market to the chapel of Studzieniczna, north to the barracks and the yacht club, south to the first streets of Baraki
+BBOX = [22.9505, 53.8280, 23.1120, 53.8685]        # from the fields west of Rajgrodzka to the chapel of Studzieniczna, north to the barracks and the yacht club, south past Klonownica: every roof read on the 1944 aerial photographs
 YEAR = 1944                                                        # the aerial photographs of October 1944 are the latest witness
 KX, KY = 111320 * math.cos(math.radians(53.844)), 111132
 SE, NE = (.819, -.574), (.574, .819)              # the two directions of the town's old grid

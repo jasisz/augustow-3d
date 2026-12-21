@@ -156,6 +156,9 @@ GAPS = [
 
 MORE = json.loads((Path(__file__).resolve().parents[1] / "heritage/roofs-1944.json").read_text())["roofs"]
 BARAKI = json.loads((Path(__file__).resolve().parents[1] / "heritage/roofs-1944-baraki.json").read_text())["roofs"]
+MIASTO = json.loads((Path(__file__).resolve().parents[1] / "heritage/roofs-1944-miasto.json").read_text())["roofs"]
+_W, _S, _E, _N = json.loads((Path(__file__).resolve().parents[1] / "area-dawny.json").read_text())["bbox"]
+MIASTO = [r for r in MIASTO if all(_W + .0002 < lonlat(x, y)[0] < _E - .0005 and _S + .0003 < lonlat(x, y)[1] < _N - .0003 for x, y in r["corners"])]  # roofs off the map are dropped
 MISREAD = {"H172",                                                        # a pale path on the river bank by Spartak, not a roof
            "H049"}                                                        # the house that still stands at Chreptowicza 10: the photograph lies some metres off there
 GREY = ["#6f675a", "#625a4e", "#7b7161", "#5a5148"]
@@ -231,6 +234,45 @@ def cottage(number, w, d):
                 stacks=[], blocks=blocks)
 
 
+def village(number, w, d, kind):
+    """A white timber house of the outskirts (Zarzecze, Lipowiec, Rajgrodzka, Klonownica...): a little better off than in Baraki —
+    a porch under its own gable, dark shutters, a boarded gable, a brick chimney; barns and sheds white with a plank gate."""
+    if kind != "house" or w < 6.5:
+        out = barn(number, w, d) if w >= 6.5 else cottage(number, w, d)
+        white = random.Random(number).choice(["#ecebe5", "#e7e4dc", "#efede7"])
+        for b in out["bodies"]:
+            b["color"] = white
+        for r in out["roofs"]:
+            r["gable"] = white
+        out["colors"] = colors(white, out["roofs"][0]["color"], plinth="#cfccc4")
+        return out
+    pick = random.Random(number)
+    white, roof = pick.choice(["#ecebe5", "#e7e4dc", "#efede7"]), pick.choice(["#6d675e", "#5f5a52", "#77705f", "#7a5a4c"])
+    shutter = pick.choice(["#3f4a3c", "#4a3a2e", "#3b4550"])
+    eave = round(pick.uniform(2.6, 3.0), 2)
+    rise = min(.55 * d, 3.2)
+    P = Pen()
+    door = w * pick.choice((.35, .5, .65))
+    count = max(2, round(w / 3.2))
+    blocks = []
+    for a, b in (((0, 0), (w, 0)), ((w, d), (0, d))):
+        for k in range(count):
+            at = w * (k + .5) / count
+            if a == (0, 0) and abs(at - door) < 1.4:
+                continue
+            P.window(a, b, at, .9, .9, 2.05, 2, 3, "#dcd9d1", "#7f878c", "#f6f4ef")
+            if a == (0, 0):
+                blocks += [dict(rect_m=[x, x + .42, -.07, .01], from_m=.9, to_m=2.05, color=shutter, top=shutter) for x in (at - .92, at + .5)]
+    porch = [dict(rect_m=[door - 1.1, door + 1.1, -1.6, 0], from_m=0, to_m=.25, color="#b9b4aa", top="#b9b4aa"),
+             dict(rect_m=[door - 1.1, door + 1.1, -1.6, 0], from_m=.25, to_m=2.4, color=white, top=white, pattern="timber_upright"),
+             dict(rect_m=[door - .45, door + .45, -1.66, -1.58], from_m=.3, to_m=2.1, color="#5e554a", top="#5e554a", pattern="timber_upright"),
+             dict(rect_m=[w * .55, w * .55 + .5, d * .45, d * .45 + .5], from_m=eave, to_m=eave + rise + .6, color="#9a5a44", top="#7d4a39")]
+    return dict(colors=colors(white, roof, plinth="#cfccc4"), bodies=[dict(rect_m=[0, w, 0, d], height_m=eave, plinth_m=.35, color=white)],
+                roofs=[dict(rect_m=[0, w, 0, d], kind="gable", ridge="parallel", eave_m=eave, ridge_m=eave + rise, overhang_m=.4, color=roof, verge_m=.25, gable=white, pattern="timber_upright"),
+                       dict(rect_m=[door - 1.25, door + 1.25, -1.75, .2], kind="gable", ridge="perpendicular", eave_m=2.4, ridge_m=3.3, overhang_m=.15, color=roof, verge_m=.1, gable=white)],
+                stacks=[], blocks=P.blocks + blocks + porch)
+
+
 def frame(ring):
     """The long front turned to the sun (south), the depth grown northwards: the slope in shadow does not show."""
     ring = list(ring)
@@ -252,6 +294,7 @@ def houses(ghost, taken=(), kept=()):
     rows += [(n, f"H{n - 499:03d}", r["corners"], None, "second survey, exposure " + r["photo"], r) for n, r in enumerate(MORE, 500)]
     rows += [(n, key, ring, high, where, None) for n, (key, ring, high, where) in enumerate(GAPS, 720)]
     rows += [(n, r["id"], r["corners"], "baraki", r["where"], None) for n, r in enumerate(BARAKI, 2000)]
+    rows += [(n, r["id"], r["corners"], "miasto", r["sector"], r) for n, r in enumerate(MIASTO, 2200)]
     for number, key, ring, high, where, more in rows:
         if key in MISREAD:
             continue
@@ -267,12 +310,17 @@ def houses(ghost, taken=(), kept=()):
             continue
         mid = (sum(p[0] for p in corners) / 4, sum(p[1] for p in corners) / 4)
         face = (-inward[0], -inward[1])
-        if more and (more["street_at"][0] - mid[0]) * face[0] + (more["street_at"][1] - mid[1]) * face[1] < 0:      # the door looks to the street
+        if more and "street_at" in more and (more["street_at"][0] - mid[0]) * face[0] + (more["street_at"][1] - mid[1]) * face[1] < 0:      # the door looks to the street
             a, b, face = b, a, inward
         if high == "baraki":                                       # Baraki between the canals: poor white cottages (user's account; sizes from the air)
             out.append(ghost(number, "Dawna chałupa na Barakach (nie istnieje)" if w >= 6.5 else "Dawna szopa na Barakach (nie istnieje)", lonlat(*mid), face, w, d,
                              cottage(number, w, d), f"Roof {key} read on the aerial photographs of October 1944 ({where}, Baraki): place and size are read; "
                              "walls, windows and roof are a guess at a poor timber cottage, white because its look is not known."))
+        elif high == "miasto":                                     # the rest of the town: white timber houses a little better off (user's wish)
+            house = more["kind"] == "house" and w >= 6.5
+            out.append(ghost(number, "Dawny dom drewniany (nie istnieje)" if house else "Dawna stodoła lub szopa (nie istnieje)", lonlat(*mid), face, w, d,
+                             village(number, w, d, more["kind"]), f"Roof {key} read on the aerial photographs of October 1944 ({where}; confidence {more['confidence']}): "
+                             "place and size are read; walls, windows, porch and roof are a guess at an ordinary timber house of the outskirts, white because its look is not known."))
         else:
             out.append(lost(ghost, number, key, (a, b, w, d, face, mid), high, where, bool(more) and more["street_m"] > 30))
         known.append((key, plan))
