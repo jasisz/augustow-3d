@@ -358,5 +358,109 @@
   ],
   "how": "looks",
   "note": "house with two boarded gables under a green roof"
+ },
+ "247161234": {
+  "built": [
+   1925,
+   1960
+  ],
+  "how": "looks",
+  "note": "low boarded house with a glazed veranda"
+ },
+ "247162196": {
+  "built": [
+   1925,
+   1960
+  ],
+  "how": "looks",
+  "note": "low boarded house with a veranda"
+ },
+ "247162206": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "cube of two storeys under a low hipped roof"
+ },
+ "247162224": {
+  "built": [
+   1965,
+   1990
+  ],
+  "how": "looks",
+  "note": "low brick house and a cube of two storeys"
+ },
+ "247162219": {
+  "built": [
+   1920,
+   1955
+  ],
+  "how": "looks",
+  "note": "old cottage with its gable to the street"
+ },
+ "247162220": {
+  "built": [
+   1930,
+   1965
+  ],
+  "how": "looks",
+  "note": "boarded house under a hipped roof"
+ },
+ "247162231": {
+  "built": [
+   1975,
+   1995
+  ],
+  "how": "looks",
+  "note": "house of two storeys under a low hipped roof"
+ },
+ "252115465": {
+  "built": [
+   1970,
+   1985
+  ],
+  "how": "looks",
+  "note": "cube with balconies across its front"
+ },
+ "252114475": {
+  "built": [
+   1975,
+   1995
+  ],
+  "how": "looks",
+  "note": "house of three storeys with balconies in a recess"
+ },
+ "252115460": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "house with red window surrounds"
+ },
+ "252114470": {
+  "built": [
+   1975,
+   1995
+  ],
+  "how": "looks",
+  "note": "house with balconies over the entrance"
+ },
+ "252114479": {
+  "built": [
+   2000,
+   2019
+  ],
+  "how": "looks",
+  "note": "unfinished house of sand-lime blocks"
+ },
+ "252114473": {
+  "built": [
+   1970,
+   1985
+  ],
+  "how": "looks",
+  "note": "cube in horizontal bands of ochre and grey with loggias"
  }
 }

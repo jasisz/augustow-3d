@@ -4,9 +4,9 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 3195 | 0 | 94 | 5311 |
-| boki | 2 | 980 | 2307 | 5311 |
-| tył | 0 | 106 | 3183 | 5311 |
+| front | 3207 | 0 | 95 | 5298 |
+| boki | 2 | 980 | 2320 | 5298 |
+| tył | 0 | 119 | 3183 | 5298 |
 | wiek | 117 | 3251 | 5018 | 214 |
 
 ## Zabytki
@@ -108,6 +108,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Wybickiego (246273167) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.83950, 22.99311 |
 | Dom, ul. Nadrzeczna (246793160) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.85166, 22.97388 |
 | Dom, ul. Stanisława Staszica 10 (247162936) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.85346, 22.96685 |
+| Szara kostka z bocznymi schodami i niski dom z pomarańczowej cegły, ul. Cienista 17 (247162224) | front, boki, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.85296, 22.96839 |
 | Dom, ul. Nadrzeczna (246793168) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.85119, 22.97491 |
 | Dom, ul. Łazienna (250085198) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84842, 22.97035 |
 | Dawny drewniany budynek plebanii, ul. ks. Skorupki (440236687) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84200, 22.97970 |
@@ -157,7 +158,6 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Juliusza Słowackiego 24 (440049989) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83315, 22.97333 |
 | Dom, ul. Kasztanowa (247403324) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84613, 22.99283 |
 | Dom, ul. Portowa (247401197) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84562, 22.99218 |
-| Dom pod zielonym dachem na rogu ul. Słowackiego, ul. Storczykowa 2 (439564850) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83616, 22.97357 |
 
 ## Stare domy bez pewnego frontu
 
