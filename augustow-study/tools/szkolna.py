@@ -9,6 +9,7 @@ from baraki_most import tools
 from market import dates as _dates
 from market import foliage, mellow
 from plain import spruce
+from cegla import banded_brick
 
 WHITE, GLASS, IRON = "#f3f2ec", "#4a575f", "#323439"
 BROWN, METAL, ZINC = "#704330", "#565a5b", "#92958f"
@@ -151,18 +152,21 @@ def _brick_house(k, o):
     k.pane(o, "left", 0, 5.12, 6.35, 1.21, 2.25, WHITE, 2)
     k.leaf(o, "back", 9.61, 9.2, 1.12, .18, 2.38, timber, shade, 1)
 
-    # Like the brickwork of 3 Maja 20, each yellow band is a thin strip
-    # of masonry. The paired courses continue behind the window surrounds.
-    for j in range(10):
-        y = .63 + .36*j
-        o.box("front", 0, left, right, -.01, .032, y, y+.16, YELLOW, pattern="brick")
-    for side, line, a, b in (("left", left, 0, back), ("right", right, 0, back), ("back", back, left, right)):
-        for y in (.63, 1.35, 3.51, 4.0):
-            o.box(side, line, a, b, -.01, .03, y, y+.16, YELLOW, pattern="brick")
-        if side != "back":
-            for y in (4.72, 6.16):
-                inset = (y+.135-4.6)*3.81/2.6
-                o.box(side, line, inset, back-inset, -.01, .03, y, y+.12, YELLOW, pattern="brick")
+    # Banded the Augustów way (cegla.banded_brick, as 3 Maja 20 and Wojska Polskiego 18): courses of yellow brick, some broken
+    # off, over a mottled red wall; they run on behind the window surrounds. The gable ends carry them up to the verges.
+    put = lambda side, line, *a, pattern=None: o.box(side, line, *a, pattern=pattern)  # noqa: E731
+    creams = (YELLOW, "#c9ad78", "#b99c68", "#cfb27a")
+    mottle = ("#7d342b", "#93453a", "#9c5440", "#80402f", "#a8664a")
+    banded_brick("front", 0, left, right, 3.85, seed=301, plinth=None, cornice=False, arches=False, low=.6, creams=creams, mottle=mottle,
+                 band=(.12, .2), spacing=(.16, .26), broken=.45, put=put)
+    slope = lambda y: (y + .135 - 4.6) * 3.81 / 2.6  # noqa: E731
+    for side, line, a, b, seed in (("left", left, 0, back, 302), ("right", right, 0, back, 303), ("back", back, left, right, 304)):
+        gable = side != "back"
+        holes = [(x, .84, 6.0, 4.94) for x in (2.78, 4.84)] if gable else []
+        banded_brick(side, line, a, b, 4.55, holes, seed=seed, plinth=None, cornice=False, arches=False, low=.6, creams=creams, mottle=mottle,
+                     band=(.12, .2), spacing=(.3, .9), broken=.45, upper=[(a, b, 4.6, 6.9)] if gable else (),
+                     clip=(lambda y: (slope(y), back - slope(y))) if gable else None, put=put)
+        if gable:
             for x in (2.78, 4.84):
                 k.pane(o, side, line, x-.42, x+.42, 4.94, 6.0, WHITE, 2, casing=shade, wide=.135, out=.075)
                 o.box(side, line, x-.57, x+.57, 0, .145, 4.75, 4.86, YELLOW)
