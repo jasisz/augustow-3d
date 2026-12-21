@@ -4,9 +4,9 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 3135 | 0 | 88 | 5377 |
-| boki | 2 | 980 | 2241 | 5377 |
-| tył | 0 | 46 | 3177 | 5377 |
+| front | 3145 | 0 | 89 | 5366 |
+| boki | 2 | 980 | 2252 | 5366 |
+| tył | 0 | 56 | 3178 | 5366 |
 | wiek | 117 | 3251 | 5018 | 214 |
 
 ## Zabytki
@@ -122,6 +122,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Łazienna (250085192) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84800, 22.97066 |
 | Dom, ul. Juliusza Słowackiego (440049744) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83077, 22.97201 |
 | Dom, ul. Kasztanowa (247402140) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84663, 22.99331 |
+| Dom pod zieloną dachówką, ul. Wojska Polskiego 56 (439567086) | front, boki | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83615, 22.96963 |
 | Dom za pasem drzew nad kanałem, ul. Prądzyńskiego 40C (440236460) | front, boki, tył | zasłonięty drzewami w Street View z 2012 i 2019, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83062, 22.98768 |
 | Dom, ul. Kasztanowa (247403337) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84606, 22.99553 |
 | Dom, ul. Partyzantów (247405245) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84787, 22.99152 |
@@ -157,7 +158,6 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Juliusza Słowackiego (440050221) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83289, 22.97432 |
 | Pomarańczowy dom w szare pola, ul. Młodości 7 (439567132) | front, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84216, 22.97164 |
 | Dom, ul. Juliusza Słowackiego (440049988) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83324, 22.97399 |
-| Dom w ogrodzie na końcu ulicy, ul. Prądzyńskiego 38 (440237348) | front, boki, tył | zasłonięty drzewami w Street View z 2012 i 2019, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83275, 22.99247 |
 
 ## Stare domy bez pewnego frontu
 
