@@ -129562,6 +129562,14 @@
    "tilt_deg": 55
   },
   "seasons": true,
+  "weather": {
+   "snow": {
+    "provider": "open-meteo",
+    "lat": 53.8436,
+    "lon": 22.9797,
+    "attribution": "Dane pogodowe: Open-Meteo.com (CC BY 4.0)"
+   }
+  },
   "views": [
    {
     "label": "Dziś",

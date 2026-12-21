@@ -498,6 +498,8 @@ The [game](../game/README.md#seasons) starts spring on March 15, summer on June 
 
 Both a calendar and the legacy value `true` enable the date and season menu for a scene with a clock. With `true`, the game takes dates from the host or the defaults. Omit the field or use `false` to hide the menu.
 
+To show the snow really lying on the ground, add a [live snow provider](WEATHER.md#providers) under `experience.weather.snow`: weather stations through the SYNOP edge adapter, or modelled snow for a point from Open-Meteo, and how long a reading stays valid.
+
 For scheduled service, add this object to the area. Use a GTFS ZIP with the text files at its root. Set a service day included in the feed and provide its source and terms.
 
 ```json
