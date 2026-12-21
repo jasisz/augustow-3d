@@ -108,7 +108,7 @@ export function createHud({view = null, profileName, data, params, element, cont
     if (ownScene) url.searchParams.set('scene', ownScene); else url.searchParams.delete('scene');
     // A chosen hour without a date opens on the scene's own summer day: name the day, or the season is lost on the way.
     if (clock && openedDay) {
-      const {date} = clock;
+      const date = clock.date();
       if (!time?.live()) url.searchParams.set('date', date);
       else if (url.searchParams.get('date') === date) url.searchParams.delete('date');
     }
