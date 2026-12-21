@@ -154582,26 +154582,6 @@
    {
     "line": [
      [
-      22.9769738,
-      53.841746
-     ],
-     [
-      22.9769964,
-      53.8417366
-     ],
-     [
-      22.977106,
-      53.8418289
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.19,
-    "color": "#766d60",
-    "seed": 839
-   },
-   {
-    "line": [
-     [
       22.977134,
       53.8418525
      ],
@@ -202246,22 +202226,6 @@
     "height_m": 1.27,
     "color": "#92897a",
     "seed": 834
-   },
-   {
-    "line": [
-     [
-      22.9766991,
-      53.8415052
-     ],
-     [
-      22.9768614,
-      53.8416486
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.27,
-    "color": "#92897a",
-    "seed": 835
    },
    {
     "line": [
@@ -478010,6 +477974,1772 @@
     "color": "#64513f",
     "seed": 3218,
     "width_m": 9.2
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245868092",
+  "recipe": "town_house",
+  "name": "Dom, ul. Wojska Polskiego 18",
+  "anchors": {
+   "front": [
+    22.9767207,
+    53.8417738
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "colors": {
+    "side": "#8a5a47",
+    "gable": "#8a5a47",
+    "trim": "#d5bf8c",
+    "frame": "#5c3e31",
+    "wall": "#8a5a47",
+    "plinth": "#593d32",
+    "roof": "#764b3e",
+    "door": "#493127",
+    "glass": "#3f4a50",
+    "chimney": "#774e40",
+    "panes": [
+     "#4d5a62"
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.3,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 8.1,
+      "rect_m": [
+       0,
+       7.2,
+       0,
+       12.5
+      ],
+      "color": "#764b3e",
+      "verge_m": [
+       0.3,
+       0
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 8.1,
+      "rect_m": [
+       7.2,
+       13.3,
+       0,
+       12.5
+      ],
+      "color": "#4a4b4d",
+      "verge_m": [
+       0,
+       0.3
+      ]
+     }
+    ]
+   },
+   "eave_m": 4.1,
+   "plinth_m": 0.45,
+   "walls": "brick",
+   "blank": [
+    "left"
+   ],
+   "storeys": [
+    {
+     "sill_m": 0.85,
+     "height_m": 1.55,
+     "width_m": 1.1,
+     "bays_t_m": [
+      4.3,
+      6.3,
+      8.2,
+      11.9
+     ]
+    }
+   ],
+   "front": {
+    "doors": [
+     {
+      "t_m": 10.1,
+      "width_m": 1.25,
+      "height_m": 2.3,
+      "steps": 1
+     }
+    ],
+    "balconies": [],
+    "gables": [
+     {
+      "t0_m": 4.75,
+      "t1_m": 9.65,
+      "eave_m": 5.7,
+      "peak_m": 7.5,
+      "kind": "gable",
+      "trim": false,
+      "roof_color": "#764b3e"
+     }
+    ]
+   },
+   "chimneys": [
+    {
+     "t_m": 4.6,
+     "d_m": 6.25,
+     "top_m": 9.0
+    }
+   ],
+   "blocks": [
+    {
+     "rect_m": [
+      0,
+      11.257,
+      -0.025,
+      0
+     ],
+     "from_m": 0.686,
+     "to_m": 0.866,
+     "color": "#d2b983",
+     "top": "#d2b983",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      12.222,
+      13.3,
+      -0.025,
+      0
+     ],
+     "from_m": 0.686,
+     "to_m": 0.866,
+     "color": "#d2b983",
+     "top": "#d2b983",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      0,
+      13.3,
+      -0.025,
+      0
+     ],
+     "from_m": 1.241,
+     "to_m": 1.381,
+     "color": "#d4be86",
+     "top": "#d4be86",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      0,
+      13.3,
+      -0.025,
+      0
+     ],
+     "from_m": 1.8,
+     "to_m": 1.9,
+     "color": "#d2b983",
+     "top": "#d2b983",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      0,
+      2.763,
+      -0.025,
+      0
+     ],
+     "from_m": 2.529,
+     "to_m": 2.669,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      3.492,
+      13.3,
+      -0.025,
+      0
+     ],
+     "from_m": 2.529,
+     "to_m": 2.669,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      0,
+      13.3,
+      -0.025,
+      0
+     ],
+     "from_m": 3.181,
+     "to_m": 3.361,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      4.85,
+      9.55,
+      -0.025,
+      0
+     ],
+     "from_m": 4.419,
+     "to_m": 4.599,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      4.85,
+      9.55,
+      -0.025,
+      0
+     ],
+     "from_m": 5.04,
+     "to_m": 5.18,
+     "color": "#d2b983",
+     "top": "#d2b983",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.9,
+      8.5,
+      -0.025,
+      0
+     ],
+     "from_m": 5.861,
+     "to_m": 5.961,
+     "color": "#d2b983",
+     "top": "#d2b983",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      0,
+      13.3,
+      -0.035,
+      0
+     ],
+     "from_m": -0.1,
+     "to_m": 0.45,
+     "color": "#593d32",
+     "top": "#593d32",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      3.58,
+      3.868,
+      -0.045,
+      0
+     ],
+     "from_m": 2.456,
+     "to_m": 2.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      3.868,
+      4.156,
+      -0.045,
+      0
+     ],
+     "from_m": 2.49,
+     "to_m": 2.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      4.156,
+      4.444,
+      -0.045,
+      0
+     ],
+     "from_m": 2.502,
+     "to_m": 2.82,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      4.444,
+      4.732,
+      -0.045,
+      0
+     ],
+     "from_m": 2.49,
+     "to_m": 2.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      4.732,
+      5.02,
+      -0.045,
+      0
+     ],
+     "from_m": 2.456,
+     "to_m": 2.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.58,
+      5.868,
+      -0.045,
+      0
+     ],
+     "from_m": 2.456,
+     "to_m": 2.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.868,
+      6.156,
+      -0.045,
+      0
+     ],
+     "from_m": 2.49,
+     "to_m": 2.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      6.156,
+      6.444,
+      -0.045,
+      0
+     ],
+     "from_m": 2.502,
+     "to_m": 2.82,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      6.444,
+      6.732,
+      -0.045,
+      0
+     ],
+     "from_m": 2.49,
+     "to_m": 2.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      6.732,
+      7.02,
+      -0.045,
+      0
+     ],
+     "from_m": 2.456,
+     "to_m": 2.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      7.48,
+      7.768,
+      -0.045,
+      0
+     ],
+     "from_m": 2.456,
+     "to_m": 2.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      7.768,
+      8.056,
+      -0.045,
+      0
+     ],
+     "from_m": 2.49,
+     "to_m": 2.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      8.056,
+      8.344,
+      -0.045,
+      0
+     ],
+     "from_m": 2.502,
+     "to_m": 2.82,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      8.344,
+      8.632,
+      -0.045,
+      0
+     ],
+     "from_m": 2.49,
+     "to_m": 2.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      8.632,
+      8.92,
+      -0.045,
+      0
+     ],
+     "from_m": 2.456,
+     "to_m": 2.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      9.305,
+      9.623,
+      -0.045,
+      0
+     ],
+     "from_m": 2.356,
+     "to_m": 2.643,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      9.623,
+      9.941,
+      -0.045,
+      0
+     ],
+     "from_m": 2.39,
+     "to_m": 2.701,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      9.941,
+      10.259,
+      -0.045,
+      0
+     ],
+     "from_m": 2.402,
+     "to_m": 2.72,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      10.259,
+      10.577,
+      -0.045,
+      0
+     ],
+     "from_m": 2.39,
+     "to_m": 2.701,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      10.577,
+      10.895,
+      -0.045,
+      0
+     ],
+     "from_m": 2.356,
+     "to_m": 2.643,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      11.23,
+      11.498,
+      -0.045,
+      0
+     ],
+     "from_m": 2.456,
+     "to_m": 2.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      11.498,
+      11.766,
+      -0.045,
+      0
+     ],
+     "from_m": 2.49,
+     "to_m": 2.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      11.766,
+      12.034,
+      -0.045,
+      0
+     ],
+     "from_m": 2.502,
+     "to_m": 2.82,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      12.034,
+      12.302,
+      -0.045,
+      0
+     ],
+     "from_m": 2.49,
+     "to_m": 2.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      12.302,
+      12.57,
+      -0.045,
+      0
+     ],
+     "from_m": 2.456,
+     "to_m": 2.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.055,
+      5.313,
+      -0.045,
+      0
+     ],
+     "from_m": 5.506,
+     "to_m": 5.793,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.313,
+      5.571,
+      -0.045,
+      0
+     ],
+     "from_m": 5.54,
+     "to_m": 5.851,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.571,
+      5.829,
+      -0.045,
+      0
+     ],
+     "from_m": 5.552,
+     "to_m": 5.87,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.829,
+      6.087,
+      -0.045,
+      0
+     ],
+     "from_m": 5.54,
+     "to_m": 5.851,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      6.087,
+      6.345,
+      -0.045,
+      0
+     ],
+     "from_m": 5.506,
+     "to_m": 5.793,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      7.055,
+      7.233,
+      -0.045,
+      0
+     ],
+     "from_m": 5.456,
+     "to_m": 5.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      7.233,
+      7.411,
+      -0.045,
+      0
+     ],
+     "from_m": 5.49,
+     "to_m": 5.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      7.411,
+      7.589,
+      -0.045,
+      0
+     ],
+     "from_m": 5.502,
+     "to_m": 5.82,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      7.589,
+      7.767,
+      -0.045,
+      0
+     ],
+     "from_m": 5.49,
+     "to_m": 5.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      7.767,
+      7.945,
+      -0.045,
+      0
+     ],
+     "from_m": 5.456,
+     "to_m": 5.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      8.08,
+      8.328,
+      -0.045,
+      0
+     ],
+     "from_m": 5.456,
+     "to_m": 5.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      8.328,
+      8.576,
+      -0.045,
+      0
+     ],
+     "from_m": 5.49,
+     "to_m": 5.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      8.576,
+      8.824,
+      -0.045,
+      0
+     ],
+     "from_m": 5.502,
+     "to_m": 5.82,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      8.824,
+      9.072,
+      -0.045,
+      0
+     ],
+     "from_m": 5.49,
+     "to_m": 5.801,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      9.072,
+      9.32,
+      -0.045,
+      0
+     ],
+     "from_m": 5.456,
+     "to_m": 5.743,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      0.12,
+      0.3,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      0.44,
+      0.62,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      0.76,
+      0.94,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      1.08,
+      1.26,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      1.4,
+      1.58,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      1.72,
+      1.9,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      2.04,
+      2.22,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      2.36,
+      2.54,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      2.68,
+      2.86,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      3.0,
+      3.18,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      3.32,
+      3.5,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      3.64,
+      3.82,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      3.96,
+      4.14,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      4.28,
+      4.46,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      4.6,
+      4.78,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      4.92,
+      5.1,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.24,
+      5.42,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.56,
+      5.74,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.88,
+      6.06,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      6.2,
+      6.38,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      6.52,
+      6.7,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      6.84,
+      7.02,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      7.16,
+      7.34,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      7.48,
+      7.66,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      7.8,
+      7.98,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      8.12,
+      8.3,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      8.44,
+      8.62,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      8.76,
+      8.94,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      9.08,
+      9.26,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      9.4,
+      9.58,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      9.72,
+      9.9,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      10.04,
+      10.22,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      10.36,
+      10.54,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      10.68,
+      10.86,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      11.0,
+      11.18,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      11.32,
+      11.5,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      11.64,
+      11.82,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      11.96,
+      12.14,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      12.28,
+      12.46,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      12.6,
+      12.78,
+      -0.12,
+      0
+     ],
+     "from_m": 3.68,
+     "to_m": 3.82,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.05,
+      13.35,
+      -0.18,
+      0
+     ],
+     "from_m": 3.82,
+     "to_m": 3.96,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.1,
+      13.4,
+      -0.3,
+      0
+     ],
+     "from_m": 3.96,
+     "to_m": 4.1,
+     "color": "#8a5a47",
+     "top": "#8a5a47",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.025,
+      0,
+      0,
+      4.062
+     ],
+     "from_m": 0.766,
+     "to_m": 0.866,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.025,
+      0,
+      4.635,
+      12.5
+     ],
+     "from_m": 0.766,
+     "to_m": 0.866,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.025,
+      0,
+      0,
+      12.5
+     ],
+     "from_m": 1.359,
+     "to_m": 1.499,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.025,
+      0,
+      0,
+      0.755
+     ],
+     "from_m": 2.084,
+     "to_m": 2.224,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.025,
+      0,
+      2.01,
+      12.5
+     ],
+     "from_m": 2.084,
+     "to_m": 2.224,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.025,
+      0,
+      0,
+      10.167
+     ],
+     "from_m": 2.815,
+     "to_m": 2.955,
+     "color": "#d2b983",
+     "top": "#d2b983",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.025,
+      0,
+      10.918,
+      12.5
+     ],
+     "from_m": 2.815,
+     "to_m": 2.955,
+     "color": "#d2b983",
+     "top": "#d2b983",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.025,
+      0,
+      0,
+      12.5
+     ],
+     "from_m": 3.433,
+     "to_m": 3.573,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.035,
+      0,
+      0,
+      12.5
+     ],
+     "from_m": -0.1,
+     "to_m": 0.45,
+     "color": "#593d32",
+     "top": "#593d32",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      13.3,
+      13.325,
+      0,
+      12.5
+     ],
+     "from_m": 0.74,
+     "to_m": 0.88,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      13.3,
+      13.325,
+      0,
+      12.5
+     ],
+     "from_m": 1.345,
+     "to_m": 1.485,
+     "color": "#d9c48e",
+     "top": "#d9c48e",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      13.3,
+      13.325,
+      0,
+      12.5
+     ],
+     "from_m": 1.925,
+     "to_m": 2.145,
+     "color": "#d4be86",
+     "top": "#d4be86",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      13.3,
+      13.325,
+      0,
+      12.5
+     ],
+     "from_m": 2.508,
+     "to_m": 2.608,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      13.3,
+      13.325,
+      0,
+      12.5
+     ],
+     "from_m": 3.304,
+     "to_m": 3.404,
+     "color": "#e3d3a3",
+     "top": "#e3d3a3",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      13.3,
+      13.335,
+      0,
+      12.5
+     ],
+     "from_m": -0.1,
+     "to_m": 0.45,
+     "color": "#593d32",
+     "top": "#593d32",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      5.165,
+      6.235,
+      -0.06,
+      0
+     ],
+     "from_m": 4.04,
+     "to_m": 5.51,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      5.225,
+      6.175,
+      -0.08,
+      0
+     ],
+     "from_m": 4.1,
+     "to_m": 5.45,
+     "color": "#3f4a50",
+     "top": "#3f4a50"
+    },
+    {
+     "rect_m": [
+      5.665,
+      5.735,
+      -0.1,
+      0
+     ],
+     "from_m": 4.1,
+     "to_m": 5.45,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      7.165,
+      7.835,
+      -0.06,
+      0
+     ],
+     "from_m": 3.99,
+     "to_m": 5.46,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      7.225,
+      7.775,
+      -0.08,
+      0
+     ],
+     "from_m": 4.05,
+     "to_m": 5.4,
+     "color": "#3f4a50",
+     "top": "#3f4a50"
+    },
+    {
+     "rect_m": [
+      8.19,
+      9.21,
+      -0.06,
+      0
+     ],
+     "from_m": 4.04,
+     "to_m": 5.46,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      8.25,
+      9.15,
+      -0.08,
+      0
+     ],
+     "from_m": 4.1,
+     "to_m": 5.4,
+     "color": "#3f4a50",
+     "top": "#3f4a50"
+    },
+    {
+     "rect_m": [
+      8.665,
+      8.735,
+      -0.1,
+      0
+     ],
+     "from_m": 4.1,
+     "to_m": 5.4,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      6.3,
+      8.65,
+      -0.95,
+      0
+     ],
+     "from_m": 3.92,
+     "to_m": 4.08,
+     "color": "#3a3a38",
+     "top": "#3a3a38"
+    },
+    {
+     "rect_m": [
+      6.3,
+      8.65,
+      -0.95,
+      -0.89
+     ],
+     "from_m": 4.08,
+     "to_m": 5.0,
+     "color": "#2b302e",
+     "top": "#2b302e"
+    },
+    {
+     "rect_m": [
+      6.3,
+      6.36,
+      -0.95,
+      0
+     ],
+     "from_m": 4.08,
+     "to_m": 5.0,
+     "color": "#2b302e",
+     "top": "#2b302e"
+    },
+    {
+     "rect_m": [
+      8.59,
+      8.65,
+      -0.95,
+      0
+     ],
+     "from_m": 4.08,
+     "to_m": 5.0,
+     "color": "#2b302e",
+     "top": "#2b302e"
+    },
+    {
+     "rect_m": [
+      6.4,
+      6.5,
+      -0.6,
+      0
+     ],
+     "from_m": 3.5,
+     "to_m": 3.92,
+     "color": "#2b302e",
+     "top": "#2b302e"
+    },
+    {
+     "rect_m": [
+      8.45,
+      8.55,
+      -0.6,
+      0
+     ],
+     "from_m": 3.5,
+     "to_m": 3.92,
+     "color": "#2b302e",
+     "top": "#2b302e"
+    },
+    {
+     "rect_m": [
+      13.25,
+      13.35,
+      0.3,
+      0.42
+     ],
+     "from_m": 0,
+     "to_m": 4.0,
+     "color": "#5a5450",
+     "top": "#5a5450"
+    }
+   ],
+   "quiet_sides": {
+    "levels": [
+     {
+      "sill_m": 0.85,
+      "height_m": 1.55,
+      "width_m": 1.1
+     }
+    ],
+    "seed": 8092,
+    "frame": "#f1efe8"
+   }
+  },
+  "evidence": "Heights from the GUGiK surface model. Street front read off a photograph: one storey and an attic in bare brick, dark red-brown in irregular bands of cream brick over a darker plinth course, segmental arches of yellow brick over the openings and a corbelled cornice; from the north a blank stretch of wall, three brown windows of two leaves under transoms, a dark brown panelled double door and one more window; a brick wall dormer with a gable to the street, three small white windows and a black steel balcony; a chimney on the ridge north of the dormer; the roof rusty brown sheet north of the dormer and dark grey sheet south of it. Seen only from the front: the gable ends, the back and the back slope are plain guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1895 and 1914: brick house with segmental arches and a corbelled cornice.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Owner's photograph of the front from across ulica Wojska Polskiego, June 2023 (visual reference only, not copied)",
+    "url": "https://www.openstreetmap.org/way/245868092",
+    "license": "private photograph; consulted as reference",
+    "date": "2023-06",
+    "status": "Observed"
+   }
+  ],
+  "fences": [
+   {
+    "line": [
+     [
+      22.9766991,
+      53.8415052
+     ],
+     [
+      22.9768614,
+      53.8416486
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.27,
+    "color": "#92897a",
+    "seed": 835
+   },
+   {
+    "line": [
+     [
+      22.9769738,
+      53.841746
+     ],
+     [
+      22.9769964,
+      53.8417366
+     ],
+     [
+      22.977106,
+      53.8418289
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.19,
+    "color": "#766d60",
+    "seed": 839
    }
   ]
  },
