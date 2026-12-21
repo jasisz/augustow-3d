@@ -61,18 +61,18 @@ def rafts(ghost, number, x, y, angle, count):
     rnd, P, side = random.Random(number), Pen(), 30.0
     c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
     for n in range(count):
-        turn = math.radians(rnd.uniform(-9, 9))
-        long, logs = rnd.uniform(9, 12.5), rnd.randint(9, 14)
-        mt, md = side / 2 + rnd.uniform(-5.5, 5.5), side / 2 + (n - (count - 1) / 2) * 5.6
+        turn = math.radians(rnd.uniform(-5, 5))
+        long, logs = rnd.uniform(8, 13), rnd.randint(15, 18)          # 15 to 18 rough logs, ends staggered (zagadka22)
+        mt, md = side / 2 + rnd.uniform(-5.5, 5.5), side / 2 + (n - (count - 1) / 2) * 6.6
         at = lambda u, v: (mt + u * math.cos(turn) - v * math.sin(turn), md + u * math.sin(turn) + v * math.cos(turn))  # noqa: E731,B023
         for k in range(logs):
-            v, off, r = (k - logs / 2) * .36, rnd.uniform(-.7, .7), rnd.uniform(.13, .17)
+            v, off, r = (k - logs / 2) * .34, rnd.uniform(-1.3, 1.3), rnd.uniform(.1, .175)
             color = rnd.choice(("#9b8264", "#8a7358", "#a78d6d", "#7c6850"))
-            P.solid("prism", [at(off - long / 2, v - r), at(off + long / 2, v - r), at(off + long / 2, v + r), at(off - long / 2, v + r)], .2, .52 + rnd.uniform(0, .07), color)
+            P.solid("prism", [at(off - long / 2, v - r), at(off + long / 2, v - r), at(off + long / 2, v + r), at(off - long / 2, v + r)], .15, .36 + rnd.uniform(0, .08), color)              # half under water
         for u in (-long * .36, long * .36):                                       # the poles that hold them together
-            P.solid("prism", [at(u - .07, -logs * .18 - .3), at(u + .07, -logs * .18 - .3), at(u + .07, logs * .18), at(u - .07, logs * .18)], .55, .68, TAR)
+            P.solid("prism", [at(u - .07, -logs * .17 - .3), at(u + .07, -logs * .17 - .3), at(u + .07, logs * .17), at(u - .07, logs * .17)], .4, .5, TAR)
     return ghost(number, "Tratwy z bali przed śluzą (nie istnieją)", lonlat(x, y), (s, -c), side, side, dict(
-        colors=colors("#8a7358", TAR), bodies=[dict(rect_m=[side / 2 - .3, side / 2 + .3, side / 2 - .3, side / 2 + .3], height_m=.5, plinth_m=.1, color="#8a7358")], roofs=[], stacks=[], blocks=P.blocks),
+        colors=colors("#8a7358", TAR), bodies=[dict(rect_m=[side / 2 - .3, side / 2 + .3, side / 2 - .3, side / 2 + .3], height_m=.3, plinth_m=.05, color="#8a7358")], roofs=[], stacks=[], blocks=P.blocks),
         "Seen, not copied, on a card of 1912 and a photograph of 1915: timber floated to the lock and the sawmill, bound into small rafts. Where each one lay is free.")
 
 

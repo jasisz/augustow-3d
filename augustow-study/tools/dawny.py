@@ -541,7 +541,7 @@ def main():
             [walk(v) for v in o]
 
     walk(json.loads((HERE / "heritage/list.json").read_text()))
-    old, missing = {"244913031", "440042787", "440042781", "245946336", "439594803", "1077415767", "228291565", "198312071", "303728338"}, []          # Tartaczna 24 and 26, the Evangelical parsonage; the lodge of the market church, seen on an old postcard from the basilica tower
+    old, missing = {"244913031", "440042787", "440042781", "245946336", "439594803", "1077415767", "198312071", "303728338"}, []          # Tartaczna 24 and 26, the Evangelical parsonage; the lodge of the market church, seen on an old postcard from the basilica tower
     for item in listed:
         years = [int(y) for y in re.findall(r"1[5-9]\d\d", item["built"] or "")]
         early = min(years) < 1940 if years else bool(re.search(r"XVI|XIX|poł|l\. [123]0|pocz", item["built"] or ""))
@@ -808,6 +808,9 @@ def main():
         area.pop(name, None)
     area.update(id="augustow-dawny", title="Domy Augustowa · dawniej", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
                 water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides)
+    # Winters were longer then: snow from late November to the first days of April (the cold years before the 1950s), so the old
+    # view keeps its snow longer than today's calendar
+    area.setdefault("experience", {})["seasons"] = {"spring": "04-05", "summer": "06-10", "autumn": "09-10", "winter": "11-20"}
     (HERE / "area-dawny.json").write_text(json.dumps(area, ensure_ascii=False, indent=1))
     print(len(inside), "buildings today,", len(old & inside), "known from before 1940,", len(kept), "of them modelled; no building found for:",
           sorted(set(missing)))

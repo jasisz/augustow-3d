@@ -98,6 +98,7 @@ ROOFS = [
 
 # Roofs missed by both surveys, found by laying the rebuilt old town over the photographs: holes in the frontages of the main streets and behind them.
 GAPS = [
+    ('S04', [(791.27, 604.87), (855.77, 586.75), (852.25, 574.23), (787.75, 592.36)], 9, 'Konopnickiej 5: the school as it stood in 1944, only its long street wing (zagadka21 R38); the gym and the back wings came later'),
     ('K01', [(-65.5, 109.7), (-51, 100), (-46.5, 106.7), (-60.8, 116.5)], 9, '3 Maja, the first house off the market'),
     ('K02', [(-46, 95), (-29, 83.5), (-24.5, 90.5), (-42, 102)], 9, '3 Maja, the second house off the market'),
     ('K03', [(-15.2, 108.7), (-6.2, 102.7), (-1.2, 110.2), (-10.2, 116.2)], 7, '3 Maja, north side'),

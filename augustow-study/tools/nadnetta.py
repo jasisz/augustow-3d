@@ -207,7 +207,7 @@ CLEAR = [((372, -75), (565, -75), (565, 78), (372, 50)), ((590, -45), (730, -20)
 
 # Moves read off the two photographs of 1935 by Henryk Poddebski, triangulated on the spires and the school (zagadka20, about 1.5 px):
 # the store, and the cottages of the bank, stood nearer the landing than first placed. N20 (169) and N19 (170) stay: one would cross today's bank.
-SHIFT = {163: (6.5, 2.0), 165: (21.9, -3.0), 166: (27.5, -4.8), 167: (39.0, -4.9), 168: (9.3, 3.5), 171: (7.0, 3.4)}
+SHIFT = {163: (6.5, 2.0), 165: (21.9, -3.0), 166: (27.5, -4.8), 167: (39.0, -4.9), 168: (9.3, 3.5), 171: (3.0, 3.4)}
 
 
 def houses(ghost):

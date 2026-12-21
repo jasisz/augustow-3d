@@ -215,8 +215,7 @@ def kopernika(ghost, number, corner, f, w, d):
     front, left, slant = ((0, 0), (w, 0)), ((0, d), (0, 0)), ((0, cut), (cut, 0))
     P.solid("prism", [(cut, 0), (cut, cut), (0, cut)], -.4, e, white)
     P.solid("tent", [(cut - .2, -.4), (w + .2, -.4), (w + .2, d + .3), (-.4, d + .3), (-.4, cut - .2)], e, 8.8, white, dark, ridge_m=[[w * .42, d * .5], [w * .7, d * .5]])
-    P.solid("tent", [(-.45, cut + .45), (-.45, .9), (.9, -.45), (cut + .45, -.45), (cut + .45, cut + .45)], e, 10.4, white, dark,
-            ridge_m=[[cut * .42, cut * .42], [cut * .42 + .01, cut * .42]])                    # a steep pointed cap over the cut corner (view from the town-hall tower)
+    # over the cut corner the main roof simply falls to the eaves (the owner of the site, from the view over the roofs): no cap
     t0, t1, s0, s1 = 7.0, 13.2, .6, 6.8                                                        # the two wings, along each wall
     top, peak, deep = 7.0, 8.75, 4.6
     P.box(t0, t1, -.04, deep, e - .2, top, white)

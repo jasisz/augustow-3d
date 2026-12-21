@@ -78,7 +78,7 @@ HOUSES = (
     ("A16", [192.67, 448.13], [[197.97, 449.91], [192.81, 442.54], [187.36, 446.35], [192.52, 453.73]], [[195.25, 451.82], [190.08, 444.45]], 2.5, 4.9, "gable", "Second end-on barn, wider bright verge and dark gable; smooth verge, weathered shingle or sheet"),
     ("R2", [107.91, 377.67], [[114.35, 379.98], [107.7, 370.84], [101.47, 375.36], [108.12, 384.5]], [[111.23, 382.24], [104.59, 373.1]], 2.8, 6.7, "gable", "Small dark gable among trees, pale windows. May be nearer or merged with R3; pale sheet or shingle, uncertain"),
     ("R3", [126.53, 400.78], [[133.62, 403.66], [125.98, 393.14], [119.43, 397.9], [127.07, 408.42]], [[130.35, 406.04], [122.7, 395.52]], 3.0, 6.7, "gable", "Dark house with repeated bright rectangles and a pale base, beyond dormer; dark shingle or dull sheet. several small stacks nearby"),
-    ("R4", [146.8, 429.4], [[154.67, 432.95], [145.85, 420.82], [138.93, 425.85], [147.75, 437.98]], [[151.21, 435.47], [142.39, 423.33]], 4.0, 8.9, "gable", "Prominent roof, two-light dormer on left pitch, chimney and shadowed near gable; very bright smooth plane, probable sheet metal. dormer may have a shallower shed cap"),
+    # R4, the house with a dormer on Mostowa, is the corner house of mlyn.corner (ghost 715): drawn once, there
 )
 
 

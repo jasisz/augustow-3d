@@ -44,6 +44,18 @@ def shed(w, d, eave, ridge, wall, roof, pattern="timber_upright", doors=1):
                         for k in range(doors)])
 
 
+def open_shed(w, d, eave, ridge, wall, roof):
+    """A sorting canopy: a roof on posts, open on every side; the photographs show daylight under it (zagadka22)."""
+    params = shed(w, d, eave, ridge, wall, roof)
+    n = max(2, round(d / 4.0))
+    posts = [(t, d * k / n) for t in (.15, w - .15) for k in range(n + 1)]
+    params["bodies"] = [dict(rect_m=[0, .3, 0, .3], height_m=eave, pattern="timber_upright", color=wall)]
+    params["blocks"] = [dict(rect_m=[t - .13, t + .13, max(0, v - .13), min(d, v + .13)], from_m=0, to_m=eave, color=wall, top=wall) for t, v in posts]
+    params["blocks"] += [dict(rect_m=[t - .1, t + .1, 0, d], from_m=eave - .35, to_m=eave, color=wall, top=wall) for t in (.15, w - .15)]   # the plates
+    params["stacks"] = []
+    return params
+
+
 def boiler_house():
     """B: brick, under a segmental barrel with two glazed lanterns on its crown; tall arched windows between piers."""
     corners = turned([[3738.88, 1295.06], [3758.69, 1257.0], [3789.33, 1272.95], [3769.53, 1311.01]])
@@ -124,13 +136,14 @@ SHEDS = (  # number, name, corners, eaves, ridge, colour of the boards, confiden
 def houses(ghost):
     """The interwar works, as ghost entries; the chimney and the northern hall stay from dawny.sawmill()."""
     out = []
-    for number, name, at, face, w, d, params, sure in (boiler_house(), saw_hall(), water_tower(), timber_tower()):
+    for number, name, at, face, w, d, params, sure in (boiler_house(), saw_hall(), water_tower(), timber_tower(), turpentine()):
         out.append(ghost(number, name, at, face, w, d, params, EVIDENCE + f"Confidence in the plan: {sure}."))
     for number, name, corners, eave, ridge, wall, sure in SHEDS:
         at, face, w, d = frame(corners)
         if w > d:                                   # gable to the yard on the short side
             at, face, w, d = frame(turned(corners))
-        out.append(ghost(number, f"Tartak na Lipowcu, {name}", at, face, w, d, shed(w, d, eave, ridge, wall, TAR),
+        make = open_shed if name.startswith("wiata") else shed
+        out.append(ghost(number, f"Tartak na Lipowcu, {name}", at, face, w, d, make(w, d, eave, ridge, wall, TAR),
                          EVIDENCE + f"Confidence in the plan: {sure}."))
     return out
 
@@ -147,3 +160,49 @@ def yard_m():
 
 def yard():
     return [lonlat(x, y) for x, y in yard_m()]
+
+
+# The turpentine works, from a winter photograph in the Muzeum Ziemi Augustowskiej (a man and a dog before it; zagadka23).
+# Its site is not known for sure: a compact high roof south of the old entrance road on the aerial photographs of 1944,
+# near (3435, 1206) m, is the best lead. Parts in the frame of that answer: t along 79 degrees, d along 349 degrees.
+TURPENTINE_ORIGIN, TURPENTINE_FACE = (3429.6, 1195.0), 169
+BRICK, BOARDS_DARK, FELT = "#c39d77", "#77553e", "#504d47"
+
+
+def turpentine():
+    """The turpentine works: a three-storey core of buff brick with a stepped attic and two sooty stacks, a boarded front
+    with two gables before it, porches at both ends, a timber stair and a low shed."""
+    from math import cos, radians, sin
+    t0, d0, w, d = -16.0, -1.3, 33.0, 14.8
+    ut = (sin(radians(79)), cos(radians(79)))
+    ud = (sin(radians(349)), cos(radians(349)))
+    cx, cy = t0 + w / 2, d0 + d / 2
+    ox, oy = TURPENTINE_ORIGIN
+    centre = (ox + ut[0] * cx + ud[0] * cy, oy + ut[1] * cx + ud[1] * cy)
+    face = (sin(radians(TURPENTINE_FACE)), cos(radians(TURPENTINE_FACE)))
+    R = lambda a, b, c, e: [a - t0, c - t0, b - d0, e - d0]        # noqa: E731  (t0, d0, t1, d1) of the answer to rect_m
+    timber = dict(pattern="timber_upright", color=BOARDS_DARK)
+    bodies = [dict(rect_m=R(-2.7, 5.55, 16.6, 13.45), height_m=11.35, pattern="brick", color=BRICK, bands=[[10.85, 11.35, "#a98361", .12]]),
+              dict(rect_m=R(-2.7, 13.45, 3.8, 21.5), height_m=7.85, pattern="brick", color=BRICK),
+              dict(rect_m=R(0, 0, 1.16, 5.55), height_m=7.2, **timber), dict(rect_m=R(4.12, 0, 8.94, 5.55), height_m=7.2, **timber),
+              dict(rect_m=R(11.9, 0, 13.45, 5.55), height_m=7.2, **timber),
+              dict(rect_m=R(1.16, 0, 4.12, 5.55), height_m=7.65, **timber), dict(rect_m=R(8.94, 0, 11.9, 5.55), height_m=7.65, **timber),
+              dict(rect_m=R(-2.65, -1.05, 0, 5.55), height_m=3.02, **timber), dict(rect_m=R(13.45, -0.28, 16.1, 5.55), height_m=3.02, **timber),
+              dict(rect_m=R(-15.7, 1, -3.7, 5.2), height_m=2.1, pattern="timber_upright", color="#97806a")]
+    gable = lambda rect, eave, ridge, along="perpendicular": dict(rect_m=rect, kind="gable", ridge=along, eave_m=eave, ridge_m=ridge, overhang_m=.35, color=FELT)  # noqa: E731
+    roofs = [gable(R(1.16, -0.6, 4.12, 5.55), 7.65, 8.6), gable(R(8.94, -0.6, 11.9, 5.55), 7.65, 8.6),
+             gable(R(-2.65, -1.3, 0, 5.55), 3.02, 3.8), gable(R(13.45, -0.5, 16.1, 5.55), 3.02, 3.8),
+             gable(R(-15.7, 1, -3.7, 5.2), 2.1, 2.66, "parallel")]
+    block = lambda rect, low, high, color: dict(rect_m=rect, from_m=low, to_m=high, color=color, top=color)  # noqa: E731
+    blocks = [block(R(2.35, 5.28, 3.45, 6.52), 11.35, 14.2, "#895a43"), block(R(10.75, 5.28, 11.85, 6.52), 11.35, 14.2, "#895a43"),
+              block(R(2.25, 5.18, 3.55, 6.62), 14.05, 14.22, "#704637"), block(R(10.65, 5.18, 11.95, 6.62), 14.05, 14.22, "#704637"),
+              block(R(4.15, 5.55, 9.75, 5.98), 11.35, 11.95, "#aa7859"), block(R(5.12, 5.55, 8.78, 5.98), 11.95, 12.28, "#aa7859"),
+              block(R(6.02, 5.55, 7.88, 5.98), 12.28, 12.62, "#aa7859"),
+              block(R(5.06, -1.25, 8.04, 0), 1.75, 1.9, "#684d39")]                                   # the landing of the stair
+    blocks += [block(R(6.25, -4.65 + k * .309, 7.23, -4.34 + k * .309), 0, .158 * (k + 1), "#684d39") for k in range(11)]   # its flight
+    blocks += [block(R(t - .03, -4.65, t + .03, 0), 0, 2.9, "#3b3029") for t in (6.22, 7.26)]          # the rails
+    windows = [dict(side=s, kind="window", at_m=a, levels=[0, 1, 2], width_m=1.1, height_m=1.5) for s in ("left", "right") for a in (9.0, 13.0)]
+    params = dict(colors=dict(wall=BRICK, roof=FELT, trim="#d8cbb4", glass="#2f3438", sheet=FELT, plinth="#6f6a60", base=BRICK,
+                              door="#3e342a", frame="#d8cbb4", accent=BOARDS_DARK, rail="#2f2d2b"),
+                  sills_m=[1.0, 5.0, 8.4], bodies=bodies, roofs=roofs, blocks=blocks, stacks=windows)
+    return 812, "Tartak na Lipowcu, terpentyniarnia (miejsce niepewne)", lonlat(*centre), face, w, d, params, "low (the site)"
