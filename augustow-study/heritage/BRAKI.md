@@ -4,9 +4,9 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 3125 | 0 | 87 | 5388 |
-| boki | 2 | 980 | 2230 | 5388 |
-| tył | 0 | 45 | 3167 | 5388 |
+| front | 3125 | 0 | 88 | 5387 |
+| boki | 2 | 980 | 2231 | 5387 |
+| tył | 0 | 45 | 3168 | 5387 |
 | wiek | 117 | 3251 | 5018 | 214 |
 
 ## Zabytki
@@ -108,6 +108,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Stanisława Staszica 10 (247162936) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.85346, 22.96685 |
 | Dom, ul. Nadrzeczna (246793168) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.85119, 22.97491 |
 | Dom, ul. Łazienna (250085198) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84842, 22.97035 |
+| Dawny drewniany budynek plebanii, ul. ks. Skorupki (440236687) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84200, 22.97970 |
 | Dom, ul. ks. Skorupki 17 (244878317) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84174, 22.98225 |
 | Dom w sadzie, ul. Tartaczna 32 (440042674) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.85361, 23.03308 |
 | Dom, ul. Łazienna (250086551) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84875, 22.96928 |
@@ -157,7 +158,6 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Pomarańczowy dom w szare pola, ul. Młodości 7 (439567132) | front, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84216, 22.97164 |
 | Dom, ul. Juliusza Słowackiego (440049988) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83324, 22.97399 |
 | Dom w ogrodzie na końcu ulicy, ul. Prądzyńskiego 38 (440237348) | front, boki, tył | zasłonięty drzewami w Street View z 2012 i 2019, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83275, 22.99247 |
-| Dom, ul. Juliusza Słowackiego (440049818) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83200, 22.97278 |
 
 ## Stare domy bez pewnego frontu
 
