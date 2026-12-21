@@ -31,6 +31,7 @@ LEVEL_M = 0.0003      # nearer than this they lie in the same plane: coordinates
 # chink opens beside a trim that stands off its wall for a camera looking down along it.
 MARGINS = ((0.001, 0.002), (0.005, 0.01), (REACH_M, 0.021))
 THIN_M = 0.004        # overlaps narrower than this are below a pixel wherever they could be noticed
+RIM_M2 = 0.05         # overlaps in one plane from this size are cut even when no spot looked at is in view
 SLIT = 0.25           # a side with fewer clear lines of sight than this share of the other's is taken for shut
 PARALLEL = cos(radians(1))
 _CLEAR_M = 0.003
@@ -393,10 +394,12 @@ def _hide(pairs, facets, meshes, sight, round_parts):
     for key, count in zip(owner, sight.open(np.concatenate(spots), np.concatenate(normals), level).tolist()):
         seen[key] += count
     covers = defaultdict(set)                      # hidden facet -> {(covering facet, the side it covers, 0 in one plane)}
-    for index, (i, j, _, height) in enumerate(found):
+    for index, (i, j, piece, height) in enumerate(found):
         above, below = seen[index, 1], seen[index, -1]
         if not height:
-            if not (above or below):
+            # A door may leave no more than a rim of a wide overlap in view, which the spots miss: cut that as well, but not
+            # two solids that only touch, back to back.
+            if not (above or below) and (piece.area < RIM_M2 or facets[i].n @ facets[j].n < 0):
                 continue
             upper, side = max((i, j), key=lambda k: _hold(facets[k])), 0
         elif below < SLIT * above:  # behind trim that stands off its wall there is a slit of daylight: it does not count
