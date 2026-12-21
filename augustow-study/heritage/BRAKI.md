@@ -4,9 +4,9 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 3125 | 0 | 88 | 5387 |
-| boki | 2 | 980 | 2231 | 5387 |
-| tył | 0 | 45 | 3168 | 5387 |
+| front | 3135 | 0 | 88 | 5377 |
+| boki | 2 | 980 | 2241 | 5377 |
+| tył | 0 | 46 | 3177 | 5377 |
 | wiek | 117 | 3251 | 5018 | 214 |
 
 ## Zabytki
@@ -50,7 +50,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom robotników tartaku, ul. Robotnicza 5 (440039700) | boki, tył | Street View | rejestr zabytków | 53.85536, 23.02797 |
 | Dwa domy, Rynek Zygmunta Augusta 30 (244872037) | boki, tył | Street View, panoramy | rejestr zabytków | 53.84511, 22.97839 |
 | Budynek, ul. 1 Pułku Ułanów Krechowieckich 17 (430333953) | boki, tył | Street View | rejestr zabytków | 53.85717, 23.01049 |
-| Kamienica, Rynek Zygmunta Augusta 9 (244870153) | boki, tył | zdjęcia z Wikimedia Commons | rejestr zabytków | 53.84331, 22.97930 |
+| Dom kultury, dawny dom Rynek Zygmunta Augusta 9 (244870153) | boki, tył | Street View | rejestr zabytków | 53.84331, 22.97930 |
 | Dom robotników tartaku, ul. Leśna 10 (440039677) | boki, tył | Street View | rejestr zabytków | 53.85545, 23.02742 |
 | Dom robotników tartaku, ul. Leśna 12 (440039732) | boki, tył | Street View | rejestr zabytków | 53.85582, 23.02791 |
 | Dom robotników tartaku, ul. Robotnicza 3 (połowa południowa) (440039882) | boki, tył | Street View | rejestr zabytków | 53.85464, 23.02763 |

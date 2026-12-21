@@ -3,7 +3,6 @@
 Plans come from OpenStreetMap, heights from the national elevation model (GUGiK), looks from Street View, which is a visual reference only: nothing of it is kept here.
 Most houses of the 1970s and 1980s follow a few types, so one call describes a house: its measured box and roof stand in the tables below, the call adds colours, rows of windows, balconies and the fence.
 """
-from cegla import banded_brick
 
 # number: (way, longitude, latitude, plot edge (distance of both front corners from the middle of the road, width, distance of the fence, ground there), main box, eaves, ridge, roof, ridge direction, other parts)
 WAWRA = {
@@ -1873,18 +1872,18 @@ def pradzynskiego(h, today):
     home("21", "Niski biały dom przy samym chodniku", "a low white house right at the pavement under a broad roof of dark corrugated sheet, two windows in a long smooth wall.", "the front, " + then, "#dcdad5", "#4a4c50", "#b5b0a6", [(2.6, 1.4, "g"), (8.2, 1.3, "g")], age="1945 to 1970 by its form, renewed since.", b=.3, floors=1, high=1.5, box=(0, 10.7, 0, 9.1), peak=(3.2, 6.9), over=.6, frame="#b5aaa0", chim=[(5.2, 6.0, 7.1)], edge=[dict(kind="bars", color="#8a4a40", high=1.4, a=-5, b=-.4)])
 
     def brick22(o):
-        put = lambda side, line, *a, pattern=None: o.box(side, line, *a, pattern=pattern)  # noqa: E731
-        for d, a, b, top, seed in ((0, 1.3, 7.6, 8.35, 221), (3.3, 7.6, 9.9, 7.65, 222)):    # thin cream courses, the Augustów way (cegla.py)
-            banded_brick("front", d, a, b, top, seed=seed, plinth=None, cornice=False, arches=False, low=1.9, brick="#a5503c",
-                         creams=("#cda58f", "#d2ae8a", "#c9a27e"),
-                         band=.07, spacing=.26, put=put)
+        # Faced in red brick slips with paler ones scattered among them, no courses of another colour (Street View 2024; an
+        # earlier drawing banded it in cream, which was the light). The gable above the brick is white siding.
+        for r in o.roofs:
+            if r.get("gable") == "#b0604b":
+                r.update(gable="#eceae4", pattern="timber")
         o.block(-.2, 1.4, -.3, 3.0, 4.5, 4.65, "#8f857a", "#a59d92")
         o.rail("front", -.25, -.2, 1.35, 0, 4.65, iron, .95, .16)
         leaf(o, "front", .9, .7, 1.0, 1.8, 3.9, "#8a3030", white)
         for k in range(8):
             o.block(.1, 1.3, -.6 - .3 * k, -.3 - .3 * k, -.4, 1.7 - .21 * k, "#a5604f", "#b5aca0")
-        o.body(.2, 1.35, .9, 6.0, 8.3, plinth_m=.2, color="#a5503c", pattern="brick")
-    home("22", "Dom z czerwonej cegły w jasne paski", "a tall house of red brick with thin cream courses on a dark base, its gable to the street under a low roof, a balcony and an outside stair at its left corner.", "the front, " + then, "#a5503c", "#6d4a40", "#5f4a48", [(4.4, 1.9, "w")], age=LATE, b=1.75, step=2.85, skin="brick", peak=(8.6, 9.8), over=.8, parts=[(7.6, 9.9, 3.3, 10.6, 7.7), (0, 5.9, 10.65, 12.8, 8.4)], win=[(3.2, 1.2, .6, 1.4), (5.4, 1.2, .6, 1.4)], more=brick22, edge=brick(a=-6, b=12, gate=(-5.4, -.4)))
+        o.body(.2, 1.35, .9, 6.0, 8.3, plinth_m=.2, color="#b0604b", pattern="brick")
+    home("22", "Dom z czerwonej cegły", "a tall house faced in red brick slips with paler ones scattered among them, on a base of dark brick, its gable to the street in white siding under a low roof with wide eaves, a balcony and an outside stair at its left corner.", "the front, " + then, "#b0604b", "#6d4a40", "#5f4a48", [(4.4, 1.9, "w")], age=LATE, b=1.75, step=2.85, skin="brick", peak=(8.6, 9.8), over=.8, parts=[(7.6, 9.9, 3.3, 10.6, 7.7), (0, 5.9, 10.65, 12.8, 8.4)], win=[(3.2, 1.2, .6, 1.4), (5.4, 1.2, .6, 1.4)], more=brick22, edge=brick(a=-6, b=12, gate=(-5.4, -.4)))
 
     def corner23(o):
         o.box("front", 0, 10.6, 13.5, 0, .05, 2.0, 4.6, "#34302f")

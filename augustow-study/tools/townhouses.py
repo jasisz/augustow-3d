@@ -4321,10 +4321,14 @@ def _rynek7():
           *(dict(side="front", at_m=t, sill_m=1.45, height_m=2.2, width_m=w) for t, w in ((10.3, 1.9), (12.5, 1.6)))]
     st += [dict(side="left", at_m=d, sill_m=1.5, height_m=1.5, width_m=1.2) for d in (15, 18.5, 22)]
     # The yard wing towards the south: four axes with a door on steps in the second (monument card of 2025); the gables of
-    # the house blind below (their gable windows, one to the north and two to the south, are not drawn yet).
+    # the house blind below.
     st += [dict(side="right", at_m=d, sill_m=1.5, height_m=1.5, width_m=1.2, from_m=20) for d in (13.4, 19.4, 22.6)]
     st += [dict(side="right", at_m=16.4, kind="door", sill_m=0, height_m=2.2, width_m=1.0, from_m=20, steps=3)]
     st += [dict(side="back", at_m=t, sill_m=1.4, height_m=1.5, width_m=1.2) for t in (9, 11.8)]
+    # The windows in the gables (card of 2025): one to the north, two to the south. A stack finds its wall at `wall_m`, a level
+    # within the walls: the gables stand above the bodies' eaves, where no wall is found at the window's own height.
+    st += [dict(side="left", at_m=5.8, sill_m=5.6, height_m=1.0, width_m=.8, wall_m=3.0)]
+    st += [dict(side="right", at_m=d, sill_m=5.4, height_m=.9, width_m=.7, wall_m=3.0) for d in (4.4, 7.2)]
     blocks = [dict(rect_m=[3.9, 13.6, -2.1, 0], from_m=-.4, to_m=.9, color=tile, top="#8c5a45")]
     blocks += [dict(rect_m=[3.9 - .32 * (k + 1), 3.9 - .32 * k, -2.1, 0], from_m=-.4, to_m=.9 - .18 * (k + 1), color=tile, top="#8c5a45") for k in range(4)]
     blocks += [dict(rect_m=[4.4, 6.4, -2.1 - .32 * (k + 1), -2.1 - .32 * k], from_m=-.4, to_m=.9 - .18 * (k + 1), color=tile, top="#8c5a45") for k in range(4)]
@@ -4343,7 +4347,7 @@ def _rynek7():
         evidence="Front from public panoramas of June 2016 and Street View of September 2024 (looked at, not copied): peach plaster, brown sheet roof, a terracotta "
                  "terrace with stairs, shop windows, a grey bare gable. Ridge direction and heights from the GUGiK surface model (eaves about 4.8 m, ridge 8.9 m). "
                  "Opening sizes, the painted panel (one plain field) and the yard side are estimated. After the municipal monument card of 2025: the gables "
-                 "blind below (the card's windows in the gables, one to the north and two to the south, not drawn), the yard wing's southern side of four axes with a door on steps "
+                 "blind below with windows in the gables, one to the north and two to the south, the yard wing's southern side of four axes with a door on steps "
                  "in the second; their exact places are estimates.",
         sources=[dict(name="Google Maps panoramas 2016, 2024; GUGiK NMPT (visual reference)", url="https://www.geoportal.gov.pl/",
                       license="Reference only", date="2026-12-18", status="Observed"),
@@ -4357,7 +4361,7 @@ E += [_sienkiewicza7(), _parsonage(), _wojska13(), _rynek7()]
 # Streets walked house by house in Street View; each file holds its fronts and the date range of every house.
 import importlib.util
 import sys
-for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla", "rajgrodzka", "lipowiec", "konopnickiej", "swierkowa", "staszica", "koszary", "slowackiego", "konarskiego", "listopada", "ulica_nad_netta", "zeglarska", "wioslarska", "borki", "wypusty", "grzybieniowa", "uzdrowisko", "robotnicza", "hospicjum", "przemyslowa", "piwna", "port", "westerplatte", "turystyczna", "partyzantow_drewno", "baraki_most", "deski", "turystyczna_lesnicy", "hotele", "hotele_astra", "ziolowa", "bloki_arnikowa", "wczasowa", "domki", "szkolna", "flota", "biura", "klubowa", "wojska_bloki", "wojska_domy", "schematy3", "plebania_drewniana"):
+for _street in ("market", "maja", "mostowa", "wojska", "zygmuntowska", "jonkajtysa", "rybacka", "lazienna", "kosciuszki", "raginisa", "kwasna", "nadrzeczna", "portowa", "wybickiego", "zarzecze", "partyzantow", "kasztanowa", "dabrowskiego", "garncarska", "ogrodowa", "wiejska", "zytnia", "jarzebinowa", "cicha", "pawla", "rajgrodzka", "lipowiec", "konopnickiej", "swierkowa", "staszica", "koszary", "slowackiego", "konarskiego", "listopada", "ulica_nad_netta", "zeglarska", "wioslarska", "borki", "wypusty", "grzybieniowa", "uzdrowisko", "robotnicza", "hospicjum", "przemyslowa", "piwna", "port", "westerplatte", "turystyczna", "partyzantow_drewno", "baraki_most", "deski", "turystyczna_lesnicy", "hotele", "hotele_astra", "ziolowa", "bloki_arnikowa", "wczasowa", "domki", "szkolna", "flota", "biura", "klubowa", "wojska_bloki", "wojska_domy", "schematy3", "plebania_drewniana", "schematy5", "rynek_9_10", "lanowa"):
     _spec = importlib.util.spec_from_file_location(_street, f"tools/{_street}.py")
     _module = sys.modules[_street] = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_module)

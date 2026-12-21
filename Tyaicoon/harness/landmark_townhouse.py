@@ -9,6 +9,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
 
     {"front_at": "front", "eave_m": 7.2, "blank": ["left"],              # sides without openings (party walls)
      "frame_turn_deg"?: 0,                                               # frame turned from the oriented rectangle
+     "square"?: false,                                                   # build on the framing rectangle, not the traced plan
      "lit"?: true,                                  # glass parts glow at night
      "walls"?: "brick" | "timber" | "timber_upright" | "timber_rise" | "timber_fall",  # optional pattern over the wall colours, plain if omitted
      "colors": {"wall", "roof", "trim"?, "plinth"?, "glass"?, "door"?, "ground"?, "surround"?, "chimney"?, "rail"?,
@@ -124,6 +125,10 @@ class _Street:
         self.ox, self.oz = a
         self.width, self.depth = hypot(b[0] - a[0], b[1] - a[1]), 2 * length
         self.yaw = atan2(-self.tz, self.tx)
+        if params.get("square"):
+            # A plan traced a little askew: build on its framing rectangle, so that the side walls stand in the
+            # plane of the gables and roof drawn on that rectangle (no sliver of wall top showing between them).
+            self.polygon = box
         self.surfaces = _Surfaces()
         yard = frame.get("yard") or {}
         self.grade = yard.get("grade")

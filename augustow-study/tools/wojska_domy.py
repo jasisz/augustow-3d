@@ -50,8 +50,9 @@ def entries(h):
     # --- Wojska Polskiego 18. Frame: t from the south end (left, seen from the street) northwards, d westwards into the plot.
     # Read off the owner's photograph and the card's (spring 2025, front and north gable): the ground floor up to the arches is
     # faced in pale yellow brick, each opening framed by narrow reveals of red brick under a segmental arch of yellow brick, over
-    # a low plinth of dark grey-brown brick; above the arches a frieze of even, alternating red and yellow courses runs up to a
-    # corbelled cornice of yellow corbels on red. The wall dormer over the middle is banded red and yellow in broader, even
+    # a low plinth of dark grey-brown brick; above the arches a frieze of red brick: just over the arch tops a dotted course of
+    # single yellow and red bricks in turn, a slightly projecting yellow course, red brick with one yellow course, two more
+    # dotted courses under a corbelled cornice of yellow corbels on red. The wall dormer over the middle is banded red and yellow in broader, even
     # courses, with yellow dentils along both raking edges. The gable ends are plain red brick with yellow quoins at the front
     # corners, a saw-tooth course of yellow brick along the verges and yellow lintels over the gable windows. From the south a
     # bricked-up door (a patch of red brick under its arch), three windows, a panelled double door and one more window; a thin
@@ -63,8 +64,8 @@ def entries(h):
     attic = [(5.7, .95, 4.1, 5.45, 2), (7.5, .55, 4.05, 5.4, 1), (8.7, .9, 4.1, 5.4, 2)]
     shut = (2.0, 1.3, 2.4)                                                               # the bricked-up door of the first axis
     holes = [(at, w, b, .85) for at, w, b in ground if at != 10.1] + [(10.1, 1.25, 2.3), shut]
-    blocks = banded_brick("front", 0, 0, wide, eave + .1, holes, plinth=(.5, dark), brick=brick, creams=(cream,), band=.16, spacing=.16,
-                          low=2.85, face=(2.85, cream), piers=brick, arch=cream)
+    blocks = banded_brick("front", 0, 0, wide, eave + .1, holes, plinth=(.5, dark), brick=brick, creams=(cream,), face=(2.85, cream), piers=brick, arch=cream,
+                          levels=[(3.3, 3.37)], checker=[(2.85, 2.93), (3.42, 3.58)], ledges=[(2.97, 3.05)])
     blocks += [b for b in banded_brick("front", 0, 4.85, 9.55, 6.9, [(at, w, b, a) for at, w, a, b, _ in attic], plinth=None, cornice=False, arches=False,
                                        brick=brick, creams=(cream,), band=.3, spacing=.3, low=eave + .15,
                                        clip=lambda y: (7.2 - 2.35 * (7.5 - y) / 1.8, 7.2 + 2.35 * (7.5 - y) / 1.8) if y > 5.7 else (4.85, 9.55))
@@ -93,10 +94,15 @@ def entries(h):
     blocks += [slab(6.3 + 2.33 * k / n, 6.32 + 2.33 * k / n, -.95, -.93, 4.08, 4.97, bar) for k in range(n + 1)]
     blocks += [slab(u, u + .02, -.95 + .9 * k / 7, -.93 + .9 * k / 7, 4.08, 4.97, bar) for u in (6.3, 8.63) for k in range(8)]
     blocks += [slab(13.25, 13.35, .3, .42, 0, 4.0, "#5a5450")]                         # drainpipe on the north corner
-    blocks += [slab(0, wide, deep, deep + .035, -.1, eave, "#b3a898")]                # the back is plastered: a plain coat over the brick walls
+    # The back is plastered: a plain coat over the brick walls, left open around its four windows and the door.
+    coat, holes_back = "#b3a898", [(1.6, .85, 2.35), (4.1, .85, 2.35), (9.2, .85, 2.35), (11.7, .85, 2.35), (6.65, -.1, 2.2)]
+    edges = [0] + [x for t, _, _ in holes_back for x in (t - .56, t + .56)] + [wide]
+    blocks += [slab(edges[2 * k], edges[2 * k + 1], deep, deep + .035, -.1, eave, coat) for k in range(len(edges) // 2)]
+    blocks += [slab(t - .56, t + .56, deep, deep + .035, y, eave, coat) for t, _, top in holes_back for y in (top + .06,)]
+    blocks += [slab(t - .56, t + .56, deep, deep + .035, -.1, low - .06, coat) for t, low, _ in holes_back if low > 0]
     town("245868092", "Dom, ul. Wojska Polskiego 18",
          "one storey and an attic in bare brick: the ground floor faced in pale yellow brick, its openings framed by narrow reveals of red brick under "
-         "segmental arches of yellow brick, over a low plinth of dark grey-brown brick; above the arches a frieze of even, alternating red and yellow courses "
+         "segmental arches of yellow brick, over a low plinth of dark grey-brown brick; above the arches a red brick frieze with dotted courses of single yellow and red bricks in turn, a projecting yellow course "
          "and a corbelled cornice of yellow on red; from the south a bricked-up door (red brick under its arch), three brown windows of two leaves under transoms, "
          "a dark brown panelled double door and one more window; a wall dormer banded red and yellow in broader courses, yellow dentils along its verges, three "
          "small white windows and a thin balcony with a railing of black bars; the gable ends plain red brick with yellow quoins, a saw-tooth course along the "
@@ -104,7 +110,7 @@ def entries(h):
          "The front seen on a photograph and on the card's; the north gable on the card's photograph; the south gable, the plastered back with its middle door "
          "and the dormer in the back slope after the card's text, their exact places estimated.",
          dict(wall=brick, side=brick, gable=brick, trim=cream, plinth=dark, roof=rust, frame=frame, door="#4a2e22", glass="#3f4a50", chimney="#7a4a3a"),
-         eave_m=eave, plinth_m=.5, walls="brick", anchors=dict(front=[22.9767207, 53.8417738]),
+         eave_m=eave, plinth_m=.5, walls="brick", square=True, anchors=dict(front=[22.9767207, 53.8417738]),
          storeys=[dict(sill_m=.85, height_m=1.55, width_m=1.1, bays_t_m=[4.3, 6.3, 8.2, 11.9])],
          front=dict(doors=[dict(t_m=10.1, width_m=1.25, height_m=2.3, steps=1)], balconies=[],
                     gables=[dict(t0_m=4.75, t1_m=9.65, eave_m=5.7, peak_m=7.5, kind="gable", trim=False, roof_color=rust)]),
@@ -124,7 +130,7 @@ SHUT = dict(t_m=2.0, width_m=1.3, height_m=2.4)   # Wojska Polskiego 18: the doo
 
 def _wp18_before(params):
     """Wojska Polskiego 18 before the door of its first axis was bricked up: a dark brown panelled double door under the
-    same yellow arch in place of the patch of red brick."""
+    same yellow arch in place of the patch of red brick; and before the balcony was hung on the dormer."""
     p = dict(params)
     a, w, h = SHUT["t_m"] - SHUT["width_m"] / 2, SHUT["width_m"], SHUT["height_m"]
     keep = [b for b in p.get("blocks", []) if not (b.get("pattern") == "brick" and b["rect_m"][:2] == [1.35, 2.65] and b["to_m"] == 2.4)]
@@ -133,8 +139,15 @@ def _wp18_before(params):
     door += [dict(rect_m=[round(a + w / 2 - .03, 3), round(a + w / 2 + .03, 3), -.09, 0], from_m=0, to_m=h, color=panel, top=panel)]
     door += [dict(rect_m=[round(x, 3), round(x + w / 2 - .3, 3), -.08, 0], from_m=y, to_m=y + dy, color=panel, top=panel)
              for x in (a + .12, a + w / 2 + .18) for y, dy in ((.3, .8), (1.3, .9))]
+    # The steel balcony on the dormer is a later addition: it goes, and the door-window behind it stands as a plain window
+    # with its sill level with its neighbours'.
+    def balcony(b):
+        t0, t1, d0, _ = b["rect_m"]
+        return t0 >= 6.29 and t1 <= 8.66 and d0 <= -.59 and b["from_m"] >= 3.49
+    keep = [dict(b, from_m=b["from_m"] + .05) if 7.1 <= b["rect_m"][0] and b["rect_m"][1] <= 7.9 and b["from_m"] in (3.99, 4.05) else b
+            for b in keep if not balcony(b)]
     p["blocks"] = keep + door
     return p
 
 
-BEFORE = {"245868092": (_wp18_before, None, "The door of the first axis, bricked up today, drawn open as it once was; its leaves are estimates. Today: ")}
+BEFORE = {"245868092": (_wp18_before, None, "The door of the first axis, bricked up today, drawn open as it once was (its leaves are estimates), and the dormer without its later steel balcony. Today: ")}

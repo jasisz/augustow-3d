@@ -77,6 +77,18 @@ class TownHouseTest(unittest.TestCase):
             chimneys=[dict(t_m=10, d_m=5, top_m=11)], **params,
         ), {"street": [0, 10]})
 
+    def test_a_square_house_builds_on_its_framing_rectangle(self):
+        # One corner traced 0.4 m short: by default the walls follow the trace, with square they stand on the rectangle.
+        ring = [[-20, -8], [20, -8], [20, 7.6], [-20, 8], [-20, -8]]
+        params = dict(front_at="street", eave_m=6, colors=dict(wall="#ba7351", side="#a46342", roof="#553333"),
+                      roof=dict(parts=[dict(kind="gable", ridge_m=10)]))
+        for square in (False, True):
+            model = Model()
+            town_house(model, dict(ring=ring, id="building-test", height=10, anchors={"street": [0, -10]}, params=dict(params, square=square)))
+            low = [v for p in model.parts if p.get("kind") == "mesh" for v in p["vertices"] if v[1] < 0.5 and abs(v[0] - 20) < 0.05]
+            self.assertEqual(any(abs(v[2] - 8) < 0.05 for v in low), square)
+            self.assertEqual(any(abs(v[2] - 7.6) < 0.05 for v in low), not square)
+
     def test_patterns_follow_wall_faces_even_when_trim_and_plinth_share_the_wall_colour(self):
         for pattern in ("brick", "timber"):
             with self.subTest(pattern=pattern):

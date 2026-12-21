@@ -502,20 +502,23 @@ ROW = "a postcard of about 1910 along the south-east side of the market and a ph
 PLASTER = dict(wall="#e8e1cf", side="#dcd4c1", gable="#cfc6b3", trim="#f6f1e4", surround="#f6f1e4", ground="#e8e1cf", roof="#665d55", frame="#efece2", door="#463a33", plinth="#b0a591", stone="#b0a591")
 
 
+CORNICE = dict(cornice=dict(height_m=.4), string_courses_m=[4.35])   # Rynek 9 and 10 today draw their cornices as blocks; the old fronts have their own
+
+
 def market9(m):
     old_look(m, "pale plaster, six windows above, a long iron balcony, shop doors behind shutters.", ROW, colors=PLASTER, front=dict(doors=[], bays_t_m=[1.6, 4.2, 6.9, 9.5, 12.2, 14.8], balconies=[dict(t_m=5.6, width_m=7.0, level_m=4.75)]),
-             storeys=[dict(sill_m=1.0, height_m=2.0, width_m=1.05, bays_t_m=[4.2, 9.5, 14.8]), dict(sill_m=5.3, height_m=1.8, width_m=1.05)], blocks=shop_doors([1.6, 6.9, 12.2], .4, 3.1))
+             storeys=[dict(sill_m=1.0, height_m=2.0, width_m=1.05, bays_t_m=[4.2, 9.5, 14.8]), dict(sill_m=5.3, height_m=1.8, width_m=1.05)], blocks=shop_doors([1.6, 6.9, 12.2], .4, 3.1), **CORNICE)
 
 
 def market9a(m):
     old_look(m, "grey plaster, four windows above, shop doors and shutters.", ROW, colors=dict(PLASTER, wall="#cfc7b6", ground="#cfc7b6"), front=dict(doors=[]),
-             storeys=[dict(sill_m=1.0, height_m=1.9, width_m=1.05, bays_t_m=[5.2, 11.3]), dict(sill_m=5.4, height_m=1.75, width_m=1.05, surround=True, bays_t_m=[2.3, 5.2, 8.3, 11.3])], blocks=shop_doors([2.3, 8.3], .4, 3.1))
+             storeys=[dict(sill_m=1.0, height_m=1.9, width_m=1.05, bays_t_m=[5.2, 11.3]), dict(sill_m=5.4, height_m=1.75, width_m=1.05, surround=True, bays_t_m=[2.3, 5.2, 8.3, 11.3])], blocks=shop_doors([2.3, 8.3], .4, 3.1), **CORNICE)
 
 
 def market10(m):
-    p = m["params"]
-    old_look(m, "white plaster, six windows above, an iron balcony, shop doors up a step and a gateway at the right.", ROW, colors=PLASTER, front=dict(doors=[], gate=p["front"]["gate"], balconies=[dict(t_m=6.6, width_m=3.6, level_m=4.9)]),
-             storeys=[dict(sill_m=1.1, height_m=1.9, width_m=1.05, bays_t_m=[3.4, 9.6]), p["storeys"][1]], blocks=shop_doors([1.2, 6.6], .4, 3.1))
+    old_look(m, "white plaster, six windows above, an iron balcony, shop doors up a step and a gateway at the right.", ROW, colors=PLASTER, front=dict(doors=[], gate=dict(t_m=12.0, width_m=2.2, height_m=2.9), balconies=[dict(t_m=6.6, width_m=3.6, level_m=4.9)]),
+             storeys=[dict(sill_m=1.1, height_m=1.9, width_m=1.05, bays_t_m=[3.4, 9.6]), dict(sill_m=5.35, height_m=1.75, width_m=1.1, surround=True, bays_t_m=[1.25, 3.4, 5.55, 7.7, 9.85, 12.0])],
+             blocks=shop_doors([1.2, 6.6], .4, 3.1), **CORNICE)
 
 
 def market11(m):

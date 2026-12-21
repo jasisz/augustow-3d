@@ -22,7 +22,7 @@ def _mean(v):
 
 def banded_brick(side, line, a, b, eave, openings=(), seed=0, plinth=(.45, "#5a3b30"), brick="#8f553e", cornice=True, upper=(), courses=(),
                  creams=OCHRES, mottle=None, band=.15, spacing=.39, broken=0, patches=0, pale=0, low=None,
-                 clip=None, arches=True, put=None, face=None, piers=None, arch=None):
+                 clip=None, arches=True, put=None, face=None, piers=None, arch=None, levels=None, checker=(), ledges=()):
     """The Augustów way of building in bare brick: a red-brown wall of one even colour laid with even courses of ochre or
     yellow brick, a course of darker brick at the foot, segmental arches of yellow brick over the openings and a corbelled
     cornice under the eave. `openings` are (along, width, head[, sill]) in frame metres
@@ -41,7 +41,13 @@ def banded_brick(side, line, a, b, eave, openings=(), seed=0, plinth=(.45, "#5a3
     Many such houses are of one colour below and banded above: `face=(top, colour)` lays the wall from the plinth up to `top`
     in that brick (cut round the openings), `piers` is the colour of the narrow reveals of brick either side of every opening
     there, and the courses then begin at `low` (the top of the face, as a rule). `arch` gives the colour of the arches (the
-    course colours by default). Returns blocks for town_house."""
+    course colours by default).
+
+    Some friezes are not banded in a rhythm: `levels` lists the plain courses as (low, high) instead of the rhythm; `checker`
+    lists (low, high) stretches laid as a dotted course, single bricks of the course colour alternating with the wall brick
+    along it, every brick course (0.08 m) shifted by one brick against the one below; `ledges` are (low, high) courses of
+    the course colour that stand slightly out of the wall. All are cut round the openings and clipped like the courses.
+    Returns blocks for town_house."""
     out = []
     band, spacing = _mean(band), _mean(spacing)
 
@@ -75,7 +81,7 @@ def banded_brick(side, line, a, b, eave, openings=(), seed=0, plinth=(.45, "#5a3
             for at, w, head, *sill in openings:
                 for u0 in (at - w / 2 - .3, at + w / 2 + .06):
                     box(u0, u0 + .24, 0, .03, max(bottom, sill[0] - .1) if sill else bottom, min(head + .02, face[0]), piers)
-    for p, q, y0, y1 in [(a, b, start, eave - (.35 if cornice else .05))] + list(upper):
+    for p, q, y0, y1 in ([] if levels is not None else [(a, b, start, eave - (.35 if cornice else .05))] + list(upper)):
         k = max(0, int((y0 - start) // (band + spacing)))                              # the same rhythm on every stretch and wall
         while (y := start + spacing + k * (band + spacing)) < y1 - .05:
             if y + band > y0:
@@ -83,6 +89,22 @@ def banded_brick(side, line, a, b, eave, openings=(), seed=0, plinth=(.45, "#5a3
                 for s in spans(p, q, lo_, hi_ - lo_):
                     box(*s, 0, .025, lo_, hi_, creams[0])
             k += 1
+    for y0, y1 in levels or ():
+        for s in spans(a, b, y0, y1 - y0):
+            box(*s, 0, .025, y0, y1, creams[0])
+    for y0, y1 in ledges:
+        for s in spans(a, b, y0, y1 - y0):
+            box(s[0] - .02, s[1] + .02, 0, .06, y0, y1, creams[0])
+    for y0, y1 in checker:                                                             # a dotted course: one brick of each colour in turn
+        n = max(1, round((y1 - y0) / .08))
+        for r in range(n):
+            lo_, hi_ = y0 + (y1 - y0) * r / n, y0 + (y1 - y0) * (r + 1) / n
+            for s0, s1 in spans(a, b, lo_, hi_ - lo_):
+                u = a + .25 * (r % 2)
+                while u < s1:
+                    if min(u + .23, s1) - max(u, s0) > .05:
+                        box(max(u, s0), min(u + .23, s1), 0, .025, lo_ + .01, hi_ - .01, creams[0])
+                    u += .5
     if plinth:
         box(a, b, 0, .035, -.1, plinth[0], plinth[1])                                  # darker plinth course
     if arches:

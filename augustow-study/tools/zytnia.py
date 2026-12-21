@@ -7,7 +7,7 @@ from plain import deeper, kit, pitched, shapes, spruce
 VIEW = {"name": "Google Street View, ulica Żytnia, May 2013 and September 2024 (looked at in a browser; visual reference only, not copied)",
         "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": "2024-09", "status": "Observed"}
 
-DATES = {"439564705": (1985, 2005, "house under red tiles"), "439567137": (1965, 1985, "house with a blind gable wall"), "439567032": (1970, 1988, "cube house"), "439567117": (1975, 1990, "half of a pair"), "439567109": (1975, 1990, "half of a pair")}
+DATES = {"439567031": (1975, 1995, "white house with its gable to the lane"), "439564705": (1985, 2005, "house under red tiles"), "439567137": (1965, 1985, "house with a blind gable wall"), "439567032": (1970, 1988, "cube house"), "439567117": (1975, 1990, "half of a pair"), "439567109": (1975, 1990, "half of a pair")}
 
 
 def entries(h):
@@ -33,6 +33,20 @@ def entries(h):
         cube(way, no, note + ": a balcony with a patterned iron rail runs across both at the upper floor, under it a French door at the head of a few steps and a wide brown window; brown plinth and a scrolled brown fence.", cc, [], eave, name="Dom bliźniaczy", roof_color="#4d3d38", plinth=.9, plinth_color="#6b4f45", trim="#cfc6ae", frame="#5a3a30", storeys=[], drop=("annexes",), parts=[ridge(eave + 1.7, w, 0, 8.7, .35)],
              blocks=[*(x for spec, y in ((up, 4.1), (down, 1.0)) for t, b, d in spec for x in (flat_opening(t, b, y + .05, y + 2.1, G, "#5a3a30") if d else wins((t, b, y + .75, y + 2.1), frame="#5a3a30"))), *(dict(rect_m=[t - .04, t + .04, -.14, 0], from_m=y + .75, to_m=y + 2.1, color="#5a3a30", top="#5a3a30") for spec, y in ((up, 4.1), (down, 1.0)) for t, b, d in spec if not d), *terrace(*span, 4.1, 1.2, "#54413c", "#54413c", step=.14), *terrace(door - 1.2, door + 1.2, 1.0, 1.3, "#b5aaa0", "#54413c", step=.14), *(dict(rect_m=[door + 1.2 + .3 * k, door + 1.5 + .3 * k, -1.2, -.2], from_m=-.1, to_m=.85 - .2 * k, color="#b5aaa0", top="#c0b5ab") for k in range(4)),
                      *([dict(rect_m=[5.9, 6.8, -.4, 0], from_m=5.6, to_m=6.2, color="#e3e3e0", top="#d5d5d2"), dict(rect_m=[7.6, 10.4, -.2, 5], from_m=2.5, to_m=2.7, color="#6b463a", top="#7a5548"), *(dict(rect_m=[10.2, 10.35, d, d + .15], from_m=0, to_m=2.5, color="#6b463a", top="#6b463a") for d in (-.1, 2.4, 4.8))] if no == "9" else []), *foliage([(.2, 2.4, 0, 1.4)] if no == "7" else [(.2, 1.4, 0, 1.2)], d=-2.2, size=.4, colors=vine), *rail(-.5, w, -4.4, .1, 1.2, "#6b4a42", .16)])
+    # --- Żytnia 4 (September 2024, from the corner of Polna): a white two-storey house showing the lane its gable under a red-brown sheet
+    # roof, two windows a floor and a small one in the gable, a red brick chimney; a low wing at the left with a brown lean-to roof and a
+    # little timber balcony; a brown paling. The back and the right side are guesses.
+    wh = "#efeee9"
+    cube("439567031", "4", "a white two-storey house with its gable to the lane under a red-brown sheet roof: two white windows a floor, a small one in the "
+         "gable, a red brick chimney; a low wing at the left under a brown lean-to roof with a little timber balcony; a brown paling with a red gate post.",
+         wh, [], 5.8, roof_color="#8a4a3a", plinth=.5, plinth_color="#9a948a", trim=wh, storeys=[], name="Biały dom szczytem do ulicy",
+         anchors=dict(front=[22.9728792, 53.8409001]), chimney="#9a4a3a",
+         parts=[dict(kind="gable", ridge="perpendicular", ridge_m=9.3, rect_m=[3.2, 11.8, 1.3, 8.7], overhang_m=.4),
+                dict(kind="flat", ridge="parallel", ridge_m=3.3, eave_m=3.2, rect_m=[0, 3.2, 0, 5.5])],
+         blocks=[*deeper(1.3, wins((5.9, 1.0, 1.2, 2.5), (9.0, 1.3, 1.2, 2.5), (5.9, 1.0, 3.9, 5.1), (9.0, 1.3, 3.9, 5.1), (7.5, .8, 6.5, 7.3))),
+                 dict(rect_m=[-.2, 3.4, -.5, 5.5], from_m=3.2, to_m=3.6, color="#6a4436", top="#6a4436"),
+                 *terrace(.4, 3.0, 3.6, .6, "#8a6a4a", "#6a4436", planks=True), *wins((1.6, 1.0, 1.1, 2.4)),
+                 *(dict(rect_m=[round(-2 + .16 * k, 2), round(-1.9 + .16 * k, 2), -3.05, -2.95], from_m=0, to_m=1.6, color="#5a3a2a", top="#5a3a2a") for k in range(110))])
     return out
 
 
