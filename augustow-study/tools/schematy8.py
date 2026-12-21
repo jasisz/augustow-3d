@@ -241,4 +241,64 @@ def entries(h):
       "shared with 24, its porch beside that of 20 under a cream band over the two arches.",
       "#9a4a36", anchor=[22.9663335, 53.8489046], width=6.0, depth=13.9, porch="right", walls="brick", garage="#e6e4de",
       arch_color="#e8dcc0", porch_wall="#9a4a36", trim="#8a4030", cover_color="#7a3a30")
+    T("252118574", "Biały dom szeregowy w sidingu, ul. Malinowa 24",
+      "a house of the terrace clad in white horizontal siding with white windows, a white garage door under a lean-to of brown "
+      "tiles shared with 22, its porch beside that of 26.", "#eceae4", anchor=[22.9663756, 53.8489520], width=6.0, depth=13.9,
+      porch="left", walls="timber", garage="#e6e4de", cover_color="#7a3a30")
+    T("252118569", "Oliwkowy dom szeregowy z tarasem nad garażem, ul. Malinowa 26",
+      "a house of the terrace in olive green render with white windows, a terrace on a black railing with flower boxes over the "
+      "garage shared with 28, its porch beside that of 24.", "#a3ac62", anchor=[22.9664175, 53.8489999], width=6.0, depth=13.9,
+      porch="right", cover="terrace")
+    T("252118576", "Oliwkowy dom szeregowy z brązowymi oknami, ul. Malinowa 28",
+      "a house of the terrace in olive green render with brown windows, a terrace on a black railing over the garage shared with "
+      "26, its porch beside that of 30.", "#a3ac62", anchor=[22.9664601, 53.8490479], width=6.0, depth=13.8, porch="left", cover="terrace", frame=BROWN)
+    T("252118565", "Szarobeżowy dom szeregowy z tarasem, ul. Malinowa 30",
+      "a house of the terrace in grey-beige render with white windows, a terrace on a black railing with flower boxes over the "
+      "garage, its porch beside that of 28.", "#d8d1c3", anchor=[22.9665007, 53.8490953], width=6.0, depth=13.9, porch="right", cover="terrace")
+    T("252118572", "Beżowy dom szeregowy z tarasem, ul. Malinowa 32",
+      "a house of the terrace in pale beige render with white windows, a terrace on a black railing over the garage, its porch "
+      "beside that of 34a under two cream arches.", "#dccfba", anchor=[22.9665420, 53.8491435], width=6.0, depth=14.1, porch="left", cover="terrace",
+      arch_color="#ece2c8")
+    T("252118570", "Ceglany dom szeregowy na końcu, ul. Malinowa 34a",
+      "the north-eastern end of the first run of the terrace, faced in red brick with white windows, the garage under a lean-to of "
+      "brown tiles, its porch beside that of 32 under two cream arches; the end wall by the drive is plain.",
+      "#9e4c38", anchor=[22.9665869, 53.8491919], width=6.3, depth=14.0, porch="right", walls="brick", arch_color="#ece2c8",
+      trim="#8a4030", ends=("left",), cover_color="#7a3a30")
+    T("252118929", "Szałwiowy dom szeregowy, ul. Malinowa 36",
+      "the south-western end of the second run of the terrace in sage green render with white windows, its porch at the end by "
+      "the drive up white tiled steps, the garage under a lean-to of brown tiles shared with 38.", "#b9c0a2",
+      anchor=[22.9666692, 53.8492853], width=6.3, depth=13.8, porch="right", ends=("right",), cover_color="#7a3a30")
+    T("252118927", "Ochrowy dom szeregowy, ul. Malinowa 38",
+      "a house of the terrace in yellow ochre render with white windows, the garage under a lean-to of brown tiles shared with 36, "
+      "its porch beside that of 40.", "#e2c682", anchor=[22.9667122, 53.8493343], width=6.0, depth=13.8, porch="left", cover_color="#7a3a30")
+    T("252118926", "Szałwiowy dom szeregowy, ul. Malinowa 40",
+      "a house of the terrace in sage green render with white windows, its porch beside that of 38 under one gable, half sage and "
+      "half ochre.", "#aebb98", anchor=[22.9667550, 53.8493823], width=6.1, depth=13.7, porch="right")
+    T("252118925", "Bladożółty dom szeregowy, ul. Malinowa 42",
+      "the north-eastern end of the terrace in pale yellow render with white windows, its porch at the end, the end wall plain.",
+      "#e9e19e", anchor=[22.9667975, 53.8494302], width=6.0, depth=13.7, porch="left", ends=("left",))
+
+    # --- Malinowa 46 (the map has 42), standing alone north-east of the terrace: a narrow house of three storeys in mint green
+    # with a steep main gable and a smaller one over the porch bay at its left, an arched porch under it, the garage below
+    # under a little roof of green shingle; its south-western side bare white. Frame: t from the left as seen from the street.
+    mint = "#8fc9b4"
+    blocks = [arch(.3, 2.2, 1.2, 4.0, "#6f9f8e", out=.06), slab(.8, 1.7, -.09, -.06, 1.2, 3.3, BROWN)] + stairs(.6, 1.9, 1.2, 6, "#b0aaa0", d=-.08)
+    blocks += [slab(3.0, 5.6, -.05, 0, 0, 2.2, BROWN), slab(2.6, 6.0, -1.0, 0, 2.4, 2.55, "#5a7a4a"),
+               dict(shape="tent", rect_m=[2.6, 6.0, -1.0, 0], from_m=2.55, to_m=2.9, plan_m=[[2.6, -1.0], [6.0, -1.0], [6.0, 0], [2.6, 0]],
+                    ridge_m=[[2.6, 0], [6.0, 0]], color="#5a7a4a", top="#5a7a4a"),
+               slab(0, 2.5, 0, 12.5, 7.4, 9.4, mint, shape="gable", top=ROOF)]
+    blocks += pane(4.3, 1.5, 3.3, 4.7, WHITE) + pane(4.3, 1.5, 5.9, 7.2, WHITE) + pane(1.25, .9, 5.9, 7.0, WHITE, 1) + pane(4.3, .8, 8.3, 9.3, WHITE, 1)
+    town("252118928", "Miętowy wąski dom z dwoma szczytami, ul. Malinowa 46",
+         "a narrow house of three storeys in mint green render standing alone north-east of the terrace: a steep main gable over "
+         "the right two thirds and a smaller gable over the porch bay at the left with an arched porch up steps, white windows, a "
+         "brown garage door under a little roof of green shingle, the roof of dark brown sheet; the south-western side bare white. "
+         "The map numbers it 42; the plate on it says 46. Seen: the front and the south-western side from the street, September "
+         "2024; the north-eastern side and the back are guesses.",
+         dict(wall=mint, side="#ecebe6", gable=mint, trim=mint, plinth="#8f8a84", roof=ROOF, frame=WHITE, door=BROWN, glass="#4d5a62"),
+         eave_m=7.6, plinth_m=.25, anchors=dict(front=[22.9669174, 53.8495305]), storeys=[], front=dict(doors=[], balconies=[]),
+         roof=dict(overhang_m=.45, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=10.8, rect_m=[2.5, 7.0, 0, 12.5], color=ROOF),
+                                          dict(kind="flat", rect_m=[0, 2.5, 0, 12.5], eave_m=7.4, color=ROOF)], dormers=[]),
+         facades=dict(right=dict(openings=[]), left=dict(openings=[dict(at_m=6.0, width_m=1.2, sill_m=3.4, height_m=1.3, frame=WHITE)])),
+         chimneys=[dict(t_m=4.7, d_m=7.0, top_m=11.4)], blocks=blocks)
+
     return out
