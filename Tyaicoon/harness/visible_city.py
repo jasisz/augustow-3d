@@ -506,6 +506,8 @@ def update_tiles(out, src, dest, manifest, frame, changes, models, additions, ow
             manifest["totals"][category] += len(tile[category])-t["counts"][category]
             t["counts"][category] = len(tile[category])
         t["file"],t["bytes"],t["gzip_bytes"],_ = store(dest,f"tile-{x}-{z}",tile,manifest.get("binary_tiles"))
+        if "json_bytes" in t:
+            t["json_bytes"] = len(encode(tile))
         t["props"],t["props_bytes"],t["props_gzip_bytes"],_ = store(dest,f"props-{x}-{z}",props)
         touched.append(f"{x},{z}")
     if cleared != removed:

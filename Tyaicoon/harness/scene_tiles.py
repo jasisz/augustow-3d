@@ -863,6 +863,8 @@ def store_pair(directory, cell, entry, render, props, binary=None):
         file=name,
         bytes=raw,
         gzip_bytes=packed,
+        # The viewer predicts what a tile will cost in memory from the size of its JSON (game/src/tiles.js).
+        **({"json_bytes": len(encode(render))} if binary else {}),
         props=props_name,
         props_bytes=props_raw,
         props_gzip_bytes=props_packed,

@@ -333,6 +333,7 @@ class Build(CityCommands):
         self.assertEqual(manifest["binary_tiles"], dict(version=1, mesh_units_per_m=10000))
         self.assertTrue(all(tile["file"].endswith(".ctb") for tile in manifest["tiles"]))
         self.assertFalse(list(folder.glob("tile-*.json")))
+        self.assertTrue(all(tile["json_bytes"] > 2 * tile["bytes"] for tile in manifest["tiles"] if tile["counts"]["buildings"]))
         for name, features in plain[1].items():
             self.assertEqual(sections[name], {k: tile_binary.quantise_feature(name, f) for k, f in features.items()}, name)
         self.assertEqual(architecture, {k: tile_binary.quantise_spec(r, 10000) for k, r in plain[2].items()})

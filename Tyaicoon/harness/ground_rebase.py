@@ -15,7 +15,7 @@ from pathlib import Path
 
 from . import tile_binary
 from .context import digest, write_json
-from .scene_tiles import layer_index, store
+from .scene_tiles import encode, layer_index, store
 
 
 def keyed(manifest):
@@ -66,6 +66,8 @@ def transfer(origin, donor, out, origin_archive=None):
                 tile.pop(key, None)
         name, raw, zipped, _ = store(out, f"tile-{cell[0]}-{cell[1]}", tile, manifest.get("binary_tiles"))
         entry.update(file=name, bytes=raw, gzip_bytes=zipped)
+        if "json_bytes" in entry:
+            entry["json_bytes"] = len(encode(tile))
         entry["counts"]["land_cover"] = len(tile["land_cover"])
         props = json.loads((out / entry["props"]).read_text())
         incoming_props = json.loads((donor / other["props"]).read_text())

@@ -13,6 +13,7 @@ import {computeTile, mosaicSampler} from '../src/geometry.js';
 import {mergeTiles} from '../src/hlod.js';
 import {pointInRings} from '../src/hydrography.js';
 import {createPackCache, tileFileUrl} from '../src/tile-pack.js';
+import {renderSize} from '../src/tiles.js';
 
 const bytes = new Uint8Array(readFileSync(new URL('fixtures/tile.ctb', import.meta.url)));
 const plain = () => JSON.parse(readFileSync(new URL('fixtures/tile.json', import.meta.url), 'utf8'));
@@ -197,4 +198,10 @@ test('landmark normals are those of three.js, also for a triangle that uses a co
   const ours = geometry.getAttribute('normal').array.slice();
   geometry.computeVertexNormals();
   assert.deepEqual(ours, geometry.getAttribute('normal').array);
+});
+
+test('memory is predicted from the size a tile has as JSON, not from its binary file', () => {
+  assert.equal(renderSize({bytes: 100, json_bytes: 900}), 900);
+  assert.equal(renderSize({bytes: 700}), 700);
+  assert.equal(renderSize({}), undefined);
 });
