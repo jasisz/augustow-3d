@@ -35,6 +35,7 @@ import konopnickiej
 import lipowiec
 import tartaczna_dawniej
 import tartak_dawniej
+import od_mostu
 import koszary  # noqa: E402
 import studzieniczna  # noqa: E402
 import swierkowa
@@ -576,7 +577,7 @@ def main():
     root[:] = [e for e in root if not (e.tag == "node" and tags(e).get("historic") in ("monument", "memorial"))]
     ways = [w for w in ways if w[1].get("building") not in ("roof", "carport")]
     tree = STRtree([w[2] for w in ways])
-    ghosts = [synagogue(), study_house(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), *sawmill(), *widok.houses(ghost), *nadnetta.houses(ghost), *rozebrane.houses(ghost), *rozebrane_ulice.houses(ghost), wskazane.tobacco_barn(ghost, colors), *studzieniczna.old_well(ghost)]
+    ghosts = [synagogue(), study_house(), town_hall(), market_church(), river_church(), butchers_prayer_house(), evangelical_church(), *sawmill(), *od_mostu.houses(ghost), *widok.houses(ghost), *nadnetta.houses(ghost), *rozebrane.houses(ghost), *rozebrane_ulice.houses(ghost), wskazane.tobacco_barn(ghost, colors), *studzieniczna.old_well(ghost)]
     # What the views from the tower add: never on top of a lost house known better, or of an old one that still stands.
     built = dates.load()
     still = [
@@ -652,7 +653,7 @@ def main():
         ET.SubElement(way, "tag", k="building", v="yes")
         ET.SubElement(way, "tag", k="name", v=g["name"])
         root.append(way)
-    for number, (ring, cover) in enumerate(((plywalnia.SAND, "sand"), (kasyno.PARADE, "bare_soil"))):
+    for number, (ring, cover) in enumerate(((plywalnia.SAND, "sand"), (kasyno.PARADE, "bare_soil"), (tartak_dawniej.yard_m(), "sand"))):
         patch = ET.Element("way", id=f"90009{number}0000", version="1", timestamp="2026-12-19T00:00:00Z")
         for k, (x, y) in enumerate([*ring, ring[0]]):
             ref = f"90009{number}00001{k % len(ring):02}"

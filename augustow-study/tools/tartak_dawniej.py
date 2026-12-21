@@ -135,11 +135,15 @@ def houses(ghost):
     return out
 
 
-def yard():
+def yard_m():
     """The works yard of sand, tracks and stacks of boards: no trees grow inside it."""
     from shapely.geometry import MultiPoint
     points = [p for _, _, corners, *_ in SHEDS for p in corners]
     points += [[3738.88, 1295.06], [3758.69, 1257.0], [3789.33, 1272.95], [3769.53, 1311.01], [3677.84, 1263.53], [3747.71, 1270.96],
                [3733.37, 1331.77], [3779.3, 1305.6], [3795.07, 1248.53]]
-    ring = MultiPoint(points).convex_hull.buffer(18).exterior.coords
-    return [lonlat(x, y) for x, y in ring]
+    ring = MultiPoint(points).convex_hull.buffer(18, resolution=3).exterior.coords
+    return [(round(x, 1), round(y, 1)) for x, y in list(ring)[:-1]]
+
+
+def yard():
+    return [lonlat(x, y) for x, y in yard_m()]
