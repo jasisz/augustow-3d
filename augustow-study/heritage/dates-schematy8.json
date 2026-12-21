@@ -158,5 +158,101 @@
   ],
   "how": "looks",
   "note": "narrow house of three storeys over a garage, standing alone"
+ },
+ "252116200": {
+  "built": [
+   1975,
+   1990
+  ],
+  "how": "looks",
+  "note": "half of a twin cube with balconies"
+ },
+ "252116203": {
+  "built": [
+   1975,
+   1990
+  ],
+  "how": "looks",
+  "note": "half of a twin cube with boarded balconies"
+ },
+ "252116189": {
+  "built": [
+   1970,
+   1985
+  ],
+  "how": "looks",
+  "note": "half of a twin cube in two colours"
+ },
+ "252116194": {
+  "built": [
+   1970,
+   1985
+  ],
+  "how": "looks",
+  "note": "half of a twin cube with a wrought iron balcony"
+ },
+ "252116202": {
+  "built": [
+   1975,
+   1990
+  ],
+  "how": "looks",
+  "note": "half of a twin cube with slatted balconies"
+ },
+ "252116184": {
+  "built": [
+   1975,
+   1990
+  ],
+  "how": "looks",
+  "note": "half of a twin cube with outside steps"
+ },
+ "252116197": {
+  "built": [
+   1985,
+   2000
+  ],
+  "how": "looks",
+  "note": "half of a twin house with a steep A-shaped gable"
+ },
+ "252116199": {
+  "built": [
+   1985,
+   2000
+  ],
+  "how": "looks",
+  "note": "half of a twin house with a steep A-shaped gable"
+ },
+ "252116187": {
+  "built": [
+   1985,
+   2000
+  ],
+  "how": "looks",
+  "note": "half of a twin house with its gable to the street"
+ },
+ "252116204": {
+  "built": [
+   1985,
+   2000
+  ],
+  "how": "looks",
+  "note": "half of a twin house with its gable to the street"
+ },
+ "252116201": {
+  "built": [
+   1990,
+   2005
+  ],
+  "how": "looks",
+  "note": "half of a twin house with a steep gable at its outer end"
+ },
+ "252116205": {
+  "built": [
+   1990,
+   2005
+  ],
+  "how": "looks",
+  "note": "half of a twin house with a steep gable at its outer end"
  }
 }

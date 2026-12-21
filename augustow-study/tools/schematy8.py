@@ -301,4 +301,168 @@ def entries(h):
          facades=dict(right=dict(openings=[]), left=dict(openings=[dict(at_m=6.0, width_m=1.2, sill_m=3.4, height_m=1.3, frame=WHITE)])),
          chimneys=[dict(t_m=4.7, d_m=7.0, top_m=11.4)], blocks=blocks)
 
+    # --- The twin cubes on the north-western side of Malinowa (September 2024), three storeys over a raised basement under low
+    # roofs, from the corner at 3 up to 13. Frames: t from the left as seen from the street.
+    seen2 = lambda what: what + " Seen: the front from the street, September 2024; the back is a guess."  # noqa: E731
+    C = lambda way, name, what, wall, **k: cube(town, way, name, seen2(what), wall, **k)  # noqa: E731
+    brick = "#8f4e3c"
+    C("252116200", "Miętowa połowa bliźniaka z balkonami na rogu, ul. Malinowa 3",
+      "the south-western half of a twin cube on the corner, in mint green render over a raised basement of red brick: balconies "
+      "on dark steel bars across the first floor at the right and across the whole second floor, white windows, a little box with a "
+      "window on the low roof; the corner side in the same green with a window on each floor.", "#a9cdb6",
+      anchor=[22.9656806, 53.8486615], width=8.0, depth=15.2, eave=8.9, ridge=9.8, party="right", base=(1.5, brick, "brick"),
+      windows=[(1.6, 1.0, 2.1, 1.9, 1), (4.4, 1.5, 2.3, 1.4, 2), (1.6, 1.0, 4.9, 1.9, 1), (4.4, 1.5, 5.1, 1.4, 2)],
+      balconies=[(4.2, 8.0, 2.0, 1.1, "bars", "#3a3c40"), (.2, 8.0, 4.8, 1.1, "bars", "#3a3c40")],
+      blocks=[slab(.8, 2.8, 1.0, 3.2, 8.9, 10.1, "#a9cdb6"), *pane(1.8, 1.0, 9.1, 9.8, WHITE, 2, d=1.0)],
+      sides=dict(left=dict(openings=[dict(at_m=a, width_m=1.2, sill_m=y, height_m=1.3, frame=WHITE) for a in (3.0, 9.0) for y in (2.3, 5.1)])))
+    C("252116203", "Żółta połowa bliźniaka z drewnianymi balkonami, ul. Malinowa 5",
+      "the north-eastern half of the twin on the corner, in strong yellow render: balconies with balustrades of brown boards across "
+      "both upper floors, brown windows and balcony doors, small windows under the low roof; its north-eastern side in the same "
+      "yellow with a window on each floor.", "#d8cc5a",
+      anchor=[22.9657368, 53.8487249], width=8.0, depth=9.1, eave=8.9, ridge=9.8, party="left", frame=BROWN, base=(1.5, brick, "brick"),
+      windows=[(1.4, 1.3, 2.3, 1.4, 2), (4.8, 1.7, 2.1, 2.0, 2), (1.4, 1.3, 5.1, 1.4, 2), (4.8, 1.7, 4.9, 2.0, 2), (1.3, .8, 7.8, .45, 1), (4.6, .8, 7.8, .45, 1)],
+      balconies=[(0, 6.5, 2.0, 1.1, "slats", "#5a3a28"), (0, 6.5, 4.8, 1.1, "slats", "#5a3a28")],
+      sides=dict(right=dict(openings=[dict(at_m=a, width_m=1.1, sill_m=y, height_m=1.3, frame=BROWN) for a in (3.0,) for y in (2.3, 5.1)])))
+    C("252116189", "Dwubarwna połowa bliźniaka na ceglanym cokole, ul. Malinowa 7",
+      "the south-western half of a twin cube: the first floor in ochre yellow, the second in pale beige, a raised basement of red-brown "
+      "brick with a small window, one wide window of two lights on each floor in brown frames, a low roof with a deep dark brown "
+      "fascia.", "#e4dac3", anchor=[22.9658876, 53.8488357], width=8.9, depth=9.9, eave=9.0, ridge=10.0, party="right", frame=BROWN,
+      roof="#4a3a34", base=(1.6, "#7a4a3a", "brick"), bands=[(1.6, 4.4, "#d8b06e")],
+      windows=[(5.6, 1.0, .6, .6, 2), (5.6, 1.5, 2.3, 1.4, 2), (5.6, 1.5, 5.2, 1.4, 2)], recess=[(0, 2.9, 3.0)],
+      sides=dict(left=dict(openings=[dict(at_m=4.0, width_m=1.0, sill_m=y, height_m=1.3, frame=BROWN) for y in (2.3, 5.2)])))
+    C("252116194", "Jasnoszara połowa bliźniaka z kutym balkonem, ul. Malinowa 9",
+      "the north-eastern half of the twin with 7, in pale grey textured render on a low base of brown brick: a balcony with an ornate "
+      "railing of black wrought iron across the first floor under a striped awning, a window of three lights above it, a barred "
+      "window below, white frames; outside steps up the north-eastern side to the side door.", "#dcdbd3",
+      anchor=[22.9659555, 53.8488969], width=7.3, depth=10.0, eave=9.0, ridge=10.0, party="left", roof="#4a3a34", base=(1.4, "#7a4a3a", "brick"),
+      bands=[(4.3, 4.45, "#e8e2cc")],
+      windows=[(2.4, 1.3, 2.4, 1.4, 2), (4.6, 1.3, 2.4, 1.4, 2), (3.0, 2.0, 5.2, 1.4, 3)],
+      balconies=[(.3, 5.8, 4.4, 1.2, "bars", "#1f1f21")], recess=[(5.8, 7.3, 3.3)],
+      blocks=[slab(.3, 5.8, -1.2, 0, 6.9, 7.0, "#cdb48a")] + [slab(2.4 + k * .1 - .01, 2.4 + k * .1 + .01, -.1, -.08, 2.4, 3.8, "#2a2a2a") for k in range(-6, 7, 2)],
+      sides=dict(right=dict(openings=[dict(at_m=6.0, width_m=1.0, sill_m=1.5, height_m=2.1, frame=WHITE), dict(at_m=3.0, width_m=1.1, sill_m=5.2, height_m=1.3, frame=WHITE)])))
+    C("252116202", "Beżowa połowa bliźniaka z szarymi balkonami, ul. Malinowa 11",
+      "the south-western half of a twin cube in greyish beige render over a raised basement faced in red-brown brick, white "
+      "windows, balconies with balustrades of dark grey slats at the right of both upper floors meeting those of 13, small windows "
+      "under the low roof.", "#d6c9b5", anchor=[22.9660690, 53.8490277], width=8.1, depth=10.2, eave=8.7, ridge=9.6, party="right",
+      base=(1.4, "#8a5040", "brick"),
+      windows=[(1.6, 1.3, 2.2, 1.4, 2), (5.3, 1.4, 2.2, 1.4, 2), (1.6, 1.3, 4.9, 1.4, 2), (5.3, 1.4, 4.9, 1.4, 2), (1.8, 1.0, 7.6, .4, 1), (5.2, 1.0, 7.6, .4, 1)],
+      balconies=[(4.4, 6.2, 2.0, 1.0, "slats", "#4a4c50"), (4.4, 8.1, 4.7, 1.0, "slats", "#4a4c50")], recess=[(0, 3.9, 1.2)])
+    C("252116184", "Różowobeżowa połowa bliźniaka ze schodami na piętro, ul. Malinowa 13",
+      "the north-eastern half of the twin with 11, in pinkish beige render: a balcony with a balustrade of dark grey slats at the "
+      "left of the second floor meeting that of 11, white windows, a low porch block before the basement with a little window, and "
+      "outside steps with a black railing up the right to the door of the first floor.", "#e1d2be",
+      anchor=[22.9661253, 53.8490918], width=8.0, depth=10.1, eave=8.7, ridge=9.6, party="left", base=(1.3, "#c9b8a2", None),
+      windows=[(1.6, 1.9, 2.0, 2.1, 2), (5.6, 1.3, 2.2, 1.4, 2), (1.6, 1.9, 4.8, 2.0, 2), (5.6, 1.3, 4.9, 1.4, 2), (2.0, 1.0, 7.6, .4, 1), (5.6, 1.0, 7.6, .4, 1)],
+      balconies=[(0, 3.4, 4.7, 1.0, "slats", "#4a4c50")], recess=[(4.0, 8.0, 1.2)],
+      blocks=[slab(.6, 3.9, -1.4, 0, 0, 2.0, "#d9c7b0"), slab(.5, 4.0, -1.5, 0, 2.0, 2.15, "#a8a294"), *pane(2.2, 1.0, .7, 1.4, WHITE, 2, d=-1.4)]
+      + [slab(4.3 + k * .5, 4.8 + k * .5, -1.2, -.1, -.3, .3 * (k + 1), "#a8a294") for k in range(7)] + rail(4.3, 7.8, -1.2, 2.1, .9, "#1f1f21", .14))
+
+    # --- Malinowa 15 and 17, a local gem: a twin whose two outer ends rise as steep A-shaped gables, their roofs of dark brown
+    # sheet running down to the top of the first floor over loggias and balconies, a flat-roofed block of three storeys between
+    # them. 15 is grey-brown over a brown ground floor with brown windows; 17 white with panels of dark grey between its windows
+    # on a base of grey stone. Frames: t from the left as seen from the street; the A stands over the outer end of each half.
+    def a_frame(way, name, what, wall, gable, *, anchor, width, depth, outer, apex, ridge, roof, frame, lower, rails, blocks, sides=None, flat="#7c7f82"):
+        inner = apex + (apex - outer) * (8.2 - 5.4) / (ridge - 5.4)          # where the A's inner slope meets the flat roof
+        lo, hi = (min(outer, 2 * apex - outer), max(outer, 2 * apex - outer))
+        mid = (inner, width) if outer < apex else (0, inner)
+        b = [slab(mid[0], mid[1], -.05, depth, 5.4, 8.2, wall, top=flat), slab(mid[0], mid[1], -.35, depth, 8.2, 8.35, "#4a4c50")]
+        k = (ridge - 8.3) / (ridge - 5.4) * (apex - lo) - .15                 # half the width of the A at the height of the flat roof
+        b += [dict(shape="panel", rect_m=[apex - k, apex + k, -.32, -.3], from_m=8.3, to_m=ridge - .3, line_m=[[0, -.3], [30, -.3]],
+                   outline_m=[[apex - k, 8.3], [apex + k, 8.3], [apex, ridge - .25]], reach_m=[0, .02], color="#3e3530", top="#3e3530")]  # the dark boarded soffit of the A
+        b += [slab(lo - .4, hi + .4, -.02, 0, 0, 2.7, lower)] + list(blocks)
+        b += [x for t0, t1, level, c in rails for x in balcony(t0, t1, level, .9, "bars", c)]
+        p = dict(eave_m=5.4, plinth_m=.3, anchors=dict(front=anchor), storeys=[], front=dict(doors=[], balconies=[]), annexes=[],
+                 roof=dict(overhang_m=.6, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=ridge, rect_m=[lo, hi, 0, depth], color=roof, verge_m=.6)], dormers=[]),
+                 blank=["right" if outer < apex else "left"], blocks=b, chimneys=[dict(t_m=(mid[0] + mid[1]) / 2, d_m=depth * .6, top_m=9.2)])
+        if sides:
+            p["facades"] = sides
+        town(way, name, seen2(what), dict(wall=wall, side=wall, gable=gable, trim=wall, plinth="#8f8a84", roof=roof, frame=frame, door=BROWN, glass="#4d5a62"), **p)
+
+    gb = "#a99c8c"
+    a_frame("252116197", "Bliźniak z wysokim szczytem w kształcie litery A, ul. Malinowa 15",
+            "the south-western half of a twin, a local gem: its outer end rises as a steep A-shaped gable whose roof of dark brown "
+            "sheet runs down to the top of the first floor, over a loggia with a dark railing on a post at the corner and a balcony "
+            "below it, a dark boarded soffit high in the A; beside it a flat-roofed block of three storeys; grey-brown render over a "
+            "brown ground floor, brown windows. One of the two halves of the pair with 17.", gb, gb,
+            anchor=[22.9662382, 53.8492211], width=7.9, depth=10.0, outer=-.2, apex=3.0, ridge=11.3, roof="#3e3632", frame=BROWN, lower="#8c705a",
+            rails=[(.0, 3.0, 2.9, "#3a3230"), (.0, 3.2, 5.6, "#3a3230")],
+            blocks=[slab(-.15, .05, -.9, -.7, 0, 5.5, "#8c705a"), *pane(1.8, 1.3, 1.0, 2.2, BROWN, 2), *pane(5.6, 1.3, 1.0, 2.2, BROWN, 2),
+                    *pane(1.8, 1.4, 3.3, 4.6, BROWN, 2), *pane(5.6, 1.6, 3.4, 4.8, BROWN, 2), *pane(1.9, 1.4, 6.1, 7.4, BROWN, 2), *pane(5.6, 1.6, 6.1, 7.4, BROWN, 2)],
+            sides=dict(left=dict(openings=[dict(at_m=5.0, width_m=1.0, sill_m=1.0, height_m=1.2, frame=BROWN)])))
+    w17, g17 = "#eceae4", "#5d6064"
+    a_frame("252116199", "Bliźniak z wysokim szczytem w kształcie litery A i szarymi płycinami, ul. Malinowa 17",
+            "the north-eastern half of the twin with 15, its mirror: a steep A-shaped gable of dark brown sheet over its outer end with "
+            "a balcony of black ornamental bars in it and one below, a flat-roofed block of three storeys beside it, white render with "
+            "panels of dark grey between the white windows, a base faced in grey stone. One of the two halves of the pair with 15.",
+            w17, w17, anchor=[22.9662935, 53.8492824], width=7.7, depth=14.6, outer=7.9, apex=4.9, ridge=11.2, roof="#3e3632", frame=WHITE,
+            lower=w17, rails=[(4.4, 7.7, 5.6, "#2a2a2c"), (5.6, 7.7, 2.9, "#2a2a2c")],
+            blocks=[slab(-.02, 7.72, -.05, 0, 0, 1.6, "#7a7672", pattern="brick"), slab(1.9, 3.7, -.08, -.05, 2.2, 8.0, g17),
+                    *pane(2.8, 1.5, 3.0, 4.4, WHITE, 2, d=-.08), *pane(2.8, 1.5, 6.0, 7.3, WHITE, 2, d=-.08), *pane(6.0, 1.5, 6.1, 7.4, WHITE, 2),
+                    *pane(6.4, 1.2, 3.2, 4.4, WHITE, 2), slab(5.6, 6.2, -.05, 0, 9.0, 9.4, "#3a3a3a")])
+
+    # --- Malinowa 19 and 21: a twin of two halves with their gables to the street under dark brown sheet with boarded soffits,
+    # two little triangular windows high in each gable, balconies with balustrades of brown boards. Frames: t from the left.
+    def tri(t, y, w, h, d=0.0):
+        return dict(shape="panel", rect_m=[t - w / 2, t + w / 2, d - .04, d], from_m=y, to_m=y + h, line_m=[[0, d], [30, d]],
+                    outline_m=[[t - w / 2, y], [t + w / 2, y], [t, y + h]], reach_m=[0, .04], color="#3a3836", top="#3a3836")
+    mint19, cream21 = "#93d2c2", "#ede5d2"
+    b = [slab(.9, 3.5, -.05, 0, 0, 2.3, BROWN), *pane(6.2, .8, 1.0, 1.8, BROWN, 1), *pane(2.2, 1.7, 2.9, 4.6, BROWN, 2),
+         *pane(6.3, 1.2, 3.0, 4.4, BROWN, 2), *pane(2.2, 1.4, 5.7, 7.0, BROWN, 2), *pane(6.0, 1.3, 5.4, 7.4, BROWN, 2),
+         tri(2.9, 8.5, 1.1, .7), tri(5.2, 8.5, 1.1, .7, d=.8), slab(-.02, 4.62, -.04, 0, 0, .4, "#8f8a84")]
+    b += balcony(.2, 4.4, 2.8, 1.1, "slats", "#5a3a28") + balcony(5.2, 7.0, 5.3, 1.0, "slats", "#5a3a28")
+    b = setback(b, 4.6, 8.1, .8)
+    town("252116187", "Miętowy dom szczytem do ulicy z trójkątnymi okienkami, ul. Malinowa 19",
+         "the south-western half of a twin in mint green render with its gable to the street under dark brown sheet and a boarded "
+         "soffit, two little triangular windows high in the gable, brown windows, a balcony with a balustrade of brown boards across "
+         "the projecting left part of the first floor and a small one at the second floor, a brown garage door below. Seen: the front "
+         "from the street, September 2024; the back is a guess.",
+         dict(wall=mint19, side=mint19, gable=mint19, trim=mint19, plinth="#8f8a84", roof="#4a3530", frame=BROWN, door=BROWN, glass="#4d5a62"),
+         eave_m=7.9, plinth_m=.4, anchors=dict(front=[22.9664061, 53.8494113]), storeys=[], front=dict(doors=[], balconies=[]),
+         roof=dict(overhang_m=.5, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=10.2, rect_m=[0, 8.1, 0, 14.3], color="#4a3530")], dormers=[]),
+         blank=["right"], blocks=b, chimneys=[dict(t_m=6.0, d_m=7.0, top_m=11.0)])
+    b = [slab(4.4, 6.7, -.05, 0, 0, 2.3, BROWN), slab(3.1, 8.02, -.04, 0, 0, 2.6, "#8a4e3e", pattern="brick"), *pane(1.6, 1.0, 1.0, 1.8, BROWN, 2),
+         *pane(1.6, 1.4, 3.0, 4.4, BROWN, 2), *pane(5.6, 1.7, 3.0, 4.5, WHITE, 3), *pane(1.6, 1.5, 5.7, 7.0, BROWN, 2), *pane(5.6, 1.6, 5.7, 7.0, BROWN, 2),
+         tri(2.9, 8.5, 1.1, .7, d=.8), tri(5.2, 8.5, 1.1, .7)]
+    b += balcony(3.1, 8.0, 2.75, 1.1, "slats", "#5a3a28")
+    b = setback(b, 0, 3.1, .8)
+    town("252116204", "Kremowy dom szczytem do ulicy z ceglanym parterem, ul. Malinowa 21",
+         "the north-eastern half of the twin with 19, in cream render with its gable to the street under dark brown sheet and a "
+         "boarded soffit, two little triangular windows high in the gable, brown windows and a white one of three lights, a balcony "
+         "with a balustrade of brown boards over the projecting right part whose ground floor is faced in red-brown brick round a brown "
+         "garage door; steps up the north-eastern side. Seen: the front from the street, September 2024; the back is a guess.",
+         dict(wall=cream21, side=cream21, gable=cream21, trim=cream21, plinth="#8f8a84", roof="#4a3530", frame=BROWN, door=BROWN, glass="#4d5a62"),
+         eave_m=7.9, plinth_m=.4, anchors=dict(front=[22.9664622, 53.8494755]), storeys=[], front=dict(doors=[], balconies=[]),
+         roof=dict(overhang_m=.5, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=10.3, rect_m=[0, 8.0, 0, 14.3], color="#4a3530")], dormers=[]),
+         blank=["left"], blocks=b, chimneys=[dict(t_m=2.0, d_m=7.0, top_m=11.0)])
+
+    # --- Malinowa 23 and 25: a twin of three storeys, each half with a steep gable to the street over its outer end and a lower
+    # flat-roofed part between them, the ground floor faced in red-brown stone tiles round brown garage doors, brown windows.
+    def twin_gable(way, name, what, wall, *, anchor, width, depth, g0, g1, ridge, party, blocks, recess):
+        mid = (g1, width) if g0 < .5 else (0, g0)
+        b = setback([slab(-.02, width + .02, -.04, 0, 0, 2.4, "#8a5444", pattern="brick")] + list(blocks), *recess)
+        town(way, name, what + " Seen: the front from the street, September 2024, the right part behind a pine; the back is a guess.",
+             dict(wall=wall, side=wall, gable=wall, trim=wall, plinth="#8f8a84", roof="#5a3530", frame=BROWN, door=BROWN, glass="#4d5a62"),
+             eave_m=8.0, plinth_m=.3, anchors=dict(front=anchor), storeys=[], front=dict(doors=[], balconies=[]),
+             roof=dict(overhang_m=.5, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=ridge, rect_m=[g0, g1, 0, depth], color="#5a3530"),
+                                             dict(kind="flat", rect_m=[mid[0], mid[1], 0, depth], eave_m=8.3, color="#6a6a6a")], dormers=[]),
+             blank=[party], blocks=b, chimneys=[dict(t_m=(mid[0] + mid[1]) / 2, d_m=depth * .5, top_m=9.4)])
+
+    twin_gable("252116201", "Żółtobeżowa połowa bliźniaka ze stromym szczytem, ul. Malinowa 23",
+               "the south-western half of a twin of three storeys in yellowish beige render, a steep gable to the street over its outer "
+               "end under red-brown sheet with a small window of three lights high in it, a little balcony with a brown balustrade at "
+               "the left corner of each upper floor, brown windows, a ground floor faced in red-brown stone tiles round a brown garage "
+               "door; a lower flat-roofed part towards 25.", "#dccb9a", anchor=[22.9665746, 53.8496021], width=8.1, depth=9.7,
+               g0=0, g1=5.2, ridge=11.7, party="right", recess=(0, 3.2, 1.4),
+               blocks=[slab(1.6, 3.6, -.06, 0, 0, 2.2, BROWN), *pane(3.0, 1.4, 3.2, 4.6, BROWN, 2), *pane(3.0, 1.4, 5.7, 7.0, BROWN, 2),
+                       *pane(.8, .8, 3.1, 5.2, BROWN, 1), *pane(.8, .8, 5.6, 7.7, BROWN, 1), *pane(2.6, 1.3, 8.8, 9.4, WHITE, 3),
+                       *balcony(-.1, 1.5, 3.1, .8, "slats", "#5a3a28"), *balcony(-.1, 1.5, 5.6, .8, "slats", "#5a3a28")])
+    twin_gable("252116205", "Beżowa połowa bliźniaka ze stromym szczytem, ul. Malinowa 25",
+               "the north-eastern half of the twin with 23, in greyish beige render, a steep gable to the street over its outer end "
+               "under red-brown sheet with a brown window high in it, brown windows, a ground floor faced in red-brown stone tiles round "
+               "a brown garage door; the lower flat-roofed part towards 23.", "#d7cab3", anchor=[22.9666343, 53.8496693], width=8.8, depth=11.9,
+               g0=3.6, g1=8.8, ridge=11.8, party="left", recess=(4.9, 8.8, 1.3),
+               blocks=[slab(1.0, 3.2, -.06, 0, 0, 2.2, BROWN), *pane(1.3, 1.0, 3.2, 4.6, BROWN, 2), *pane(1.3, 1.0, 5.7, 7.0, BROWN, 2),
+                       *pane(3.0, .9, 3.2, 4.6, BROWN, 1), *pane(3.0, .9, 5.7, 7.0, BROWN, 1), *pane(6.2, 1.5, 3.2, 4.6, BROWN, 2),
+                       *pane(6.2, 1.5, 5.7, 7.0, BROWN, 2), *pane(6.2, 1.2, 8.8, 9.5, BROWN, 2)])
+
     return out
