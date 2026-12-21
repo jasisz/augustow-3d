@@ -1883,7 +1883,24 @@ def pradzynskiego(h, today):
         for k in range(8):
             o.block(.1, 1.3, -.6 - .3 * k, -.3 - .3 * k, -.4, 1.7 - .21 * k, "#a5604f", "#b5aca0")
         o.body(.2, 1.35, .9, 6.0, 8.3, plinth_m=.2, color="#b0604b", pattern="brick")
-    home("22", "Dom z czerwonej cegły", "a tall house faced in red brick slips with paler ones scattered among them, on a base of dark brick, its gable to the street in white siding under a low roof with wide eaves, a balcony and an outside stair at its left corner.", "the front, " + then, "#b0604b", "#6d4a40", "#5f4a48", [(4.4, 1.9, "w")], age=LATE, b=1.75, step=2.85, skin="brick", peak=(8.6, 9.8), over=.8, parts=[(7.6, 9.9, 3.3, 10.6, 7.7), (0, 5.9, 10.65, 12.8, 8.4)], win=[(3.2, 1.2, .6, 1.4), (5.4, 1.2, .6, 1.4)], more=brick22, edge=brick(a=-6, b=12, gate=(-5.4, -.4)))
+        # The set-back part on the right is a covered terrace (Street View 2024): a brick room below, a deck at the upper floor
+        # with a railing of thin brown bars, brown posts with diagonal braces carrying a single slope of brown sheet with a
+        # white soffit, falling outwards from under the main eaves.
+        terrace, post = "#6a4636", "#7a4a30"
+        o.block(7.55, 9.95, 3.25, 10.6, 4.4, 4.55, "#8f857a", "#a59d92")
+        o.rail("front", 3.25, 7.6, 9.9, 0, 4.55, terrace, .95, .14)
+        o.rail("right", 9.9, 3.3, 10.5, 0, 4.55, terrace, .95, .14)
+        _posts(o, (9.75,), 3.45, 4.55, 6.45, post)
+        _posts(o, (9.75,), 10.4, 4.55, 6.45, post)
+        for d in (3.45, 10.4):
+            for k in range(6):                                   # a diagonal brace from the post up to the wall, in steps
+                t = 9.65 - .3 * k
+                o.block(t - .16, t + .16, d - .05, d + .05, 5.75 + .12 * k, 5.85 + .12 * k, post)
+        o.block(9.66, 9.84, 3.45, 10.4, 6.3, 6.45, post)
+        o.block(7.6, 10.35, 2.7, 11.0, 6.3, 7.35, terrace, terrace)
+        o.j.blocks[-1].update(shape="loft", axis="t", caps=[True, True], ends_m=[[2.7, 11.0, 7.15, 7.35], [2.7, 11.0, 6.3, 6.45]])
+        o.block(7.6, 10.3, 2.75, 10.95, 6.28, 6.3, "#eceae4", "#eceae4")
+    home("22", "Dom z czerwonej cegły", "a tall house faced in red brick slips with paler ones scattered among them, on a base of dark brick, its gable to the street in white siding under a low roof with wide eaves, brown window frames, a balcony on posts and an outside stair at its left corner; at its right a set-back brick room with a covered terrace on top under a single slope on brown posts.", "the front, " + then, "#b0604b", "#6d4a40", "#5f4a48", [(4.4, 1.9, "w")], age=LATE, b=1.75, step=2.85, skin="brick", peak=(8.6, 9.8), over=.8, parts=[(7.6, 9.9, 3.3, 10.6, 4.4), (0, 5.9, 10.65, 12.8, 8.4)], win=[(3.2, 1.2, .6, 1.4), (5.4, 1.2, .6, 1.4)], frame="#7a4a30", more=brick22, edge=brick(a=-6, b=12, gate=(-5.4, -.4)))
 
     def corner23(o):
         o.box("front", 0, 10.6, 13.5, 0, .05, 2.0, 4.6, "#34302f")
