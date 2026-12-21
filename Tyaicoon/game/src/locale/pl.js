@@ -165,6 +165,9 @@ export default {
   'Geography': 'Geografia',
   '© OpenStreetMap contributors': '© współtwórcy OpenStreetMap',
   'OpenStreetMap contributors': 'OpenStreetMap',
+  // Live snow on the ground (snow-report.js): the credit line and the provider's default terms.
+  'Snow cover reports': 'Pokrywa śnieżna na żywo',
+  'Weather data by Open-Meteo.com': 'Dane pogodowe: Open-Meteo.com (CC BY 4.0)',
   'City facts compiled {date}': 'Dane o mieście zebrano: {date}',
   'Latest city facts source · {date}': 'Najnowsze źródło danych o mieście · {date}',
   'Transit service date {date}': 'Rozkład jazdy na dzień {date}',

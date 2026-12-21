@@ -121,7 +121,9 @@ The menu buttons open typical days, even if the current date is in that season. 
 
 A date alone runs from the current city hour. Add `&time=12:00` to pause at noon. A fixed `time`, `shots=1`, `bench=1` or `perf=report` defaults to summer unless you supply a date. An explicit `season=spring`, `summer`, `autumn` or `winter` overrides the calendar. The existing `season=summer` scenario also enables seasonal water service where available.
 
-Use `?snow=0.25` to pin cover independently of the date and leaves. Ice starts later than ground snow. A host can import `setWeather` from [weather.js](src/weather.js) and call `setWeather({snow: 0.25})` to redraw even when paused. Cover is clamped to 0–1. A manual change lasts through the season, while URL cover stays pinned across seasons.
+Use `?snow=0.25` to pin cover independently of the date and leaves. Ice starts later than ground snow. A host can import `setWeather` from [weather.js](src/weather.js) and call `setWeather({snow: 0.25})` to redraw even when paused. Cover is clamped to 0–1. A manual change lasts through the season, while URL cover stays pinned across seasons. `clearWeather()` returns to the calendar, and `weatherReport()` tells whether a report is shown.
+
+A city with a [live snow provider](../docs/WEATHER.md) shows the snow on the ground today. A reading from a nearby weather station or a weather model replaces the calendar's cover while it is valid and the clock is live. `?weather=calendar` keeps the calendar.
 
 At 0.25, snow covers roughly a quarter of level ground in soft-edged white patches. Roofs follow the sun: the side turned from it whitens first and thaws last, and steep roofs shed sooner. Raise the cover and the same patches grow. Zoom out and unresolved patches blend into the average cover. Cleared roads stay clear and ice forms evenly on water.
 
