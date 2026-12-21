@@ -1,28 +1,30 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Small free-standing objects: a monument stacked from simple solids, and a field of graves.
 
-Every measurement comes from `params`; nothing is specific to one object or city. Local metres: x east, z south,
-heights above local ground.
+Local metres: x east, z south, heights above local ground. A catalogue can override the recipe defaults.
 
     stacked_shapes  {"parts": [{"shape": "box"|"cylinder"|"sphere", "from_m", "to_m", "color",
                                 "at_m"?: [east, north], "size_m"?: [width, depth],      # box, sphere
                                 "radius_m"?, "top_radius_m"?: radius, "sides"?: 16, "turn_deg"?: 0}
                                | {"shape": "beam", "start": [east, north, up], "end": [...], "size_m": [width, height], "color"}]}
                     (a beam is a squared timber or a rail between two points; its width lies level)
-    grave_field     {"row_gap_m"?: 3.4, "spacing_m"?: 2.5, "margin_m"?: 2.0, "yaw_deg"?: long side of the outline,
-                     "fill"?: 0.85, "aisle_every"?: 6,                       # every n-th row is left as a walk
-                     "slab_m"?: [0.9, 1.9, 0.25], "stone_m"?: [0.8, 0.16, 0.9], "colors"?: [hex, ...],
+    grave_field     {"style"?: "modern"|"old"|"jewish", "yaw_deg"?: along a walk or the longest edge,
+                     "row_gap_m"?: 3.0, "spacing_m"?: 1.8, "margin_m"?: 2.0, "fill"?: 0.85,
+                     "aisle_every"?: 6,  # every n-th row is left as a walk, 0 to disable
+                     "slab_m"?: [1, 2.2, 0.21], "stone_m"?: [0.76, 0.14, 0.86], "colors"?: [hex, ...],
                      "crosses"?: 0.25, "cross_color"?: hex}
 
-A grave field is illustrative: it fills the outline with a regular pattern and does not record real graves.
+The locations and grave forms are illustrative, not a record of individual burials.
 """
 
-from hashlib import sha1
 from math import atan2, cos, hypot, pi, sin
+from random import Random
 
-from shapely.geometry import Point, Polygon
+from shapely import get_parts, prepare, union_all
+from shapely.affinity import rotate
+from shapely.geometry import Polygon, shape
 
-from .landmark_generic import _orientation, _require
+from .landmark_generic import _require
 
 
 def stacked_shapes(model, frame):
@@ -78,53 +80,189 @@ def _beam(model, part, where):
     model.mesh(vertices, faces, _require(part, "color", where))
 
 
-def _draw(key):
-    return int(sha1(key.encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+def _tablet(model, centre, bottom, width, thickness, height, color, arch):
+    """Extrude a stone with a rounded crown or clipped shoulders. Each edge has its own flat normal."""
+    x, z = centre
+    r = width / 2
+    rise = min(height * 0.32, r) if arch else min(height * 0.12, r * 0.4)
+    profile = [(-r, 0), (r, 0)]
+    if arch:
+        profile += [(r * cos(i * pi / 6), height - rise + rise * sin(i * pi / 6)) for i in range(7)]
+    else:
+        profile += [(r, height - rise), (r - rise, height), (rise - r, height), (-r, height - rise)]
+    n = len(profile)
+    vertices = [[x + dx, bottom + dy, z + dz] for dz in (thickness / 2, -thickness / 2) for dx, dy in profile]
+    faces = [[0, i, i + 1] for i in range(1, n - 1)] + [[n, n + i + 1, n + i] for i in range(1, n - 1)]
+    for i in range(n):
+        j, k = (i + 1) % n, len(vertices)
+        vertices.extend([vertices[i], vertices[n + i], vertices[n + j], vertices[j]])
+        faces.extend([[k, k + 1, k + 2], [k, k + 2, k + 3]])
+    model.mesh(vertices, faces, color)
+
+
+_GRANITE = ("#53575a", "#bcbab2", "#797d80", "#3b3d40", "#988478", "#a9a9a4")
+_LIMESTONE = ("#a29e8f", "#817e75", "#bcb7a6", "#777a73", "#a7a89d", "#929187")
+
+
+def _grave(model, params, style, form, variant, width, length, height, stone):
+    """One reusable model centred on its plot, with the head at positive z."""
+    colors = params.get("colors") or (_GRANITE if style == "modern" else _LIMESTONE)
+    color = colors[variant % len(colors)]
+    w, t, h = stone
+    if style == "jewish":
+        _tablet(model, (0, 0), -0.12, w, t, h + 0.12, color, variant != 1)
+        return
+
+    def block(x, z, bottom, top, across, depth, finish=color):
+        model.box((x, (bottom + top) / 2, z), (across, top - bottom, depth), finish)
+
+    # Old plots often have just a low open surround, or a marker rising directly from the turf.
+    slab = style != "old" or form in ("family", "slab")
+    kerb = min(width * 0.1, 0.095)
+    rim = height * (0.76 if slab else 0.55)
+    if slab:
+        # A closed kerb needs only its outer faces. An inset lid leaves a narrow stone ledge.
+        block(0, 0, -0.12, rim, width, length)
+        block(0, 0, rim, height, width * 0.94, length * 0.97)
+        if form == "family":
+            for side in (-1, 1):
+                block(side * width * 0.23, -length * 0.08, height, height + 0.045, width * 0.43, length * 0.72)
+    elif form != "iron":
+        for side in (-1, 1):
+            block(side * (width - kerb) / 2, 0, -0.12, rim, kerb, length)
+            block(0, side * (length - kerb) / 2, -0.12, rim, width - 2 * kerb, kerb)
+    if form == "slab":
+        return
+
+    # Seat the monument on a solid plinth inside the head end of the plot.
+    head = length / 2 - max(0.21, t / 2 + 0.09)
+    base = (height if slab else rim) + 0.095
+    block(0, head, height if slab else -0.12, base, width * 0.91, max(0.31, t + 0.08))
+    if form in ("cross", "iron"):
+        iron = form == "iron"
+        finish = params.get("cross_color", "#383734" if iron else "#594638" if style == "old" else "#434549")
+        bar = 0.045 if iron else 0.095
+        top = base + h * (1.32 if iron else 1.12)
+        arm = base + (top - base) * 0.7
+        block(0, head, base, top, bar, bar, finish)
+        block(0, head, arm - bar / 2, arm + bar / 2, min(width * 0.8, 0.57), bar * 1.1, finish)
+        if iron:
+            block(0, head, top - 0.07, top, 0.09, 0.07, finish)
+    elif form == "spire":
+        block(0, head, base, base + 0.27, 0.48, 0.34)
+        model.cylinder((0, base + 0.27 + h * 0.65, head), 0.105, 0.22, h * 1.3, color, sides=4, yaw=pi / 4)
+        model.cylinder((0, base + 0.36 + h * 1.3, head), 0, 0.105, 0.18, color, sides=4, yaw=pi / 4)
+    else:
+        _tablet(model, (0, head), base, min(w * (1.85 if form == "family" else 1), width * 0.9),
+                t, h, color, variant % 2 == 0)
+    if slab and variant in (1, 3):
+        x, z = width * 0.29, -length * 0.33
+        y = height + (0.045 if form == "family" else 0)
+        model.cylinder((x, y + 0.095, z), 0.066, 0.075, 0.19, "#633b32", sides=8)
+        model.cylinder((x, y + 0.215, z), 0.035, 0.087, 0.05, "#32302d", sides=8)
+
+
+def _row_angle(frame, outline, obstacles):
+    """Use only the stretch of a walk inside the cemetery. Ignore kinks shorter than a plot."""
+    def edges(points):
+        for (x, z), (a, b) in zip(points, points[1:]):
+            yield hypot(a - x, b - z), atan2(b - z, a - x)
+
+    best = (0, 0)
+    for geometry, _ in obstacles:
+        if geometry.geom_type.endswith("LineString"):
+            for line in get_parts(geometry.intersection(outline)):
+                if line.geom_type == "LineString":
+                    for edge in edges(list(line.simplify(0.45).coords)):
+                        best = max(best, edge)
+    if best[0] < 3:
+        best = max(edges([*frame["ring"], frame["ring"][0]]))
+    return best[1]
 
 
 def grave_field(model, frame):
-    params = frame.get("params") or {}
-    outline = Polygon(frame["ring"]).buffer(0).buffer(-float(params.get("margin_m", 2.0)))
-    if outline.is_empty:
+    from .architecture import Model
+
+    p = frame.get("params") or {}
+    style = p.get("style", "modern")
+    if style not in ("modern", "old", "jewish"):
+        raise ValueError(f"Unknown grave_field style {style!r}")
+    jewish = style == "jewish"
+    spacing, gap = float(p.get("spacing_m", 1.8)), float(p.get("row_gap_m", 3.0))
+    width, length, height = p.get("slab_m", (1.0, 2.2, 0.21))
+    stone = p.get("stone_m", (0.55, 0.16, 1.2) if jewish else (0.76, 0.14, 0.86))
+    fill, aisle = float(p.get("fill", 0.85)), int(p.get("aisle_every", 6))
+    crosses = float(p.get("crosses", 0.68 if style == "old" else 0.25))
+    margin = float(p.get("margin_m", 2))
+    if min(spacing, gap, width, length, height, *stone) <= 0 or margin < 0:
+        raise ValueError("Grave dimensions and spacing must be positive and the margin non-negative")
+    outline = Polygon(frame["ring"], frame.get("courtyards", [])).buffer(0).buffer(-margin)
+    if outline.is_empty or fill == 0:
         return
-    angle = -params["yaw_deg"] * pi / 180 if "yaw_deg" in params else _orientation(frame["ring"])[0]
-    ux, uz = cos(angle), sin(angle)       # along a row
-    vx, vz = -uz, ux                      # from row to row; a grave lies along it, the headstone at its far end
-    row_gap, spacing = float(params.get("row_gap_m", 3.4)), float(params.get("spacing_m", 2.5))
-    fill, aisle = float(params.get("fill", 0.85)), int(params.get("aisle_every", 6))
-    slab_w, slab_l, slab_h = params.get("slab_m", (0.9, 1.9, 0.25))
-    stone_w, stone_t, stone_h = params.get("stone_m", (0.8, 0.16, 0.9))
-    colors = params.get("colors") or ["#8d8f90", "#5c5f62", "#2f3133", "#a59a8c", "#7b5a4e", "#b8b5ac"]
-    crosses, cross_color = float(params.get("crosses", 0.25)), params.get("cross_color", "#3a3c3d")
-    yaw = atan2(-uz, ux)
+    obstacles = [(shape(geometry), clearance) for geometry, clearance in frame.get("obstacles", [])]
+    angle = -float(p["yaw_deg"]) * pi / 180 if "yaw_deg" in p else _row_angle(frame, outline, obstacles)
+    ux, uz = cos(angle), sin(angle)
+    x0, z0, x1, z1 = rotate(outline, -angle, origin=(0, 0), use_radians=True).bounds
+    free = outline.difference(union_all([g.buffer(r) for g, r in obstacles]))
+    prepare(free)
 
-    def block(u, v, half_u, v0, v1, low, high, color):
-        # Plain boxes keep a large field light: one short record each instead of a triangle mesh.
-        w = v + (v0 + v1) / 2
-        model.box((round(u * ux + w * vx, 2), round((low + high) / 2, 2), round(u * uz + w * vz, 2)),
-                  (round(2 * half_u, 2), round(high - low, 2), round(v1 - v0, 2)), color, round(yaw, 3))
-
-    along = [x * ux + z * uz for x, z in outline.exterior.coords]
-    across = [x * vx + z * vz for x, z in outline.exterior.coords]
-    rows = int((max(across) - min(across)) / row_gap) + 1
+    # One prototype per distinct form. Each placement scales, turns and tilts a complete model as a unit.
+    groups = {}
+    rows = max(1, int((z1 - z0) / gap))
+    columns = max(1, int((x1 - x0) / spacing))
     for row in range(rows):
-        if aisle and row % aisle == aisle - 1:
+        if aisle and (row + 1) % aisle == 0:
             continue
-        v = min(across) + row * row_gap
-        for column in range(int((max(along) - min(along)) / spacing) + 1):
-            u = min(along) + column * spacing
-            key = f"{frame['id']}:{row}:{column}"
-            if _draw(key) > fill or not outline.contains(Point(u * ux + (v + slab_l / 2) * vx, u * uz + (v + slab_l / 2) * vz)):
+        v0 = (z0 + z1 + (2 * row + 1 - rows) * gap) / 2
+        skip = False
+        for col in range(columns):
+            if skip:
+                skip = False
                 continue
-            color = colors[int(_draw(key + "c") * len(colors)) % len(colors)]
-            scale = 0.85 + 0.4 * _draw(key + "s")
-            block(u, v, slab_w * scale / 2, 0, slab_l, 0, slab_h, color)
-            top = slab_h + stone_h * (0.7 + 0.7 * _draw(key + "h"))
-            if _draw(key + "x") < crosses:
-                block(u, v, 0.06, slab_l, slab_l + 0.12, slab_h, top + 0.5, cross_color)
-                block(u, v, 0.3, slab_l, slab_l + 0.12, top, top + 0.12, cross_color)
+            rng = Random(f"{frame['id']}:{row}:{col}")
+            if rng.random() >= fill:
+                continue
+            if jewish:
+                form, variant = "tablet", rng.randrange(4)
+            elif rng.random() < crosses:
+                form = "iron" if style == "old" and rng.random() < 0.55 else "cross"
+                variant = rng.choice((2, 5))
+            elif col + 1 < columns and rng.random() < 0.105:
+                form, variant = "family", 1
+            elif rng.random() < 0.065:
+                form, variant = "spire", 4
+            elif rng.random() < 0.06:
+                form, variant = "slab", 0
             else:
-                block(u, v, stone_w * scale / 2, slab_l, slab_l + stone_t, slab_h, top, color)
+                form, variant = "stone", rng.randrange(6)
+
+            family = form == "family"
+            span = width * (2.12 if family else 1)
+            u = (x0 + x1 + (2 * col + 1 + family - columns) * spacing) / 2 + rng.uniform(-0.09, 0.09)
+            v = v0 + rng.uniform(-0.085, 0.085)
+            x, z = round(u * ux - v * uz, 3), round(u * uz + v * ux, 3)
+            yaw = round(-angle + rng.uniform(-0.046, 0.046), 4)
+            sx = round(rng.uniform(0.89, 1.1), 3)
+            sy = round(rng.uniform(0.68, 1.33) if jewish else rng.uniform(0.8, 1.15), 3)
+            sz = round(rng.uniform(0.93, 1.04), 3)
+            lean = round(rng.uniform(-0.135, 0.135), 4) if jewish and rng.random() < 0.27 else 0
+            # Test the entire rotated plot, including both places of a family grave and any leaning stone.
+            a, b = span * sx / 2, length * sz / 2
+            if jewish:
+                a = max(a, stone[0] * sx / 2 + stone[2] * sy * abs(sin(lean)))
+                b = max(b, stone[1] * sz / 2)
+            c, s = cos(yaw), sin(yaw)
+            plot = Polygon([(x + i * c + j * s, z - i * s + j * c) for i, j in ((-a, -b), (a, -b), (a, b), (-a, b))])
+            if not free.covers(plot):
+                continue
+            skip = family
+            key = form, variant
+            if key not in groups:
+                prototype = Model()
+                _grave(prototype, p, style, form, variant, span, length, height, stone)
+                groups[key] = dict(kind="instances", parts=prototype.parts, placements=[])
+            groups[key]["placements"].append([x, z, yaw, sx, sy, sz, lean])
+    model.parts.extend(groups.values())
 
 
 MONUMENTS = {"stacked_shapes": stacked_shapes, "grave_field": grave_field}

@@ -42,6 +42,10 @@ The `estate_block` recipe builds stepped blocks of flats: a ground-floor base on
 
 The `town_house` recipe accepts the same names as `"walls"` in `params`. Other recipes can pass `pattern="brick"` or `pattern="timber"` to a model primitive or a surface helper. On a prism, the pattern applies only to the walls. Render tiles retain the full parts array.
 
+### Repeated ground details
+
+Cemetery polygons have `kind: "memorial"` and `structure: "cemetery"`. The [grave field](BUILD.md) uses architecture parts of `kind: "instances"`. Each holds a prototype in `parts` (plain landmark primitives with their own colours) and a list of `placements`. Each row is `[x, z, yaw, scaleX, scaleY, scaleZ, lean]`. Scale the prototype along its local axes, rotate around Z by the lean and then around Y by the yaw, both in radians. Translate by x east and z south in metres from the model origin and use terrain height there. The owner tile retains all placements. The viewer groups them spatially, draws them up close with the ordinary landmark material and omits them from distant parent tiles.
+
 ### Road surfaces
 
 Road features carry the OSM `surface` tag. A crossing's optional `roadSurface` comes from the same road as its width and bearing. The viewer omits lane paint and zebra stripes on loose surfaces. Stone patterns and colours are estimates. Generic `paved` uses the asphalt finish. Missing or unknown tags retain the original asphalt mesh and class-based map colour.

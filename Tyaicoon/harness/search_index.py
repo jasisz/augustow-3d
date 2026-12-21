@@ -159,8 +159,10 @@ class Index:
             else:
                 x0, y0, x1, y1 = shape_m.bounds
                 size = math.hypot(x1 - x0, y1 - y0)
-                self.add(name, {"pier": "pier", "memorial": "monument"}[p["kind"]],
-                         self.at(shape_m.representative_point(), min(350, max(60, 1.5 * size)), 0))
+                cemetery = p.get("structure") == "cemetery"
+                kind = "cemetery" if cemetery else {"pier": "pier", "memorial": "monument"}[p["kind"]]
+                distance = min(220 if cemetery else 350, max(60, 1.5 * size))
+                self.add(name, kind, self.at(shape_m.representative_point(), distance, 0))
         for name, parts in waters.items():
             areas = [g for g, _ in parts if g.area]
             body = max(areas or [g for g, _ in parts], key=lambda g: g.area or g.length)

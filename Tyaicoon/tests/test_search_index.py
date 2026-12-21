@@ -84,6 +84,14 @@ class SearchIndex(unittest.TestCase):
             ("Church of Saint Ann", "worship"), ("School 1", "school"), ("Lake Mere", "lake"), ("Quay", "district")})
         self.assertEqual(data["featured"], ["Church of Saint Ann", "Quay"])
 
+    def test_cemetery_search_uses_a_near_view(self):
+        site = self.scene["geography"]["features"][-1]
+        site["properties"] = dict(kind="memorial", structure="cemetery", name="Hill Cemetery")
+        data, _ = self.compile()
+        row = next(r for r in data["places"] if r[0] == "Hill Cemetery")
+        self.assertEqual(row[1], "cemetery")
+        self.assertLess(row[4], 300)
+
     def test_profile_mistakes_are_reported(self):
         for change in (dict(version=2), dict(kind=[]), dict(kinds=[["shop", "x"]]), dict(places=[dict(name="x", kind="park")])):
             with self.assertRaises(ValueError):

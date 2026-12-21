@@ -806,8 +806,10 @@ def main():
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
     for name in ("stories_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file"):
         area.pop(name, None)
+    area.setdefault("gone_ways", []).append(dict(way="1314900512", evidence="The Soviet war cemetery opened in 1949, after this view."))
     area.update(id="augustow-dawny", title="Domy Augustowa · dawniej", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
-                water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides)
+                water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides,
+                grave_field={"style": "old"})
     # Winters were longer then: snow from late November to the first days of April (the cold years before the 1950s), so the old
     # view keeps its snow longer than today's calendar
     area.setdefault("experience", {})["seasons"] = {"spring": "04-05", "summer": "06-10", "autumn": "09-10", "winter": "11-20"}

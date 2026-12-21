@@ -48,7 +48,7 @@ def terrain(context, slots, args):
     slots["terrain"] = grid
 
 
-@stage("geography", version=2, writes=("geography", "_geo_metrics"))
+@stage("geography", version=3, writes=("geography", "_geo_metrics"))
 def geography(context, slots, args):
     from .geography_osm import build_vectors
 
@@ -124,7 +124,7 @@ def water_stage(context, slots, args):
         slots["hydrography"] = water
 
 
-@stage("land-cover", version=2, reads=("geography", "buildings"), writes=("land_cover", "_cover_metrics"))
+@stage("land-cover", version=3, reads=("geography", "buildings"), writes=("land_cover", "_cover_metrics"))
 def land_cover(context, slots, args):
     from .land_cover import build_land_cover
 
@@ -195,7 +195,7 @@ def airfield_lights(context, slots, args):
         slots["airfield_lights"] = layer
 
 
-@stage("architecture", version=2, reads=(ALL,), writes=(ALL,))
+@stage("architecture", version=3, reads=(ALL,), writes=(ALL,))
 def architecture(context, slots, args):
     from .architecture import compile_architecture
     from .building_fabric import assign_fabric, fabric_metrics
@@ -204,7 +204,8 @@ def architecture(context, slots, args):
     from .streetscape import compile_streetscapes
 
     scene = slots.scene()
-    models = compile_architecture(context, scene["buildings"], scene["geography"], scene.get("terrain"))
+    models = compile_architecture(context, scene["buildings"], scene["geography"], scene.get("terrain"),
+                                  scene.get("vegetation"))
     if "monuments" in context.config:
         from .monuments import compile_monuments
 

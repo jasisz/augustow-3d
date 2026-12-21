@@ -152,6 +152,10 @@ The harness retains a whole building polygon when it intersects the window. It u
 
 For a procedural landmark, start with the [harbor tower](../examples/harbor/architecture.json). The target identifies a mapped feature. The recipe receives its footprint in metres, with the origin at its centroid. Dimensions, colours and anchors stay in the catalogue. The available recipes include tiered towers, domes, heritage blocks, measured volumes, construction sites, street hotels, retail stores and ribbon blocks.
 
+The [`grave_field` recipe](../harness/landmark_monument.py) runs automatically on OSM `landuse=cemetery` and `amenity=grave_yard` polygons. It estimates rows along an interior walk or the longest edge, leaving space for paths, buildings, trees and holes. Individual graves are illustrative. For a pre-war view set `"grave_field": {"style": "old"}` in the area profile. The default is `modern`. Sites tagged `religion=jewish` use `jewish` with upright stones only.
+
+A catalogue entry for the same target takes precedence. Use `recipe: "grave_field"` and supply only the `params` you want to override. The target for way 42 is `osm-way-42-memorial-0`. Set `yaw_deg` to fix the row bearing from east towards north, `spacing_m` and `row_gap_m` for centre distances, `margin_m` for the boundary setback, `fill` and `crosses` for fractions, and `aisle_every` for periodic empty rows (0 disables them). Use `fill: 0` to leave a site empty. The recipe also accepts `slab_m` (width, length, height), `stone_m` (width, thickness, height), `colors` and `cross_color`.
+
 For a simple rectangular hall, use [`gabled_hall`](../harness/gabled_hall.py). The ridge follows the long axis. Try this entry in a copy of Orchard Grove by saving the array as `hall.json` and setting `"architecture_file": "hall.json"` in `area.json`. The eave and ridge heights are measured above local ground. Choose a different recipe for a courtyard or an irregular plan.
 
 ```json

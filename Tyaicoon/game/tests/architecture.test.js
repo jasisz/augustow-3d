@@ -113,6 +113,48 @@ test('worker transfer, batched highlights and baked parents retain the same wall
   assert.deepEqual([...merged.geometry.attributes.masonry.array], expected);
 });
 
+test('grave prototypes follow the ground, share the snowy landmark material and disappear in distant views', t => {
+  const bbox = [0, -.001, .001, 0];
+  const site = {id: 'yard', properties: {kind: 'memorial', structure: 'cemetery'},
+    geometry: {type: 'Polygon', coordinates: [[[0,0],[.001,0],[.001,-.001],[0,-.001],[0,0]]]}};
+  const stone = {kind: 'box', color: '#808080', center: [0, .5, 0], size: [.6, 1, .2]};
+  const placements = [[-20, 0, 0, 1, 1, 1, 0], [20, 0, 0, 1, 1.2, 1, .1]];
+  const tile = {version: 3, column: 0, row: 0, bbox, geography: [site], buildings: [],
+    terrain: {bbox, columns: 2, rows: 2, elevations: [0, 4, 0, 4]},
+    architecture: [{target: site.id, origin: [.0005,-.0005], parts: [{kind: 'instances', parts: [stone], placements}]}]};
+  const shared = createSharedResources({origin: [0,0], tile_size_m: 125, bbox});
+  const computed = computeTile(tile, shared.info);
+  const leaf = makeTile(structuredClone(computed, {transfer: [...transferables(computed)]}), tile, shared);
+  t.after(() => { leaf.dispose(); shared.dispose(); });
+  assert.equal(leaf.detailedGeography.length, 1);
+  const [mesh] = leaf.detailedGeography;
+  assert.ok(mesh.isInstancedMesh);
+  assert.equal(mesh.count, 2);
+  assert.equal(mesh.userData.feature, site);
+  assert.equal(mesh.material, landmarkMaterial());
+  assert.ok(mesh.material.isMeshStandardMaterial && mesh.receiveShadow && mesh.castShadow);
+  const a = new THREE.Matrix4(), b = new THREE.Matrix4();
+  mesh.getMatrixAt(0, a);
+  mesh.getMatrixAt(1, b);
+  assert.ok(b.elements[13] > a.elements[13]);
+  assert.ok(b.elements[4] < -.1);
+  const lod = mesh.parent.parent, camera = new THREE.PerspectiveCamera();
+  const visible = distance => {
+    lod.getWorldPosition(camera.position);
+    camera.position.y += distance;
+    camera.updateMatrixWorld();
+    lod.update(camera);
+    return mesh.parent.visible && mesh.visible;
+  };
+  assert.equal(visible(50), true);
+  assert.equal(visible(450), false);
+  assert.equal(visible(50), true);
+  leaf.setStreetBlind(true);
+  assert.equal(visible(50), false);
+  const far = computeTile(tile, {...shared.info, level: 1});
+  assert.ok(!far.items.some(item => item.instances || item.material === 'landmark'));
+});
+
 test('two landmarks share one material with unchanged parameters', () => {
   const a = assembleLandmark(spec('a', [0, 0]), project, () => 0);
   const b = assembleLandmark(spec('b', [20, 5]), project, () => 2);

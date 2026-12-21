@@ -31,9 +31,8 @@ E = [
      "sources": [COMMONS("Augustów, pomnik Zygmunta II Augusta.jpg", "see file page", "CC BY-SA 4.0", "2014-09-03"),
                  COMMONS("Augustow 03Park.jpg", "see file page", "CC BY-SA 3.0 pl", "2014-09-19"), OSM("node", 846078373)]},
     {"target": "osm-way-245181985-memorial-0", "recipe": "grave_field", "name": "Cmentarz katolicki (nagrobki)",
-     "params": {"row_gap_m": 3.6, "spacing_m": 2.7, "margin_m": 3.0, "fill": 0.62, "aisle_every": 6, "crosses": 0.15},
-     "evidence": "Illustrative: the mapped cemetery outline is filled with a regular pattern of slabs, headstones and "
-                 "crosses. Individual graves, sections and the real walks were not surveyed.",
+     "params": {"row_gap_m": 3.0, "spacing_m": 1.8, "margin_m": 3.0, "fill": 0.85, "aisle_every": 8, "crosses": 0.15},
+     "evidence": "Illustrative rows follow the mapped walks. Individual graves and sections were not surveyed.",
      "sources": [OSM("way", 245181985)]},
 ]
 

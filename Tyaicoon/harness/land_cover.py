@@ -80,6 +80,7 @@ def _classification(tags, *, farmland=False):
     for key, values in (
         ("leisure", {"park", "garden", "golf_course"}),
         ("landuse", {"recreation_ground", "village_green", "cemetery", "orchard"}),
+        ("amenity", {"grave_yard"}),
     ):
         if tags.get(key) in values:
             return 4, "meadow", key, "Estimated"

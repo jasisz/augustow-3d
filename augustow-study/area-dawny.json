@@ -11223,10 +11223,17 @@
   {
    "way": "970064771",
    "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
+  },
+  {
+   "way": "1314900512",
+   "evidence": "The Soviet war cemetery opened in 1949, after this view."
   }
  ],
  "geometry": {
   "strip_tolerance_m": 0.005,
   "landmark_tiers": true
+ },
+ "grave_field": {
+  "style": "old"
  }
 }

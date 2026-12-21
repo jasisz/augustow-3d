@@ -12,7 +12,7 @@ import { plazaLayout } from './plaza-material.js';
 import { ordinaryBuilding, appendOrdinaryBuilding, createBuildingBatches } from './building-fabric.js';
 import { weldEntries } from './geometry-optimize.js';
 import { fabricLayers } from './fabric-materials.js';
-import { landmarkGeometry, createLandmarkBatches } from './architecture.js';
+import { landmarkGeometry, landmarkInstances, createLandmarkBatches } from './architecture.js';
 import { geometryFor as buildV1 } from './tile-build.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -1120,11 +1120,22 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
         const deck = roadDeck ?? namedDecks.get(name) ?? elevation;
         const deckOffset = roadDeck ? landStyles.road.offset : offset;
         const spec = architecture.get(feature.id);
+        let renderSpec = spec;
+        if (spec.parts.some(part => part.kind === 'instances')) {
+          if (!info.level) for (const part of spec.parts) {
+            if (part.kind !== 'instances') continue;
+            const {geometry, instances} = landmarkInstances(part, project(spec.origin), elevation);
+            out.mesh(geometry, use('landmark'), {instances, castShadow: true, receiveShadow: true,
+              feature: ref(feature), architecture: out.spec(spec), list: 'detailed'});
+          }
+          renderSpec = {...spec, parts: spec.parts.filter(part => part.kind !== 'instances')};
+          if (!renderSpec.parts.length) continue;
+        }
         const anchor = spec.ground_anchor;
         const sculptureDeck = monumentDecks.get(spec.monument_deck);
         const base = sculptureDeck ? sculptureDeck(...project(spec.origin)) : anchor ? elevation(...project(anchor.location)) + anchor.offset_m
           : feature.geometry.type === 'Point' ? elevation(...project(spec.origin)) + offset : null;
-        const landmark = landmarkGeometry(spec, project, (x, z) => base ?? (deck(x, z) + deckOffset), uvOrigin, {dropBelow, ...landmarkTiers});
+        const landmark = landmarkGeometry(renderSpec, project, (x, z) => base ?? (deck(x, z) + deckOffset), uvOrigin, {dropBelow, ...landmarkTiers});
         landmarkMesh(landmark.geometry, landmarkKeys(landmark.finishes), {
           tiers: landmark.tiers, castShadow: true, receiveShadow: true, feature: ref(feature), architecture: out.spec(spec),
           user: kind === "bridge" ? {lightingReceiver: feature.id} : {}, list: 'detailed',
@@ -1152,6 +1163,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
         }
         continue;
       }
+      if (structure === 'cemetery') continue; // An empty burial ground keeps its mapped land cover.
       const stair = feature.properties.deck_stair;
       const stairDeck = stair && roadDecks.get(stair.target);
       // A bridge ribbon is as wide as its carriageway estimate (lanes and sides), so the lanes driven on it are on it.
@@ -1695,8 +1707,17 @@ function finishTile(out, {indexed, sparseTrees, frame, hasTerrain, landCover, pl
   for (const item of out.items) {
     if (!item.geometry) continue;
     const position = item.geometry.attributes.position;
-    for (let i = 0; i < position.array.length; i += 3) bounds.expandByPoint(box.min.fromArray(position.array, i));
-    triangles += (item.geometry.index?.length ?? position.array.length / 3) / 3;
+    const count = (item.geometry.index?.length ?? position.array.length / 3) / 3;
+    if (item.instances) {
+      for (const cell of item.instances) {
+        bounds.expandByPoint(box.min.fromArray(cell.bounds));
+        bounds.expandByPoint(box.max.fromArray(cell.bounds, 3));
+        triangles += count * cell.matrices.length / 16;
+      }
+    } else {
+      for (let i = 0; i < position.array.length; i += 3) bounds.expandByPoint(box.min.fromArray(position.array, i));
+      triangles += count;
+    }
   }
   const packStreet = ({surfaces, furniture, stats, stopFrames}) => ({
     surfaces: surfaces.map(({kind, geometry, features, ends}) => {
