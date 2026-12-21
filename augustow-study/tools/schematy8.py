@@ -676,13 +676,16 @@ def entries(h):
     white15 = "#e8e6df"
     townb("247162225", "Niski biały dom pod szarą blachą falistą, ul. Borki 15",
           "a low house of one storey in white render under a gable roof of grey corrugated sheet with a chimney, its gable end with a "
-          "door towards the street, a dark timber barn beside it. Seen: from the street over the garden, October 2023; the far sides "
-          "are guesses.",
+          "door towards the street, a dark timber barn beside it; its north-eastern long side plain white with a brown plank door and "
+          "a green door near its north-western end. Seen: from the street over the garden, October 2023; the north-eastern side "
+          "checked again from Borki, October 2023 (round nine); the south-western side and the back are guesses.",
           dict(wall=white15, side=white15, gable=white15, trim=white15, plinth="#8f8a84", roof="#8c8f90", frame=WHITE, door="#5a4a3a", glass="#4d5a62"),
           eave_m=2.9, plinth_m=.3, anchors=dict(front=[22.9698736, 53.8519562]),
           storeys=[dict(sill_m=.9, height_m=1.1, width_m=1.0, bays_t_m=[1.6])], front=dict(doors=[dict(t_m=4.6, width_m=.9, height_m=2.0, steps=1)], balconies=[]),
           roof=dict(overhang_m=.35, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=4.6, rect_m=[0, 6.7, 0, 12.2], color="#8c8f90")], dormers=[]),
-          facades=dict(left=dict(openings=[dict(at_m=a, width_m=1.0, sill_m=.9, height_m=1.1, frame=WHITE) for a in (3.0, 8.0)])),
+          facades=dict(left=dict(openings=[dict(at_m=a, width_m=1.0, sill_m=.9, height_m=1.1, frame=WHITE) for a in (3.0, 8.0)]),
+                       right=dict(openings=[], doors=[dict(t_m=9.0, width_m=.9, height_m=1.9, steps=0, color="#5a3a2a"),
+                                                      dict(t_m=11.2, width_m=.9, height_m=1.9, steps=0, color="#4f8a5a")])),
           blocks=[], chimneys=[dict(t_m=3.4, d_m=6.0, top_m=5.6)])
     coral = "#e6a495"
     townb("247162211", "Koralowy dom pod ciemnoszarym dachem, ul. Borki 22",
