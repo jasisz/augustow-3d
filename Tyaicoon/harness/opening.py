@@ -37,7 +37,6 @@ landmark stands on its hill as in play, and the massing chunks the shot sees.
 """
 
 from . import city_defaults as defaults
-from . import tile_binary
 import hashlib
 import json
 import math
@@ -47,6 +46,7 @@ import numpy as np
 
 from .context import ROOT, write_json
 from .geo import METRES_PER_DEGREE_LAT, metres_per_degree_lon
+from .tile_packs import Reader
 
 VERSION = 1
 
@@ -74,7 +74,7 @@ class Tiles:
         self.area = Path(area)
         self.scene = load(self.area / "scene.json")
         self.entries = [t for t in self.scene.get("tiles", []) if not t.get("parent")]
-        self.cache = {}
+        self.cache, self.reader = {}, Reader(self.area)
 
     def at(self, lon, lat):
         for t in self.entries:
@@ -94,7 +94,7 @@ class Tiles:
 
     def data(self, entry):
         if entry["file"] not in self.cache:
-            self.cache[entry["file"]] = tile_binary.load(self.area / entry["file"])
+            self.cache[entry["file"]] = self.reader.json(entry)
         return self.cache[entry["file"]]
 
     def ground(self, lon, lat):

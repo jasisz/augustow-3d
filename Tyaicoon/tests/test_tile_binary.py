@@ -2,6 +2,7 @@
 """Binary tiles (harness/tile_binary.py) and trimmed parcels (harness/parcel_trim.py)."""
 
 import copy
+import hashlib
 import json
 import math
 import random
@@ -295,32 +296,74 @@ class Trim(unittest.TestCase):
 
 
 class Packs(unittest.TestCase):
-    def test_binary_leaves_make_a_binary_pack(self):
+    @staticmethod
+    def bundle(directory, binary=lambda column: True):
+        tiles, originals = [], {}
+        for column in range(4):
+            render = dict(sample_tile(), column=column, architecture=[], buildings=[])
+            props = dict(vegetation={"t": dict(properties=dict(cell=column))})
+            entry = dict(column=column, row=4, counts=dict(buildings=0, architecture=0))
+            units = dict(mesh_units_per_m=10000) if binary(column) else None
+            entry["file"], *_ = store(directory, f"tile-{column}-4", render, units)
+            entry["props"], *_ = store(directory, f"props-{column}-4", props)
+            originals.update({entry[k]: (directory / entry[k]).read_bytes() for k in ("file", "props")})
+            tiles.append(entry)
+        (directory / "scene.json").write_text(json.dumps(dict(version=3, tiles=tiles)))
+        return originals
+
+    def test_binary_leaves_make_a_binary_render_pack_and_a_json_properties_pack(self):
         with tempfile.TemporaryDirectory() as temp:
-            directory, tiles, originals = Path(temp), [], {}
-            for column in range(3):
-                render = dict(sample_tile(), column=column, architecture=[], buildings=[])
-                props = dict(vegetation={"t": dict(properties=dict(cell=column))})
-                entry = dict(column=column, row=4, counts=dict(buildings=0, architecture=0))
-                entry["file"], *_ = store(directory, f"tile-{column}-4", render, dict(mesh_units_per_m=10000))
-                entry["props"], *_ = store(directory, f"props-{column}-4", props)
-                originals[entry["file"]] = (directory / entry["file"]).read_bytes()
-                tiles.append(entry)
-            (directory / "scene.json").write_text(json.dumps(dict(version=3, tiles=tiles)))
+            directory = Path(temp)
+            originals = self.bundle(directory)
             tile_packs.pack(directory, True)
             manifest, read = load_bundle(directory)
-            (name,) = tile_packs.pack_names(manifest)
-            self.assertTrue(name.endswith(".ctb"))
-            self.assertEqual({p.name for p in directory.iterdir()}, {"scene.json", name})
-            raw = (directory / name).read_bytes()
-            self.assertEqual(raw[:8], b"CTPK\x01\0\0\0")
+            render_pack, props_pack = (manifest["tiles"][0]["pack"][k][0] for k in ("file", "props"))
+            self.assertEqual({p.name for p in directory.iterdir()}, {"scene.json", render_pack, props_pack})
+            files = [originals[t["file"]] for t in manifest["tiles"]]
+            self.assertTrue(render_pack.endswith(".ctb") and props_pack.endswith(".json"))
+            self.assertEqual((directory / render_pack).read_bytes(), b"CTPK\x01\0\0\0" + b"".join(files))
+            self.assertEqual(len(json.loads((directory / props_pack).read_bytes())), 4)
             for entry, render, props in read:
-                offset, length = entry["pack"]["tile"]
-                self.assertEqual(raw[offset : offset + length], originals[entry["file"]])
                 self.assertEqual((render["column"], props["vegetation"]["t"]["properties"]["cell"]), (entry["column"],) * 2)
-            tile_packs.verify(directory, manifest)
+            self.assertEqual({r["column"] for r in tile_packs.render_files(directory)}, {0, 1, 2, 3})
             tile_packs.unpack(directory)
             self.assertEqual({n: (directory / n).read_bytes() for n in originals}, originals)
+
+    def test_the_byte_cap_counts_the_head_of_a_binary_pack(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            sizes = [len(v) for n, v in self.bundle(directory).items() if n.startswith("tile-")]
+            report = tile_packs.pack(directory, dict(max_bytes=8 + sizes[0] + sizes[1]))
+            self.assertEqual(report["bytes"], [8 + sizes[0] + sizes[1], 8 + sizes[2] + sizes[3]])
+            tile_packs.unpack(directory)
+            self.assertEqual(tile_packs.pack(directory, dict(max_bytes=7 + sizes[0] + sizes[1]))["packs"], 0)
+
+    def test_a_pack_holds_tiles_of_one_form(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            originals = self.bundle(directory, binary=lambda column: column % 2)
+            tile_packs.pack(directory, True)
+            manifest, read = load_bundle(directory)
+            for entry in manifest["tiles"]:
+                self.assertEqual(Path(entry["pack"]["file"][0]).suffix, Path(entry["file"]).suffix)
+            self.assertEqual([render["column"] for _, render, _ in read], [0, 1, 2, 3])
+            tile_packs.unpack(directory)
+            self.assertEqual({n: (directory / n).read_bytes() for n in originals}, originals)
+
+    def test_a_padded_binary_pack_fails_verification(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            self.bundle(directory)
+            tile_packs.pack(directory, True)
+            manifest = json.loads((directory / "scene.json").read_text())
+            raw = (directory / manifest["tiles"][0]["pack"]["file"][0]).read_bytes()
+            for damaged in (raw + b"x", b"CTPX" + raw[4:]):
+                name = f"pack-0-4-{hashlib.sha256(damaged).hexdigest()[:16]}.ctb"
+                (directory / name).write_bytes(damaged)
+                for entry in manifest["tiles"]:
+                    entry["pack"]["file"][0] = name
+                with self.assertRaisesRegex(ValueError, "does not list"):
+                    tile_packs.verify(directory, manifest)
 
 
 class Build(CityCommands):
