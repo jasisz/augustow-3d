@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 
 from harness.architecture import Model
-from harness.model_overlaps import settle
+from harness.model_overlaps import settle, settle_neighbours
 from harness.model_surfaces import _sides, _Surfaces
 
 WALL, TRIM, GLASS = "#c8b89a", "#8a4a3c", "#39434a"
@@ -88,6 +88,31 @@ class SettleTest(unittest.TestCase):
         deck, drum = settle(model.parts)
         self.assertEqual(drum, model.parts[1])
         self.assertAlmostEqual(area(deck, 1, 1), 16 - 3.1, delta=0.05)
+
+    def test_neighbours_drawn_into_each_other_are_settled_where_they_stand(self):
+        def cottage(width, color):
+            model = Model()
+            model.box((0, 1.5, 0), (width, 3, 4), color)
+            return model.parts
+
+        # The narrow house stands with its first metre inside the wide one, their fronts in one plane; a third is far away.
+        rows = [cottage(6, WALL), cottage(4, TRIM), cottage(4, TRIM)]
+        kept = rows[1], rows[2]
+        self.assertEqual(settle_neighbours(rows, [(0, 2, 0), (4, 2, 0), (40, 2, 0)]), 1)
+        self.assertEqual(rows[0][0]["kind"], "mesh")
+        self.assertLess(area(rows[0][0], 2, 2), 15.05)
+        self.assertGreaterEqual(area(rows[0][0], 2, 2), 15)
+        self.assertEqual([r[0]["kind"] for r in kept], ["box", "box"])
+
+    def test_a_neighbour_goes_back_to_its_own_place(self):
+        rows = [[], []]
+        for parts, width, color in zip(rows, (4, 6), (TRIM, WALL)):
+            model = Model()
+            model.box((0, 1.5, 0), (width, 3, 4), color)
+            parts.extend(model.parts)
+        settle_neighbours(rows, [(100, 5, 7), (104, 5, 7)])
+        points = np.array(rows[1][0]["vertices"])
+        self.assertEqual((points.min(axis=0).tolist(), points.max(axis=0).tolist()), ([-3, 0, -2], [3, 3, 2]))
 
 
 if __name__ == "__main__":

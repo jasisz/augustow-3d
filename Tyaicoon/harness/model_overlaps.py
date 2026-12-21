@@ -27,8 +27,9 @@ from shapely.geometry.polygon import orient
 
 REACH_M = 0.0105      # faces farther apart than this are told apart at any ordinary distance (a recipe's centimetre is included)
 LEVEL_M = 0.0003      # nearer than this they lie in the same plane: coordinates are rounded to a tenth of a millimetre
-OVERLAP_M = 0.002     # how far a cut face still runs under one that covers it in its own plane,
-UNDER_M = 0.008       # and under one that stands off it, so that no chink opens beside it for a slanting look
+# How far a cut face still runs under the one that covers it, by the distance between them: twice that distance, so that no
+# chink opens beside a trim that stands off its wall for a camera looking down along it.
+MARGINS = ((0.001, 0.002), (0.005, 0.01), (REACH_M, 0.021))
 THIN_M = 0.004        # overlaps narrower than this are below a pixel wherever they could be noticed
 SLIT = 0.25           # a side with fewer clear lines of sight than this share of the other's is taken for shut
 PARALLEL = cos(radians(1))
@@ -416,7 +417,7 @@ def _hide(pairs, facets, meshes, sight, round_parts):
         for upper, side in sorted(covers[hidden]):
             for shape, height in _overlaps(facet, facets[upper], meshes):
                 if side * height > 0 or not (side or height):
-                    shapes[OVERLAP_M if abs(height) <= OVERLAP_M else UNDER_M].append(shape)
+                    shapes[next(margin for gap, margin in MARGINS if abs(height) <= gap + 1e-9)].append(shape)
         for margin, hiding in sorted(shapes.items()):
             left = _without(facet.shape, shapely.union_all(hiding, grid_size=1e-5), margin)
             if left.area < facet.shape.area - 1e-5:
@@ -425,16 +426,19 @@ def _hide(pairs, facets, meshes, sight, round_parts):
     return lost
 
 
-def settle(parts):
-    """The parts of a model without faces that would flicker against each other."""
-    meshes = {k: mesh for k, part in enumerate(parts) if (mesh := _mesh_of(part)) is not None}
-    if not meshes:
-        return parts
-    facets = _facets(meshes)
-    pairs = _near_pairs(facets, meshes, [_finish(part) if k in meshes else None for k, part in enumerate(parts)])
-    sight, round_parts = _Sight(meshes), {k for k, part in enumerate(parts) if part["kind"] == "cylinder"}
+def _solids(parts):
+    return {k: mesh for k, part in enumerate(parts) if (mesh := _mesh_of(part)) is not None}
+
+
+def _round_parts(parts):
+    return {k for k, part in enumerate(parts) if part["kind"] == "cylinder"}
+
+
+def _settle(parts, meshes, facets, pairs):
+    """Hide what the pairs hide of each other and return the parts drawn anew."""
+    sight = _Sight(meshes)
     for _ in range(3):      # a frame cut away under its pane shows only then what its rim lies on
-        lost = _hide(pairs, facets, meshes, sight, round_parts)
+        lost = _hide(pairs, facets, meshes, sight, _round_parts(parts))
         pairs = [pair for pair in pairs if lost.intersection(pair)]
         if not pairs:
             break
@@ -442,5 +446,93 @@ def settle(parts):
     for facet in facets:
         if facet.cut:
             cut[facet.part].append(facet)
-    result = [_rebuild(part, meshes[k], cut[k]) if k in cut else part for k, part in enumerate(parts)]
-    return [part for part in result if part] if cut else parts
+    return [_rebuild(part, meshes[k], cut[k]) if k in cut else part for k, part in enumerate(parts)] if cut else parts
+
+
+def _looks(parts, meshes):
+    return [_finish(part) if k in meshes else None for k, part in enumerate(parts)]
+
+
+def settle(parts):
+    """The parts of a model without faces that would flicker against each other."""
+    meshes = _solids(parts)
+    if not meshes:
+        return parts
+    facets = _facets(meshes)
+    pairs = _near_pairs(facets, meshes, _looks(parts, meshes))
+    settled = _settle(parts, meshes, facets, pairs) if pairs else parts
+    return parts if settled is parts else [part for part in settled if part]
+
+
+class _Placed:
+    """The triangles of a model where it stands, to tell quickly whether a neighbour can touch any."""
+
+    def __init__(self, parts, place):
+        self.meshes = _solids(parts)
+        corners = [vertices[faces] + place for vertices, faces in self.meshes.values()]
+        self.triangles = np.concatenate(corners) if corners else np.empty((0, 3, 3))
+        self.low, self.high = self.triangles.min(axis=1), self.triangles.max(axis=1)
+        normal = np.cross(self.triangles[:, 1] - self.triangles[:, 0], self.triangles[:, 2] - self.triangles[:, 0])
+        size = np.linalg.norm(normal, axis=1)
+        self.normal = normal / np.maximum(size, 1e-12)[:, None]
+        self.level = np.einsum("ij,ij->i", self.normal, self.triangles[:, 0])
+        self.solid = size > 2e-6
+        self.look = np.concatenate([np.full(len(faces), k) for k, (_, faces) in self.meshes.items()]) if corners else np.empty(0, int)
+        self.finishes = _looks(parts, self.meshes)
+
+    def within(self, low, high):
+        return np.flatnonzero(self.solid & (self.low <= high).all(axis=1) & (self.high >= low).all(axis=1))
+
+
+def _may_touch(first, second):
+    low = np.maximum(first.low.min(axis=0), second.low.min(axis=0)) - REACH_M
+    high = np.minimum(first.high.max(axis=0), second.high.max(axis=0)) + REACH_M
+    if (low > high).any():
+        return False
+    mine, theirs = first.within(low, high), second.within(low, high)
+    for rows in (mine[k:k + 256] for k in range(0, len(mine), 256)):
+        turn = first.normal[rows] @ second.normal[theirs].T
+        near = (np.abs(turn) > PARALLEL) & (np.abs(first.level[rows, None] - np.sign(turn) * second.level[theirs]) < 0.1)
+        i, j = np.nonzero(near)
+        i, j = rows[i], theirs[j]
+        meet = ((first.low[i] - REACH_M <= second.high[j]) & (second.low[j] - REACH_M <= first.high[i])).all(axis=1)
+        for a, b in {(int(a), int(b)) for a, b in zip(first.look[i[meet]], second.look[j[meet]])}:
+            if not _alike(first.finishes[a], second.finishes[b]):
+                return True
+    return False
+
+
+def settle_neighbours(models, places):
+    """The same between models that stand wall to wall, such as houses of a row drawn a little into each other. `models` are
+    lists of parts, changed in place; `places` say where each stands, in metres (x east, y up, z south)."""
+    placed = [_Placed(parts, np.array(place, float)) for parts, place in zip(models, places)]
+    here = [k for k, model in enumerate(placed) if len(model.triangles)]
+    if len(here) < 2:
+        return 0
+    plans = shapely.box(*np.array([[*(placed[k].low.min(axis=0)[[0, 2]] - REACH_M), *placed[k].high.max(axis=0)[[0, 2]]] for k in here]).T)
+    touching = sorted((here[a], here[b]) for a, b in shapely.STRtree(plans).query(plans).T.tolist() if a < b)
+    settled = 0
+    for a, b in touching:
+        if not _may_touch(placed[a], placed[b]):
+            continue
+        # The second is drawn where it stands beside the first, and goes back to its own place afterwards.
+        count, shift = len(models[a]), np.array(places[b], float) - np.array(places[a], float)
+        parts = models[a] + models[b]
+        meshes = dict(placed[a].meshes)
+        meshes.update({count + k: (vertices + shift, faces) for k, (vertices, faces) in placed[b].meshes.items()})
+        facets = _facets(meshes)
+        pairs = [(i, j) for i, j in _near_pairs(facets, meshes, placed[a].finishes + placed[b].finishes)
+                 if (facets[i].part < count) != (facets[j].part < count)]
+        result = _settle(parts, meshes, facets, pairs) if pairs else parts
+        if result is parts:
+            continue
+        settled += 1
+        for k in range(count, len(parts)):
+            if result[k] is not parts[k] and result[k]:
+                result[k]["vertices"] = [[round(c - s, 4) + 0.0 for c, s in zip(v, shift.tolist())] for v in result[k]["vertices"]]
+                if "samples" in result[k] and parts[k]["kind"] == "box":
+                    result[k]["samples"] = [list(parts[k]["center"])] * len(result[k]["vertices"])
+        for model, new in ((a, result[:count]), (b, result[count:])):
+            models[model][:] = [part for part in new if part]
+            placed[model] = _Placed(models[model], np.array(places[model], float))
+    return settled

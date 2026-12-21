@@ -448,4 +448,20 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
             result[-1]["ground_anchor"] = dict(
                 location=anchor["location"], offset_m=_number(anchor["offset_m"])
             )
+    _settle_row(result, {f["id"] for f in buildings["features"]}, terrain, metres_lon)
     return result
+
+
+def _settle_row(models, buildings, terrain, metres_lon):
+    """Houses that stand wall to wall are drawn by themselves, often a little into each other."""
+    from .model_overlaps import settle_neighbours
+    from .scene_tiles import elevation
+
+    houses = [m for m in models if m["target"] in buildings]
+    places = []
+    for house in houses:
+        anchor = house.get("ground_anchor") or dict(location=house["origin"], offset_m=0)
+        base = elevation(terrain, 0, *anchor["location"]) if terrain else 0
+        lon, lat = house["origin"]
+        places.append((lon * metres_lon, base + anchor["offset_m"], -lat * METRES_PER_DEGREE_LAT))
+    settle_neighbours([house["parts"] for house in houses], places)
