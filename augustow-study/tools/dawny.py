@@ -598,14 +598,15 @@ def main():
     print("replaced by lost buildings:", sorted(gone))
     modelled = {m["target"][17:]: m["name"] for m in json.loads((HERE / "architecture.json").read_text())}
     (HERE / "heritage/dates-register.json").write_text(json.dumps(listed_dates, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    listed_old = set(old)                                                                     # listed and named old buildings: no aerial reading drops them
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
     old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL | set(z_wiezy.BEFORE)
     timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE, *tartaczna_dawniej.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything
     print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
-    old -= {way for way, there in dated.items() if there is False}
+    old -= {way for way, there in dated.items() if there is False} - listed_old
     old |= timber | set(z_wiezy.BEFORE)
-    later = {way for way, there in dated.items() if there is False and way in everything} - timber - set(z_wiezy.BEFORE)
+    later = {way for way, there in dated.items() if there is False and way in everything} - timber - set(z_wiezy.BEFORE) - listed_old
     later |= {w.get("id") for w, t, plan in ways if w.get("id") not in old and known.get(w.get("id"), {}).get("built", [None, None])[1] != 1944 and surely_later(
         w.get("id"), t, plan, area["building_overrides"].get(f"building-osm-way-{w.get('id')}", {}), modelled.get(w.get("id")))}
     print(len(later), "buildings of after the war left out")
