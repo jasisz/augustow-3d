@@ -4,9 +4,9 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 3154 | 0 | 90 | 5356 |
-| boki | 2 | 980 | 2262 | 5356 |
-| tył | 0 | 63 | 3181 | 5356 |
+| front | 3207 | 0 | 95 | 5298 |
+| boki | 2 | 980 | 2320 | 5298 |
+| tył | 0 | 119 | 3183 | 5298 |
 | wiek | 117 | 3251 | 5018 | 214 |
 
 ## Zabytki
@@ -81,11 +81,13 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Zarzecze (439594708) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84936, 22.98554 |
 | Dom pod szarym dachem, ul. Nadrzeczna 11 (244850495) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84698, 22.98169 |
 | Dom, ul. Kilińskiego 8 (245936020) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84468, 22.98310 |
+| Budynek zakładów, ul. Tytoniowa 3 (430332424) | front, boki | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.85538, 23.00845 |
 | Dom, ul. Portowa (439594738) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84582, 22.99275 |
 | Dom, ul. Nadrzeczna (244856026) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.85373, 22.97287 |
 | Dom, ul. Wybickiego (237779767) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.83761, 22.99562 |
 | Dom, ul. Kościuszki (250091696) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84793, 22.97033 |
 | Dom, ul. Nadrzeczna (246795308) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.85633, 22.97185 |
+| Biurowiec w pasy, ul. Tytoniowa 9 (245272557) | front, boki, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.85491, 23.01064 |
 | Dom, ul. Portowa (247401195) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84567, 22.99182 |
 | Dom, ul. Wybickiego (246273489) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.83903, 22.99300 |
 | Dom, ul. Kasztanowa (247403336) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84628, 22.99398 |
@@ -106,6 +108,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Wybickiego (246273167) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.83950, 22.99311 |
 | Dom, ul. Nadrzeczna (246793160) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.85166, 22.97388 |
 | Dom, ul. Stanisława Staszica 10 (247162936) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.85346, 22.96685 |
+| Szara kostka z bocznymi schodami i niski dom z pomarańczowej cegły, ul. Cienista 17 (247162224) | front, boki, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.85296, 22.96839 |
 | Dom, ul. Nadrzeczna (246793168) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.85119, 22.97491 |
 | Dom, ul. Łazienna (250085198) | front, boki, tył, wiek | zasłonięty, dorysowany z pomiaru | nieznany | 53.84842, 22.97035 |
 | Dawny drewniany budynek plebanii, ul. ks. Skorupki (440236687) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84200, 22.97970 |
@@ -124,10 +127,12 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Kasztanowa (247402140) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84663, 22.99331 |
 | Dom pod zieloną dachówką, ul. Wojska Polskiego 56 (439567086) | front, boki | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83615, 22.96963 |
 | Dom za pasem drzew nad kanałem, ul. Prądzyńskiego 40C (440236460) | front, boki, tył | zasłonięty drzewami w Street View z 2012 i 2019, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83062, 22.98768 |
+| Biało-szara połowa bliźniaka z tarasem, ul. Nowomiejska 68 (247017171) | front, boki, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84915, 22.97346 |
 | Dom, ul. Kasztanowa (247403337) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84606, 22.99553 |
 | Dom, ul. Partyzantów (247405245) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84787, 22.99152 |
 | Dom, ul. Juliusza Słowackiego (439564835) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83633, 22.97285 |
 | Kremowy dom z ceglanymi lizenami, ul. Wojska Polskiego 55B (439567028) | front, boki, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.83583, 22.97065 |
+| Beżowy dom pod brązową blachą, ul. Zakątek 5 (246799383) | front, boki, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.85033, 22.97224 |
 | Dom, ul. Wybickiego (246273490) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83881, 22.99369 |
 | Dom, ul. Juliusza Słowackiego (439564709) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83660, 22.97183 |
 | Dom, ul. Kasztanowa (247403331) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84611, 22.99528 |
@@ -153,11 +158,6 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Juliusza Słowackiego 24 (440049989) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83315, 22.97333 |
 | Dom, ul. Kasztanowa (247403324) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84613, 22.99283 |
 | Dom, ul. Portowa (247401197) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84562, 22.99218 |
-| Dom pod zielonym dachem na rogu ul. Słowackiego, ul. Storczykowa 2 (439564850) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83616, 22.97357 |
-| Dom, ul. Portowa (247401271) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84761, 22.98731 |
-| Dom, ul. Juliusza Słowackiego (440050061) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83311, 22.97345 |
-| Dom, ul. Juliusza Słowackiego (440050221) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83289, 22.97432 |
-| Pomarańczowy dom w szare pola, ul. Młodości 7 (439567132) | front, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84216, 22.97164 |
 
 ## Stare domy bez pewnego frontu
 
