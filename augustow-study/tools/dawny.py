@@ -26,6 +26,7 @@ import drewniane
 import garrison
 import hospicjum  # noqa: E402
 import robotnicza  # noqa: E402
+import wojska_domy  # noqa: E402
 import rozebrane
 import nadnetta
 import widok
@@ -94,7 +95,7 @@ NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kind
 
 
 # Standing houses with an older form known: way -> (form, name in the old view or None, evidence).
-OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE
+OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE
 
 
 def surely_later(way, t, plan, record, name):
