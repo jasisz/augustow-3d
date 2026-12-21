@@ -111,8 +111,8 @@ def stripes():
     h.roofs[0]["overhang_m"] = .25
     half = lambda y: 4.95 * (8.4 - y - .3) / 4.2  # noqa: E731
     banded_brick("front", 0, 2.6, 12.5, 8.1, [(7.55, 1.6, 6.5, 5.0), (9.9, .4, 6.0, 5.5)], seed=401, plinth=None, cornice=False, arches=False,   # the gable, the Augustów way (cegla.py) in grey lime brick
-                 low=4.35, creams=(grey, "#a9a092", "#bcb3a6"), mottle=("#a85c42", "#bd7052", "#9f5540", "#c27a5a"), band=(.22, .32), spacing=(.28, .4),
-                 broken=.4, patches=.7, pale=.6, clip=lambda y: (7.55 - half(y), 7.55 + half(y)) if half(y) > .4 else None,
+                 low=4.35, creams=(grey, "#a9a092", "#bcb3a6"), band=.27, spacing=.34,
+                 clip=lambda y: (7.55 - half(y), 7.55 + half(y)) if half(y) > .4 else None,
                  put=lambda side, line, u0, u1, o0, o1, y0, y1, c, pattern=None: h.on(side, u0, u1, y0, y1, c, o1, o0, pattern=pattern))
     for a, b in ((2.7, 5.6), (9.5, 12.4)):                                           # flat-topped lofts in both slopes, banded too
         h.bar(a, b, 3.4, 9.6, 4.2, 6.1, brick, pattern="brick")

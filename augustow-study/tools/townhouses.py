@@ -2797,14 +2797,14 @@ E.append(entry(245162696, "Dom ceglany, ul. 3 Maja 20", [22.9838466, 53.8426956]
     # banded the Augustów way (cegla.banded_brick), in the redder brick and paler yellow of this house.
     blocks=[dict(rect_m=[0.0, 6.3, -0.04, 0.0], from_m=6.5, to_m=7.0, color=_Y, top=_Y)] +
            banded_brick("left", 0.0, 0.0, 13.4, 7.2, [(2.5, .6, 2.6, 1.0), (2.5, .6, 6.2, 4.6), (4.6, .6, 9.0, 8.0), (8.8, .6, 9.0, 8.0)], seed=201, plinth=None,
-                        cornice=False, low=1.0, brick=_R, creams=(_Y, "#d8c08a", "#c9ad74"), mottle=("#7f3329", "#963f33", "#a24a38", "#843a2e"),
-                        band=(.14, .26), spacing=(.35, .5), upper=[(0.0, 13.4, 7.2, 10.7)], clip=lambda y: (6.7 - 6.7 * (11.0 - y) / 3.6, 6.7 + 6.7 * (11.0 - y) / 3.6)) +
-           banded_brick("right", 6.33, 0.0, 13.4, 7.2, seed=202, plinth=None, cornice=False, arches=False, low=4.45, brick=_R,          # the blind west wall above no. 22
-                        creams=(_Y, "#d8c08a", "#c9ad74"), mottle=("#7f3329", "#963f33", "#a24a38", "#843a2e"), band=(.14, .26), spacing=(.35, .5)) +
+                        cornice=False, low=1.0, brick=_R, creams=(_Y, "#d8c08a", "#c9ad74"),
+                        band=.2, spacing=.43, upper=[(0.0, 13.4, 7.2, 10.7)], clip=lambda y: (6.7 - 6.7 * (11.0 - y) / 3.6, 6.7 + 6.7 * (11.0 - y) / 3.6)) +
+           banded_brick("right", 6.33, 0.0, 13.4, 7.2, seed=202, plinth=None, cornice=False, arches=False, low=1.0, brick=_R, clip=lambda y: (0.0, 13.4) if y > 4.6 else None,  # the blind west wall above no. 22, in step with the east one
+                        creams=(_Y, "#d8c08a", "#c9ad74"), band=.2, spacing=.43) +
            [dict(rect_m=[-o, 0.0, at - w / 2 - e, at + w / 2 + e], from_m=y0 - e, to_m=y1 + e, color=c, top=c)       # the east gable: one window a storey, two in the gable
             for at, w, y0, y1 in ((2.5, .6, 1.0, 2.6), (2.5, .6, 4.6, 6.2), (4.6, .6, 8.0, 9.0), (8.8, .6, 8.0, 9.0)) for o, e, c in ((.05, .05, "#f1efe8"), (.07, 0, "#5f6c73"))] +
            [b for a in (0.0, 5.8) for b in banded_brick("front", 0.0, a, a + 0.5, 6.5, seed=203, plinth=None, cornice=False, arches=False, low=.6,
-                                                         brick=_R, creams=(_Y, "#d8c08a"), band=(.15, .16), spacing=(.15, .17), broken=0, patches=0, pale=0)],
+                                                         brick=_R, creams=(_Y, "#d8c08a"), band=(.15, .16), spacing=(.15, .17))],
     chimneys=[dict(t_m=4.7, d_m=6.2, top_m=12.0, size_m=[0.8, 0.6])],
     roof=dict(overhang_m=0.35, parts=[dict(kind="gable", ridge="parallel", ridge_m=11.0)])),
     "6.3 x 13.4 m, eave about 7.4 m, ridge 11.0 m parallel to the street.",

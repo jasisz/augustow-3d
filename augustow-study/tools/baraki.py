@@ -1876,8 +1876,8 @@ def pradzynskiego(h, today):
         put = lambda side, line, *a, pattern=None: o.box(side, line, *a, pattern=pattern)  # noqa: E731
         for d, a, b, top, seed in ((0, 1.3, 7.6, 8.35, 221), (3.3, 7.6, 9.9, 7.65, 222)):    # thin cream courses, the Augustów way (cegla.py)
             banded_brick("front", d, a, b, top, seed=seed, plinth=None, cornice=False, arches=False, low=1.9, brick="#a5503c",
-                         creams=("#cda58f", "#d2ae8a", "#c9a27e"), mottle=("#97452f", "#ad5a42", "#9b4a3a", "#b4624a"),
-                         band=(.05, .09), spacing=(.22, .3), broken=.5, patches=.6, pale=.8, put=put)
+                         creams=("#cda58f", "#d2ae8a", "#c9a27e"),
+                         band=.07, spacing=.26, put=put)
         o.block(-.2, 1.4, -.3, 3.0, 4.5, 4.65, "#8f857a", "#a59d92")
         o.rail("front", -.25, -.2, 1.35, 0, 4.65, iron, .95, .16)
         leaf(o, "front", .9, .7, 1.0, 1.8, 3.9, "#8a3030", white)
