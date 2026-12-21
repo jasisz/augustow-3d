@@ -154,6 +154,7 @@ export function settleClasses(data, width, height) {
 }
 
 export function terrainParcels(tile) {
+  // Water is cut out of the ground geometry along its vector shore (shoreline.js), not painted into the raster.
   return tile.land_cover ?? [];
 }
 
@@ -266,7 +267,8 @@ export const GROUND_DEBUG_OUTPUT = 'if (groundSource > 0.0) gl_FragColor = vec4(
 let nearGround = null;
 export function setNearGround(provider) { nearGround = provider; }
 
-// Bank tops and their matching ground vertices must receive the same base-layer blend.
+// The ground's bank faces (shoreline.js): their top edge and the ground vertices it shares must receive the same
+// near-ground blend.
 export function terrainBankMaterial() {
   const material = bankMaterial();
   groundPatch?.(material);

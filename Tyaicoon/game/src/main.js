@@ -354,11 +354,13 @@ function sourceNode(value) {
   }
   return document.createTextNode(name == null ? tr('Unavailable') : trData(name));
 }
+
 // The default point of a point weather provider (snow-report.js): the centre of the scene's box.
 function sceneCentre(data) {
   const [west, south, east, north] = data.bbox ?? [];
   return Number.isFinite(west + south + east + north) ? {lat: (south + north) / 2, lon: (west + east) / 2} : null;
 }
+
 function creditsFor(data) {
   const credits = element('credits');
   const mapCredits = element('map-credits');
@@ -1071,7 +1073,7 @@ async function loadViewer(data, baseUrl) {
   const resize = new ResizeObserver(resizeCanvas);
   resize.observe(viewport);
   const lighting = streaming.v1Scene ? buildStreetLighting(streaming.v1Scene,model,scene) : streaming.lighting;
-  // Water, wet-bank walls and fountains (water-setup.js): `aquatic.water` and `aquatic.fountains` once built.
+  // Water and fountains (water-setup.js): `aquatic.water` and `aquatic.fountains` once built.
   const aquatic = setupWater({data, model, scene, streaming, base, render, summer, summerDate, seasonButton});
   // The first frame waits for the provisional water (the next lines run after it).
   if (aquatic.provisional) await aquatic.provisional;

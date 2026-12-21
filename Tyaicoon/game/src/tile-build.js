@@ -10,6 +10,7 @@ import {paintPlaza} from './plaza-material.js';
 import {batchMesh, featureOutlineGeometries} from './building-fabric.js';
 import {pointInRings} from './hydrography.js';
 import {streetTexture} from './terrain-palette.js';
+import {waterSurface} from './shoreline.js';
 import {entryIndexAt} from './feature-ranges.js';
 import {addWindowAttributes, nightLook, noteHousing} from './building-light.js';
 import {fabricLayers} from './fabric-materials.js';
@@ -94,13 +95,9 @@ export function tileInfo(manifest = {}, {parcels = 'scene'} = {}) {
     ground = {x0, z0, x1, z1, columns: Math.max(2, columns), rows: Math.max(2, rows), bbox: manifest.bbox,
       raster: [Math.max(2, Math.ceil(width * scale)), Math.max(2, Math.ceil(depth * scale))]};
   }
-  // A lower bound for the hidden ends of the terrain's vertical bank faces.
-  let lowWater = Infinity;
-  for (const {properties: p} of manifest.hydrography?.features ?? []) {
-    if (p.role !== 'surface' || p.underground) continue;
-    if (Number.isFinite(p.level?.elevation)) lowWater = Math.min(lowWater, p.level.elevation);
-    for (const point of p.level?.profile ?? []) lowWater = Math.min(lowWater, point[2]);
-  }
+  // The drawn heights of the water surfaces, for the hidden lower ends of the ground's bank faces (shoreline.js).
+  const waters = (manifest.hydrography?.features ?? [])
+    .filter(({properties: p}) => p.role === 'surface' && !p.underground).map(waterSurface);
   // Optional simplification of leaf roofs (geometry-optimize.js): metres of position error, absent or 0 = off.
   const roofTolerance = manifest.geometry?.roof_tolerance_m;
   // Optional cheaper roof surface of leaf tiles (fabric-roofs.js ROOF_DETAILS): `exact`; absent or unknown = full.
@@ -110,7 +107,7 @@ export function tileInfo(manifest = {}, {parcels = 'scene'} = {}) {
   // Optional detail tiers of leaf landmarks (landmark-tiers.js): only `true` turns them on.
   const landmarkTiers = manifest.geometry?.landmark_tiers === true;
   return {
-    origin, center, ground, lowWater: Number.isFinite(lowWater) ? lowWater : null,
+    origin, center, ground, waters,
     tile_size_m: manifest.tile_size_m ?? 500,
     bbox: manifest.bbox ?? null,
     datum_m: manifest.terrain?.datum_m ?? null,
@@ -149,6 +146,7 @@ export function createSharedResources(manifest = {}, options = {}) {
       const [, scope, surface] = key.split('|');
       return streetMaterials(scope)(surface);
     }
+    // The ground's bank faces (shoreline.js); ?bankSkirt=0 hides them, to compare.
     if (key === 'geo:bank') {
       const material = terrainBankMaterial();
       material.visible = typeof location === 'undefined' || new URLSearchParams(location.search).get('bankSkirt') !== '0';
