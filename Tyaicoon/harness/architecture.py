@@ -238,6 +238,7 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
     from .landmark_perimeter import glazed_highrise, panel_point_block, perimeter_bays
     from .landmark_ribbon import ribbon_block
     from .landmark_monument import MONUMENTS
+    from .model_overlaps import settle
     from .model_platforms import coach_platform, platform_canopy
     recipes = dict(GENERIC, ribbon_block=ribbon_block, **MONUMENTS,
         market_pyramids=market_pyramids,
@@ -409,7 +410,7 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
             recipes[spec["recipe"]](model, frame)
             if not model.parts and spec["recipe"] != "grave_field":
                 raise ValueError(f"Empty landmark model for {target}.")
-            return model.parts, model.ground_cover
+            return settle(model.parts), model.ground_cover
 
         if root := getattr(context, "build_cache", None):
             from .build_cache import recipe

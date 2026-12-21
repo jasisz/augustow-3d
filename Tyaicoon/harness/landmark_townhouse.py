@@ -1168,7 +1168,14 @@ def _extras(st):
             if len(plan) < 3 or len(ridge) not in (1, 2):
                 raise ValueError(f"{st.where}: a tent needs a plan_m of at least three points and a ridge_m of one or two")
             tips = [min(ridge, key=lambda r: (r[0] - t) ** 2 + (r[1] - d) ** 2) for t, d in plan]
+            middle = [sum(corner[k] for corner in plan) / len(plan) for k in (0, 1)]
             for a, b, above_a, above_b in zip(plan, plan[1:] + plan[:1], tips, tips[1:] + tips[:1]):
+                along = b[0] - a[0], b[1] - a[1]
+                size = hypot(*along)
+                if size and all(abs(along[0] * (r[1] - a[1]) - along[1] * (r[0] - a[0])) < 1e-6 * size for r in (above_a, above_b)):
+                    # An upright end closes the roof just behind its edge, not in the plane of a gable wall it may lean on.
+                    turn = 0.02 / size * (1 if along[0] * (middle[1] - a[1]) > along[1] * (middle[0] - a[0]) else -1)
+                    a, b, above_a, above_b = ((t - turn * along[1], d + turn * along[0]) for t, d in (a, b, above_a, above_b))
                 st.surfaces.face(block.get("top", st.roof), [st.p(*a, low), st.p(*b, low), st.p(*above_b, high)]
                                  + ([st.p(*above_a, high)] if above_a != above_b else []), pattern=pattern)
             st.surfaces.face(color, [st.p(*corner, low) for corner in plan])
