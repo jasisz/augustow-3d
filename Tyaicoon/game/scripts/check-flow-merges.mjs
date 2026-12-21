@@ -12,14 +12,15 @@ import {fileURLToPath} from 'node:url';
 import {readFileSync, readdirSync} from 'node:fs';
 const [dir, lonS, latS, minutes = '10', srcArg] = process.argv.slice(2);
 const src = srcArg ?? fileURLToPath(new URL('../src', import.meta.url));
+const {parseTile} = await import(new URL('../src/tile-binary.js', import.meta.url));
 const {trafficLanes, localTraffic, trafficClock} = await import(src + '/road-flow.js');
 const scene = JSON.parse(readFileSync(dir + '/scene.json', 'utf8'));
 const [olon, olat] = scene.origin, mLon = 111320 * Math.cos(olat * Math.PI / 180), mLat = 111132;
 const project = ([lon, lat]) => [(lon - olon) * mLon, (olat - lat) * mLat];
 const [ex, ez] = project([+lonS, +latS]);
 const keep = 2 * 1.4 * 1.1 * 1600, reach = 1600, features = [];
-for (const f of readdirSync(dir).filter(f => /^tile-.*\.json$/.test(f))) {
-  const t = JSON.parse(readFileSync(dir + '/' + f, 'utf8'));
+for (const f of readdirSync(dir).filter(f => /^tile-.*\.(json|ctb)$/.test(f))) {
+  const t = parseTile(readFileSync(dir + '/' + f));
   const [w, s, e, n] = t.bbox, [x0, z1] = project([w, s]), [x1, z0] = project([e, n]);
   if (Math.hypot(Math.max(x0 - ex, 0, ex - x1), Math.max(z0 - ez, 0, ez - z1)) > keep) continue;
   for (const g of t.geography ?? []) if (g.properties.kind === 'signal' || g.properties.motorDirections?.some(Boolean)) features.push(g);

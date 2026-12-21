@@ -6,6 +6,7 @@ import {mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {PNG} from 'pngjs';
 import {launch, parseArgs} from './lib/browser.mjs';
+import {parseTile} from '../src/tile-binary.js';
 
 const options = parseArgs(process.argv.slice(2), {
   url: 'http://127.0.0.1:8765',
@@ -48,7 +49,7 @@ try {
       if (!tile.counts?.outdoor_advertising) continue;
       const response = await page.request.get(new URL(tile.file, new URL(areaPath, url)).href);
       if (!response.ok()) throw new Error(`Could not load ${tile.file}`);
-      const render = await response.json();
+      const render = parseTile(await response.body());
       const feature = render.outdoor_advertising?.find(feature => feature.id === id);
       if (feature) { supplied.push(feature); break; }
     }

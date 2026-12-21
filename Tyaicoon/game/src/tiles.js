@@ -15,6 +15,7 @@
 import * as THREE from 'three';
 import {measureStream} from './perf.js';
 import {fetchTile, tileFileUrl} from './tile-pack.js';
+import {parseTile} from './tile-binary.js';
 import {createSharedResources, createTileBuilder, wrapV1} from './tile-build.js';
 export {warmTileDownloads} from './tile-build.js';
 import {createTileLighting} from './tile-lighting.js';
@@ -279,7 +280,7 @@ const abortError = () => Object.assign(new Error('Tile load cancelled'), {name: 
 async function defaultFetchJson(url, signal) {
   const response = await fetchTile(url, {signal});
   if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
-  return response.json();
+  return parseTile(await response.arrayBuffer());
 }
 
 // A long street belongs to one tile and can run far beyond its square. Within this distance of the eye, a tile is
@@ -833,7 +834,6 @@ export function createTileManager(options) {
   }
 
   // A leaf's render file; one already downloaded (or downloading) as a parent input is taken from the builder.
-  const textDecoder = new TextDecoder();
   // Raw bytes of recently loaded leaf files, kept up to rawCacheBytes (device profile), least recently used first out:
   // a camera walking the same ground released and fetched the same leaves again every pass (REPORT.md section 31).
   // Bounded per profile, so it does not grow with the city.
@@ -856,7 +856,7 @@ export function createTileManager(options) {
   // A transfer detaches the buffer. Only copy files the cache will reuse.
   function leafInput(buffer, retained) {
     if (builder.acceptsLeafBytes) return {render: null, bytes: retained ? buffer.slice(0) : buffer};
-    return {render: JSON.parse(textDecoder.decode(buffer))};
+    return {render: parseTile(buffer)};
   }
   async function fetchLeaf(url, signal) {
     if (signal.aborted) throw abortError();

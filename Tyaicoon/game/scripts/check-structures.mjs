@@ -17,6 +17,7 @@ import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {computeTile, tileFrame} from '../src/geometry.js';
 import {tileInfo} from '../src/tile-build.js';
+import {parseTile} from '../src/tile-binary.js';
 import {geometryReady} from '../src/geometry-optimize.js';
 import {untieredItem} from '../src/landmark-tiers.js';
 
@@ -107,7 +108,7 @@ const STREET_TOPS = new Set(['asphalt', 'concrete', 'pavement', 'cycle', 'stone'
 const started = Date.now();
 for (const key of wanted) {
   const entry = entries.get(key);
-  const tile = JSON.parse(readFileSync(join(bundle, entry.file), 'utf8'));
+  const tile = parseTile(readFileSync(join(bundle, entry.file)));
   const frame = tileFrame(tile, info);
   const [ox, oz] = frame.offset;
   const full = computeTile(tile, info);

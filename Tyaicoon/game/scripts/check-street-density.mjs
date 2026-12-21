@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {trafficLanes,trafficClock,localTraffic} from '../src/road-flow.js';
 import {streetDensity} from '../src/street-density.js';
 import {decodeTable} from '../src/far-traffic.js';
+import {parseTile} from '../src/tile-binary.js';
 const [dir,locations]=process.argv.slice(2);
 const read=file=>JSON.parse(readFileSync(join(dir,file)));
 const scene=read('scene.json'),table=decodeTable(Uint8Array.from(readFileSync(join(dir,scene.farTraffic.table.file))).buffer);
@@ -17,7 +18,7 @@ for(const [name,x,y] of JSON.parse(locations)){
  for(const t of scene.tiles){
    const [w,s,e,n]=t.content_bounds??t.bbox;
    if(e<x-.018||w>x+.018||n<y-.011||s>y+.011)continue;
-   roads.push(...read(t.file).geography.filter(f=>f.properties.kind==='signal'||f.properties.motorDirections?.some(Boolean)));
+   roads.push(...parseTile(readFileSync(join(dir,t.file))).geography.filter(f=>f.properties.kind==='signal'||f.properties.motorDirections?.some(Boolean)));
  }
  for(const source of ['clock','table']){
    const paths=trafficLanes(roads,project,profile.behaviour?.ambientDemand,source==='table'?bind:null);

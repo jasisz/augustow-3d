@@ -33,6 +33,7 @@ import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads'
 import {fileURLToPath} from 'node:url';
 import {computeTile} from '../src/geometry.js';
 import {tileInfo} from '../src/tile-build.js';
+import {parseTile} from '../src/tile-binary.js';
 import {DEFAULT_BUDGETS, DEFAULT_FOV_DEG, DEFAULT_SWEEP_DISTANCES, auditTile, markdownReport, pixelsPerMetre, summarize, sweepViews} from '../src/geometry-audit.js';
 import {buildingEntryGroups} from './lib/audit-building-groups.mjs';
 import {generatorHash} from './lib/generator-hash.mjs';
@@ -56,7 +57,7 @@ if (!isMainThread) {
     const key = `${entry.column},${entry.row}`;
     try {
       const started = performance.now();
-      const tile = JSON.parse(fs.readFileSync(path.join(dir, entry.file), 'utf8'));
+      const tile = parseTile(fs.readFileSync(path.join(dir, entry.file)));
       const result = computeTile(tile, info);
       const built = performance.now();
       const entryGroups = buildingEntryGroups(tile, result, info);

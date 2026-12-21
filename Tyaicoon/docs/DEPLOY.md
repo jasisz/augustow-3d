@@ -113,6 +113,8 @@ Keep mutable entry points fresh. A [Cloudflare `_headers` file](https://develope
   Cache-Control: no-cache
 ```
 
+A bundle of [binary tiles](TILE-FORMAT.md#serving) also needs a content type for `.ctb` files, or Cloudflare sends them uncompressed.
+
 Use long immutable caching only where filenames change with content. From the deployment project, run `npx wrangler dev` and check the local URL Wrangler prints. Once the owner has requested publication and the account, target and content are clear, [deploy with Wrangler](https://developers.cloudflare.com/workers/static-assets/get-started/) using `npx wrangler deploy`. Keep credentials in the host or CI secret store.
 
 ## 4. Repeat releases safely

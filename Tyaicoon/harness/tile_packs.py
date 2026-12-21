@@ -14,6 +14,9 @@ browser fetches a pack once and slices the members out (game/src/tile-pack.js); 
 exactly as it hashes single files. Leaves with buildings or architecture stay single files, so the detailed town
 keeps its fine-grained downloads.
 
+Binary leaves (harness/tile_binary.py) make a binary pack, `pack-….ctb`: eight bytes (`CTPK`, version, three zeros), the
+members' render files one after the other, then their properties files, with nothing between them.
+
 Packing is the last step of `build --tiles`, after the round trip has been verified, and the next build unpacks
 first (`unpack`), so every other step and the incremental tile receipts see single files as before.
 """
@@ -24,9 +27,11 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from . import tile_binary
 from .context import write_bytes, write_json
 
-PACK_NAME = re.compile(r"^pack-(-?\d+--?\d+-)?[0-9a-f]{16}\.json$")
+PACK_NAME = re.compile(r"^pack-(-?\d+--?\d+-)?[0-9a-f]{16}\.(json|ctb)$")
+BINARY_HEAD = b"CTPK\x01\0\0\0"
 DEFAULT_BLOCK = 4
 DEFAULT_MAX_BYTES = 8 * 1024 * 1024
 FIELDS = (("tile", "file"), ("props", "props"))  # (range key in `pack`, name key of the entry)
@@ -61,7 +66,12 @@ def plain(entry):
 
 
 def _name_ok(name):
-    return bool(name) and Path(name).name == name and name.endswith(".json")
+    return bool(name) and Path(name).name == name and name.endswith((".json", tile_binary.SUFFIX))
+
+
+def _named_by(name, data):
+    """Whether a file name carries the hash of the content."""
+    return name.endswith(tuple(f"-{hashlib.sha256(data).hexdigest()[:16]}{s}" for s in (".json", tile_binary.SUFFIX)))
 
 
 def _read(directory, name):
@@ -77,7 +87,7 @@ def _checked_pack(directory, name):
     if not PACK_NAME.match(name or ""):
         raise ValueError(f"Invalid pack filename: {name}")
     raw = _read(directory, name)
-    if not name.endswith(f"-{hashlib.sha256(raw).hexdigest()[:16]}.json"):
+    if not _named_by(name, raw):
         raise ValueError(f"Checksum mismatch: {name}")
     return raw
 
@@ -91,7 +101,7 @@ def _slice(raw, span, name, pack):
     ):
         raise ValueError(f"Bad range of {name} in {pack}")
     data = raw[span[0]:span[0] + span[1]]
-    if not name.endswith(f"-{hashlib.sha256(data).hexdigest()[:16]}.json"):
+    if not _named_by(name, data):
         raise ValueError(f"Checksum mismatch: {name} in {pack}")
     return data
 
@@ -119,7 +129,8 @@ class Reader:
         return _read(self.directory, name)
 
     def json(self, entry, key="file"):
-        return json.loads(self.bytes(entry, key))
+        """The record in it, whether the file is JSON or a binary tile."""
+        return tile_binary.loads(self.bytes(entry, key))
 
 
 def pack_names(manifest):
@@ -154,7 +165,7 @@ def pack(directory, option):
         for entry in members:
             files = [_read(directory, entry["file"]), _read(directory, entry["props"])]
             for name, data in zip((entry["file"], entry["props"]), files):
-                if not name.endswith(f"-{hashlib.sha256(data).hexdigest()[:16]}.json"):
+                if not _named_by(name, data):
                     raise ValueError(f"Checksum mismatch: {name}")
             grown = size + sum(len(f) + 1 for f in files)
             if chunk and grown + 1 > config["max_bytes"]:
@@ -176,16 +187,21 @@ def pack(directory, option):
 
 
 def _write(directory, column, row, chunk, report):
-    parts, offset = [], 1
-    for entry, files in chunk:
-        spans = []
-        for data in files:
-            parts.append(data)
-            spans.append([offset, len(data)])
-            offset += len(data) + 1  # the separator (or the closing bracket) after it
-        entry["pack"] = dict(tile=spans[0], props=spans[1])
-    raw = b"[" + b",".join(parts) + b"]"
-    name = f"pack-{column}-{row}-{hashlib.sha256(raw).hexdigest()[:16]}.json"
+    binary = any(tile_binary.is_binary(files[0]) for _, files in chunk)
+    # A binary pack has like next to like, which compresses better.
+    places = [(e, k) for k in (0, 1) for e in range(len(chunk))] if binary else [(e, k) for e in range(len(chunk)) for k in (0, 1)]
+    head, between, tail = (BINARY_HEAD, b"", b"") if binary else (b"[", b",", b"]")
+    parts, offset, spans = [], len(head), {}
+    for e, k in places:
+        data = chunk[e][1][k]
+        parts.append(data)
+        spans[e, k] = [offset, len(data)]
+        offset += len(data) + len(between)
+    for e, (entry, _) in enumerate(chunk):
+        entry["pack"] = dict(tile=spans[e, 0], props=spans[e, 1])
+    raw = head + between.join(parts) + tail
+    suffix = tile_binary.SUFFIX if binary else ".json"
+    name = f"pack-{column}-{row}-{hashlib.sha256(raw).hexdigest()[:16]}{suffix}"
     write_bytes(Path(directory) / name, raw)
     for entry, _ in chunk:
         entry["pack"] = dict(file=name, **entry["pack"])
@@ -195,8 +211,8 @@ def _write(directory, column, row, chunk, report):
 
 
 def verify(directory, manifest):
-    """Every packed member's bytes match its name, every pack its own name, and a pack is exactly `[` its listed
-    members joined by `,` `]`, nothing else. Returns the number of member files checked."""
+    """Every packed member's bytes match its name, every pack its own name, and a pack is exactly its listed members
+    with what the format puts around them, nothing else. Returns the number of member files checked."""
     reader = Reader(directory)
     by_pack = defaultdict(list)
     for entry in manifest["tiles"]:
@@ -215,11 +231,12 @@ def verify(directory, manifest):
                 checked += 1
         spans.sort()
         end = 0
+        head, between, tail = (BINARY_HEAD, b"", b"") if name.endswith(tile_binary.SUFFIX) else (b"[", b",", b"]")
         for offset, length in spans:
-            if raw[end:offset] != (b"[" if end == 0 else b","):
+            if raw[end:offset] != (head if end == 0 else between):
                 raise ValueError(f"{name} holds bytes the manifest does not list")
             end = offset + length
-        if raw[end:] != b"]":
+        if raw[end:] != tail:
             raise ValueError(f"{name} holds bytes the manifest does not list")
     return checked
 
@@ -251,11 +268,11 @@ def unpack(directory):
 
 
 def render_files(directory):
-    """The render records of every leaf of a bundle directory: its single tile-*.json files, then its packed
-    members (for tools that glob the tile files)."""
+    """The render records of every leaf of a bundle directory: its single tile files, then its packed members (for
+    tools that glob the tile files)."""
     directory = Path(directory)
-    for path in sorted(directory.glob("tile-*.json")):
-        yield json.loads(path.read_text())
+    for path in sorted([*directory.glob("tile-*.json"), *directory.glob(f"tile-*{tile_binary.SUFFIX}")]):
+        yield tile_binary.load(path)
     path = directory / "scene.json"
     if path.is_file():
         manifest = json.loads(path.read_text(encoding="utf-8"))

@@ -37,6 +37,7 @@ landmark stands on its hill as in play, and the massing chunks the shot sees.
 """
 
 from . import city_defaults as defaults
+from . import tile_binary
 import hashlib
 import json
 import math
@@ -93,7 +94,7 @@ class Tiles:
 
     def data(self, entry):
         if entry["file"] not in self.cache:
-            self.cache[entry["file"]] = load(self.area / entry["file"])
+            self.cache[entry["file"]] = tile_binary.load(self.area / entry["file"])
         return self.cache[entry["file"]]
 
     def ground(self, lon, lat):

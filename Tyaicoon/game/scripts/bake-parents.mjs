@@ -24,6 +24,7 @@ import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads'
 import {fileURLToPath} from 'node:url';
 import {buildQuadtree, parentInfo} from '../src/hlod.js';
 import {tileInfo} from '../src/tile-build.js';
+import {parseTile} from '../src/tile-binary.js';
 import {MeshoptEncoder} from 'meshoptimizer';
 import {parentOutput, encodeBaked, decodeBaked, firstDifference, BAKE_FORMAT} from '../src/hlod-bake.js';
 import {generatorHash} from './lib/generator-hash.mjs';
@@ -80,7 +81,7 @@ async function encodeChecked(value, generator, key, fast) {
 }
 
 async function bakeOne(dir, job, manifest, generator, fast) {
-  const children = job.files.map(name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')));
+  const children = job.files.map(name => parseTile(fs.readFileSync(path.join(dir, name))));
   const info = parentInfo(tileInfo(manifest), {level: job.level, leaves: job.files.map((file, i) => manifest.__leaves.get(file))});
   const started = performance.now();
   const output = parentOutput(children, job, info);

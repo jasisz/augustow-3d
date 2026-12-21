@@ -14,6 +14,7 @@ from shapely.geometry import Point, box
 from .base_layer import undelta_rows
 from .scene_tiles import Frame, elevation
 from .geo import METRES_PER_DEGREE_LAT
+from .tile_binary import load
 
 
 def sample_tile(entry, lon, lat, frame):
@@ -74,14 +75,17 @@ def audit(bundle, spacing=20.0):
     size = manifest.get("tile_size_m", 500)
     grids = {}
     for entry in manifest["tiles"]:
-        tile = json.loads((bundle / entry["file"]).read_text())
+        tile = load(bundle / entry["file"])
         terrain = tile.get("terrain")
         if (
             not terrain
             or terrain.get("rows", 0) < 2
             or terrain.get("columns", 0) < 2
             or len(terrain.get("elevations", [])) != terrain["rows"] * terrain["columns"]
-            or not all(isinstance(z, (int, float)) and math.isfinite(z) for z in terrain["elevations"])
+            or not all(
+                isinstance(z, (int, float)) and math.isfinite(z) or (z is None and terrain.get("absent"))
+                for z in terrain["elevations"]
+            )
         ):
             raise ValueError(f"Invalid or missing terrain in tile {entry['file']}")
         patch = tile.get("terrain_detail_height")
@@ -124,7 +128,8 @@ def audit(bundle, spacing=20.0):
         cols = terrain["columns"]
         for r in range(terrain["rows"]):
             for c in range(cols):
-                nodes[(lattice["column"] + c, lattice["row"] + r)] = terrain["elevations"][r * cols + c]
+                if (height := terrain["elevations"][r * cols + c]) is not None:
+                    nodes[(lattice["column"] + c, lattice["row"] + r)] = height
     jumps = []
     max_jump = 0.0
     for (i, j), height in nodes.items():
