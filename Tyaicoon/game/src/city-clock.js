@@ -97,7 +97,7 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
     preset = get('stop-light');
   get('clock-panel').hidden = false;
   select.value = String(speed);
-  let midnight, shownDate, eventsLabel;
+  let midnight, shownDate, eventsLabel, serviceOrigin, localOffset;
   let live = start.live && !saved;
   const illuminate=scene?makeLighting():null;
   function makeLighting(){
@@ -147,10 +147,15 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
   }
   function paint(){
     const local=civilParts(instant,formatter);
+    // Wall-clock schedule minutes, including after a daylight-saving transition.
+    localOffset=(Number(local.time.slice(0,2))*60+Number(local.time.slice(3)))*60-Math.floor(instant/60000)*60;
     if (shownDate !== local.date) {
       shownDate = local.date;
       onDate?.(shownDate);
       midnight = civilInstant(local.date, '00:00', formatter);
+      const table = data.liveTransit;
+      serviceOrigin = table?.date === local.date && table.serviceTimeZone === spec.timeZone &&
+        Number.isFinite(table.serviceDayStart) ? table.serviceDayStart * 1000 : midnight;
       const tomorrow = new Date(Date.parse(local.date + 'T12:00Z') + dayMs).toISOString().slice(0,10);
       const events = solarEvents(midnight, civilInstant(tomorrow,'00:00',formatter), latitude, longitude);
       const display = t => t === undefined ? '—' : civilParts(t, formatter).time;
@@ -246,7 +251,9 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
         }};
     },
     get paused() { return speed === 0; },
-    seconds:()=> (instant-midnight)/1000,
+    seconds:()=> (instant-serviceOrigin)/1000,
+    serviceDate:()=>shownDate,
+    localSeconds:()=>instant/1000+localOffset,
     get speed(){return speed;},
     save, saveForNavigation,
     tick(now) {

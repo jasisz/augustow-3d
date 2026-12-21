@@ -57,6 +57,46 @@ test('a return after eviction transfers fresh copies of the same cached bytes', 
   assert.match(left.render.url, /0\.json$/);
 });
 
+test('picking prefers the exact feature, then the most recently attached leaf still loaded', async () => {
+  const {manager, move, left} = fixture();
+  const right = manager.records.get('1,0');
+  const a = {id: 'same'}, b = {id: 'same'}, common = {id: 'shared'};
+  left.entry.render = {version: 3, vegetation: [a, common], geography: [{id: 'context', context: true}]};
+  right.entry.render = {version: 3, buildings: [b, common], street_lighting: [{id: 0}]};
+  await move(425, 0);
+  await move(690, 100);
+  assert.equal(manager.ownerOf(a), left);
+  assert.equal(manager.ownerOf(b), right);
+  assert.equal(manager.ownerOf(common), right);
+  assert.equal(manager.ownerOf({...a}), right);
+  assert.equal(manager.ownerOf({id: 0}), right);
+  assert.equal(manager.ownerOf({id: 'context'}), undefined);
+  await move(290, 200);
+  await move(290, 20000);
+  assert.equal(right.state, 'idle');
+  assert.equal(manager.ownerOf({...b}), left);
+  assert.equal(manager.ownerOf({id: 0}), undefined);
+  await move(690, 20100);
+  assert.equal(manager.ownerOf({...b}), right);
+  manager.dispose();
+  assert.equal(manager.ownerOf(a), undefined);
+});
+
+test('architecture details can resolve an owner without a picked feature', async () => {
+  const spec = {target: 'arch'};
+  const {manager, move, left} = fixture({
+    fetchJson: async () => ({architecture: {arch: {name: 'Clock tower'}}}),
+  });
+  left.entry.render = {version: 3, architecture: [spec]};
+  left.entry.props = 'properties.json';
+  await move(425, 0);
+  assert.equal(manager.detailsNow(null, spec), null);
+  const details = await manager.details(null, spec);
+  assert.equal(details.architecture.name, 'Clock tower');
+  assert.deepEqual(manager.detailsNow(null, spec), details);
+  manager.dispose();
+});
+
 test('a short reversal reuses the prepared mesh without a second upload, then releases it on expiry', async () => {
   const {manager, move, left} = fixture();
   await move(425, 0);
@@ -193,34 +233,29 @@ test('a known destination prioritizes six nearby blocks without changing the dis
   }
 });
 
-test('a tile counts from where its content reaches, not only from its square', async () => {
-  const tiles = [0, 1].map(column => ({column, row: 0, file: column + '.json', bytes: 10}));
-  // A street of the second tile (x 500..1000) runs back to about x 220, into the view of a camera over the first.
-  tiles[1].content_bounds = [.002, -.0045, .009, 0];
-  for (const [content_bounds, expected] of [[undefined, 1], [tiles[1].content_bounds, 2]]) {
-    const {manager, move} = fixture({manifest: {version: 3, kind: 'city-tiles', origin: [0,0], bbox: [-.01,-.01,.01,.01],
-      tile_size_m: 500, tiles: [tiles[0], {...tiles[1], content_bounds}]}});
-    await move(250, 0);
-    assert.equal(manager.stats().built, expected);
-    assert.deepEqual(manager.records.get('1,0').square, [500, 0, 1000, 500]);
-    manager.dispose();
-  }
-});
-
-test('a parent that may not be drawn still opens for a child that reaches near', () => {
-  const tiles = [0, 1, 2, 3, 4].map(column => ({column, row: 0, file: column + '.json', bytes: 10}));
-  tiles[2].content_bounds = [.002, -.0045, .014, 0];
-  const camera = new THREE.PerspectiveCamera(42, 1, 1, 5000), target = new THREE.Vector3(250, 0, 250);
-  camera.position.set(250, 100, 251);
-  camera.lookAt(target);
-  camera.updateMatrixWorld(true);
-  camera.userData.viewportHeight = 1000;
-  for (const maxParentLevel of [0, 1]) {
-    const {manager} = fixture({maxParentLevel, ceilingBytes: 192 * 2 ** 20,
-      manifest: {version: 3, kind: 'city-tiles', origin: [0,0], bbox: [-.02,-.02,.02,.02], tile_size_m: 500, tiles},
-      builder: {prefetch() {}, build() {}, buildParent() {}}});
-    assert.deepEqual(manager.prefetchFor(camera, target, 700), ['0,0', '2,0']);
-    manager.dispose();
+test('a tile dropped twice by a weak connection still arrives, and a missing one is not asked for forever', async () => {
+  for (const [failures, built, requests] of [[2, 1, 3], [Infinity, 0, 7]]) {
+    let asked = 0;
+    const errors = console.error;
+    console.error = () => {};
+    const {manager} = fixture({retryFailedMs: 1, fetchJson: async () => {
+      if (asked++ < failures) throw new TypeError('Failed to fetch');
+      return {version: 3, buildings: []};
+    }});
+    try {
+      const camera = new THREE.PerspectiveCamera(20, 1, 1, 200), target = new THREE.Vector3(250, 0, 250);
+      camera.position.set(250, 100, 251);
+      camera.lookAt(target);
+      camera.updateMatrixWorld(true);
+      manager.update(camera, target, 130);
+      // Six retries wait 1 + 2 + ... + 32 ms; leave room for a seventh that must not come.
+      await new Promise(resolve => setTimeout(resolve, 400));
+      assert.equal(manager.stats().built, built);
+      assert.equal(asked, requests);
+    } finally {
+      console.error = errors;
+      manager.dispose();
+    }
   }
 });
 
@@ -280,6 +315,37 @@ test('a tile that arrived has all its tries again on the next visit', async () =
     assert.equal(manager.stats().retried, 7);
   } finally {
     console.error = errors;
+    manager.dispose();
+  }
+});
+
+test('a tile counts from where its content reaches, not only from its square', async () => {
+  const tiles = [0, 1].map(column => ({column, row: 0, file: column + '.json', bytes: 10}));
+  // A street of the second tile (x 500..1000) runs back to about x 220, into the view of a camera over the first.
+  tiles[1].content_bounds = [.002, -.0045, .009, 0];
+  for (const [content_bounds, expected] of [[undefined, 1], [tiles[1].content_bounds, 2]]) {
+    const {manager, move} = fixture({manifest: {version: 3, kind: 'city-tiles', origin: [0,0], bbox: [-.01,-.01,.01,.01],
+      tile_size_m: 500, tiles: [tiles[0], {...tiles[1], content_bounds}]}});
+    await move(250, 0);
+    assert.equal(manager.stats().built, expected);
+    assert.deepEqual(manager.records.get('1,0').square, [500, 0, 1000, 500]);
+    manager.dispose();
+  }
+});
+
+test('a parent that may not be drawn still opens for a child that reaches near', () => {
+  const tiles = [0, 1, 2, 3, 4].map(column => ({column, row: 0, file: column + '.json', bytes: 10}));
+  tiles[2].content_bounds = [.002, -.0045, .014, 0];
+  const camera = new THREE.PerspectiveCamera(42, 1, 1, 5000), target = new THREE.Vector3(250, 0, 250);
+  camera.position.set(250, 100, 251);
+  camera.lookAt(target);
+  camera.updateMatrixWorld(true);
+  camera.userData.viewportHeight = 1000;
+  for (const maxParentLevel of [0, 1]) {
+    const {manager} = fixture({maxParentLevel, ceilingBytes: 192 * 2 ** 20,
+      manifest: {version: 3, kind: 'city-tiles', origin: [0,0], bbox: [-.02,-.02,.02,.02], tile_size_m: 500, tiles},
+      builder: {prefetch() {}, build() {}, buildParent() {}}});
+    assert.deepEqual(manager.prefetchFor(camera, target, 700), ['0,0', '2,0']);
     manager.dispose();
   }
 });

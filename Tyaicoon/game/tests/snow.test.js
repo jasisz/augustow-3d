@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {PerspectiveCamera, ShaderChunk, ShaderLib, UniformsUtils} from 'three';
 import {installSnow} from '../src/snow.js';
 import {iceCover, weather, setWeather} from '../src/weather.js';
-import {dressTheSeason, followSeasons} from '../src/season.js';
+import {dressTheSeason} from '../src/foliage.js';
+import {followSeasons} from '../src/season.js';
 import {createSharedResources} from '../src/tile-build.js';
 import {landCoverMaterial} from '../src/land-cover.js';
 import {fadePartner} from '../src/hlod-fade.js';
@@ -49,6 +50,8 @@ test('patches use world metres on terrain and on roofs, including fade twins', (
   const shared = createSharedResources();
   for (const material of [ground, fadePartner(ground)]) {
     const {vertexShader, fragmentShader} = shaderFor(material);
+    assert.match(fragmentShader, /bool clearedApron/);
+    assert.match(ShaderChunk.lights_physical_fragment, /if \(clearedApron\) cover = 0.0/);
     assert.ok(vertexShader.includes('groundMetres = (modelMatrix * vec4(position, 1.0)).xz'));
     assert.match(fragmentShader, /#define SNOW_GROUND/);
   }

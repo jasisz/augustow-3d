@@ -54,7 +54,7 @@ from .osm_values import length_m
 RUNWAY_COVER = {"asphalt": "asphalt", "concrete": "concrete", "paved": "asphalt"}
 # Precedence in land-cover resolution, lower wins: paint over every surface, the runway over aprons drawn across it,
 # aprons over the taxilanes mapped through them (taxiways outside aprons keep their own surface).
-PRIORITY = {"marking": -3, "marking_yellow": -2, "runway": -1, "apron": 0, "taxiway": 1, "fillet": 2}
+PRIORITY = {"marking": -3, "marking_yellow": -2, "marking_dark": -1.5, "runway": -1, "apron": 0, "taxiway": 1, "fillet": 2}
 
 # Aiming point marking by landing distance available (Annex 14 5.2.5, Table 5-1; the standard gives a range for the
 # length and the width, the upper-middle value of the range is taken). Rows from the longest down, each:
@@ -115,6 +115,7 @@ HOLD_LINE_M, HOLD_DASH_M, HOLD_RUNWAY_RANGE_M = .3, 1.5, 400.0
 # swings between 30 and 80 percent coverage from texel to texel and breaks into dots (measured: 0.6 m peaks 0.29 to
 # 0.80, 1.25 m never under 0.85). The straight line and the arcs share the width, so they read as one line.
 YELLOW_LINE_M = 1.25
+PAINT_BORDER_M = 0.6                 # the dark border each side of yellow paint on concrete: about one 0.625 m ground texel
 MIN_PIECE_M = .05           # a stretch of line shorter than this is not drawn (a degenerate paint piece)
 HEADING_SPAN_M = 50.0       # the end headings of a runway are read over this length from the end, not from the first segment
 # Runway centre dashes and side stripes: the standard's 0.9 m, 1.44 texels of the 1.6 px/m raster a merged city uses.
@@ -151,6 +152,7 @@ def white_line_width(context, to_metric, config):
 
 
 ARC_SAGITTA_M = .03        # how far a chord of a drawn arc may lie inside the true circle
+TAXILANE_WIDTH_M = 15.0    # an `aeroway=taxilane` with no `width` (Estimated): the pavement of a taxilane that no apron covers
 
 def _line(element, nodes, to_metric):
     try:
@@ -191,15 +193,43 @@ def _dashes(line, dash, gap, width, start=0.0, end=None):
     return pieces
 
 
+def _parts(geometry):
+    """The LineStrings of a line result (a LineString, or the parts of a MultiLineString) of MIN_PIECE_M or more. A
+    parallel offset of a way that bends slightly can come back in parts, and every part is paint."""
+    parts = getattr(geometry, "geoms", [geometry])
+    return [g for g in parts if g.geom_type == "LineString" and g.length >= MIN_PIECE_M]
+
+
 def _offset_stripe(line, offset, width, start, end):
-    # The distance is positive for either side: a negative one with "right" would land on the left again.
-    if line.length < MIN_PIECE_M:
+    """A stripe `width` wide that follows `line` between two distances, `offset` m to its left (negative: right). Used
+    along a whole way; a short stripe on a bent way is a `_chord_stripe`. The offset of the stretch can come back in
+    parts, and each part is drawn (the distance is positive for either side: a negative one with "right" would land on
+    the left again)."""
+    piece = _piece(line, start, end)
+    if piece is None:
         return []
-    side = line.parallel_offset(abs(offset), "left" if offset > 0 else "right")
-    if side.is_empty or side.geom_type != "LineString":
+    side = piece.parallel_offset(abs(offset), "left" if offset > 0 else "right")
+    return [part.buffer(width / 2, cap_style="flat") for part in _parts(side)]
+
+
+def _chord_stripe(line, offset, width, start, end):
+    """A rectangle `width` wide on the straight chord between the points of `line` at two distances, `offset` m to the
+    left of it (negative: right). The two sides of a centre line are mirror images by construction, so a way that bends
+    slightly gets symmetric paint, and nothing depends on a parallel offset coming back in one piece."""
+    start, end = max(0.0, start), min(line.length, end)
+    if end - start < MIN_PIECE_M:
         return []
-    piece = _piece(side, start, min(end, side.length))
-    return [] if piece is None else [piece.buffer(width / 2, cap_style="flat")]
+    a, b = line.interpolate(start), line.interpolate(end)
+    return _end_stripe((a.x, a.y), _unit(b.x - a.x, b.y - a.y), offset, width, 0.0, math.hypot(b.x - a.x, b.y - a.y))
+
+
+def _end_stripe(origin, along, offset, width, v0, v1):
+    """A rectangle `width` wide from v0 to v1 m along the direction `along` from `origin`, `offset` m to the left of it
+    (negative: right)."""
+    left = (-along[1], along[0])
+    corners = [(origin[0] + along[0] * v + left[0] * u, origin[1] + along[1] * v + left[1] * u)
+               for v, u in ((v0, offset - width / 2), (v1, offset - width / 2), (v1, offset + width / 2), (v0, offset + width / 2))]
+    return [Polygon(corners)]
 
 
 def _edge_offset(runway_width, line_width):
@@ -207,24 +237,24 @@ def _edge_offset(runway_width, line_width):
     return runway_width / 2 - .55 - line_width / 2
 
 
-def _threshold(line, width_m, at_start, shift=0.0):
+def _threshold(line, width_m, at_start, shift=0.0, facing=None):
     """Threshold bars: 8 + 8 stripes of 1.8 m at 1.8 m spacing, 30 m long, 6 m in from the threshold (Annex 14), which
-    is the runway end moved `shift` m along the runway for a displaced threshold."""
+    is the runway end moved `shift` m along the runway for a displaced threshold. The bars stand on a straight chord
+    from the threshold in the direction `facing` (default: the heading over the first or last HEADING_SPAN_M, the
+    direction of the designation), so a way that bends slightly near its end gets the same bars on both sides."""
     bars = []
     length = line.length
     first, last = THRESHOLD_FIRST_M + shift, THRESHOLD_FIRST_M + THRESHOLD_LENGTH_M + shift
-    s0, s1 = (first, last) if at_start else (length - last, length - first)
-    piece = _piece(line, s0, s1)
-    if piece is None:
+    if _piece(line, *((first, last) if at_start else (length - last, length - first))) is None:
         return []
+    threshold = line.interpolate(shift if at_start else length - shift)
+    along = facing or _facing(line, at_start)
     for k in range(8):
         for sign in (1, -1):
             off = sign * (3.0 + 1.8 * 2 * k + .9)
             if off * sign > width_m / 2 - 3:
                 continue
-            side = piece.parallel_offset(abs(off), "left" if sign > 0 else "right")
-            if not side.is_empty and side.geom_type == "LineString":
-                bars.append(side.buffer(.9, cap_style="flat"))
+            bars += _end_stripe((threshold.x, threshold.y), along, off, 1.8, THRESHOLD_FIRST_M, THRESHOLD_FIRST_M + THRESHOLD_LENGTH_M)
     return bars
 
 
@@ -276,6 +306,35 @@ GLYPHS = {
     "C": [_arc(.5, .75, .5, .25, 35, 180) + _arc(.5, .25, .5, .25, 180, 325)],
     "R": [[(0, 0), (0, 1), (.5, 1)] + _arc(.5, .75, .5, .25, 90, -90) + [(0, .5)], [(.45, .5), (1, 0)]],
 }
+# The rest of A-Z, for the stand numbers (`airfield_stands.py`: "5A", "101L", "B12"); the runway designations use only
+# the characters above. Same convention: centre-line strokes on the unit square, drawn with square caps and mitred
+# corners. The runway forms of C, L and R are kept as they are.
+GLYPHS.update({
+    "A": [[(0, 0), (.5, 1), (1, 0)], [(.2, .38), (.8, .38)]],
+    "B": [[(0, 0), (0, 1), (.62, 1)] + _arc(.62, .76, .38, .24, 90, -90) + [(0, .52)],
+          [(.62, .52)] + _arc(.62, .26, .38, .26, 90, -90) + [(0, 0)]],
+    "D": [[(0, 0), (0, 1), (.5, 1)] + _arc(.5, .5, .5, .5, 90, -90) + [(0, 0)]],
+    "E": [[(1, 1), (0, 1), (0, 0), (1, 0)], [(0, .52), (.75, .52)]],
+    "F": [[(1, 1), (0, 1), (0, 0)], [(0, .52), (.75, .52)]],
+    "G": [_arc(.5, .5, .5, .5, 40, 320) + [(1, .42), (.55, .42)]],
+    "H": [[(0, 0), (0, 1)], [(1, 0), (1, 1)], [(0, .52), (1, .52)]],
+    "I": [[(.5, 0), (.5, 1)], [(.15, 1), (.85, 1)], [(.15, 0), (.85, 0)]],
+    "J": [[(.9, 1), (.9, .32)] + _arc(.5, .32, .4, .32, 0, -180)],
+    "K": [[(0, 0), (0, 1)], [(1, 1), (0, .4)], [(.28, .56), (1, 0)]],
+    "M": [[(0, 0), (0, 1), (.5, .38), (1, 1), (1, 0)]],
+    "N": [[(0, 0), (0, 1), (1, 0), (1, 1)]],
+    "O": [_arc(.5, .5, .5, .5, 0, 360)],
+    "P": [[(0, 0), (0, 1), (.62, 1)] + _arc(.62, .74, .38, .26, 90, -90) + [(0, .48)]],
+    "Q": [_arc(.5, .5, .5, .5, 0, 360), [(.6, .3), (1, 0)]],
+    "S": [_arc(.5, .75, .5, .25, 20, 270) + _arc(.5, .25, .5, .25, 90, -160)[1:]],
+    "T": [[(0, 1), (1, 1)], [(.5, 1), (.5, 0)]],
+    "U": [[(0, 1), (0, .3)] + _arc(.5, .3, .5, .3, 180, 360) + [(1, 1)]],
+    "V": [[(0, 1), (.5, 0), (1, 1)]],
+    "W": [[(0, 1), (.25, 0), (.5, .6), (.75, 0), (1, 1)]],
+    "X": [[(0, 0), (1, 1)], [(0, 1), (1, 0)]],
+    "Y": [[(0, 1), (.5, .5), (1, 1)], [(.5, .5), (.5, 0)]],
+    "Z": [[(0, 1), (1, 1), (0, 0), (1, 0)]],
+})
 
 
 def _glyph(char, width, height, stroke):
@@ -349,7 +408,7 @@ def _rectangles(line, pieces, half_gap, width, runway_width, count=1, between=0.
             for i in range(count):
                 start = inner + i * (width + between)
                 if start + width <= limit + 1e-9:
-                    out += _offset_stripe(line, sign * (start + width / 2), width, s0, s1)
+                    out += _chord_stripe(line, sign * (start + width / 2), width, s0, s1)
     return out
 
 
@@ -584,12 +643,14 @@ def _junctions(lines):
                 s = line.project(here)
                 options = [(1, line.length - s)] if s < 1.0 else [(-1, s)] if s > line.length - 1.0 else [(1, line.length - s), (-1, s)]
                 for sign, room in options:
-                    branches.append(dict(base, anchor=point, d=_branch_dir(line, s, sign), room=room, curved=_bends(line, s, sign, room)))
+                    branches.append(dict(base, anchor=point, d=_branch_dir(line, s, sign), room=room, curved=_bends(line, s, sign, room),
+                                         s=s, sign=sign, gap=0.0))     # s, sign, gap: where the branch sits on its line (airfield_network.py)
             else:
                 e = Point(line.coords[0 if mode == 0 else -1])
                 sign, s = (1, 0.0) if mode == 0 else (-1, line.length)
                 room = line.length + e.distance(here)
-                branches.append(dict(base, anchor=(e.x, e.y), d=_branch_dir(line, s, sign), room=room, curved=_bends(line, s, sign, room)))
+                branches.append(dict(base, anchor=(e.x, e.y), d=_branch_dir(line, s, sign), room=room, curved=_bends(line, s, sign, room),
+                                     s=s, sign=sign, gap=e.distance(here)))
         if len(branches) >= 2:
             out.append((point, branches))
     return out
@@ -718,20 +779,22 @@ def _pockets(pavement, anchors, reach, limit):
     return holes
 
 
-def airfield_surfaces(context, document, to_metric, holding=None):
+def airfield_surfaces(context, document, to_metric, holding=None, features=None):
     """[(feature id, properties, metric polygon, priority)] for the area's airfield; empty without `airfield`.
-    `holding` is {node id: tags} for the area's `aeroway=holding_position` nodes (see holding_positions)."""
+    `holding` is {node id: tags} for the area's `aeroway=holding_position` nodes (see holding_positions); `features` is
+    [Feature] of airfield_features.py: with them (and `markings` on, `stands` not false) the stands get their paint, see
+    airfield_stands.py."""
     config = context.config.get("airfield")
     if not config:
         return []
     nodes, ways, relations = document
     yellow_width = yellow_line_width(context, to_metric, config)
     white_width = white_line_width(context, to_metric, config)
-    out, runway_shapes, taxiway_lines, taxiway_cover = [], [], [], {}
+    out, runway_shapes, taxiway_lines, taxiway_cover, taxilane_lines = [], [], [], {}, []
     for key, way in sorted(ways.items()):
         tags = _tags(way)
         kind = tags.get("aeroway")
-        if kind not in ("runway", "taxiway", "apron"):
+        if kind not in ("runway", "taxiway", "apron", "taxilane"):
             continue
         url = f"https://www.openstreetmap.org/way/{key}"
         if kind == "apron":
@@ -755,17 +818,21 @@ def airfield_surfaces(context, document, to_metric, holding=None):
         width = length_m(tags.get("width"))
         wstatus = "Observed"
         if not width:
-            width = float(config.get("taxiway_width_m", 18) if kind == "taxiway" else config.get("runway_width_m", 45))
+            width = float(config.get("taxiway_width_m", 18) if kind == "taxiway" else
+                          config.get("taxilane_width_m", TAXILANE_WIDTH_M) if kind == "taxilane" else config.get("runway_width_m", 45))
             wstatus = "Estimated"
         cap = "flat" if kind == "runway" else "round"
         # A runway drawn as a closed way is an area: its ring is the surface, with no centre line to paint on.
         poly = _valid_area(Polygon(line)) if closed else line.buffer(width / 2, cap_style=cap, join_style="round")
         if poly is None:
             continue
-        cover = RUNWAY_COVER.get(tags.get("surface"), "asphalt")
+        cover = RUNWAY_COVER.get(tags.get("surface"), config.get("apron_cover", "concrete") if kind == "taxilane" else "asphalt")
         out.append((f"airfield-way-{key}", dict(cover=cover, materialStatus="Observed" if tags.get("surface") else "Estimated",
                     geometryStatus=f"Derived (centre line buffered by {width:g} m, width {wstatus})", sourceTag=f"aeroway={kind}",
-                    sourceUrl=url), poly, PRIORITY[kind]))
+                    sourceUrl=url), poly, PRIORITY["taxiway" if kind == "taxilane" else kind]))
+        if kind == "taxilane":
+            taxilane_lines.append((key, line, width))          # paved and lined, but not part of the junction rules
+            continue
         if closed:
             continue
         (runway_shapes if kind == "runway" else taxiway_lines).append((key, line, width, tags) if kind == "runway" else (key, line, width))
@@ -876,7 +943,7 @@ def airfield_surfaces(context, document, to_metric, holding=None):
             white += _offset_stripe(line, _edge_offset(width, white_width), white_width, 0, length)
             white += _offset_stripe(line, -_edge_offset(width, white_width), white_width, 0, length)
             if usable >= 2 * (THRESHOLD_FIRST_M + THRESHOLD_LENGTH_M):                    # the two sets of bars must not overlap
-                white += _threshold(line, width, True, shifts[0]) + _threshold(line, width, False, shifts[1])
+                white += _threshold(line, width, True, shifts[0], facing[0]) + _threshold(line, width, False, shifts[1], facing[1])
             paint("markings", "ICAO Annex 14 centre line, side stripes and threshold bars", white, key=key)
             if designation:
                 paint("designators", f"ICAO Annex 14 5.2.2 runway designation from ref={tags.get('ref')}: {names[0]}/{names[1]}, "
@@ -949,4 +1016,77 @@ def airfield_surfaces(context, document, to_metric, holding=None):
                         markingRule="ICAO Annex 14 5.2.10 pattern A", holdingPositions=len(used),
                         sourceTag="aeroway=holding_position", sourceUrl="https://www.openstreetmap.org/"),
                         union_all(bars), PRIORITY["marking_yellow"]))
+        apron_paint = _apron_paint(out, taxilane_lines, taxiway_lines, features, config, yellow_width, white)
+        out.extend(apron_paint)
+        border = _paint_borders(out, config)
+        if border:
+            out.append(border)
     return out
+
+
+def _paint_borders(out, config):
+    """The row of dark borders under the yellow paint: PAINT_BORDER_M (`airfield.paint_border_m`, 0 for none) each side
+    of every yellow line, number and bar, only where the pavement under it is concrete, since real aprons outline yellow
+    on light concrete with black and yellow on asphalt needs none. Cut by the yellow and white paint on top at the
+    cover step, so it shows as an edge."""
+    width = float(config.get("paint_border_m", PAINT_BORDER_M))
+    yellow = [row[2] for row in out if row[1].get("cover") == "marking_yellow"]
+    pavements = [row for row in out if row[1].get("cover") in ("asphalt", "concrete")]
+    concrete = []
+    for row in pavements:                      # the concrete that shows: what no pavement of a higher priority covers
+        if row[1].get("cover") == "concrete":
+            above = [other[2] for other in pavements if other[3] < row[3]]
+            concrete.append(row[2].difference(union_all(above)) if above else row[2])
+    if width <= 0 or not yellow or not concrete:
+        return None
+    ring = union_all(yellow).buffer(width, join_style="mitre", mitre_limit=2.0).intersection(union_all(concrete).buffer(0.05))
+    if ring.is_empty:
+        return None
+    note = (f"Derived ({width:g} m dark border each side of yellow airfield paint on concrete, as on real aprons; none on "
+            "asphalt)")
+    return ("airfield-paint-borders", dict(cover="marking_dark", materialStatus=note, geometryStatus=note,
+            markingRule="black outline of yellow paint on light pavement", sourceTag="aeroway",
+            sourceUrl="https://www.openstreetmap.org/"), ring, PRIORITY["marking_dark"])
+
+
+def _apron_paint(out, taxilane_lines, taxiway_lines, features, config, yellow_width, white):
+    """Paint of the apron: the yellow centre lines of `aeroway=taxilane` ways (`airfield-taxilane-markings`) and, with
+    stand features and `stands` not false, each stand's lead-in line and stop bar (`airfield-stand-lead-ins`) and number
+    (`airfield-stand-numbers`), all clipped to the pavement and never over white paint."""
+    pavement = union_all([row[2] for row in out if row[1].get("cover") in ("asphalt", "concrete")] or [Polygon()])
+    keep = lambda shape: shape.intersection(pavement.buffer(.05)).difference(white)       # noqa: E731
+    rows = []
+    if taxilane_lines:
+        lines = union_all([line.buffer(yellow_width / 2, cap_style="flat") for _, line, _ in taxilane_lines])
+        note = "Derived (yellow centre line of the mapped taxilane, 2 texels wide)"
+        painted = keep(lines)
+        if not painted.is_empty:
+            rows.append(("airfield-taxilane-markings", dict(cover="marking_yellow", materialStatus=note, geometryStatus=note,
+                         markingRule="ICAO Annex 14 5.2.8 taxilane centre line", sourceTag="aeroway=taxilane",
+                         sourceUrl="https://www.openstreetmap.org/"), painted, PRIORITY["marking_yellow"]))
+    if features is not None and config.get("stands", True):
+        from .airfield_stands import NUMBER_HEIGHT_M, config_number, derive_stands, stand_paint
+
+        taxi = [(line, width) for _, line, width in (*taxiway_lines, *taxilane_lines)]
+        stands, _ = derive_stands([f for f in features if f.role == "stand"], taxi,
+                                  [f.geometry for f in features if f.role == "terminal"], config,
+                                  [f.geometry for f in features if f.role == "apron" and f.geometry.geom_type in {"Polygon", "MultiPolygon"}])
+        leads, numbers, skipped = stand_paint(stands, yellow_width, pavement, config)
+        if leads:
+            note = ("Derived (yellow lead-in line and stop bar of each mapped stand, `aeroway=parking_position`: the mapped "
+                    "way, else the straight run from the nearest taxi centre line)")
+            painted = union_all([p for p in leads if not p.is_empty] or [Polygon()]).difference(white)
+            if not painted.is_empty:
+                rows.append(("airfield-stand-lead-ins", dict(cover="marking_yellow", materialStatus=note, geometryStatus=note,
+                             markingRule="stand lead-in line and stop bar", stands=len(stands), sourceTag="aeroway=parking_position",
+                             sourceUrl="https://www.openstreetmap.org/"), painted, PRIORITY["marking_yellow"]))
+        if numbers:
+            note = (f"Derived (stand number from `ref`, {config_number(config, 'stand_number_height_m', NUMBER_HEIGHT_M, 2.0, 20.0):g} m characters in the stroke font, "
+                    "beside the lead-in line where it leaves the taxi line)")
+            painted = union_all(numbers).difference(white)
+            if not painted.is_empty:
+                rows.append(("airfield-stand-numbers", dict(cover="marking_yellow", materialStatus=note, geometryStatus=note,
+                             markingRule="stand number", numbers=len(numbers), skipped=dict(skipped),
+                             sourceTag="aeroway=parking_position", sourceUrl="https://www.openstreetmap.org/"),
+                             painted, PRIORITY["marking_yellow"]))
+    return rows

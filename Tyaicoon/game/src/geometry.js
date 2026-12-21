@@ -1616,7 +1616,8 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
   }
   ground();
   addGeography(geography);
-  const street = computeStreetSpace(geography, project, elevation, roadDecks, {uvOrigin, dropBelow, stripTolerance: info.stripTolerance});
+  const streetOptions = {uvOrigin, dropBelow, stripTolerance: info.stripTolerance, mergeUnpaved: !frame.v1 && info.mergeUnpaved !== false};
+  const street = computeStreetSpace(geography, project, elevation, roadDecks, streetOptions);
   const adPaving = (tile.outdoor_advertising ?? []).flatMap(feature => {
     if (feature.properties.mount !== 'freestanding' || !feature.properties.renderable) return [];
     const [x, z] = project(feature.geometry.coordinates);
@@ -1660,7 +1661,7 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
       originals.set(copy, f);
       return copy;
     });
-    const deckStreet = computeStreetSpace(ways, project, deckHeight, new Map(), {uvOrigin, dropBelow, stripTolerance: info.stripTolerance, deckSides: crossing?.sides});
+    const deckStreet = computeStreetSpace(ways, project, deckHeight, new Map(), {...streetOptions, deckSides: crossing?.sides});
     // Reference the originals here; tile-build.js hands picking the same deckWay copies as before.
     for (const batch of [...deckStreet.surfaces, ...deckStreet.furniture]) {
       batch.features = batch.features.map(copy => originals.get(copy) ?? copy);

@@ -141,9 +141,11 @@ export function createHud({view = null, profileName, data, params, element, cont
     clearTimeout(urlTimer);
     urlTimer = 0;
     urlFirst = 0;
+    if (document.body.classList.contains('in-journey') || document.getElementById('flight-transfer')) return;
     try { showAddress(url); } catch { /* a sandboxed frame may refuse */ }
   }
   function scheduleUrl() {
+    if (document.body.classList.contains('in-journey') || document.getElementById('flight-transfer')) return;
     const now = performance.now();
     if (!urlFirst) urlFirst = now;
     clearTimeout(urlTimer);
