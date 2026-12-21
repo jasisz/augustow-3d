@@ -150,6 +150,33 @@ def quiet(p, way):
     return out
 
 
+def _rynek20():
+    """Rynek Zygmunta Augusta 20 in brick of two colours, as the municipal monument card of 2025 shows it (front and west gable,
+    spring 2025): the ground floor laid in even, alternating courses of red and yellow brick with yellow arches over the
+    openings, the first floor plain red; in the west gable a stepped triangle of yellow brick rising from the string course
+    round the three first-floor windows, off centre towards the square. The back is plastered (card text), of seven axes: a
+    terrace on posts before the first floor of the two axes at the west end with a balcony door, a door on steps in the fourth.
+    Frame: t along the square from the east, d southwards; the west gable is the right side."""
+    from cegla import _box, banded_brick
+    red, yellow, wide, deep = "#8c4b3c", "#cdb27e", 15.7, 12.1
+    front = [(1.4, 1.35, 2.9, .8), (5.6, 1.35, 2.9, .8), (8.3, 1.35, 2.9, .8), (13.4, 1.35, 2.9, .8), (3.5, 1.15, 2.5), (10.9, 1.2, 2.5)]
+    west = [(3.1, 1.2, 3.2, 1.3), (8.9, 1.7, 3.1)]
+    out = []
+    for side, line, a, b, holes in (("front", 0, 0, wide, front), ("right", wide, 0, deep, west)):
+        out += banded_brick(side, line, a, b, 3.45, holes, plinth=None, cornice=False, brick=red, creams=(yellow,), band=.22, spacing=.24, low=.35, arch=yellow)
+    for k in range(int((7.6 - 3.95) / .15)):                         # the stepped triangle of yellow brick, stepping a quarter brick a course
+        y = 3.95 + .15 * k
+        u0 = round((.3 + (3.2 - .3) * (y - 3.95) / 3.65) / .25) * .25
+        u1 = round((12.0 - (12.0 - 3.2) * (y - 3.95) / 3.65) / .25) * .25
+        if u1 - u0 > .2:
+            out.append(_box("right", wide, u0, u1, 0, .02, y, y + .15, yellow, "brick"))
+    out.append(dict(rect_m=[0, wide, deep, deep + .035], from_m=-.1, to_m=7.0, color="#cbbfae", top="#cbbfae"))   # the plastered back
+    out += [dict(rect_m=[11.3, wide, deep, deep + 2.4], from_m=4.05, to_m=4.25, color="#8f877d", top="#8f877d")]  # the terrace on posts
+    out += [dict(rect_m=[t, t + .2, deep + 2.1, deep + 2.3], from_m=0, to_m=4.05, color="#e6e1d6", top="#e6e1d6") for t in (11.4, 15.4)]
+    out += [dict(rect_m=[11.3, wide, deep + 2.35, deep + 2.4], from_m=4.25, to_m=5.2, color="#2f2b28", top="#2f2b28")]
+    return out
+
+
 def writers(out, dates, view, note="Street front read off panoramas of 2018 and 2024"):
     """The two ways to write a house: `town` keeps the measured house and gives it a front, `block` composes it."""
     auto = {e["target"].rsplit("-", 1)[1]: e for e in json.load(open("heritage/street_auto.json"))}
@@ -271,7 +298,10 @@ def entries(h):
          walls="brick", plinth_m=.35, string_courses_m=[3.75, 4.1, 4.4], cornice=dict(height_m=.45, dentils=True),
          storeys=[dict(sill_m=.8, height_m=2.1, width_m=1.35, surround=True, bays_t_m=[1.4, 5.6, 8.3, 13.4]), dict(sill_m=4.95, height_m=1.75, width_m=1.0, surround=True, bays_t_m=[1.5, 3.8, 6.1, 8.4, 10.7, 13.0])],
          front=dict(doors=[dict(t_m=3.5, width_m=1.15, height_m=2.5, steps=1), dict(t_m=10.9, width_m=1.2, height_m=2.5, steps=1)]),
-         facades=dict(right=dict(bays_m=[2.0, 4.6, 7.2, 9.8], color="#8c4b3c")))
+         facades=dict(right=dict(bays_m=[2.0, 4.6, 7.2, 9.8], color="#8c4b3c"),
+                      back=dict(plain=True, openings=[dict(at_m=m, width_m=1.1, sill_m=s, height_m=1.5) for m in (1.25, 3.45, 5.6, 7.8, 10.0, 12.2, 14.4) for s in (1.0, 4.9) if (m, s) not in ((7.8, 1.0), (1.25, 4.9))]
+                                + [dict(at_m=7.8, width_m=1.0, sill_m=0, height_m=2.3, steps=2), dict(at_m=1.25, width_m=1.0, sill_m=4.3, height_m=2.3)])),
+         blocks=_rynek20())
     # ---- north-west side
     town("241440043", "Dom parterowy, Rynek Zygmunta Augusta 21 (róg Polnej)", "a low corner house of weathered grey-brown plaster with a dark foot, four windows with white frames, a grey corrugated roof with two chimneys.",
          dict(wall="#a3947f", trim="#8d7f6c", plinth="#75675a", roof="#7b7871", frame="#f2f0ea", door="#75675a", chimney="#6d5a4d", glass="#3f484b"),
