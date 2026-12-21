@@ -12,7 +12,7 @@ import {startClock, startLight} from './city-clock.js';
 import {hexColor} from './start-time.js';
 import {surveyRequested} from './start-page.js';
 import {applyNightLook, nightStructures} from './night-look.js';
-import {skyLook} from './sun.js';
+import {skyLook, sunDirection} from './sun.js';
 import {setBuildingTime} from './building-light.js';
 import {createNightStructures} from './night-structures.js';
 import {createHemisphere, setupSkyLight} from './sky-light.js';
@@ -21,7 +21,7 @@ import {facadeName, factRows} from './fabric-materials.js';
 import {entryColors} from './building-fabric.js';
 import * as THREE from 'three';
 import {calendarFor, dressTheSeason, followSeasons} from './season.js';
-import {followSnowReports, snowSettings} from './snow-report.js';
+import {followSnowReports, liveSnowWanted, snowSettings} from './snow-report.js';
 import {onWeatherChange} from './weather.js';
 import {installSnow} from './snow.js';
 import { createCameraRig } from './camera-rig.js';
@@ -35,6 +35,7 @@ import { selectableType, describe as describeSelection, nearestOnLine, isClick }
 import { footprintsOf, roofCentre, tallestPart } from './hud/landmark-anchor.js';
 import { createHud } from './hud/hud.js';
 import { isTwin } from './hud/twin.js';
+import {installWeatherPanel} from './hud/weather-panel.js';
 import { decodeCamera, decodePhoto, photoOf } from './hud/share.js';
 import { createBaseLayer, releaseBaseWorker, warmBaseWorker } from './base-layer.js';
 import { setGroundPatch, setNearGround } from './land-cover.js';
@@ -72,6 +73,7 @@ import { fadePartner } from './hlod-fade.js';
 import { deferCreatives } from './outdoor-advertising.js';
 import './style.css';
 import {citySettings} from './city-settings.js';
+import {followWeatherReports, reportSettings} from './weather-report.js';
 
 const element = id => document.getElementById(id);
 // 'Color by facade evidence': the evidence status colours of the height mode; a rule that was a fallback stands out.
@@ -368,6 +370,12 @@ function creditsFor(data) {
   const sources = [...(data.sources ?? [])];
   const snow = snowSettings(data.experience, sceneCentre(data));
   if (snow) sources.push({name: 'Snow cover reports', url: snow.source, license: snow.attribution});
+  const report = data.experience?.weather?.report;
+  const reportSource = report && reportSettings(data.experience, sceneCentre(data));
+  if (reportSource && (report.source ?? reportSource.source ?? report.attribution)) {
+    sources.push({name: 'Weather reports', url: report.source ?? reportSource.source,
+      license: report.attribution ?? reportSource.attribution});
+  }
   const imagery = data.base?.ground_imagery?.source;
   if (imagery) {
     const url = imagery.license_evidence ?? imagery.url;
@@ -1146,6 +1154,18 @@ async function loadViewer(data, baseUrl) {
   // Live snow on the ground where the scene names a snow provider (experience.weather.snow, docs/WEATHER.md); survey mode
   // and pinned views keep the calendar.
   if (!surveyMode) followSnowReports({settings: snowSettings(data.experience, sceneCentre(data)), params, clock});
+  // The shared weather report (experience.weather.report): only its snow is drawn for now, unless the snow block gives it.
+  // A pinned view (?date= and the like) asks for it once Now has left the date; the covered version of two (hud/twin.js) when
+  // it is first uncovered.
+  const weatherReport = surveyMode ? null : reportSettings(data.experience, sceneCentre(data));
+  let weatherFollowed = false, covered = isTwin();
+  function followWeather() {
+    if (weatherReport && !weatherFollowed && !covered)
+      weatherFollowed = Boolean(followWeatherReports({settings: weatherReport, params: new URLSearchParams(location.search), clock}));
+  }
+  const wake = () => { covered = false; followWeather(); };
+  followWeather();
+  document.addEventListener('city-time-change', followWeather);
   let fleetPreview, scheduled, displayBodies=[];
   // Aircraft and paint are optional. A scene without a timetable requests no flight modules.
   let flights=null,flightError=null,journey=null;
@@ -1649,13 +1669,23 @@ async function loadViewer(data, baseUrl) {
   if (!surveyMode && params.get('hud') !== '0') {
     hud = createHud({data, params, element, controls, camera, canvas: renderer.domElement, model, streaming, clock, graphics, motion,
       goTo: goToPlace, sceneUrl, profileName: profile.name,
-      view: perfFlags.shots || perfFlags.bench ? null : {bbox: data.bbox, sleep: on => { asleep = on; render(); }, settled: () => window.__viewer.camera.settle(),
+      view: perfFlags.shots || perfFlags.bench ? null : {bbox: data.bbox, sleep: on => { asleep = on; if (!on) wake(); render(); }, settled: () => window.__viewer.camera.settle(),
         onMove: listener => controls.addEventListener('change', listener),
         leaves(manifest, state) {
           const distance = camera.position.distanceTo(controls.target);
           return visibleLeaves(manifest, camera, controls.target, state, viewRadius(distance), parentLevelFor(profile, distance));
         },
         stand: photo => window.__viewer.camera.stand(photo)}, frame: () => { drawGame(); return renderer.domElement; }, requestRender: () => render(), reducedMotion: reducedMotion || perfFlags.shots || perfFlags.bench});
+    // The weather button and panel, only for a city with a weather report (experience.weather.report, docs/WEATHER.md).
+    // With the season menu on (experience.seasons, hud/versions.js) the panel leaves the season to it.
+    if (weatherReport) {
+      const centre = sceneCentre(data);
+      installWeatherPanel({hud: element('hud'), seasons: data.experience?.seasons ? null : showDate,
+        pinned: () => !weatherFollowed || clock?.live === false, goLive: clock && (() => element('time-now').click()),
+        isNight: now => centre ? sunDirection(now * 1000, centre.lat, centre.lon).geometricElevation < -0.833 : false,
+        onLayout: () => queueMicrotask(() => hud.refresh())});
+      hud.refresh();
+    }
   }
   if (hud && streaming.sceneFrame?.tileSize && citySettings.visitEffect) {
     firstPlayable.then(() => {

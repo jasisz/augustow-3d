@@ -16,11 +16,10 @@ import {compactNormals, packTreeStubs, wrapV1} from './tile-build.js';
 import {leafRecord} from './landmark-record.js';
 import {packTerrainMosaic} from './terrain-transfer.js';
 import {HIDE_ALL_PARTS_M, packCoarseLamps} from './lamp-transfer.js';
-import {fetchTile} from './tile-pack.js';
 import {parseTile, releaseTile} from './tile-binary.js';
 
 async function fetchRecord(url) {
-  const response = await fetchTile(url);
+  const response = await fetch(url);
   if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
   return parseTile(await response.arrayBuffer());
 }

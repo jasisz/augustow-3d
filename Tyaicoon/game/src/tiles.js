@@ -14,7 +14,7 @@
 
 import * as THREE from 'three';
 import {measureStream} from './perf.js';
-import {fetchTile, tileFileUrl} from './tile-pack.js';
+import {createPackSource, packMember, tileFileUrl} from './tile-pack.js';
 import {parseTile} from './tile-binary.js';
 import {createSharedResources, createTileBuilder, wrapV1} from './tile-build.js';
 export {warmTileDownloads} from './tile-build.js';
@@ -281,7 +281,7 @@ export function heapBytes(result, {shared = new Set(), renderBytes = 0} = {}) {
 const abortError = () => Object.assign(new Error('Tile load cancelled'), {name: 'AbortError'});
 
 async function defaultFetchJson(url, signal) {
-  const response = await fetchTile(url, {signal});
+  const response = await fetch(url, {signal});
   if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
   return parseTile(await response.arrayBuffer());
 }
@@ -469,7 +469,10 @@ const FAILED_TRIES = 6;  // a weak connection drops the same tile more than once
 export function createTileManager(options) {
   const {manifest, builder, parent, onChange = () => {}} = options;
   const frame = options.frame ?? sceneFrame(manifest);
-  const fetchJson = options.fetchJson ?? defaultFetchJson;
+  // A member of a tile pack comes from the builder's download worker, which holds each pack once (tile-pack.js).
+  const fetchPacked = builder.fetchPacked ?? createPackSource().fetchMember;
+  const fetchJson = options.fetchJson ?? (async (url, signal) => packMember(url)
+    ? parseTile(await fetchPacked(url, signal)) : defaultFetchJson(url, signal));
   const maxFetches = options.maxFetches ?? 6;
   // Phones (device profile): parents above maxParentLevel are never selected, and at most maxParentBuilds
   // parents load at once (a parent build merges several leaves' render files in a worker: two at a time held
@@ -598,7 +601,7 @@ export function createTileManager(options) {
   const idleUnloadMs = options.idleUnloadMs ?? Infinity;
   let nextReleaseAt = Infinity;
   const resolve = file => new URL(file, new URL(options.baseUrl ?? '.', globalThis.location?.href ?? 'http://localhost/')).href;
-  // A leaf's render file; a packed leaf's is a slice of its pack (tile-pack.js).
+  // A leaf's render file; for a packed leaf, its slice of the pack (tile-pack.js).
   const leafUrl = entry => tileFileUrl(entry, 'file', resolve);
   const index = tileIndex(manifest, frame, {
     hlod: options.hlod !== false && Boolean(builder.buildParent), contentBounds: ceilingBytes < Infinity, maxParentLevel,
@@ -875,9 +878,12 @@ export function createTileManager(options) {
     if (!buffer) {
       if (signal.aborted) throw abortError();
       if (options.fetchJson || (!builder.acceptsLeafBytes && !rawCacheBytes)) return {render: await fetchJson(url, signal)};
-      const response = await fetchTile(url, {signal});
-      if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
-      buffer = await response.arrayBuffer();
+      if (packMember(url)) buffer = await fetchPacked(url, signal);
+      else {
+        const response = await fetch(url, {signal});
+        if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
+        buffer = await response.arrayBuffer();
+      }
     }
     if (signal.aborted) throw abortError();
     return leafInput(buffer, keepRaw(url, buffer));

@@ -15,6 +15,8 @@ import {streetGloss} from '../src/hud/walk.js';
 import {presets} from '../src/graphics.js';
 import {outdoorAdNames} from '../src/object-inspection.js';
 import {familyNames} from '../src/fabric-materials.js';
+import {say, weatherText} from '../src/hud/weather-text.js';
+import {weatherView} from '../src/hud/weather-view.js';
 import {citySettings} from '../src/city-settings.js';
 
 const root = new URL('../', import.meta.url);
@@ -67,6 +69,10 @@ for (const [tag, dictionary] of Object.entries(dictionaries)) {
     const forms = new Intl.PluralRules(tag).resolvedOptions().pluralCategories;
     for (const [key, value] of Object.entries(dictionary)) {
       if (key === 'phrases') continue;
+      if (key === 'weather') {
+        for (const [name, text] of Object.entries(weatherText)) assert.deepEqual(blanks(value[name] ?? ''), blanks(text), `weather · ${name}`);
+        continue;
+      }
       if (typeof value === 'object') for (const form of forms) assert.deepEqual(blanks(value[form] ?? ''), blanks(key), `${key} · ${form}`);
       else assert.ok(blanks(value).every(blank => key.includes(blank)), key);
     }
@@ -122,4 +128,19 @@ test('source names that arrive as data read in Polish', () => {
   setLanguage('pl');
   assert.equal(sourceWords('GUGiK NMT 1 m and NMPT 0.5 m, sheet N-34 (laser scanning 2025-05-13)'), 'GUGiK NMT 1 m i NMPT 0,5 m, arkusz N-34 (skaning laserowy 2025-05-13)');
   assert.equal(trData('building-osm-way-1 height reference'), 'Wysokości budynków');
+});
+
+test('the weather panel speaks the language of the page, numbers included', () => {
+  const live = {version: 1, sources: {m: {provider: 'open-meteo', modelled: true}}, temperature: {value: -1.5, time: 0, from: 'm'},
+    conditions: {value: 'snow', intensity: 'light', time: 0, from: 'm'}, snow: {depth: 2.5, cover: 0.6, state: 'snow', time: 0, from: 'm'}};
+  setLanguage('pl');
+  const view = weatherView({live, mode: 'live', now: 300, snow: 0.6});
+  assert.equal(view.label, 'Pogoda teraz: Śnieg, \u22121,5 °C. Otwórz panel pogody');
+  assert.deepEqual(view.rows.map(row => [row.label, row.value]), [['Teraz', 'Śnieg'], ['Temperatura', '\u22121,5 °C'], ['Śnieg na ziemi', '2,5 cm']]);
+  assert.deepEqual([view.sources[0].name, view.sources[0].kind, view.sources[0].age], ['Open-Meteo', 'model pogody', '5 min temu']);
+  const credits = citySources({experience: {weather: {report: {provider: 'open-meteo', attribution: 'Dane: Open-Meteo'}}}});
+  assert.deepEqual(credits.get('Map & survey data').map(row => [sourceWords(row.name), row.url, row.credit]),
+    [['Pogoda na żywo', 'https://open-meteo.com/', 'Dane: Open-Meteo']]);
+  setLanguage('en');
+  assert.equal(say('clear'), 'Clear');
 });
