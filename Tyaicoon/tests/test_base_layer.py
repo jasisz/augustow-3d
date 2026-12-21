@@ -17,6 +17,7 @@ class AreaClassTests(unittest.TestCase):
             ({"leisure": "park"}, ("green", "park")),
             ({"landuse": "meadow"}, ("green", "grass")),
             ({"landuse": "cemetery"}, ("green", "cemetery")),
+            ({"amenity": "grave_yard"}, ("green", "cemetery")),
             ({"landuse": "farmland"}, ("landuse", "farm")),
             ({"landuse": "residential"}, ("landuse", "residential")),
             ({"landuse": "retail"}, ("landuse", "commercial")),

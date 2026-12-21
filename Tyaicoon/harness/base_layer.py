@@ -157,7 +157,7 @@ def area_class(tags):
         return "estimated_surfaces", "pitch"
     if leisure in {"park", "garden", "golf_course"} or landuse in {"recreation_ground", "village_green"}:
         return "green", "park"
-    if landuse == "cemetery":
+    if landuse == "cemetery" or tags.get("amenity") == "grave_yard":
         return "green", "cemetery"
     if landuse in {"farmland", "orchard", "allotments", "plant_nursery", "vineyard", "farmyard"}:
         return "landuse", "farm"

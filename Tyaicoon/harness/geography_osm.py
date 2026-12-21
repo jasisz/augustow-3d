@@ -71,6 +71,10 @@ def public_art_candidate(tags):
     return tags.get("historic") in {"monument", "memorial"} or tags.get("tourism") == "artwork"
 
 
+def _cemetery(tags):
+    return tags.get("area") != "no" and (tags.get("landuse") == "cemetery" or tags.get("amenity") == "grave_yard")
+
+
 def _bridge_material(tags):
     if tags.get("bridge:material", tags.get("material")) == "wood":
         return {"bridge_material": "wood"}
@@ -340,9 +344,29 @@ def build_vectors(context):
                 }
             )
 
+    def cemetery(element_type, element, polygon, tags):
+        append(element_type, element, "memorial", polygon, {"Polygon"}, structure="cemetery",
+               name=tags.get("name:en") or tags.get("name"), religion=tags.get("religion"))
+
+    cemetery_members = set()
     water_members = set()
     for osm_id, relation in sorted(relations.items()):
         tags = _tags(relation)
+        if tags.get("type") == "multipolygon" and _cemetery(tags):
+            members = [m for m in relation.findall("member") if m.get("type") == "way"]
+            if all(m.get("ref") in ways for m in members):
+                try:
+                    outline = _area_from_relation(relation, ways, nodes)
+                except ValueError:
+                    continue
+                outer = [m.get("ref") for m in members if m.get("role") != "inner"]
+                if len(outer) == 1 and outer[0] in context.config.get("memorial_ways", []):
+                    # Preserve the reviewed target when a relation adds holes to a named enclosure.
+                    cemetery("way", ways[outer[0]], outline, {**_tags(ways[outer[0]]), **tags})
+                else:
+                    cemetery("relation", relation, outline, tags)
+                cemetery_members.update(outer)
+            continue
         square = osm_id in context.config.get("paved_square_relations", [])
         if tags.get("type") != "multipolygon" or not (square or area_water(tags)):
             continue
@@ -422,11 +446,17 @@ def build_vectors(context):
                 )
             # A footway on the same way is the deck itself.
             continue
-        if osm_id in context.config.get("memorial_ways", []):
-            ring = _coordinates(way, nodes)
-            if len(ring) < 4 or ring[0] != ring[-1]:
-                raise ValueError(f"Memorial enclosure must be a closed mapped way: {osm_id}")
-            append("way", way, "memorial", Polygon(ring), {"Polygon"}, name=name or tags.get("name"))
+        reviewed = osm_id in context.config.get("memorial_ways", [])
+        if reviewed or _cemetery(tags):
+            if osm_id not in cemetery_members:
+                ring = _coordinates(way, nodes)
+                if len(ring) < 4 or ring[0] != ring[-1]:
+                    if reviewed:
+                        raise ValueError(f"Memorial enclosure must be a closed mapped way: {osm_id}")
+                elif _cemetery(tags):
+                    cemetery("way", way, Polygon(ring), tags)
+                else:
+                    append("way", way, "memorial", Polygon(ring), {"Polygon"}, name=name or tags.get("name"))
         elif "monuments" in context.config and public_art_candidate(tags):
             coords = _coordinates(way, nodes)
             if len(coords) >= 4 and coords[0] == coords[-1]:

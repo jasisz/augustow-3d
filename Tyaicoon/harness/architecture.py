@@ -173,9 +173,61 @@ def _yards(buildings, geography, terrain, metres_lon):
     return yard
 
 
-def compile_architecture(context, buildings, geography, terrain=None):
+def _grave_obstacles(buildings, geography, vegetation, models, metres_lon):
+    """Index the district once. Only local geometry and clearances enter each recipe cache key."""
+    from shapely import STRtree
+    from shapely.affinity import affine_transform
+    from shapely.geometry import MultiPoint, mapping
+
+    objects, gaps = [], []
+    markers = {m["target"]: m for m in models}
+    for layer in (buildings, geography, vegetation):
+        for feature in (layer or {}).get("features", []):
+            p = feature["properties"]
+            if p.get("tunnel") or p.get("indoor") or p.get("location") == "underground":
+                continue
+            if layer is buildings:
+                gap = 0.6
+            elif layer is vegetation or p.get("kind") == "tree":
+                gap = 0.85
+            elif p.get("kind") in ("path", "road", "plaza"):
+                width = p.get("width") or p.get("width_m") or 2
+                gap = max(1.5, width / 2 + 0.5) if feature["geometry"]["type"].endswith("LineString") else 0.5
+            elif p.get("kind") == "memorial" and feature["id"] in markers:
+                # A mapped point can stand for a whole authored monument or collection of stones.
+                marker = markers[feature["id"]]
+                lon, lat = marker["origin"]
+                points = []
+                for part in marker["parts"]:
+                    points.extend((x, z) for x, _, z in part.get("vertices", []))
+                    for key in ("center", "start", "end"):
+                        if key in part:
+                            x, _, z = part[key]
+                            points.append((x, z))
+                if points:
+                    hull = MultiPoint(points).convex_hull.buffer(0.6)
+                    objects.append(affine_transform(hull, [1 / metres_lon, 0, 0, -1 / METRES_PER_DEGREE_LAT, lon, lat]))
+                    gaps.append(0)
+                continue
+            else:
+                continue
+            objects.append(shape(feature["geometry"]))
+            gaps.append(gap)
+    index = STRtree(objects)
+    reach = max(gaps, default=0) / min(metres_lon, METRES_PER_DEGREE_LAT)
+
+    def nearby(footprint, lon, lat):
+        matrix = [metres_lon, 0, 0, -METRES_PER_DEGREE_LAT, -lon * metres_lon, lat * METRES_PER_DEGREE_LAT]
+        return [(mapping(affine_transform(objects[i], matrix)), gaps[i])
+                for i in sorted(index.query(footprint, "dwithin", distance=reach))]
+
+    return nearby
+
+
+def compile_architecture(context, buildings, geography, terrain=None, vegetation=None):
     """Resolve recipes against stable geographic IDs before the game loads."""
-    if not (context.config.get("architecture_file") or context.config.get("architecture_imports")):
+    cemeteries = [f for f in geography["features"] if f["properties"].get("structure") == "cemetery"]
+    if not (cemeteries or context.config.get("architecture_file") or context.config.get("architecture_imports")):
         return []
     from .landmark_generic import GENERIC
     from .landmark_ribbon import ribbon_block
@@ -192,9 +244,26 @@ def compile_architecture(context, buildings, geography, terrain=None):
     result = []
     targets = set()
     osm = None
-    catalogs = architecture_catalogs(context.config, context.reference)
-    yard = None
-    for spec in (entry for _, entries in catalogs for entry in entries):
+
+    def specifications():
+        # Compile authored monuments first so a field can leave their footprints clear.
+        fields = []
+        for _, entries in architecture_catalogs(context.config, context.reference):
+            for entry in entries:
+                if entry["recipe"] == "grave_field":
+                    fields.append(entry)
+                else:
+                    yield entry
+        yield from fields
+        # A reviewed treatment always wins, including a non-grave model of a memorial site.
+        for site in cemeteries:
+            if site["id"] not in targets:
+                yield dict(target=site["id"], recipe="grave_field",
+                           evidence="Illustrative grave plots within the mapped outline. Individual burials are unknown.",
+                           sources=[context.config["source"]])
+
+    yard = obstacles = None
+    for spec in specifications():
         target = spec["target"]
         if target in targets or target not in features:
             raise ValueError(f"Expected exactly one mapped object for landmark target {target}.")
@@ -225,6 +294,16 @@ def compile_architecture(context, buildings, geography, terrain=None):
         frame["anchors"] = {name: local([coords])[0] for name, coords in spec.get("anchors", {}).items()}
         if "params" in spec:
             frame["params"] = spec["params"]
+        if spec["recipe"] == "grave_field":
+            obstacles = obstacles or _grave_obstacles(buildings, geography, vegetation, result, metres_lon)
+            frame["obstacles"] = obstacles(footprint, lon, lat)
+            params = dict(context.config.get("grave_field", {}))
+            religion = feature["properties"].get("religion")
+            if religion == "jewish":
+                params["style"] = "jewish"
+            elif religion and religion != "christian":
+                params.setdefault("crosses", 0)
+            frame["params"] = {**params, **(spec.get("params") or {})}
         if spec["recipe"] == "town_house" and not spec.get("ground_anchor"):
             yard = yard or _yards(buildings, geography, terrain, metres_lon)
             frame["yard"] = yard(target, lon, lat, ring, (spec.get("params") or {}).get("ground_reach_m", YARD_REACH_M))
@@ -308,7 +387,7 @@ def compile_architecture(context, buildings, geography, terrain=None):
         def compile_model():
             model = Model()
             recipes[spec["recipe"]](model, frame)
-            if not model.parts:
+            if not model.parts and spec["recipe"] != "grave_field":
                 raise ValueError(f"Empty landmark model for {target}.")
             return model.parts, model.ground_cover
 
@@ -318,6 +397,8 @@ def compile_architecture(context, buildings, geography, terrain=None):
             parts, ground_cover = recipe(root, spec, feature, frame, compile_model)
         else:
             parts, ground_cover = compile_model()
+        if not parts:
+            continue  # Tiny or completely occupied graveyard.
         if spec.get("fences"):
             from .fences import draw
             from .scene_tiles import elevation

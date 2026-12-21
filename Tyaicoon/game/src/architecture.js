@@ -294,6 +294,28 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
   return {geometry, finishes: null, tiers: {counts, sizes: tierSizes}};
 }
 
+// Repeated ground details share the complete, coloured prototype. A large enclosure can extend far
+// beyond its owner tile, so cull its instances in small groups. Sample ground once per rigid model.
+export function landmarkInstances(part, [ox, oz], elevation) {
+  const {geometry} = landmarkGeometry(part, () => [0, 0], () => 0);
+  geometry.computeBoundingBox();
+  const cells = new Map(), matrix = new THREE.Matrix4(), rotation = new THREE.Euler(), scale = new THREE.Vector3();
+  const bounds = new THREE.Box3();
+  for (const [dx, dz, yaw, sx, sy, sz, lean] of part.placements) {
+    const key = Math.round(dx / 240) + ',' + Math.round(dz / 240);
+    if (!cells.has(key)) cells.set(key, {matrices: [], box: new THREE.Box3()});
+    const cell = cells.get(key), x = ox + dx, z = oz + dz;
+    matrix.makeRotationFromEuler(rotation.set(0, yaw, lean, 'YXZ')).scale(scale.set(sx, sy, sz));
+    matrix.setPosition(x, elevation(x, z), z);
+    matrix.toArray(cell.matrices, cell.matrices.length);
+    cell.box.union(bounds.copy(geometry.boundingBox).applyMatrix4(matrix));
+  }
+  const instances = Array.from(cells.values(), ({matrices, box}) => ({
+    matrices: new Float32Array(matrices), bounds: [...box.min.toArray(), ...box.max.toArray()],
+  }));
+  return {geometry, instances};
+}
+
 // Materials for landmarkGeometry's finishes, created in group order as assembleLandmark always did.
 export function landmarkMaterials(finishes) {
   return finishes ? finishes.map(finishMaterial) : landmarkMaterial();

@@ -428,7 +428,26 @@ function* makeTileSteps(computed, tile, shared, {info = tile.v1 ? tileInfo(tile.
   };
   for (const item of computed.items) {
     yield;
-    if (item.type === 'mesh') {
+    if (item.instances) {
+      const prototype = geometry(item.geometry);
+      for (const {matrices, bounds} of item.instances) {
+        const mesh = new THREE.InstancedMesh(prototype, material(item.material), matrices.length / 16);
+        mesh.instanceMatrix.array.set(matrices);
+        mesh.castShadow = mesh.receiveShadow = true;
+        mesh.userData.architecture = tile.architecture[item.architecture];
+        mesh.userData.feature = resolve(item.feature);
+        mesh.boundingBox = new THREE.Box3(new THREE.Vector3().fromArray(bounds), new THREE.Vector3().fromArray(bounds, 3));
+        mesh.boundingSphere = mesh.boundingBox.getBoundingSphere(new THREE.Sphere());
+        // The level follows this patch's centre. Keep street-study visibility on the mesh itself.
+        const lod = new THREE.LOD();
+        lod.position.copy(mesh.boundingSphere.center);
+        mesh.position.copy(lod.position).negate();
+        lod.addLevel(new THREE.Group().add(mesh), 0);
+        lod.addLevel(new THREE.Object3D(), 320, 0.06);
+        group.add(lod);
+        lists.detailed.push(mesh);
+      }
+    } else if (item.type === 'mesh') {
       const mesh = new THREE.Mesh(geometry(item.geometry), material(item.material));
       if (item.castShadow) mesh.castShadow = true;
       if (item.receiveShadow) mesh.receiveShadow = true;
