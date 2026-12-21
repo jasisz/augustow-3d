@@ -86,5 +86,77 @@
   ],
   "how": "looks",
   "note": "narrow shop house with tall windows"
+ },
+ "439567049": {
+  "built": [
+   1950,
+   1975
+  ],
+  "how": "looks",
+  "note": "house of one storey and an attic, later clad in siding"
+ },
+ "439567135": {
+  "built": [
+   1975,
+   2000
+  ],
+  "how": "looks",
+  "note": "garages of bare concrete blocks"
+ },
+ "439564887": {
+  "built": [
+   1955,
+   1980
+  ],
+  "how": "looks",
+  "note": "house of one storey and an attic with a cross gable and a wall dormer"
+ },
+ "439567028": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "cube of two storeys with brick pilasters and a balcony"
+ },
+ "439567096": {
+  "built": [
+   2010,
+   2022
+  ],
+  "how": "looks",
+  "note": "cube of two storeys on a high base"
+ },
+ "439564872": {
+  "built": [
+   1950,
+   1975
+  ],
+  "how": "looks",
+  "note": "house with its gable to the street and a wing behind"
+ },
+ "268867026": {
+  "built": [
+   1960,
+   1985
+  ],
+  "how": "looks",
+  "note": "house of one storey and an attic with its gable to the old road"
+ },
+ "268867040": {
+  "built": [
+   1960,
+   1990
+  ],
+  "how": "looks",
+  "note": "long farm building under brown sheet"
+ },
+ "232510312": {
+  "built": [
+   2005,
+   2020
+  ],
+  "how": "looks",
+  "note": "restaurant under a hipped roof with a row of dormers"
  }
 }

@@ -18,7 +18,16 @@ DATES = {"439567086": (1995, 2015, "house of one storey and an attic under a hal
          "439567122": (2000, 2015, "office building with a glass corner"),
          "439567030": (1930, 1960, "small old house with its gable to the street"),
          "439567128": (1985, 2005, "shop building with its gable to the street"),
-         "245272681": (2000, 2015, "narrow shop house with tall windows")}
+         "245272681": (2000, 2015, "narrow shop house with tall windows"),
+         "439567049": (1950, 1975, "house of one storey and an attic, later clad in siding"),
+         "439567135": (1975, 2000, "garages of bare concrete blocks"),
+         "439564887": (1955, 1980, "house of one storey and an attic with a cross gable and a wall dormer"),
+         "439567028": (1970, 1990, "cube of two storeys with brick pilasters and a balcony"),
+         "439567096": (2010, 2022, "cube of two storeys on a high base"),
+         "439564872": (1950, 1975, "house with its gable to the street and a wing behind"),
+         "268867026": (1960, 1985, "house of one storey and an attic with its gable to the old road"),
+         "268867040": (1960, 1990, "long farm building under brown sheet"),
+         "232510312": (2005, 2020, "restaurant under a hipped roof with a row of dormers")}
 W, BROWN, DARK = "#f1efe8", "#7a4a30", "#4a3028"
 
 
@@ -269,4 +278,144 @@ def entries(h):
          roof=dict(overhang_m=.7, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=12.3, color="#3c4044",
                                               gable_windows=dict(count=3, width_m=.9, height_m=1.3, sill_m=8.1))]),
          blocks=blocks)
+
+    # --- Wojska Polskiego 57 (September 2024, the plate on the gate beside it reads 59): one storey and an attic clad in pale grey-beige
+    # horizontal siding under brown sheet, its gable to the street with a pent skirt of the same sheet across it at the top of the ground
+    # floor, two white windows below and one in the gable; a red brick chimney; a brown board fence. Frame: t along the gable end from
+    # the north-east.
+    siding, sheet = "#d8d2c0", "#6e4a3e"
+    town("439567049", "Dom w sidingu szczytem do ulicy, ul. Wojska Polskiego 57",
+         "one storey and an attic clad in pale grey-beige horizontal siding under brown sheet, its gable to the street with a pent skirt of the same sheet "
+         "across it at the top of the ground floor, two white windows below and one in the gable, windows along the south-west side; a red brick chimney; "
+         "a brown board fence. The number plate on the gate beside it reads 59; the map's 57 is kept. Seen: the gable end and the south-west side behind a "
+         "spruce, September 2024; the far side and the back are guesses.",
+         dict(wall=siding, side=siding, gable=siding, trim=siding, plinth="#8a8680", roof=sheet, frame=W, door="#6a4a3a", glass="#4d5a62", chimney="#8a4a3a"),
+         eave_m=3.2, plinth_m=.35, walls="timber", anchors=dict(front=[22.9702519, 53.8357795]),
+         storeys=[dict(sill_m=.9, height_m=1.3, width_m=1.0, bays_t_m=[2.8, 4.4])], front=dict(doors=[], balconies=[]),
+         roof=dict(overhang_m=.4, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=6.6, color=sheet,
+                                              gable_windows=dict(count=1, width_m=.9, height_m=1.1, sill_m=4.0))]),
+         facades=dict(right=dict(plain=True, openings=[dict(at_m=m, width_m=1.0, sill_m=.9, height_m=1.3, frame=W) for m in (2.5, 5.0, 7.5)])),
+         chimneys=[dict(t_m=5.0, d_m=4.0, top_m=7.4)], blocks=[slab(-.3, 10.6, -.7, 0, 2.95, 3.15, sheet)])
+
+    # --- The garages beside it (439567135, September 2024): a low row of bare grey concrete blocks under a flat roof, narrow end to the street.
+    town("439567135", "Garaże z pustaków przy Wojska Polskiego 57",
+         "a low row of garages of bare grey concrete blocks under a flat roof with a thin dark edge, its narrow end to the street. Seen: the end and the "
+         "north-east side over a fence, September 2024; the doors on the far side are guesses.",
+         dict(wall="#b8b4ac", side="#b8b4ac", gable="#b8b4ac", trim="#6a6a68", plinth="#9a968e", roof="#5a5a58", frame="#6a6a68", door="#7a7a76", glass="#4d5a62"),
+         eave_m=3.0, plinth_m=.1, walls="brick", anchors=dict(front=[22.9702413, 53.8356708]), storeys=[], front=dict(doors=[], balconies=[]),
+         roof=dict(overhang_m=.15, parts=[dict(kind="flat", ridge="parallel", ridge_m=3.0, eave_m=3.0)]),
+         facades=dict(left=dict(plain=True, openings=[dict(at_m=4.0, width_m=.9, sill_m=1.4, height_m=.6)])))
+
+    # --- Wojska Polskiego 55 (May 2026): one storey and an attic in mid sage green render under red-brown tiles; a narrow cross gable stands
+    # to the street at the left with small windows, the main roof runs along the street with a wall dormer at the right; white windows; a
+    # brown board fence on brick piers. Frame: t along the north-western front from the north-east.
+    green, tile = "#7f8e6c", "#8a4a3c"
+    town26("439564887", "Zielony dom z naczółkiem i lukarną, ul. Wojska Polskiego 55",
+           "one storey and an attic in mid sage green render under red-brown tiles; a narrow cross gable to the street at the left with small windows, the "
+           "main roof along the street with a gabled wall dormer at the right; white windows; a brown board fence on brick piers. Seen: the front from "
+           "across the road, May 2026; the sides and the back are guesses.",
+           dict(wall=green, side=green, gable=green, trim=green, plinth="#6a6a5a", roof=tile, frame=W, door="#5a3a2a", glass="#4d5a62", chimney="#8a4a3a"),
+           eave_m=3.6, plinth_m=.4, anchors=dict(front=[22.9712796, 53.8362308]),
+           storeys=[dict(sill_m=.9, height_m=1.3, width_m=.9, bays_t_m=[2.6, 6.3, 9.0])], front=dict(doors=[], balconies=[],
+                gables=[dict(t0_m=.3, t1_m=4.9, eave_m=3.6, peak_m=7.1, kind="gable", trim=False, roof_color=tile, window=dict(width_m=.5, height_m=.9, sill_m=4.6)),
+                        dict(t0_m=6.6, t1_m=9.6, eave_m=5.4, peak_m=6.8, kind="gable", trim=False, roof_color=tile, window=dict(width_m=1.0, height_m=1.2, sill_m=3.9))]),
+           roof=dict(overhang_m=.4, parts=[dict(kind="gable", ridge="parallel", ridge_m=7.1, color=tile)]),
+           chimneys=[dict(t_m=5.5, d_m=5.5, top_m=8.0)])
+
+    # --- Wojska Polskiego 55B (May 2026): a cube of two storeys in pale cream render under a hipped roof of dark grey tiles, with lesenes of
+    # dark red brick at the corners and round the right half; a balcony with a black scrolled railing across the right half over the recessed
+    # brown entrance; brown windows, a wide one of three lights on each floor at the right; two red brick chimneys. Frame: t along the
+    # north-western front from the north-east.
+    cream, slate, brick = "#ebdca2", "#4a4a4a", "#8a3a2e"
+    blocks = [slab(t0, t1, -.06, 0, .3, 6.3, brick, pattern="brick") for t0, t1 in ((.0, .4), (4.3, 4.75), (9.1, 9.5))]
+    blocks += [slab(4.3, 9.1, -.05, 0, 3.4, 6.3, brick, pattern="brick")] + balcony(4.2, 9.5, 3.15, 1.1, "#7a6a5a", "#202020", .12)
+    town26("439567028", "Kremowy dom z ceglanymi lizenami, ul. Wojska Polskiego 55B",
+           "a cube of two storeys in pale cream render under a hipped roof of dark grey tiles, with lesenes of dark red brick at the corners and round the "
+           "right half, its upper floor faced in the same brick; a balcony with a black scrolled railing across the right half over the recessed brown "
+           "entrance; brown windows, a wide one of three lights on each floor at the right; two red brick chimneys; a brown board fence. Seen: the front, "
+           "May 2026; the sides and the back are guesses.",
+           dict(wall=cream, side=cream, gable=cream, trim=cream, plinth="#9a8f80", roof=slate, frame=BROWN, door="#5a2e22", glass="#4d5a62", chimney="#8a4a3a"),
+           eave_m=6.4, plinth_m=.3, anchors=dict(front=[22.9706266, 53.8358728]),
+           storeys=[dict(sill_m=.9, height_m=1.45, width_m=1.15, bays_t_m=[2.1]), dict(sill_m=3.9, height_m=1.45, width_m=1.15, bays_t_m=[2.1]),
+                    dict(sill_m=.9, height_m=1.45, width_m=2.4, bays_t_m=[6.7]), dict(sill_m=3.9, height_m=1.45, width_m=2.2, bays_t_m=[6.4])],
+           front=dict(doors=[dict(t_m=3.65, width_m=1.0, height_m=2.2, steps=1)], balconies=[]),
+           roof=dict(overhang_m=.5, parts=[dict(kind="hip", ridge="parallel", ridge_m=8.7, color=slate)]),
+           chimneys=[dict(t_m=3.0, d_m=4.5, top_m=9.6), dict(t_m=6.5, d_m=4.5, top_m=9.6)], blocks=blocks)
+
+    # --- Wojska Polskiego 55C (May 2026): a new cube of two storeys over a high base in mid grey render under a low hipped roof of charcoal
+    # tiles; black window frames, the wide window upstairs at the left with a small black French railing, slatted blinds below; a stair with a
+    # black rail climbs to the door at the left side; a dark chimney. Frame: t along the north-western front from the north-east.
+    grey, coal = "#a9abad", "#3a3c3e"
+    blocks = [slab(.95, 3.3, -.15, -.1, 5.75, 6.65, "#1e1e1e")] + rail(.95, 3.3, -.14, 5.75, .9, "#1e1e1e", .12)
+    town26("439567096", "Szary dom na wysokim parterze, ul. Wojska Polskiego 55C",
+           "a new cube of two storeys over a high base in mid grey render under a low hipped roof of charcoal tiles; black window frames, a wide window "
+           "upstairs at the left behind a small black French railing; a stair with a black rail climbing to the door at the left side; a dark chimney. "
+           "Seen: the front and the north-east side, May 2026; the far side and the back are guesses.",
+           dict(wall=grey, side=grey, gable=grey, trim=grey, plinth="#8a8c8e", roof=coal, frame="#1e1e1e", door="#2a2a2a", glass="#4d5a62", chimney="#3a3c3e"),
+           eave_m=8.4, plinth_m=.6, anchors=dict(front=[22.9708096, 53.8359356]),
+           storeys=[dict(sill_m=3.0, height_m=1.4, width_m=2.4, bays_t_m=[2.1]), dict(sill_m=3.0, height_m=1.4, width_m=1.3, bays_t_m=[6.1]),
+                    dict(sill_m=5.8, height_m=1.5, width_m=2.4, bays_t_m=[2.1]), dict(sill_m=5.8, height_m=1.4, width_m=1.3, bays_t_m=[6.1])],
+           front=dict(doors=[], balconies=[]),
+           roof=dict(overhang_m=.5, parts=[dict(kind="hip", ridge="parallel", ridge_m=10.6, color=coal)]),
+           facades=dict(left=dict(plain=True, doors=[dict(t_m=2.0, width_m=1.0, height_m=2.2, steps=0)],
+                                  openings=[dict(at_m=m, width_m=.6, sill_m=s, height_m=1.3, frame="#1e1e1e") for m in (4.5, 7.0) for s in (3.0, 5.8)])),
+           blocks=blocks)
+
+    # --- Wojska Polskiego 53a (May 2026): a beige house with its gable to the street under red-brown tiles, a round-headed window in the gable
+    # and a small window below; behind it to the right a wing of two storeys under ochre tiles with its eaves to the street and white windows.
+    # Frame: t along the north-western front from the north-east.
+    beige, tile, ochre = "#e3cfa8", "#8a4636", "#c29a4a"
+    town26("439564872", "Beżowy dom szczytem do ulicy z oficyną, ul. Wojska Polskiego 53a",
+           "a beige house with its gable to the street under red-brown tiles, a round-headed window in the gable and a small window below; behind it to "
+           "the right a set-back wing of two storeys under ochre tiles with its eaves to the street and white windows. Seen: the gable end and the wing "
+           "over a hedge, May 2026; the sides and the back are guesses.",
+           dict(wall=beige, side=beige, gable=beige, trim=beige, plinth="#9a8f80", roof=tile, frame=W, door="#5a3a2a", glass="#4d5a62", chimney="#8a4a3a"),
+           eave_m=4.6, plinth_m=.4, anchors=dict(front=[22.9716896, 53.8362954]),
+           storeys=[dict(sill_m=1.0, height_m=1.2, width_m=.9, bays_t_m=[3.7, 9.0, 11.6]), dict(sill_m=3.2, height_m=1.1, width_m=1.0, bays_t_m=[9.0, 11.6])],
+           front=dict(doors=[], balconies=[]),
+           roof=dict(overhang_m=.4, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=8.3, rect_m=[0, 7.4, 0, 12.1], color=tile,
+                                                gable_windows=dict(count=1, width_m=.8, height_m=1.1, sill_m=5.4, arched=True)),
+                                           dict(kind="gable", ridge="parallel", ridge_m=7.6, rect_m=[7.4, 13.3, 5.0, 12.1], color=ochre)]),
+           chimneys=[dict(t_m=3.7, d_m=7.0, top_m=9.0)])
+
+    # --- Wojska Polskiego 62a by the junction (September 2024, mostly behind trees): one storey and an attic in pale cream render under
+    # red-brown tiles, its gable to the east with a window on each floor; a red brick chimney. Beside it a long farm building of grey-white
+    # render under brown sheet. Frame: t along the eastern gable end.
+    town("268867026", "Dom za drzewami przy węźle, ul. Wojska Polskiego 62a",
+         "one storey and an attic in pale cream render under red-brown tiles, its gable to the east with a window on each floor; a red brick chimney. "
+         "Seen: only the gable end between trees from the junction, September 2024; the rest is guessed.",
+         dict(wall="#e8e2d2", side="#e8e2d2", gable="#e8e2d2", trim="#e8e2d2", plinth="#9a968e", roof="#9a4a3a", frame=W, door="#5a4a40", glass="#4d5a62", chimney="#8a4a3a"),
+         eave_m=4.4, plinth_m=.4, anchors=dict(front=[22.9582516, 53.8327642]),
+         storeys=[dict(sill_m=1.0, height_m=1.3, width_m=1.1, bays_t_m=[3.5, 7.0])], front=dict(doors=[], balconies=[]),
+         roof=dict(overhang_m=.4, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=8.9, color="#9a4a3a",
+                                              gable_windows=dict(count=1, width_m=1.0, height_m=1.2, sill_m=5.4))]),
+         chimneys=[dict(t_m=4.0, d_m=6.0, top_m=9.8)])
+    town("268867040", "Długi budynek gospodarczy przy Wojska Polskiego 62a",
+         "a long farm building of grey-white render under brown sheet with its eaves to the yard, a few small windows and doors. Seen: its long side "
+         "beyond the house from the junction, September 2024; openings are guesses.",
+         dict(wall="#d8d6cf", side="#d8d6cf", gable="#d8d6cf", trim="#d8d6cf", plinth="#9a968e", roof="#6e4a3e", frame=W, door="#6a5a4a", glass="#4d5a62"),
+         eave_m=3.6, plinth_m=.3, anchors=dict(front=[22.9583018, 53.8330933]),
+         storeys=[dict(sill_m=1.4, height_m=.8, width_m=1.0)], bay_m=4.0, front=dict(doors=[dict(t_m=4.0, width_m=1.2, height_m=2.1)], balconies=[]),
+         roof=dict(overhang_m=.4, parts=[dict(kind="gable", ridge="parallel", ridge_m=7.1, color="#6e4a3e")]))
+
+    # --- Wojska Polskiego 74, the restaurant by the expressway junction (2025): one storey and an attic in cream render under hipped roofs of
+    # grey standing-seam sheet with snow rails; a row of gabled dormers with pairs of small windows along the front slope, the last one larger;
+    # big dark-framed windows on the ground floor; at the right a covered terrace on piers of dark clinker under a lower roof. The name board
+    # and the umbrellas are left out. Frame: t along the north-eastern front from the north-west.
+    cream, grey, clinker = "#eee6cf", "#5c5f62", "#4e4a48"
+    blocks = [slab(t - .3, t + .3, -3.2, -2.6, 0, 3.4, clinker, pattern="brick") for t in (22.0, 25.5, 29.0, 32.4)]
+    blocks += [slab(21.6, 33.0, -3.4, 0, 3.4, 3.65, grey)] + rail(21.7, 32.9, -3.3, 3.65, .9, "#3a3a3a", .14)
+    town("232510312", "Restauracja przy węźle, ul. Wojska Polskiego 74",
+         "a restaurant of one storey and an attic in cream render under hipped roofs of grey standing-seam sheet with snow rails; a row of gabled dormers "
+         "with pairs of small windows along the front slope, the last one larger; big dark-framed windows on the ground floor; a covered terrace on piers "
+         "of dark clinker under a flat roof with a railing at the right. The name board and the umbrellas are left out. Seen: the front from the car park, "
+         "2025; the sides and the back are guesses.",
+         dict(wall=cream, side=cream, gable=cream, trim=cream, plinth="#8a8680", roof=grey, frame="#2e3032", door="#2e3032", glass="#3d4850"),
+         eave_m=4.0, plinth_m=.3, anchors=dict(front=[22.9498051, 53.8281260]),
+         storeys=[dict(sill_m=.5, height_m=2.2, width_m=2.0, bays_t_m=[3.0, 6.5, 10.0, 13.5, 17.0])],
+         front=dict(doors=[dict(t_m=19.5, width_m=1.8, height_m=2.4, steps=0)], balconies=[]),
+         roof=dict(overhang_m=.5, parts=[dict(kind="hip", ridge="parallel", ridge_m=8.1, color=grey)],
+                   dormers=[dict(t_m=t, width_m=w, height_m=1.4, kind="gable", side="front") for t, w in ((5.0, 2.6), (9.5, 2.6), (14.0, 2.6), (18.8, 3.6))]),
+         blocks=blocks)
+
     return out

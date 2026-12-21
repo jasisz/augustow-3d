@@ -4,9 +4,9 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 
 | Część | pewne | częściowo | zgadnięte | brak |
 |---|---|---|---|---|
-| front | 3145 | 0 | 89 | 5366 |
-| boki | 2 | 980 | 2252 | 5366 |
-| tył | 0 | 56 | 3178 | 5366 |
+| front | 3154 | 0 | 90 | 5356 |
+| boki | 2 | 980 | 2262 | 5356 |
+| tył | 0 | 63 | 3181 | 5356 |
 | wiek | 117 | 3251 | 5018 | 214 |
 
 ## Zabytki
@@ -127,6 +127,7 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Kasztanowa (247403337) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84606, 22.99553 |
 | Dom, ul. Partyzantów (247405245) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84787, 22.99152 |
 | Dom, ul. Juliusza Słowackiego (439564835) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83633, 22.97285 |
+| Kremowy dom z ceglanymi lizenami, ul. Wojska Polskiego 55B (439567028) | front, boki, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.83583, 22.97065 |
 | Dom, ul. Wybickiego (246273490) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83881, 22.99369 |
 | Dom, ul. Juliusza Słowackiego (439564709) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83660, 22.97183 |
 | Dom, ul. Kasztanowa (247403331) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.84611, 22.99528 |
@@ -157,7 +158,6 @@ Plik robi `tools/rejestr.py`; pełny spis każdego budynku jest w `rejestr.json`
 | Dom, ul. Juliusza Słowackiego (440050061) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83311, 22.97345 |
 | Dom, ul. Juliusza Słowackiego (440050221) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83289, 22.97432 |
 | Pomarańczowy dom w szare pola, ul. Młodości 7 (439567132) | front, tył, wiek | zasłonięty, dorysowany z pomiaru | ocena po wyglądzie | 53.84216, 22.97164 |
-| Dom, ul. Juliusza Słowackiego (440049988) | front, boki, tył | zasłonięty, dorysowany z pomiaru | zdjęcie lotnicze z 1944 | 53.83324, 22.97399 |
 
 ## Stare domy bez pewnego frontu
 
