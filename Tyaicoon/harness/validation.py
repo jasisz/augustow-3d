@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 
+from shapely import make_valid
 from shapely.geometry import shape
 
 from .architecture import SURFACE_PATTERNS
@@ -66,7 +67,9 @@ def _validate_patterns(scene):
                 raise ValueError(f"Unknown landmark surface pattern {part['pattern']!r} for {spec.get('target')}")
 
 
-def validate_scene(scene, *, check_json=True):
+def validate_scene(scene, *, check_json=True, rounded=()):
+    """`rounded`: sections read back from binary tiles (tile_binary.py). The build checked their source; on the grid of the
+    tiles a neck or a hole a few millimetres wide can close, so there an area may touch itself."""
     if scene.get("version") != 1:
         raise ValueError("Expected a version 1 scene")
     for section in FEATURE_SECTIONS:
@@ -86,6 +89,8 @@ def validate_scene(scene, *, check_json=True):
             )
             if not point:
                 geom = shape(geometry)
+                if section in rounded and not geom.is_valid:
+                    geom = make_valid(geom, method="structure", keep_collapsed=False)
                 if geom.is_empty or not geom.is_valid or any(not math.isfinite(x) for x in geom.bounds):
                     raise ValueError(f"Invalid geometry for {f['id']}")
             if section == "geography":

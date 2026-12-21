@@ -21,7 +21,7 @@ from harness import parcel_trim, tile_binary, tile_packs
 from harness.context import ROOT
 from harness.package import runtime_files
 from harness.scene_tiles import Frame, load_bundle, reassemble, store
-from harness.validation import verify
+from harness.validation import validate_scene, verify
 
 FIXTURES = ROOT / "game" / "tests" / "fixtures"
 
@@ -145,6 +145,16 @@ class RoundTrip(unittest.TestCase):
         # A border shared by two parcels, or by one parcel in two tiles, is the same doubles.
         self.assertEqual(first[0]["geometry"]["coordinates"][0], first[1]["geometry"]["coordinates"][0][::-1])
         self.assertEqual(first[1]["geometry"], second[0]["geometry"])
+
+    def test_a_hair_wide_neck_may_close_in_a_packaged_parcel(self):
+        ring = [[0, 0], [1e-3, 0], [1e-3, 1e-3], [5e-4, 1e-3], [5e-4, 2e-8], [4e-4, 1e-3], [0, 1e-3], [0, 0]]
+        lawn = feature("lawn", dict(type="Polygon", coordinates=[ring]), 0, cover="lawn")
+        scene = dict(version=1, land_cover=dict(features=[lawn]))
+        validate_scene(scene)
+        scene["land_cover"]["features"] = [tile_binary.quantise_feature("land_cover", lawn)]
+        with self.assertRaisesRegex(ValueError, "Invalid geometry for lawn"):
+            validate_scene(scene)
+        validate_scene(scene, rounded=("land_cover",))
 
     def test_mesh_unit(self):
         part = dict(kind="mesh", vertices=[[0.00014, 0, 0], [1.23456, 0, 0], [1, 1, 0]], faces=[[0, 1, 2]])
