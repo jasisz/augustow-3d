@@ -102478,6 +102478,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-440236206": {
+   "absent": true,
+   "evidence": "Not a building: the map keeps here the rest of an older outline cut by the newer one of 3 Maja 41, an angle five metres deep along its front; Street View of September 2024 shows the bare pavement with young maples before the cream front of no. 41, and nothing else stands there.",
    "height_m": 11.2,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
@@ -105197,6 +105199,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-440236394": {
+   "absent": true,
+   "evidence": "Not a building: the map keeps here the rest of an older outline cut by the newer one of Nowomiejska 64, an angle along its street sides; Street View of August 2024 shows one low grey house on the corner of Dąbrowskiego, and nothing else stands there.",
    "height_m": 5.7,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
@@ -105545,6 +105549,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-440236416": {
+   "absent": true,
+   "evidence": "Not a building: the map keeps here the rest of an older outline cut by the newer one of Nowomiejska 58, an angle along its walls; Street View of August 2024 shows one white house beside no. 60 and its garden, and nothing else stands there.",
    "height_m": 5.2,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
@@ -111592,6 +111598,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-440237168": {
+   "absent": true,
+   "evidence": "Not a building: the map keeps here the rest of an older outline cut by the newer one of 3 Maja 53, an angle five metres deep along its front; Street View of September 2024 shows the bare pavement before the pale green front of no. 53, and nothing else stands there.",
    "height_m": 7.3,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
@@ -112121,6 +112129,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-440237242": {
+   "absent": true,
+   "evidence": "Not a building: the map keeps here the rest of an older outline cut by the newer one of 3 Maja 51, an angle four metres deep along its front; Street View of September 2024 shows the bare pavement before the white front of no. 51, and nothing else stands there.",
    "height_m": 10.2,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
@@ -129053,6 +129063,8 @@
    }
   },
   "building-osm-way-439609553": {
+   "absent": true,
+   "evidence": "Not standing: an empty yard behind a white wall on Rajgrodzka on Street View of September 2024 and 0-1 m above ground over the outline in the GUGiK survey of 2025-05-13, though the map still has it.",
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
    "finish": {
     "roof_color": "#3e4042",
