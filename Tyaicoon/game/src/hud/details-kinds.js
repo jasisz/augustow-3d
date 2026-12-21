@@ -10,7 +10,7 @@
 //            carry one; a richer thing spends its lines on itself
 //   city     legacy rotating line for kinds without discovery cards
 //   stories  optional longer notes. Short sourced threads are rendered in lines by discovery.js.
-//   note     for views that say "now" about vehicles: they follow the timetable, not a live position
+//   note     how the displayed times relate to the timetable and operator reports
 //   sources  the footnotes: who, when and how, identical sources sharing one numeral; past four, one publisher and date share one
 //            footnote; a line is never dropped to save a source line
 //
@@ -154,13 +154,13 @@ function buildingHeader(c) {
 // --- Stop ---------------------------------------------------------------------------------------------------------------------
 function stopLines(c) {
   const t = c.thing ?? {}, thing = [], place = [];
-  if (!t.stop) return {thing, place};          // no match in the timetable: place lines only (and the city line)
+  if (!t.stop && !c.transit?.next?.length) return {thing, place};          // no match in the timetable: place lines only (and the city line)
   const routes = val(t.routes) ?? {}, live = c.transit;
   const tt = sceneFact('Derived', 'gtfs', c.serviceDate ?? t.stop?.date);
   if (live?.next?.length) {
     const predicted = live.next.some(d => d.expected != null || d.cancelled);
     thing.push(line(c, 'next', 'Next', live.next.map(d => `${d.route} ${departureTime(d)}`).join(' · '), tt, {why: predicted
-      ? tr('Live where a time is followed by "sched." or "(live)" (vehicle positions and the operator\'s predictions), or marked "cancelled" by the operator; the others are scheduled departures.')
+      ? tr('Times marked "live" use operator reports. Other times follow the timetable unless cancelled.')
       : tr('Scheduled departures after the city time now; real delays are not known here.')}));
   }
   const refs = routeList(routes);
@@ -191,7 +191,7 @@ function vehicleLines(c) {
   const r = c.route, live = c.live ?? {}, thing = [];
   const tt = sceneFact('Derived', 'gtfs', c.serviceDate);
   if (live.nextStop) thing.push(line(c, 'nextStop', 'Next stop', live.nextTime ? tr('{place} at {time}', {place: live.nextStop, time: live.nextTime}) : live.nextStop, tt,
-    {action: live.nextStopId && c.nextStopSelectable ? {do: 'stop', id: live.nextStopId} : null, why: tr('From the simulated position on the scheduled trip.')}));
+    {action: live.nextStopId && c.nextStopSelectable ? {do: 'stop', id: live.nextStopId} : null, why: c.predicted ? tr('Arrival estimated from the latest operator report.') : tr('From the simulated position on the scheduled trip.')}));
   if (r) {
     const ends = val(r.ends);
     const route = [ends?.length === 2 ? tr('{from} to {to}', {from: ends[0], to: ends[1]}) : '', val(r.length_m) ? km(val(r.length_m)) : '', val(r.stops) ? trn(val(r.stops), '{n} stop', '{n} stops') : ''].filter(Boolean).join(', ');
@@ -355,6 +355,11 @@ export function buildDetails(sel) {
     thing = [...lead, ...extra, ...thing.filter(l => !ids.has(l.id))];
     place = place.filter(l => !ids.has(l.id));
   }
+  // The discovery preview may have rewritten the next stop. Mark its actual arrival in either layout.
+  if (c.type === 'vehicle' && c.predicted && c.live?.nextTime) {
+    const next = thing.find(item => item.id === 'nextStop');
+    if (next) next.text += ' (live)';
+  }
   const glosses = c.city?.cards?.glosses;
   for (const line of [...thing, ...place]) {
     const a = line.action;
@@ -396,7 +401,9 @@ export function buildDetails(sel) {
   const headerMark = marks[0];
   cited.forEach((l, i) => { l.mark = marks[i + 1]; });
   const sayNow = sel.type === 'vehicle' || (sel.type === 'stop' && thing.some(l => l.id === 'next' || l.id === 'discover-due'));
-  const note = sayNow ? tr('Follows the timetable for {date}, not a live position.', {date: dateText(sel.serviceDate) || tr('the service date')}) : null;
+  const prediction = c.predicted || c.transit?.next?.some(d => d.expected != null || d.cancelled);
+  const observation = c.observedTime ? tr('Last report at {time}.', {time: c.observedTime}) + ' ' : '';
+  const note = sayNow && prediction ? observation + tr('Predictions use operator reports. Vehicle movement is simulated.') : sayNow ? tr('Follows the timetable for {date}, not a live position.', {date: dateText(sel.serviceDate) || tr('the service date')}) : null;
   const outbuilding = Boolean(val(c.thing?.outbuilding));
 
   // A stop's kind from the modes that call there: "Bus and trolleybus stop".

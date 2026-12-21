@@ -5,10 +5,9 @@ import {streetTransit} from './transit-street.js';
 import {prefetchService} from './transit-service.js';
 import {installFleet} from './fleet-demo.js';
 import {buildStreetLighting} from './street-lighting.js';
-import {pointInRings} from './hydrography.js';
 import {setupWater} from './water-setup.js';
 import {remeasureOnBase} from './fountains.js';
-import {EDGE_SKIRT_COLOR, edgeSkirtMesh, tileEdgeSkirt} from './edge-skirt.js';
+import {EDGE_SKIRT_COLOR, edgeSkirtMesh, tileEdgeSkirt, wetNear} from './edge-skirt.js';
 import {startClock, startLight} from './city-clock.js';
 import {hexColor} from './start-time.js';
 import {surveyRequested} from './start-page.js';
@@ -40,6 +39,7 @@ import { createBaseLayer, releaseBaseWorker, warmBaseWorker } from './base-layer
 import { setGroundPatch, setNearGround } from './land-cover.js';
 import { createNearGround } from './near-ground.js';
 import { loadMassing } from './massing.js';
+import {consumeTicket} from './journey-ticket.js';
 import { prepareIntro, shotCamera, startIntro } from './intro.js';
 import './intro.css';
 import { HAZE2, haze2Length, patchFogChunk } from './haze2.js';
@@ -51,7 +51,7 @@ import { highlightLandmarks, clearLandmarkHighlight } from './architecture.js';
 import { buildGlow, createGlowMaterial, warmGlow } from './hud/selection-glow.js';
 import { createDetails } from './hud/details.js';
 import { createWalk } from './hud/walk.js';
-import { createTransitLookup, matchPlatform, clockText } from './hud/transit-lookup.js';
+import { createTransitLookup, serviceTimeText } from './hud/transit-lookup.js';
 import { createFacts, fetchJson as fetchFactsJson } from './hud/facts.js';
 import { SURFACE_WORDS, streetFactsFor } from './hud/details-kinds.js';
 import { flags as perfFlags, measureStream, createPerf, runBench, readScene, sceneReady, sceneFailed, exposeViewer, random as perfRandom, firstFrame, playable } from './perf.js';
@@ -71,14 +71,15 @@ import { fadePartner } from './hlod-fade.js';
 import { deferCreatives } from './outdoor-advertising.js';
 import './style.css';
 import {citySettings} from './city-settings.js';
-installSnow();
-dressTheSeason();
 
 const element = id => document.getElementById(id);
 // 'Color by facade evidence': the evidence status colours of the height mode; a rule that was a fallback stands out.
 const evidenceColors = Object.fromEntries(Object.entries(statuses).map(([status, {color}]) => [status, new THREE.Color(color)]));
 const reviewColor = new THREE.Color('#d6336c');
 const facadeEvidenceColor = fabric => fabric?.review ? reviewColor : evidenceColors[fabric?.evidence] ?? evidenceColors.Estimated;
+const travelEnabled = import.meta.env.VITE_CITY_TRAVEL === '1';
+const ticket = travelEnabled ? consumeTicket(new URL(location.href), history) : null;
+const revealCity = () => element('flight-transfer')?.dispatchEvent(new Event('ready'));
 const params = new URLSearchParams(location.search);
 const sceneUrl = params.get('scene') || import.meta.env.VITE_DEFAULT_SCENE || citySettings.scene;
 const mapStatus = element('scene-status');
@@ -130,7 +131,7 @@ document.title = pageTitle();
 // at the home view; Home still goes home.
 // `photo=lon,lat,height,heading,tilt,fov,roll` stands at a point instead, with any lens (camera-rig.js hold).
 const sharedPhoto = surveyMode ? null : decodePhoto(params.get('photo'));
-const sharedCamera = surveyMode ? null : sharedPhoto
+let sharedCamera = surveyMode ? null : sharedPhoto
   ? {lon: sharedPhoto.lon, lat: sharedPhoto.lat, distance: 200, azimuth: -sharedPhoto.heading, polar: 1.4}
   : decodeCamera(params.get('cam'));
 if (params.get('hud') === '0') document.body.classList.add('no-hud');
@@ -251,10 +252,12 @@ const hazeRange = d => hazeFor(PROFILES[profile.name], d);
 // chunk is not patched and today's haze runs unchanged.
 const haze2 = !surveyMode && params.get('haze') === '2' && massingOn;
 // The opening sequence (intro.js): ?intro=1 with ?massing=1 in the game view; off by default.
-const introFlag = !surveyMode && ['1', '2'].includes(params.get('intro')) && params.get('massing') === '1';  // 2: the ripple
+let introFlag = !surveyMode && ['1', '2'].includes(params.get('intro')) && params.get('massing') === '1';  // 2: the ripple
 let introState = null, introRun = null;
 const haze2Cap = profile.massing?.hazeCap ?? HAZE2.cap;
 if (haze2) patchFogChunk(THREE.ShaderChunk, haze2Cap);
+installSnow();
+dressTheSeason();
 const viewRadius = d => loadRadiusFor(profile, d);
 const DEFAULT_SUN = new THREE.Vector3(-0.65, 0.9, -0.38);
 
@@ -646,7 +649,15 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
 
 async function loadViewer(data, baseUrl) {
   if (!data.base?.file || data.base.version !== 1 || params.get('base') === '0') withoutMassing(graphics);
-  await applyNightLook(data, params);
+  const incomingTicket=sharedCamera ? null : ticket;
+  const travel = travelEnabled && !surveyMode && params.get('hud')!=='0' && data.airfield_network
+    ? import('./journey-view.js').then(({prepareJourney})=>prepareJourney(incomingTicket,data))
+      .catch(error=>{console.warn('Intercity travel unavailable',error);return null;}) : null;
+  const [,incoming]=await Promise.all([applyNightLook(data, params),incomingTicket && travel]);
+  if (incoming?.arrival) {
+    introFlag=false;
+    sharedCamera={...incoming.arrival.here,distance:700,azimuth:0,polar:.85};
+  }
   const scene = new THREE.Scene();
   // The world origin never moves. Re-composing this identity every frame would force
   // a world-matrix multiply on every static building, even in hidden cached tiles.
@@ -1068,16 +1079,6 @@ async function loadViewer(data, baseUrl) {
   if (!streaming.v1Scene && base?.clipBeyondDrawn && params.get('edgeSkirt') !== '0') {
     const edgeMaterial = base.clipBeyondDrawn(new THREE.MeshStandardMaterial({color: EDGE_SKIRT_COLOR, roughness: 1, side: THREE.DoubleSide}));
     const edges = new Map();
-    // Water surfaces whose bounds reach the square, so each sample tests a few rings, not the whole city's.
-    const wetNear = square => {
-      if (!aquatic.water?.surfaces) return null;
-      const [x0, z0, x1, z1] = square, near = [];
-      for (const surface of aquatic.water.surfaces) {
-        const b = surface.bounds;
-        if (b[0] <= x1 && b[2] >= x0 && b[1] <= z1 && b[3] >= z0) near.push(surface.rings);
-      }
-      return near.length ? (x, z) => near.some(rings => pointInRings(x, z, rings)) : null;
-    };
     const edgeFor = record => {
       const group = record.result?.group;
       if (!group || edges.has(record) || !record.square || !record.result.elevation) return;
@@ -1086,7 +1087,7 @@ async function loadViewer(data, baseUrl) {
       const tileHeight = (x, z) => { const h = record.result.elevation(x, z); return Number.isFinite(h) ? base.blendElevation(x, z, h) : h; };
       const arrays = tileEdgeSkirt(record.square, tileHeight, base.elevation,
         // Parents are seen from farther: the step doubles per level (5 m on a leaf, 10 m on L1, 20 m on L2).
-        {wetAt: wetNear(record.square), origin: [group.position.x, group.position.z], step: 5 * 2 ** (record.entry?.level ?? 0),
+        {wetAt: wetNear(aquatic.water?.surfaces, record.square), origin: [group.position.x, group.position.z], step: 5 * 2 ** (record.entry?.level ?? 0),
           grounds: record.entry?.parent ? (record.entry.leaves ?? []).map(leaf => streaming.manager.records.get(`${leaf.column ?? 0},${leaf.row ?? 0}`)?.square).filter(Boolean) : null});
       const mesh = arrays ? edgeSkirtMesh(arrays, edgeMaterial) : null;
       measureStream(`edge ${record.key}`, {start: started, end: performance.now(),
@@ -1131,7 +1132,28 @@ async function loadViewer(data, baseUrl) {
   }
   streaming.onVisualChange(render);
   const clock = startClock(clockData,scene,renderer,cascades,hemisphere,lighting,model,render,streaming.advertising,streaming.airfield,showDate);
+  if (clock) citySettings.clockReady?.({clock, sceneUrl, surveyMode});
   let fleetPreview, scheduled, displayBodies=[];
+  // Aircraft and paint are optional. A scene without a timetable requests no flight modules.
+  let flights=null,flightError=null,journey=null;
+  function disableFlights(error) {
+    flightError=String(error?.message??error);
+    console.warn('Flight layer unavailable:',flightError);
+    flights?.dispose();
+    flights=null;
+  }
+  if (clock && data.flight_day && data.airfield_network) {
+    import('./flight-entry.js').then(async ({loadFlightLayer})=>{
+      const layer=await loadFlightLayer({scene,block:data.flight_day,baseUrl,airfields:data.airfield_network,
+        clock,redraw:render,showBoard:!surveyMode && params.get('hud')!=='0',
+        boardUrl:import.meta.env?.VITE_FLIGHT_BOARD_URL,boardAirport:import.meta.env?.VITE_FLIGHT_BOARD_AIRPORT,
+        boardSource:import.meta.env?.VITE_FLIGHT_BOARD_SOURCE,
+        frame:streaming.sceneFrame,datum:data.terrain?.datum_m,elevation:model.elevation,profile,date:clock.serviceDate()});
+      if(discarded) { layer.dispose(); return; }
+      flights=layer;
+      render();
+    }).catch(disableFlights);
+  }
   const ride = !surveyMode && params.get('hud') !== '0' ? createRide({
     controls, camera, reducedMotion, button:element('ride-button'),
     getTransit:()=>scheduled, onStart:()=>detailsView?.close()
@@ -1144,6 +1166,8 @@ async function loadViewer(data, baseUrl) {
     discarded = true;
     visitEffect?.(controls.target, true, performance.now());
     visitEffect = null;
+    journey?.dispose();
+    flights?.dispose();
     operatingTraffic?.dispose?.();
     base?.stopWorker();
     nearGround?.stopWorkers();
@@ -1222,6 +1246,7 @@ async function loadViewer(data, baseUrl) {
     loadSteps.push({step: 'Playable', ms: Math.round(performance.now())});
     if (surveyMode) return;
     mapStatus.hidden = true;
+    if (!travel || !ticket) revealCity();
     mapStatus.classList.remove('status-corner');
   });
   // After the other listeners of the same event have added their objects (stops, fleet, lighting).
@@ -1327,7 +1352,7 @@ async function loadViewer(data, baseUrl) {
     if (scenery && aquatic.water?.tick(time, camera, 0)) render();
     if (scenery && aquatic.fountains?.tick(time, camera, 0)) render();
     const yard=fleetPreview?.tick(time);
-    let moved=false;
+    let moved=false, trafficChanged=false;
     // Commit both fleets together; a newly available bus pose also invalidates
     // the car layout when the clock is paused.
     if(!yard && beat){
@@ -1335,14 +1360,16 @@ async function loadViewer(data, baseUrl) {
       const t0=roadCost?performance.now():0;
       moved=Boolean(scheduled?.tick(time));
       const t1=roadCost?performance.now():0;
-      const drew=traffic?.(time,moved);
+      trafficChanged=traffic?.(time,moved);
       if(roadCost){roadCost.transitMs+=t1-t0;roadCost.trafficMs+=performance.now()-t1;roadCost.ticks++;}
-      if(drew || moved)render();
+      if(trafficChanged || moved)render();
     }
     ride?.frame(time);
     refreshMoving(time);
     perf?.tick(time);
+    journey?.paint(time,sunVector.y<0);
     controls.update();
+    const movingView = cameraMoved && !perfFlags.shots && !yard;
     if (measureMotion) motion.frame(time, cameraMoved && !document.hidden && !introRun?.active());
     cameraMoved = false;
     updateHaze();
@@ -1368,6 +1395,11 @@ async function loadViewer(data, baseUrl) {
     if (farTraffic) farTraffic.group.visible=traffic.enabled();
     if (farTraffic?.group.visible && farTraffic.frame(camera, clock?.seconds() ?? 43200, sunVector, renderer.domElement.height, time,
       clock?.speed ?? 0) && scenery) { lastFarFrame = time; dirty = true; }
+    if (flights && !yard && (dirty || beat && !clock.paused)) {
+      flights.setInJourney(Boolean(journey?.active()));
+      try { if(!journey?.active() && flights.frame(camera,clock.localSeconds(),sunVector.y<0,clock.serviceDate())) dirty=true; }
+      catch(error) { disableFlights(error); }
+    }
     // Let a stationary view shed hidden tiles after their grace period, even with the clock stopped.
     if (secrets?.animate(time)) dirty=true;
     if (visitEffect && visitEffect(controls.target, yard || introRun?.active() || !showBuildings.checked, time) === false) visitEffect = null;
@@ -1390,7 +1422,7 @@ async function loadViewer(data, baseUrl) {
       model.updateVegetation(camera);
       model.updateThinStreet(camera, thinStreetPixels, renderer.domElement.height);
       model.updateLandmarkDetail(camera, landmarkDetailPixels, renderer.domElement.height);
-      cascades.update(camera);
+      cascades.update(camera, movingView && Boolean(trafficChanged || moved));
     }
     secrets?.update(controls.target, yard || introRun?.active() || !showBuildings.checked);
     if (!globalThis.__bisect.has('noDraw')) drawGame(yard);
@@ -2021,6 +2053,7 @@ async function loadViewer(data, baseUrl) {
 
   async function pickAt(position,refined,padding) {
     if (!surveyMode) return pickInGame(position, refined, null, padding);
+    if (!refined && flights?.pick(position,camera,renderer.domElement,padding)) { selectMesh(null); return; }
     const revision = ++pickRevision;
     ensurePickBVH(pickRoots());  // geometry that appeared since (street space rebuilt, new tiles)
     ray.setFromCamera(position, camera);
@@ -2097,6 +2130,10 @@ async function loadViewer(data, baseUrl) {
     const revision = ++pickRevision;
     if (!refined) pickStats.clicks++;
     let chosen = gameCandidate(position, true, false, refined);
+    if (!refined && flights?.pick(position,camera,renderer.domElement,padding,chosen?.hit?.distance)) {
+      if (selectedFeature) selectMesh(null);
+      return;
+    }
     if (!refined && secrets?.pick(position,padding,chosen)) {
       if (selectedFeature) selectMesh(null);
       goalsApi?.complete('select');
@@ -2125,7 +2162,11 @@ async function loadViewer(data, baseUrl) {
       chosen = distantCandidate(far) ?? (chosen && chosen.hit.distance > far.hit.distance + BEHIND_M ? null : chosen);
     }
     // Empty space: the ground, something unnamed, nothing at all.
-    if (!chosen || chosen.ground || !chosen.type) { if (selectedFeature) selectMesh(null); return; }
+    if (!chosen || chosen.ground || !chosen.type) {
+      if (journey?.pick(position,renderer.domElement)) return;
+      if (selectedFeature) selectMesh(null);
+      return;
+    }
     // A garage, a shed, a footprint under 60 m²: the facts flag it as an outbuilding and it is empty space too. The tile's facts are
     // loaded first (once per tile; the camera has already asked for the tiles around it).
     if (chosen.type === 'building' && !chosen.moving && facts.available) {
@@ -2175,17 +2216,20 @@ async function loadViewer(data, baseUrl) {
   // What the description of a kind needs beyond the feature's own attributes: the facts of its tile, the timetable, the clock.
   function enrichDetails(sel) {
     const env = {id: sel.id, seconds: clock.seconds(), serviceDate: fc.serviceDate, city: fc.city, sources: fc.sources, cityName: facts.cityName() ?? String(data.title ?? '').replace(/\s+street atlas$/i, '')};
-    if (!facts.available) return env;
+    // A timetable can change independently of the optional facts archive.
+    if (!facts.available && sel.type !== 'stop' && sel.type !== 'vehicle') return env;
+    env.serviceDate = scheduled?.index?.data.date ?? fc.serviceDate;
     const point = selectedOrigin?.point;
     if (point) env.origin = model.unproject?.(point[0], point[2]);
     const pending = [];
-    if (!fc.city) pending.push(once('city'));
-    if (!fc.sources) pending.push(once('sources'));
-    if (!fc.serviceDate) pending.push(onceManifest());
-    if (!fc.serviceDate) { env.ready = Promise.all(pending); return env; }   // the grid is known once the manifest is
+    if (facts.available) {
+      if (!fc.city) pending.push(once('city'));
+      if (!fc.sources) pending.push(once('sources'));
+      if (!fc.serviceDate) { pending.push(onceManifest()); env.ready = Promise.all(pending); return env; }
+    }
     const feature = sel.record ?? sel.feature, props = feature?.properties ?? {};
     // The routes file serves the busiest-route line of the transit pools and a bus's own route.
-    if ((sel.type === 'vehicle' || sel.type === 'stop') && !fc.routes) pending.push(once('routes'));
+    if (facts.available && (sel.type === 'vehicle' || sel.type === 'stop') && !fc.routes) pending.push(once('routes'));
     env.routes = fc.routes;
     if (sel.type === 'vehicle') {
       const rows = props.inspectionRows ?? {}, ref = rows.Route, mode = props.kind;
@@ -2195,12 +2239,20 @@ async function loadViewer(data, baseUrl) {
       if (trip && props.nextStopId) {
         const stops = scheduled.index.data.patterns[trip[4]]?.stops ?? [], now = env.seconds;
         const at = stops.map((id, i) => [id, trip[5][i * 2]]).filter(([id]) => id === props.nextStopId).map(([, t]) => t);
-        nextTime = at.length ? clockText(at.find(t => t >= now - 60) ?? at[0]) : null;
+        const delay = scheduled.live?.delayOf(trip[0])?.delay;
+        const format = serviceTimeText(scheduled.index.data);
+        const arrival = at.find(t => t + (delay ?? 0) >= now - 60) ?? at[0];
+        if (at.length) nextTime = format(arrival + (delay ?? 0));
+        env.predicted = Number.isFinite(delay);
+        const observed=scheduled.live?.observedAt?.(trip[0]);
+        const zone=scheduled.index.data.serviceTimeZone;
+        if (zone && Number.isFinite(observed)) env.observedTime=new Intl.DateTimeFormat('en-GB',
+          {timeZone:zone, hourCycle:'h23', hour:'2-digit', minute:'2-digit', second:'2-digit'}).format(observed*1000);
       }
       env.live = {nextStop: rows['Next stop'], nextStopId: props.nextStopId, nextTime, mode, ref};
       env.nextStopSelectable = Boolean(props.nextStopId && lookup && platformOf(props.nextStopId));
     } else {
-      const cell = tileCellOf(sel.feature);
+      const cell = facts.available && tileCellOf(sel.feature);
       if (cell) {
         if (!facts.settled(cell)) for (const [dc, dr] of facts.around) pending.push(facts.tile(cell[0] + dc, cell[1] + dr));
         env.thing = facts.thing(cell, sel.feature.id);
@@ -2213,10 +2265,11 @@ async function loadViewer(data, baseUrl) {
       }
       if (sel.type === 'stop') {
         const lookup = lookupOf(), at = sel.feature?.geometry?.coordinates, name = props.name;
-        const platformId = env.thing?.stop?.value?.stop ?? props.gtfsId;
+        const platformId = lookup?.indexed ? lookup.platformStop(sel.feature)
+          : props.gtfsId ?? env.thing?.stop?.value?.stop;
         // Live delays (transit-live.js) give predicted times on the board while the feed is fresh and the clock live.
         const delayOf = scheduled?.live ? id => scheduled.live.delayOf(id) : null;
-        if (lookup && (name || platformId) && Array.isArray(at)) env.transit = lookup.atStop(name, at[0], at[1], env.seconds, 4, platformId, delayOf);
+        if (lookup && (platformId != null || (!lookup.indexed && name)) && Array.isArray(at)) env.transit = lookup.atStop(name, at[0], at[1], env.seconds, 4, platformId, delayOf);
       }
     }
     if (fc.city?.cards && (sel.type === 'vehicle' || sel.type === 'stop')) {
@@ -2256,8 +2309,7 @@ async function loadViewer(data, baseUrl) {
   }
   // The mapped platform that is a stop of the timetable, with its frame, if its tile is loaded; null otherwise.
   function platformOf(id) {
-    const lookup = lookupOf(), stop = lookup?.stop(id);
-    const feature = stop && matchPlatform(stop, sceneFeatures('geography').filter(f => f.properties.platformVersion));
+    const feature = lookupOf()?.platformForStop(id, sceneFeatures('geography').filter(f => f.properties.platformVersion));
     const frame = feature && model.streetSpace.userData.stopFrames?.get(feature.id);
     return frame ? {feature, frame} : null;
   }
@@ -2501,6 +2553,13 @@ async function loadViewer(data, baseUrl) {
   const mode = Object.hasOwn(pools, requested) && pools[requested].length ? requested : '';
   changeMode(mode, params.get('view'));
   viewPlaced();
+  if (travel) Promise.all([travel,firstPlayable]).then(([setup])=>{
+    if (!setup || discarded) return;
+    journey=setup.install({scene,camera,controls,frame:streaming.sceneFrame,model,
+      select:()=>selectMesh(null),reducedMotion,redraw:render});
+    journey.arrive();
+    render();
+  }).catch(error=>console.warn('Airport unavailable',error)).finally(revealCity);
   if (introFlag) {
     introState ??= prepareIntro({data, baseUrl, params, project: model.project, builder: streaming.builder});
     if (introState) introRun = startIntro(introState, {scene, camera, controls, streaming, getMassing: () => massing, homePose, render,
@@ -2652,6 +2711,7 @@ async function loadViewer(data, baseUrl) {
       // the area sets realtime.onByDefault; ?live=0 keeps the timetable (docs/LIVE_TRANSIT.md, limits).
       realtime:(()=>{const ask=new URLSearchParams(location.search).get('live'),feed=data.liveTransit?.realtime;
         return feed && (ask==='1' || (ask!=='0' && feed.onByDefault===true)) ? feed : null;})(),
+      transitFetch:citySettings.transitFetch,
       liveMinInterval:profile.liveTransitMinInterval ?? 0,
 
       roads:streaming.v1Scene ? sceneFeatures('geography') : () => sceneFeatures('geography'),camera,controls,clock}).catch(error => {
@@ -2738,10 +2798,13 @@ async function loadViewer(data, baseUrl) {
     // Base layer (L0) state and the haze colour (sRGB hex), for check-base.mjs.
     base: () => base ? {...base.stats(), rect: base.rect()} : null,
     hazeColor: () => '#' + scene.fog.color.getHexString(),
+    flights: () => flights?.stats() ?? (flightError ? {error:flightError} : null),
     // Near-ground state (default; null with ?ground=1): tiles attached, class maps loaded, bytes, GPU bytes, atlas size and build time.
     nearGround: () => nearGround?.stats() ?? null,
     // Airfield lights: tiles with lights, lights loaded and drawn, the device cap, draw calls (airfield-lights.js).
     airfieldLights: () => streaming.airfield.stats(),
+    // Airfield objects: rows, instances drawn, the device cap, draw calls, triangles, mast pools (airfield-objects.js).
+    airfieldObjects: () => streaming.airfieldObjects.stats(),
     loadSteps: () => loadSteps.map(entry => ({...entry})),
     // Where a stop's marker belongs on the screen (CSS px, page coordinates): over its own shelter or sign, whatever stands in front of it.
     stopAnchor: id => {
@@ -2890,6 +2953,10 @@ async function loadViewer(data, baseUrl) {
       return true;
     },
   } : {};
+  // ?airfieldNetwork=1: the taxi graph, stands, holds and exits drawn over the airfield (airfield-network-debug.js). Loaded on
+  // demand behind the flag, so nothing of it is in an ordinary visit.
+  if (params.get('airfieldNetwork') === '1' && data.airfield_network) import('./airfield-network-debug.js').then(({installAirfieldNetworkDebug}) =>
+    installAirfieldNetworkDebug({block: data.airfield_network, model, scene, camera, controls, canvas: renderer.domElement, render, params}));
   if (perfFlags.bench) runBench(perf, {renderer, camera, controls, model, data: benchData, roads, setView, cascades, ...benchStops});
   // ?perf=report: the same route in the game view, then the on-device report (perf-report.js). The view presets
   // jump instead of flying, as they do in the benchmark; the device profile stays the one chosen for this device.
@@ -2921,6 +2988,10 @@ async function openTiles(data, baseUrl, scene, primeView = () => null, onStreami
     idleUnloadMs: profile.idleUnloadSeconds * 1000, graceMs: profile.tileGraceSeconds * 1000,
     unloadFactor: profile.unloadRadiusFactor, maxParentLevel: profile.maxParentLevel, maxParentBuilds: profile.maxParentBuilds,
     maxHeavyBuilds: params.has('heavyBuilds') ? Number(params.get('heavyBuilds')) : profile.maxHeavyBuilds,
+    // ?reachLeaves=N overrides the profile's limit on leaves wanted only for the reach of a long street (comparisons);
+    // ?reachLeaves=off keeps every one and switches the budget and ceiling rules for them off.
+    maxReachLeaves: params.has('reachLeaves') && params.get('reachLeaves') !== 'off' ? Number(params.get('reachLeaves')) : params.get('reachLeaves') === 'off' ? Infinity : profile.maxReachLeaves,
+    reachManaged: params.get('reachLeaves') === 'off' ? false : undefined,
     heavyBuildBytes: params.has('heavyMb') ? Number(params.get('heavyMb')) * 1048576 : undefined, onEvent: flightRecorder?.record,
     startAllowanceBytes: (params.has('startAllowanceMb') ? Number(params.get('startAllowanceMb')) : profile.tileStartAllowanceMb) * 1048576,
     minShowMs: (params.has('minShow') ? Number(params.get('minShow')) : profile.tileMinShowSeconds) * 1000,
@@ -2977,9 +3048,12 @@ try {
   if (!surveyMode && params.get('base') !== '0') warmBaseWorker();
   // The manifest selects content-hashed tile files and the current set of
   // baked parents. Revalidate it even when an older release is still cached.
-  const response = await fetch(sceneUrl, {cache: 'no-cache'});
-  if (!response.ok) throw new SceneError(tr('Scene request failed ({status}).', {status: response.status}));
-  const data = await readScene(response);
+  const readManifest = async url => {
+    const response = await fetch(url, {cache: 'no-cache'});
+    if (!response.ok) throw new SceneError(tr('Scene request failed ({status}).', {status: response.status}));
+    return readScene(response);
+  };
+  const data = await (citySettings.openScene?.(sceneUrl, readManifest) ?? readManifest(sceneUrl));
   if (data.version === 2 && data.kind === 'street-atlas') {
     const {showAtlas, streetScene} = await import('./street-atlas.js');
     if (params.get('street') === '1') {
@@ -3003,6 +3077,7 @@ try {
   }
 } catch (error) {
   console.error(error);
+  revealCity();
   window.__postcard?.end(false);
   sceneFailed(error);
   statusStep.textContent = `${surveyMode ? tr('Could not open the city survey.') : tr('Could not open the city.')} ${failureText(error)}`;

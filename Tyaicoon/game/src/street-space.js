@@ -121,6 +121,7 @@ export function createStreetMaterials() {
         kind,
         new THREE.MeshStandardMaterial({
           color: colors[kind] ?? '#ffffff',
+          vertexColors: kind === 'unpaved',
           alphaTest: kind.startsWith('face:') ? .5 : 0,
           roughness: 1,
           side: THREE.DoubleSide,
@@ -140,7 +141,7 @@ export function createStreetMaterials() {
   };
 }
 // A batch can include paths and carriageways with the same finish. Keep their shared surface clear.
-const cleared = new Set(['asphalt', 'stone', 'lightSetts', 'pavement', 'concrete', 'gravel', 'earth', 'sand', 'lawn',
+const cleared = new Set(['asphalt', 'stone', 'lightSetts', 'pavement', 'concrete', 'gravel', 'earth', 'sand', 'lawn', 'unpaved',
   'roadSetts', 'roadPavers', 'cobbles', 'timber', 'marking', 'transit', 'cycle', 'cyclePavers', 'wire', 'stopSign']);
 // Street surfaces of different kinds overlap at the same height where mapped ways cross or run side by
 // side (a cycleway over a footway, a footway over an earth path, light setts over setts). Their depths then
@@ -230,6 +231,32 @@ export function buildStreetSpace(features, project, elevation, roadDecks = new M
   return makeStreetSpace(computeStreetSpace(features, project, elevation, roadDecks));
 }
 
+// Only these surfaces have the same snow treatment, depth offset and visibility rules and use no map.
+// Replace the unused UVs with linear colours. Keep each kind's triangle order and feature boundaries.
+const unpavedKinds = new Set(['earth', 'sand', 'lawn']);
+function unpavedSurface(parts) {
+  const positions = new Float32Array(parts.reduce((sum, [, batch]) => sum + batch.pos.length, 0));
+  const colours = new Float32Array(positions.length);
+  const features = [], ends = [];
+  let offset = 0;
+  for (const [kind, batch] of parts) {
+    positions.set(batch.pos, offset);
+    const colour = new THREE.Color(colors[kind]);
+    for (let i = offset; i < offset + batch.pos.length; i += 3) colour.toArray(colours, i);
+    for (let i = 0; i < batch.ends.length; i++) {
+      features.push(batch.features[i]);
+      ends.push(offset / 9 + batch.ends[i]);
+    }
+    offset += batch.pos.length;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colours, 3));
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  return {kind: 'unpaved', geometry, features, ends};
+}
+
 // Compute part (worker-safe). Features marked `context` (copies of neighbouring tiles' streets,
 // docs/MUNICIPAL.md) take part in every query: junction degree, mapped-path sidewalk suppression,
 // stop orientation, kerb frames and the paving index behind pavingAt. They emit no faces or instances.
@@ -242,7 +269,8 @@ export function buildStreetSpace(features, project, elevation, roadDecks = new M
 // or wire strip drops the sample points that lie within this distance, in plan and in height, of the line through the
 // points that stay (thinKeep); a kerb run is then one strip from one gap to the next instead of 4 m pieces. Ignored
 // where dropBelow is set (parents).
-export function computeStreetSpace(features, project, elevation, roadDecks = new Map(), {uvOrigin = [0, 0], dropBelow = 0, stripTolerance = 0, deckSides} = {}) {
+export function computeStreetSpace(features, project, elevation, roadDecks = new Map(),
+  {uvOrigin = [0, 0], dropBelow = 0, stripTolerance = 0, mergeUnpaved = false, deckSides} = {}) {
   const tolerance = !dropBelow && stripTolerance > 0 ? stripTolerance : 0;
   const stats = {};
   const batches = new Map(),
@@ -876,7 +904,12 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
     }
   }
   const surfaces = [];
+  const unpavedBatches = mergeUnpaved ? [...batches].filter(([kind]) => unpavedKinds.has(kind)) : [];
   for (const [kind, batch] of batches) {
+    if (unpavedBatches.length > 1 && unpavedKinds.has(kind)) {
+      if (kind === unpavedBatches[0][0]) surfaces.push(unpavedSurface(unpavedBatches));
+      continue;
+    }
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(batch.pos, 3));
     geometry.setAttribute('uv', new THREE.Float32BufferAttribute(batch.uv, 2));
