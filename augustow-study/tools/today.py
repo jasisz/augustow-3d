@@ -12784,7 +12784,7 @@ def _house_kit(h, street, spots, SEEN):
     def put(o, key, name, wall, roof, plinth, look, note, age, extra=""):
         way, lon, lat = spots[key]
         panes = [a["color"] for a, b in zip(o.j.blocks, o.j.blocks[1:]) if b.get("color") == "#4a555b"]
-        o.frame = max(set(panes), key=panes.count) if panes else white
+        o.frame = max(panes, key=panes.count) if panes else white
         sides(o, key)
         attic(o, SEEN.get(key, ()))
         told = sorted(SEEN.get(key, ()))
