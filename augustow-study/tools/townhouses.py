@@ -4459,9 +4459,15 @@ for _e in E:                                       # the sides in one order, so 
     if isinstance(_f := _e["params"].get("facades"), dict):
         _e["params"]["facades"] = {_s: _f[_s] for _s in sorted(_f, key=lambda s: (("front", "right", "back", "left").index(s) if s in ("front", "right", "back", "left") else 9, s))}
 path = "architecture.json"
-old = json.load(open(path))
-keep = [e for e in old if e["recipe"] not in ("town_house", "estate_block")]
+# architecture.json is written here and in monuments.py, and is not in the repository (spis_modeli.py). What no script makes,
+# the basilica, is in architecture-own.json; the monuments of an earlier run stay until monuments.py writes them again.
+keep = json.load(open("architecture-own.json"))
+if os.path.exists(path):
+    keep += [e for e in json.load(open(path)) if e["recipe"] in ("stacked_shapes", "grave_field")]
 with open(f"{path}.{os.getpid()}.tmp", "w") as _out:  # a build may be reading the old file
     _out.write("[\n" + ",\n".join(json.dumps(_e, ensure_ascii=False, separators=(",", ":")) for _e in keep + E) + "\n]")  # one entry a line: half the size
 os.replace(_out.name, path)
 print(len(keep), "kept,", len(E), "town houses written")
+import spis_modeli  # noqa: E402
+
+spis_modeli.write(keep + E)

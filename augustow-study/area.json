@@ -33,6 +33,7 @@
   "timeZone": "Europe/Warsaw"
  },
  "traffic": true,
+ "osm_signals": true,
  "tile_size_m": 125,
  "tile_packs": {
   "block": 4

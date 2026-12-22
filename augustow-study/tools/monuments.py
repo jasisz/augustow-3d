@@ -114,3 +114,6 @@ with open(f"{path}.{os.getpid()}.tmp", "w") as _out:  # a build may be reading t
     _out.write("[\n" + ",\n".join(json.dumps(_e, ensure_ascii=False, separators=(",", ":")) for _e in keep + E) + "\n]")  # one entry a line: half the size
 os.replace(_out.name, path)
 print(len(keep), "kept,", len(E), "monument entries written")
+import spis_modeli  # noqa: E402
+
+spis_modeli.write(keep + E)

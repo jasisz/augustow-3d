@@ -39,7 +39,7 @@ Jeśli coś się nie zgadza albo masz stare zdjęcie, załóż zgłoszenie w zak
 
 | Folder | Zawartość |
 |---|---|
-| `Tyaicoon/` | silnik [Tyaicoon](https://github.com/shalenchanka/Tyaicoon) w wersji `3a65c0a`, z naszymi zmianami |
+| `Tyaicoon/` | silnik [Tyaicoon](https://github.com/shalenchanka/Tyaicoon) w wersji `8c507ac`, z naszymi zmianami |
 | `augustow-study/` | dane Augustowa: opisy budynków, daty, źródła, narzędzia pomiarowe |
 | `augustow-study/tools/` | skrypty, z których powstają opisy; `dawny.py` składa widok „Dawniej” |
 | `augustow-study/heritage/` | lista zabytków, daty budynków, dziennik prac i zburzone domy |
@@ -60,7 +60,10 @@ Rzeczy przydatne innym miastom zgłaszamy do oryginału:
 Wymagania są takie jak w `Tyaicoon/README.md` (Python i Node).
 
 ```sh
-cd Tyaicoon
+cd augustow-study                                         # opisy modeli, około 40 sekund
+../Tyaicoon/.venv/bin/python -I tools/townhouses.py
+../Tyaicoon/.venv/bin/python -I tools/monuments.py
+cd ../Tyaicoon
 ./city build ../augustow-study/area.json --tiles          # Dziś
 ./city play ../augustow-study/area.json --port 8137
 ```
