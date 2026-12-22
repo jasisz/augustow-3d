@@ -4,7 +4,8 @@
 // - lays the page out as the game view when the game view will open (main.js decides with the same surveyRequested),
 //   so the Survey masthead and sidebar do not flash first;
 // - paints the page and the map behind the canvas with the sky colour of the city clock's starting instant, so a
-//   night start does not open on a pale map.
+//   night start does not open on a pale map;
+// - asks for the scene file (requestScene), which the viewer would otherwise ask for only once its script has run.
 // The scene file is not read yet, so the clock is the bundled daylight profile of the default city: ?time= on its
 // date, else the instant the clock saved in this tab's session, else the city's own time now (the present instant in
 // the profile's time zone): the same instant the clock starts at, since the game opens at the city's time now.
@@ -31,6 +32,22 @@ export function startPage({search = '', storage = null, now = Date.now(), profil
   const light = lightAt(start.instant, profile.latitude, profile.longitude);
   setSkyLook(1);
   return {game, color: hexColor(light.background), source: start.source, instant: start.instant};
+}
+
+// The scene file the viewer is about to read (main.js sceneUrl): `scene` is the page's own, ?scene= another one. A plain
+// request handed over, not a preload link: browsers differ on whether a revalidating fetch may use a preload, and one
+// that may not would download the file twice.
+export function requestScene(win, scene) {
+  const url = new URLSearchParams(win.location.search).get('scene') || scene;
+  const response = win.fetch(url, {cache: 'no-cache'});
+  response.catch(() => {});  // the viewer asks again and reports it
+  win.__sceneRequest = {url, response};
+}
+// The page's request for `url`, once; null when it asked for another file or not at all.
+export function takeSceneRequest(win, url) {
+  const request = win.__sceneRequest;
+  win.__sceneRequest = null;
+  return request?.url === url ? request.response : null;
 }
 
 export function applyStartPage(doc, win, profiles) {
