@@ -132,7 +132,9 @@ def _build_locked(args, config, directory):
     if config.get("intro_file") or config.get("credits_file"):
         from .presentation import compile_presentation
 
-        scene["presentation"] = compile_presentation(context, scene)
+        scene["presentation"] = compile_presentation(
+            context, scene, lambda picture: store(directory, "opening-picture", picture)
+        )
     # The canonical writer rejects non-finite numbers when encoding the scene.
     validate_scene(scene, check_json=False)
     if lanes:

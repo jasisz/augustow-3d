@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 from deploy.scene_assets import flight_day_reference, read_flight_day
 
 from .geography_osm import OSM_SOURCE
+from .presentation import opening_pictures
 from .preview import draw
 from .scene_tiles import TILE_NAME, reassemble
 from .tile_packs import pack_names
@@ -32,6 +33,7 @@ def runtime_files(manifest):
             if not re.fullmatch(r"(search|traffic-network|transit|transit-lanes|transit-setbacks)-[0-9a-f]{16}\.json", name):
                 raise ValueError(f"Unexpected companion filename: {name}")
             names.add(name)
+    names |= {picture["file"] for picture in opening_pictures(manifest)}
     if ref := flight_day_reference(manifest):
         names.add(ref["file"])
     return names

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Author an opening and a credit reel from a district. Only approved fields reach the game."""
 
+import base64
 import json
 import math
 import re
@@ -87,7 +88,54 @@ def candidates(scene):
     return sorted(rows, key=lambda row: (not row["modeled"], -row["height_m"], row["target"]))
 
 
-def intro_board(scene, config):
+WINDOW_CAMERA = dict(lon=(-180, 180), lat=(-90, 90), height=(0.5, 200), heading=(-360, 360), tilt=(-30, 30))
+FONT_BYTES = 20_000
+
+
+def window_board(scene, config, read, keep):
+    """An opening of the "window" style (docs/PRESENTATION.md, "One window"): prepared pictures of houses, one for each visit.
+    `read` gives the bytes of a file beside the profile, `keep` stores a picture beside the scene and returns its reference."""
+    shots = config.get("shots")
+    if not isinstance(shots, list) or not 1 <= len(shots) <= 12:
+        raise ValueError("Provide one to twelve opening shots")
+    rows, seen = [], set()
+    for shot in shots:
+        if not isinstance(shot, dict) or set(shot) - {"id", "name", "camera", "picture", "first", "smoke", "light"}:
+            raise ValueError("Unknown field in an opening shot")
+        key = shot.get("id")
+        if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,40}", key) or key in seen:
+            raise ValueError(f"Each opening shot needs an id of its own: {key}")
+        seen.add(key)
+        camera = shot.get("camera")
+        if not isinstance(camera, dict) or set(camera) != set(WINDOW_CAMERA):
+            raise ValueError(f"The camera of {key} needs {', '.join(WINDOW_CAMERA)}")
+        for field, (low, high) in WINDOW_CAMERA.items():
+            if type(camera[field]) not in (int, float) or not low <= camera[field] <= high:
+                raise ValueError(f"{key}: {field} outside {low}..{high}")
+        west, south, east, north = scene["bbox"]
+        if not (west <= camera["lon"] <= east and south <= camera["lat"] <= north):
+            raise ValueError(f"{key} stands outside this area")
+        picture = json.loads(read(shot["picture"]))
+        if picture.get("version") != 1 or not picture.get("planes"):
+            raise ValueError(f"{shot['picture']} is not a picture made by harness.opening_picture")
+        row = dict(id=key, camera=camera, picture=keep(picture))
+        if smoke := shot.get("smoke"):
+            row["smoke"] = smoke
+        rows.append(row)
+    board = dict(shots=rows)
+    if tone := config.get("tone"):
+        if tone != "photograph":
+            raise ValueError("The only tone of an opening is photograph")
+        board["tone"] = tone
+    if font := config.get("font_file"):
+        data = read(font)
+        if not data.startswith(b"wOF2") or len(data) > FONT_BYTES:
+            raise ValueError(f"The opening's font is a woff2 file of at most {FONT_BYTES} bytes, with only the letters it shows")
+        board["font"] = base64.b64encode(data).decode()
+    return board
+
+
+def intro_board(scene, config, read=None, keep=None):
     if not scene.get("clock", {}).get("timeZone"):
         raise ValueError("An intro needs a scene clock with a date and timeZone")
     if not isinstance(config, dict) or config.get("version") != 1:
@@ -97,13 +145,25 @@ def intro_board(scene, config):
     if type(days) is not int or days < 0:
         raise ValueError("absence_days must be a nonnegative integer")
     greetings = config.get("greetings")
-    if not isinstance(greetings, dict) or not greetings:
+    line = config.get("line") if config.get("style") == "window" else None
+    if line is not None:
+        line, greetings = text(line, "The line under the title", 48), greetings or {}
+    elif not isinstance(greetings, dict) or not greetings:
         raise ValueError("Provide local greetings keyed by HH:MM")
     copy = []
     for start, phrase in sorted(greetings.items()):
         if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", start):
             raise ValueError(f"Invalid greeting time {start}. Use HH:MM")
         copy.append({"from": start, "text": text(phrase, "Greeting", 48)})
+    if config.get("style") == "window":
+        board = window_board(scene, config, read, keep)
+        if line:
+            board["line"] = line
+        if lit := config.get("lit"):
+            if not line or lit not in line.split():
+                raise ValueError("The word that is lit has to stand in the line under the title")
+            board["lit"] = lit
+        return dict(version=1, style="window", title=name, absence_days=days, greetings=copy, **board)
     shots = config.get("shots")
     if not isinstance(shots, list) or not 1 <= len(shots) <= 8:
         raise ValueError("Provide one to eight opening shots")
@@ -189,13 +249,35 @@ def credit_reel(scene, config):
     return reel
 
 
-def compile_presentation(context, scene):
+def compile_presentation(context, scene, keep=None):
     presentation = {}
-    for kind, compile_profile in (("intro", intro_board), ("credits", credit_reel)):
-        if filename := context.config.get(kind + "_file"):
-            profile = json.loads(context.reference(filename).read_text(encoding="utf-8"))
-            presentation[kind] = compile_profile(scene, profile)
+    if filename := context.config.get("intro_file"):
+        path = context.reference(filename)
+
+        def read(name):
+            file = (path.parent / name).resolve()
+            if not file.is_relative_to(path.parent.resolve()):
+                raise ValueError(f"{name} is not beside the intro profile")
+            return file.read_bytes()
+
+        presentation["intro"] = intro_board(scene, json.loads(path.read_text(encoding="utf-8")), read, keep)
+    if filename := context.config.get("credits_file"):
+        profile = json.loads(context.reference(filename).read_text(encoding="utf-8"))
+        presentation["credits"] = credit_reel(scene, profile)
     return presentation
+
+
+PICTURE_NAME = re.compile(r"opening-picture-[0-9a-f]{16}\.json")
+
+
+def opening_pictures(manifest):
+    """The prepared pictures a scene refers to: [{file, sha256}]. They travel beside its manifest."""
+    intro = (manifest.get("presentation") or {}).get("intro") or {}
+    found = [shot["picture"] for shot in intro.get("shots", ()) if isinstance(shot.get("picture"), dict)]
+    for picture in found:
+        if not PICTURE_NAME.fullmatch(picture["file"]):
+            raise ValueError(f"Unexpected opening picture: {picture['file']}")
+    return found
 
 
 def pair(value):

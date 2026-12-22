@@ -9,6 +9,7 @@ Tyaicoon's original engine code follows the [project licence](../LICENSE). The f
 | meshoptimizer | Parent mesh preparation | [Notice](public/licenses/meshoptimizer.txt) |
 | Barlow Semi Condensed | In-game labels | [SIL Open Font License](src/hud/fonts/OFL-Barlow.txt) |
 | Big Shoulders Display | Intro typography | [SIL Open Font License](public/fonts/intro/OFL-big-shoulders-display.txt) |
+| Limelight | Title of the opening in Augustów, cut to the letters shown | [SIL Open Font License](public/fonts/intro/OFL-limelight.txt) |
 | Syne | Intro typography | [SIL Open Font License](public/fonts/intro/OFL-syne.txt) |
 | Unbounded | Intro typography | [SIL Open Font License](public/fonts/intro/OFL-unbounded.txt) |
 

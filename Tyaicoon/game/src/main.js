@@ -47,6 +47,8 @@ import { loadMassing } from './massing.js';
 import {consumeTicket} from './journey-ticket.js';
 import { prepareIntro, shotCamera, startIntro } from './intro.js';
 import './intro.css';
+import { openingFlight } from './opening-flight.js';
+import { installVeil } from './opening-veil.js';
 import { HAZE2, haze2Length, patchFogChunk } from './haze2.js';
 import { createHaze } from './haze.js';
 import { createSkyDome } from './sky-dome.js';
@@ -265,6 +267,7 @@ let introFlag = !surveyMode && ['1', '2'].includes(params.get('intro')) && param
 let introState = null, introRun = null;
 const haze2Cap = profile.massing?.hazeCap ?? HAZE2.cap;
 if (haze2) patchFogChunk(THREE.ShaderChunk, haze2Cap);
+if (window.__postcard?.style === 'window') installVeil();
 installSnow();
 dressTheSeason();
 const viewRadius = d => loadRadiusFor(profile, d);
@@ -778,7 +781,7 @@ async function loadViewer(data, baseUrl) {
   // Game view with a base layer (L0, base-layer.js): the base and the sky are drawn on their own as soon as the
   // base file is decoded, while the detailed tiles are still loading (game/README.md, first recognizable
   // frame); the viewer then takes over the same renderer, camera, base and sky.
-  let early = null, downloadGate = null;
+  let early = null, downloadGate = null, drawnBy = null;
   // City massing (massing.js): ?massing=1. Without the intro it starts with the early base frame, so the index and the
   // nearest chunks load beside the opening tiles and the massing houses stand where the base's pale boxes would; the
   // viewer then moves its group into the scene. The intro keeps its own start in the viewer (introGate).
@@ -805,6 +808,13 @@ async function loadViewer(data, baseUrl) {
         if(early?.running) early.dirty=true;
         else massingRender();
       };
+      if (card.style==='window') {
+        const size=new THREE.Vector2();
+        card.player=openingFlight(card,{mist:()=>scene.background.clone().convertLinearToSRGB(),
+          playable:()=>performance.getEntriesByName('playable').length>0,
+          pixels:()=>drawnBy.getDrawingBufferSize(size)});
+        return;
+      }
       Promise.all([import('./postcard.js'),card.fontReady])
         .then(([{postcard}])=>{
           if (!card.stop.signal.aborted) card.player=postcard(card,scene,streaming,data.terrain?.datum_m??0,opening.time.hour);
@@ -978,6 +988,7 @@ async function loadViewer(data, baseUrl) {
   const size = Math.max(model.width, model.depth);
   const viewport = element('viewport');
   const renderer = early?.renderer ?? createRenderer();
+  drawnBy = renderer;
 
   // Hemisphere light, tree quality, cascaded sun shadows and the sky (sky-light.js).
   const skyLight = setupSkyLight({scene, renderer, params, profile, opening, openingSun, shared: streaming.builder.shared,
@@ -1390,9 +1401,9 @@ async function loadViewer(data, baseUrl) {
   if (base) { scene.add(base.group); base.ready.then(() => render(), () => {}); }
   if (sky) scene.add(sky.mesh);
   function drawGame(yard) {
-    const openingShot=window.__postcard?.player;
+    const card=window.__postcard, openingShot=card?.player;
     try {
-      openingShot?.before(camera,massing);
+      openingShot?.before(camera,card.style==='window' ? controls.target : massing);
       if (perf && !yard) perf.render(scene,camera);
       else renderer.render(yard ?? scene,camera);
     } finally { openingShot?.after(camera); }
@@ -1454,7 +1465,7 @@ async function loadViewer(data, baseUrl) {
   // One beat for everything that animates on its own: each used its own 40 ms timer, out of phase with the others, so a
   // still view drew 40 to 50 frames a second instead of 25. Vehicles move on every beat (ROAD_TICK_MS); the scenery
   // beat is a beat at the idle interval, so both always fall on the same frames.
-  let lastBeat = -Infinity, lastScenery = -Infinity;
+  let lastBeat = -Infinity, lastScenery = -Infinity, lastOpeningLook = -Infinity;
   renderer.setAnimationLoop(time => {
     if (asleep) { drawAsleep(time); return; }
     clock?.tick(time);
@@ -1500,7 +1511,8 @@ async function loadViewer(data, baseUrl) {
     if (cascades.pending() && (beat || !idleFrames)) dirty = true;  // vehicle shadows: the vehicles' beat
     const postcard=window.__postcard?.player;
     if (!shadersReady) return;
-    if (postcard) dirty=true;
+    // The window style waits for the map without drawing it over and over (opening-flight.js); it is asked now and then.
+    if (postcard && (postcard.running !== false || time-lastOpeningLook>100)) { dirty=true; lastOpeningLook=time; }
     if (scenery && streaming.animating?.()) dirty = true;  // HLOD cross-fade or a lamp field blending in
     if (massing?.animating()) dirty = true;  // a building arriving (?arrive, massing-arrive.js)
     if (introRun?.active()) dirty = true;  // the opening sequence (intro.js)
@@ -1947,7 +1959,9 @@ async function loadViewer(data, baseUrl) {
     if (!event.isPrimary) { if (down) down.multi = true; return; }
     // Capture before the rig cancels the flight. Its promise can settle between event listeners.
     if (cardWalk?.flying) { down = null; return; }
-    down = {x: event.clientX, y: event.clientY, at: performance.now(), multi: false};
+    // The tap that ends the opening lands on a view nobody had seen yet: it picks nothing.
+    const opening = ['postcard-active','opening-over'].some(name => document.body.classList.contains(name));
+    down = {x: event.clientX, y: event.clientY, at: performance.now(), multi: opening};
   }, {capture:true});
   renderer.domElement.addEventListener('pointercancel', () => { down = null; });
   renderer.domElement.addEventListener('pointerup', event => {
@@ -3156,7 +3170,7 @@ async function openTiles(data, baseUrl, scene, primeView = () => null, onStreami
   // The opening view's tile files are requested first, before the traffic network, the timetable and the base
   // layer (onStreaming), with the selection prime makes below (docs/MUNICIPAL.md R8).
   const card = window.__postcard;
-  const keys = card && view ? openingTiles(streaming.sceneFrame, card.settings.shots[card.index], aspect() < 1) : [];
+  const keys = card && card.style !== 'window' && view ? openingTiles(streaming.sceneFrame, card.settings.shots[card.index], aspect() < 1) : [];
   if (keys.length) {
     streaming.manager.prioritizeOpening(keys);
     card.stop.signal.addEventListener('abort', () => streaming.manager.prioritizeOpening([]), {once:true});

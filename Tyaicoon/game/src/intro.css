@@ -57,6 +57,8 @@
 
 /* The game's own hints and status wait until the sequence ends (intro.js); only hidden, not restyled. */
 body.postcard-active :is(#control-goals,#scene-status,#hud,#district-labels,.map-credit,.map-top,.map-tools) { visibility: hidden; }
+body.opening-over :is(#hud,.map-credit,.map-top,.map-tools) { animation: opening-controls .8s ease-out; }
+@keyframes opening-controls { from { opacity: 0; } }
 body.intro-running #control-goals, body.intro-running #scene-status { visibility: hidden; }
 
 /* Phone portrait: the light name sits higher, clear of the frame's bottom edge and the game's corner controls. */
