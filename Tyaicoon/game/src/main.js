@@ -64,7 +64,7 @@ import { SURFACE_WORDS, streetFactsFor } from './hud/details-kinds.js';
 import { flags as perfFlags, measureStream, createPerf, runBench, readScene, sceneReady, sceneFailed, exposeViewer, random as perfRandom, firstFrame, playable, mark, MILESTONES, STARTUP_MARKS } from './perf.js';
 import { startupSummary } from './startup.js';
 import {ROAD_TICK_MS} from './traffic-motion.js';
-import { createStreaming, openingTiles, visibleLeaves, warmTileDownloads, wrapScene } from './tiles.js';
+import { createStreaming, lightestTile, openingTiles, visibleLeaves, warmTileDownloads, wrapScene } from './tiles.js';
 import { BEAT_COLUMNS, FLIGHT_KEY, createFlightRecorder, describeBeat, describeFlight, flightReport } from './flight-recorder.js';
 import { startWalk } from './walk-autopilot.js';
 import { installWarmup, registerWarmup, warmObjects } from './warmup.js';
@@ -3170,7 +3170,8 @@ async function openTiles(data, baseUrl, scene, primeView = () => null, onStreami
   // The opening view's tile files are requested first, before the traffic network, the timetable and the base
   // layer (onStreaming), with the selection prime makes below (docs/MUNICIPAL.md R8).
   const card = window.__postcard;
-  const keys = card && card.style !== 'window' && view ? openingTiles(streaming.sceneFrame, card.settings.shots[card.index], aspect() < 1) : [];
+  const keys = !card || !view ? [] : card.style === 'window' ? lightestTile(streaming.sceneFrame, data.tiles, view)
+    : openingTiles(streaming.sceneFrame, card.settings.shots[card.index], aspect() < 1);
   if (keys.length) {
     streaming.manager.prioritizeOpening(keys);
     card.stop.signal.addEventListener('abort', () => streaming.manager.prioritizeOpening([]), {once:true});

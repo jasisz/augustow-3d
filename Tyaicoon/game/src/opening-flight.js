@@ -76,6 +76,7 @@ export function openingFlight(state, {mist, playable, pixels, now = () => perfor
         performance.mark?.('opening-flight');
         for (const element of [state.far, state.near, state.bank, state.name]) if (element) element.style.willChange = 'transform';
       }
+      else if (state.bank) state.bank.style.display = '';  // three screens high: not painted while the map loads
       warmed = true;
     }
     const plain = begun === null ? 0 : (time - begun) / seconds;

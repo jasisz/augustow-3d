@@ -88,6 +88,16 @@ export function openingTiles(frame, shot, portrait) {
   return [...new Set([cell(x,z), cell(x + distance*Math.sin(angle), z - distance*Math.cos(angle))])];
 }
 
+// The lightest tile round the middle of a view {target, position}: with the base layer and the simple houses under it, one tile is
+// enough for a viewer that is not seen yet (opening-page.js) to be put together. The nearest ones follow at once.
+export function lightestTile(frame, tiles, {target, position}) {
+  if (!frame.tileSize) return [];
+  const at = [0, 2].map(i => Math.floor((target[i] + .15 * (position[i] - target[i]) + frame.center[i / 2]) / frame.tileSize));
+  const near = tiles.filter(tile => !tile.parent && tile.file && Math.abs(tile.column - at[0]) <= 1 && Math.abs(tile.row - at[1]) <= 1);
+  near.sort((a, b) => (a.memory_bytes ?? a.bytes) - (b.memory_bytes ?? b.bytes));
+  return near.slice(0, 1).map(tile => tileKey(tile.column, tile.row));
+}
+
 // World-space [x0, z0, x1, z1] of a manifest tile entry.
 export function tileSquare(frame, entry) {
   if (frame.tileSize && Number.isFinite(entry.column) && Number.isFinite(entry.row)) {

@@ -44,8 +44,9 @@ function falling(degrees) {
   let seed = 7;
   const next = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const colours = {snow: ['#fff'], petals: ['#fff', '#fbdde6', '#f6c9d8'], leaves: ['#d98a2b', '#c4611f', '#e0b341', '#a8481c']}[kind];
-  const count = {snow: 26, petals: 7, leaves: 4}[kind];
-  return [1, 1.7, 2.8].map((size, layer) => {
+  const count = {snow: 34, petals: 7, leaves: 4}[kind];
+  // Two sheets, one near and one far: each is one more thing to put together on every frame while the map loads.
+  return [1.1, 2.3].map((size, layer) => {
     let specks = '';
     for (let i = 0; i < count / (1 + layer * .45); i++) {
       const x = (20 + 320 * next()).toFixed(), y = (20 + 440 * next()).toFixed(), fill = colours[Math.floor(next() * colours.length)];
@@ -67,10 +68,12 @@ const STYLE = `#opening{position:fixed;inset:0;z-index:90;pointer-events:none;ov
 #opening.old .sky::after{content:"";position:absolute;inset:0;background:#d9bd8e;opacity:.45}
 @keyframes opening-in{from{opacity:0}}
 @keyframes opening-lit{0%{opacity:0}35%{opacity:.75}50%{opacity:.35}100%{opacity:1}}
+@keyframes opening-on{from,99%{opacity:0}to{opacity:1}}
 @keyframes opening-word{from{opacity:0;transform:translateY(.16em)}}
 @keyframes opening-fall{to{transform:translate3d(var(--x),480px,0)}}
 @keyframes opening-smoke{0%{opacity:0;transform:scale(.3)}18%{opacity:.32}100%{opacity:0;transform:translate(160%,-520%) scale(2.6)}}
 #opening .lit{opacity:0;animation:opening-lit .55s ease-out both}
+#opening .lit.next{animation:opening-on 1ms linear both}
 #opening .fall{left:-360px;right:0;top:-480px;bottom:0;animation:opening-fall linear infinite}
 #opening .smoke{border-radius:50%;background:radial-gradient(closest-side,#e8e4dccc,#e8e4dc00);opacity:0;animation:opening-smoke 6.5s linear infinite}
 #opening .name{left:0;right:0;text-align:center;font-family:Opening,Georgia,serif;font-weight:400;line-height:1;animation:opening-word .9s cubic-bezier(.2,.7,.2,1) both}
@@ -126,9 +129,10 @@ export function paintOpening(all, page, profiles, travel = false) {
     let windows = ['', ''];
     if (night) {
       const [x, y] = picture.first, glow = picture.windows[0]?.[2] ?? '#ffd68a', begin = late ? .2 : .45;
-      // The first window alone for a moment, then its neighbours, then the street.
+      // The first window falters on, alone for a moment, then its neighbours, then the street. These come on at once: a fade inside
+      // the drawing would be painted by the thread that is busy loading the map.
       picture.windows.forEach(([path, near, neon, grid], i) => {
-        windows[near] += `<path class="lit" style="animation-delay:${(begin + (i ? .75 + .3 * i : 0)).toFixed(2)}s" fill-rule="evenodd"${grid ? ` transform="scale(${grid})"` : ''} fill="${neon ?? (i % 4 === 3 ? '#fbdc9c' : '#f8e6bd')}" d="${path}"/>`;
+        windows[near] += `<path class="lit${i ? ' next' : ''}" style="animation-delay:${(begin + (i ? .75 + .3 * i : 0)).toFixed(2)}s" fill-rule="evenodd"${grid ? ` transform="scale(${grid})"` : ''} fill="${neon ?? (i % 4 === 3 ? '#fbdc9c' : '#f8e6bd')}" d="${path}"/>`;
       });
       windows[1] += `<radialGradient id="opening-glow"><stop stop-color="${glow}" stop-opacity=".5"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>`
         + `<circle class="lit" style="animation-delay:${begin}s" cx="${x}" cy="${y}" r="62" fill="url(#opening-glow)"/>`;
@@ -191,7 +195,7 @@ export function paintOpening(all, page, profiles, travel = false) {
     // The mist of the hour that opening-flight.js lets pass between the picture and the town.
     const soft = [0, .12, .5, .88, 1].map((a, i) => [`rgba(${haze},${a})`, bank.edge * i / 4]), whole = 2 * bank.edge + bank.core;
     mist.className = 'mist';
-    mist.style.cssText = `left:0;right:0;top:0;height:${100 * whole}vh;transform:translateY(${100 * bank.start}vh);background:radial-gradient(60% 9% at 24% 44%,#ffffff${night ? '0c' : '66'},transparent),radial-gradient(75% 8% at 80% 58%,#ffffff${night ? '0a' : '4d'},transparent),linear-gradient(`
+    mist.style.cssText = `display:none;left:0;right:0;top:0;height:${100 * whole}vh;transform:translateY(${100 * bank.start}vh);background:radial-gradient(60% 9% at 24% 44%,#ffffff${night ? '0c' : '66'},transparent),radial-gradient(75% 8% at 80% 58%,#ffffff${night ? '0a' : '4d'},transparent),linear-gradient(`
       + [...soft.map(([c, at]) => `${c} ${100 * at / whole}%`), ...soft.reverse().map(([c, at]) => `${c} ${100 * (1 - at / whole)}%`)].join() + ')';
     cover.append(back, name, mist, air, line);
     Object.assign(state, {sky: back, name, air, bank: mist});
