@@ -108,7 +108,7 @@ const cases = {
     await usable(page);
   },
   async off(page, open) {
-    for (const search of ['intro=0&perf=1', 'time=12:00&view=home']) {
+    for (const search of ['intro=0', 'perf=report']) {
       await open(search);
       assert.equal(await form(page), null, search);
       assert.equal(await page.evaluate(() => document.getElementById('opening')), null);
