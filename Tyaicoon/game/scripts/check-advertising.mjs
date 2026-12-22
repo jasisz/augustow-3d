@@ -6,7 +6,7 @@ import {mkdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {PNG} from 'pngjs';
 import {launch, parseArgs} from './lib/browser.mjs';
-import {parseTile} from '../src/tile-binary.js';
+import {parseTile} from '../src/tile-file.js';
 
 const options = parseArgs(process.argv.slice(2), {
   url: 'http://127.0.0.1:8765',

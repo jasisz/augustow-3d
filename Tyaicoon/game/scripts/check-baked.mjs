@@ -8,7 +8,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
-import {readTile} from './lib/bundle-tiles.mjs';
+import {tileBytes} from './lib/bundle-tiles.mjs';
 import {launch, parseArgs} from './lib/browser.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,14 +32,14 @@ try {
   await page.route('**/bundle/**', async route => {
     const name = new URL(route.request().url()).pathname.split('/bundle/')[1];
     const packed = manifest.tiles.find(entry => entry.pack && entry.file === name);
-    route.fulfill({body: packed ? JSON.stringify(readTile(bundle, packed)) : await readFile(join(bundle, name)),
+    route.fulfill({body: packed ? tileBytes(bundle, packed) : await readFile(join(bundle, name)),
       contentType: 'application/octet-stream'});
   });
   await page.route('**/check-baked.html', route => route.fulfill({contentType: 'text/html', body: '<!doctype html><meta charset="utf-8">'}));
   await page.goto(new URL('check-baked.html', base).href);
   await page.evaluate(async () => {
     const [{buildQuadtree, parentInfo}, {tileInfo}, {parentOutput, decodeBaked}, {parseTile}] = await Promise.all(
-      ['/src/hlod.js', '/src/tile-build.js', '/src/hlod-bake.js', '/src/tile-binary.js'].map(url => import(url)));
+      ['/src/hlod.js', '/src/tile-build.js', '/src/hlod-bake.js', '/src/tile-file.js'].map(url => import(url)));
     // Walks both outputs together; collects every path where they differ, with the number of differing elements
     // and the largest absolute difference for numbers and typed arrays.
     function compare(a, b) {

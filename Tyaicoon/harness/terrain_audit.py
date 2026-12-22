@@ -83,7 +83,7 @@ def audit(bundle, spacing=20.0):
             or terrain.get("columns", 0) < 2
             or len(terrain.get("elevations", [])) != terrain["rows"] * terrain["columns"]
             or not all(
-                isinstance(z, (int, float)) and math.isfinite(z) or (z is None and terrain.get("absent"))
+                (z is None and terrain.get("absent")) or (isinstance(z, (int, float)) and math.isfinite(z))
                 for z in terrain["elevations"]
             )
         ):
@@ -128,7 +128,8 @@ def audit(bundle, spacing=20.0):
         cols = terrain["columns"]
         for r in range(terrain["rows"]):
             for c in range(cols):
-                if (height := terrain["elevations"][r * cols + c]) is not None:
+                height = terrain["elevations"][r * cols + c]
+                if height is not None:  # left out of this tile (tile_trim.py); its neighbours there have it
                     nodes[(lattice["column"] + c, lattice["row"] + r)] = height
     jumps = []
     max_jump = 0.0

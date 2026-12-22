@@ -16,7 +16,7 @@ follow the Z-order curve, so the packs of a split block are compact squares, and
 A pack is a JSON array whose items are its members' files byte for byte. The render files and the properties files of
 the same leaves go to two packs: a view needs only the first, the second is read when something is selected. The render
 pack of binary tiles (tile_binary.py) is `pack-….ctb`: eight bytes (`CTPK`, version 1, three zeros), then its members'
-files with nothing between them. Each leaf
+files with nothing between them. A pack never mixes the two forms. Each leaf
 keeps its names in the manifest (`file`, `props`, still named by their SHA-256), and gains
 `pack: {file: [pack, offset, length], props: [pack, offset, length]}`, where its two files are now. The browser fetches a pack once and slices the members out (game/src/tile-pack.js); a checker hashes the slices
 exactly as it hashes single files. Leaves with buildings or architecture stay single files, so the detailed town
@@ -34,7 +34,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from . import tile_binary
+from . import tile_files
 from .context import write_bytes, write_json
 
 PACK_NAME = re.compile(r"^pack-(-?\d+--?\d+-)?[0-9a-f]{16}\.(json|ctb)$")
@@ -73,12 +73,12 @@ def plain(entry):
 
 
 def _name_ok(name):
-    return bool(name) and Path(name).name == name and name.endswith((".json", tile_binary.SUFFIX))
+    return bool(name) and Path(name).name == name and name.endswith(tile_files.SUFFIXES)
 
 
 def _frame(name):
     """What a pack has before, between and after its members, by its own or a member's file name."""
-    return (BINARY_HEAD, b"", b"") if name.endswith(tile_binary.SUFFIX) else (b"[", b",", b"]")
+    return (b"[", b",", b"]") if name.endswith(tile_files.JSON_SUFFIX) else (BINARY_HEAD, b"", b"")
 
 
 def _read(directory, name):
@@ -135,8 +135,7 @@ class Reader:
         return _checked(self.last[field][1][offset:offset + length], name, f" in {pack}")
 
     def json(self, entry, field="file"):
-        """The record in it, whether the file is JSON or a binary tile."""
-        return tile_binary.loads(self.bytes(entry, field))
+        return tile_files.loads(self.bytes(entry, field))
 
 
 def pack_names(manifest):
@@ -172,7 +171,6 @@ def pack(directory, option, check=None):
     blocks = defaultdict(list)
     for entry in manifest["tiles"]:
         if plain(entry):
-            # A pack holds tiles of one form: JSON or binary.
             blocks[(entry["row"] // block, entry["column"] // block, Path(entry["file"]).suffix)].append(entry)
     report = dict(packs=0, tiles=0, plain=sum(map(len, blocks.values())), oversized=0,
                   files_before=2 * len(manifest["tiles"]), bytes=[])
@@ -262,8 +260,8 @@ def _write(directory, chunk, report, written):
 
 
 def verify(directory, manifest):
-    """Every packed file's bytes match its name, every pack its own name, and a pack is exactly its listed
-    members in their frame (`_frame`), nothing else. Returns the number of member files checked."""
+    """Every packed file's bytes match its name, every pack its own name, and a pack is exactly its listed members in
+    their frame (`_frame`), nothing else. Returns the number of member files checked."""
     directory = Path(directory)
     members = defaultdict(list)
     for entry in manifest["tiles"]:
@@ -321,9 +319,9 @@ def render_files(directory):
     path = directory / "scene.json"
     manifest = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     packed = {entry["file"]: entry for entry in manifest.get("tiles", ()) if entry.get("pack")}
-    for path in sorted([*directory.glob("tile-*.json"), *directory.glob(f"tile-*{tile_binary.SUFFIX}")]):
+    for path in tile_files.render_paths(directory):
         if path.name not in packed:  # a single file left by an interrupted run
-            yield tile_binary.load(path)
+            yield tile_files.load(path)
     reader = Reader(directory)
     for entry in packed.values():
         yield reader.json(entry)

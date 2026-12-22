@@ -1,15 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Binary tiles (harness/tile_binary.py, docs/TILE-FORMAT.md, area option `binary_tiles`): a JSON head with everything
 // irregular, then streams of LEB128 whole numbers for meshes, ground parcels, terrain, trees and other geometry.
-// decodeTile gives the record a JSON tile parses to, with the heavy parts in typed arrays:
-//   mesh parts      `grid` (Int32Array, x y z per vertex in whole units), `units` (per metre), `index` and, where the part
-//                   has them, `sampleGrid`, instead of vertices, faces and samples (mesh-arrays.js reads both forms)
-//   land_cover      `geometry` {type, flat (Int32Array, lon lat in 1e-7 degrees), ends (points after each ring), rings (rings
-//                   after each polygon)} instead of coordinates, and `kept` for a trimmed parcel (parcel-rings.js reads both)
-//   terrain         `elevations` as a Float64Array; an absent sample repeats the present one to its west, and `present` {blocks
-//                   (Uint8Array, 1 for a written block), across (blocks per row), size (samples per side)} says which are there
+// decodeTile gives the record a JSON tile parses to, with two heavy parts in typed arrays:
+//   mesh parts   `grid` (Int32Array, x y z per vertex in whole units), `units` (per metre), `index` and, where the part has
+//                them, `sampleGrid`, instead of vertices, faces and samples (mesh-arrays.js reads both forms)
+//   terrain      `elevations` as a Float64Array; absent samples and `present` as tile-file.js gives them
 // Every length and index is checked before it is used, so a damaged or cut file throws and never gives a broken tile.
 // No three.js here: the workers, Node scripts and tests share it.
+import {blockAt, presentBlocks} from './terrain-blocks.js';
 
 const VERSION = 1, HEAD_BYTES = 8, ENTRY_BYTES = 12;
 // tag -> signed (zigzag), in the fixed order of the streams after the head.
@@ -19,8 +17,7 @@ const ORDER = ['HEAD', ...Object.keys(STREAMS)];
 const GEOMETRY_SECTIONS = ['buildings', 'geography', 'street_lighting', 'outdoor_advertising', 'context', 'street_lighting_context'];
 const TYPES = ['Point', 'LineString', 'Polygon', 'MultiPolygon', 'MultiPoint', 'MultiLineString'];
 const [POINT, LINE, POLYGON, MULTI_POLYGON, MULTI_POINT] = [0, 1, 2, 3, 4];
-const TRIMMED = 8, BLOCK = 16;
-export const DEGREE_UNITS = 1e7;
+const TRIMMED = 8, DEGREE_UNITS = 1e7;
 const NONE = new Int32Array(0);
 
 function fail(reason) { throw new Error(`Binary tile: ${reason}`); }
@@ -81,6 +78,7 @@ function open(bytes) {
       if (!list || at[tag] >= list.length) fail(`stream ${tag} ends early`);
       return list[at[tag]++];
     },
+    peek: tag => values[tag]?.[at[tag]],
     take(tag, n) {
       const list = values[tag] ?? NONE, from = at[tag] ?? 0;
       if (!(n >= 0) || from + n > list.length) fail(`stream ${tag} ends early`);
@@ -100,6 +98,7 @@ function meshReader(streams, units) {
   return function readMesh(part) {
     const count = streams.one('MESH'), code = streams.one('MESH');
     if (!(count > 0) || code < 0) fail('empty mesh');
+    if (3 * (used + count) > grid.length) fail('stream VREF ends early');
     let sizes = null;
     if (code === 1) { if (count % 4) fail('quads need a multiple of 4 vertices'); }
     else if (code & 1) {
@@ -183,11 +182,11 @@ function readParts(parts, readMesh) {
 // ------------------------------------------------------------------------------------------------ geometry
 
 // GeoJSON geometries with ordinary coordinate arrays; positions run on from one geometry to the next.
-function geometryReader(streams) {
-  const steps = streams.take('GPOS', streams.length('GPOS'));
+function geometryReader(streams, counts, positions) {
+  const steps = streams.take(positions, streams.length(positions));
   if (steps.length % 2) fail('odd number of coordinates');
   let at = 0, lon = 0, lat = 0;
-  const one = () => streams.one('GEOM');
+  const one = () => streams.one(counts);
   function line(count, closed) {
     if (!(count > 0) || at + 2 * count > steps.length) fail('coordinates end early');
     const out = [];
@@ -203,64 +202,45 @@ function geometryReader(streams) {
     for (let n = one(); n > 0; n--) out.push(read());
     return out;
   }
+  // A geometry; `flags` are bits of its type to ignore.
+  function read(flags = 0) {
+    const kind = one() & ~flags;
+    const coordinates = kind === POINT ? line(1)[0] : kind === LINE || kind === MULTI_POINT ? line(one())
+      : kind === MULTI_POLYGON ? list(() => list(() => line(one(), true))) : list(() => line(one(), kind === POLYGON));
+    return {type: TYPES[kind] ?? fail('unknown geometry type'), coordinates};
+  }
   return {
-    read() {
-      const kind = one();
-      const coordinates = kind === POINT ? line(1)[0] : kind === LINE || kind === MULTI_POINT ? line(one())
-        : kind === MULTI_POLYGON ? list(() => list(() => line(one(), true))) : list(() => line(one(), kind === POLYGON));
-      return {type: TYPES[kind] ?? fail('unknown geometry type'), coordinates};
-    },
+    read,
     finish() { if (at !== steps.length) fail('coordinates left over'); },
   };
 }
 
-// Ground parcels, flat. The positions of all of a tile's parcels share one buffer; each ring ends with its first position,
-// as in GeoJSON.
+// Ground parcels are in streams of their own. A trimmed one has the runs of its kept vertices after its counts, per ring as
+// parcel-pieces.js takes them.
 function readParcels(streams, features) {
-  const steps = streams.take('LPOS', streams.length('LPOS')), total = streams.length('LAND');
-  if (steps.length % 2) fail('odd number of coordinates');
-  // Every ring has a count in LAND, so this has room for the closing positions.
-  const flat = new Int32Array(steps.length + 2 * total), ends = new Int32Array(total), rings = new Int32Array(total);
-  let read = 0, write = 0, endAt = 0, ringAt = 0, keptAt = 0, lon = 0, lat = 0, kept = null;
-  const one = () => streams.one('LAND');
-  // Per ring of a trimmed parcel: null for a whole ring, else [vertices of the whole ring, indices of those that are here].
-  const readKept = ({ends}) => Array.from(ends, (end, ring) => {
-    const count = end - (ring ? ends[ring - 1] : 0) - 1, whole = one();
-    if (whole === 0) return null;
-    kept ??= new Int32Array(steps.length / 2);
-    const here = kept.subarray(keptAt, keptAt += count);
-    for (let n = 0, at = 0; ;) {
-      const take = one();
-      if (!(take > 0) || n + take > count || at + take > whole) fail('bad runs of kept vertices');
-      for (let i = 0; i < take; i++) here[n++] = at++;
-      if (n === count) return [whole, here];
-      const skip = one();
-      if (!(skip > 0)) fail('bad runs of kept vertices');
-      at += skip;
-    }
-  });
+  const positions = geometryReader(streams, 'LAND', 'LPOS');
   for (const feature of features) {
     if ('geometry' in feature) continue;
-    const code = one(), kind = code & ~TRIMMED;
-    if (kind !== POLYGON && kind !== MULTI_POLYGON) fail('a parcel is not an area');
-    const flatFrom = write, endFrom = endAt, ringFrom = ringAt;
-    for (let polygons = kind === POLYGON ? 1 : one(); polygons > 0; polygons--) {
-      for (let n = one(); n > 0; n--) {
-        const count = one(), first = write;
-        if (!(count > 0) || read + 2 * count > steps.length) fail('coordinates end early');
-        for (let i = 0; i < count; i++) {
-          flat[write++] = lon = lon + steps[read++] | 0;
-          flat[write++] = lat = lat + steps[read++] | 0;
-        }
-        flat[write++] = flat[first]; flat[write++] = flat[first + 1];
-        ends[endAt++] = (write - flatFrom) / 2;
+    const trimmed = streams.peek('LAND') & TRIMMED, geometry = feature.geometry = positions.read(TRIMMED);
+    if (!trimmed) continue;
+    if (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon') fail('a parcel is not an area');
+    feature.kept = (geometry.type === 'Polygon' ? geometry.coordinates : geometry.coordinates.flat()).map(ring => {
+      const whole = streams.one('LAND');
+      if (whole === 0) return null;
+      const runs = [whole];
+      for (let here = 0, at = 0; ;) {
+        const take = streams.one('LAND');
+        if (!(take > 0) || (here += take) > ring.length - 1 || (at += take) > whole) fail('bad runs of kept vertices');
+        runs.push(take);
+        if (here === ring.length - 1) return runs;
+        const skip = streams.one('LAND');
+        if (!(skip > 0)) fail('bad runs of kept vertices');
+        runs.push(skip);
+        at += skip;
       }
-      rings[ringAt++] = endAt - endFrom;
-    }
-    feature.geometry = {type: TYPES[kind], flat: flat.subarray(flatFrom, write), ends: ends.subarray(endFrom, endAt), rings: rings.subarray(ringFrom, ringAt)};
-    if (code & TRIMMED) feature.kept = readKept(feature.geometry);
+    });
   }
-  if (read !== steps.length) fail('coordinates left over');
+  positions.finish();
 }
 
 // ------------------------------------------------------------------------------------------------ trees and terrain
@@ -297,27 +277,15 @@ function round(degrees) {
 function readTerrain(streams, terrain) {
   const {rows, columns, scale, absent} = terrain;
   if (!(Number.isInteger(rows) && Number.isInteger(columns) && rows >= 2 && columns >= 2) || (scale !== 100 && scale !== 1000)) fail('bad terrain window');
-  const across = Math.ceil(columns / BLOCK), blocks = across * Math.ceil(rows / BLOCK), steps = streams.take('TERR', streams.length('TERR'));
-  let present = null;
-  if (absent) {
-    const runs = streams.take('TBLK', streams.length('TBLK'));
-    if (blocks > rows * columns) fail('bad terrain blocks');
-    present = new Uint8Array(blocks);
-    let at = 0;
-    runs.forEach((run, i) => {
-      if (!(run >= 0 && at + run <= blocks)) fail('bad terrain blocks');
-      if (i % 2) present.fill(1, at, at + run);
-      at += run;
-    });
-    if (at !== blocks) fail('bad terrain blocks');
-  } else if (steps.length !== rows * columns) fail('terrain ends early');
   // A window this viewer could not draw anyway is refused before its memory is taken.
   if (rows * columns > 1 << 26) fail('bad terrain window');
+  const steps = streams.take('TERR', streams.length('TERR'));
+  const present = absent ? presentBlocks(terrain, [...streams.take('TBLK', streams.length('TBLK'))]) : null;
   const grid = new Int32Array(rows * columns);
   let read = 0;
   for (let row = 0, i = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++, i++) {
-      if (present && !present[Math.floor(row / BLOCK) * across + (column >> 4)]) {
+      if (present && !blockAt(present, row, column)) {
         grid[i] = column ? grid[i - 1] : row ? grid[i - columns] : 0;
         continue;
       }
@@ -332,7 +300,7 @@ function readTerrain(streams, terrain) {
   for (let i = 0; i < grid.length; i++) elevations[i] = grid[i] / scale;
   delete terrain.scale;
   terrain.elevations = elevations;
-  if (present) terrain.present = {blocks: present, across, size: BLOCK};
+  if (present) terrain.present = present;
 }
 
 // ------------------------------------------------------------------------------------------------ tiles
@@ -349,7 +317,7 @@ export function decodeTile(bytes) {
     for (const spec of tile.architecture) if (spec.parts) readParts(spec.parts, readMesh);
   }
   if (tile.terrain?.scale !== undefined) readTerrain(streams, tile.terrain);
-  const positions = geometryReader(streams);
+  const positions = geometryReader(streams, 'GEOM', 'GPOS');
   if (tile.vegetation && !Array.isArray(tile.vegetation)) tile.vegetation = readTrees(streams, tile.vegetation, positions);
   for (const section of GEOMETRY_SECTIONS) {
     for (const feature of tile[section] ?? []) if (!('geometry' in feature)) feature.geometry = positions.read();
@@ -359,22 +327,4 @@ export function decodeTile(bytes) {
   if (tile.land_cover?.length) readParcels(streams, tile.land_cover);
   streams.finish();
   return tile;
-}
-
-const text = new TextDecoder();
-// A tile file's record from its bytes (ArrayBuffer or typed array), binary or JSON.
-export function parseTile(data) {
-  const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
-  return isBinaryTile(bytes) ? decodeTile(bytes) : JSON.parse(text.decode(bytes));
-}
-
-// Before a worker sends a leaf's record on: what only a parent needs of it goes, and the buffers behind its typed arrays
-// are added to `transfers` (a Set).
-export function releaseTile(tile, transfers) {
-  if (ArrayBuffer.isView(tile.terrain?.elevations)) transfers.add(tile.terrain.elevations.buffer);
-  for (const parcel of tile.land_cover ?? []) {
-    delete parcel.kept;
-    const {flat, ends, rings} = parcel.geometry ?? {};
-    if (flat) transfers.add(flat.buffer).add(ends.buffer).add(rings.buffer);
-  }
 }

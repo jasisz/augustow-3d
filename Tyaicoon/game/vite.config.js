@@ -136,7 +136,7 @@ function demoSite() {
       run('package',id,'--out',join(temp,'site'));
       server.middlewares.use('/generated/', (req,res) => {
         const path = req.url.split('?')[0];
-        if (!/^\/?[a-z0-9-]+-tiles\/((facts\/)?[a-z0-9-]+\.json|[a-z0-9-]+\.ctb)$/.test(path)) {
+        if (!/^\/?[a-z0-9-]+-tiles\/(facts\/)?[a-z0-9-]+\.(json|ctb)$/.test(path)) {
           res.writeHead(404).end();
           return;
         }

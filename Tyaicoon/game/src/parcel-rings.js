@@ -1,98 +1,56 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Outlines of ground parcels, from a JSON tile (GeoJSON coordinates) or a binary one (flat arrays, tile-binary.js), and
-// the pieces a parcel is cut into for its tiles (harness/parcel_trim.py). No three.js here.
-import {DEGREE_UNITS} from './tile-binary.js';
+// Ground parcels of a leaf's record on their way from the tile worker to the page, which needs them only to say what lies
+// under a click. Copying thousands of small coordinate arrays between threads costs the page more than the rest of the
+// record, so the worker packs them into buffers and transfers those. No three.js here.
 
-// One callback per polygon: `ring(visit)` calls visit(lon, lat, index) for each position of each ring and `close()` after
-// each ring.
-export function eachPolygon(geometry, polygon) {
-  if (!geometry.flat) {
-    for (const rings of geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates]) {
-      polygon((visit, close) => {
-        for (const ring of rings) { ring.forEach(([lon, lat], index) => visit(lon, lat, index)); close(); }
-      });
-    }
-    return;
+// The parcels with `geometry` {type, flat (Float64Array, lon lat per position), ends (positions after each ring), rings (rings
+// after each polygon)} instead of coordinates, and without `kept`, which only a parent needs (parcel-pieces.js).
+export function packParcels(parcels) {
+  const polygonsOf = geometry => geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates];
+  let positions = 0, ringCount = 0, polygonCount = 0;
+  for (const {geometry} of parcels) for (const rings of polygonsOf(geometry)) {
+    polygonCount++;
+    ringCount += rings.length;
+    for (const ring of rings) positions += ring.length;
   }
-  const {flat, ends, rings} = geometry;
+  const flat = new Float64Array(2 * positions), ends = new Int32Array(ringCount), rings = new Int32Array(polygonCount);
+  let at = 0, endAt = 0, ringAt = 0;
+  return parcels.map(({kept, geometry, ...parcel}) => {
+    const from = at, endFrom = endAt, ringFrom = ringAt;
+    for (const polygon of polygonsOf(geometry)) {
+      for (const ring of polygon) {
+        for (const position of ring) { flat[at++] = position[0]; flat[at++] = position[1]; }
+        ends[endAt++] = (at - from) / 2;
+      }
+      rings[ringAt++] = endAt - endFrom;
+    }
+    return {...parcel, geometry: {type: geometry.type, flat: flat.subarray(from, at), ends: ends.subarray(endFrom, endAt), rings: rings.subarray(ringFrom, ringAt)}};
+  });
+}
+
+// A leaf's record as the worker sends it on. The buffers to transfer are added to `transfers` (a Set).
+export function releaseTile(tile, transfers) {
+  if (ArrayBuffer.isView(tile.terrain?.elevations)) transfers.add(tile.terrain.elevations.buffer);
+  if (!tile.land_cover?.length) return tile;
+  const parcels = packParcels(tile.land_cover), {flat, ends, rings} = parcels[0].geometry;
+  transfers.add(flat.buffer).add(ends.buffer).add(rings.buffer);
+  return {...tile, land_cover: parcels};
+}
+
+// Whether a position lies in the parcel, packed or not, by the even-odd rule in each polygon (hydrography.js pointInRings).
+export function pointInParcel(x, y, geometry) {
+  const {flat, ends, rings} = geometry.flat ? geometry : packParcels([{geometry}])[0].geometry;
   let ring = 0;
   for (const last of rings) {
-    const first = ring;
-    polygon((visit, close) => {
-      for (let r = first; r < last; r++) {
-        const start = r ? ends[r - 1] : 0;
-        for (let i = start; i < ends[r]; i++) visit(flat[2 * i] / DEGREE_UNITS, flat[2 * i + 1] / DEGREE_UNITS, i - start);
-        close();
+    let inside = false;
+    for (; ring < last; ring++) {
+      const start = ring ? ends[ring - 1] : 0, end = ends[ring];
+      for (let i = start, j = end - 1; i < end; j = i++) {
+        const ax = flat[2 * i], ay = flat[2 * i + 1], bx = flat[2 * j], by = flat[2 * j + 1];
+        if (ay > y !== by > y && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
       }
-    });
-    ring = last;
-  }
-}
-
-// Whether a position lies in the parcel, by the even-odd rule in each polygon (hydrography.js pointInRings).
-export function pointInParcel(x, y, geometry) {
-  let found = false;
-  eachPolygon(geometry, each => {
-    let inside = false, bx = 0, by = 0, fx = 0, fy = 0, any = false;
-    const edge = (ax, ay, cx, cy) => { if (ay > y !== cy > y && x < (cx - ax) * (y - ay) / (cy - ay) + ax) inside = !inside; };
-    each((lon, lat, index) => {
-      if (index === 0) { fx = lon; fy = lat; any = true; } else edge(lon, lat, bx, by);
-      bx = lon; by = lat;
-    }, () => { if (any) edge(fx, fy, bx, by); any = false; });
-    if (inside) found = true;
-  });
-  return found;
-}
-
-// Two pieces of one parcel (`kept`: per ring [vertices of the whole ring, indices of those here], null for a whole ring) as
-// one: every vertex either of them has. Exact inside the window of both, which is what a parent tile needs of its leaves.
-export function joinParcels(a, b) {
-  if (!a.kept || !b.kept) return a.kept ? b : a;
-  if (a.kept.every((ring, r) => !ring || (b.kept[r] && within(b.kept[r][1], ring[1])))) return a;
-  const A = flatParcel(a.geometry), B = flatParcel(b.geometry), kept = [], flat = [], ends = [];
-  for (let r = 0; r < a.kept.length; r++) {
-    const ka = a.kept[r], kb = b.kept[r], sa = r ? A.ends[r - 1] : 0, sb = r ? B.ends[r - 1] : 0;
-    if (!ka || !kb) {
-      const [from, start] = ka ? [B, sb] : [A, sa];
-      for (let i = 2 * start; i < 2 * from.ends[r]; i++) flat.push(from.flat[i]);
-      kept.push(null);
-    } else {
-      const here = [], first = flat.length;
-      for (let i = 0, j = 0; i < ka[1].length || j < kb[1].length;) {
-        const vi = ka[1][i] ?? Infinity, vj = kb[1][j] ?? Infinity;
-        const [from, k] = vi <= vj ? [A, sa + i] : [B, sb + j];
-        here.push(Math.min(vi, vj));
-        flat.push(from.flat[2 * k], from.flat[2 * k + 1]);
-        if (vi <= vj) i++;
-        if (vj <= vi) j++;
-      }
-      flat.push(flat[first], flat[first + 1]);
-      kept.push(here.length === ka[0] ? null : [ka[0], here]);
     }
-    ends.push(flat.length / 2);
+    if (inside) return true;
   }
-  const {kept: _, ...parcel} = a;
-  parcel.geometry = {type: a.geometry.type, flat: Int32Array.from(flat), ends: Int32Array.from(ends), rings: A.rings};
-  if (kept.some(Boolean)) parcel.kept = kept;
-  return parcel;
-}
-
-// Whether every number of one ascending list is in the other.
-function within(few, many) {
-  let i = 0;
-  for (let k = 0; k < many.length && i < few.length; k++) if (many[k] === few[i]) i++;
-  return i === few.length;
-}
-
-function flatParcel(geometry) {
-  if (geometry.flat) return geometry;
-  const flat = [], ends = [], rings = [];
-  for (const polygon of geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates]) {
-    for (const ring of polygon) {
-      for (const [lon, lat] of ring) flat.push(Math.round(lon * DEGREE_UNITS), Math.round(lat * DEGREE_UNITS));
-      ends.push(flat.length / 2);
-    }
-    rings.push(ends.length);
-  }
-  return {flat, ends, rings};
+  return false;
 }

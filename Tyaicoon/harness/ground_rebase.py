@@ -13,9 +13,11 @@ import shutil
 import zipfile
 from pathlib import Path
 
-from . import tile_binary
 from .context import digest, write_json
-from .scene_tiles import encode, layer_index, store
+from .scene_tiles import layer_index, store
+from .tile_files import load
+from .tile_memory import Ground, memory_bytes
+from .tile_trim import check_terrain
 
 
 def keyed(manifest):
@@ -51,11 +53,12 @@ def transfer(origin, donor, out, origin_archive=None):
     shutil.copytree(origin, out)
     manifest = copy.deepcopy(original)
     old_ids, donor_ids, fallback_sources = set(), set(), {}
+    ground = Ground.of(incoming) if any("memory_bytes" in entry for entry in manifest["tiles"]) else None
     for entry in manifest["tiles"]:
         cell = (entry["column"], entry["row"])
         other = b[cell]
-        tile = tile_binary.load(out / entry["file"])
-        incoming_tile = tile_binary.load(donor / other["file"])
+        tile = load(out / entry["file"])
+        incoming_tile = load(donor / other["file"])
         old_ids.update(f["id"] for f in tile["land_cover"])
         donor_ids.update(f["id"] for f in incoming_tile["land_cover"])
         tile["land_cover"] = incoming_tile["land_cover"]
@@ -64,10 +67,10 @@ def transfer(origin, donor, out, origin_archive=None):
                 tile[key] = incoming_tile[key]
             else:
                 tile.pop(key, None)
-        name, raw, zipped, _ = store(out, f"tile-{cell[0]}-{cell[1]}", tile, manifest.get("binary_tiles"))
+        name, raw, zipped, _ = store(out, f"tile-{cell[0]}-{cell[1]}", check_terrain(tile), manifest.get("binary_tiles"))
         entry.update(file=name, bytes=raw, gzip_bytes=zipped)
-        if "json_bytes" in entry:
-            entry["json_bytes"] = len(encode(tile))
+        if "memory_bytes" in entry:  # otherwise the origin is older than the estimate and keeps the old rule
+            entry["memory_bytes"] = memory_bytes(tile, raw, ground, "binary_tiles" in manifest)
         entry["counts"]["land_cover"] = len(tile["land_cover"])
         props = json.loads((out / entry["props"]).read_text())
         incoming_props = json.loads((donor / other["props"]).read_text())
