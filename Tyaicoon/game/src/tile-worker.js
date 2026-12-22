@@ -16,6 +16,7 @@ import {compactNormals, packTreeStubs, wrapV1} from './tile-build.js';
 import {leafRecord} from './landmark-record.js';
 import {packTerrainMosaic} from './terrain-transfer.js';
 import {HIDE_ALL_PARTS_M, packCoarseLamps} from './lamp-transfer.js';
+import {recordBytes} from './tile-binary.js';
 import {parseTile} from './tile-file.js';
 import {releaseTile} from './parcel-rings.js';
 
@@ -133,8 +134,10 @@ self.onmessage = async ({data}) => {
     if (info.lean && !tile.v1) compact(result);
     const t3 = performance.now();
     const transfers = transferables(result);
+    // What the parsed record takes (tile-binary.js); the copy the page gets does not know.
+    const record = recordBytes(tile);
     const render = data.bytes ? (data.survey ? tile : releaseTile(leafRecord(tile), transfers)) : null;
-    self.postMessage({id, result, render, timings: {fetch: fetchMs, compute: t2 - t1, raster: t3 - t2}}, [...transfers]);
+    self.postMessage({id, result, render, record, timings: {fetch: fetchMs, compute: t2 - t1, raster: t3 - t2}}, [...transfers]);
   } catch (error) {
     self.postMessage({id, error: error?.stack ?? String(error)});
   }
