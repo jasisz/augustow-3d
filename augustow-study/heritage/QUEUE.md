@@ -139,7 +139,7 @@ Otwarte:
 - Atol (way 244913029): moja wersja odrzucona przez użytkownika; przerabia Codex/Astra ze zdjęcia z drona (references/atol/a1.jpg), podglądy mają trafić do views/atol/.
 - Mostowa: 44 budynki, zrobione tylko nr 3 (Albatros) i 21. Commons nie ma więcej zdjęć — potrzebne zdjęcia uliczne (Mapillary/KartaView) albo wskazówki użytkownika.
 - Fontanna na Rynku: znaleźć zdjęcie. Ścieżka wchodzi na cokół kolumny. Nawierzchnia placu (mozaiki) niezrobiona.
-- Cmentarze: żydowski (1314692349) i żołnierzy radzieckich (1314900512) bez nagrobków; nagrobki stoją też na alejkach.
+- Cmentarze: żydowski (1314692349) bez nagrobków; nagrobki stoją też na alejkach. (Cmentarz żołnierzy radzieckich, 1314900512: zrobiony, tools/cmentarz_radziecki.py.)
 - Iglica cerkwi: prawdziwa jest wklęsła; schody boczne Miłosierdzia Bożego do wygładzenia.
 
 ## 2026-12-18 (wieczór)
@@ -511,3 +511,5 @@ W „Dziś” świecą tylko te, które dziś wiszą i na zdjęciach naprawdę s
 - [ ] **Bank Spółdzielczy, 3 Maja 13** (way 244949308), naprzeciw bazyliki. We wrześniu 2024 wisi tam zwykła zielona tablica z nazwą banku, nie neon. Dawny neon znany tylko z pamięci właściciela strony, bez zdjęcia: kształt i kolor nieznane.
 - [ ] **Port żeglugi, Portowa** (way 229425999): stare niebieskie litery i maszt z napisem PORT stoją, ale nic nie potwierdza, że świecą. Zostają ciemne.
 - [ ] Pomysł na zimę: zimne białe sople świetlne na krawędzi sali Albatrosa (dekoracja świąteczna ze zdjęcia właściciela). Silnik nie umie jeszcze pokazać części budynku tylko w jednej porze roku.
+- [x] Cmentarz Żołnierzy Radzieckich (tools/cmentarz_radziecki.py), z ośmiu zdjęć na Wikimedia Commons (wrzesień 2024 i kwiecień 2011), ortofotomapy z wiosny 2019 i pomiaru GUGiK: brama i mur z białej cegły, aleja, obelisk z gwiazdą i tablicą (dziś pomalowany na ciemnoszaro), dwa wybrukowane kręgi, granitowy blok z tablicami, sosny i żywotniki z pomiaru. Nad trawnikiem nie widać osobnych mogił, więc ich nie ma. Zgadnięte: mur z dala od bramy i bruk za obeliskiem; pomogłyby zdjęcia zza obelisku, z kręgów i wzdłuż muru od strony cmentarza katolickiego.
+- Do poprawienia: ul. Wojska Polskiego 2 (244868315). Pomiar GUGiK i zdjęcie z września 2024 pokazują lewy pawilon szeroki na 8,5 m, z okapem na 7,7 m i kalenicą 9,4 m na całą głębokość domu; w modelu jest niższy i węższy, a jego bok ma złe okna. Nr 4 (245869499): w ściętym rogu brakuje drzwi z balkonem na piętrze i wejścia pod nimi. Oba trzeba obejrzeć z bliska od frontu.

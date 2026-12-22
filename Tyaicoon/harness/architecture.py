@@ -264,6 +264,7 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
     features = {f["id"]: f for layer in (buildings, geography) for f in layer["features"]}
     _, south, _, north = context.bbox
     metres_lon = metres_per_degree_lon((south + north) / 2)
+    houses = {f["id"] for f in buildings["features"]}
     result = []
     targets = set()
     osm = None
@@ -427,9 +428,13 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
             from .scene_tiles import elevation
 
             base = elevation(terrain, 0, lon, lat) if terrain else 0.0
+            # The viewer lays a model on a mapped area or line over the ground point by point, unless it is anchored.
+            draped = not (point_model or spec.get("ground_anchor") or target in houses)
 
             def ground(x, z):
-                return elevation(terrain, 0, lon + x / metres_lon, lat - z / METRES_PER_DEGREE_LAT) - base if terrain else 0.0
+                if draped or not terrain:
+                    return 0.0
+                return elevation(terrain, 0, lon + x / metres_lon, lat - z / METRES_PER_DEGREE_LAT) - base
 
             around = Model()
             draw(around, spec["fences"], local, ground)

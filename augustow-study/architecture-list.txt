@@ -4195,4 +4195,5 @@ osm-node-846078373-memorial-0 713cfaf489a3 Kolumna króla Zygmunta II Augusta
 osm-node-8976895080-memorial-0 1c7f00cebaaf Mostek zwodzony nad wjazdem do przystani (północny)
 osm-node-8976900689-memorial-0 aea72a799c62 Mostek zwodzony nad wjazdem do przystani (południowy)
 osm-node-9187941899-memorial-0 830c64bc3e04 Kapliczka św. Jana Nepomucena i pamiątka Przedmieścia Baraki
+osm-way-1314900512-memorial-0 ac86412abb4d Cmentarz Żołnierzy Radzieckich
 osm-way-245181985-memorial-0 66b56c0f2d11 Cmentarz katolicki (nagrobki)
