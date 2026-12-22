@@ -531,3 +531,5 @@ Na zdjęciach widać światło:
 Bez światła:
 - [x] Aldona, Malinowa 1 (way 439610020): litery i znak są płaskie, z lampami na wysięgnikach nad pasem.
 - [ ] Gama i Gama Mini (Nadrzeczna 105, Ułanów Krechowieckich 4, Śródmieście 1a, 29 Listopada 8a, sklep nr 16): znak sieci Gama, nie spółdzielni, więc bez niego.
+- [x] Wojska Polskiego 2 i 4 (tools/wojska_rogi.py), wrzesień 2024: lewy pawilon nr 2 na całą głębokość domu; prawy pawilon to osobny dom, Rynek 12, dotąd narysowany dwa razy; ścięty róg nr 4 z balkonem i roletą. Nr 6 bez wyraźnych błędów.
+- [x] Ślepe ściany przy ulicach (tools/boki.py), obejrzane jedna po drugiej w Street View: 39 domów w Rynku i wzdłuż 3 Maja, Mostowej, Wojska Polskiego, Nowomiejskiej, Zygmuntowskiej, Hożej i Kościelnej. Okna albo prawdziwy tynk dostało 21, reszta jest naprawdę ślepa i ma to zapisane. Niewidoczne: bok 3 Maja 36 od Hożej (kasztany) i Młyńska 25A. Do zrobienia: brakujący koniec pawilonu przy Młyńskiej (247010342) od Targowej.
