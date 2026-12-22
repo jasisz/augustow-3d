@@ -512,7 +512,7 @@ building-osm-way-217424557 0bc5c2c51933 Beżowy blok z zielonymi balkonami, ul. 
 building-osm-way-217424559 6bf38dc35e3a Blok z rzędami szczytów, ul. 29 Listopada 12
 building-osm-way-217424560 4fdc69e1df77 Biały blok z łamanymi balkonami, ul. Licealna 3
 building-osm-way-220232029 6ca11f830835 Pałac nad Neckiem, ul. Rajgrodzka 186
-building-osm-way-220584432 77350ba3d408 Bazylika Najświętszego Serca Pana Jezusa
+building-osm-way-220584432 6d5781328701 Bazylika Najświętszego Serca Pana Jezusa
 building-osm-way-222699682 83c5622886cf Blok w odcieniach miodu i pomarańczu, ul. Norwida 6
 building-osm-way-225005371 e5f25f06224a Siedziba spółdzielni mieszkaniowej, ul. Hoża 4
 building-osm-way-225005373 5880f6d55142 Różowy punktowiec z zielonymi polami, Śródmieście 22
