@@ -1,3 +1,5 @@
+import {falteringSign} from './part-light.js';
+
 // The game still needs roof anchors and the window description after the
 // worker has built the meshes. Survey and inline builds keep the full model.
 export function modelTop(record) {
@@ -17,7 +19,8 @@ export function leafRecord(tile) {
   // Packed mesh references index these arrays, including overlays and memorials.
   const architecture = tile.architecture.map(record => {
     const {parts, ...fields} = record;
-    return {...fields, modelTop: modelTop(record), hasLitWindows: hasLitWindows(record)};
+    const falters = falteringSign(record);
+    return {...fields, modelTop: modelTop(record), hasLitWindows: hasLitWindows(record), ...(falters ? {falters} : {})};
   });
   return {...tile, architecture};
 }

@@ -33,6 +33,7 @@ import {GROUND_BLOCK, buildQuadtree, dropSize, nodeKey, pixelScale, selectNodes}
 import {startScan} from './building-scan.js';
 import {applyThinVisibility, thinMeshesOf} from './thin-visibility.js';
 import {applyLandmarkDetail} from './landmark-tiers.js';
+import {falteringSign} from './part-light.js';
 import {FADE_SECONDS, installFade, setFading} from './hlod-fade.js';
 
 export const METRES_LAT = 111132;
@@ -1926,6 +1927,18 @@ export function createTileModel(manager, manifest) {
         });
       }
       return changed;
+    },
+    // The faltering signs (part-light.js) of the leaves in the picture: [{x, z, every_s, dark_s}].
+    falteringSigns() {
+      return manager.loaded().filter(record => !record.entry.parent && record.displayed).flatMap(record => {
+        record.falteringSigns ??= (record.render?.architecture ?? []).flatMap(spec => {
+          const sign = falteringSign(spec);
+          if (!sign) return [];
+          const [x, z] = frame.project(spec.origin);
+          return [{...sign, x, z}];
+        });
+        return record.falteringSigns;
+      });
     },
     // Device profile landmarkDetailMinPixels (landmark-tiers.js): a drawn leaf's tiered landmark batches draw only the tiers whose
     // elements can still project to `minPixels`, by the distance to the nearest point of the leaf's bounds. 0 restores the whole

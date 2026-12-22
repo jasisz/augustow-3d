@@ -50,13 +50,14 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                   "bays_m"?: [...], "storeys"?: [...], "doors"?: [...], "balconies"?: [...],   # a cut corner's own face,
                   "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
      "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
+     "ground_cover_m"?: [[t0, t1, d0, d1], ...],   # ground the model covers itself, steps or paving: mapped paths stop at its edge
      "ground_reach_m": 27,  # how far from the outline garden blocks still follow the ground
      "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?, "pattern"?: as `walls`,
                  "shape"?: "box" | "column" | "sphere" | "gable" | "bush" | "cone" | "prism" | "tent" | "loft" | "panel",
                  "plan_m"?: [[t, d], ...],  # a prism stands on its own convex plan inside rect_m, e.g. an oblique bay;
                  "ridge_m"?: [[t, d], ...],  # a tent rises from such a plan to one point or a ridge of two: a turret, a lean-to;
                  "axis"?: "t" | "d" | "y", "ends_m"?: [[a0, a1, b0, b1], [...]], "caps"?: [true, true],  # a loft runs along
-                 "line_m"?: [[t, d], [t, d]], "outline_m"?: [[s, y], ...], "reach_m"?: [back, out]}],  # a panel is upright: its convex
+                 "line_m"?: [[t, d], [t, d]], "outline_m"?: [[s, y], ...], "reach_m"?: [back, out]}],  # a panel is upright (a bare sheet when back and out are the same): its convex
                                                            # outline, metres along the line and heights, e.g. a round gable, stands
                                                            # on a wall named by two points, the left one first from outside;
                                                            # a loft runs along
@@ -64,7 +65,21 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                                                            # (t, d, y in this order): a slice of a bowed wall or of an arch;
                                                            # box by default, top colour applies to
                                                            # boxes, gables and bushes; a block of the wall colour takes `walls`,
-                                                           # `pattern` sets its own
+                                                           # `pattern` sets its own;
+                                                           # "light" makes a block shine at night; "lit_by": ["glow", ...] catches
+                                                           # the light of `glows`, fading over triangles of "cell_m" (0.5)
+     "signs": [{"line_m": [[t, d], [t, d]],  # lettering and figures on a wall named by two points, the left one first from outside
+                "step_m"?: 0.08,    # length of the straight pieces a curve is drawn with
+                "strokes_m"?: [[[s, y], ...] | {"points_m": [[s, y], ...], "falters"?: false, "dark"?: false, "square"?: false}],
+                                             # centre lines, metres along the line and heights, drawn as smooth curves; a point
+                                             # given twice is a corner; `dark` does not light, `square` ends the bar flat
+                "outlines_m"?: [[[s, y], ...]],   # closed smooth outlines, filled: a figure
+                "width_m"?: 0.1, "depth_m"?: [0, 0.05],   # width of the bars, their back and front in metres before the line
+                "color", "side"?, "light"?,       # `light` as in docs/SCENES.md, "Lit parts"
+                "tube"?: {"radius_m", "color", "light"?, "sides"?: 6, "out_m"?}}],  # a glass tube along the strokes; alone without "color"
+     "glows": {"name": {"color", "strength", "falters"?: {"every_s"?, "dark_s"?},   # light thrown on blocks that name it in `lit_by`:
+                        "signs"?: [0], "out_m"?, "points_m"?: [[t, d, y], ...]}},   # from the strokes of signs, taken `out_m` before their line (at
+                                                                         # their face; farther out the glow is softer), or from single lamps
      "chimneys": [{"t_m", "d_m", "top_m", "size_m"?: [0.9, 0.6]}]}
 
 Without `roof.parts` one part covers the whole oriented rectangle. Walls follow the mapped outline; a roof part covers
@@ -86,12 +101,15 @@ The model declares its body for the far city.
 
 from math import atan2, cos, hypot, pi, sin
 
+from shapely import constrained_delaunay_triangles, unary_union
 from shapely.affinity import rotate
 from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry.polygon import orient
 
 from .architecture import SURFACE_PATTERNS
 from .landmark_generic import SINK_M, _declare_body, _require
 from .landmark_next import _Side, _Surfaces
+from .model_lights import Glow, cast, check_light, curve, tube
 
 
 class _Street:
@@ -1117,7 +1135,7 @@ def _panel(st, block, lift, back, color, pattern):
     inner, outer = ([st.p(ax + ux * s + ud * out, ad + back + ud * s - ux * out, y + lift) for s, y in outline] for out in (near, far))
     middle = [sum(point[k] for point in inner + outer) / (2 * len(outline)) for k in range(3)]
     following = [*range(1, len(outline)), 0]
-    faces = [(outer, False), (inner, False)] + [([inner[k], inner[n], outer[n], outer[k]], outline[n][0] < outline[k][0]) for k, n in enumerate(following)]
+    faces = [(outer, False)] if near == far else [(outer, False), (inner, False)] + [([inner[k], inner[n], outer[n], outer[k]], outline[n][0] < outline[k][0]) for k, n in enumerate(following)]
     for points, over in faces:
         normal = [0.0, 0.0, 0.0]
         for p, q in zip(points, points[1:] + points[:1]):
@@ -1131,8 +1149,147 @@ def _cross(u, v):
     return u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]
 
 
+def _sign_place(st, sign):
+    """The point `s` metres along a sign's line, `out` metres before it and at height y."""
+    (ax, ad), (bx, bd) = sign["line_m"]
+    length = hypot(bx - ax, bd - ad)
+    if length < 1e-6:
+        raise ValueError(f"{st.where}: a sign needs a line_m of two points")
+    ux, ud = (bx - ax) / length, (bd - ad) / length
+    return lambda s, out, y: st.p(ax + ux * s + ud * out, ad + ud * s - ux * out, y)
+
+
+def _strokes(sign):
+    """[(centre line, falters, dark, square ends)] of a sign, the lines smooth."""
+    result = []
+    for stroke in sign.get("strokes_m") or []:
+        stroke = stroke if isinstance(stroke, dict) else dict(points_m=stroke)
+        result.append((curve(stroke["points_m"], float(sign.get("step_m", 0.08))), bool(stroke.get("falters")), bool(stroke.get("dark")), bool(stroke.get("square"))))
+    return result
+
+
+def _stroke_light(light, falters, dark):
+    if not light or dark:
+        return None
+    light = dict(light)
+    timing = light.pop("falters", None)
+    return dict(light, falters=timing or {}) if falters else light
+
+
+def _raised(st, place, shape, back, front, color, side, light):
+    """A flat shape in the plane of a sign, raised from `back` to `front`: its face and its rim."""
+    top, rim = ([], []), ([], [])
+    for polygon in (g.simplify(0.004) for g in getattr(shape, "geoms", [shape]) if g.geom_type == "Polygon" and g.area > 1e-4):
+        for triangle in constrained_delaunay_triangles(polygon).geoms:
+            first = len(top[0])
+            top[0].extend(place(s, front, y) for s, y in list(orient(triangle, 1).exterior.coords)[:3])
+            top[1].append((first, first + 1, first + 2))
+        for ring in [polygon.exterior, *polygon.interiors]:
+            line = list(ring.coords)
+            for a, b in zip(line, line[1:]):
+                first = len(rim[0])
+                rim[0].extend((place(a[0], back, a[1]), place(b[0], back, b[1]), place(b[0], front, b[1]), place(a[0], front, a[1])))
+                rim[1].extend(((first, first + 1, first + 2), (first, first + 2, first + 3)))
+    if top[1]:
+        st.model.mesh(*_joined(*top), color, light=light)
+        if front > back:
+            st.model.mesh(*rim, side)
+
+
+def _joined(vertices, faces):
+    """The same mesh with one vertex for every place."""
+    places, index = {}, []
+    for vertex in vertices:
+        index.append(places.setdefault(tuple(round(c, 4) for c in vertex), len(places)))
+    return list(places), [tuple(index[i] for i in face) for face in faces]
+
+
+def _signs(st):
+    """Lettering and figures of smooth strokes, with neon tubes along them if asked for."""
+    for sign in st.params.get("signs") or []:
+        place, strokes = _sign_place(st, sign), _strokes(sign)
+        back, front = sign.get("depth_m", (0.0, 0.05))
+        if color := sign.get("color"):
+            half, side = float(sign.get("width_m", 0.1)) / 2, sign.get("side", color)
+            groups = {}
+            for line, falters, dark, square in strokes:
+                groups.setdefault((dark, falters), []).append(
+                    LineString(line).buffer(half, quad_segs=3, cap_style="square" if square else "round"))
+            taken = Polygon()
+            for (dark, falters), shapes in sorted(groups.items()):     # bars that cross keep one face
+                shape = unary_union(shapes).difference(taken)
+                taken = unary_union([taken, shape])
+                _raised(st, place, shape, back, front, color, side, _stroke_light(sign.get("light"), falters, dark))
+            for outline in sign.get("outlines_m") or []:
+                shape = Polygon(curve([*outline, outline[0]])).buffer(0)
+                _raised(st, place, shape, back, front, color, side, _stroke_light(sign.get("light"), False, False))
+        if glass := sign.get("tube"):
+            radius = float(glass["radius_m"])
+            out = float(glass.get("out_m", front + radius))
+            for line, falters, dark, _square in strokes:
+                st.model.mesh(*tube([place(s, out, y) for s, y in line], radius, int(glass.get("sides", 6))), glass["color"],
+                              light=_stroke_light(glass.get("light"), falters, dark))
+
+
+def _glows(st):
+    result = {}
+    for name, spec in (st.params.get("glows") or {}).items():
+        glow = result[name] = Glow(spec["color"], spec["strength"], spec.get("falters"))
+        for t, d, y in spec.get("points_m") or []:
+            glow.add([st.p(t, d, y)])
+        for number in spec.get("signs") or []:
+            sign = st.params["signs"][number]
+            place, front = _sign_place(st, sign), float(spec.get("out_m", sign.get("depth_m", (0.0, 0.05))[1]))
+            for line, falters, dark, _square in _strokes(sign):
+                if not dark:
+                    glow.add([place(s, front, y) for s, y in line], falters)
+    return result
+
+
+def _shining(st, block, glows, draw):
+    """Draw a block on its own and give what it is made of its light."""
+    parts, surfaces = st.model.parts, st.surfaces
+    st.model.parts, st.surfaces = [], _Surfaces()
+    draw(block)
+    st.surfaces.finish(st.model)
+    made, st.model.parts, st.surfaces = st.model.parts, parts, surfaces
+    if names := block.get("lit_by"):
+        if missing := [name for name in names if name not in glows]:
+            raise ValueError(f"{st.where}: unknown glow {missing[0]!r}")
+        for part in made:
+            if part["kind"] != "mesh":
+                raise ValueError(f"{st.where}: a round block cannot be lit_by a glow")
+        meshes = [(part["vertices"], part["faces"]) for part in made]
+        # One solid may have a top of another colour: which way is out, only all of it together says.
+        everything = [v for vertices, _ in meshes for v in vertices]
+        for part, (vertices, faces) in zip(made, meshes):
+            vertices, faces, light = cast(vertices, faces, part["color"], [glows[name] for name in names],
+                                          float(block.get("cell_m", 0.5)), solid=everything)
+            st.model.mesh(vertices, faces, part["color"], pattern=part.get("pattern"), light=light)
+        return
+    for part in made:
+        check_light(block["light"])
+        parts.append(dict(part, light=block["light"]))
+
+
 def _extras(st):
+    st.model.ground_cover += [[st.xz(t0, d0), st.xz(t1, d0), st.xz(t1, d1), st.xz(t0, d1)] for t0, t1, d0, d1 in st.params.get("ground_cover_m") or []]
+    glows = _glows(st)
     for block in st.params.get("blocks") or []:
+        if block.get("light") or block.get("lit_by"):
+            _shining(st, block, glows, lambda spec: _blocks(st, [spec]))
+        else:
+            _blocks(st, [block])
+    _signs(st)
+    for chimney in st.params.get("chimneys") or []:
+        size = chimney.get("size_m", (0.9, 0.6))
+        top = float(chimney["top_m"])
+        st.box(chimney["t_m"], chimney["d_m"], st.eave, top, size[0], size[1], chimney.get("color", st.chimney))
+        st.box(chimney["t_m"], chimney["d_m"], top, top + 0.12, size[0] + 0.16, size[1] + 0.16, st.trim)
+
+
+def _blocks(st, blocks):
+    for block in blocks:
         t0, t1, d0, d1 = block["rect_m"]
         low, high = float(block["from_m"]), float(block["to_m"])
         share = _in_garden(st, (t0, t1, d0, d1), low, block.get("shape", "box"))
@@ -1199,11 +1356,6 @@ def _extras(st):
                 st.model.sphere(center, (width, height, depth), color, sides=12, pattern=pattern)
         else:
             raise ValueError(f"{st.where}: unknown block shape '{shape}'")
-    for chimney in st.params.get("chimneys") or []:
-        size = chimney.get("size_m", (0.9, 0.6))
-        top = float(chimney["top_m"])
-        st.box(chimney["t_m"], chimney["d_m"], st.eave, top, size[0], size[1], chimney.get("color", st.chimney))
-        st.box(chimney["t_m"], chimney["d_m"], top, top + 0.12, size[0] + 0.16, size[1] + 0.16, st.trim)
 
 
 def _pane_samples(part):
@@ -1253,7 +1405,7 @@ def town_house(model, frame):
     if params.get("lit", True):
         panes = {color.lower() for color in [st.glass, *(params["colors"].get("panes") or [])]}
         for part in model.parts:
-            if "pattern" not in part and part.get("color", "").lower() in panes:
+            if "pattern" not in part and "light" not in part and part.get("color", "").lower() in panes:
                 part["illumination"] = "window"
                 if part.get("kind") == "mesh":
                     part["samples"] = _pane_samples(part)

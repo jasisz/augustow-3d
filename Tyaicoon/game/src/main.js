@@ -13,7 +13,8 @@ import {hexColor} from './start-time.js';
 import {surveyRequested, takeSceneRequest} from './start-page.js';
 import {applyNightLook, nightStructures} from './night-look.js';
 import {skyLook, sunDirection} from './sun.js';
-import {setBuildingTime} from './building-light.js';
+import {darkness, setBuildingTime} from './building-light.js';
+import {createFalter} from './part-light.js';
 import {createNightStructures} from './night-structures.js';
 import {createHemisphere, setupSkyLight} from './sky-light.js';
 import {platformPicker} from './transport-stops.js';
@@ -1419,6 +1420,22 @@ async function loadViewer(data, baseUrl) {
     const near = camera.position.distanceTo(controls.target) <= idleFrames.nearMetres;
     return Math.max(ROAD_TICK_MS, near ? idleFrames.nearMs : idleFrames.farMs);
   }
+  // Signs that falter like old neon (part-light.js), only where somebody can be looking: at night, near, in the picture.
+  const FALTER_METRES = 150, falterView = new THREE.Frustum(), falterMatrix = new THREE.Matrix4(), falterSphere = new THREE.Sphere(undefined, 12);
+  const falter = surveyMode || !model.falteringSigns ? null : createFalter({
+    seed: Date.now() | 0, requestRender: render,
+    still: () => reducedMotion || perfFlags.shots || perfFlags.enabled && params.get('falter') !== '1' || Boolean(window.__postcard?.player),
+    watched() {
+      if (document.hidden || asleep || darkness.value < .5 || introRun?.active()) return null;
+      falterView.setFromProjectionMatrix(falterMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+      return model.falteringSigns().find(({x, z}) => {
+        falterSphere.center.set(x, model.elevation(x, z) + 6, z);
+        return camera.position.distanceTo(falterSphere.center) < FALTER_METRES && falterView.intersectsSphere(falterSphere);
+      }) ?? null;
+    },
+  });
+  // ?falter=1: the first event a few seconds after the view stands, to look at or film; __viewer.camera.falter(seconds) for the next.
+  if (falter && params.get('falter') === '1') window.__sceneReady?.then(() => setTimeout(() => falter.force(), 3000));
   // One beat for everything that animates on its own: each used its own 40 ms timer, out of phase with the others, so a
   // still view drew 40 to 50 frames a second instead of 25. Vehicles move on every beat (ROAD_TICK_MS); the scenery
   // beat is a beat at the idle interval, so both always fall on the same frames.
@@ -1483,6 +1500,7 @@ async function loadViewer(data, baseUrl) {
     }
     // Let a stationary view shed hidden tiles after their grace period, even with the clock stopped.
     if (secrets?.animate(time)) dirty=true;
+    falter?.frame();
     if (visitEffect && visitEffect(controls.target, yard || introRun?.active() || !showBuildings.checked, time) === false) visitEffect = null;
     if (!dirty && !continuous && (yard || !streaming.manager.releaseDue())) return;
     if (!yard) {
@@ -1506,6 +1524,7 @@ async function loadViewer(data, baseUrl) {
       cascades.update(camera, movingView && Boolean(trafficChanged || moved));
     }
     secrets?.update(controls.target, yard || introRun?.active() || !showBuildings.checked);
+    falter?.drawn();
     if (!globalThis.__bisect.has('noDraw')) drawGame(yard);
     framesDrawn++;
     firstFrame();
@@ -2905,6 +2924,7 @@ async function loadViewer(data, baseUrl) {
       return {x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height};
     },
     frames: () => framesDrawn,
+    falter: seconds => falter?.force(seconds) ?? false,
     factsStats: () => facts.stats(),
     factsFor: sel => enrichDetails(sel),
     transitFor: sel => enrichDetails(sel).transit ?? null,

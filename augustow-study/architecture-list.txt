@@ -681,7 +681,7 @@ building-osm-way-244225470 e729f7bf38ec Blok z kajakarzami na szczycie, ul. Mari
 building-osm-way-244227075 e10a5709216f Nadleśnictwo Augustów, ul. Turystyczna 19
 building-osm-way-244227221 80eae8b9165c Plebania i lewa nawa kościoła św. Jana Chrzciciela
 building-osm-way-244266864 5c5eadccd15d Lewa połowa drewnianego bliźniaka, ul. Nowomiejska 62A
-building-osm-way-244266865 90ef0e4a4459 Restauracja Albatros, ul. Mostowa 3
+building-osm-way-244266865 35de2dea5ed7 Restauracja Albatros, ul. Mostowa 3
 building-osm-way-244389004 ec5c9b04cbbf Dom bliźniaczy, ul. Garncarska 6
 building-osm-way-244389005 821899a7b6e3 Dom bliźniaczy, ul. Garncarska 8
 building-osm-way-244389006 b74bb2e4d32d Dom bliźniaczy, ul. Garncarska 3
@@ -889,7 +889,7 @@ building-osm-way-244949321 039cf800223e Kamienica, ul. 3 Maja 27
 building-osm-way-244949359 615e9ba2c88a Dom, ul. 3 Maja 41
 building-osm-way-245150838 dbbb3fedb173 Dom ze sklepami, ul. 3 Maja 40
 building-osm-way-245150839 72441dbf1e3d Dom, ul. 3 Maja 46
-building-osm-way-245150840 e504eb946b5d Kino Iskra, ul. 3 Maja 38 (róg Hożej)
+building-osm-way-245150840 522fb7a600f0 Kino Iskra, ul. 3 Maja 38 (róg Hożej)
 building-osm-way-245150841 6e39d245ef9e Dom, ul. 3 Maja 42
 building-osm-way-245151715 467910140d35 Piętrowy dom z czerwonymi drzwiami, ul. Hoża 6
 building-osm-way-245152097 4ab3bcdf4654 Dom za blokami, ul. Licealna 1

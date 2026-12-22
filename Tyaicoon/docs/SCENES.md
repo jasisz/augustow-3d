@@ -57,6 +57,21 @@ The `estate_block` recipe builds stepped blocks of flats: a ground-floor base on
 
 The `town_house` recipe accepts the same names as `"walls"` in `params`. Other recipes can pass `pattern="brick"` or `pattern="timber"` to a model primitive or a surface helper. On a prism, the pattern applies only to the walls. Render tiles retain the full parts array.
 
+### Lit parts
+
+Any part in `architecture[].parts` can carry `light`, for a neon sign, a lamp or the glow they throw on a wall:
+
+```json
+{"kind": "mesh", "color": "#e9ebe8", "vertices": [], "faces": [],
+ "light": {"color": "#ff2f1c", "strength": 1.5, "falters": {"share": 1, "every_s": [50, 130], "dark_s": [5, 20]}}}
+```
+
+After dusk the part sends out `color` times `strength` (0 to 20, 1 when omitted), whatever light falls on it. By day only its own `color` shows, so a tube looks switched off. It comes on and goes out with the lit windows and follows the same clock. On a `mesh`, `color` can be a list with one colour for each vertex: a wall behind a sign fades from its red to black that way. A lit part joins the draw call and the shader program of lit windows, so a model that has any adds neither, and there is no light source and no post-processing. At a distance it stays whole: detail tiers and parent tiles never leave a lit part out. Parts of `kind: "instances"` do not light up. Omit the field for an ordinary part.
+
+`falters` makes a light fail now and then, like an old tube. It stutters for about a second, stays dark for `dark_s` seconds and stutters again before it is back. `share` (0 to 1, or a list with one for each vertex of a mesh) says how much of the light goes out, 1 when omitted, so the glow of a sign can lose only what its failing letters gave. `every_s` is the gap between events; both times are the shortest and the longest in seconds and optional. This happens only at night, to a sign within 150 m in the picture, and the viewer draws no frame for it in between. All such signs share one state. The sign stays lit for visitors who ask for reduced motion, in postcards, with `?shots=1`, `?bench=1` and `?perf`, and seen from far off. `?falter=1` starts an event three seconds after the view is ready, and `__viewer.camera.falter(seconds)` another one that lasts that long.
+
+The `town_house` recipe draws `signs` of smooth strokes, with or without glass tubes, and works out the `glows` that signs and lamps throw on the blocks around them. See `harness/landmark_townhouse.py`.
+
 ### Repeated ground details
 
 Cemetery polygons have `kind: "memorial"` and `structure: "cemetery"`. The [grave field](BUILD.md) uses architecture parts of `kind: "instances"`. Each holds a prototype in `parts` (plain landmark primitives with their own colours) and a list of `placements`. Each row is `[x, z, yaw, scaleX, scaleY, scaleZ, lean]`. Scale the prototype along its local axes, rotate around Z by the lean and then around Y by the yaw, both in radians. Translate by x east and z south in metres from the model origin and use terrain height there. The owner tile retains all placements. The viewer groups them spatially, draws them up close with the ordinary landmark material and omits them from distant parent tiles.
