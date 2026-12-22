@@ -62773,7 +62773,9 @@
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated",
+   "absent": true,
+   "evidence": "Not standing by itself any more: the orthophoto and the GUGiK surface model show the roof of one great new hall over the whole outline, modelled on the neighbouring way 299640555."
   },
   "building-osm-way-299640547": {
    "height_m": 21.8,
