@@ -1,22 +1,18 @@
 {
   "version": 1,
+  "style": "window",
   "title": "Augustów",
   "absence_days": 14,
-  "greetings": {
-    "05:00": "Dzień dobry",
-    "11:00": "Witaj nad Nettą",
-    "18:00": "Dobry wieczór"
-  },
+  "font_file": "intro-font.woff2",
+  "line": "dziś i dawniej",
+  "lit": "dziś",
   "shots": [
     {
-      "bearing": 25.0,
-      "distance": 3.7,
-      "eye": 0.36,
-      "aim": 0.46,
-      "title_y": 0.35,
-      "greeting_y": 0.73,
-      "offset": 0,
-      "target": "building-osm-way-220584432"
+      "id": "skorupki-9",
+      "name": "Ks. Skorupki 9, za nim wieże bazyliki",
+      "camera": {"lon": 22.981396, "lat": 53.841782, "height": 7.5, "heading": 7.5, "tilt": 2},
+      "picture": "intro/skorupki-9.json",
+      "smoke": [[611, 428]]
     }
   ]
 }
