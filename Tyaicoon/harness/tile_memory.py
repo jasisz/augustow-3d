@@ -41,7 +41,7 @@ HEAP_PER_FILE_BYTE = 3
 # A binary file (tile_binary.py) is denser: its record takes 2.7 to 5.2 bytes per byte in the heap of two cities.
 HEAP_PER_BINARY_BYTE = 5
 TEXELS_PER_METRE = 1.6
-TEXEL_BLOCK = 64
+TEXEL_BLOCK = 16  # game/src/hlod.js GROUND_BLOCK
 WIDE_SCENE_M = 4096
 
 
