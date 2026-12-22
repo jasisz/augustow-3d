@@ -8,7 +8,7 @@ VIEW = {"name": "Google Street View, ulica Wojska Polskiego, September 2017 and 
         "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": "2024-09", "status": "Observed"}
 
 DATES = {
-    "244868315": (1840, 1900, "low classicising house with two pavilions"), "245870195": (2012, 2022, "new corner house"), "245869499": (1985, 2002, "corner house with red dormers"),
+    "244868315": (1840, 1900, "low classicising house with two pavilions"), "245869499": (1985, 2002, "corner house with red dormers"),
     "245869497": (1992, 2004, "olive house with yellow brick piers"), "245868880": (1955, 1980, "cube house on a brick foot"), "245868093": (1960, 1990, "two-storey house with a long balcony"),
     "245867641": (1890, 1920, "patterned red and yellow brick, dormers later"), "245867642": (1900, 1935, "low brick house, attic later"), "245865945": (1965, 1985, "cube house with a long stair"),
     "245865352": (2000, 2012, "large shop house with many gables"), "326756802": (2000, 2012, "large shop house with many gables"), "245864589": (1960, 1985, "villa with a porch"), "245870353": (1890, 1930, "two-storey town house, unrenewed"),
@@ -42,9 +42,6 @@ def entries(h):
          front=dict(doors=[dict(t_m=9.0, width_m=1.15, height_m=2.5, steps=4), dict(t_m=12.8, width_m=1.0, height_m=2.5, steps=4, color="#dcd9cf")], gables=[dict(t0_m=c - 3.3, t1_m=c + 3.3, eave_m=6.0, peak_m=7.9, plain=True) for c in (3.3, 24.5)]),
          blocks=[*pavilion(3.3), *pavilion(24.5), *flat_opening(19.0, 1.05, .6, 3.0, cream, hood, .05), *(dict(rect_m=[t, t + .75, 3.6, 4.3], from_m=6.0, to_m=8.6, color="#3f4346", top="#3f4346") for t in (6.8, 20.4, 13.4)),
                  *(dict(rect_m=[1.85 + .3 * k, 2.1 + .3 * k, -1.1, -.9], from_m=4.75, to_m=5.1, color=c, top=c) for k, c in enumerate(("#c0487a", "#5d7d42", "#d96a92", "#c0487a", "#5d7d42", "#d96a92", "#c0487a", "#5d7d42", "#d96a92", "#c0487a")))])
-    strip = [b for t in (8.4, 10.8, 13.3) for b in (dict(rect_m=[t - .75, t + .75, -.06, 0], from_m=.7, to_m=7.8, color="#8f9295", top="#8f9295"), dict(rect_m=[t - .62, t + .62, -.09, 0], from_m=.8, to_m=7.7, color="#b9bab8", top="#b9bab8"), dict(rect_m=[t - .52, t + .52, -.12, 0], from_m=.9, to_m=3.6, color="#45515a", top="#45515a"), dict(rect_m=[t - .52, t + .52, -.12, 0], from_m=5.6, to_m=7.5, color="#45515a", top="#45515a"))]
-    town("245870195", "Apteka, ul. Wojska Polskiego 2A (róg)", "a new corner house of smooth pale plaster, windows joined into tall strips in grey frames, a dark sheet roof with skylights.",
-         dict(wall="#e2e1dd", trim="#8f9295", plinth="#8f9295", roof="#3d4347", frame="#34383c", door="#45515a", glass="#45515a"), eave_m=8.9, plinth_m=.3, roof=dict(parts=[dict(kind="gable", ridge="parallel", ridge_m=12.2)]), storeys=[], front=dict(doors=[]), facades=dict(left=dict(bays_m=[2.0, 4.2], storeys=[dict(sill_m=.7, height_m=2.4, width_m=1.2), dict(sill_m=4.6, height_m=4.0, width_m=1.2)], color="#e2e1dd")), blocks=strip)
     roofred = "#8a3f37"
     town("245869499", "Dom na rogu, ul. Wojska Polskiego 4", "pale grey grooved plaster on a brick foot, wide windows with deep sills, two dormers under red gables.",
          dict(wall="#c5c6c9", gable=roofred, trim="#e3e3e1", plinth="#96503f", roof=roofred, frame="#f3f2ec", door="#6b4a3a", glass="#54626a"), eave_m=7.0, plinth_m=.9, string_courses_m=[1.6, 2.3, 3.0, 3.7], drop=("chimneys",),
