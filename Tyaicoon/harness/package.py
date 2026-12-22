@@ -134,11 +134,8 @@ def package(path, out, *, engine=False, facts=None):
             scene[section] = dict(features=list(features.values()))
         validate_scene(scene, rounded=("land_cover",) if staged.get("binary_tiles") else ())
         (site / "preview.svg").write_text(draw(scene), encoding="utf-8")
-        if engine:
-            from .engine import compile_engine
-
-            compile_engine(site, folder)
         # Other versions of this city that the viewer switches to (experience.views) travel along when they are built.
+        # Before the engine: the page it builds holds the opening of each of them.
         for view in (manifest.get("experience") or {}).get("views", ()):
             other = path.parent.parent / view["scene"]
             if view["scene"] == folder:
@@ -148,6 +145,10 @@ def package(path, out, *, engine=False, facts=None):
                 continue
             verify(other)
             copytree(other, site / "generated" / view["scene"], dirs_exist_ok=True)
+        if engine:
+            from .engine import compile_engine
+
+            compile_engine(site, folder)
         (site / ("map.html" if engine else "index.html")).write_text(page(staged, folder), encoding="utf-8")
         site.rename(out)
     print(f"Open {out / 'index.html'}")
