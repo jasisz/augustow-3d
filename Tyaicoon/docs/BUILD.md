@@ -51,10 +51,6 @@ The stages track configuration values, code, files and upstream results. Changin
 
 A repeated `--tiles` build checks the contents of the existing render, properties and fact files before reusing them. Keep the output directory between runs. A changed model or terrain window can rebuild just the affected tiles. Large batches of changed tiles are compressed and written in parallel. Builds targeting the same district directory run one at a time.
 
-### Lighter tiles
-
-The area option `"binary_tiles": true` writes the render file of each tile in a [binary format](TILE-FORMAT.md) instead of JSON, and cuts ground parcels to the part a tile can show. Phones download a quarter of the bytes or less and parse them several times faster. Mesh coordinates are kept to 0.1 mm (`{"mesh_units_per_m": n}` sets another unit) and ground parcels to 1e-7 degrees; everything else is exact, and the build compares every tile with the scene. Publish `.ctb` files under a content type your host compresses ([Serving](TILE-FORMAT.md#serving)). Off by default.
-
 Stage-cache entries written before entry ids covered the stored contents are not read: the first build of every district after that update runs cold once.
 
 Use `--no-stage-cache` to recompute stages, models, tiles and facts without reading or updating build receipts. Use `--cache` or `CITY_CACHE` to select an external directory you own. The defaults are `~/Library/Application Support/Tyaicoon/sources` on macOS and `$XDG_DATA_HOME/tyaicoon/sources` on Linux, falling back to `~/.local/share/tyaicoon/sources`. Intermediate data lives under `.stages/`. Keep the cache local and separate from any files you publish.
@@ -578,16 +574,6 @@ The [default rates](../harness/access_demand.json) are generic and name their ba
 "access_sites": {
   "defaults": {"values": {"noParkingFactor": 0.3}, "rates": {"shop": {"perSpace": 4.2}}},
   "sites": [{"way": 1234, "arrivals_per_day": 60, "uses": {"hotel": 1}, "source": "Count on 3 March"}]
-}
-```
-
-The [game](../game/README.md#seasons) starts spring on March 15, summer on June 1, autumn on September 15 and winter on December 1 by default. To change the calendar, set `experience.seasons` in the area or city profile. Supply all four inclusive starts as distinct `MM-DD` dates that occur every year. Keep the seasons in cyclic order. Any season can span New Year, as summer does in this synthetic example.
-
-```json
-{
-  "experience": {
-    "seasons": {"spring": "09-01", "summer": "12-01", "autumn": "03-01", "winter": "06-01"}
-  }
 }
 ```
 
