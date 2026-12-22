@@ -28,6 +28,7 @@ class Estimate(unittest.TestCase):
         # geometry.js tileGround: 64-texel blocks, one more on each side, of a raster of 2048 or 1.6 texels per metre.
         self.assertEqual(self.ground().texels([0, 0, 125, 125]), 192 * 192)
         self.assertEqual(self.ground(merged=True).texels([0, 0, 125, 125]), 384 * 384)
+        self.assertEqual(self.ground(metres=3000).texels([0, 0, 125, 125]), 384 * 384)  # wider than 4 km
         self.assertEqual(self.ground(metres=600).texels([475, 475, 600, 600]), 320 * 320)
         self.assertEqual(self.ground(metres=600).texels([600, 0, 725, 125]), 0)
 

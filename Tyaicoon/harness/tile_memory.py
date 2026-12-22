@@ -42,6 +42,7 @@ HEAP_PER_FILE_BYTE = 3
 HEAP_PER_BINARY_BYTE = 5
 TEXELS_PER_METRE = 1.6
 TEXEL_BLOCK = 64
+WIDE_SCENE_M = 4096
 
 
 class Ground:
@@ -51,7 +52,9 @@ class Ground:
         self.frame = frame
         self.x0, self.z0, x1, z1 = frame.metric(bbox)
         self.width, self.depth = x1 - self.x0, z1 - self.z0
-        self.scale = TEXELS_PER_METRE if merged else min(TEXELS_PER_METRE, 2048 / max(self.width, self.depth))
+        extent = max(self.width, self.depth)
+        fine = merged or extent > WIDE_SCENE_M
+        self.scale = TEXELS_PER_METRE if fine else min(TEXELS_PER_METRE, 2048 / extent)
 
     @classmethod
     def of(cls, manifest):
