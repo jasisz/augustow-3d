@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createTileManager} from '../src/tiles.js';
+import {createTileManager, lightestTiles} from '../src/tiles.js';
 
 function field(options = {}) {
   const tiles = [];
@@ -76,4 +76,13 @@ test('a tile that failed does not open the viewer on nothing, unless they all di
   await settle();
   assert.equal(any, true);
   manager.dispose();
+});
+
+test('the opening behind a picture asks for the two lightest tiles round the middle of its view first', () => {
+  const tiles = [];
+  for (let column = -3; column <= 3; column++) for (let row = -3; row <= 3; row++) tiles.push({column, row, file: 'x', bytes: 1000 + 10 * column + row});
+  tiles.push({column: 0, row: 0, parent: true, file: 'p', bytes: 1}, {column: 3, row: 3, file: 'far', bytes: 2}, {column: 0, row: 0, pack: {}, file: 'packed', bytes: 3});
+  const frame = {tileSize: 125, center: [0, 0]}, view = {target: [60, 0, 60], position: [60, 300, 300]};
+  assert.deepEqual(lightestTiles(frame, tiles, view), ['-1,-1', '-1,0']);
+  assert.deepEqual(lightestTiles({center: [0, 0]}, tiles, view), []);
 });

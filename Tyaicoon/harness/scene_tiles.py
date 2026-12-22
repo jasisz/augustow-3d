@@ -2235,8 +2235,11 @@ def export_path(scene_path, out, city=DEFAULT_CITY, origin_kind=None, cache=None
         origin = [(w + e) / 2, (s + n) / 2]
     elif origin_kind != "city":
         raise ValueError(f"Unknown origin: {origin_kind}")
-    for key in ("liveTransit", "trafficNetwork", "transitSetbacks", "search"):
-        if reference := primary.get(key):
+    from .presentation import opening_pictures
+
+    companions = [(key, primary.get(key)) for key in ("liveTransit", "trafficNetwork", "transitSetbacks", "search")]
+    for key, reference in companions + [(None, picture) for picture in opening_pictures(primary)]:
+        if reference:
             from shutil import copyfile
 
             name = reference["file"]
@@ -2251,7 +2254,8 @@ def export_path(scene_path, out, city=DEFAULT_CITY, origin_kind=None, cache=None
                 raise ValueError(f"Checksum mismatch: {name}")
             if source_file.resolve() != (out / name).resolve():
                 copyfile(source_file, out / name)
-            sources[0].scene[key] = reference
+            if key:
+                sources[0].scene[key] = reference
     if defaults.CITY:
         from .experience import config_overrides
         overrides, used = config_overrides(Path(scene_path).parent.name, city if len(sources) > 1 else None)

@@ -71,6 +71,8 @@ def pack_scene(source, target, *, transit_crossings=None, transit_bays=None, tra
     for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "unplaced", "base"):
         if scene.get(key):
             names.add(scene[key]["file"])
+    names |= {shot["picture"]["file"] for shot in ((scene.get("presentation") or {}).get("intro") or {}).get("shots", ())
+              if isinstance(shot.get("picture"), dict)}
     if any(Path(name).name != name or (source / name).is_symlink() for name in names):
         raise ValueError("Invalid or linked scene asset")
     if scene.get("transitJunctions"):
