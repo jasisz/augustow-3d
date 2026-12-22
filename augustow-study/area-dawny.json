@@ -11131,6 +11131,14 @@
    "evidence": "Wooden steps over the boat inlets, replaced by lifting footbridges in 2023-2024 (city hall; photographs of 2024 and 2025)."
   },
   {
+   "way": "692246099",
+   "evidence": "The ring path of the Soviet war cemetery lies some ten metres off its place on the orthophoto; the two paved rings are modelled with the cemetery (tools/cmentarz_radziecki.py)."
+  },
+  {
+   "way": "692246103",
+   "evidence": "The short path through the gate of the Soviet war cemetery is modelled with the cemetery (tools/cmentarz_radziecki.py)."
+  },
+  {
    "way": "1314900512",
    "evidence": "The Soviet war cemetery opened in 1949, after this view."
   }
