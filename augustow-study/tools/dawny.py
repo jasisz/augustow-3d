@@ -385,11 +385,12 @@ CHURCHYARD = [(6, 43), (24, 26), (14, 3.4), (-2, -19), (-14, -32.6), (-28, -15),
 
 
 def hallowed(root, nodes):
-    """Graveyards and church grounds, where no gardens, fruit trees or yard fences are laid out. The war cemetery of the Soviet soldiers came only in 1949."""
+    """Graveyards and church grounds, where no gardens, fruit trees or yard fences are laid out. The war cemetery of the Soviet soldiers came only
+    in 1949, the one of the ghetto at ul. Waryńskiego in 1941."""
     out = [Polygon([plan1944.metres(22.9838 + x / KX, 53.8451 + y / KY) for x, y in CHURCHYARD])]
     for way in root.iter("way"):
         t = {k.get("k"): k.get("v") for k in way.findall("tag")}
-        if way.get("id") != "1314900512" and (t.get("landuse") in ("cemetery", "religious") or t.get("amenity") in ("grave_yard", "place_of_worship")):
+        if way.get("id") not in ("1314900512", "1314692349") and (t.get("landuse") in ("cemetery", "religious") or t.get("amenity") in ("grave_yard", "place_of_worship")):
             ring = [plan1944.metres(*map(float, nodes[n.get("ref")][:2])) for n in way.findall("nd") if n.get("ref") in nodes]
             if len(ring) > 3:
                 out.append(Polygon(ring).buffer(8 if "building" in t else 1))
@@ -797,7 +798,7 @@ def main():
     trees["trees"] += pines
     sky = [plan1944.lonlat(x, y) for x, y in nadnetta.SKY]
     trees["trees"] = [t for t in trees["trees"] if not any(abs(t[0] - a) * 65660 < 2 and abs(t[1] - b) * 111132 < 2 for a, b in sky)]
-    today = {tuple(t) for t in cmentarze_zydowskie.trees()}                                   # the young wood round today's monument
+    today = {tuple(t) for t in cmentarze_zydowskie.trees()}                                   # the young wood round today's monument, the neighbour's trees
     trees["trees"] = [t for t in trees["trees"] if tuple(t) not in today]
     trees["trees"] += cmentarz.pines()                                                        # and pine wood beyond its fence
     print(len(pines), "pines along ulica Tartaczna")
@@ -825,6 +826,7 @@ def main():
     for name in ("stories_file", "geographic_overlays_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file", "osm_signals"):
         area.pop(name, None)
     area.setdefault("gone_ways", []).append(dict(way="1314900512", evidence="The Soviet war cemetery opened in 1949, after this view."))
+    area["gone_ways"].append(dict(way="1314692349", evidence="The cemetery of the ghetto at ul. Waryńskiego dates from 1941-1942 (Virtual Shtetl, POLIN), its stones were laid there in 2014-2016. Some guides put the town's first Jewish cemetery on this ground; no source knows of stones on it in 1939."))
     area.update(id="augustow-dawny", title="Domy Augustowa · dawniej", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
                 water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides,
                 grave_field={"style": "old"},

@@ -139,7 +139,7 @@ Otwarte:
 - Atol (way 244913029): moja wersja odrzucona przez użytkownika; przerabia Codex/Astra ze zdjęcia z drona (references/atol/a1.jpg), podglądy mają trafić do views/atol/.
 - Mostowa: 44 budynki, zrobione tylko nr 3 (Albatros) i 21. Commons nie ma więcej zdjęć — potrzebne zdjęcia uliczne (Mapillary/KartaView) albo wskazówki użytkownika.
 - Fontanna na Rynku: znaleźć zdjęcie. Ścieżka wchodzi na cokół kolumny. Nawierzchnia placu (mozaiki) niezrobiona.
-- Cmentarze: żydowski (1314692349) bez nagrobków; nagrobki stoją też na alejkach. (Cmentarz żołnierzy radzieckich, 1314900512: zrobiony, tools/cmentarz_radziecki.py.)
+- Cmentarze: nagrobki stoją też na alejkach. (Cmentarze żydowskie: zrobione, tools/cmentarze_zydowskie.py.) (Cmentarz żołnierzy radzieckich, 1314900512: zrobiony, tools/cmentarz_radziecki.py.)
 - Iglica cerkwi: prawdziwa jest wklęsła; schody boczne Miłosierdzia Bożego do wygładzenia.
 
 ## 2026-12-18 (wieczór)
@@ -540,3 +540,5 @@ Bez światła:
 - [x] Ślepe ściany przy ulicach (tools/boki.py), obejrzane jedna po drugiej w Street View: 39 domów w Rynku i wzdłuż 3 Maja, Mostowej, Wojska Polskiego, Nowomiejskiej, Zygmuntowskiej, Hożej i Kościelnej. Okna albo prawdziwy tynk dostało 21, reszta jest naprawdę ślepa i ma to zapisane. Niewidoczne: bok 3 Maja 36 od Hożej (kasztany) i Młyńska 25A.
 - [x] Drugi krąg ślepych ścian (tools/boki.py), do około 800 m od Rynku i dalej wzdłuż Portowej, Norwida, Hożej: boki sklepów Społem (Młyńska 5 od Targowej, 3 Maja 21, Waryńskiego 25) i kina Iskra oraz 39 innych domów. 19 poprawionych, 15 sprawdzonych i zostawionych, 5 zasłoniętych (Łabędzia 7 i 4, Polna 9, Partyzantów 1, dom przy Portowej). Hoża 6 stoi 3,7 m bliżej ulicy niż na mapie i ma teraz dach z kalenicą pośrodku.
 - Do poprawienia: Młyńska 5, front Delikatesów Mięsnych. Portal, okna i świecący napis stoją około 5 m za daleko od rogu Targowej, bo mapa wycina róg, którego nie ma. Na boku od Targowej wisi drugi taki sam napis i znak.
+- [x] Nowy cmentarz żydowski przy Zarzeczu (tools/cmentarze_zydowskie.py), z pięciu zdjęć na Wikimedia Commons (wrzesień 2024): czarny pomnik z 1981 r., płotek z czarnych słupków, ścieżka z płyt, niski kamień z tablicą, ściana szesnastu macew i siedem okruchów. W mapie brakuje obrysu, więc dodaje go overlays.json (granice z 1944, dokładność ok. 15 m). Zgadnięte: miejsce w lesie co do ok. 4 m, lewy koniec ściany, młode drzewa dookoła.
+- [x] Cmentarz ofiar getta przy Waryńskiego (tools/cmentarze_zydowskie.py): 22 duże kamienie i 23 mniejsze rozłożone według ortofotomapy z 2025, żeliwna macewa, nagrobek z napisem, siatka na podmurówce. Sprostowane: nie jest pewne, że to stary cmentarz z XVII–XIX w. (źródła są sprzeczne), pomnik z 1981 r. stoi przy Zarzeczu, a kamienie przywieziono w latach 2014–2016. W „Dawniej” (1939) tego miejsca nie ma.

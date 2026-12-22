@@ -2555,56 +2555,6 @@ def _node(ref):
     return dict(name="OpenStreetMap contributors", url=f"https://www.openstreetmap.org/node/{ref}", license="ODbL 1.0", date="2026-12-19", status="Observed")
 
 
-def cemetery():
-    """The remnant of the old Jewish cemetery at ul. Waryńskiego: old gravestones behind a low fence."""
-    import studzieniczna
-    P = studzieniczna._Parts()
-    (fx, fy), (rx, ry) = studzieniczna._way(48.7)
-    at = lambda t, d: (rx * t + fx * d, ry * t + fy * d)  # noqa: E731   (t to the right, d into the plot, from its right front corner)
-    turn = -48.7
-    rust, pale, grey = "#9a5040", "#c3bba8", "#a5a39c"
-    for a, b, n in (((-6.6, .1), (-.1, .1), 3), ((-.1, .1), (-.1, 26), 11), ((-6.6, .1), (-6.6, 26), 11)):     # frames of mesh on a low footing
-        p, q = at(*a), at(*b)
-        P.beam((*p, .05), (*q, .05), .2, .3, "#b5aca0")
-        for y in (.3, 1.35):
-            P.beam((*p, y), (*q, y), .05, .05, rust)
-        for k in range(n + 1):
-            x, y = p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n
-            P.beam((x, y, 0), (x, y, 1.5), .07, .07, rust)
-        for k in range(1, 5):
-            P.beam((*p, .3 + .21 * k), (*q, .3 + .21 * k), .012, .012, "#b5786a")
-
-    def stone(t, d, w, high, color, thick=.16, round_=True, lean=0.0):
-        x, y = at(t, d)
-        P.beam((x, y, -.1), (x + fx * lean, y + fy * lean, high - (w * .3 if round_ else 0)), w, thick, color) if lean else P.box((x, y), (w, thick), -.1, high - (w * .3 if round_ else 0), color, turn)
-        if round_:
-            x, y = x + fx * lean, y + fy * lean
-            P.box((x, y), (w * .82, thick), high - w * .3, high - w * .14, color, turn)
-            P.box((x, y), (w * .5, thick), high - w * .14, high, color, turn)
-    stone(-1.7, 6.6, .85, 1.15, "#c9c0a8")
-    stone(-3.0, 7.2, .62, 1.05, "#8a5a48")
-    stone(-4.4, 6.9, .8, 1.0, "#b9b5a5")
-    P.ball(at(-2.6, 4.6), (1.0, .8), -.15, .42, "#b5aa98")                # a boulder and a fallen slab at the front
-    P.box(at(-3.8, 4.6), (1.0, .7), -.1, .14, "#b0a592", turn + 8)
-    P.box(at(-2.9, 8.9), (.95, .5), -.2, .3, "#9a9a96", turn)              # the memorial: a tapering shaft of grey granite
-    P.box(at(-2.9, 8.9), (.7, .32), .3, 1.1, "#b5b5b0", turn)
-    P.box(at(-2.9, 8.9), (.62, .28), 1.1, 1.75, "#b5b5b0", turn)
-    tints = (pale, grey, "#8f8d86", "#b5ad98", "#d0cbbd")
-    for row, d in enumerate((11.0, 12.6, 14.2, 15.8)):                    # rows of small stones set on low blocks
-        for k in range(6):
-            if (row * 5 + k * 3) % 7 == 3:
-                continue
-            t, w = -1.0 - .95 * k - .25 * (row % 2), .55 + .06 * ((row + k) % 3)
-            P.box(at(t, d), (w + .1, .5), -.1, .12, "#a59d90", turn)
-            stone(t, d + .05, w, .55 + .12 * ((row * 2 + k) % 3), tints[(row * 2 + k) % 5], .14, (row + k) % 2 == 0)
-    return dict(target="osm-node-12168565333-memorial-0", recipe="stacked_shapes", name="Stary cmentarz żydowski przy ul. Waryńskiego", params=dict(parts=P),
-                evidence="What is left of the old Jewish cemetery of Augustów, used from the 17th to the 19th century by the sources, where about sixty people murdered in the Baraki ghetto were buried: three old matzevot, a fallen slab, a granite shaft of 1981 and rows of "
-                         "small stones brought together behind a low red-brown fence, at the corner of Kozi Rynek. Outline from OpenStreetMap, looks from Street View of September 2024 (looked at, not copied). The number of small stones, "
-                         "their sizes and exact places are estimates; the inscriptions are left out.",
-                sources=[_node(12168565333), *SOURCES, dict(name="ESJF European Jewish Cemeteries Initiative, Augustów ghetto cemetery", url="https://www.esjf-cemeteries.org/survey/augustow-ghetto-jewish-cemetery/", license="Consulted as reference", date="2026-12-19", status="Observed"),
-                         dict(name="Yahad-In Unum, Augustów", url="https://yahadmap.org/en/augustow-podlaskie-voivodeship-poland/village-2216", license="Consulted as reference", date="2026-12-19", status="Observed")])
-
-
 def baraki_cross():
     """The memorial of the Baraki suburb by the lock: an iron cross on a granite obelisk and a lantern shrine on a post."""
     import studzieniczna
@@ -2683,8 +2633,8 @@ def lock_boulder():
 
 
 def monuments():
-    """Nodes to name in `memorial_nodes` of area.json: 12168565333, 9187941899 and 14112075846."""
-    return [cemetery(), baraki_cross(), lock_boulder()]
+    """Nodes to name in `memorial_nodes` of area.json: 9187941899 and 14112075846. (The cemetery at ul. Waryńskiego: tools/cmentarze_zydowskie.py.)"""
+    return [baraki_cross(), lock_boulder()]
 
 
 def houses(h, today):

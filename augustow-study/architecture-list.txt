@@ -4258,7 +4258,6 @@ building-osm-way-992806052 67f3266aa019 Dom mieszkalny, ul. Portowa
 building-osm-way-996654569 1bd6ed9e4968 Zielony pawilon szpitalny, ul. Szpitalna 12
 building-osm-way-996654571 84e7b2579bbb Budynek szpitalny z kaplicą, w zielono-białe pasy, ul. Szpitalna 12
 building-osm-way-997017816 7375c1c4ff85 Ciemnozielony budynek techniczny szpitala, ul. Szpitalna
-osm-node-12168565333-memorial-0 3e6027346886 Stary cmentarz żydowski przy ul. Waryńskiego
 osm-node-14112075846-memorial-0 1b23e535baae Głaz z medalionami i tablica przy śluzie Augustów
 osm-node-3867385463-memorial-0 10953100b307 Pomnik św. Jana Pawła II w Studzienicznej
 osm-node-5369171543-memorial-0 d4cb062287cf Studnia z cudowną wodą
@@ -4267,6 +4266,7 @@ osm-node-846078373-memorial-0 713cfaf489a3 Kolumna króla Zygmunta II Augusta
 osm-node-8976895080-memorial-0 1c7f00cebaaf Mostek zwodzony nad wjazdem do przystani (północny)
 osm-node-8976900689-memorial-0 aea72a799c62 Mostek zwodzony nad wjazdem do przystani (południowy)
 osm-node-9187941899-memorial-0 830c64bc3e04 Kapliczka św. Jana Nepomucena i pamiątka Przedmieścia Baraki
+osm-way-1314692349-memorial-0 4c5efc1f0269 Cmentarz ofiar getta przy ul. Waryńskiego
 osm-way-1314900512-memorial-0 ac86412abb4d Cmentarz Żołnierzy Radzieckich
 osm-way-245181985-memorial-0 66b56c0f2d11 Cmentarz katolicki (nagrobki)
 study-cmentarz-zydowski-zarzecze 65e029db500f Nowy cmentarz żydowski
