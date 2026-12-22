@@ -251,11 +251,13 @@ def windows(spec, frame, d=0.0):
     return [p for s in spec for p in pane(s[0], s[1], s[2], s[3], s[5] if len(s) > 5 else frame, s[4], d=d)]
 
 
-def entries(h):
-    out = []
+MONTHS = {"2024-08": "August 2024", "2024-09": "September 2024", "2013-05": "May 2013"}
 
+
+def streets(out, dates_of):
+    """The writer of the houses of one street, for this round and the ones after it."""
     def street(where, date="2024-08"):
-        town = writers(out, DATES, view(where, date), "Street front read off Street View")[0]
+        town = writers(out, dates_of, view(where, date), "Street front read off Street View")[0]
 
         def put(way, name, what, anchor, w, depth, cols, eave, parts, blocks, *, mirror=False, low=(), party=True, outer=(), rear=(), ground=None, chimneys=(),
                 rail_=None, seen="the front", over=.4, plinth=.12, **more):
@@ -286,11 +288,64 @@ def entries(h):
             facades.update(more.pop("facades", {}))
             blank = [s for s in ("left", "right") if s != free] if party else others
             blank += [s for s in (free, "back") if s not in facades]
-            town(way, name, f"{what} Seen: {seen} from {where}, August 2024; the back and whatever is not named here are guesses.",
+            town(way, name, f"{what} Seen: {seen} from {where}, {MONTHS[date]}; the back and whatever is not named here are guesses.",
                  c, eave_m=eave, plinth_m=plinth, anchors=dict(front=anchor), annexes=[dict(rect_m=[*span(a, b), d0, d1 + .02 * (hh < .2)], height_m=hh, **(dict(color=SLAB, top=SLAB) if hh < .2 else dict(top=cols["roof"]))) for a, b, d0, d1, hh in low],
                  roof=dict(overhang_m=over, parts=roofs, dormers=[]), facades=facades, blank=blank, blocks=flip(blocks, w) if mirror else blocks,
                  **bare(chimneys=[dict(t_m=round(m(t), 2), d_m=d, top_m=y, size_m=[.6, .6]) for t, d, y in chimneys]), **more)
         return put
+    return street
+
+
+def pair_house(put, way, name, what, anchor, w, depth, tm, apex, slope, foot, df, toe, wall, roof, soffit, eave, ridge, decor, *, out=-.05, flush=False, ground=None, plain=True, **more):
+    """An envelope: the plain bay's roof runs with the street, the wing stands beside it. `flush`: the map draws the loggia with the house."""
+    wing, low = envelope(w, depth, tm, apex, slope, foot, df, toe, out, wall, roof, soffit, verge=more.pop("verge", None), ground=ground)
+    low = [(tm, w + 1.6, -.8, df, .05), (tm, w + 1.6, df, depth + .8, low)] if flush else [(tm, w + 1.6, -.8, depth + .8, low)]
+    put(way, name, what, anchor, w, depth, more.pop("cols"), eave, [par(0, tm + .3, 0, depth, eave, ridge, roof, wall, (0, 0))], wing + decor, low=low, ground=ground, rear=more.pop("rear", [(2.0, 1.4, 4.0, 1.4), (2.0, 1.4, 6.7, 1.3), (6.0, 1.2, 4.0, 1.4)]), **more)
+
+
+def slope_house(put, way, name, what, anchor, w, depth, tm, df, wall, roof, eave, wing_eave, ridge, decor, *, wing_wall=None, flush=False, front=0.0, back_eave=None, verge=.35, **more):
+    """A plain bay of two storeys over a tall ground floor and a wing whose roof falls from the same ridge down to the first floor,
+    over a loggia between two cheeks."""
+    ww = wing_wall or wall
+    r = depth / 2
+    high = lambda d: wing_eave + (ridge - wing_eave) * (d - front) / (r - front)  # noqa: E731
+    b = [wedge(w - .22, w, front + .02, df, 0 if more.pop("cheek", True) else wing_eave - .6, high(front) - .1, high(df) - .1, ww)] if df > .5 else []
+    low = [(tm, w + 1, -.8, df, .05), (tm, w + 1, df, depth + .8, wing_eave)] if flush else [(tm, w + 1, -.8, depth + (0 if "behind" in more else .8), wing_eave)]
+    low += more.pop("behind", [])
+    if df > .5:
+        if more.get("ground") and not flush:
+            b += [slab(tm, w + .06, df - .03, df, 0, *more["ground"]), slab(w, w + .06, df, depth, 0, *more["ground"])]
+        b += [wedge(tm, w, df, r - .3, wing_eave - .1, high(df) - .12, high(r - .3) - .12, ww)]
+    put(way, name, what, anchor, w, depth, more.pop("cols"), eave, [par(0, tm + .02, 0, depth, eave, ridge, roof, wall, (0, .12)), par(tm, w, front, depth - (back_eave or 0), wing_eave, ridge, roof, ww, (0, verge))], b + decor,
+        low=low, rear=more.pop("rear", [(1.8, 1.4, 1.0, 1.3), (1.8, 1.4, 3.9, 1.3), (5.8, 1.4, 1.0, 1.3)]), **more)
+
+
+def front_gable(put, way, name, what, anchor, w, depth, split, df, apex, eaves, wall, roof, decor, *, second=None, soffit="#7a5a48", out_=.9, **more):
+    """A house under one wide gable to the street: one half of the front stands forward, the other holds the balconies `df` behind it."""
+    ax, ay = apex
+    side = split[1]                                                       # which half is set back
+    s = split[0]
+    yl, yr = eaves
+    h = lambda t: ay - (ay - yl) * (ax - t) / ax if t < ax else ay - (ay - yr) * (t - ax) / (w - ax)  # noqa: E731
+    low = min(yl, yr) - .5
+    whole = [(0, low), (w, low), (w, yr - .05), (ax, ay - .05), (0, yl - .05)]
+    cut = [(s, low), (w, low), (w, yr - .05), (s, h(s) - .05)] if side == "right" else [(0, low), (s, low), (s, h(s) - .05), (0, yl - .05)]
+    fwd = [(0, low), (s, low), (s, h(s) - .05), (ax, ay - .05), (0, yl - .05)] if side == "right" else [(s, low), (w, low), (w, yr - .05), (ax, ay - .05), (s, h(s) - .05)]
+    if (side == "right") != (ax <= s):                                    # the peak stands over the half set back
+        cut = [(s, low), (w, low), (w, yr - .05), (ax, ay - .05), (s, h(s) - .05)] if side == "right" else [(0, low), (s, low), (s, h(s) - .05), (ax, ay - .05), (0, yl - .05)]
+        fwd = [(0, low), (s, low), (s, h(s) - .05), (0, yl - .05)] if side == "right" else [(s, low), (w, low), (w, yr - .05), (s, h(s) - .05)]
+    b = [body(whole, df, depth, wall), body(fwd, 0, df, wall)]
+    kl, kr = (ay - yl) / ax, (ay - yr) / (w - ax)
+    o = .8
+    b += [pitch(-o, yl - kl * o, ax, ay, -out_, depth + .4, roof), pitch(ax, ay, w + o, yr - kr * o, -out_, depth + .4, roof), slab(ax - .1, ax + .1, -out_, depth + .4, ay, ay + .16, roof)]
+    b += [pitch(-o + .04, yl - kl * o - .05, ax, ay - .06, -out_ + .03, df, soffit, .045), pitch(ax, ay - .06, w + o - .04, yr - kr * o - .05, -out_ + .03, df, soffit, .045)]
+    span = (s, w + .8) if side == "right" else (-.8, s)
+    put(way, name, what, anchor, w, depth, more.pop("cols"), low + .02, [flat([.3, w - .3, df + .3, depth - .3], roof, low + .1)], b + decor, party=False, low=[(*span, -.8, df, .05), *more.pop("low", [])], **more)
+
+
+def entries(h):
+    out = []
+    street = streets(out, DATES)
 
     side = [(2.6, 1.1, 4.1, 1.3), (7.0, 1.0, 4.1, 1.2), (7.0, .9, .9, 1.0)]
 
@@ -340,11 +395,6 @@ def entries(h):
        rear=[(2.0, 1.4, 4.0, 1.4), (4.0, .9, 3.6, 2.1), (2.0, 1.4, 6.7, 1.3)])
 
     # 7, 9, 11, 13: two pairs of envelopes
-    def pair_house(put, way, name, what, anchor, w, depth, tm, apex, slope, foot, df, toe, wall, roof, soffit, eave, ridge, decor, *, out=-.05, flush=False, ground=None, plain=True, **more):
-        """An envelope: the plain bay's roof runs with the street, the wing stands beside it. `flush`: the map draws the loggia with the house."""
-        wing, low = envelope(w, depth, tm, apex, slope, foot, df, toe, out, wall, roof, soffit, verge=more.pop("verge", None), ground=ground)
-        low = [(tm, w + 1.6, -.8, df, .05), (tm, w + 1.6, df, depth + .8, low)] if flush else [(tm, w + 1.6, -.8, depth + .8, low)]
-        put(way, name, what, anchor, w, depth, more.pop("cols"), eave, [par(0, tm + .3, 0, depth, eave, ridge, roof, wall, (0, 0))], wing + decor, low=low, ground=ground, rear=more.pop("rear", [(2.0, 1.4, 4.0, 1.4), (2.0, 1.4, 6.7, 1.3), (6.0, 1.2, 4.0, 1.4)]), **more)
 
     sage, moss7, wine7, choc = "#cdc99c", "#77775f", "#6d3632", "#6d4f42"
     b = windows([(2.2, 1.6, 1.1, 2.5, 2), (2.2, 1.6, 4.1, 5.5, 2), (2.2, 1.6, 6.8, 8.1, 2)], WHITE) + windows([(5.9, 1.6, 1.1, 2.4, 2), (5.8, 1.7, 3.6, 5.5, 2), (5.9, 1.5, 6.4, 8.1, 2), (5.6, .5, 9.3, 9.8, 1)], WHITE, 1.4)
@@ -420,21 +470,6 @@ def entries(h):
        rear=[(2.0, 1.4, .9, 1.4), (5.0, 1.4, .9, 1.4), (2.0, 1.4, 3.2, 1.3)], seen="the front, partly behind a spruce")
 
     # 19 to 25: the wing under a long front slope
-    def slope_house(put, way, name, what, anchor, w, depth, tm, df, wall, roof, eave, wing_eave, ridge, decor, *, wing_wall=None, flush=False, front=0.0, back_eave=None, verge=.35, **more):
-        """A plain bay of two storeys over a tall ground floor and a wing whose roof falls from the same ridge down to the first floor,
-        over a loggia between two cheeks."""
-        ww = wing_wall or wall
-        r = depth / 2
-        high = lambda d: wing_eave + (ridge - wing_eave) * (d - front) / (r - front)  # noqa: E731
-        b = [wedge(w - .22, w, front + .02, df, 0 if more.pop("cheek", True) else wing_eave - .6, high(front) - .1, high(df) - .1, ww)] if df > .5 else []
-        low = [(tm, w + 1, -.8, df, .05), (tm, w + 1, df, depth + .8, wing_eave)] if flush else [(tm, w + 1, -.8, depth + (0 if "behind" in more else .8), wing_eave)]
-        low += more.pop("behind", [])
-        if df > .5:
-            if more.get("ground") and not flush:
-                b += [slab(tm, w + .06, df - .03, df, 0, *more["ground"]), slab(w, w + .06, df, depth, 0, *more["ground"])]
-            b += [wedge(tm, w, df, r - .3, wing_eave - .1, high(df) - .12, high(r - .3) - .12, ww)]
-        put(way, name, what, anchor, w, depth, more.pop("cols"), eave, [par(0, tm + .02, 0, depth, eave, ridge, roof, wall, (0, .12)), par(tm, w, front, depth - (back_eave or 0), wing_eave, ridge, roof, ww, (0, verge))], b + decor,
-            low=low, rear=more.pop("rear", [(1.8, 1.4, 1.0, 1.3), (1.8, 1.4, 3.9, 1.3), (5.8, 1.4, 1.0, 1.3)]), **more)
 
     white19, ash19, steel, terra = "#eceae4", "#a5a4a2", "#474c52", "#a4532f"
     b = windows([(1.9, 1.4, 3.7, 5.2, 2), (1.8, 1.7, 6.3, 7.4, 2, WHITE)], WHITE) + [slab(1.4, 2.5, -.05, 0, .1, 2.2, "#6d4a36"), slab(1.5, 2.4, -.08, 0, 1.5, 2.1, "#4b4a48")]
@@ -742,9 +777,9 @@ def entries(h):
        "the right half of the next pair, white with brown windows: the tall gable set lower than its neighbours' over two shallow balconies, "
        "one with a closed brown balustrade and roses, a side annex under a graphite lean-to.", [22.9813781, 53.8337120], 7.8, 14.0, colors("#e8e5dd", night, "#7a4a38", "#8a7a70", chimney="#4f4846"), 8.3,
        [par(0, 4.3, 0, 9.9, 8.3, 10.7, night, "#e8e5dd")], wing + b, low=[(4.0, 9.3, -.8, 9.92, low), (-.5, 9.3, 9.92, 14.6, 2.7)], chimneys=[(1.0, 5.2, 11.6)], outer=[(4.0, .9, 6.0, 1.3)], rear=[(2.0, 1.4, .8, 1.4), (2.0, 1.4, 3.8, 1.4), (6.0, 1.2, 3.8, 1.4)], seen="the front and the right side, from no. 40")
-    pelnikowa(street, pair_house, slope_house)
-    liliowa(street, pair_house)
-    kalinowa(street, pair_house)
+    pelnikowa(street)
+    liliowa(street)
+    kalinowa(street)
     return unlined(out)
 
 
@@ -755,7 +790,7 @@ def pitch_rails(t, d0, d1, y0, y1, color):
     return out + [slab(t - .02, t + .02, d1 + (d0 - d1) * f - .02, d1 + (d0 - d1) * f + .02, y1 + (y0 - y1) * f - .15, y1 + (y0 - y1) * f + .9, color) for f in (.03, .34, .66, .97)]
 
 
-def pelnikowa(street, pair_house, slope_house):
+def pelnikowa(street):
     pe = street("ulica Pełnikowa")
     # 2: the low house behind spruces, from Storczykowa
     clay, umb = "#cbbfae", "#54423a"
@@ -844,7 +879,7 @@ def side_holes():
     return [(2.8, 1.1, 3.8, 1.3), (7.2, 1.0, 3.8, 1.2), (7.2, .9, .9, 1.0)]
 
 
-def liliowa(street, pair_house):
+def liliowa(street):
     li = street("ulica Liliowa")
     # 1 and 3: pale brick under green sheet
     clinker, green, cop, foot = "#d9c6a6", "#4d6b57", "#9a5a30", "#a96a4a"
@@ -997,7 +1032,7 @@ def liliowa(street, pair_house):
        chimneys=[(1.0, 5.2, 11.9)], outer=[(3.0, 1.1, 3.4, 1.4), (6.8, 1.1, 3.4, 1.4), (5.0, 1.0, 6.2, 1.2)], rear=[(2.0, 1.4, 3.4, 1.4), (5.6, 1.4, 3.4, 1.4), (2.0, 1.4, 6.2, 1.3)])
 
 
-def kalinowa(street, pair_house):
+def kalinowa(street):
     ka = street("ulica Kalinowa")
     # 2: the villa with the gabled porch
     mist, graph, peach, brickp, cream2, ebony = "#d8d5cc", "#3f444b", "#dcae90", "#a8503c", "#ece4d0", "#2f2a28"
@@ -1045,34 +1080,12 @@ def kalinowa(street, pair_house):
        [dict(par(3.6, 10.3, .9, 11.2, 8.2, 9.5, dark5, chalk5), kind="hip"), par(0, 3.7, 0, 9.7, 6.2, 9.0, dark5, chalk5, (.4, 0))], b, party=False, over=.65, low=[(-.6, 4.2, -.6, .7, .05), (-.6, 4.2, .7, 1.05, 6.2), (-.6, 3.7, 1.0, 10.4, 6.2)], outer=[(3.5, 1.2, 3.4, 1.4), (7.5, 1.2, 3.4, 1.4)], rear=[(2.0, 1.4, 3.4, 1.4), (7.0, 1.4, 3.4, 1.4), (7.0, 1.4, 6.3, 1.3)],
        facades=dict(left=holes((3.0, 1.2, 3.4, 1.3), (7.0, 1.2, 3.4, 1.3))), ground=(2.6, brick5), seen="the front and a slant of the right side")
 
-    def front_gable(way, name, what, anchor, w, depth, split, df, apex, eaves, wall, roof, decor, *, second=None, soffit="#7a5a48", out_=.9, **more):
-        """A house under one wide gable to the street: one half of the front stands forward, the other holds the balconies `df` behind it."""
-        ax, ay = apex
-        side = split[1]                                                       # which half is set back
-        s = split[0]
-        yl, yr = eaves
-        h = lambda t: ay - (ay - yl) * (ax - t) / ax if t < ax else ay - (ay - yr) * (t - ax) / (w - ax)  # noqa: E731
-        low = min(yl, yr) - .5
-        whole = [(0, low), (w, low), (w, yr - .05), (ax, ay - .05), (0, yl - .05)]
-        cut = [(s, low), (w, low), (w, yr - .05), (s, h(s) - .05)] if side == "right" else [(0, low), (s, low), (s, h(s) - .05), (0, yl - .05)]
-        fwd = [(0, low), (s, low), (s, h(s) - .05), (ax, ay - .05), (0, yl - .05)] if side == "right" else [(s, low), (w, low), (w, yr - .05), (ax, ay - .05), (s, h(s) - .05)]
-        if (side == "right") != (ax <= s):                                    # the peak stands over the half set back
-            cut = [(s, low), (w, low), (w, yr - .05), (ax, ay - .05), (s, h(s) - .05)] if side == "right" else [(0, low), (s, low), (s, h(s) - .05), (ax, ay - .05), (0, yl - .05)]
-            fwd = [(0, low), (s, low), (s, h(s) - .05), (0, yl - .05)] if side == "right" else [(s, low), (w, low), (w, yr - .05), (s, h(s) - .05)]
-        b = [body(whole, df, depth, wall), body(fwd, 0, df, wall)]
-        kl, kr = (ay - yl) / ax, (ay - yr) / (w - ax)
-        o = .8
-        b += [pitch(-o, yl - kl * o, ax, ay, -out_, depth + .4, roof), pitch(ax, ay, w + o, yr - kr * o, -out_, depth + .4, roof), slab(ax - .1, ax + .1, -out_, depth + .4, ay, ay + .16, roof)]
-        b += [pitch(-o + .04, yl - kl * o - .05, ax, ay - .06, -out_ + .03, df, soffit, .045), pitch(ax, ay - .06, w + o - .04, yr - kr * o - .05, -out_ + .03, df, soffit, .045)]
-        span = (s, w + .8) if side == "right" else (-.8, s)
-        ka(way, name, what, anchor, w, depth, more.pop("cols"), low + .02, [flat([.3, w - .3, df + .3, depth - .3], roof, low + .1)], b + decor, party=False, low=[(*span, -.8, df, .05), *more.pop("low", [])], **more)
-
     # 4
     sagey, dark4 = "#c3cfb4", "#4c4542"
     b = windows([(6.0, 1.5, 6.4, 7.6, 2), (7.1, 1.3, 3.7, 5.1, 2), (7.2, .9, 1.3, 2.5, 1)], "#5a4038") + windows([(2.9, 1.9, 3.2, 5.0, 3), (3.0, 1.8, .9, 2.4, 2)], "#5a4038", 1.5) + [body([(0, 5.35), (4.9, 5.35), (4.9, 10.9), (0, 6.2)], 0, 1.5, sagey), slab(0, .3, .02, 1.5, 0, 5.4, sagey), slab(4.8, 5.0, .02, 1.5, 0, 5.4, sagey)]
     b += deck(.3, 4.9, 2.9, .0, 1.5, "iron", "#3a3432", "#b5bfa4", .95) + [wedge(-.05, 2.6, 2.6, 8.8, 6.0, 7.0, 8.2, sagey, "t"), sheet(-.05, 3.2, 2.4, 9.0, 7.0, 8.4, dark4, "t", over=.2), slab(-.09, -.05, 3.2, 8.2, 6.4, 6.9, "#5a4038")]
     b += [dict(rect_m=r, from_m=0, to_m=y, shape="bush", color="#6d8f3c", top="#85a24c") for r, y in (([.8, 3.0, -3.0, -1.0], 1.4), ([3.6, 7.0, -3.2, -.8], 2.2), ([7.4, 9.6, -3.2, -1.0], 2.6))] + fence(-2, 13, -4.8, "mesh", "#6a4038", None, ("#9a948a", .2), 1.6, 3.4)
-    front_gable("439564863", "Szałwiowy dom z narożną loggią, ul. Kalinowa 4",
+    front_gable(ka, "439564863", "Szałwiowy dom z narożną loggią, ul. Kalinowa 4",
                 "a wide steep gable in sage green: at its left corner a loggia with thin iron bars above another opening, brown windows of different sizes scattered over "
                 "the right half, a long low dormer in the left slope, dark tiles on deep eaves; round clipped shrubs behind a low mesh fence.",
                 [22.9747988, 53.8354987], 8.4, 9.6, (4.9, "left"), 1.5, (4.9, 11.0), (6.3, 7.4), sagey, dark4, b, cols=colors(sagey, dark4, "#5a4038", "#a07a68", chimney="#8a5a4a"), ground=None, outer=[(3.0, 1.1, 3.6, 1.3, "#5a4038"), (7.0, 1.1, 3.6, 1.3, "#5a4038")],
@@ -1085,7 +1098,7 @@ def kalinowa(street, pair_house):
     b += [dict(rect_m=[-1.6 + 1.5 * k, .6 + 1.5 * k, -4.0, -2.0], from_m=0, to_m=2.8 - .3 * (k % 3), shape="bush", color="#66833a", top=("#7a9644", "#c8b040")[k % 2]) for k in range(8)] + fence(-1.5, 12.5, -4.8, "mesh", "#7a7a70", None, ("#8f8b80", .45), 1.35)
     kl, kr = (10.95 - 7.0) / 4.9, (10.95 - 7.2) / 4.2                         # rusty sheets between pale ones on both slopes
     b += [p for k in range(6) for p in (pitch(-.78, 7.0 - .78 * kl + .02, 4.85, 10.93, .3 + 2.0 * k, 1.25 + 2.0 * k, "#a0674f"), pitch(4.95, 10.93, 9.88, 7.2 - .78 * kr + .02, .3 + 2.0 * k, 1.25 + 2.0 * k, "#a0674f"))]
-    front_gable("439564940", "Dom w połowie jaskrawozielony, ul. Kalinowa 6",
+    front_gable(ka, "439564940", "Dom w połowie jaskrawozielony, ul. Kalinowa 6",
                 "a wide gable to the street painted in two halves, the left one forward and bright apple green, the right one old grey-green: white windows in grey surrounds, a "
                 "canopied porch with a glazed screen up at the right corner, a small dark window in the peak, a roof of striped old sheet.", [22.9746045, 53.8353153], 9.1, 11.8, (4.4, "right"), .5, (4.9, 10.95), (7.0, 7.2), thyme, zinc6, b,
                 cols=colors(thyme, zinc6, WHITE, "#a5a398", chimney="#b5b1a4"), ground=(2.3, "#a3a196"), chimneys=[(3.0, 5.6, 11.6)], outer=[(4.0, 1.2, 3.3, 1.3), (8.0, 1.2, 3.3, 1.3), (5.0, 1.2, 5.6, 1.1)], rear=[(2.4, 1.4, 3.3, 1.3), (6.4, 1.4, 3.3, 1.3), (4.6, 1.4, 6.4, 1.3)],
@@ -1097,7 +1110,7 @@ def kalinowa(street, pair_house):
     b += [slab(9.3, 10.4, 1.2, 8.2, 5.03, 5.2, "#6d463c"), slab(10.32, 10.36, 1.2, 8.2, 5.35, 5.4, "#4a3a36"), slab(10.32, 10.36, 1.2, 8.2, 6.05, 6.1, "#4a3a36")] + [slab(10.33, 10.35, 1.3 + .3 * k, 1.33 + .3 * k, 5.2, 6.1, "#4a3a36") for k in range(23)]
     b += foliage([[-1.5, 11.5, .3, 2.0]], d=-3.6, size=.75, colors=("#6f8a3c", "#7c9648", "#62803a")) + [slab(-1.5, 12, -4.85, -4.6, -.1, .8, REDB, pattern="brick")] + [slab(t - .24, t + .24, -4.97, -4.48, 0, 1.75, REDB, pattern="brick") for t in (-1.5, 3.0, 7.5, 12)]
     b += [slab(t0 + 4.5 * k / 12, t0 + 4.5 * (k + 1) / 12, -4.84, -4.61, .8, .8 + .7 * abs(k - 5.5) / 5.5 * abs(k - 5.5) / 5.5, REDB, pattern="brick") for t0 in (-1.5, 3.0, 7.5) for k in range(12)] + rail(-1.5, 12, -4.4, .8, .8, "#2f2d2e", .2)
-    front_gable("439564910", "Dom w białym sidingu za falującym ceglanym murkiem, ul. Kalinowa 7",
+    front_gable(ka, "439564910", "Dom w białym sidingu za falującym ceglanym murkiem, ul. Kalinowa 7",
                 "a house under one wide gable clad in white level siding with brown boards round the windows: the right half set back behind two balconies of twisted iron that "
                 "turn the corner, a tiny arched window by the join, red-brown sheet on the roof; along the street a wall of red brick that rises and falls in waves "
                 "with black bars above it.", [22.9749588, 53.8353211], 9.3, 9.4, (4.6, "right"), 1.2, (4.1, 10.65), (8.3, 7.8), siding, mar7, b, walls="timber", cols=colors(siding, mar7, walnut7, "#b06a54", chimney="#8a5a4a"), low=[(-.6, 10.2, 9.42, 14.4, 5.2)],
@@ -1107,7 +1120,7 @@ def kalinowa(street, pair_house):
     b = windows([(2.6, 1.6, 5.9, 7.2, 2), (2.6, 1.6, 3.3, 4.6, 2), (2.6, 1.4, .9, 1.9, 2), (3.8, .9, 8.4, 9.0, 1)], WHITE) + windows([(6.9, 1.6, 5.3, 7.3, 2), (6.8, 1.9, 2.8, 4.7, 2), (7.0, 1.9, .9, 1.8, 3)], WHITE, .8) + [slab(5.3, 9.1, .77, .8, 2.3, 7.8, mustard)]
     b += [slab(5.3, 9.9, -.9, .8, 5.0, 5.2, "#c5c2b6"), slab(5.0, 9.6, -.9, .8, 2.35, 2.52, "#77736c")] + [slab(1.7, 3.4, -.04, 0, .55, .75, "#8a4438"), slab(5.7, 8.2, .74, .78, .55, .75, "#8a4438")]
     b += [slab(-1.7, 0, 2.6, 5.0, 2.1, 2.35, "#9a9088")] + [slab(-1.6, -.1, 2.6 - .29 * (k + 1), 2.6 - .29 * k, -.2, 2.25 * (9 - k) / 10, "#a89c92") for k in range(9)] + [slab(-.06, 0, 3.4, 4.4, 2.4, 4.4, "#5a4a42"), slab(-1.5, 0, 2.9, 4.9, 4.6, 4.75, "#8a5a4a")] + fence(-2.5, 12, -4.7, "iron", "#2f2d2e", "#7d4a42", ("#8a564c", .25), 1.55, 3.6)
-    front_gable("440050144", "Dom w szorstkim tynku z betonowymi daszkami, ul. Kalinowa 9",
+    front_gable(ka, "440050144", "Dom w szorstkim tynku z betonowymi daszkami, ul. Kalinowa 9",
                 "a house under one wide gable in the rough yellow-grey render of its time over a brown-grey foot: white windows in smooth reveals, the right half set back under two "
                 "bare concrete canopies, side stairs up to a covered door at the left, wine-red sheet on the roof and brown brick piers.", [22.9747869, 53.8351668], 9.1, 9.8, (5.3, "right"), .8, (4.35, 10.75), (7.9, 7.7), grit, tinred, b,
                 cols=colors(grit, tinred, WHITE, sepia, chimney="#a89c92"), ground=(2.3, sepia), chimneys=[(5.4, 4.2, 11.6), (5.2, 7.4, 11.4)], outer=[(4.0, 1.2, 3.3, 1.3), (7.5, 1.0, 3.3, 1.2)], rear=[(2.6, 1.4, 3.3, 1.3), (6.4, 1.4, 3.3, 1.3), (4.4, 1.4, 6.4, 1.3)],
