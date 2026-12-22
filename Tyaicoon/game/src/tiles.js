@@ -274,7 +274,7 @@ export const PARENT_SHARE_OF_LEAVES = 0.6;
 export function parentGroundBytes(level, tileSize) {
   const size = tileSize * 2 ** level, drop = dropSize(level);
   // hlod.js parentInfo on phones, with the widest mip-aligned margin and the mipmaps; hlod-light.js coarseLightField.
-  const texture = size * Math.min(1.6, 1 / drop, 1024 / size) + 3 * GROUND_BLOCK, field = Math.min(2048, size / Math.max(0.8, drop));
+  const texture = size * Math.min(1.6, 1 / drop, 1024 / size) + 4 * GROUND_BLOCK, field = Math.min(2048, size / Math.max(0.8, drop));
   return texture ** 2 * 16 / 3 + field ** 2 * 4;
 }
 const estimate = entry => entry.memory_bytes > 0 && Number.isFinite(entry.memory_bytes) ? entry.memory_bytes : null;
@@ -1667,10 +1667,10 @@ export function createTileManager(options) {
     // As with ready(), idle tiles at the memory ceiling cannot hold up an opening terrain snapshot.
     pin(keys) { pinned = new Set(keys); },
     unpin() { pinned = new Set(); },
-    // `any`: one of them is enough.
+    // `any`: one of them built is enough; one that failed is not, since a viewer would then open on nothing.
     whenBuilt(keys, {any = false} = {}) {
       const test = () => {
-        if (any && keys.some(done)) return true;
+        if (any && keys.some(key => records.get(key).state === 'built' && done(key))) return true;
         const held = full();
         return keys.every(key => {
           const record = records.get(key);
