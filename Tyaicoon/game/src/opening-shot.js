@@ -17,7 +17,10 @@ export function placed(w, h) {
   return {scale, left: w / 2 - scale * PICTURE.width / 2, top: h / 2 - scale * PICTURE.height / 2};
 }
 
-export const FORMS = {full: {atLeast: 1500, flight: 2600}, short: {atLeast: 350, flight: 1000}, own: {atLeast: 0, flight: 900}, still: {atLeast: 500, flight: 0}};
+// Milliseconds. The picture stands at least `atLeast`. Once the map can be used it goes as soon as the tiles of the home view are
+// nearly all there, or `patience` later without them: a tap leads to the map in the meantime. `flight`: from the picture to the map.
+export const FORMS = {full: {atLeast: 1500, patience: 1200, flight: 2600}, short: {atLeast: 350, patience: 500, flight: 1000},
+  own: {atLeast: 0, patience: 0, flight: 900}, still: {atLeast: 500, patience: 0, flight: 0}};
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export {smooth};

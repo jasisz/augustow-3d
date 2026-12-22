@@ -37,8 +37,14 @@ export function startPage({search = '', storage = null, now = Date.now(), profil
 // The scene file the viewer is about to read (main.js sceneUrl): `scene` is the page's own, ?scene= another one. A plain
 // request handed over, not a preload link: browsers differ on whether a revalidating fetch may use a preload, and one
 // that may not would download the file twice.
-export function requestScene(win, scene) {
-  const url = new URLSearchParams(win.location.search).get('scene') || scene;
+// `pictures`: the first drawing of an opening (opening-page.js) for scenes other than the page's own, which has its drawing in the
+// page. Asked for here, before the scripts take the line.
+export function requestScene(win, scene, pictures = {}) {
+  const params = new URLSearchParams(win.location.search), url = params.get('scene') || scene;
+  if (pictures[url] && !params.has('cam') && !params.has('photo') && params.get('intro') !== '0') {
+    win.__pictureRequest = {file: pictures[url], response: win.fetch(pictures[url], {priority: 'high'})};
+    win.__pictureRequest.response.catch(() => {});
+  }
   const response = win.fetch(url, {cache: 'no-cache'});
   response.catch(() => {});  // the viewer asks again and reports it
   win.__sceneRequest = {url, response};

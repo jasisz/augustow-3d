@@ -122,7 +122,7 @@ function startPageScript(postcard, clock, scene) {
         const inline = async contents => (await build({bundle: true, write: false, minify: true, format: 'iife', target: 'es2020',
           stdin: {contents, resolveDir: root, loader: 'js'}})).outputFiles[0].text.trim();
         // In the head, before the style sheet: a script behind it waits until it has downloaded.
-        request = await inline(`import {requestScene} from './src/start-page.js'; requestScene(window, ${JSON.stringify(scene)});`);
+        request = await inline(`import {requestScene} from './src/start-page.js'; requestScene(window, ${JSON.stringify(scene)}${postcard?.scenes?.length > 1 ? ', ' + JSON.stringify(Object.fromEntries(postcard.scenes.slice(1).map(other => [other.scene, other.shots[0].file]))) : ''});`);
         code = await inline(`import {applyStartPage} from './src/start-page.js'; const page=applyStartPage(document, window, ${JSON.stringify(profiles)}); ${transfer} ${extra}`);
       }
       const pairs = JSON.stringify(streetProfiles()).replaceAll('<','\\u003c');

@@ -90,7 +90,7 @@ test('the picture takes the light of the hour, the snow and the trees of the sea
 
 function flight(form = 'full') {
   const element = () => ({style: {}}), ends = [];
-  let time = 0, playable = false;
+  let time = 0, playable = null, filled = true;
   globalThis.innerWidth = 390; globalThis.innerHeight = 780;
   const state = {form, night: true, haze: .9, atLeast: FORMS[form].atLeast, painted: 0, near: element(), far: element(), sky: element(), name: element(), air: element(), bank: element(),
     shot: form === 'own' ? null : {camera: {lon: 200, lat: 100, height: 7, heading: 10, tilt: 2}}, end: (...args) => ends.push(args)};
@@ -98,10 +98,10 @@ function flight(form = 'full') {
   view.position.set(0, 240, 340);
   view.lookAt(target);
   view.updateMatrixWorld();
-  const player = openingFlight(state, {mist: () => ({r: .1, g: .2, b: .3}), playable: () => playable,
+  const player = openingFlight(state, {mist: () => ({r: .1, g: .2, b: .3}), playable: () => playable, filled: () => filled,
     pixels: () => ({x: 780, y: 1560}), now: () => time});
   const frame = () => { player.before(view, target); const seen = {position: view.position.clone(), fov: view.fov}; player.after(view); return seen; };
-  return {state, view, player, ends, frame, at: ms => { time = ms; }, ready: () => { playable = true; }};
+  return {state, view, player, ends, frame, at: ms => { time = ms; }, ready: (all = true) => { playable = time; filled = all; }};
 }
 
 test('the live scene waits for the map, not the map for it, and the map stays at home all the while', () => {
@@ -129,6 +129,15 @@ test('the live scene waits for the map, not the map for it, and the map stays at
   assert.deepEqual(f.ends, [[true, 900]]);
   assert.equal(veil.wave.w, 0);
   assert.equal(f.player.running, false);
+});
+
+test('a view with many tiles missing gets a moment more, not longer', () => {
+  const f = flight();
+  f.at(3000); f.ready(false); f.frame();
+  f.at(3000 + FORMS.full.patience - 10); f.frame();
+  assert.equal(f.player.running, false);
+  f.at(3000 + FORMS.full.patience + 10); f.frame(); f.frame();
+  assert.equal(f.player.running, true);
 });
 
 test('a tap lands the flight in a quarter of a second, and before the flight there is nothing to land', () => {

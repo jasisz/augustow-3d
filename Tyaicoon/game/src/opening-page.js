@@ -203,7 +203,7 @@ export function paintOpening(all, page, profiles, travel = false) {
     if (!picture) try { picture = JSON.parse(localStorage.getItem(nextKey))?.[shot.file] ?? null; } catch {}
     document.head.append(style);
     if (picture) draw(picture);
-    else fetch(shot.file, {priority: 'high'}).then(r => r.ok ? r.json() : null).then(found => { if (found?.version === 1) draw(found, true); }).catch(() => {});
+    else (window.__pictureRequest?.file === shot.file ? window.__pictureRequest.response : fetch(shot.file, {priority: 'high'})).then(r => r.ok ? r.json() : null).then(found => { if (found?.version === 1) draw(found, true); }).catch(() => {});
     document.body.append(cover);
     // A slow start says what it is doing, in the map's own words.
     const words = document.createElement('div');

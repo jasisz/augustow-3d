@@ -8,22 +8,21 @@ import * as THREE from 'three';
 import {awake, bank, ease, FORMS, smooth} from './opening-shot.js';
 import {liftVeil, veil} from './opening-veil.js';
 
-// The live scene begins this share of the home view's distance nearer, looking up a little. The town wakes from a point as far
-// from the middle of the view towards the camera.
-const CLOSER = .56, LOOK_UP = 7 * Math.PI / 180, FRONT = .3, HURRY_MS = 220;
-const AXIS = new THREE.Vector3(1, 0, 0);
+// The live scene begins this share of the home view's distance nearer. The town wakes from a point as far from the middle of the
+// view towards the camera.
+const CLOSER = .56, FRONT = .3, HURRY_MS = 220;
 
-export function openingFlight(state, {mist, playable, pixels, now = () => performance.now()}) {
+export function openingFlight(state, {mist, playable, filled, pixels, now = () => performance.now()}) {
   const {form, shot} = state, seconds = FORMS[form].flight;
-  const home = {position: new THREE.Vector3(), quaternion: new THREE.Quaternion(), near: 1};
-  const forward = new THREE.Vector3(), turn = new THREE.Quaternion(), centre = new THREE.Vector2();
+  const home = {position: new THREE.Vector3(), near: 1};
+  const forward = new THREE.Vector3(), centre = new THREE.Vector2();
+  let last = -Infinity, cost = 0, drawing = null;
   let begun = null, warmed = false, active = false, hurried = null, done = false, share = 0;
 
   function along(view, target, u) {
     const left = 1 - u;
     view.getWorldDirection(forward);
     view.position.addScaledVector(forward, CLOSER * left * home.position.distanceTo(target));
-    view.quaternion.multiply(turn.setFromAxisAngle(AXIS, LOOK_UP * left));
     view.near = Math.min(home.near, Math.max(1, home.near * (1 - CLOSER * left)));
     view.updateProjectionMatrix();
     view.updateMatrixWorld();
@@ -63,16 +62,23 @@ export function openingFlight(state, {mist, playable, pixels, now = () => perfor
     veil.mode.set(state.night ? 1 - smooth(.9, 1, t) : 0, old ? 1 - smooth(.8, 1, t) : 0);
   }
 
+  function ripe(time) {
+    const usable = playable();
+    return warmed || usable !== null && time - state.painted >= state.atLeast && (time - usable >= FORMS[form].patience || filled());
+  }
   function before(view, target) {
     if (done) return;
     const time = now();
     if (begun === null) {
-      if (!playable() || time - state.painted < state.atLeast) return;
+      if (!ripe(time)) return;
       if (form === 'still') { done = true; state.end(true, 700); return; }
       centre.set(target.x + FRONT * (view.position.x - target.x), target.z + FRONT * (view.position.z - target.z));
       // The first frame is drawn under the picture, so that what it compiles and uploads is not seen as a stutter.
       if (warmed) {
         begun = time;
+        // Of the two sheets of snow the far one stops here.
+        const sheet = state.air?.children?.length > 1 && state.air.firstChild;
+        if (sheet) sheet.animate([{opacity: 1}, {opacity: 0}], 400).finished.then(() => sheet.remove(), () => {});
         performance.mark?.('opening-flight');
         for (const element of [state.far, state.near, state.bank, state.name]) if (element) element.style.willChange = 'transform';
       }
@@ -84,7 +90,8 @@ export function openingFlight(state, {mist, playable, pixels, now = () => perfor
     const t = hurried === null ? plain : share + (1 - share) * smooth(0, HURRY_MS, time - hurried);
     if (t >= 1) { done = true; liftVeil(); state.end(true, 900); return; }
     active = true;
-    home.position.copy(view.position); home.quaternion.copy(view.quaternion); home.near = view.near;
+    drawing = last = time;
+    home.position.copy(view.position); home.near = view.near;
     if (shot) along(view, target, ease(t));
     sleep(view, t);
     if (!shot || begun === null) return;
@@ -105,12 +112,18 @@ export function openingFlight(state, {mist, playable, pixels, now = () => perfor
   function after(view) {
     if (!active) return;
     active = false;
-    view.position.copy(home.position); view.quaternion.copy(home.quaternion); view.near = home.near;
+    cost += .3 * (now() - drawing - cost);
+    view.position.copy(home.position); view.near = home.near;
     view.updateProjectionMatrix();
     view.updateMatrixWorld();
   }
   return {before, after,
     get running() { return warmed && !done; },
+    // Whether the flight wants a frame now. A phone that needs long for one gets fewer: the rest of its time goes to the tiles
+    // that are still coming.
+    due: time => !done && ripe(time) && time - last > (cost < 7 ? 0 : Math.min(45, 2.5 * cost)),
+    // The picture hides the whole map.
+    covering: () => !done && !warmed && Boolean(state.sky) && playable() !== null && !ripe(now()),
     // A tap during the flight lands it at once, without a cut; before the flight there is nothing to land.
     hurry() {
       if (begun === null) return false;

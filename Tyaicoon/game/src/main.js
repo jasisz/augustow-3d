@@ -64,7 +64,7 @@ import { SURFACE_WORDS, streetFactsFor } from './hud/details-kinds.js';
 import { flags as perfFlags, measureStream, createPerf, runBench, readScene, sceneReady, sceneFailed, exposeViewer, random as perfRandom, firstFrame, playable, mark, MILESTONES, STARTUP_MARKS } from './perf.js';
 import { startupSummary } from './startup.js';
 import {ROAD_TICK_MS} from './traffic-motion.js';
-import { createStreaming, lightestTile, openingTiles, visibleLeaves, warmTileDownloads, wrapScene } from './tiles.js';
+import { createStreaming, lightestTiles, openingTiles, visibleLeaves, warmTileDownloads, wrapScene } from './tiles.js';
 import { BEAT_COLUMNS, FLIGHT_KEY, createFlightRecorder, describeBeat, describeFlight, flightReport } from './flight-recorder.js';
 import { startWalk } from './walk-autopilot.js';
 import { installWarmup, registerWarmup, warmObjects } from './warmup.js';
@@ -811,7 +811,8 @@ async function loadViewer(data, baseUrl) {
       if (card.style==='window') {
         const size=new THREE.Vector2();
         card.player=openingFlight(card,{mist:()=>scene.background.clone().convertLinearToSRGB(),
-          playable:()=>performance.getEntriesByName('playable').length>0,
+          playable:()=>performance.getEntriesByName('playable')[0]?.startTime ?? null,
+          filled:()=>{ const leaves=streaming.manager.wanted().filter(r=>!r.entry.parent); return leaves.filter(r=>r.state==='built').length>=.85*leaves.length; },
           pixels:()=>drawnBy.getDrawingBufferSize(size)});
         return;
       }
@@ -1465,7 +1466,7 @@ async function loadViewer(data, baseUrl) {
   // One beat for everything that animates on its own: each used its own 40 ms timer, out of phase with the others, so a
   // still view drew 40 to 50 frames a second instead of 25. Vehicles move on every beat (ROAD_TICK_MS); the scenery
   // beat is a beat at the idle interval, so both always fall on the same frames.
-  let lastBeat = -Infinity, lastScenery = -Infinity, lastOpeningLook = -Infinity;
+  let lastBeat = -Infinity, lastScenery = -Infinity, lastCovered = -Infinity;
   renderer.setAnimationLoop(time => {
     if (asleep) { drawAsleep(time); return; }
     clock?.tick(time);
@@ -1511,8 +1512,11 @@ async function loadViewer(data, baseUrl) {
     if (cascades.pending() && (beat || !idleFrames)) dirty = true;  // vehicle shadows: the vehicles' beat
     const postcard=window.__postcard?.player;
     if (!shadersReady) return;
-    // The window style waits for the map without drawing it over and over (opening-flight.js); it is asked now and then.
-    if (postcard && (postcard.running !== false || time-lastOpeningLook>100)) { dirty=true; lastOpeningLook=time; }
+    // The window style says when a frame of it is due (opening-flight.js). Until then its picture covers the map, which needs only be
+    // drawn now and then, so that what arrives goes to the graphics card bit by bit.
+    const openingDue=postcard && (postcard.due?.(time) ?? true);
+    if (openingDue && !postcard.due) dirty=true;
+    if (postcard?.covering?.() && time-lastCovered<250) return;
     if (scenery && streaming.animating?.()) dirty = true;  // HLOD cross-fade or a lamp field blending in
     if (massing?.animating()) dirty = true;  // a building arriving (?arrive, massing-arrive.js)
     if (introRun?.active()) dirty = true;  // the opening sequence (intro.js)
@@ -1529,7 +1533,10 @@ async function loadViewer(data, baseUrl) {
     if (secrets?.animate(time)) dirty=true;
     falter?.frame();
     if (visitEffect && visitEffect(controls.target, yard || introRun?.active() || !showBuildings.checked, time) === false) visitEffect = null;
+    // Only the opening's own camera moves, and the map stands still: the scene is drawn again as it is.
+    if (openingDue && !dirty && !yard) { drawGame(); framesDrawn++; return; }
     if (!dirty && !continuous && (yard || !streaming.manager.releaseDue())) return;
+    if (postcard) lastCovered=time;
     if (!yard) {
       traffic?.present(time);
       // The opening sequence serves the tile loader its home view (intro.js streamView); the shot camera reaches
@@ -3170,7 +3177,7 @@ async function openTiles(data, baseUrl, scene, primeView = () => null, onStreami
   // The opening view's tile files are requested first, before the traffic network, the timetable and the base
   // layer (onStreaming), with the selection prime makes below (docs/MUNICIPAL.md R8).
   const card = window.__postcard;
-  const keys = !card || !view ? [] : card.style === 'window' ? lightestTile(streaming.sceneFrame, data.tiles, view)
+  const keys = !card || !view ? [] : card.style === 'window' ? lightestTiles(streaming.sceneFrame, data.tiles, view)
     : openingTiles(streaming.sceneFrame, card.settings.shots[card.index], aspect() < 1);
   if (keys.length) {
     streaming.manager.prioritizeOpening(keys);
