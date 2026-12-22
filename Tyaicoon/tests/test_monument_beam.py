@@ -6,7 +6,19 @@ from harness import geography_osm
 from harness.landmark_monument import stacked_shapes
 
 
+def volume_of(vertices, faces):
+    """Positive only when the faces look out."""
+    volume = 0
+    for face in faces:
+        a, b, c = (vertices[k] for k in face)
+        volume += sum(a[i] * (b[(i + 1) % 3] * c[(i + 2) % 3] - b[(i + 2) % 3] * c[(i + 1) % 3]) for i in range(3)) / 6
+    return volume
+
+
 class Recorder:
+    def __init__(self):
+        self.parts = []
+
     def mesh(self, vertices, faces, color, **_):
         self.vertices, self.faces = vertices, faces
 
@@ -17,11 +29,35 @@ class BeamTest(unittest.TestCase):
         part = dict(shape="beam", start=[0, 0, 1], end=[3, 0, 5], size_m=[0.4, 0.2], color="#aa8855")
         stacked_shapes(model, dict(id="x", params=dict(parts=[part])))
         self.assertEqual(len(model.faces), 12)
-        volume = 0
-        for face in model.faces:
-            a, b, c = (model.vertices[k] for k in face)
-            volume += sum(a[i] * (b[(i + 1) % 3] * c[(i + 2) % 3] - b[(i + 2) % 3] * c[(i + 1) % 3]) for i in range(3)) / 6
-        self.assertAlmostEqual(volume, 5 * 0.4 * 0.2, places=6)
+        self.assertAlmostEqual(volume_of(model.vertices, model.faces), 5 * 0.4 * 0.2, places=6)
+
+    def test_a_plate_leans_back_from_the_side_it_faces(self):
+        model = Recorder()
+        cross = [[-.1, 0], [.1, 0], [.1, .6], [.4, .6], [.4, .8], [.1, .8], [.1, 1], [-.1, 1], [-.1, .8], [-.4, .8], [-.4, .6], [-.1, .6]]
+        part = dict(shape="plate", outline=cross, thick_m=0.1, at_m=[5, 7], from_m=0.5, turn_deg=90, lean_deg=30, color="#aa8855")
+        stacked_shapes(model, dict(id="x", params=dict(parts=[part])))
+        self.assertAlmostEqual(volume_of(model.vertices, model.faces), 0.032, places=6)   # the area of the cross by its thickness
+        top = max(model.vertices, key=lambda v: v[1])
+        self.assertAlmostEqual(top[1], 0.5 + 3 ** 0.5 / 2 + 0.025, places=6)
+        self.assertGreater(top[0], 5.4)                                                 # turned to face west, it leans to the east
+        for bad in ([[0, 0], [1, 1], [1, 0], [0, 1]], [[0, 0], [1, 0], [2, 0]]):
+            with self.assertRaises(ValueError):
+                stacked_shapes(Recorder(), dict(id="x", params=dict(parts=[dict(part, outline=bad)])))
+
+    def test_a_repeat_keeps_its_parts_once(self):
+        model = Recorder()
+        stone = dict(shape="beam", start=[0, 0, 0], end=[0, 0, 1], size_m=[1, 1], color="#aa8855")
+        repeat = dict(shape="repeat", parts=[stone], placements=[[1, 2], [3, 4, 90, 1.5]])
+        Recorder.mesh, plain = lambda self, *args, **_: self.parts.append(args), Recorder.mesh
+        try:
+            stacked_shapes(model, dict(id="x", params=dict(parts=[repeat])))
+        finally:
+            Recorder.mesh = plain
+        (group,) = model.parts
+        self.assertEqual((group["kind"], len(group["parts"])), ("instances", 1))
+        self.assertEqual(group["placements"], [[1, -2, 0, 1, 1, 1, 0], [3, -4, -1.5708, 1.5, 1.5, 1.5, 0]])
+        with self.assertRaises(ValueError):
+            stacked_shapes(model, dict(id="x", params=dict(parts=[dict(repeat, parts=[repeat])])))
 
     def test_gone_ways_leave_the_map(self):
         document = ({}, {"1": "a", "2": "b"}, {})

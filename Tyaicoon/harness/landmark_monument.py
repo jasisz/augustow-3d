@@ -6,8 +6,14 @@ Local metres: x east, z south, heights above local ground. A catalogue can overr
     stacked_shapes  {"parts": [{"shape": "box"|"cylinder"|"sphere", "from_m", "to_m", "color",
                                 "at_m"?: [east, north], "size_m"?: [width, depth],      # box, sphere
                                 "radius_m"?, "top_radius_m"?: radius, "sides"?: 16, "turn_deg"?: 0, "pattern"?: "brick"}
-                               | {"shape": "beam", "start": [east, north, up], "end": [...], "size_m": [width, height], "color"}]}
-                    (a beam is a squared timber or a rail between two points; its width lies level)
+                               | {"shape": "beam", "start": [east, north, up], "end": [...], "size_m": [width, height], "color"}
+                               | {"shape": "plate", "outline": [[right, up], ...], "thick_m", "color", "at_m"?, "from_m"?: 0,
+                                  "turn_deg"?: 0, "lean_deg"?: 0}
+                               | {"shape": "repeat", "parts": [...], "placements": [[east, north, turn_deg?, scale?], ...]}]}
+                    (a beam is a squared timber or a rail between two points; its width lies level. A plate is an upright slab
+                    of any outline without holes, such as a headstone or a cross; unturned its face looks south, the outline is
+                    drawn as seen from there, and it leans back around its foot. A repeat draws its parts, laid out around their
+                    own point, at many places on the ground: they are kept once, and distant parent tiles leave them out.)
     grave_field     {"style"?: "modern"|"old"|"jewish", "yaw_deg"?: along a walk or the longest edge,
                      "row_gap_m"?: 3.0, "spacing_m"?: 1.8, "margin_m"?: 2.0, "fill"?: 0.85,
                      "aisle_every"?: 6,  # every n-th row is left as a walk, 0 to disable
@@ -22,9 +28,10 @@ The locations and grave forms are illustrative, not a record of individual buria
 from math import atan2, cos, hypot, pi, sin
 from random import Random
 
-from shapely import get_parts, prepare, union_all
+from shapely import constrained_delaunay_triangles, get_parts, prepare, union_all
 from shapely.affinity import rotate
 from shapely.geometry import Polygon, shape
+from shapely.geometry.polygon import orient
 
 from .landmark_generic import _require
 
@@ -34,6 +41,12 @@ def stacked_shapes(model, frame):
     for part in _require(frame["params"], "parts", where):
         if part.get("shape") == "beam":
             _beam(model, part, where)
+            continue
+        if part.get("shape") == "plate":
+            _plate(model, part, where)
+            continue
+        if part.get("shape") == "repeat":
+            _repeat(model, part, frame, where)
             continue
         low, high = float(part["from_m"]), float(part["to_m"])
         if high <= low:
@@ -80,6 +93,46 @@ def _beam(model, part, where):
         vertices += points
         faces += [[first, first + 1, first + 2], [first, first + 2, first + 3]]
     model.mesh(vertices, faces, _require(part, "color", where))
+
+
+def _plate(model, part, where):
+    outline = Polygon(_require(part, "outline", where))
+    if not outline.is_valid or outline.area < 1e-6:
+        raise ValueError(f"{where}: a plate needs a simple outline")
+    ring = [(float(x), float(y)) for x, y in orient(outline).exterior.coords[:-1]]
+    half = float(_require(part, "thick_m", where)) / 2
+    east, north = part.get("at_m", (0, 0))
+    turn, lean = (-float(part.get(key, 0)) * pi / 180 for key in ("turn_deg", "lean_deg"))
+    foot = float(part.get("from_m", 0))
+
+    def at(x, y, z):                                          # lean around the foot, turn, then stand on the spot
+        y, z = y * cos(lean) - z * sin(lean), y * sin(lean) + z * cos(lean)
+        return [east + x * cos(turn) + z * sin(turn), foot + y, -north + z * cos(turn) - x * sin(turn)]
+
+    n = len(ring)
+    vertices = [at(x, y, z) for z in (half, -half) for x, y in ring]
+    index, faces = {p: k for k, p in enumerate(ring)}, []
+    for triangle in get_parts(constrained_delaunay_triangles(outline)):
+        a, b, c = (index[tuple(p)] for p in orient(triangle).exterior.coords[:3])
+        faces += [[a, b, c], [n + a, n + c, n + b]]
+    for i in range(n):                                        # the edge, with its own flat normals
+        j, k = (i + 1) % n, len(vertices)
+        vertices.extend([vertices[i], vertices[n + i], vertices[n + j], vertices[j]])
+        faces.extend([[k, k + 1, k + 2], [k, k + 2, k + 3]])
+    model.mesh(vertices, faces, _require(part, "color", where), pattern=part.get("pattern"))
+
+
+def _repeat(model, part, frame, where):
+    if any(p.get("shape") == "repeat" for p in _require(part, "parts", where)):
+        raise ValueError(f"{where}: a repeat cannot hold another one")
+    prototype = type(model)()
+    stacked_shapes(prototype, dict(frame, params=dict(parts=part["parts"])))
+    placements = []
+    for east, north, *rest in _require(part, "placements", where):
+        turn, scale = (*rest, *(0, 1)[len(rest):])
+        placements.append([round(east, 3), round(-north, 3), round(-turn * pi / 180, 4), scale, scale, scale, 0])
+    if placements:
+        model.parts.append(dict(kind="instances", parts=prototype.parts, placements=placements))
 
 
 def _tablet(model, centre, bottom, width, thickness, height, color, arch):

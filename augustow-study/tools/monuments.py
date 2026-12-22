@@ -110,6 +110,8 @@ import kladka  # noqa: E402
 E.append(kladka.footbridge())
 import cmentarz_radziecki  # noqa: E402
 E.append(cmentarz_radziecki.cemetery())
+import cmentarze_zydowskie  # noqa: E402
+E += cmentarze_zydowskie.monuments()
 path = "architecture.json"
 keep = [e for e in json.load(open(path)) if e["recipe"] not in ("stacked_shapes", "grave_field")]
 with open(f"{path}.{os.getpid()}.tmp", "w") as _out:  # a build may be reading the old file

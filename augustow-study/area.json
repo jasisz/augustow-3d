@@ -11,6 +11,7 @@
   53.871
  ],
  "osm_file": "district.osm",
+ "geographic_overlays_file": "overlays.json",
  "source": {
   "name": "OpenStreetMap contributors (Geofabrik extract podlaskie-latest)",
   "url": "https://www.openstreetmap.org/copyright",

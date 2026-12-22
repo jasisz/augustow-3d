@@ -1,0 +1,164 @@
+{
+ "features": [
+  {
+   "type": "Feature",
+   "id": "study-cmentarz-zydowski-zarzecze",
+   "properties": {
+    "kind": "memorial",
+    "status": "Estimated",
+    "attribution": "Domy Augustowa, own reading",
+    "name": "Nowy cmentarz żydowski",
+    "structure": "cemetery",
+    "religion": "jewish",
+    "sourceUrl": "https://www.esjf-cemeteries.org/survey/augustow-new-jewish-cemetery/"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       22.9860914,
+       53.8497303
+      ],
+      [
+       22.9890734,
+       53.8518746
+      ],
+      [
+       22.9880896,
+       53.8525441
+      ],
+      [
+       22.9852218,
+       53.8510009
+      ],
+      [
+       22.9860914,
+       53.8497303
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "study-pomnik-zarzecze",
+   "properties": {
+    "kind": "memorial",
+    "status": "Estimated",
+    "attribution": "Domy Augustowa, own reading",
+    "name": "Pomnik i lapidarium na nowym cmentarzu żydowskim",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nowy_Cmentarz_Żydowski_w_Augustowie_(1).jpg"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       22.98724689,
+       53.85170408
+      ],
+      [
+       22.98732465,
+       53.85169347
+      ],
+      [
+       22.98734651,
+       53.85174941
+      ],
+      [
+       22.98726875,
+       53.85176001
+      ],
+      [
+       22.98724689,
+       53.85170408
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "study-pomnik-zarzecze-ziemia",
+   "properties": {
+    "attribution": "Domy Augustowa, own reading",
+    "status": "Estimated",
+    "kind": "parcel",
+    "parcelCover": "earth"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       22.98723237,
+       53.85169811
+      ],
+      [
+       22.98725794,
+       53.85168354
+      ],
+      [
+       22.98724789,
+       53.85164982
+      ],
+      [
+       22.98727768,
+       53.85164207
+      ],
+      [
+       22.98729732,
+       53.85167633
+      ],
+      [
+       22.98733967,
+       53.8516687
+      ],
+      [
+       22.98736513,
+       53.85169386
+      ],
+      [
+       22.98736822,
+       53.85172576
+      ],
+      [
+       22.98739105,
+       53.8517522
+      ],
+      [
+       22.9873632,
+       53.85176892
+      ],
+      [
+       22.98729882,
+       53.85177217
+      ],
+      [
+       22.98726115,
+       53.85177176
+      ],
+      [
+       22.98725201,
+       53.85173238
+      ],
+      [
+       22.98723237,
+       53.85169811
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "sources": [
+  {
+   "name": "Domy Augustowa: the bounds of the new Jewish cemetery, read off the aerial photograph of 26 October 1944 (frame 640), and the place of its monument, from the positions of photographs on Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/Category:New_Jewish_Cemetery_in_Augustów",
+   "license": "Own estimate; the pictures were consulted as reference",
+   "date": "2026-12-22",
+   "status": "Estimated"
+  }
+ ]
+}

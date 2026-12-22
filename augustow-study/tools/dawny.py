@@ -38,6 +38,7 @@ import tartaczna_dawniej
 import tartak_dawniej
 import od_mostu
 import cmentarz
+import cmentarze_zydowskie
 import koszary  # noqa: E402
 import studzieniczna  # noqa: E402
 import swierkowa
@@ -796,6 +797,8 @@ def main():
     trees["trees"] += pines
     sky = [plan1944.lonlat(x, y) for x, y in nadnetta.SKY]
     trees["trees"] = [t for t in trees["trees"] if not any(abs(t[0] - a) * 65660 < 2 and abs(t[1] - b) * 111132 < 2 for a, b in sky)]
+    today = {tuple(t) for t in cmentarze_zydowskie.trees()}                                   # the young wood round today's monument
+    trees["trees"] = [t for t in trees["trees"] if tuple(t) not in today]
     trees["trees"] += cmentarz.pines()                                                        # and pine wood beyond its fence
     print(len(pines), "pines along ulica Tartaczna")
     print(len(orchard), "fruit trees and saplings planted")
@@ -819,7 +822,7 @@ def main():
         if tags(node).get("natural") == "tree" and near(*nodes[node.get("id")]):
             root.remove(node)
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
-    for name in ("stories_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file", "osm_signals"):
+    for name in ("stories_file", "geographic_overlays_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file", "osm_signals"):
         area.pop(name, None)
     area.setdefault("gone_ways", []).append(dict(way="1314900512", evidence="The Soviet war cemetery opened in 1949, after this view."))
     area.update(id="augustow-dawny", title="Domy Augustowa · dawniej", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
