@@ -1779,24 +1779,49 @@ def _szkoly(h):
         o.block(-0.3, 20.7, -1.15 + 0.29 * k, 0, 3.45 + 0.07 * k, 3.52 + 0.07 * k, dark, dark)
     for t, d in ((-0.25, -0.9),):
         o.block(t, t + 0.12, d, d + 0.12, 2.9, 3.3, dark)
-    raised = {"B": ["00 06 36 45 44 33 03", "33 42 41 30 00"], "A": ["00 26 40", "12 32"], "R": ["00 06 36 45 44 33 03", "23 40"], "3": ["06 36 45 44 33 13", "33 42 41 30 00"],
-              "D": ["00 06 26 45 41 20 00"], "K": ["00 06", "46 03 40"], "I": ["20 26"], "N": ["00 06 40 46"], "O": ["10 01 05 16 36 45 41 30 10"]}
-    for word, color, x0, x1, weight in (("BAR", red, 3.4, 6.3, 0.2), ("3D", blue, 7.5, 9.5, 0.22), ("KINO", red, 10.2, 13.6, 0.2)):
-        step = (x1 - x0) / len(word)
+    # Free-standing letters on the canopy, lit from inside: red, blue and red, and the star above the word it is named after
+    # (iskra: a spark). Strokes on a grid of 4 by 6; a point given twice is a corner.
+    ring = [[2 + 2 * cos(pi * k / 6), 3 + 3 * sin(pi * k / 6)] for k in range(13)]
+    glyphs = {"B": [[(0, 0), (0, 6), (0, 6), (2.5, 6), (3.6, 5.5), (3.6, 3.9), (2.5, 3.2), (0, 3.2)], [(2.5, 3.2), (3.9, 2.6), (3.9, 0.7), (2.7, 0), (0, 0)]],
+              "A": [[(0, 0), (2, 6), (2, 6), (4, 0)], [(0.7, 1.7), (3.3, 1.7)]], "R": [[(0, 0), (0, 6), (0, 6), (2.6, 6), (3.8, 5.3), (3.8, 3.7), (2.6, 2.9), (0, 2.9)], [(2, 2.9), (4, 0)]],
+              "3": [[(0.1, 5.1), (1.4, 6), (3.1, 5.8), (3.7, 4.7), (3, 3.5), (1.5, 3.2), (1.5, 3.2), (3.2, 2.8), (4, 1.6), (3.2, 0.3), (1.6, 0), (0, 0.8)]],
+              "D": [[(0, 0), (0, 6), (0, 6), (1.8, 6), (3.5, 5.1), (4, 3), (3.5, 0.9), (1.8, 0), (0, 0)]], "K": [[(0, 0), (0, 6)], [(3.8, 6), (0.2, 2.6)], [(1.3, 3.6), (4, 0)]],
+              "I": [[(2, 0), (2, 6)]], "N": [[(0, 0), (0, 6), (0, 6), (4, 0), (4, 0), (4, 6)]], "O": [ring]}
+    lit = {red: dict(color="#ff2a18", strength=1.1), blue: dict(color="#1f4fff", strength=1.3), "#e5a92f": dict(color="#ffb01e", strength=1.0)}
+
+    def letters(color, strokes, **more):
+        return dict(line_m=[[0, 0], [20.7, 0]], depth_m=[0.6, 0.78], color=color, side="#6d3a36" if color == red else "#33405f" if color == blue else "#8a6a30", light=lit[color], step_m=0.12,
+                    strokes_m=[[[round(x, 3), round(y, 3)] for x, y in points] for points in strokes], **more)
+
+    signs = []
+    for word, color, x0, x1, weight in (("BAR", red, 3.4, 6.3, 0.2), ("3D", blue, 7.5, 9.5, 0.17), ("KINO", red, 10.2, 13.6, 0.2)):
+        step, strokes = (x1 - x0) / len(word), []
         for k, letter in enumerate(word):
             wide = step * (0.3 if letter == "I" else 0.72)
-            for stroke in raised[letter]:
-                o.stroke("front", 0, [(x0 + step * k + (step - wide) / 2 + wide * int(p[0]) / 4, 3.92 + 0.68 * int(p[1]) / 6) for p in stroke.split()], weight, color, 0.6, 0.78)
+            strokes += [[(x0 + step * k + (step - wide) / 2 + wide * x / 4, 3.92 + 0.68 * y / 6) for x, y in points] for points in glyphs[letter]]
+        signs.append(letters(color, strokes, width_m=weight))
         for t in _spread(x0 + 0.3, x1 - 0.3, len(word) + 1):
             o.box("front", 0, t - 0.015, t + 0.015, 0.66, 0.69, 3.5, 3.95, dark)
-    script = (((14.35, 4.15), (14.7, 4.5), (14.62, 4.05), (14.9, 3.95), (15.4, 4.55)), ((15.4, 4.55), (15.55, 4.1), (15.35, 3.82), (15.1, 3.95)),
-              ((15.55, 4.0), (16.0, 4.1), (16.5, 5.1)), ((16.0, 4.1), (16.15, 4.5)), ((16.75, 4.62), (16.3, 4.4), (16.75, 4.0), (17.05, 4.15)), ((17.05, 4.1), (17.25, 4.62), (17.6, 4.55)),
-              ((18.35, 4.7), (17.95, 4.55), (17.8, 4.15), (18.0, 4.02), (18.35, 4.35)), ((18.45, 4.75), (18.4, 4.15), (18.8, 4.35)))
-    for points in script:
-        o.stroke("front", 0, points, 0.2, red, 0.6, 0.78)
+    # The slanting word and the star keep the shape of the cinema's old neon, which its present mark repeats: outlines on the grid
+    # of that mark, the baseline at 337, 0.00624 m to a step.
+    word = [(40, 317), (42, 305), (48, 298), (82, 279), (132, 253), (190, 253), (165, 318), (229, 287), (215, 257), (246, 248), (280, 242), (287, 244), (298, 262), (277, 275), (291, 305), (342, 278),
+            (348, 267), (372, 175), (433, 175), (411, 241), (440, 228), (455, 227), (467, 237), (469, 252), (460, 268), (433, 289), (460, 321), (495, 304), (497, 293), (512, 240), (516, 234),
+            (598, 234), (610, 248), (618, 234), (680, 234), (685, 238), (713, 278), (761, 255), (761, 269), (718, 293), (740, 330), (680, 330), (671, 314), (642, 327), (641, 331), (596, 331),
+            (611, 282), (646, 278), (624, 251), (606, 279), (573, 279), (562, 270), (546, 336), (490, 336), (490, 327), (470, 337), (422, 337), (398, 307), (388, 317), (384, 338), (329, 338),
+            (340, 292), (298, 318), (307, 341), (250, 361), (235, 357), (227, 340), (244, 329), (232, 299), (150, 343), (84, 343), (115, 279)]
+    star = [(22, 78), (108, 118), (105, 106), (143, 121), (222, 14), (216, 100), (249, 85), (232, 160), (317, 202), (208, 216), (189, 241), (151, 216), (57, 259), (86, 180)]
+
+    def shape(points, x0, y0, scale):
+        return [[round(x0 + x * scale, 3), round(y0 - y * scale, 3)] for x, y in points for _ in (0, 1)]
+
+    signs.append(dict(letters(red, []), outlines_m=[shape(word, 14.1, 6.03, 0.00624)]))
     for t in (14.8, 16.1, 17.3, 18.4):
         o.box("front", 0, t - 0.015, t + 0.015, 0.66, 0.69, 3.5, 4.1, dark)
-    o.shape("front", 0, [(14.26, 5.9), (15.0, 5.5), (15.6, 6.05), (15.53, 5.2), (15.85, 4.9), (15.0, 4.85), (14.17, 4.5), (14.42, 5.1), (14.26, 5.35)], "#e5a92f", out=0.8, rows=24, back=0.7)
+    signs.append(dict(letters("#e5a92f", []), depth_m=[0.7, 0.8], outlines_m=[shape(star, 14.05, 6.13, 0.0058)]))
+    # Their light on the plaster between the canopy and the windows.
+    glows = {name: dict(color=lit[color]["color"], strength=0.12, signs=numbers) for name, color, numbers in (("red", red, [0, 2]), ("blue", blue, [1]))}
+    o.block(0.05, 20.65, -0.04, 0, 3.75, 4.6, panel)
+    o.j.blocks[-1].update(shape="panel", line_m=[[0.05, -0.035], [20.65, -0.035]], outline_m=[[0, 3.75], [20.6, 3.75], [20.6, 4.6], [0, 4.6]], reach_m=[0, 0], lit_by=["red", "blue"], cell_m=0.4)
     for a, b, low, high_ in ((0.55, 2.75, 0.5, 2.7), (8.55, 10.3, 0.5, 2.7), (18.35, 19.95, 0.5, 2.7), (10.45, 18.15, 1.05, 2.2)):
         o.box("front", 0, a - 0.08, b + 0.08, 0, 0.1, low - 0.08, high_ + 0.08, "#b9b9b4")
         o.box("front", 0, a, b, 0, 0.12, low, high_, "#d9c9a0")
@@ -1838,9 +1863,11 @@ def _szkoly(h):
         "20.7 x 37.6 m with a nearly flat roof at 9.0-9.2 m, rising to about 10 m over the rear third.",
         "the cinema with panels of pinkish grey plaster in a grid of dark joints above a ground floor faced with brown stone, a long dark sloping canopy with free-standing letters BAR, 3D, KINO and 'iskra' in script with a yellow star, "
         "a glazed entrance, poster cases and a long band of posters; posters in frames, two side doors with a canopy and a ramp with red rails, and the two doors of the club along ul. Hoża; white panels with two rows of narrow windows at the rear. "
-        "Seen: the street front, the side along ul. Hoża and the rear, from the streets. Simplified: the script of 'iskra' is built from straight pieces, the pictures on the posters are plain colours. "
+        "Seen: the street front, the side along ul. Hoża and the rear, from the streets. The letters and the star are boxes lit from inside, red, blue and yellow, as a visitor's panorama of February 2019 shows them at dusk; "
+        "how bright they are is a guess. The word and the star repeat the neon that hung here about 1980. The pictures on the posters are plain colours. "
         "Windows and the door of the left side, towards the yard, are estimates, and so are the vents on the roof. Age, estimated from the looks only: post-war.",
-        [seen_from("ul. 3 Maja and ul. Hoża, September 2024", "2024-09")]))
+        [seen_from("ul. 3 Maja and ul. Hoża, September 2024", "2024-09"), seen_from("a visitor's panorama at ul. 3 Maja 38 at dusk, February 2019", "2019-02")],
+        signs=signs, glows=glows))
 
     # --- SP 6
     o = _School(h)

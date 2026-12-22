@@ -2580,9 +2580,37 @@ E.append(entry(244878095, "Dom parafialny, ul. ks. Skorupki 8", [22.9807816, 53.
     "recessed panels under the eaves, bollards with chains; opening sizes are estimates. Shop signs are left out on purpose.",
     [street_view("ul. ks. Skorupki 8", "2024-09")]))
 
-def _albatros():
-    """Assemble the two street elevations of way 244266865 in the Mostowa frame."""
-    import re
+# The neon of the Albatros, register of movable monuments B-394: the centre lines of its glass tubes, letter by letter, in metres
+# along the grey panels of the front and above the model's level. Traced from the conservator's close-up of 2020 after taking
+# out its perspective by the grid of the panels (11 x 1.211 m by 1.14 m), and set to scale and place on the frontal night photograph.
+_ALBATROS_NEON = {
+    "A": [[(2.822, 8.459), (2.62, 8.409), (2.415, 8.375), (2.357, 8.44), (2.44, 8.585), (2.683, 8.833), (2.917, 9.001), (3.132, 9.097), (3.208, 9.043),
+           (3.283, 8.841), (3.422, 8.441), (3.549, 8.002), (3.616, 7.525), (3.636, 7.144), (3.618, 6.922), (3.618, 6.922), (3.585, 7.143), (3.48, 7.391),
+           (3.336, 7.716), (3.224, 8.002), (3.12, 8.066), (3.03, 8.013), (2.903, 7.753), (2.822, 7.448), (2.776, 7.143), (2.782, 6.967), (2.875, 6.96),
+           (3.128, 7.124), (3.402, 7.372), (3.597, 7.494), (3.832, 7.697), (4.047, 7.907)]],
+    "l": [[(4.321, 8.777), (4.208, 8.441), (4.047, 7.907), (3.978, 7.563), (3.959, 7.258), (3.972, 7.048), (4.038, 7.067), (4.214, 7.277), (4.403, 7.48)]],
+    "b": [[(4.87, 8.754), (4.711, 8.365), (4.539, 7.907), (4.43, 7.526), (4.38, 7.182), (4.389, 6.953), (4.502, 7.068), (4.641, 7.335), (4.73, 7.648),
+           (4.669, 7.724), (4.662, 7.831), (4.741, 7.93), (4.822, 7.946), (4.868, 7.862), (4.824, 7.736), (4.73, 7.648)]],
+    "a": [[(4.819, 7.659), (5.033, 7.717), (5.286, 7.851), (5.489, 7.969), (5.479, 7.793), (5.436, 7.45), (5.394, 7.145), (5.372, 6.954), (5.372, 6.954),
+           (5.298, 7.221), (5.185, 7.496), (5.093, 7.61), (5.03, 7.507), (5.004, 7.259), (5.017, 7.038), (5.07, 6.969), (5.199, 7.038), (5.355, 7.156),
+           (5.571, 7.393), (5.759, 7.565)]],
+    "t": [[(6.306, 9.042), (6.146, 8.614), (5.967, 8.118), (5.826, 7.679), (5.717, 7.336), (5.653, 7.088), (5.659, 6.981), (5.78, 7.038), (5.976, 7.241),
+           (6.192, 7.477), (6.317, 7.588)],
+          [(5.779, 8.637), (8.102, 8.638)]],
+    "r": [[(6.317, 7.588), (6.307, 7.451), (6.219, 7.184), (6.147, 6.966), (6.233, 7.023), (6.344, 7.298), (6.582, 7.748), (6.681, 7.966), (6.713, 8.08),
+           (6.664, 8.134), (6.594, 8.099), (6.553, 7.947), (6.621, 7.825), (6.757, 7.783), (6.912, 7.852), (7.018, 7.947)]],
+    "o": [[(6.923, 7.81), (6.781, 7.585), (6.674, 7.298), (6.66, 7.088), (6.74, 6.978), (6.876, 7.039), (7.01, 7.279), (7.181, 7.65), (7.249, 7.814),
+           (7.223, 7.898), (7.153, 7.909), (7.098, 7.825), (7.108, 7.699), (7.2, 7.623), (7.336, 7.635), (7.531, 7.757), (7.715, 7.955)]],
+    "s": [[(7.715, 7.955), (7.72, 7.757), (7.674, 7.452), (7.613, 7.146), (7.533, 6.963), (7.445, 7.024), (7.362, 7.203), (7.371, 7.295), (7.506, 7.261),
+           (7.659, 7.139), (7.801, 6.979)]]}
+
+
+def _albatros(out="", falters="ros"):
+    """Assemble the two street elevations of way 244266865 in the Mostowa frame.
+
+    `out`: letters of the neon that stay dark, e.g. "ros" as in the winter photograph. `falters`: letters that now and then
+    flicker and go out for a few seconds."""
+    from math import cos, pi, sin
     from random import Random
 
     # Mostowa faces decreasing d. The Młyńska elevation runs along t=0, with its far end at d=40.7.
@@ -2593,9 +2621,15 @@ def _albatros():
     roof, tread = "#626669", "#9dabae"
     blocks = []
 
-    def block(t0, t1, d0, d1, low, high, color, top=None):
+    def block(t0, t1, d0, d1, low, high, color, top=None, **more):
         blocks.append(dict(rect_m=[round(v, 3) for v in (t0, t1, d0, d1)], from_m=round(low, 3),
-                           to_m=round(high, 3), color=color, top=top or color))
+                           to_m=round(high, 3), color=color, top=top or color, **more))
+
+    def upright(line, outline, reach, color, **more):
+        """An upright sheet or slab over a line in plan: its outline runs along the line, `reach` across it."""
+        ts, ds = [p[0] for p in line], [p[1] for p in line]
+        block(min(ts), max(ts), min(ds), max(ds) + 0.01, 0, 1, color, shape="panel", line_m=[list(p) for p in line],
+              outline_m=[[round(s, 3), round(y, 3)] for s, y in outline], reach_m=list(reach), **more)
 
     # The upper storey projects beyond the mapped main door. Its sign fascia rises above the shallow roof.
     block(0, 13.32, 6.55, 8.53, 5.76, 9.55, panel, roof)
@@ -2604,48 +2638,71 @@ def _albatros():
     for i in range(7):
         block(0, 13.32, 7.12 + 0.6 * i, 7.72 + 0.6 * i, 9.5, 10.32 - 0.115 * i, panel, roof)
     block(-0.08, 0.06, 11.32, 39.84, 9.39, 9.53, fascia)
-    for i in range(1, 12):
-        t = i * 1.11
-        block(t - 0.018, t + 0.018, 6.43, 6.47, 5.75, 10.32, joint)
-    for y in (6.89, 8.03, 9.17):
-        block(0, 13.32, 6.42, 6.47, y, y + 0.035, joint)
-    for t in (2.1, 6.48, 10.9):
-        block(t - 0.14, t + 0.14, 6.63, 6.91, 2.4, 5.76, panel)
-    # Open metal frame above the sign.
-    for t in range(3, 12):
-        block(t, t + 0.04, 6.78, 6.83, 10.42, 11.6, fascia)
-    for y in (10.51, 11.55):
-        block(3, 11, 6.78, 6.83, y, y + 0.045, fascia)
+    # Eleven by four panels over pale grooves. They catch the red of the neon in front of them.
+    def sheet(t0, t1, y0, y1, lift, color, cell):
+        upright([(t0, 6.46), (t1, 6.46)], [(0, y0), (t1 - t0, y0), (t1 - t0, y1), (0, y1)], (lift, lift), color, lit_by=["halo"], cell_m=cell)
 
-    # Each horizontal run is one raised piece of lettering. The small canopy sign repeats the script in red.
-    lettering = [
-        "   #######     #    #                  #",
-        "  ##     ##    #    #                  #",
-        " ##       #    #    #                  #",
-        "##        #    #    #                  #",
-        "##        #    #    #            ##################",
-        " ####     #    #    #                  #",
-        "          #    #    #                  #     ##",
-        "      ##  #    #    #  ###      ### #  #    # #     ###     ###",
-        "     ## # #    #    ###  ##   ##   ##  #    # ##  ##   #   ## #",
-        "     #   ##    #    ##    #  ##    #   #   #   # ##    #   #",
-        "    ##    #   ##   ##     #  #    ##   #  ##   # #     #   ##",
-        "    #    ### ## # ## #   ##  #   ###   #  #    ###    ##    ##",
-        "    #  ## # ##  ###  #  ##   #  ## #  ## #      ##   ##   #  #",
-        "    ###    ##    #    ###     ##   ### ##       #####     ###",
-    ]
-    for t, d, y, scale, ink in ((2.18, 6.32, 6.86, 1, "#f5f6ea"), (-2.96, 14.96, 5.61, 0.26, "#832d37")):
-        for i, row in enumerate(reversed(lettering)):
-            x = t + i * 0.045 * scale
-            for run in re.finditer("#+", row):
-                block(x + run.start() * 0.087 * scale, x + (run.end() + 0.38) * 0.087 * scale, d, d + 0.15,
-                      y + i * 0.15 * scale, y + (i + 1) * 0.15 * scale, ink)
-    # Swept wings and the two projections of the dark bird beside the script.
-    for i, (start, end) in enumerate([(0, 1), (1, 2), (1, 4), (2, 6), (3, 8), (5, 10), (6, 11), (7, 13),
-                                      (8, 15), (8, 12), (7, 14), (6, 8), (6, 7), (13, 16), (14, 17), (15, 17),
-                                      (16, 18), (17, 18), (18, 19), (19, 21)]):
-        block(9.54 + start * 0.1, 9.54 + end * 0.1, 6.34, 6.47, 8.86 - i * 0.1, 8.96 - i * 0.1, "#1c2a32")
-    block(10.65, 10.88, 6.34, 6.47, 7.6, 7.89, "#1c2a32")
+    sheet(0, 13.32, 5.75, 10.32, 0.011, joint, 0.3)
+    rows = (5.75, 6.89, 8.03, 9.17, 10.32)
+    for i in range(11):
+        for y0, y1 in zip(rows, rows[1:]):
+            sheet(i * 1.211 + 0.014, (i + 1) * 1.211 - 0.014, y0 + 0.014, y1 - 0.014, 0.031, panel, 0.15)
+    for t in (2.2, 6.86, 11.3):      # round columns of four drums
+        ring = [[round(t + 0.2 * cos(pi * k / 6), 3), round(6.95 + 0.2 * sin(pi * k / 6), 3)] for k in range(12)]
+        block(t - 0.2, t + 0.2, 6.75, 7.15, 2.4, 5.62, panel, shape="prism", plan_m=ring, lit_by=["soffit"], cell_m=0.8)
+        block(t - 0.24, t + 0.24, 6.71, 7.19, 5.62, 5.7, fascia)
+    # The light ornament on the roof: five arcs to each side of a short stem, every one ending in a flower, on a wire frame.
+    for t in (2.88, 3.16, 3.72, 4.45, 4.98, 5.7, 6.12, 7.13, 7.55, 8.22, 8.9, 9.5, 10.2, 10.6, 11.05):
+        block(t, t + 0.025, 6.8, 6.825, 10.42 if t in (4.45, 6.12, 7.55, 8.9, 10.6) else 10.72, 11.68, fascia)
+    for y in (10.71, 11.67):
+        block(2.88, 11.07, 6.8, 6.825, y, y + 0.025, fascia)
+    stem, garland, petals = 6.95, [[(6.95, 10.42), (6.95, 10.95)]], []
+    for side, flowers in ((-1, ((5.74, 10.93), (5.04, 10.85), (4.44, 10.93), (3.71, 10.86), (3.13, 10.92))),
+                          (1, ((8.13, 10.9), (8.82, 10.84), (9.49, 10.93), (10.14, 10.85), (10.74, 10.94)))):
+        # The arc to the nearest flower rises the steepest, the farthest one is the flattest.
+        for (t, y), (rise, top, high) in zip(flowers, ((0.27, 0.73, 11.65), (0.36, 1.16, 11.6), (0.43, 1.5, 11.55), (0.5, 1.85, 11.49), (0.58, 2.1, 11.44))):
+            far = abs(t - stem)
+            garland.append([(stem + side * s, h) for s, h in ((0.02, 10.92), (rise, 10.92 + (high - 10.92) * 0.62), (top, high),
+                                                              (top + (far - top) * 0.6, y + (high - y) * 0.72), (far - 0.08, y + 0.12))])
+            petals += [[(t + r * cos(2 * pi * (k + 0.25) / 7), y + r * sin(2 * pi * (k + 0.25) / 7)) for r in (0.06, 0.18)] for k in range(7)]
+    warm = dict(color="#ffb52e", strength=1.7)
+    rope = dict(radius_m=0.02, color="#e6dfc8", light=warm, sides=4)
+    signs = [
+        dict(line_m=[[0, 6.43], [13.32, 6.43]], depth_m=[0.0, 0.17], width_m=0.125, color="#e9ebe8", side="#8f979c",
+             light=dict(color="#ff1a08", strength=0.95, falters=dict(every_s=[50, 130], dark_s=[5, 20])),
+             step_m=0.09, tube=dict(radius_m=0.017, sides=5, color="#d8c4be", light=dict(color="#ff9a5a", strength=4, falters=dict(every_s=[50, 130], dark_s=[5, 20])), out_m=0.19),
+             strokes_m=[dict(points_m=[list(p) for p in line], **({"dark": True} if letter in out else {"falters": True} if letter in falters else {}))
+                        for letter, lines in _ALBATROS_NEON.items() for line in lines]),
+        # The small quotation marks: two thin wires each, never lit.
+        dict(line_m=[[0, 6.43], [13.32, 6.43]], depth_m=[0.0, 0.05], width_m=0.022, color="#c3cace",
+             strokes_m=[[[a, 7.12], [b, 6.98]] for a, b in ((1.93, 1.98), (2.05, 2.08), (8.38, 8.43), (8.51, 8.45))]),
+        # The bird, its outline from the same photograph.
+        dict(line_m=[[0, 6.43], [13.32, 6.43]], depth_m=[0.05, 0.1], color="#1c2a32", outlines_m=[[
+            [9.93, 8.97], [10.0, 8.7], [10.21, 8.41], [10.5, 8.21], [10.62, 8.02], [10.66, 7.9], [10.56, 7.69], [10.71, 7.61], [10.8, 7.8], [11.03, 7.87], [11.25, 7.73],
+            [11.43, 7.55], [11.57, 7.27], [11.71, 7.11], [11.93, 7.08], [11.75, 7.24], [11.64, 7.45], [11.51, 7.74], [11.36, 7.95], [11.07, 8.12], [11.03, 8.18],
+            [11.15, 8.3], [10.97, 8.24], [10.86, 8.34], [10.57, 8.52], [10.25, 8.7], [10.04, 8.84]]]),
+        *(dict(line_m=[[0, 6.81], [13.32, 6.81]], depth_m=[0, 0], step_m=0.18, tube=dict(rope, out_m=0.0, radius_m=radius), strokes_m=[[[round(v, 3) for v in p] for p in line] for line in lines])
+          for lines, radius in ((garland, 0.024), (petals, 0.036))),
+        # A string of warm bulbs along the edge of the roof, a little slack between its hooks, and on along the hall.
+        *(dict(line_m=[list(a), list(b)], depth_m=[0, 0], step_m=0.5, tube=dict(rope, out_m=0.03, radius_m=0.016), strokes_m=[line]) for a, b, line in (
+            ((-0.12, 6.35), (13.45, 6.35), [[0, 10.44], [1.5, 10.45], [2.2, 10.38], [3.3, 10.44], [5.2, 10.42], [7.9, 10.44], [8.7, 10.34], [9.6, 10.41], [10.6, 10.38], [11.6, 10.42], [13.57, 10.44]]),
+            ((-0.12, 11.3), (-0.12, 6.35), [[0, 9.62], [1.3, 9.82], [2.5, 10.05], [3.7, 10.24], [4.95, 10.44]]),
+            ((13.4, 8.3), (13.4, 1.45), [[0, 7.42], [2.0, 7.36], [4.5, 7.4], [6.85, 7.36]]),
+            ((13.45, 1.42), (27.6, -0.08), [[0, 7.36], [4.2, 7.31], [8.0, 7.37], [11.0, 7.32], [14.2, 7.36]]))),
+        # The same script in dark red paint on the board over the side entrance. Nothing shows that it lights.
+        dict(line_m=[[-3.0, 15.04], [0, 15.04]], depth_m=[0.0, 0.02], width_m=0.045, color="#832d37",
+             strokes_m=[[[round((s - 2.3) * 0.3, 3), round(5.68 + (y - 6.9) * 0.235, 3)] for s, y in line] for lines in _ALBATROS_NEON.values() for line in lines])]
+    lamps = [(t, d) for d in (7.05, 7.9) for t in (1.5, 3.8, 6.0, 8.2, 10.4, 12.6)]
+    timing = dict(every_s=[50, 130], dark_s=[5, 20])
+    glows = dict(neon=dict(color="#ff2410", strength=0.9, signs=[0], falters=timing), halo=dict(color="#ff2410", strength=0.13, signs=[0], out_m=0.4, falters=timing),
+                 soffit=dict(color="#ffd68c", strength=0.8, points_m=[[t, d, 5.6] for t, d in lamps]))
+    # Under the storey: a pale soffit with round lamps in two rows, and the cream wall behind the columns.
+    cream = "#d9cda9"
+    block(0.03, 13.28, 6.5, 8.3, 5.7, 5.745, cream, light=dict(color="#8f7746", strength=0.7))
+    for t, d in lamps:
+        block(t - 0.1, t + 0.1, d - 0.1, d + 0.1, 5.665, 5.705, "#f4efe2", shape="column", light=dict(color="#ffe9b8", strength=3))
+    upright([(0.03, 8.33), (13.28, 8.33)], [(0, 2.4), (13.25, 2.4), (13.25, 5.7), (0, 5.7)], (0.04, 0.04), cream, lit_by=["soffit"], cell_m=0.6)
+    block(0.0, 13.28, 6.4, 8.28, 2.4, 2.412, tread, lit_by=["soffit"], cell_m=0.8)
 
     # Raised Mostowa terrace, stone returns and railings with a gap at the mapped flight of stairs.
     block(-0.45, 13.53, 3.55, 8.55, -0.8, 2.4, stone, tread)
@@ -2663,12 +2720,12 @@ def _albatros():
                 d = end + stones.uniform(0.07, 0.38)
     for d in (6.9, 8.05):
         block(-0.55, -0.47, d - 0.26, d + 0.26, 0.96, 2.06, dark)
-    for a, b in ((-0.45, 2.25), (6.35, 13.5)):
+    for a, b in ((-0.45, 1.95), (7.05, 13.5)):
         block(a, b, 3.52, 3.79, 2.4, 3.0, stone, metal)
         for i in range(round(b - a) + 1):
             t = a + i * (b - a - 0.08) / round(b - a)
-            block(t, t + 0.065, 3.6, 3.67, 3.0, 3.43, metal)
-        block(a, b, 3.57, 3.69, 3.41, 3.48, metal)
+            block(t, t + 0.045, 3.61, 3.655, 3.0, 3.43, metal)
+        block(a, b, 3.6, 3.665, 3.41, 3.47, metal, lit_by=["neon"], cell_m=1.2)
     for d in (3.62, 5.2, 6.8, 8.4):
         block(-0.44, -0.37, d, d + 0.07, 2.4, 3.46, metal)
     for y in (2.57, 2.79, 3.01, 3.23, 3.45):
@@ -2680,20 +2737,27 @@ def _albatros():
         block(t - 1.59, t + 1.59, 3.64, 6.33, 4.51, 4.66, "#d0d5d9")
         parasols.append(dict(kind="hip", rect_m=[round(t - 1.6, 2), round(t + 1.6, 2), 3.63, 6.34],
                              eave_m=4.66, ridge_m=5.16, overhang_m=0, color="#f7f6f1"))
-    # Entrance node 13114008482 is a shared vertex of two OSM edges. Span both with the glazed door.
-    block(3.08, 5.52, 8.27, 8.56, 2.4, 5.29, dark)
-    for t in (3.2, 4.37):
-        block(t, t + 1.05, 8.23, 8.28, 2.58, 4.78, glass)
-    for t in (4.11, 4.45):
-        block(t, t + 0.055, 8.14, 8.24, 3.21, 3.84, metal)
-    block(3.2, 5.4, 8.22, 8.28, 4.89, 5.18, glass)
-    for t in (7.5, 10.1):
-        block(t - 0.85, t + 0.85, 8.25, 8.51, 3, 5.16, glass)
+    # Entrance node 13114008482 is a shared vertex of two OSM edges. The grey glazed door with its transom stands beside it.
+    block(3.27, 4.95, 8.24, 8.3, 2.4, 5.25, "#9a9c98", lit_by=["soffit"])
+    for t0, t1, y0, y1 in ((3.42, 3.8, 2.6, 4.35), (3.92, 4.8, 3.3, 4.35), (3.42, 4.8, 4.5, 5.1)):
+        block(t0, t1, 8.22, 8.25, y0, y1, "#b9b7a4" if y1 > 5 else "#4c5a5c", lit_by=["soffit"])
+    block(3.84, 3.875, 8.17, 8.24, 3.2, 3.9, metal)
+    # Four by three small square windows to its right.
+    for t in (7.39, 8.42, 9.43, 10.46):
+        for y in (3.45, 4.22, 5.0):
+            block(t - 0.05, t + 0.49, 8.27, 8.3, y - 0.05, y + 0.49, "#c9c0a4", lit_by=["soffit"])
+            block(t, t + 0.44, 8.255, 8.28, y, y + 0.44, "#2c3233")
     block(10.3, 12.35, 3.4, 3.6, -0.2, 2.12, dark)
     block(9.88, 12.7, 2.37, 3.61, 2.12, 2.26, fascia, metal)
+    # The side of the hall: smooth cream below, grey panels above. The neon paints it red at night.
     block(13.3, 13.55, 1.58, 6.55, 2.41, 6.25, base)
-    for d in (1.67, 2.85, 4.03, 5.21, 6.39):
-        block(13.31, 13.54, d, d + 0.047, 6.25, 7.6, joint)
+    for d0, d1, near in ((1.58, 4.4, 1), (4.4, 8.3, 2)):
+        upright([(13.27, d1), (13.27, d0)], [(0, 2.41), (d1 - d0, 2.41), (d1 - d0, 6.0), (0, 6.0)], (0.02, 0.02), base, lit_by=["neon", "soffit"], cell_m=0.8 / near)
+        upright([(13.27, d1), (13.27, d0)], [(0, 6.0), (d1 - d0, 6.0), (d1 - d0, 7.3), (0, 7.3)], (0.02, 0.02), panel, lit_by=["neon"], cell_m=0.8)
+    for d in (1.67, 2.85, 4.03, 5.21, 6.39, 7.57):
+        block(13.235, 13.26, d, d + 0.03, 6.0, 7.3, joint, lit_by=["neon"], cell_m=0.7)
+    block(13.23, 13.26, 1.6, 8.3, 5.985, 6.015, joint, lit_by=["neon"], cell_m=0.8)
+    block(13.22, 13.27, 4.1, 5.0, 2.41, 4.2, dark)
 
     # Młyńska. The broad upper bays narrow to a close group over the canopy.
     block(-0.04, 0.1, 10.98, 40.66, -0.7, 2.17, base)
@@ -2726,14 +2790,46 @@ def _albatros():
         block(-3.82, -3.69, d, d + 0.13, 2.42, 5.39, fascia)
     block(-3.86, -3.63, 15.37, 19.71, -0.65, 2.54, stone, metal)
     block(-3.47, -0.86, 15.04, 15.45, 5.5, 6.25, joint)
-    for t0, t1, foot, head, rise in ((2.25, 6.35, -1.54, 3.55, 2.4), (-3.64, -0.48, 15.1, 19.7, 2.54)):
+    for t0, t1, foot, head, rise in ((2.5, 6.5, -1.54, 3.55, 2.4), (-3.64, -0.48, 15.1, 19.7, 2.54)):
         for i in range(14):
             d0 = foot + i * (head - foot) / 14
             d1 = foot + (i + 1) * (head - foot) / 14
             y = rise * (i + 1) / 14
-            block(t0, t1, d0, d1, -0.55, y, "#7b898e", tread)
-            for t in ((t0 - 0.2, t1) if t0 > 0 else (t1,)):
-                block(t, t + 0.2, d0, d1, -0.6, y + 0.42, stone if t0 > 0 else base, metal)
+            block(t0, t1, d0, d1, -0.55, y, "#7b898e", tread, **(dict(lit_by=["neon"], cell_m=1.5) if t0 > 0 else {}))
+            if t0 < 0:
+                block(t1, t1 + 0.2, d0, d1, -0.6, y + 0.42, base, metal)
+    # Broad plastered cheeks fall beside the Mostowa stairs to a stone pier, a pale slab on top and a steel rail over it.
+    slope = 2.35 / 5.07
+    for t in (1.93, 6.52):
+        upright([(t, -1.52), (t, 3.55)], [(0, -0.6), (5.07, -0.6), (5.07, 3.2), (0, 0.85)], (0.0, 0.55), "#b3a793", lit_by=["neon"], cell_m=1.0)
+        upright([(t - 0.05, -1.6), (t - 0.05, 3.55)], [(0, 0.85), (5.15, 3.2), (5.15, 3.29), (0, 0.94)], (0.0, 0.65), "#c6c0b3", lit_by=["neon"], cell_m=0.7)
+        block(t - 0.035, t + 0.585, -1.56, -1.36, -0.6, 0.845, stone)
+        rail = t + (0.4 if t < 5 else 0.12)
+        upright([(rail, -1.4), (rail, 3.6)], [(0, 1.42), (5.0, 1.42 + 5 * slope), (5.0, 1.47 + 5 * slope), (0, 1.47)], (0, 0.045), metal, lit_by=["neon"], cell_m=0.8)
+        for s in (0.05, 1.6, 3.2, 4.8):
+            block(rail + 0.005, rail + 0.04, -1.4 + s, -1.36 + s, 0.95 + s * slope, 1.44 + s * slope, metal)
+
+    # The bench with a seated bronze figure of a girl, and the juniper behind it, left of the stairs.
+    bronze, plank = "#3f4640", "#3b3a34"
+    for y0, y1, d0, d1 in ((0.4, 0.45, -1.72, -1.3), (0.62, 0.72, -1.27, -1.22), (0.78, 0.88, -1.24, -1.19)):
+        block(-0.55, 1.05, d0, d1, y0, y1, plank)
+    for t in (-0.45, 0.9):
+        block(t, t + 0.05, -1.7, -1.2, 0, 0.42, plank)
+        block(t, t + 0.05, -1.25, -1.2, 0.4, 0.88, plank)
+    for t0, t1, d0, d1, y0, y1, shape in ((0.62, 0.92, -1.52, -1.27, 0.45, 1.05, "bush"), (0.67, 0.87, -1.5, -1.3, 1.05, 1.32, "bush"), (0.63, 0.76, -2.0, -1.4, 0.42, 0.58, "box"),
+                                          (0.79, 0.92, -2.0, -1.4, 0.42, 0.58, "box"), (0.63, 0.75, -2.02, -1.88, 0, 0.5, "box"), (0.8, 0.92, -2.02, -1.88, 0, 0.5, "box")):
+        block(t0, t1, d0, d1, y0, y1, bronze, **({} if shape == "box" else dict(shape=shape)))
+    for t, d, tiers in ((-0.1, 1.5, ((3.0, -0.3, 2.3), (2.8, 0.7, 3.4), (2.3, 1.9, 4.5), (1.5, 3.2, 5.5))), (0.75, 1.3, ((1.8, 0.0, 2.6), (1.5, 1.2, 3.6), (1.0, 2.4, 4.6))),
+                        (1.5, 2.2, ((0.9, -0.2, 2.0), (0.7, 1.2, 3.7))), (-0.8, 2.3, ((1.9, 0.2, 2.9), (1.4, 1.7, 4.2)))):
+        for k, (wide, low, high) in enumerate(tiers):
+            t0, d0 = t + 0.13 * (-1) ** k, d + 0.1 * (-1) ** (k // 2)
+            block(t0 - wide / 2, t0 + wide / 2, d0 - wide / 2, d0 + wide / 2, low, high, ("#33473a", "#3a4f40")[k % 2], shape="cone")
+    for t, d, wide, high in ((-1.3, 0.3, 1.2, 0.6), (-0.4, -0.1, 1.1, 0.5), (-1.9, 1.0, 1.1, 0.65)):
+        block(t - wide / 2, t + wide / 2, d - wide / 2, d + wide / 2, -0.2, high, "#33473a", "#4a6048", shape="bush")
+
+    # The pale slabs at the foot of the stairs, where the red of the neon reaches the ground.
+    for k in range(4):
+        block(2.1 + 1.25 * k, 3.35 + 1.25 * k, -3.0, -1.58, -0.2, 0.03, "#c4c5c1", lit_by=["neon"], cell_m=0.9)
 
     # Low boxes approximate raised patches in NMPT. Their function is unknown.
     for t0, t1, d0, d1, top in [(4.1, 5.4, 14.6, 15.6, 11.2), (5.5, 13, 18.22, 19.45, 11.1),
@@ -2757,7 +2853,7 @@ def _albatros():
                  dict(rect_m=[13.33, 32, 14, 21.04], height_m=7.0),
                  dict(rect_m=[13.33, 17, 21.04, 25], height_m=6.3),
                  dict(rect_m=[13.33, 16, 31, 35.2], height_m=2.25)],
-        blocks=blocks,
+        blocks=blocks, signs=signs, glows=glows, ground_cover_m=[[2.0, 7.0, -3.05, 3.5]],
         roof=dict(overhang_m=0.08, parts=[dict(kind="gable", ridge="perpendicular", rect_m=[0, 13.25, 7.2, 39.8],
                                               eave_m=9.5, ridge_m=9.85), *parasols])),
         "The roughly 32 x 13 m Młyńska wing has a very shallow roof (edges about 9.3-9.6 m, centre about 9.8 m). "
@@ -2765,12 +2861,20 @@ def _albatros():
         "approximated by flat sections. The rear projection is about 9 m between lower roofs around 5-6 m. "
         "The terrace is about 2.3 m and the side canopy about 5.5 m. "
         "Tree crowns obscure part of the long wall.",
-        "The 2024 corner view shows a grey panel grid, white Albatros script, dark bird, open roof frame, "
+        "The 2024 corner view shows a grey panel grid, white Albatros script, dark bird, wire ornament on the roof, "
         "warm gridded hall glazing, stone-faced terrace with white parasols and two stairways. The square return has windows and "
-        "a covered side entrance. OSM entrance nodes 13114008482 and 13114008484 locate the Mostowa and "
+        "a covered side entrance. The script is the neon of the early 1960s, register of movable monuments B-394: open metal letters, white in front and "
+        "silver at the sides, with glass tubes that glow red. Its lines are traced from the conservator's photograph (2020) and set in place by a frontal "
+        "night photograph, which also gives the lit ornament and string of bulbs, the lamps under the storey, the door, the twelve small windows, the "
+        "stairs, the bench and the juniper. In that photograph the letters r, o, s are out; here the whole word burns and those three fail now and then. "
+        "The brightness and the light on the walls and steps are set by eye. The red script over the side entrance is taken for paint and stays dark. OSM entrance nodes 13114008482 and 13114008484 locate the Mostowa and "
         "Młyńska doors respectively. Opening sizes and spacing, colours, lettering, masonry, parasols, steps, railings, "
         "roof projections, annex divisions and obscured details are estimates. Unseen yard walls are left plain.",
-        [photo("Albatros Augustów.jpg", "Lesnydzban", "CC BY 4.0", "2024-09-07")])
+        [photo("Albatros Augustów.jpg", "Lesnydzban", "CC BY 4.0", "2024-09-07"),
+         {"name": "Photograph by the site's owner, night, winter (visual reference only, not published)", "license": "Used with permission", "status": "Observed"},
+         {"name": "Podlaskie24, the neon in the register of monuments, photographs of the Podlaskie conservator (visual reference only)",
+          "url": "https://podlaskie24.pl/artykul/kultura/neon-albatros-z-augustowa-jest-zabytkiem%E2%80%BC%EF%B8%8F/",
+          "license": "(c) Podlaski Wojewódzki Konserwator Zabytków; consulted as reference", "date": "2020-11", "status": "Observed"}])
 
 
 # Buildings read off the project author's own photographs (kept locally as reference, not published).
