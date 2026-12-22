@@ -60,7 +60,10 @@ Rzeczy przydatne innym miastom zgłaszamy do oryginału:
 Wymagania są takie jak w `Tyaicoon/README.md` (Python i Node).
 
 ```sh
-cd Tyaicoon
+cd augustow-study                                         # opisy modeli, około 40 sekund
+../Tyaicoon/.venv/bin/python -I tools/townhouses.py
+../Tyaicoon/.venv/bin/python -I tools/monuments.py
+cd ../Tyaicoon
 ./city build ../augustow-study/area.json --tiles          # Dziś
 ./city play ../augustow-study/area.json --port 8137
 ```

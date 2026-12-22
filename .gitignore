@@ -29,3 +29,6 @@ augustow-study/photos/*.jpg
 augustow-study/heritage/rejestr.json
 .venv
 node_modules
+
+# written by tools/townhouses.py and tools/monuments.py (tools/spis_modeli.py says why)
+augustow-study/architecture.json

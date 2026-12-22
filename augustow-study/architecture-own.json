@@ -1,0 +1,358 @@
+[
+ {
+  "target": "building-osm-way-220584432",
+  "recipe": "cross_church",
+  "name": "Bazylika Najświętszego Serca Pana Jezusa",
+  "anchors": {
+   "front": [
+    22.9818363,
+    53.8433191
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "colors": {
+    "wall": "#e9e3d4",
+    "trim": "#fbf9f2",
+    "roof": "#4b5457",
+    "helm": "#3c4644",
+    "glass": "#30363a",
+    "plinth": "#a8a499",
+    "metal": "#40403c",
+    "shade": "#b4ad9d",
+    "stone": "#a09c92",
+    "stone_alt": "#8c887f"
+   },
+   "nave": {
+    "start_m": 0.6,
+    "end_m": 42.0,
+    "half_width_m": 11.95,
+    "offset_m": 0.25,
+    "eave_m": 14.5,
+    "ridge_m": 23.3,
+    "windows": {
+     "at_m": [
+      12.5,
+      18.5,
+      24.5
+     ],
+     "width_m": 1.8,
+     "sill_m": 5.0,
+     "height_m": 7.5
+    },
+    "buttresses": {
+     "at_m": [
+      9.4,
+      15.5,
+      21.5,
+      27.5
+     ],
+     "depth_m": 0.9,
+     "width_m": 1.1,
+     "top_m": 11.0
+    }
+   },
+   "gables": [
+    {
+     "s_m": 0.6,
+     "width_m": 10.6,
+     "offset_m": 0.3,
+     "base_m": 9.0,
+     "steps_from_m": 19.5,
+     "peak_m": 26.5,
+     "steps": 4,
+     "thickness_m": 0.8,
+     "cross_m": 1.6,
+     "rose": {
+      "radius_m": 2.3,
+      "level_m": 12.8
+     },
+     "balls_m": 0.7,
+     "windows": {
+      "across_m": [
+       -2.7,
+       2.7
+      ],
+      "width_m": 1.3,
+      "sill_m": 7.4,
+      "height_m": 2.4
+     }
+    },
+    {
+     "s_m": 42.0,
+     "width_m": 23.9,
+     "offset_m": 0.25,
+     "base_m": 14.5,
+     "peak_m": 27.0,
+     "steps": 6,
+     "thickness_m": 0.8,
+     "cross_m": 1.6,
+     "balls_m": 0.7,
+     "arcade": {
+      "count": 9,
+      "width_m": 0.7,
+      "spacing_m": 1.2,
+      "sill_m": 20.6,
+      "height_m": 1.8
+     }
+    }
+   ],
+   "transept": {
+    "start_m": 29.6,
+    "end_m": 41.0,
+    "half_length_m": 17.25,
+    "offset_m": 0.0,
+    "eave_m": 15.0,
+    "ridge_m": 19.3,
+    "gable": {
+     "peak_m": 22.5,
+     "steps": 4,
+     "cross_m": 1.2,
+     "balls_m": 0.7
+    },
+    "rose": {
+     "radius_m": 1.9,
+     "level_m": 11.5
+    },
+    "arcade": {
+     "count": 7,
+     "width_m": 0.75,
+     "spacing_m": 1.25,
+     "sill_m": 6.3,
+     "height_m": 1.9
+    }
+   },
+   "chancel": {
+    "start_m": 42.0,
+    "straight_end_m": 49.8,
+    "end_m": 53.6,
+    "half_width_m": 5.8,
+    "end_half_width_m": 2.6,
+    "offset_m": -0.4,
+    "eave_m": 14.0,
+    "ridge_m": 19.6,
+    "ridge_end_m": 48.5,
+    "window": {
+     "width_m": 1.3,
+     "sill_m": 4.5,
+     "height_m": 6.5
+    }
+   },
+   "annexes": [
+    {
+     "ring": [
+      [
+       41.2,
+       6.0
+      ],
+      [
+       50.0,
+       6.0
+      ],
+      [
+       51.3,
+       7.2
+      ],
+      [
+       51.3,
+       9.4
+      ],
+      [
+       49.6,
+       12.3
+      ],
+      [
+       41.2,
+       12.3
+      ]
+     ],
+     "eave_m": 8.3,
+     "peak_m": 10.8
+    },
+    {
+     "ring": [
+      [
+       41.2,
+       -6.4
+      ],
+      [
+       41.2,
+       -12.3
+      ],
+      [
+       49.6,
+       -12.3
+      ],
+      [
+       51.3,
+       -9.4
+      ],
+      [
+       51.3,
+       -7.2
+      ],
+      [
+       50.0,
+       -6.4
+      ]
+     ],
+     "eave_m": 8.3,
+     "peak_m": 10.8
+    }
+   ],
+   "porch": {
+    "start_m": -2.6,
+    "end_m": 0.6,
+    "half_width_m": 4.7,
+    "offset_m": 0.4,
+    "eave_m": 5.4,
+    "arches": 3,
+    "parapet_m": 0.8,
+    "pediment": {
+     "half_width_m": 2.3,
+     "eave_m": 6.2,
+     "ridge_m": 8.1,
+     "medallion_m": 0.55,
+     "medallion_color": "#4a4238"
+    },
+    "statues": {
+     "height_m": 2.4,
+     "setback_m": 1.5,
+     "color": "#c9c9c2"
+    },
+    "open": true,
+    "floor_m": 0.9,
+    "steps": 5,
+    "tread_m": 0.35,
+    "beam_m": 0.9,
+    "column_m": 0.5,
+    "door": {
+     "width_m": 2.2,
+     "height_m": 3.6,
+     "color": "#3b2f27"
+    },
+    "terrace_c_m": [
+     -10.7,
+     11.35
+    ]
+   },
+   "towers": {
+    "s_m": 4.0,
+    "c_m": [
+     9.25,
+     -8.6
+    ],
+    "tiers": [
+     {
+      "plan": "square",
+      "width_m": 6.9,
+      "top_m": 19.0,
+      "cornice_m": 0.5,
+      "balls_m": 0.8,
+      "openings": {
+       "width_m": 0.9,
+       "height_m": 5.0,
+       "sill_m": 6.5,
+       "count": 2,
+       "gap_m": 0.5
+      }
+     },
+     {
+      "plan": "square",
+      "width_m": 6.2,
+      "top_m": 30.0,
+      "cornice_m": 0.6,
+      "openings": {
+       "width_m": 1.3,
+       "height_m": 6.5,
+       "sill_m": 2.8
+      }
+     },
+     {
+      "plan": "octagon",
+      "width_m": 5.7,
+      "top_m": 38.0,
+      "cornice_m": 0.6,
+      "openings": {
+       "width_m": 1.1,
+       "height_m": 4.6,
+       "sill_m": 1.8
+      }
+     }
+    ],
+    "helm": {
+     "dome_m": 2.6,
+     "dome_width_m": 6.6,
+     "lantern_m": 3.6,
+     "lantern_width_m": 2.3,
+     "spire_m": 6.4,
+     "spire_width_m": 2.9,
+     "cross_m": 1.8
+    }
+   },
+   "side_porches": [
+    {
+     "start_m": -0.6,
+     "end_m": 0.8,
+     "c_m": 9.25,
+     "half_width_m": 1.9,
+     "eave_m": 4.6,
+     "ridge_m": 6.2,
+     "door": {
+      "width_m": 1.6,
+      "height_m": 3.0,
+      "color": "#3b2f27"
+     },
+     "oculus_m": 0.4,
+     "floor_m": 0.9
+    },
+    {
+     "start_m": -0.6,
+     "end_m": 0.8,
+     "c_m": -8.6,
+     "half_width_m": 1.9,
+     "eave_m": 4.6,
+     "ridge_m": 6.2,
+     "door": {
+      "width_m": 1.6,
+      "height_m": 3.0,
+      "color": "#3b2f27"
+     },
+     "oculus_m": 0.4,
+     "floor_m": 0.9
+    }
+   ]
+  },
+  "evidence": "Heights and plan sections measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): towers 50-52 m, nave ridge 23.3 m and eave 14.5 m, transept ridge 19.3 m, chancel ridge 19.6 m, annexes 8-11 m. Tier levels above 19 m, openings, stepped gables, roses and colours follow Wikimedia Commons photographs dated 2009-07-18 and 2014-08-19 and are estimates. Entrances follow the 2009 front photograph: an open columned portico on steps with one door behind it, a gabled centre, medallion and statue group, and a small gabled doorway with an oculus at the foot of each tower; their sizes are estimates (the surface model shows the centre porch 6-8 m high and the tower doorways projecting under 1 m). The stepped platform runs along the whole front and joins the portico with both tower doorways, as described by a resident; its height and extent are estimates. A blind arcade under each transept rose and darker gable niches follow a 2008 side photograph (Michal Gorski, Wikimedia Commons, CC BY-SA 3.0); their count and size are estimates.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
+    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+    "license": "GUGiK (PZGiK) open data, free of charge for any use (art. 40a ust. 2 pkt 1 Prawa geodezyjnego i kartograficznego)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Wikimedia Commons, Basilica in Augustow 01.JPG by Witia (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/File:Basilica_in_Augustow_01.JPG",
+    "license": "CC BY-SA 3.0 pl",
+    "date": "2014-08-19",
+    "status": "Estimated"
+   },
+   {
+    "name": "Wikimedia Commons, Augustów Bazylika NSPJ front 18.07.2009 p.jpg by Przykuta (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/File:August%C3%B3w_Bazylika_NSPJ_front_18.07.2009_p.jpg",
+    "license": "CC BY-SA 4.0",
+    "date": "2009-07-18",
+    "status": "Estimated"
+   },
+   {
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/220584432",
+    "license": "ODbL 1.0",
+    "date": "2026-12-18",
+    "status": "Observed"
+   }
+  ]
+ }
+]
