@@ -7188,9 +7188,36 @@ def _mlynska(h):
         "two shops of the town's Społem cooperative behind one front of light grey, white and dark grey panels under a broad red band: raised golden letters Jedynka at the right and Delikatesy Mięsne at the left, each over a grey double "
         "door with a red portal like a gable, and two flat dark red marks of the cooperative. Seen: the whole front in the cooperative's photographs of about 2022 and in part in Street View of September 2024. "
         "The pictures in the windows are plain colours; the stretch between the two shops is partly inferred; the sides and the rear are estimates. "
-        "That the golden letters glow after dusk is the recollection of the site's owner (2026-12-22, \"probably\"), not verified; the colour of the light is an estimate.",
+        "At night the letters Jedynka and a line under the red band shine yellow and the flat mark is dark, as a visitor's photograph of December 2026 shows; that Delikatesy Mięsne shines the same way is inferred.",
         "1990s hall, front rebuilt in the 2010s.", base=0.0, signs=signs)
-    E[-1]["sources"][:0] = [dict(spolem.SOURCE), dict(spolem.OWNER)]
+    E[-1]["sources"][:0] = [dict(spolem.SOURCE), dict(spolem.OWNER), dict(spolem.VISITOR)]
+
+    # --- three more shops of the cooperative, elsewhere in the town
+    def shop(o, way, name, anchor, outline, colors, measured, seen, age, signs, **more):
+        add(o, way, name, anchor, outline, colors, measured, seen + " The sides and the rear are plain where they were not seen.", age, base=0.0, signs=signs, **more)
+        E[-1]["sources"][:0] = [dict(spolem.SOURCE), _street_view(name.split(", ")[-1], "2024-09" if "Turystyczna" not in name else "2013-08")]
+        E[-1]["sources"][1]["name"] = E[-1]["sources"][1]["name"].replace("August 2024", "September 2024" if "Turystyczna" not in name else "August 2013")
+
+    told = " That the raised letters glow is the recollection of the site's owner (2026-12-22), not verified; the colour of the light is an estimate."
+    o = _School(h)
+    o.body(0, 18.6, 0, 20.9, 5.0, plinth_m=0)
+    o.body(18.6, 29.2, 6.2, 20.9, 4.6, plinth_m=0)
+    o.roof("hip", "parallel", (2.0, 26.5, 6.8, 19.5), 5.0, 7.8, 0.2, color="#6f7376")
+    shop(o, 247029912, "Market Borki, ul. Nowomiejska 83", [22.968560, 53.850900], [[0, 18.6, 0, 20.9], [18.6, 29.2, 6.2, 20.9]], dict(wall="#625f5d", roof="#8c8e90", plinth="#4f4d4b"), "29 x 21 m, the band to 5.6 m, the hipped roof behind it 7.8 m.",
+         "a shop of the town's Społem cooperative: a wall of dark stone tiles with a strip of small windows under a high pale band, a red portal at the left and raised orange capitals MARKET BORKI. Over the door hangs the old mark of the cooperative as a red neon, "
+         "lit in the cooperative's photograph of about 2022." + told, "1990s, refaced in the 2010s.", spolem.borki(o))
+    o = _School(h)
+    o.body(0, 13.5, 0, 10.7, 4.2, plinth_m=0.45)
+    shop(o, 439610020, "Sklep Aldona, ul. Malinowa 1", [22.965330, 53.848090], [[0, 13.5, 0, 10.7]], dict(wall="#b9bec3", roof="#8c8e90", plinth="#66696b"), "13.5 x 10.7 m, flat, the band to 4.65 m.",
+         "a small shop of the town's Społem cooperative: light panels under a red band, a red frame round the door and three windows, steps and a long ramp with rails. The golden letters ALDONA and the red mark are printed flat and have lamps on arms above them, so they do not shine by themselves here.",
+         "1980s to 1990s, refaced later.", spolem.aldona(o))
+    o = _School(h)
+    for rect, high in (((0, 13.3, 4.05, 18.8), 3.6), ((13.3, 32.2, 1.8, 14.6), 3.9), ((32.2, 38.3, 0, 15.2), 3.9), ((38.3, 43.8, 0, 10.9), 3.9)):
+        o.body(*rect, high, plinth_m=0)
+    o.block(0.2, 43.6, 4.9, 10.8, 3.85, 4.1, "#6f7376")
+    shop(o, 440039749, "Market Lipowiec, ul. Turystyczna 35", [23.026020, 53.853440], [[0, 13.3, 4.05, 18.8], [13.3, 32.2, 1.8, 14.6], [32.2, 38.3, 0, 15.2], [38.3, 43.8, 0, 10.9]], dict(wall="#d9b56e", roof="#6f7376", plinth="#3f4a3c"),
+         "44 x 19 m in three steps, about 4 m high.", "a long low hall of yellow plaster over dark green glazed brick under a sloping green sheet eave; in the middle a shop of the town's Społem cooperative with raised cream capitals MARKET LIPOWIEC and, at the corner, a red board with the cooperative's "
+         "mark under a striped golden globe, drawn simply. The part at the right, with a blue eave, is another shop whose signs are left out." + told, "1970s to 1980s by its forms.", spolem.lipowiec(o), frame_turn_deg=-5.8)
 
     # --- 15, a building left unfinished
     o = _School(h)

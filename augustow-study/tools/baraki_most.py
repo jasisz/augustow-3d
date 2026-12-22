@@ -1,5 +1,6 @@
 """The western corner of Baraki, between the lock and Kozi Rynek: ulica Waryńskiego from 1 to 30, Śluzowa, Saperów, Stawy, Krótka, Flisaków and Retmańska, with the inn by the pond.
 Read off Street View: Waryńskiego and Saperów of September 2024, the other streets of July 2012, the only year there is; the inn off a photograph of November 2024 on its map page."""
+import spolem
 from market import dates as _dates
 from plain import spruce
 from przemyslowa import thujas as hedge_row
@@ -408,7 +409,9 @@ def entries(h):
     o.body(3.0, 12.2, 31.6, 35.2, 3.5, plinth_m=.2, color="#a3a19d")
     o.block(-.1, 16.3, .3, 31.7, 4.15, 4.3, "#77746f")
     market(o)
-    add(o, 439594876, f"Sklep w szarych panelach, ul. {WA} 25", [22.9977691, 53.8408168], [[0, 16.2, 0, 31.6], [3.0, 12.2, 31.6, 35.2]], dict(wall="#a3a19d", roof="#77746f", plinth="#7d7a77"), "16 x 35 m, 4.2 m high, the fascia to 4.6 m.", "a long low shop faced with grey panels, a leaning fascia with a red field over the glazed entrance; the lettering is left out. The sides and the back were not seen.", "1970s to 1990s, refaced later.", base=0.0)
+    add(o, 439594876, f"Market Bystry, ul. {WA} 25", [22.9977691, 53.8408168], [[0, 16.2, 0, 31.6], [3.0, 12.2, 31.6, 35.2]], dict(wall="#a3a19d", roof="#77746f", plinth="#7d7a77"), "16 x 35 m, 4.2 m high, the fascia to 4.6 m.", "a long low shop faced with grey panels, a leaning fascia with a red field over the glazed entrance and on it the raised slanting orange capitals MARKET BYSTRY: a shop of the town's Społem cooperative (its photograph of about 2022 and Street View of September 2024). That the letters glow is the recollection of the site's owner (2026-12-22), not verified; the colour of the light is an estimate. The sides and the back were not seen.", "1970s to 1990s, refaced later.", base=0.0,
+        signs=[spolem.slabs("MARKET BYSTRY", 8.85, 15.75, 3.2, 4.05, -.53, width=.13, look=spolem.AMBER, lean=.3)])
+    E[-1]["sources"][:0] = [dict(spolem.SOURCE)]
     E[-1]["_seen"] = NEW
     house("439594731", f"{WA} 27", "Biały budynek z dwoma dachami", [22.9980562, 53.8406471], (7.2, 13.6, 0, 13), 4.1, ("hip", "perpendicular", 5.4, .4), "#e8e7e2", "#b5b3a8", "a low white building of two blocks under pale hipped roofs with a red rim, a brown door on a stone step and a barred window.", F=((9.0, 1.1, 1.3, 2.9),), frame="#8a8780", plinth=("#cfcdc6", .3),
           more=lambda o: (o.body(0, 7.2, 2.2, 11.1, 4.3, plinth_m=.3, color="#e8e7e2"), o.roof("hip", "parallel", (0, 7.2, 2.2, 11.1), 4.3, 5.6, .4, color="#b5b3a8"), many(o, "front", 2.2, (2.2, 5.2), 1.2, (1.7,), 1.7, "#5a5552"), leaf(o, "front", 0, 11.9, 1.0, .35, 2.6, "#6a4032", "#7a4a3a"),

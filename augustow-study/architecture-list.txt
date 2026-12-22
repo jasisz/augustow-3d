@@ -874,7 +874,7 @@ building-osm-way-244948452 bbb0c91cf6b4 Kamienica z wykuszem, ul. 3 Maja 7
 building-osm-way-244948453 9eee125b83e7 Kamienica, ul. 3 Maja 1
 building-osm-way-244948454 bb6036227444 Dom, ul. 3 Maja 3
 building-osm-way-244949308 3f47e157d05c Bank, ul. 3 Maja 13
-building-osm-way-244949309 02b8e18d3f99 Pawilon, ul. 3 Maja 21
+building-osm-way-244949309 c98d2703589f Bistro Ptyś, ul. 3 Maja 21
 building-osm-way-244949310 b657c0e9e4fc Kamienica, ul. 3 Maja 25
 building-osm-way-244949311 8decba838831 Urząd, ul. 3 Maja 29
 building-osm-way-244949313 733543532f99 Dom parterowy, ul. 3 Maja 35 (róg)
@@ -1429,7 +1429,7 @@ building-osm-way-246799402 58491b0b2964 Zielony drewniany domek pod malinową bl
 building-osm-way-246799403 c3f67bce4204 Szara kostka z ceglanymi narożnikami, ul. Sadowa 5
 building-osm-way-246799404 5d45d703b211 Dom pod brązową dachówką, ul. Garncarska 17
 building-osm-way-247010341 639e0c34a81b Dom handlowy z czarnymi mansardami, część od Targowej, ul. Nowomiejska 3C
-building-osm-way-247010342 b922722e306e Sklepy Społem: Jedynka i Delikatesy Mięsne, ul. Młyńska 5
+building-osm-way-247010342 45b96b33e361 Sklepy Społem: Jedynka i Delikatesy Mięsne, ul. Młyńska 5
 building-osm-way-247010343 4d7fd3e6b7be Dom handlowy z czarnymi mansardami, część środkowa, ul. Nowomiejska 3B
 building-osm-way-247010344 49e90e8e6686 Narożny dom handlowy z łukową ścianą, ul. Nowomiejska 3A
 building-osm-way-247010345 72f801635d56 Pawilon targowy z białej blachy na niebieskich słupach, ul. Targowa
@@ -1554,6 +1554,7 @@ building-osm-way-247029908 e37279177a8e Niski pomarańczowy budynek przy chodnik
 building-osm-way-247029909 c32e7768ad45 Dom, ul. Wiejska 35a
 building-osm-way-247029910 e1db5c234534 Niski dom w białych deskach, ul. Nowomiejska 112
 building-osm-way-247029911 6beb06a57727 Szary dom za gankiem z balkonem, ul. Nowomiejska 118
+building-osm-way-247029912 7d8957394b97 Market Borki, ul. Nowomiejska 83
 building-osm-way-247029913 dae8b7b8ea35 Beżowy dom z numerem na ścianie, ul. Nowomiejska 93
 building-osm-way-247029916 d47dcaaea74a Brunatny dom z tarasem i lukarną, ul. Nowomiejska 99
 building-osm-way-247029917 8b8daabff98e Kremowy dom z czerwonym dachem, ul. Nowomiejska 116
@@ -3011,7 +3012,7 @@ building-osm-way-439594872 e47e67e21e99 Drewniany dom pod zieloną dachówką za
 building-osm-way-439594873 5eb172962eb5 Dom z białej cegły pod wielkim dachem, ul. Kozi Rynek 7
 building-osm-way-439594874 f414a213a7de Biała połowa bliźniaka z drewnianą balustradą, ul. Proletariacka 5
 building-osm-way-439594875 0ae5d452f733 Dom w budowie, ul. Saperów 12
-building-osm-way-439594876 fbb28854b0d0 Sklep w szarych panelach, ul. Waryńskiego 25
+building-osm-way-439594876 81cd4c5be810 Market Bystry, ul. Waryńskiego 25
 building-osm-way-439594877 bc43b18abbd1 Beżowy domek na końcu podwórza, ul. Kozi Rynek 15
 building-osm-way-439594882 cc01619eefe7 Mały garaż, ul. Lelewela 11
 building-osm-way-439594883 3d83fcde2b30 Niski szary pawilon, ul. Waryńskiego 38
@@ -3209,6 +3210,7 @@ building-osm-way-439609997 c18df47b6f06 Dom z białych bloczków z białymi drzw
 building-osm-way-439610003 cf8e656e1890 Zielona połowa bliźniaka nad blaszaną wiatą, ul. Jagodowa 13
 building-osm-way-439610008 8311f1ed2bc2 Dom, ul. Rajgrodzka 3
 building-osm-way-439610018 9d9ac0978c7f Szary dom z balkonami z żelaza na rogu, róg ul. Rajgrodzkiej i Wrzosowej
+building-osm-way-439610020 4c3d1fa39f22 Sklep Aldona, ul. Malinowa 1
 building-osm-way-439610023 7845746c543a Dom z brązowych desek, ul. Rajgrodzka 20a
 building-osm-way-439610029 a5ee4b46eb16 Wiśniowobrązowy dom z desek z bursztynowymi oknami, ul. Porzeczkowa 15a
 building-osm-way-439610042 b2a3472e1159 Drewniany dom pod zieloną dachówką, róg ul. Śliwkowej i Czereśniowej
@@ -3382,6 +3384,7 @@ building-osm-way-440039724 f988b1c17f5f Dom z przesuniętymi skrzydłami, ul. Tu
 building-osm-way-440039732 d326fb5265ba Dom robotników tartaku, ul. Leśna 12
 building-osm-way-440039735 2feffded9498 Dom tartaku z około 1917 roku, ul. Robotnicza
 building-osm-way-440039740 0933047ebb1c Dom z wieżyczką, ul. Turystyczna 33
+building-osm-way-440039749 e13f070d5323 Market Lipowiec, ul. Turystyczna 35
 building-osm-way-440039752 3718e487c72d Dom z dwiema wieżyczkami, ul. Jeziorna 31
 building-osm-way-440039757 a04718b2690b Dom pod wysokim szczytem, ul. Tartaczna 17A
 building-osm-way-440039777 98f14f02bbe5 Dom piętrowy z płaskim dachem, ul. Turystyczna 13A
