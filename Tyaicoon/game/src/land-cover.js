@@ -87,15 +87,21 @@ export function rasterParcels(features, bbox, width, height, makeCanvas = defaul
     const polygons = geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates];
     for (const rings of polygons) {
       const path = new Path2D();
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const ring of rings) {
         ring.forEach(([lon, lat], index) => {
           const x = (lon - west) / (east - west) * width - left;
           const y = (north - lat) / (north - south) * height - top;
+          x0 = Math.min(x0, x); x1 = Math.max(x1, x);
+          y0 = Math.min(y0, y); y1 = Math.max(y1, y);
           if (index === 0) path.moveTo(x, y);
           else path.lineTo(x, y);
         });
         path.closePath();
       }
+      // Most parcels of a tile lie beside its window. They paint nothing there, but Safari's engine spent a third to a half
+      // of the painting on them. The strokes below reach at most two pixels out.
+      if (crop && (x1 < -PAINT_STROKE_PX || y1 < -PAINT_STROKE_PX || x0 > cropWidth + PAINT_STROKE_PX || y0 > cropHeight + PAINT_STROKE_PX)) continue;
       paths.push([path, style, PAINT_COVERS.has(feature.properties.cover), isAirfieldParcel(feature)]);
     }
   }
