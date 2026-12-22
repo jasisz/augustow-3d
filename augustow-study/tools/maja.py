@@ -1,6 +1,7 @@
 """Ulica 3 Maja house by house, seen in Street View of September 2024. Written like tools/market.py and loaded by townhouses.py:
 depths, anchors and the back parts come from the measured record of each house, this file gives every house its front.
 Eaves marked in the calls were measured again on the panoramas (known front width, known tilt). No shop signs."""
+import spolem
 from market import balcony, door, rail, stairs, win, writers
 from market import dates as _dates
 
@@ -102,13 +103,15 @@ def entries(h):
          front=dict(doors=[dict(t_m=6.6, width_m=1.3, height_m=2.6, steps=1), dict(t_m=19.5, width_m=1.3, height_m=2.6, steps=1)], balconies=[dict(t_m=6.6, width_m=3.4, level_m=3.6, depth_m=.9), dict(t_m=19.5, width_m=3.4, level_m=3.6, depth_m=.9)],
                     gables=[dict(t0_m=t - 3.2, t1_m=t + 3.2, eave_m=6.7, peak_m=8.6, openings=[dict(width_m=1.0, height_m=2.1, sill_m=3.75, offset_m=-.7), dict(width_m=1.0, height_m=2.1, sill_m=3.75, offset_m=.7), dict(width_m=.8, height_m=1.3, sill_m=4.4, offset_m=2.2)]) for t in (6.6, 19.5)]))
     steel = "#8d9399"
-    block("244949309", "Pawilon, ul. 3 Maja 21", "a pavilion of grey metal panels with a glazed entrance, under a great rolled canopy of dark sheet steel; a low terrace with a ramp in front.",
+    drum, neon, glows, glass = spolem.ptys()
+    block("244949309", "Bistro Ptyś, ul. 3 Maja 21", "a pavilion of grey metal panels with a glazed entrance, under a great rolled canopy of dark sheet steel; a low terrace with a ramp in front. Over the door the neon Ptyś of the town's Społem cooperative: "
+          "silver letters with a red tube of glass, seen lit in red with its glow on the canopy in a photograph of June 2015 and hanging in September 2024 and July 2026 (Google Maps, looked at in a browser). Its lines are traced from the photograph of 2015; how strong the light is, is set by eye.",
           colors=dict(wall="#a3a9ad", roof="#6a6f74", trim="#c5c9cb", frame="#d3d6d7", glass="#44545d", plinth="#8c8a85", base="#a3a9ad", sheet=steel),
           bodies=[dict(rect_m=[0, 14.0, .4, 24.5], height_m=5.2)],
-          blocks=[*(dict(rect_m=[-.4, 14.4, -d, 3.2], from_m=y, to_m=y + .23, color=c, top=c) for y, d, c in ((4.3, .75, "#6f757b"), (4.53, 1.05, "#757b81"), (4.76, 1.22, "#7d838a"), (4.99, 1.3, "#868c93"), (5.22, 1.3, "#8f959c"), (5.45, 1.2, "#989ea4"), (5.68, 1.0, "#a1a7ad"), (5.91, .65, "#a9afb4"))),
-                  *(dict(rect_m=[t, t + .05, .36, .4], from_m=0, to_m=4.3, color="#7d8388", top="#7d8388") for t in (.9, 1.8, 2.7, 3.6, 10.4, 11.3, 12.2, 13.1)), *(dict(rect_m=[a, b, .36, .4], from_m=y, to_m=y + .05, color="#7d8388", top="#7d8388") for a, b in ((0, 4.4), (9.7, 14)) for y in (1.1, 2.2, 3.3)),
+          blocks=[*drum, *(dict(rect_m=[t, t + .05, .36, .4], from_m=0, to_m=4.6, color="#7d8388", top="#7d8388") for t in (.9, 1.8, 2.7, 11.3, 12.2, 13.1)), *(dict(rect_m=[a, b, .36, .4], from_m=y, to_m=y + .05, color="#7d8388", top="#7d8388") for a, b in ((0, 3.5), (10.5, 14)) for y in (1.1, 2.2, 3.3)),
                   dict(rect_m=[-.6, 14.6, -2.4, .4], from_m=-.4, to_m=.3, color="#8c8a85", top="#a5a29b"), *rail(-.6, 2.0, -2.35, .3, color="#b9bdc0", step=.5)],
-          stacks=[win(5.6, 1.9, .35, 2.7), door(7.2, 1.2, 2.7, .3, "#52636c"), win(8.8, 1.7, .35, 2.7), win(7.1, 5.0, 3.15, .9)] + [win(d, 2.2, 1.0, 1.8, side=s) for s in ("left", "right") for d in (5, 10, 15, 20)])
+          signs=neon, glows=glows,
+          stacks=glass + [win(d, 2.2, 1.0, 1.8, side=s) for s in ("left", "right") for d in (5, 10, 15, 20)])
     bay = lambda t: dict(t0_m=t - 1.3, t1_m=t + 1.3, eave_m=9.4, peak_m=10.9, projection_m=.35, plain=True, openings=[dict(width_m=1.0, height_m=2.2, sill_m=s) for s in (4.15, 7.2)])  # noqa: E731
     town("244949314", "Dom z wykuszami, ul. 3 Maja 23", "a long cream terrace under a red roof with four narrow gabled bays, each with two balconies, brown window surrounds, skylights and a gateway in the middle.",
          dict(wall="#eae0cb", trim="#8a5a48", surround="#8a5a48", plinth="#8a5a48", roof="#9c4234", frame="#f3f1ea", door="#4a3d36", glass="#4c585d", rail="#2b2c2d"), eave_m=7.5, plinth_m=.4, drop=("chimneys",), string_courses_m=[3.7],

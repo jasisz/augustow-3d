@@ -505,19 +505,23 @@ W „Dziś” świecą tylko te, które dziś wiszą i na zdjęciach naprawdę s
 - [ ] **Do widoku PRL: dawny neon kina Iskra.** Zdjęcie około 1980 ze zbiorów Muzeum Ziemi Augustowskiej (za opisem skrzynki na opencaching.pl, cacheid 25865): na gładkiej ścianie nad daszkiem owal z pojedynczej linii, w nim gwiazda i ukośne słowo „iskra”, obok na ścianie okrągłe tarcze z literami KINO. Kolor nieznany, zdjęcie jest czarno-białe. Około 1961 zamiast neonu były malowane litery ISKRA i KINO przy narożniku. Z pamięci właściciela strony: iskra i gwiazda.
 - [x] **Dom handlowy, Rynek Zygmunta Augusta 36** (tools/market.py): neon „ASS społem” (Augustowska Spółdzielnia Spożywców) na dachu, białe skrzynki ze szklaną rurką po obrysie; zdjęcia ze strony spółdzielni (dział „Sklepy” i „Społem Augustów wczoraj”) i Street View z października 2023. Że świeci: właściciel strony, 2026-12-22. Barwa światła (biała) i jasność są szacunkiem. Reszta stalowej ramy stoi pusta.
 - [ ] **Do widoku PRL: dawny neon Domu handlowego, Rynek 36.** Ten „ładniejszy”: na dachu wolno stojące litery DOM HANDLOWY i pisany znak „Społem” z linią u góry i u dołu, białe z różowoczerwonymi rurkami, a nad parterem czerwone SPOŻYWCZY. Zdjęcie z lat 80. lub 90. na stronie spółdzielni, dział „Społem Augustów wczoraj”. Potem, do około 2022 roku, stało tam DELIKATESY CENTRUM (kremowe litery w ciemnoczerwonym obrysie) obok „ASS społem”; Street View z lipca 2012.
-- [ ] **Bank Spółdzielczy, 3 Maja 13** (way 244949308), naprzeciw bazyliki. We wrześniu 2024 wisi tam zwykła zielona tablica z nazwą banku, nie neon. Dawny neon znany tylko z pamięci właściciela strony, bez zdjęcia: kształt i kolor nieznane.
-- [ ] **Port żeglugi, Portowa** (way 229425999): stare niebieskie litery i maszt z napisem PORT stoją, ale nic nie potwierdza, że świecą. Zostają ciemne.
+- [ ] **Do dawniejszego widoku: neon Banku Spółdzielczego, 3 Maja 13** (way 244949308), naprzeciw bazyliki; ten z pamięci właściciela strony. Na dachu od strony ulicy litery BANK SPÓŁDZIELCZY z podwójnych zielonych rurek na białej stalowej ramie, z lewej jasnozielona pochylona tablica z białym znakiem w kształcie liścia, pod spodem drugi, niższy rząd cienkich zielonych liter KREDYTY, OSZCZĘDNOŚCI, ROZLICZENIA przedzielony białoczerwonymi strzałkami. Street View: lipiec 2012, maj 2013, wrzesień 2017, czerwiec 2019 i październik 2023; we wrześniu 2024 dach jest już pusty, dlatego w „Dziś” go nie ma.
+- [ ] **Port żeglugi, Portowa** (way 229425999): niebieskie litery ŻEGLUGA na frontonie i ceglany maszt z napisem PORT. W maju 2013 litery na maszcie były ciemne na jasnych polach, we wrześniu 2024 maszt ma odnowione niebieskie i białe pola. Zdjęcia o zmierzchu ani nocą nie znalazłem, więc zostają ciemne.
+- [ ] Kino Iskra w lipcu 2012 miało te same litery co dziś (Street View), więc zmiana z neonu nastąpiła wcześniej, najpewniej przy remoncie w latach 2007–2009.
 - [ ] Pomysł na zimę: zimne białe sople świetlne na krawędzi sali Albatrosa (dekoracja świąteczna ze zdjęcia właściciela). Silnik nie umie jeszcze pokazać części budynku tylko w jednej porze roku.
 
-### Sklepy Społem (2026-12-22)
+### Sklepy i lokale Społem (2026-12-22)
 
-Właściciel strony pozwolił na szyldy tylko tej spółdzielni. Zdjęcia sklepów z około 2022 roku są na spolem.augustow.pl/sklepy. Że wypukłe litery świecą, wiemy z pamięci właściciela; żadne zdjęcie nocne tego nie potwierdza.
+Właściciel strony pozwolił na szyldy tylko tej spółdzielni. Zdjęcia sklepów z około 2022 roku są na spolem.augustow.pl/sklepy.
 
-- [x] Jedynka i Delikatesy Mięsne, Młyńska 5 (way 247010342, tools/spolem.py): wspólny front.
-- [x] Delikatesy Hoża, Hoża 4 (way 225005371): żółte litery z rurkami w środku; miejsce wzdłuż frontu wywnioskowane z sąsiednich drzwi.
-- [ ] Market Borki, Nowomiejska 83 (way 247029912): złote litery MARKET BORKI na jasnym pasie, czerwony portal, w oknie nad drzwiami świecący czerwony znak „Społem” (na zdjęciu widać go zapalonego). Brakuje: który bok budynku jest frontem.
-- [ ] Market Bystry, Waryńskiego 25: złote pochyłe litery na szarym pasie z czerwonym polem. Brakuje: który to budynek na mapie.
-- [ ] Aldona, Malinowa 1: żółte litery w ochrowym obrysie na czerwonym pasie, płaski znak „Społem”. Brakuje: który to budynek na mapie.
-- [ ] Market Lipowiec, Turystyczna 35 (zapewne way 440039749): kremowe litery i okrągły czerwono-żółty znak nad wejściem. Brakuje: potwierdzenie budynku i strony wejścia.
-- [ ] Bistro Ptyś: czerwony pisany napis na szarych panelach pod półokrągłym daszkiem. Brakuje: adres i budynek.
-- [ ] Gama i Gama Mini (Nadrzeczna 105, Ułanów Krechowieckich 4, Śródmieście 1a, 29 Listopada 8a, sklep nr 16): znak sieci Gama, nie spółdzielni, więc bez niego; małe znaki „Społem” są płaskie.
+Na zdjęciach widać światło:
+- [x] **Bistro Ptyś, 3 Maja 21** (way 244949309): prawdziwy neon, czerwony, z odblaskiem na zwiniętym daszku (zdjęcie w Mapach Google z czerwca 2015); wisi też w lipcu 2026.
+- [x] **Jedynka i Delikatesy Mięsne, Młyńska 5** (way 247010342): w nocy, w grudniu 2026, litery Jedynka i linia pod czerwonym pasem świecą na żółto, płaski znak jest ciemny. Delikatesy Mięsne przyjęte tak samo.
+- [x] **Market Borki, Nowomiejska 83** (way 247029912): czerwony neon „Społem” w oknie nad drzwiami.
+
+Że świecą te, wiemy tylko z pamięci właściciela, a barwa jest szacunkiem:
+- [x] litery MARKET BORKI; Market Bystry, Waryńskiego 25 (way 439594876); Market Lipowiec, Turystyczna 35 (way 440039749); Delikatesy Hoża, Hoża 4 (way 225005371); neon „ASS społem”, Rynek 36.
+
+Bez światła:
+- [x] Aldona, Malinowa 1 (way 439610020): litery i znak są płaskie, z lampami na wysięgnikach nad pasem.
+- [ ] Gama i Gama Mini (Nadrzeczna 105, Ułanów Krechowieckich 4, Śródmieście 1a, 29 Listopada 8a, sklep nr 16): znak sieci Gama, nie spółdzielni, więc bez niego.
