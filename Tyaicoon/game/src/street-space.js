@@ -154,6 +154,8 @@ const cleared = new Set(['asphalt', 'stone', 'lightSetts', 'pavement', 'concrete
 const thinKinds = new Set(['marking', 'kerb', 'wire']);
 const texturedKinds = new Set(['stone', 'lightSetts', 'pavement', 'cyclePavers', 'platform', 'asphalt',
   'concrete', 'transit', 'cycle', 'gravel', 'roadSetts', 'roadPavers', 'cobbles', 'timber']);
+// Every texture the shared street materials use, made ahead of them (terrain-palette.js keeps them).
+export function paintStreetTextures() { for (const kind of texturedKinds) streetTexture(kind); }
 // Distances along `line` at which a strip from `start` to `end` is sampled: the mapped vertices in between and at
 // most `spacing` metres apart, evenly within each stretch. `locked[i]` marks a sample that is a junction node of the
 // way (`line.junctions`), which a simplified strip keeps.

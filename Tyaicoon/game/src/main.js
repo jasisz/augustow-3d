@@ -10,7 +10,7 @@ import {remeasureOnBase} from './fountains.js';
 import {EDGE_SKIRT_COLOR, edgeSkirtMesh, tileEdgeSkirt, wetNear} from './edge-skirt.js';
 import {startClock, startLight} from './city-clock.js';
 import {hexColor} from './start-time.js';
-import {surveyRequested} from './start-page.js';
+import {surveyRequested, takeSceneRequest} from './start-page.js';
 import {applyNightLook, nightStructures} from './night-look.js';
 import {skyLook, sunDirection} from './sun.js';
 import {setBuildingTime} from './building-light.js';
@@ -56,7 +56,8 @@ import { createWalk } from './hud/walk.js';
 import { createTransitLookup, serviceTimeText } from './hud/transit-lookup.js';
 import { createFacts, fetchJson as fetchFactsJson } from './hud/facts.js';
 import { SURFACE_WORDS, streetFactsFor } from './hud/details-kinds.js';
-import { flags as perfFlags, measureStream, createPerf, runBench, readScene, sceneReady, sceneFailed, exposeViewer, random as perfRandom, firstFrame, playable } from './perf.js';
+import { flags as perfFlags, measureStream, createPerf, runBench, readScene, sceneReady, sceneFailed, exposeViewer, random as perfRandom, firstFrame, playable, mark, MILESTONES, STARTUP_MARKS } from './perf.js';
+import { startupSummary } from './startup.js';
 import {ROAD_TICK_MS} from './traffic-motion.js';
 import { createStreaming, openingTiles, visibleLeaves, warmTileDownloads, wrapScene } from './tiles.js';
 import { BEAT_COLUMNS, FLIGHT_KEY, createFlightRecorder, describeBeat, describeFlight, flightReport } from './flight-recorder.js';
@@ -75,6 +76,7 @@ import './style.css';
 import {citySettings} from './city-settings.js';
 import {followWeatherReports, reportSettings} from './weather-report.js';
 
+mark('modules-ready');
 const element = id => document.getElementById(id);
 // 'Color by facade evidence': the evidence status colours of the height mode; a rule that was a fallback stands out.
 const evidenceColors = Object.fromEntries(Object.entries(statuses).map(([status, {color}]) => [status, new THREE.Color(color)]));
@@ -1259,13 +1261,19 @@ async function loadViewer(data, baseUrl) {
   installWarmup({renderer, scene, camera, alternates: object =>
     object.userData.massing?.layer === 'm1' ? [massing?.scanMaterial] : [object.userData.heightMaterial, ...fadePartners(object)]});
   let shadersReady = false;
+  mark('viewer-built');
   // Vegetation makes its per-cascade shadow copies when updateVegetation first sees a group in the scene
   // (vegetation.js attach); run it first so their depth programs are compiled too. It runs before every
   // render anyway.
   const warmScene = () => { model.updateVegetation(camera); return warmObjects(scene); };
   // With a base layer the viewer draws its first frame once the base is ready too, so no frame shows the sky where
   // tiles are not loaded yet (docs/MUNICIPAL.md R8); the early base frame covers the wait.
-  const firstCompile = Promise.all([warmScene(), base?.ready.catch(() => {})]).then(() => { shadersReady = true; render(); });
+  const warmed = warmScene();
+  mark('shaders-submitted');
+  // Without a base layer the first frame waits for the nearest tiles instead (openTiles), and for their programs.
+  const wave = streaming.firstWaveBuilt()?.then(() => { mark('first-wave'); return warmScene(); });
+  const firstCompile = Promise.all([warmed.then(() => mark('shaders-linked')), base?.ready.catch(() => {}), wave])
+    .then(() => { shadersReady = true; render(); });
   // Playable (perf.js): the first compiled frame with the near tiles and the base layer is drawn and the camera
   // responds. The game view's status goes then, while the far HLOD parents, the timetable, advertising, tree
   // impostors and the remaining warm-up finish in the background (window.__sceneReady still waits for all of
@@ -3005,6 +3013,10 @@ async function loadViewer(data, baseUrl) {
   // ?perf=report: the same route in the game view, then the on-device report (perf-report.js). The view presets
   // jump instead of flying, as they do in the benchmark; the device profile stays the one chosen for this device.
   // Loaded on demand so that ordinary visits do not download the report panel.
+  // The start-up part of the report is read as soon as the scene is ready: later tiles would push its measures out.
+  const startup = perfFlags.report ? window.__sceneReady.then(async () => startupSummary({marks: [...MILESTONES, ...STARTUP_MARKS],
+    extra: {tile_downloads: await streaming.builder.downloadReport(), shader_programs: renderer.info.programs?.length ?? null,
+      tile_workers: {pool: streaming.builder.poolSize, replaced: streaming.builder.stats?.recycled ?? 0}}})) : null;
   if (perfFlags.report) import('./perf-report.js').then(({runReport}) => runReport(perf, {renderer, camera, controls, model, data: benchData, roads, cascades, ...benchStops,
     setView: (key, useApproach) => setView(key, useApproach, true)}, () => {
     const tileStats = streaming.manager.stats();
@@ -3013,10 +3025,13 @@ async function loadViewer(data, baseUrl) {
       scene: {url: new URL(sceneUrl, location.href).pathname, version: data.version ?? null, hash: data.sha256 ?? data.hash ?? null},
       tiles: {mb: Math.round(streaming.manager.totalBytes() / 1048576), built: tileStats.loaded, pending: tileStats.inFlight,
         held: tileStats.limited, failed: tileStats.failed, retried: tileStats.retried},
-      clock: document.getElementById('city-time')?.value || null,
+      clock: document.getElementById('city-time')?.value || null, startup,
     };
   }));
 }
+
+// The tiles a viewer without a base layer shows first: the one under the camera's target and those around it.
+const OPENING_TILES = 9;
 
 // Scene format v3 streaming (game/src/tiles.js); tiles are built by tile-build.js in workers.
 // ?workers=0 builds inline, ?tileBudgetMb= overrides the profile's tile memory budget (1 GB on desktop); ?ceilingMode=,
@@ -3078,9 +3093,17 @@ async function openTiles(data, baseUrl, scene, primeView = () => null, onStreami
   if (focusOpening && firstTiles.length && standIn?.base) {
     streaming.manager.holdLeaves(standIn.base.downloaded);
   }
+  // Without a base layer nothing can be drawn before the detailed tiles. Do not wait for all of them: the viewer is
+  // assembled on the tile under the camera's target while the next ones build, its first frame waits for the nearest
+  // OPENING_TILES, and the rest appear around them. ?openingTiles=0 waits for the whole view, to compare.
+  const nearest = params.has('openingTiles') ? Number(params.get('openingTiles')) || 0 : OPENING_TILES;
+  const staged = !standIn && nearest > 0 && view && streaming.manager.hlod && !surveyMode && !perfFlags.shots && !streaming.v1Scene;
+  const wave = staged ? firstTiles.length ? firstTiles : requested.slice(0, nearest) : null;
+  mark('tiles-requested');
   loadStep('Loading the tiles of the opening view');
-  await streaming.prime(aspect(), view, {near: Boolean(standIn), firstTiles});
-  if (card) streaming.manager.prioritizeOpening([]);
+  await streaming.prime(aspect(), view, {near: Boolean(standIn), firstTiles, wave});
+  mark('opening-tiles');
+  if (card) Promise.resolve(streaming.firstWaveBuilt()).then(() => streaming.manager.prioritizeOpening([]));
   return streaming;
 }
 
@@ -3093,7 +3116,8 @@ try {
   // The manifest selects content-hashed tile files and the current set of
   // baked parents. Revalidate it even when an older release is still cached.
   const readManifest = async url => {
-    const response = await fetch(url, {cache: 'no-cache'});
+    // The page asked for it before this script had arrived (start-page.js).
+    const response = await takeSceneRequest(window, url)?.catch(() => null) ?? await fetch(url, {cache: 'no-cache'});
     if (!response.ok) throw new SceneError(tr('Scene request failed ({status}).', {status: response.status}));
     return readScene(response);
   };
