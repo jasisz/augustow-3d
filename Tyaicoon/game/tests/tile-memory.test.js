@@ -41,9 +41,11 @@ function phone(entry, options = {}) {
   camera.lookAt(target);
   camera.updateMatrixWorld(true);
   manager.update(camera, target, 1500);
-  const started = [...manager.records.values()].filter(record => record.state === 'fetching').length;
+  const started = () => [...manager.records.values()].filter(record => record.state === 'fetching').length;
+  const first = started();
+  if (options.after) { options.after(manager); assert.equal(started(), options.finally); }
   manager.dispose();
-  return started;
+  return first;
 }
 
 test('the first tiles a phone starts follow the estimate, whatever the size of the files', () => {
@@ -86,4 +88,13 @@ test('at the opening only parents with room beyond the nearer tiles download the
   // Without a ceiling, and for a bundle without estimates, nothing is held back by what is nearer.
   assert.equal(inputs(row({memory_bytes: 14 * MB}), {ceilingBytes: Infinity}), all);
   assert.equal(inputs(row({})), all);
+});
+
+test('a phone starts fewer tiles while its camera moves, and the rest once it stops', () => {
+  const motion = {moving: () => true, strained: () => false}, all = () => ({bytes: 1, memory_bytes: 500});
+  const rest = manager => { motion.moving = motion.strained = () => false; manager.resume(); };
+  // Two tiles would take 1250 bytes, more than 0.4 of the ceiling with the overshoot.
+  assert.equal(phone(all, {motion, movingShare: 0.4, after: rest, finally: 4}), 1);
+  motion.moving = motion.strained = () => true;
+  assert.equal(phone(all, {motion, strainedTiles: 2, after: rest, finally: 4}), 2);
 });

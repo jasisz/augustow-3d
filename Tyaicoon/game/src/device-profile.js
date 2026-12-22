@@ -32,6 +32,8 @@ export const PROFILES = Object.freeze({
     recycleParentWorkers: false,      // replace a tile worker after each runtime parent, returning its heap (tile-build.js)
     leafRawCacheMb: 0,                // raw bytes of recently loaded leaf files kept for a revisit (tiles.js; phones only)
     tileStartAllowanceMb: 0,          // a tile may start if it overshoots the ceiling by this much (no ceiling here)
+    tileMovingShare: 1,               // share of the ceiling that new tiles may fill while the camera moves; the rest follows once it stops (no ceiling here)
+    tileStrainedCount: Infinity,      // nearest tiles that may still start while the camera moves and frames come late (gpu-upload.js cameraMotion)
     tileMinShowSeconds: 0,            // a drawn tile nothing replaces stays drawn this long (no flash at view edges)
     tileCeilingMode: 'mean',          // how the ceiling counts tiles in flight: 'mean' or 'own' (tiles.js; no ceiling here)
     baseTextureSize: 4096,            // base layer ground texture, capped by MAX_TEXTURE_SIZE
@@ -88,6 +90,8 @@ export const PROFILES = Object.freeze({
     recycleParentWorkers: true,
     leafRawCacheMb: 10,
     tileStartAllowanceMb: 40,
+    tileMovingShare: 0.8,
+    tileStrainedCount: 10,
     tileMinShowSeconds: 0,
     tileCeilingMode: 'mean',
     baseTextureSize: 2048,
@@ -134,6 +138,8 @@ export const PROFILES = Object.freeze({
     recycleParentWorkers: true,
     leafRawCacheMb: 16,
     tileStartAllowanceMb: 40,
+    tileMovingShare: 0.8,
+    tileStrainedCount: 10,
     tileMinShowSeconds: 0,
     tileCeilingMode: 'mean',
     baseTextureSize: 2048,

@@ -354,6 +354,44 @@ export function motionFrames(schedule = requestFrame, clock = () => performance.
   };
 }
 
+// The camera's motion on a phone, which draws and builds at once. moving(): it moved less than `restMs` ago. strained(): it
+// moves and the frames come late: more than `enter` of the last `window` took half as long again as the usual one, or the
+// usual one is slow; until at most `leave` of them are late or the camera rests. `eased` is called when either ends, so
+// that the tiles which waited can start.
+export function cameraMotion(eased, {window = 90, enter = 4, leave = 0, slowMs = 40, restMs = 180,
+  schedule = setTimeout, clock = () => performance.now()} = {}) {
+  let gaps = [], last = -Infinity, strained = false, timer = null;
+  function rest() {
+    timer = null;
+    const remaining = last + restMs - clock();
+    if (remaining > 0) { timer = schedule(rest, Math.ceil(remaining)); return; }
+    gaps = [];
+    strained = false;
+    eased();
+  }
+  return {
+    // A frame drawn for a camera that has moved since the frame before.
+    moved(now) {
+      const gap = now - last;
+      last = now;
+      timer ??= schedule(rest, restMs);
+      if (gap >= restMs) return;
+      gaps.push(gap);
+      if (gaps.length > window) gaps.shift();
+      if (gaps.length < window / 2) return;
+      const usual = [...gaps].sort((x, y) => x - y)[gaps.length >> 1];
+      const late = usual > slowMs ? window : gaps.reduce((count, ms) => count + (ms > 1.5 * usual), 0);
+      if (!strained) strained = late > enter;
+      else if (late <= leave) {
+        strained = false;
+        eased();
+      }
+    },
+    moving: () => timer !== null,
+    strained: () => strained,
+  };
+}
+
 // Share the frame's upload slots across tiles. A burst of completed workers
 // must not give every tile a full upload allowance in the very same frame.
 // Order ready slices by the live camera priority, promoting long waits.

@@ -25,7 +25,7 @@ import {createOutdoorAdvertising} from './outdoor-advertising.js';
 import {createAirfieldLights} from './airfield-lights.js';
 import {createAirfieldObjects} from './airfield-objects.js';
 import {createBusinessSigns, signsMode} from './business-signs.js';
-import {motionFrames, sharedUploads, needsTextureUpload, requestFrame, setUploadRenderer, SLICE_BYTES, textureUploader} from './gpu-upload.js';
+import {cameraMotion, motionFrames, sharedUploads, needsTextureUpload, requestFrame, setUploadRenderer, SLICE_BYTES, textureUploader} from './gpu-upload.js';
 import {compileTile, tileGeometryUploader, tileTextures} from './gpu-streaming.js';
 import {buildQuadtree, dropSize, nodeKey, pixelScale, selectNodes} from './hlod.js';
 import {startScan} from './building-scan.js';
@@ -524,6 +524,10 @@ export function createTileManager(options) {
   const fetchJson = options.fetchJson ?? (async (url, signal) => packMember(url)
     ? parseTile(await fetchPacked(url, signal)) : defaultFetchJson(url, signal));
   const maxFetches = options.maxFetches ?? 6;
+  // Phones only (gpu-upload.js cameraMotion): while the camera moves, new tiles fill `movingShare` of the ceiling, and when
+  // frames come late only the nearest `strainedTiles` start. Drawing and building the rest at once cost more frames and
+  // memory than the detail in passing was worth; it starts as soon as the camera rests (resume).
+  const {motion, movingShare = 1, strainedTiles = Infinity} = options;
   // Phones (device profile): parents above maxParentLevel are never selected, and at most maxParentBuilds
   // parents load at once (a parent build merges several leaves' render files in a worker: two at a time held
   // the inputs of both in memory together). Infinity on the desktop.
@@ -806,17 +810,18 @@ export function createTileManager(options) {
   }
   function fits(record) {
     if (ceilingBytes === Infinity) return true;
+    const limit = motion?.moving() ? ceilingBytes * movingShare : ceilingBytes;
     // An HLOD parent fits at its own predicted cost even in 'mean' mode (ownCostParents): a runtime parent
     // merge holds two to four times its output in the worker until the merge ends, and in mean mode an L2
     // predicted at 160 MB could start at 303/320 MB in the first seconds of a phone load (REPORT.md section 26).
     if (ceilingMode !== 'own' && !(ownCostParents && record.entry.parent)) {
       const {load, total, credit, pending} = ceilingLoad();
-      if (!estimated || load >= ceilingBytes || record.key === wantedKeys[0]) return load < ceilingBytes;
+      if (!estimated || load >= limit || record.key === wantedKeys[0]) return load < limit;
       // The last tile may end above the ceiling by its whole cost, and several heavy ones may start before the first is
       // built. The high predictions by file size kept that rare. Estimates are close, so there is a limit instead.
       let own = 0;
       for (const other of pendingBuilds) own += predictedBytes(other);
-      return total - credit + Math.max(pending, own) + predictedBytes(record) <= ceilingBytes * MAX_OVERSHOOT;
+      return total - credit + Math.max(pending, own) + predictedBytes(record) <= limit * MAX_OVERSHOOT;
     }
     // A parent gets no stand-in credit either: with a camera moved early, the drawn stand-ins' 77 MB let an L1
     // start at 337 MB built and reach 412 MB while it merged (REPORT.md section 27). Held under a drawn stand-in,
@@ -835,9 +840,9 @@ export function createTileManager(options) {
           if (nearer.level >= 2 && nearer.displayed) { allowance = 0; break; }
         }
       }
-      return load.total + load.pending + predictedBytes(record) <= ceilingBytes + allowance;
+      return load.total + load.pending + predictedBytes(record) <= limit + allowance;
     }
-    return ceilingLoad().load + predictedBytes(record) <= ceilingBytes + startAllowanceBytes;
+    return ceilingLoad().load + predictedBytes(record) <= limit + startAllowanceBytes;
   }
   // The ceiling holds the wanted set back: it is reached, or the nearest idle wanted tile does not fit.
   function full() {
@@ -1110,8 +1115,10 @@ export function createTileManager(options) {
     for (const record of pendingBuilds) if (record.releasing) { releasing = true; break; }
     const ahead = lead?.keys.length && clock() - lead.time < 180 ? lead.keys : [];
     const order = ahead.length && wantedKeys.length ? [wantedKeys[0], ...ahead, ...wantedKeys.slice(1)] : wantedKeys;
+    const near = motion?.strained() ? new Set([...ahead, ...wantedKeys.slice(0, strainedTiles)]) : null;
     for (const key of order) {
       if (inFlight >= maxFetches) break;
+      if (near && !near.has(key)) continue;
       const record = records.get(key);
       if (record.state !== 'idle') continue;
       if (record.reachOnly && !reachFits(record)) continue;
@@ -1686,6 +1693,7 @@ export function createTileManager(options) {
     hlod: Boolean(tree),
     prefetchFor,
     require(keys) { required = (keys ?? []).map(cell => Array.isArray(cell) ? tileKey(cell[0], cell[1]) : cell); },
+    resume: () => { if (!disposed) pump(); },
     setBudget(bytes) { budgetBytes = bytes; trimProps(); evict(); },
     setMaxParentLevel(level) { maxParentLevel = level; },
     overBudget: () => totalBytes() > budgetBytes,
@@ -2019,7 +2027,7 @@ class TileRoot extends THREE.Group {
 }
 
 // onLimited (createTileManager), workers (pool size; 0 builds inline).
-export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingBytes, idleUnloadMs, graceMs, unloadFactor, maxParentLevel, maxParentBuilds, maxHeavyBuilds, maxReachLeaves, reachManaged, heavyBuildBytes, startAllowanceBytes, ceilingMode, minShowMs, releaseStandIns, countFirstWave, ownCostParents, parentCost, prefetchHeldParents, keepPostedMerges, keepRecentSelections, panRelease, rawCacheBytes, recycleParentWorkers = false, recycleEvery = 0, onLimited, onEvent, workers, ordered = false, survey = false}) {
+export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingBytes, idleUnloadMs, graceMs, unloadFactor, maxParentLevel, maxParentBuilds, maxHeavyBuilds, maxReachLeaves, reachManaged, heavyBuildBytes, startAllowanceBytes, ceilingMode, minShowMs, releaseStandIns, countFirstWave, ownCostParents, parentCost, prefetchHeldParents, keepPostedMerges, keepRecentSelections, panRelease, rawCacheBytes, movingShare = 1, strainedTiles = Infinity, recycleParentWorkers = false, recycleEvery = 0, onLimited, onEvent, workers, ordered = false, survey = false}) {
   const frame = sceneFrame(manifest);
   const root = new TileRoot();
   root.name = 'Tiles';
@@ -2029,6 +2037,9 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
   let model = null;
   const shared = createSharedResources(manifest);
   const pacing = motionFrames();
+  // Desktops share a frame's turn between assembly and uploads during a move; phones do too, and start less (movingShare).
+  const motion = !ordered && (movingShare < 1 || strainedTiles < Infinity) ? cameraMotion(() => manager.resume()) : null;
+  const paceMotion = motion || workers == null && (ceilingBytes ?? Infinity) === Infinity;
   const builder = createTileBuilder({manifest, shared, survey, recycleParentWorkers, recycleEvery, assemblyFrame: pacing.request,
     ...(workers == null ? {} : {workers})});
   let render = () => {};
@@ -2122,7 +2133,7 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
   }
   const manager = createTileManager({manifest, baseUrl, builder, parent: root, budgetBytes, ceilingBytes, idleUnloadMs, graceMs, unloadFactor, maxParentLevel, maxParentBuilds, maxHeavyBuilds, maxReachLeaves, reachManaged, heavyBuildBytes, startAllowanceBytes, ceilingMode, minShowMs, releaseStandIns, countFirstWave, ownCostParents, parentCost, prefetchHeldParents, keepPostedMerges, keepRecentSelections, panRelease, rawCacheBytes, onLimited, onEvent, frame, ordered,
     shared: () => new Set([...shared.owned(), ...advertising.owned(), ...signs.owned()]), prepare,
-    instant: unseen,
+    instant: unseen, motion, movingShare, strainedTiles,
     onPrepared: () => render(),
     onChange(event) {
       const result = event.record.result;
@@ -2225,10 +2236,10 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
       // Also re-run while over budget or a tile is due for release: tiles leave their eviction grace period
       // without the camera moving.
       const now = performance.now();
-      if (lastProjection !== null && key !== lastProjection && !ordered && workers == null &&
-          (ceilingBytes ?? Infinity) === Infinity && !manifest.wrapped) {
+      if (lastProjection !== null && key !== lastProjection && !ordered && paceMotion && !manifest.wrapped) {
         builder.cameraMoved();
         pacing.cameraMoved(now);
+        motion?.moved(now);
       }
       if (key !== lastProjection || goal !== lastGoal || manager.releaseDue() || ((manager.overBudget() || manager.heldBack()) && now - lastUpdate > 1000)) {
         lastGoal = goal;
