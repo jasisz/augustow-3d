@@ -21,6 +21,8 @@ export default {
   'A newer version of the game is available.': 'Jest nowsza wersja mapy.',
   'The city view was interrupted.': 'Widok miasta został przerwany.',
   'Reload': 'Odśwież',
+  'The map is being updated. It will open in a moment.': 'Trwa aktualizacja mapy. Za chwilę się otworzy.',
+  'Loading takes longer than usual.': 'Wczytywanie trwa dłużej niż zwykle.',
   'Retry': 'Spróbuj ponownie',
   'Could not open the city.': 'Nie udało się otworzyć miasta.',
   'Could not open the city survey.': 'Nie udało się otworzyć przeglądu miasta.',

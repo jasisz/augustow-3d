@@ -35,6 +35,7 @@ import {applyThinVisibility, thinMeshesOf} from './thin-visibility.js';
 import {applyLandmarkDetail} from './landmark-tiers.js';
 import {falteringSign} from './part-light.js';
 import {FADE_SECONDS, installFade, setFading} from './hlod-fade.js';
+import {fetchNamed} from './named-fetch.js';
 
 export const METRES_LAT = 111132;
 export const METRES_LON_EQUATOR = 111320;
@@ -337,7 +338,7 @@ export function heapBytes(result, {shared = new Set(), record = 0} = {}) {
 const abortError = () => Object.assign(new Error('Tile load cancelled'), {name: 'AbortError'});
 
 async function defaultFetchJson(url, signal) {
-  const response = await fetch(url, {signal});
+  const response = await fetchNamed(url, {signal});
   if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
   return parseTile(await response.arrayBuffer());
 }
@@ -976,7 +977,7 @@ export function createTileManager(options) {
       if (options.fetchJson || (!builder.acceptsLeafBytes && !rawCacheBytes)) return {render: await fetchJson(url, signal)};
       if (packMember(url)) buffer = await fetchPacked(url, signal);
       else {
-        const response = await fetch(url, {signal});
+        const response = await fetchNamed(url, {signal});
         if (!response.ok) throw new Error(`Tile request failed (${response.status}): ${url}`);
         buffer = await response.arrayBuffer();
       }
@@ -1094,6 +1095,8 @@ export function createTileManager(options) {
         stats.failed++;
         console.error(error);
         record.retries = (record.retries ?? 0) + 1;
+        // Past the browser's cache too (named-fetch.js): the page may be of a release that is gone (main.js).
+        if (record.retries > 2 && /\(404\)/.test(error?.message)) globalThis.dispatchEvent?.(new Event('file-missing'));
         if (!disposed && record.retries <= FAILED_TRIES) {
           const timer = setTimeout(() => {
             retryTimers.delete(timer);

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import {within} from './version-url.js';
+import {fetchNamed} from '../named-fetch.js';
 
 const FILES = 8, BYTES = 2_000_000, REST_MS = 400;
 
@@ -47,7 +48,7 @@ export function createVersionPrefetch({view, at, bbox}) {
         bytes += size;
         done.add(file);
         try {
-          const response = await fetch(new URL(file, at), {signal, priority: 'low'});
+          const response = await fetchNamed(new URL(file, at), {signal, priority: 'low'});
           if (response.ok) await response.arrayBuffer();
           else done.delete(file);
         } catch {

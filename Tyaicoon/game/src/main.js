@@ -78,6 +78,7 @@ import { deferCreatives } from './outdoor-advertising.js';
 import './style.css';
 import {citySettings} from './city-settings.js';
 import {followWeatherReports, reportSettings} from './weather-report.js';
+import {fetchPatiently} from './named-fetch.js';
 
 mark('modules-ready');
 const element = id => document.getElementById(id);
@@ -299,6 +300,20 @@ function watchContext(renderer) {
     shownNotices.delete('lost');
   });
 }
+
+// A page that stayed open over a release misses files later on, when their old names are gone: offer the new version.
+let missingAsked = -Infinity;
+function askAfterMissing() {
+  if (performance.now() - missingAsked < 60000) return;
+  missingAsked = performance.now();
+  fetchLatest().then(latest => {
+    if (!['reload', 'notice'].includes(decide({build: BUILD, latest}))) return;
+    staleUrl = reloadUrl(location.href, latest);
+    showDeviceNotice('stale');
+  });
+}
+addEventListener('file-missing', askAfterMissing);
+addEventListener('vite:preloadError', askAfterMissing);
 
 // Stale page check (version-check.js): version.json, fetched uncached, names the build the server has now. A page
 // from an older build reloads itself once, carrying the crash marker and flight log of a killed load across.
@@ -3179,7 +3194,8 @@ try {
   // baked parents. Revalidate it even when an older release is still cached.
   const readManifest = async url => {
     // The page asked for it before this script had arrived (start-page.js).
-    const response = await takeSceneRequest(window, url)?.catch(() => null) ?? await fetch(url, {cache: 'no-cache'});
+    let response = await takeSceneRequest(window, url)?.catch(() => null) ?? await fetch(url, {cache: 'no-cache'});
+    if (response.status === 404) response = await fetchPatiently(url, {cache: 'no-cache'});  // just after a release
     if (!response.ok) throw new SceneError(tr('Scene request failed ({status}).', {status: response.status}));
     return readScene(response);
   };
@@ -3211,6 +3227,13 @@ try {
   window.__postcard?.end(false);
   sceneFailed(error);
   statusStep.textContent = `${surveyMode ? tr('Could not open the city survey.') : tr('Could not open the city.')} ${failureText(error)}`;
+  window.__assetGuard?.rest();
+  const again = document.createElement('button');
+  again.type = 'button';
+  again.className = 'status-reload';
+  again.textContent = tr('Reload');
+  again.addEventListener('click', () => location.reload());
+  statusStep.append(again);
   mapStatus.querySelector('.street-pair').hidden = true;
   mapStatus.hidden = false;
 }

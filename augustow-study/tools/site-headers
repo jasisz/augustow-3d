@@ -1,12 +1,7 @@
-# Files named by their content never change: browsers keep them. Everything else is asked for anew.
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-/generated/:scene/tile-*
-  Cache-Control: public, max-age=31536000, immutable
-/generated/:scene/props-*
-  Cache-Control: public, max-age=31536000, immutable
-/generated/:scene/pack-*
-  Cache-Control: public, max-age=31536000, immutable
+# No rule here may keep an answer for long, not even for files named by their content: Cloudflare puts these headers on its 404s
+# too, and for a minute after a release some of its locations still answer 404 for the new files. A browser then kept the 404
+# for a year. Without a rule every file is served with "max-age=0, must-revalidate": the browser keeps it and asks whether it
+# is still good, which a 304 without a body answers.
 # Binary tiles (.ctb): Cloudflare compresses by content type, and this is the binary one on its list.
 /generated/:scene/*.ctb
   Content-Type: application/x-protobuf

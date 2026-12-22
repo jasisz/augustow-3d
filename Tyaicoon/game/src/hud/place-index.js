@@ -4,6 +4,7 @@
 // shorten a word, and put its words and the house number in any order.
 import {tr} from '../locale.js';
 import {fold} from './places.js';
+import {fetchNamed} from '../named-fetch.js';
 
 const STEP = 1e5;
 const tokens = text => fold(text).match(/[a-z0-9]+/g) ?? [];
@@ -157,7 +158,7 @@ export function indexLoader(reference, sceneUrl) {
   if (!reference?.file) return null;
   if (!/^search-[0-9a-f]{16}\.json$/.test(reference.file)) throw Error('Unexpected search index filename');
   return async () => {
-    const response = await fetch(new URL(reference.file, new URL(sceneUrl, location.href)));
+    const response = await fetchNamed(new URL(reference.file, new URL(sceneUrl, location.href)));
     if (!response.ok) throw Error('Search index unavailable');
     return placeIndex(await response.json());
   };
