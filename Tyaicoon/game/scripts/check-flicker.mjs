@@ -13,15 +13,19 @@ import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads'
 import {fileURLToPath} from 'node:url';
 import {modelFlicker} from '../src/flicker-audit.js';
 import {parseTile} from '../src/tile-binary.js';
-import {createPackCache, tileFileUrl} from '../src/tile-pack.js';
+import {packMember, tileFileUrl} from '../src/tile-pack.js';
 import {parseArgs} from './lib/browser.mjs';
 
 if (!isMainThread) {
   const {dir, gap, width, only} = workerData;
-  const {fetchTile} = createPackCache({fetchImpl: async file => new Response(fs.readFileSync(file))});
-  parentPort.on('message', async entry => {
+  // Leaves with buildings have files of their own as a rule; one stored in a pack is cut out of it.
+  const read = file => {
+    const member = packMember(file);
+    return member ? fs.readFileSync(member.pack).subarray(member.offset, member.offset + member.length) : fs.readFileSync(file);
+  };
+  parentPort.on('message', entry => {
     try {
-      const tile = parseTile(await (await fetchTile(tileFileUrl(entry, 'file', name => path.join(dir, name)))).arrayBuffer());
+      const tile = parseTile(read(tileFileUrl(entry, 'file', name => path.join(dir, name))));
       const models = (tile.architecture ?? []).filter(spec => !only || `${spec.target} ${spec.name}`.includes(only));
       parentPort.postMessage({models: models.length, found: models.flatMap(spec => {
         const rows = modelFlicker(spec, {gap, minWidth: width});
