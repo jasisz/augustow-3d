@@ -4,7 +4,7 @@
 // A JSON tile lists `vertices`, `faces` and `samples`; a binary one (tile-binary.js) has whole numbers and a unit, and
 // n / units is the same double the JSON would hold. The arrays are made on each call: a tile is built once.
 export function meshArrays(part) {
-  if (!part.grid) return listArrays(part);
+  if (!ArrayBuffer.isView(part.grid)) return listArrays(part);
   return {count: part.grid.length / 3, xyz: metres(part.grid, part.units), index: part.index,
     samples: part.sampleGrid ? metres(part.sampleGrid, part.units) : null};
 }
