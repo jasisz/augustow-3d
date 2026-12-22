@@ -7,6 +7,9 @@ Wall lines, storeys and roof planes are fitted to the GUGiK surface model; openi
 projecting the footprint corners into the panorama, so they are good to about 0.3 m."""
 from math import cos, pi, sin, sqrt
 
+from shapely import get_parts
+from shapely.geometry import Polygon
+
 
 def _street_view(street, date="2024-08"):
     return {"name": f"Google Street View, {street}, August 2024 (looked at in a browser; visual reference only, not copied)",
@@ -1806,27 +1809,42 @@ def _szkoly(h):
     # of that mark, the baseline at 337, 0.00624 m to a step.
     word = [(40, 317), (42, 305), (48, 298), (82, 279), (132, 253), (190, 253), (165, 318), (229, 287), (215, 257), (246, 248), (280, 242), (287, 244), (298, 262), (277, 275), (291, 305), (342, 278),
             (348, 267), (372, 175), (433, 175), (411, 241), (440, 228), (455, 227), (467, 237), (469, 252), (460, 268), (433, 289), (460, 321), (495, 304), (497, 293), (512, 240), (516, 234),
-            (598, 234), (610, 248), (618, 234), (680, 234), (685, 238), (713, 278), (761, 255), (761, 269), (718, 293), (740, 330), (680, 330), (671, 314), (642, 327), (641, 331), (596, 331),
-            (611, 282), (646, 278), (624, 251), (606, 279), (573, 279), (562, 270), (546, 336), (490, 336), (490, 327), (470, 337), (422, 337), (398, 307), (388, 317), (384, 338), (329, 338),
+            (590, 234), (597, 240), (592, 262), (584, 279), (573, 279), (562, 270), (546, 336), (490, 336), (490, 327), (470, 337), (422, 337), (398, 307), (388, 317), (384, 338), (329, 338),
             (340, 292), (298, 318), (307, 341), (250, 361), (235, 357), (227, 340), (244, 329), (232, 299), (150, 343), (84, 343), (115, 279)]
+    # In the mark the a leans back, touches the r and has the smallest of bowls; from the street that reads as an x. Here it stands
+    # clear, with a wider bowl and a shorter tail.
+    last = [(606, 252), (612, 238), (622, 234), (664, 234), (674, 240), (706, 285), (738, 266), (738, 279), (713, 297), (734, 330), (690, 330), (681, 318), (660, 328), (640, 331), (600, 331),
+            (594, 324), (603, 288), (612, 279), (652, 277), (636, 254), (622, 252)]
+    whole = [Polygon(word, [[(398, 284), (405, 263), (430, 251), (443, 250), (440, 260), (425, 271)]]), Polygon(last, [[(622, 293), (660, 291), (671, 308), (650, 318), (614, 319)]])]
+    pieces = sorted((g for letter, a, b in ((0, 0, 418), (0, 418, 800), (1, 0, 638), (1, 638, 800))      # cut through the bowls: an outline has no holes
+                     for g in get_parts(whole[letter].intersection(Polygon([(a, 0), (b, 0), (b, 400), (a, 400)]))) if g.area > 1), key=lambda g: g.bounds)
     star = [(22, 78), (108, 118), (105, 106), (143, 121), (222, 14), (216, 100), (249, 85), (232, 160), (317, 202), (208, 216), (189, 241), (151, 216), (57, 259), (86, 180)]
 
     def shape(points, x0, y0, scale):
         return [[round(x0 + x * scale, 3), round(y0 - y * scale, 3)] for x, y in points for _ in (0, 1)]
 
-    signs.append(dict(letters(red, []), outlines_m=[shape(word, 14.1, 6.03, 0.00624)]))
+    signs.append(dict(letters(red, []), outlines_m=[shape(g.exterior.coords[:-1], 14.1, 6.03, 0.00624) for g in pieces]))
     for t in (14.8, 16.1, 17.3, 18.4):
         o.box("front", 0, t - 0.015, t + 0.015, 0.66, 0.69, 3.5, 4.1, dark)
     signs.append(dict(letters("#e5a92f", []), depth_m=[0.7, 0.8], outlines_m=[shape(star, 14.05, 6.13, 0.0058)]))
     # Their light on the plaster between the canopy and the windows.
     glows = {name: dict(color=lit[color]["color"], strength=0.12, signs=numbers) for name, color, numbers in (("red", red, [0, 2]), ("blue", blue, [1]))}
+    glows["cases"] = dict(color="#ffdca0", strength=0.05, points_m=[[10.9 + 0.98 * k, -0.45, 1.65] for k in range(8)])
+    for low, high_ in ((0.0, 0.96), (2.3, 3.1)):        # and the faint light of the showcases on the stone round them
+        o.block(10.42, 18.25, -0.04, 0, low, high_, stone)
+        o.j.blocks[-1].update(shape="panel", line_m=[[10.42, -0.035], [18.25, -0.035]], outline_m=[[0, low], [7.83, low], [7.83, high_], [0, high_]], reach_m=[0, 0], lit_by=["cases"], cell_m=0.5)
     o.block(0.05, 20.65, -0.04, 0, 3.75, 4.6, panel)
     o.j.blocks[-1].update(shape="panel", line_m=[[0.05, -0.035], [20.65, -0.035]], outline_m=[[0, 3.75], [20.6, 3.75], [20.6, 4.6], [0, 4.6]], reach_m=[0, 0], lit_by=["red", "blue"], cell_m=0.4)
     for a, b, low, high_ in ((0.55, 2.75, 0.5, 2.7), (8.55, 10.3, 0.5, 2.7), (18.35, 19.95, 0.5, 2.7), (10.45, 18.15, 1.05, 2.2)):
         o.box("front", 0, a - 0.08, b + 0.08, 0, 0.1, low - 0.08, high_ + 0.08, "#b9b9b4")
         o.box("front", 0, a, b, 0, 0.12, low, high_, "#d9c9a0")
+        if b - a > 5:       # only the long row is lit: at dusk the single cases beside it are dark in the panorama
+            o.j.blocks[-1]["light"] = dict(color="#ffdca0", strength=0.75)
     for k, color in enumerate(("#c9c2a5", "#cf7d35", "#3b4046", "#2e3b36", "#6f7f7a", "#3d6f73", "#46494e", "#3f7dc0", "#7a5aa0", "#d8cfae")):
         o.box("front", 0, 10.5 + 0.765 * k, 11.2 + 0.765 * k, 0.1, 0.14, 1.1, 2.15, color)
+        # Lit from inside: the picture glows in its own colours, washed a little by the lamp behind it.
+        glow = [round(0.85 * int(color[i:i + 2], 16) + 0.15 * tint) for i, tint in ((1, 255), (3, 226), (5, 180))]
+        o.j.blocks[-1]["light"] = dict(color="#%02x%02x%02x" % tuple(glow), strength=0.9)
     o.box("front", 0, 18.45, 19.2, 0.1, 0.14, 1.7, 2.65, "#8e3f4a")
     o.box("front", 0, 3.3, 8.4, 0, 0.06, 0, 2.95, "#e8e8e4")
     for a, b, low, high_, color in ((3.45, 4.55, 0.95, 2.2, "#56636a"), (4.65, 5.75, 0.05, 2.2, "#2e2f31"), (5.85, 6.9, 0.95, 2.2, "#56636a"), (7.0, 8.3, 0.95, 2.2, "#56636a"),
@@ -1864,7 +1882,8 @@ def _szkoly(h):
         "the cinema with panels of pinkish grey plaster in a grid of dark joints above a ground floor faced with brown stone, a long dark sloping canopy with free-standing letters BAR, 3D, KINO and 'iskra' in script with a yellow star, "
         "a glazed entrance, poster cases and a long band of posters; posters in frames, two side doors with a canopy and a ramp with red rails, and the two doors of the club along ul. Hoża; white panels with two rows of narrow windows at the rear. "
         "Seen: the street front, the side along ul. Hoża and the rear, from the streets. The letters and the star are boxes lit from inside, red, blue and yellow, as a visitor's panorama of February 2019 shows them at dusk; "
-        "how bright they are is a guess. The word and the star repeat the neon that hung here about 1980. The pictures on the posters are plain colours. "
+        "the long row of posters is lit in the evening as well (told by the site's owner, 2026-12-22); the colour of that light and "
+        "how bright everything is are guesses. The word and the star repeat the neon that hung here about 1980. The pictures on the posters are plain colours. "
         "Windows and the door of the left side, towards the yard, are estimates, and so are the vents on the roof. Age, estimated from the looks only: post-war.",
         [seen_from("ul. 3 Maja and ul. Hoża, September 2024", "2024-09"), seen_from("a visitor's panorama at ul. 3 Maja 38 at dusk, February 2019", "2019-02")],
         signs=signs, glows=glows))
