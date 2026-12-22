@@ -9,8 +9,10 @@ import random
 import shutil
 import sys
 import tempfile
+import tracemalloc
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 from shapely.geometry import shape
@@ -102,6 +104,13 @@ def sample_tile():
     ))  # fmt: skip
 
 
+def off_grid_tile():
+    """The same tile with heights that need more than three decimals."""
+    tile = sample_tile()
+    terrain = tile["terrain"]
+    return dict(tile, terrain=dict(terrain, elevations=[None if z is None else z + 1 / 3 for z in terrain["elevations"]]))
+
+
 class RoundTrip(unittest.TestCase):
     maxDiff = 2000
 
@@ -152,13 +161,13 @@ class RoundTrip(unittest.TestCase):
         # game/tests/tile-binary.test.js decodes it, so the two readers cannot drift apart. TILE_FIXTURES=write renews it.
         import os
 
-        data = tile_binary.encode(sample_tile())
-        if os.environ.get("TILE_FIXTURES") == "write":
-            FIXTURES.mkdir(exist_ok=True)
-            (FIXTURES / "tile.ctb").write_bytes(data)
-            (FIXTURES / "tile.json").write_text(encode_json(tile_trim.compact(sample_tile())).decode())
-        self.assertEqual((FIXTURES / "tile.ctb").read_bytes(), data)
-        self.assertEqual(tile_files.load(FIXTURES / "tile.json"), tile_binary.decode(data))
+        for name, tile in (("tile", sample_tile()), ("tile-decimals", off_grid_tile())):
+            data = tile_binary.encode(tile)
+            if os.environ.get("TILE_FIXTURES") == "write":
+                (FIXTURES / f"{name}.ctb").write_bytes(data)
+                (FIXTURES / f"{name}.json").write_text(encode_json(tile_trim.compact(tile)).decode())
+            self.assertEqual((FIXTURES / f"{name}.ctb").read_bytes(), data)
+            self.assertEqual(tile_files.load(FIXTURES / f"{name}.json"), tile_binary.decode(data))
 
     def test_a_parcel_is_rounded_once_for_all_its_tiles(self):
         random.seed(1)
@@ -222,6 +231,18 @@ class RoundTrip(unittest.TestCase):
         self.assertEqual(tile_binary.decode(data), tile)
         self.assertEqual(tile_binary.Cursor(data).head["vegetation"]["ids"], [])
 
+    def test_trimmed_terrain_of_more_decimals_is_written_as_in_a_json_tile(self):
+        # Heights that are no whole number of millimetres have no stream, so the head has them: only the present blocks,
+        # with their runs, never the gaps of the record in memory.
+        tile = off_grid_tile()
+        self.assertGreater(tile["terrain"]["absent"], 2000)
+        data = tile_binary.encode(tile)
+        head = tile_binary.Cursor(data).head["terrain"]
+        self.assertEqual(head, tile_trim.compact(tile)["terrain"])
+        self.assertNotIn(None, head["elevations"])
+        self.assertEqual(tile_binary.decode(data), tile)
+        self.assertEqual(tile_files.loads(data), tile_files.loads(encode_json(tile_trim.compact(tile))))
+
     def test_random_meshes(self):
         random.seed(2)
         for _ in range(60):
@@ -237,6 +258,66 @@ class RoundTrip(unittest.TestCase):
             tile = dict(bbox=[0, 0, 1, 1], terrain=dict(bbox=[0, 0, 1, 1], rows=2, columns=2, elevations=heights))
             self.assertEqual(tile_binary.decode(tile_binary.encode(tile)), tile)
 
+
+
+def case_file(case):
+    """The bytes of a case in game/tests/fixtures/tile-cases.json, which says what its head and streams hold."""
+    head = case["head"] if isinstance(case["head"], str) else json.dumps(case["head"])
+    streams = [(b"HEAD", head.encode(), 0)] + [
+        (tag.encode(), tile_binary.pack_varints(case["streams"][tag]), len(case["streams"][tag]))
+        for tag in tile_binary.STREAMS
+        if tag in case["streams"]
+    ]
+    return b"".join(
+        [
+            tile_binary.HEAD.pack(tile_binary.MAGIC, tile_binary.VERSION, len(streams), 0),
+            *(tile_binary.ENTRY.pack(tag, len(body), count) for tag, body, count in streams),
+            *(body for _, body, _ in streams),
+        ]
+    )
+
+
+class Cases(unittest.TestCase):
+    """What a reader takes and what it refuses, the same cases as in game/tests/tile-binary.test.js."""
+
+    def test_shared_cases(self):
+        cases = json.loads((FIXTURES / "tile-cases.json").read_text())
+        for case in cases["valid"]:
+            with self.subTest(case["name"]):
+                self.assertEqual(tile_files.loads(case_file(case)), case["record"])
+        for case in cases["invalid"]:
+            with self.subTest(case["name"]), self.assertRaises(ValueError):
+                tile_files.loads(case_file(case))
+
+    def test_a_small_file_takes_no_large_memory(self):
+        cases = json.loads((FIXTURES / "tile-cases.json").read_text())["invalid"]
+        for case in [c for c in cases if "limit" in c["name"] or "than the file has" in c["name"]]:
+            data = case_file(case)
+            tracemalloc.start()
+            try:
+                with self.subTest(case["name"]):
+                    self.assertRaises(ValueError, tile_files.loads, data)
+                    self.assertLess(tracemalloc.get_traced_memory()[1], 1_000_000)
+            finally:
+                tracemalloc.stop()
+
+    def test_a_terrain_window_over_the_limit_is_written_whole(self):
+        # A tile with a street across a very large area: its samples stay in the head, where they are as long as the file.
+        tile = sample_tile()
+        window = {k: v for k, v in tile["terrain"].items() if k != "absent"}
+        size = window["rows"] * window["columns"]
+        tile = dict(tile, terrain=dict(window, elevations=[122.5] * size))
+        for limit, streamed in ((size, True), (size - 1, False)):
+            with self.subTest(limit), patch.object(tile_trim, "TERRAIN_LIMIT", limit), patch.object(tile_binary, "TERRAIN_LIMIT", limit):
+                self.assertEqual("absent" in tile_trim.trim_terrain(tile)["terrain"], streamed)
+                data = tile_binary.encode(tile_trim.trim_terrain(tile))
+                self.assertEqual("elevations" not in tile_binary.Cursor(data).head["terrain"], streamed)
+                self.assertEqual(tile_binary.decode(data), tile_trim.trim_terrain(tile))
+
+    def test_a_record_the_readers_refuse_is_not_written(self):
+        for bad in (dict(geography={}), dict(shorelines=[None]), dict(terrain=[]), dict(vegetation=[1]), dict(architecture=[dict(parts=5)])):
+            with self.subTest(bad), self.assertRaises((ValueError, TypeError, AttributeError)):
+                tile_binary.encode(bad)
 
 
 class Damage(unittest.TestCase):

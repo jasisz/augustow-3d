@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {decodeTile, isBinaryTile} from '../src/tile-binary.js';
 import {parseTile} from '../src/tile-file.js';
+import {blockAt} from '../src/terrain-blocks.js';
 import {meshArrays} from '../src/mesh-arrays.js';
 import {computeTile} from '../src/geometry.js';
 import {mergeTiles} from '../src/hlod.js';
@@ -45,17 +46,51 @@ test('a tile file is read from any buffer', () => {
   assert.deepEqual(parseTile(bytes.slice().buffer), decodeTile(bytes));
 });
 
-test('a tile and a parent are built the same from both forms', () => {
+// `tile-decimals` has the same tile with heights of more decimals than the streams hold: its terrain is in the head.
+for (const name of ['tile', 'tile-decimals']) test(`a tile and a parent are built the same from both forms: ${name}`, () => {
   const info = {origin: [-2, 39], tile_size_m: 125, datum_m: 122.87, land_cover: true, lean: true, landmarkTiers: true};
-  const [binary, json] = [decodeTile(bytes), plain()];
+  const [binary, json] = ['ctb', 'json'].map(form => parseTile(readFileSync(new URL(`fixtures/${name}.${form}`, import.meta.url))));
+  assert.ok(json.terrain.present.blocks.includes(0) && json.terrain.elevations.every(Number.isFinite));
+  assert.deepEqual({...binary.terrain, elevations: [...binary.terrain.elevations]}, json.terrain);
   // The fixture also has a mesh with a missing corner, which no build draws, and a part that holds parts.
   json.architecture = [{...json.architecture[0], parts: json.architecture[0].parts.filter(part => !part.faces?.flat().some(v => v >= part.vertices.length))}];
   binary.architecture = [{...binary.architecture[0], parts: binary.architecture[0].parts.filter(part => !part.vertices)}];
   for (const tile of [json, binary]) { tile.column = tile.row = 0; tile.geography = tile.geography.filter(f => f.geometry); }
   assert.ok(json.architecture[0].parts.length === binary.architecture[0].parts.length && json.architecture[0].parts.length === 5);
   assert.deepEqual(computeTile(binary, info), computeTile(json, info));
-  const parent = child => computeTile(mergeTiles([child], {level: 1, column: 0, row: 0}), {...info, level: 1, dropBelow: 0.5, leafSize: 125, tile_size_m: 250, landmarkTiers: false});
+  // The street of the leaf to the west runs over ground nearest to this one, which leaves it out. The other has it.
+  const sibling = {version: 3, column: 0, row: 0, bbox: [-2, 39, -1.9981, 39.0011], buildings: [], context: [], land_cover: [],
+    geography: [{id: 'far', order: 9, geometry: {type: 'LineString', coordinates: [[-1.998, 39.0004], [-1.951, 39.0004], [-1.945, 39.0006]]}, properties: {kind: 'road', highway: 'residential', width: 6}}],
+    terrain: {...json.terrain, present: undefined, absent: undefined, elevations: json.terrain.elevations.map(z => z + 5)}};
+  const parent = child => computeTile(mergeTiles([structuredClone(sibling), {...child, column: 1}], {level: 1, column: 0, row: 0}), {...info, level: 1, dropBelow: 0.5, leafSize: 125, tile_size_m: 250, landmarkTiers: false});
   assert.deepEqual(parent(binary), parent(json));
+});
+
+const file = (head, streams) => {
+  const text = new TextEncoder().encode(typeof head === 'string' ? head : JSON.stringify(head));
+  const varint = value => { const out = []; for (; value > 127; value = Math.floor(value / 128)) out.push(value % 128 | 128); return [...out, value]; };
+  const all = [['HEAD', text, 0], ...TAGS.filter(tag => streams[tag]).map(tag => [tag, Uint8Array.from(streams[tag].flatMap(varint)), streams[tag].length])];
+  const out = [67, 84, 73, 76, 1, all.length, 0, 0], u32 = n => [n & 255, n >>> 8 & 255, n >>> 16 & 255, n >>> 24];
+  for (const [tag, body, count] of all) out.push(...tag.split('').map(c => c.charCodeAt()), ...u32(body.length), ...u32(count));
+  return Uint8Array.from([...out, ...all.flatMap(([, body]) => [...body])]);
+};
+const TAGS = 'MESH FACE VREF VERX VERY VERZ SREF SAMP TBLK TERR GEOM GPOS LAND LPOS TREE TNUM'.split(' ');
+
+// The record as the harness has it: a mesh as lists, null for an absent sample.
+function asWritten(tile) {
+  const triples = (values, map = v => v) => Array.from({length: values.length / 3}, (_, i) => [0, 1, 2].map(k => map(values[3 * i + k])));
+  for (const spec of tile.architecture ?? []) spec.parts = spec.parts.map(({grid, index, units, ...part}) => grid ? {...part, vertices: triples(grid, v => v / units), faces: triples(index)} : part);
+  if (tile.terrain) {
+    const {present, ...terrain} = tile.terrain;
+    tile.terrain = {...terrain, elevations: Array.from(terrain.elevations, (value, i) => !present || blockAt(present, Math.floor(i / terrain.columns), i % terrain.columns) ? value : null)};
+  }
+  return tile;
+}
+
+test('the cases shared with tests/test_tile_binary.py are taken or refused as there', () => {
+  const {valid, invalid} = JSON.parse(readFileSync(new URL('fixtures/tile-cases.json', import.meta.url)));
+  for (const {name, head, streams, record} of valid) assert.deepEqual(asWritten(parseTile(file(head, streams))), record, name);
+  for (const {name, head, streams} of invalid) assert.throws(() => parseTile(file(head, streams)), Error, name);
 });
 
 test('a damaged file throws and never hangs or takes memory', () => {
@@ -74,20 +109,10 @@ test('a damaged file throws and never hangs or takes memory', () => {
     // What still decodes has every index in range.
     for (const {parts} of tile.architecture ?? []) for (const part of parts ?? []) if (part.index) assert.ok(part.index.every(v => v < part.grid.length / 3));
   }
-  // A directory that promises more numbers than there are bytes, and a mesh of more vertices than the file has.
+  // A directory that promises more numbers than there are bytes.
   const greedy = bytes.slice(), view = new DataView(greedy.buffer);
   view.setUint32(8 + 12 + 8, 0xffffffff, true);
   assert.throws(() => decodeTile(greedy), /damaged stream/);
-  const file = (head, streams) => {
-    const text = new TextEncoder().encode(JSON.stringify(head)), all = [['HEAD', text, 0], ...streams.map(([tag, body]) => [tag, Uint8Array.from(body), body.filter(b => b < 128).length])];
-    const out = [67, 84, 73, 76, 1, all.length, 0, 0], u32 = n => [n & 255, n >>> 8 & 255, n >>> 16 & 255, n >>> 24];
-    for (const [tag, body, count] of all) out.push(...tag.split('').map(c => c.charCodeAt()), ...u32(body.length), ...u32(count));
-    return Uint8Array.from([...out, ...all.flatMap(([, body]) => [...body])]);
-  };
-  const mesh = {mesh_units_per_m: 10, architecture: [{parts: [{kind: 'mesh', mesh: 1}]}]};
-  assert.throws(() => decodeTile(file(mesh, [['MESH', [0xfc, 0xff, 0xff, 0xff, 7, 1, 0]], ['VREF', [0, 0]]])), /VREF ends early/);
-  assert.throws(() => decodeTile(file({terrain: {rows: 90000, columns: 90000, scale: 100}}, [])), /terrain/);
-  assert.deepEqual(decodeTile(file({terrain: null, land_cover: [], vegetation: []}, [])), {terrain: null, land_cover: [], vegetation: []});
 });
 
 test('tree identifiers follow from the position as Python rounds it', () => {

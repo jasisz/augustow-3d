@@ -67,9 +67,11 @@ When every tree of a tile is a Point on the grid with an order and flat properti
 
 ## Terrain
 
-`terrain` in the head keeps its window and gains `scale` (100 or 1000 per metre). A grid that does not fit one of these exactly stays in the head. A sample is predicted from its western, northern and north-western neighbours as `(3 w + 3 n - 2 nw + 2) >> 2`, in the first row by the western one, in the first column by the northern one.
+`terrain` in the head keeps its window and gains `scale` (100 or 1000 per metre). A grid that does not fit one of these exactly stays in the head, in the form it has in a JSON tile. A sample is predicted from its western, northern and north-western neighbours as `(3 w + 3 n - 2 nw + 2) >> 2`, in the first row by the western one, in the first column by the northern one.
 
 The runs of a [trimmed terrain](SCENES.md#trimmed-tiles) are in `TBLK` instead of `terrain.blocks`. For the prediction an absent sample repeats its western neighbour, in the first column the northern one.
+
+A window has at most 2^24 samples, such as 20 × 20 km at 5 m, because a small file can stand for a large window and a reader takes the memory for all of it. A larger one is not trimmed and stays in the head, where every sample is in the file. Samples lie within ±134,217,726 units.
 
 ## Packs
 
@@ -83,7 +85,7 @@ Files are named by the SHA-256 of their bytes, as JSON tiles are, and `./city ve
 
 Compression still matters: it took 58 to 84% off the bundles measured, most of it off the head. Hosts choose what to compress by content type, and `application/octet-stream`, the usual guess for an unknown ending, is commonly left out. Serve `.ctb` under a type your host compresses.
 
-Cloudflare compresses only the types on [its list](https://developers.cloudflare.com/speed/optimization/content/compression/). The one there for general binary data is `application/x-protobuf`. A `.ctb` file is not a protocol buffer: the type is only a label the host knows, and the viewer does not look at it. With a [`_headers` file](DEPLOY.md):
+Cloudflare compresses only the types on [its list](https://developers.cloudflare.com/speed/optimization/content/compression/). No type on it says "binary tile", so there is a workaround: serve `.ctb` as `application/x-protobuf`, which is on the list. **This is not the format's own type.** A `.ctb` file is not a protocol buffer, and the viewer does not look at the type. Use it only for a host that compresses nothing but the types it lists; where you can choose what is compressed, `application/octet-stream` is the honest type. With a [`_headers` file](DEPLOY.md):
 
 ```text
 /generated/:scene/*.ctb
