@@ -80,7 +80,8 @@ def _drum_mesh(part):
     return _turned(points, part.get("yaw", 0), part["center"]), np.array(faces)
 
 
-def _mesh_of(part):
+def mesh_of(part):
+    """(vertices, faces) of a mesh, box or drum, or None for another part."""
     if part["kind"] == "mesh":
         return np.array(part["vertices"], float), np.array(part["faces"], int)
     if part["kind"] == "box":
@@ -431,7 +432,7 @@ def _hide(pairs, facets, meshes, sight, round_parts):
 
 
 def _solids(parts):
-    return {k: mesh for k, part in enumerate(parts) if (mesh := _mesh_of(part)) is not None}
+    return {k: mesh for k, part in enumerate(parts) if (mesh := mesh_of(part)) is not None}
 
 
 def _light_fades(part):
