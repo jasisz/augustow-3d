@@ -4455,6 +4455,9 @@ for _e in E:                                       # windows drawn in the line o
 print(sum(_moved.values()), "windows put back on the wall of", len(_moved), "houses")
 print(sum(_smoothed.values()), "slices smoothed on", len(_smoothed), "houses")
 
+for _e in E:                                       # the sides in one order, so every run writes the same file
+    if isinstance(_f := _e["params"].get("facades"), dict):
+        _e["params"]["facades"] = {_s: _f[_s] for _s in sorted(_f, key=lambda s: (("front", "right", "back", "left").index(s) if s in ("front", "right", "back", "left") else 9, s))}
 path = "architecture.json"
 old = json.load(open(path))
 keep = [e for e in old if e["recipe"] not in ("town_house", "estate_block")]
