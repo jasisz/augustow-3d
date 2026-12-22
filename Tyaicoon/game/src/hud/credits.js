@@ -1,5 +1,5 @@
 import './credits.css';
-import {tr} from '../locale.js';
+import {tr, trData} from '../locale.js';
 import {citySources,factDateLabel,readableDate,sourceWords,webLink} from './credit-sources.js';
 import three from '../../node_modules/three/LICENSE?raw';
 import bvh from '../../node_modules/three-mesh-bvh/LICENSE?raw';
@@ -42,18 +42,6 @@ async function register(root, profile, data, scene) {
     if (profile.adaptation) intro.append(el('p',profile.adaptation));
     intro.append(el('p',tr('Third-party data, references, trademarks and software retain their own terms.')));
     if (webLink(profile.repository)) intro.append(link(profile.harness+' · GPL-3.0-or-later', profile.repository));
-  }
-  const contributors = el('section');
-  for (const card of profile?.cards ?? []) {
-    const person = contributorLink(card);
-    if (!person) continue;
-    const row = el('p');
-    row.append(person, document.createTextNode(' · ' + card[0]));
-    contributors.append(row);
-  }
-  if (contributors.childElementCount) {
-    contributors.prepend(el('h3',tr('Contributors')));
-    root.append(contributors);
   }
   if (data.sources?.some(s => /openstreetmap/i.test([s.name,s.url].join(' '))) || profile?.usesOSM)
     intro.append(el('h3',tr('Geography')),link(tr('© OpenStreetMap contributors'),'https://www.openstreetmap.org/copyright'),
@@ -109,94 +97,150 @@ async function register(root, profile, data, scene) {
   }
 }
 
-export function openCredits({profile,data,scene,reducedMotion}) {
+// Keep the whole roll in the accessibility tree. No timers run while reading.
+function compose(roll, profile, people) {
+  const groups = profile.groups ?? {};
+  const author = [profile.role,profile.author,profile.authorUrl || profile.linkedin];
+  const known = new Set();
+  function unique(rows) {
+    return rows.filter(([,name,url])=>{
+      const key = url || name;
+      if (known.has(key)) return false;
+      known.add(key);
+      return true;
+    });
+  }
+  const local = unique([author,...(groups.people ?? []),...people.city]);
+  const engine = unique(people.engine);
+  function group(title, rows, cls='') {
+    if (!rows?.length) return;
+    const block = el('section',null,cls);
+    block.append(el('h2',title));
+    for (const row of rows) {
+      const item = el('article');
+      const heading = el('h3');
+      heading.append(contributorLink(row) ?? row[1]);
+      item.append(heading,el('p',trData(row[0])));
+      if (row === author && profile.authorUrl && profile.linkedin && webLink(profile.linkedin))
+        item.append(link('LinkedIn',profile.linkedin));
+      block.append(item);
+    }
+    roll.append(block);
+  }
+  group(tr('City team'),local,'film-people');
+  group(tr('Engine contributors'),engine,'film-people');
+  group(tr('Credits'),profile.cards?.filter(row=>!profile.repository || row[1]!==profile.harness));
+  const projects = [];
+  if (profile.repository)
+    projects.push([tr('City construction & game engine'),profile.harness,profile.repository]);
+  if (profile.cityRepository) projects.push([tr('City repository'),profile.city,profile.cityRepository]);
+  group(tr('Projects'),projects);
+  group(tr('Models & tools'),groups.tools);
+  group(tr('Data sources'),groups.data);
+  group(tr('Acknowledgements'),groups.thanks);
+}
+
+export function openCredits({profile,data,scene,reducedMotion,title}) {
   const dialog = el('dialog',null,'film');
   dialog.setAttribute('aria-label',tr('Who made it?'));
   dialog.innerHTML = `
-    <header><span class="film-label">${tr('Who made it?')}</span><button class="film-close" aria-label="${tr('Back to map')}" autofocus>×</button></header>
-    <div class="film-stage">
-      <section class="film-author">
-        <p class="film-label"></p><h2></h2>
-      </section>
-      <div class="film-reel">
-        <div class="film-star" aria-hidden="true">✦</div>
-        <div class="film-page"></div>
-        <div class="film-player">
-          <button aria-label="${tr('Previous credit')}">‹</button><button class="film-play"></button>
-          <span class="film-count"></span><button aria-label="${tr('Next credit')}">›</button>
-        </div>
-      </div>
-      <section class="film-list" hidden tabindex="0" aria-label="${tr('Data and licences')}"></section>
-    </div>
-    <footer><button class="film-switch" aria-expanded="false">${tr('Data & licences')}</button></footer>`;
+    <header><span>${tr('Credits')}</span><button class="film-close" aria-label="${tr('Back to map')}" autofocus>${tr('Back to map')} <b aria-hidden="true">×</b></button></header>
+    <div class="film-title"></div>
+    <div class="film-roll" tabindex="0" role="region" aria-label="${tr('Credits')}"></div>
+    <section class="film-list" hidden tabindex="0" aria-label="${tr('Data and licences')}"></section>
+    <footer>
+      <button class="film-play">${tr('Play credits')}</button>
+      <button class="film-next" aria-label="${tr('Next credit')}" title="${tr('Next section')}">↓</button>
+      <button class="film-switch" aria-expanded="false">${tr('Data & licences')}</button>
+    </footer>`;
   const find = selector => dialog.querySelector(selector);
-  const list = find('.film-list'), reel = find('.film-reel'), toggle = find('.film-switch');
-  const cityRepo = webLink(profile?.cityRepository);
-  if (cityRepo?.startsWith('https://')) {
-    const label = new URL(cityRepo).hostname === 'github.com' ? tr('City on GitHub') : tr('City repository');
-    find('footer').append(link(label+' ↗',cityRepo));
+  const roll = find('.film-roll'), list = find('.film-list'), toggle = find('.film-switch');
+  const play = find('.film-play'), next = find('.film-next');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const hasReel = !!(profile?.groups || profile?.cards?.length);
+  find('.film-title').textContent = profile?.city || title || data.title;
+  if (hasReel) compose(roll,profile,__CREDIT_PEOPLE__);
+  let frame = 0, loaded = false;
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = tr('Play credits');
+    play.classList.remove('playing');
   }
-  const pages = profile?.cards ?? [];
-  const page = find('.film-page'), [prev,play,next] = dialog.querySelectorAll('.film-player button');
-  let i = 0, paused = reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches, loaded = false;
-  function playback() {
-    play.setAttribute('aria-label',paused?tr('Play credits'):tr('Pause credits'));
-    play.textContent = paused?'▶':'Ⅱ';
-    page.classList.toggle('paused',paused);
+  function controls() {
+    pause();
+    play.hidden = roll.hidden || reducedMotion || motion.matches;
+    next.hidden = roll.hidden;
   }
-  function show(index) {
-    i = (index+pages.length)%pages.length;
-    const [role,names] = pages[i];
-    const panel = el('div'), credit = el('strong');
-    const person = contributorLink(pages[i]);
-    if (person) person.onfocus = () => { paused = true; playback(); };
-    credit.append(person ?? names);
-    panel.append(el('p',role,'film-label'),credit);
-    page.replaceChildren(panel);
-    find('.film-count').textContent = String(i+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
-    playback();
+  const atEnd = () => roll.scrollTop + roll.clientHeight >= roll.scrollHeight-1;
+  function position() {
+    const end = atEnd();
+    if (end === next.classList.contains('back')) return;
+    next.classList.toggle('back',end);
+    next.textContent = end ? '↑' : '↓';
+    next.title = end ? tr('Back to top') : tr('Next section');
+    next.setAttribute('aria-label',end ? tr('Back to top') : tr('Next credit'));
   }
-  function step(n) { paused = true; show(i+n); }
-  page.addEventListener('animationend',e=>{
-    if (e.animationName==='credit-cycle' && !paused && !reel.hidden && dialog.open) show(i+1);
-  });
-  prev.onclick = () => step(-1);
-  next.onclick = () => step(1);
-  play.onclick = () => { paused = !paused; playback(); };
+  play.onclick = () => {
+    if (frame) return pause();
+    if (atEnd()) roll.scrollTop = 0;
+    let y = roll.scrollTop, last = performance.now();
+    function advance(now) {
+      y += Math.min(100,now-last)*.032;
+      last = now;
+      roll.scrollTop = y;
+      if (atEnd()) pause();
+      else frame = requestAnimationFrame(advance);
+    }
+    play.textContent = tr('Pause credits');
+    play.classList.add('playing');
+    frame = requestAnimationFrame(advance);
+  };
+  function jump(direction) {
+    pause();
+    const stops = [...roll.querySelectorAll('section')].map(node=>node.offsetTop);
+    if (direction > 0) roll.scrollTop = atEnd() ? 0 : (stops.find(y=>y>roll.scrollTop+2) ?? roll.scrollHeight);
+    else roll.scrollTop = stops.reverse().find(y=>y<roll.scrollTop-2) ?? 0;
+  }
+  next.onclick = () => jump(1);
+  roll.addEventListener('pointerover',event=>{ if (event.target.closest('a')) pause(); });
+  roll.addEventListener('scroll',position,{passive:true});
+  for (const event of ['pointerdown','wheel','focusin']) roll.addEventListener(event,pause,{passive:true});
   function sources(on) {
-    dialog.classList.toggle('reading',on);
+    pause();
     list.hidden = !on;
-    reel.hidden = on;
-    toggle.textContent = on?tr('Back to credits'):tr('Data & licences');
+    roll.hidden = on;
+    toggle.textContent = on ? tr('Back to credits') : tr('Data & licences');
     toggle.setAttribute('aria-expanded',String(on));
+    controls();
     if (on && !loaded) {
       loaded = true;
       register(list,profile,data,scene);
     }
-    if (on) list.focus({preventScroll:true});
+    (on ? list : roll).focus({preventScroll:true});
   }
   dialog.onkeydown = event => {
     event.stopPropagation();
-    if (reel.hidden) return;
+    if (roll.hidden) return;
     if (['ArrowLeft','ArrowRight'].includes(event.key)) {
       event.preventDefault();
-      step(event.key==='ArrowLeft'?-1:1);
-    }
+      jump(event.key==='ArrowRight' ? 1 : -1);
+    } else if (['Tab','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(event.key)) pause();
   };
   find('.film-close').onclick = () => dialog.close();
   toggle.onclick = () => sources(list.hidden);
-  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  motion.addEventListener('change',controls);
+  dialog.addEventListener('close',()=>{
+    pause();
+    motion.removeEventListener('change',controls);
+    dialog.remove();
+  },{once:true});
   document.body.append(dialog);
   dialog.showModal();
-  if (!profile || !pages.length) {
-    find('.film-author').hidden = toggle.hidden = true;
-    return sources(true);
+  controls();
+  if (hasReel) position();
+  if (!hasReel) {
+    toggle.hidden = true;
+    sources(true);
   }
-  const author = find('.film-author');
-  author.querySelector('p').textContent = profile.role;
-  author.querySelector('h2').textContent = profile.author.replace(' ','\n');
-  if (webLink(profile.linkedin)) author.append(link('LinkedIn ↗',profile.linkedin));
-  if (webLink(profile.authorUrl)) author.append(link(tr('Profile')+' ↗',profile.authorUrl));
-  if (webLink(profile.repository)) author.append(link(profile.harness+' ↗',profile.repository));
-  show(0);
 }

@@ -12,7 +12,7 @@ import {landmarkGeometry} from '../src/architecture.js';
 import {computeTile, mosaicSampler} from '../src/geometry.js';
 import {mergeTiles} from '../src/hlod.js';
 import {pointInRings} from '../src/hydrography.js';
-import {createPackCache, tileFileUrl} from '../src/tile-pack.js';
+import {createPackSource, tileFileUrl} from '../src/tile-pack.js';
 import {renderSize} from '../src/tiles.js';
 
 const bytes = new Uint8Array(readFileSync(new URL('fixtures/tile.ctb', import.meta.url)));
@@ -170,16 +170,16 @@ test('a parent joins the pieces its leaves have of a parcel, whichever form they
   }
 });
 
-test('a member of a binary pack is fetched as its own bytes', async () => {
-  const pack = new Uint8Array(8 + 2 * bytes.length + 2);
+test('the members of a binary pack are cut out as their own bytes', async () => {
+  const pack = new Uint8Array(8 + 2 * bytes.length);
   pack.set([67, 84, 80, 75, 1]);
-  pack.set(bytes, 8); pack.set(bytes, 8 + bytes.length); pack.set([123, 125], 8 + 2 * bytes.length);
-  const cache = createPackCache({fetchImpl: async () => new Response(pack)});
-  const entry = {file: 'tile.ctb', props: 'props.json', pack: {file: 'pack.ctb', tile: [8 + bytes.length, bytes.length], props: [8 + 2 * bytes.length, 2]}};
-  const get = async field => parseTile(await (await cache.fetchTile(tileFileUrl(entry, field, name => `https://x/${name}`))).arrayBuffer());
-  assert.deepEqual(await get('file'), decodeTile(bytes));
-  assert.deepEqual(await get('props'), {});
-  assert.equal(cache.stats.requests, 1);
+  pack.set(bytes, 8); pack.set(bytes, 8 + bytes.length);
+  const source = createPackSource({fetch: async () => new Response(pack)});
+  const get = async offset => parseTile(await source.fetchMember(tileFileUrl(
+    {file: 'tile.ctb', pack: {file: ['pack.ctb', offset, bytes.length]}}, 'file', name => `https://x/${name}`)));
+  assert.deepEqual(await Promise.all([get(8), get(8 + bytes.length)]), [decodeTile(bytes), decodeTile(bytes)]);
+  assert.equal(source.stats.downloads, 1);
+  source.dispose();
 });
 
 test('elements of a mesh weld corners within a millimetre, whatever the order of their coordinates', () => {

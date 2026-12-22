@@ -79328,6 +79328,8 @@
    }
   },
   "building-osm-way-439600708": {
+   "absent": true,
+   "evidence": "Not a building of its own: the map keeps here the rest of an older outline of Portowa 14, a strip behind the house and one along its side; on Street View of September 2024 that strip is the open porch of no. 14 on brick piers under the end of its red roof, now part of the model of the house.",
    "height_m": 7.6,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
@@ -129580,7 +129582,7 @@
   },
   "seasons": true,
   "weather": {
-   "snow": {
+   "report": {
     "provider": "open-meteo",
     "lat": 53.8436,
     "lon": 22.9797,

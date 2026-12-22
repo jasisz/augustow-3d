@@ -38,7 +38,7 @@ def transfer(origin, donor, out, origin_archive=None):
                 raise ValueError("Published archive does not match the origin manifest")
         archive_hash = digest(origin_archive)
     if any(t.get("pack") for m in (original, incoming) for t in m["tiles"]):
-        raise ValueError("Unpack the tile packs first (harness/tile_packs.py unpack)")
+        raise ValueError("Unpack the tile packs first (python -m harness.tile_packs unpack <bundle>)")
     a, b = keyed(original), keyed(incoming)
     if (
         set(a) != set(b)

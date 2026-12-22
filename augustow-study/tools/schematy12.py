@@ -95,6 +95,16 @@ def flat(rect, color, y):
     return dict(kind="flat", rect_m=rect, ridge_m=y, color=color)
 
 
+def unlined(out):
+    """Leave out the thin line of trim under the eave: beneath an overhanging slope it would lie on top of the roof."""
+    for e in out:
+        p = e["params"]
+        facades = p.setdefault("facades", {})
+        for side in {"front", *facades, *(p.get("blank") or [])}:
+            facades[side] = dict(facades.get(side) or {}, plain=True)
+    return out
+
+
 def bare(**k):
     """A front with nothing but its own blocks."""
     return dict(dict(storeys=[], front=dict(doors=[], balconies=[]), cornice=dict(height_m=.02), chimneys=[]), **k)
@@ -342,8 +352,10 @@ def entries(h):
        annexes=[dict(rect_m=[8.05, 11.6, 4.0, 8.4], height_m=2.2, color=gr)],
        roof=dict(overhang_m=0, parts=[flat([0, 8.0, 0, 8.0], dsheet, 3.65)], dormers=[]), blank=["left", "right", "back"], blocks=b, **bare())
 
-    red, bre, tan, rt = "#8f3024", "#935a30", "#b48c5a", "#a2343a"
-    b = [slab(0, .75, -.03, 0, .2, 2.5, red, pattern="timber_upright"), slab(.75, 2.4, -.03, 0, .2, 2.5, bre, pattern="timber_upright"), slab(2.4, 8.4, -.03, 0, .2, 2.5, red, pattern="timber_upright")]
+    red, bre, tan, rt = "#8f3024", "#a8682c", "#b48c5a", "#a2343a"
+    b = [slab(0, 1.73, -.03, 0, .2, 2.5, red, pattern="timber_upright"), slab(1.73, 2.6, -.03, 0, .2, 2.5, bre, pattern="timber_upright"), slab(2.6, 8.4, -.03, 0, .2, 2.5, red, pattern="timber_upright")]
+    b += [slab(t, t + .12, -.05, 0, 1.0, 2.5, "#2f5a40") for t in (2.96, 4.19, 5.42)]
+    b += [slab(3.82, 3.88, .28, .45, 3.2, 4.0, WHITE)]                         # the bar of the dormer window
     b += pane(1.1, .5, 1.6, 2.1, WHITE, 1, d=-.03) + pane(8.0, .45, 1.6, 2.1, WHITE, 1, d=-.03)
     for t in (3.65, 4.85):
         b += pane(t, 1.0, 1.05, 2.1, WHITE, 2, d=-.03) + [slab(t - .5, t + .5, -.125, 0, 1.55, 1.6, WHITE)]
@@ -351,16 +363,16 @@ def entries(h):
     b += stairs(6.8, 7.8, .2, 1, "#a8a29a", d=-.03) + [slab(8.45, 9.7, 6.95, 9.0, 0, 2.6, "#6a4a34", pattern="timber"), sheet(8.4, 9.75, 6.95, 9.0, 3.1, 2.65, "#7a3430", "t", over=.12)] + pane(9.05, .9, 1.0, 2.1, WHITE, 2, d=6.95)
     b += [dict(rect_m=[t, t + w, -2.6, -1.5], from_m=0, to_m=y, shape="bush", color="#7a8a3a", top="#d6b93a") for t, w, y in ((1.8, 1.3, 1.3), (5.2, 1.2, 1.2))]
     q8("439609551", "Czerwony domek z białą lukarną, ul. Kwaśna 4",
-       "a little timber house in a garden of golden flowers: the front boarded upright in dark red with a strip of brown, white "
-       "windows of small panes, a door of orange wood, two tiny square windows at the ends; a roof of red pressed tiles that "
+       "a little timber house in a garden of golden flowers: the front boarded upright in dark red with a wide strip of honey-coloured "
+       "boards, white windows of small panes between dark green posts, a door of orange wood, two tiny square windows at the ends; a roof of red pressed tiles that "
        "flattens over the front, with a white dormer in it and a brick chimney; the gable of tan boards and a long wing behind "
        "with a brown glazed porch at the side. Seen: the front and the northern side from Kwaśna, August 2024; the rest is a guess.",
-       colors(tan, rt, WHITE, "#8a8478", chimney="#a8764a", gable=tan), walls="timber", eave_m=2.6, plinth_m=.2, anchors=dict(front=[22.9762728, 53.8475426]),
+       colors(tan, rt, WHITE, "#8a8478", chimney="#a8764a", gable=tan, trim=WHITE), walls="timber", eave_m=2.6, plinth_m=.2, anchors=dict(front=[22.9762728, 53.8475426]),
        roof=dict(overhang_m=.45, parts=[dict(kind="gable", ridge="parallel", ridge_m=5.7, rect_m=[0, 8.4, 0, 6.9], color=rt, gable_windows=dict(count=1, width_m=.7, height_m=1.0, sill_m=3.5)),
                                         dict(kind="gable", ridge="perpendicular", ridge_m=5.5, rect_m=[2.3, 8.5, 5.0, 14.2], color=rt)],
-                 dormers=[dict(t_m=5.5, width_m=2.9, height_m=1.15, kind="shed", color="#ece8e0")]),
+                 dormers=[dict(t_m=3.85, width_m=1.95, height_m=1.2, kind="shed", color="#f1efe8")]),
        annexes=[dict(rect_m=[8.55, 10.0, 6.8, 9.2], height_m=2.4, color="#6a4a34")],
-       facades=dict(right=dict(openings=[dict(at_m=4.6, width_m=.8, sill_m=1.0, height_m=1.2, frame=WHITE)])), blocks=b, **bare(chimneys=[dict(t_m=5.6, d_m=3.9, top_m=6.3, size_m=[.6, .5])]))
+       facades=dict(right=dict(openings=[dict(at_m=4.6, width_m=.8, sill_m=1.0, height_m=1.2, frame=WHITE)])), blocks=b, **bare(chimneys=[dict(t_m=3.7, d_m=3.7, top_m=6.4, size_m=[.55, .5])]))
 
     pav, mans, post = "#cdc1b0", "#5c443a", "#3a2620"
     b = [dict(shape="loft", axis="d", rect_m=[-.35, 22.05, -.5, .55], from_m=2.8, to_m=4.5, ends_m=[[-.35, 22.05, 2.8, 2.95], [-.35, 22.05, 4.35, 4.5]], color=mans, top=mans)]
@@ -831,4 +843,4 @@ def entries(h):
                                          dict(kind="gable", ridge="parallel", ridge_m=6.2, eave_m=4.75, rect_m=[7.0, 36.9, 53.4, 65.6], color=frr, gable=fw, verge_m=[0, .25])], dormers=[]),
          facades=dict(back=dict(openings=sidew(4, 6.0, 40.0, (1.0,))), right=dict(openings=sidew(4, 4.2, 4.0, (1.2, 4.6)))), blocks=b,
          **bare(chimneys=[dict(t_m=35.6, d_m=10.0, top_m=14.6), dict(t_m=43.5, d_m=8.8, top_m=14.6)]))
-    return out
+    return unlined(out)

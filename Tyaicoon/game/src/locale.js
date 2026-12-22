@@ -36,6 +36,9 @@ export function trData(text) {
   return (dictionaries[current].phrases ?? []).reduce((words, [pattern, to]) => words.replace(pattern, to), String(text ?? ''));
 }
 
+// A table of texts under names of their own, for a module that keeps its English that way (hud/weather-text.js).
+export const words = name => entry(name) ?? {};
+
 // trn(n, '{n} floor', '{n} floors'): the form for a count. A dictionary keeps its forms under the plural text, one per
 // category of Intl.PluralRules: {one, few, many, other} in Polish. {n} is the formatted count.
 export function trn(n, one, many, params) {
