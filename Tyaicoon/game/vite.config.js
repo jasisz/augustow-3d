@@ -139,8 +139,10 @@ function assetGuard() {
     }
     const list = files => [...files].sort().map(file => '/' + file);
     const words = {updating: tr('The map is being updated. It will open in a moment.'), slow: tr('Loading takes longer than usual.'), reload: tr('Reload')};
-    return [{tag: 'script', children: `(function(){${code};assetGuard.guardAssets(window,${JSON.stringify({needed: list(needed), others: list(others), words})
-      .replaceAll('<', '\\u003c')});})();`, injectTo: 'head-prepend'}];
+    const guard = `(function(){${code};assetGuard.guardAssets(window,${JSON.stringify({needed: list(needed), others: list(others), words})
+      .replaceAll('<', '\\u003c')});})();`;
+    // After the character set, which browsers look for in the first 1024 bytes only, and before anything that can fail.
+    return html.replace(/<meta charset=[^>]*>/i, '').replace(/<head>/i, () => `<head>\n    <meta charset="UTF-8" />\n    <script>${guard}</script>`);
   }}};
 }
 
