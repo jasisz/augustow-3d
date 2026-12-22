@@ -16,7 +16,8 @@ from schematy12 import bare, unlined, wedge
 from schematy13 import face
 from schematy15 import body, pitch
 
-DATES = {"245870195": (2012, 2017, "new corner house of smooth plaster, its corner cut under a gable of its own"),
+DATES = {"244868315": (1840, 1900, "low classicising house beside a pavilion with a gable, one half of a symmetrical row"), "245869499": (1985, 2002, "corner house with plastered gables and a cut corner"),
+         "245870195": (2012, 2017, "new corner house of smooth plaster, its corner cut under a gable of its own"),
          "245869498": (1998, 2008, "corner house of three storeys with arched gables and porches on piers")}
 
 
@@ -301,11 +302,195 @@ def bank(town):
          roof=dict(overhang_m=0.0, dormers=[], parts=[dict(kind="gable", ridge="perpendicular", ridge_m=14.45, eave_m=10.87, rect_m=[.75, 8.25, 6, D], color=sheet, verge_m=[0, .25])]), blocks=b, **bare())
 
 
+def arched(line, c, half, y0, spring, frame, glass, *, hood=None):
+    """A round-headed window of two leaves, with a hood moulding of short straight pieces above it."""
+    ring = [(cos(pi * k / 8), sin(pi * k / 8)) for k in range(9)]
+    b = [face(line, [(c - half - .07, y0 - .07), (c + half + .07, y0 - .07), *((c + (half + .07) * x, spring + (half + .07) * y) for x, y in ring)], frame, out=.05),
+         face(line, [(c - half, y0), (c + half, y0), *((c + half * x, spring + half * y) for x, y in ring)], glass, out=.07, near=.02),
+         on(line, c - .035, c + .035, y0, spring + half - .02, frame, out=.09, near=.03), on(line, c - half, c + half, spring - .03, spring + .04, frame, out=.088, near=.03)]
+    if hood:
+        for (x0, y0_), (x1, y1_) in zip(ring, ring[1:]):
+            b.append(face(line, [(c + (half + .33) * x0, spring + (half + .33) * y0_), (c + (half + .45) * x0, spring + (half + .45) * y0_), (c + (half + .45) * x1, spring + (half + .45) * y1_), (c + (half + .33) * x1, spring + (half + .33) * y1_)], hood, out=.12))
+    return b
+
+
+def surround(line, a, z, y0, y1, trim, *, sill=True):
+    """A flat moulded frame with a keystone and a sill."""
+    b = [on(line, a - .2, z + .2, y0 - (.05 if sill else 0), y1 + .22, trim, out=.045), on(line, (a + z) / 2 - .13, (a + z) / 2 + .13, y1 + .18, y1 + .36, trim, out=.09)]
+    return b + ([on(line, a - .26, z + .26, y0 - .2, y0 - .06, "#b9b6ae", out=.12)] if sill else [])
+
+
+def steps(line, a, z, top, n, color, rail, run=.32):
+    """Outside steps down to the pavement from a door at the level `top`, with a sloping rail on each side."""
+    b = [on(line, a, z, -.3, top - .02 - top * k / n, color, out=.45 + run * k, near=0) for k in range(n)]
+    far = .45 + run * (n - .6)
+    for s in (a + .03, z - .05):                                      # a hand rail falling with the flight (on the front line)
+        for low in (.4, .82):
+            b.append(slab(s, s + .03, -far, -.05, .02 + low, top + low + .04, rail, shape="loft", axis="d", ends_m=[[s, s + .03, .04 + low, .08 + low], [s, s + .03, top + low, top + low + .04]]))
+        b += [slab(s, s + .03, -far, -far + .04, -.2, .9, rail), slab(s, s + .03, -.42, -.38, 0, top + .74, rail)]
+    return b
+
+
+PALE, TRIM, MOSS, ROOF, FRAME, GLASS_, IRON, FOOT, STONE = "#dfddd6", "#f0eee8", "#dcd2ad", "#454b51", "#f1efea", "#4f5c63", "#33353a", "#a5a7a5", "#a8a6a0"
+
+
+def pavilion_front(P, *, flowers=True):
+    """The dressed gable front of one of the twin pavilions, `P` metres wide, on the line d = 0."""
+    pale, trim, moss, roof, frame, glass, iron, foot, stone = PALE, TRIM, MOSS, ROOF, FRAME, GLASS_, IRON, FOOT, STONE
+    front, high = ((0, 0), (P, 0)), 7.65
+    b = [on(front, 0, P, .55, high, pale, out=.04)] + [on(front, .02, P - .02, y, y + .025, "#c4c1b8", out=.05, near=.02) for y in (1.05, 1.5, 1.95, 2.4, 2.85, 3.3, 3.75)]
+    b += [on(front, -.05, P + .05, 4.26, 4.42, trim, out=.12), on(front, -.03, P + .02, -.2, .56, foot, out=.07)]
+    # The gable to the street: a raking cornice on small teeth over plastered pilasters with blocks of cream.
+    mid, peak = P / 2, 9.5
+    rise = (peak - high) / mid
+    b += [face(front, [(0, high - .02), (P, high - .02), (mid, peak)], pale, out=.04, near=-.3)]
+    for q in (-1, 1):
+        for low, top, out, color in ((-.2, .02, .3, roof), (-.36, -.18, .2, trim)):
+            ends = [(mid + q * (mid + .28), high - .28 * rise), (mid, peak)]
+            pts = [(ends[0][0], ends[0][1] + low), (ends[1][0], ends[1][1] + low), (ends[1][0], ends[1][1] + top), (ends[0][0], ends[0][1] + top)]
+            b.append(face(front, pts if q < 0 else [pts[1], pts[0], pts[3], pts[2]], color, out=out, near=-.1))
+        for k in range(1, 13):
+            s = mid + q * mid * k / 13
+            y = peak - rise * abs(s - mid) - .47
+            b.append(on(front, s - .06, s + .06, y, y + .12, trim, out=.13, near=0))
+        a = .12 if q < 0 else P - .54
+        b += [on(front, a, a + .42, 4.42, 7.05, trim, out=.1), on(front, a - .06, a + .48, 7.05, 7.25, trim, out=.17)]
+        b += [on(front, a + .05, a + .37, 5.0 + .42 * k, 5.28 + .42 * k, moss, out=.14, near=.05) for k in range(5)]
+    for c in (1.93, mid, 6.62):
+        b += arched(front, c, .42, 5.18, 6.22, frame, glass, hood="#8f918f")
+    for c in (1.93, 6.62):
+        b += [on(front, c - .62, c + .62, 5.0, 5.1, stone, out=.14), face(front, [(c - .45, 4.68), (c, 4.5), (c + .45, 4.68), (c, 4.86)], moss, out=.08)]
+    b += [on(front, 3.42, 3.62, 4.42, 7.2, moss, out=.1), on(front, 5.03, 5.23, 4.42, 7.2, moss, out=.1), on(front, 3.25, 5.4, 7.14, 7.38, trim, out=.18), face(front, [(3.2, 7.38), (5.45, 7.38), (mid, 8.3)], trim, out=.2), face(front, [(3.55, 7.45), (5.1, 7.45), (mid, 8.1)], pale, out=.21, near=.1)]
+    b += [on(front, mid - .42, mid + .42, 4.3, 5.18, frame, out=.06)]                                  # the balcony door goes down to the slab
+    t0, t1 = 2.95, 5.75
+    b += [slab(t0, t1, -1.0, 0, 4.1, 4.26, "#cfccc4"), slab(t0 - .05, t1 + .05, -1.05, 0, 4.26, 4.32, "#8d8a83")]
+    for t in (3.2, 5.4):
+        b += [slab(t, t + .1, -.75, 0, 3.92, 4.1, iron), slab(t, t + .1, -.4, 0, 3.7, 3.92, iron)]
+    b += [slab(t0, t1, -1.0, -.96, y, y + .04, iron) for y in (4.4, 5.2)] + [slab(t, t + .04, -1.0, 0, y, y + .04, iron) for t in (t0, t1 - .04) for y in (4.4, 5.2)]
+    b += [slab(t0 + .14 * k, t0 + .14 * k + .02, -1.0 - (.05 if k % 2 else 0), -.97, 4.32, 5.2, iron) for k in range(21)] + [slab(t, t + .02, -.95 + .16 * k, -.93 + .16 * k, 4.32, 5.2, iron) for t in (t0, t1 - .02) for k in range(6)]
+    if flowers:
+        b += [slab(t0 + .1 + .3 * k, t0 + .4 + .3 * k, -1.16, -.96, 5.02, 5.42, c, shape="bush") for k, c in enumerate(("#b8487f", "#c25a8c", "#6a8a4c", "#e8e4e0", "#e4e2dc", "#6a8a4c", "#b8487f", "#c25a8c", "#a83c72"))]
+    for a, z in ((1.6, 2.6), (6.2, 7.15)):
+        b += surround(front, a, z, 1.68, 3.05, trim) + glazed(front, a, z, 1.68, 3.05, frame, glass, 2, (2.6,), out=.075)
+    b += surround(front, 3.98, 4.98, .8, 3.2, trim, sill=False) + [on(front, 3.98, 4.98, .8, 3.2, "#c9c7c0", out=.065), on(front, 4.1, 4.86, .85, 2.6, "#d8d6cf", out=.085), on(front, 4.06, 4.9, 2.7, 3.12, "#5a5b59", out=.085)]
+    b += steps(front, 3.45, 5.6, .8, 4, stone, "#8a8d90")
+    b += [on(front, a, a + 1.0, .05, .42, "#4a4b49", out=.09) for a in (1.6, 6.2)]
+    return b
+
+
+def turned(blocks, D):
+    """Blocks drawn for a front (t along it, d behind it), laid on the left wall of another frame, D metres long: t becomes D - d."""
+    out = []
+    for q in blocks:
+        q = dict(q)
+        t0, t1, d0, d1 = q["rect_m"]
+        q["rect_m"] = [d0, d1, round(D - t1, 3), round(D - t0, 3)]
+        for key in ("line_m", "plan_m", "ridge_m"):
+            if key in q:
+                q[key] = [[d, round(D - t, 3)] for t, d in q[key]]
+        if q.get("shape") == "loft":
+            q["ends_m"] = [[e[2], e[3], D - e[1], D - e[0]] if q["axis"] == "y" else [D - e[1], D - e[0], e[2], e[3]] for e in q["ends_m"]]
+            q["axis"] = dict(d="t", y="y")[q["axis"]]
+        out.append(q)
+    return out
+
+
+def pavilions(town):
+    """Wojska Polskiego 2: the left one of two pavilions and the low range between them; the right pavilion is Rynek Zygmunta
+    Augusta 12. Frame: t along the street from the passage by no. 2A."""
+    pale, cream, trim, moss, roof, frame, glass, iron = "#dfddd6", "#e3d9b0", "#f0eee8", "#dcd2ad", "#454b51", "#f1efea", "#4f5c63", "#33353a"
+    foot, stone = "#a5a7a5", "#a8a6a0"
+    peak = 9.5
+    W, D, P, eave, high = 27.9, 10.9, 8.65, 5.05, 7.65
+    front, side, inner = ((0, 0), (W, 0)), ((0, D), (0, 0)), ((P, 0), (P, D))
+    b = [slab(0, P, -.04, D, eave - .3, high, pale), on(side, 0, D, 4.4, high, "#e6e4de", out=.02), on(side, 0, D, .5, 4.4, "#ddd8c8", out=.02)]
+    b += [on(side, 0, D + .05, 4.3, 4.44, trim, out=.1), on(side, 0, D, -.2, .5, foot, out=.05), on(front, P + .02, W, -.2, .56, foot, out=.07)]
+    b += pavilion_front(P)
+    # The low range: two doors on steps, three windows and a blind doorway under a deep moulded cornice.
+    b += [on(front, P, W, .56, 3.95, cream, out=.02), on(front, P, W, 3.95, 4.12, trim, out=.1), on(front, P, W, 4.12, 4.6, moss, out=.04), on(front, P, W, 4.6, eave, "#d2c89f", out=.16)]
+    b += surround(front, 11.15, 12.4, .75, 3.15, trim, sill=False) + [on(front, 11.15, 12.4, .75, 3.15, "#6f6c70", out=.065), on(front, 11.74, 11.8, .8, 3.12, "#4e4c50", out=.085)]
+    b += surround(front, 16.25, 17.4, .75, 3.22, trim, sill=False) + glazed(front, 16.25, 17.4, .75, 3.22, frame, glass, 2, (2.55,), out=.07)
+    b += surround(front, 24.25, 25.4, .62, 3.15, trim, sill=False) + [on(front, 24.25, 25.4, .62, 3.15, cream, out=.06)]
+    for a in (13.92, 18.58, 21.22):
+        b += surround(front, a, a + 1.05, 1.7, 3.25, trim) + glazed(front, a, a + 1.05, 1.7, 3.25, frame, glass, 2, (2.6,), out=.075)
+    b += steps(front, 10.75, 12.85, .75, 3, stone, "#8a8d90") + steps(front, 15.95, 17.75, .75, 4, stone, "#8a8d90")
+    # Two gabled dormers standing on the front wall, the sheet roof with seams, chimneys clad in dark sheet.
+    k = (9.05 - eave) / (D / 2)
+    for c in (15.0, 21.25):
+        b += [slab(c - 1.3, c + 1.3, .15, 3.4, eave - .1, 6.75, cream), face(((0, .15), (W, .15)), [(c - 1.3, 6.7), (c + 1.3, 6.7), (c, 8.05)], cream, out=.0, near=-.2),
+              spire([(c - 1.6, -.12), (c + 1.6, -.12), (c + 1.6, 5.0), (c - 1.6, 5.0)], [(c, -.12), (c, 5.0)], 6.45, 8.2, roof), face(((0, .15), (W, .15)), [(c - 1.45, 6.6), (c + 1.45, 6.6), (c, 8.05)], cream, out=.29, near=.0)]
+        b += glazed(((0, .15), (W, .15)), c - .42, c + .42, 5.3, 6.35, frame, glass, 1, out=.05) + [on(((0, .15), (W, .15)), c - .7, c + .7, 6.55, 6.63, "#c9c0a0", out=.12)]
+    b += [wedge(P + .25 + .62 * i, P + .28 + .62 * i, 0, D / 2, eave - .1, eave + .03, 9.08, "#3a4046") for i in range(31) if not any(abs(P + .27 + .62 * i - c) < 1.65 for c in (15.0, 21.25))]
+    b += [slab(P, W, -.38, -.2, eave - .1, eave + .06, "#2f3337"), slab(P + .1, W, -.02, .02, eave + .22, eave + .27, "#2f3337"), pipe(front, P + .12, .1, eave, "#3a3e42", out=.2), pipe(front, W - .1, .1, eave, "#3a3e42", out=.2)]
+    b += [slab(t, t + a, d, d + .7, 7.5, top, "#33383c") for t, a, d, top in ((8.9, 1.0, 5.2, 10.2), (18.0, .9, 5.1, 9.9), (11.5, .5, 6.2, 9.7))]
+    # The wall to the passage.
+    for s0, s1, y0, y1, n in ((1.95, 3.1, 5.55, 6.95, 2), (8.95, 9.85, 5.5, 6.95, 2), (5.4, 6.6, 2.02, 3.55, 2)):
+        b += surround(side, s0, s1, y0, y1, trim) + glazed(side, s0, s1, y0, y1, frame, glass, n, out=.075)
+    b += [slab(-.32, -.14, -.2, D, high - .22, high - .05, "#2f3337"), pipe(side, D - .15, .1, high - .2, "#3a3e42")]
+    town("244868315", "Dom z pawilonem, ul. Wojska Polskiego 2",
+         "a pavilion of two storeys and a low range beside it, one half of a symmetrical row whose right pavilion is Rynek Zygmunta Augusta 12. The pavilion shows its gable to the street "
+         "over its full width: a raking cornice on teeth, pilasters with cream blocks, three round-headed windows under hoods, a small pediment on cream strips over the balcony door, flowers on "
+         "an iron railing, below a grooved wall with a panelled door on steps between two windows. The low range is cream, with a grey steel door, a glazed door and a blind doorway, three windows in white frames, a deep "
+         "cornice, two gabled dormers and a roof of dark seamed sheet. The wall to the passage has two windows above and one below. Seen: the front and the wall to the passage, September 2024. "
+         "The rear was not seen and is furnished by guess.",
+         dict(wall=cream, side=pale, gable="#e6e4de", trim=trim, plinth=foot, roof=roof, frame=frame, door="#6f6c70", glass=glass, chimney="#33383c", panes=[glass]),
+         eave_m=eave, plinth_m=.5, anchors=dict(front=[22.978321, 53.842867]), quiet_sides=dict(levels=[dict(sill_m=1.6, height_m=1.5, width_m=1.05)], seed=8315, door=True, stairs=False), blank=["left", "right"],
+         roof=dict(overhang_m=.25, dormers=[], parts=[dict(kind="gable", ridge="parallel", ridge_m=9.05, eave_m=eave, rect_m=[P - .3, W, 0, D], color=roof, verge_m=[0, 0]),
+                                                      dict(kind="gable", ridge="perpendicular", ridge_m=peak + .04, eave_m=high + .04, rect_m=[0, P, 0, D], color=roof, verge_m=[.3, .2])]), blocks=b, **bare())
+
+
+def corner_four(town):
+    """Wojska Polskiego 4: the house on the corner of Żabia with its cut corner. Frame: t from the party wall with no. 6, d into the plot."""
+    wall, line_, trim, brick, tile, frame, glass, iron = "#b3b5ba", "#d3dfe6", "#d6d6d4", "#8c4a3c", "#7b3f35", "#efeeea", "#56646c", "#1f2022"
+    front, cut, side = ((0, 0), (8.54, .07)), ((8.54, .07), (9.98, 1.57)), ((9.98, 1.57), (10.01, 9.1))
+    eave, ridge, long = 8.2, 10.9, 2.08
+    b = [on(q, 0, n, 3.62, 3.76, trim, out=.07) for q, n in ((front, 8.54), (cut, long), (side, 7.53))] + [on(q, 0, n, 7.2, 7.34, "#c4c5c7", out=.06) for q, n in ((front, 8.54), (cut, long), (side, 7.53))]
+    b += [on(front, 0, 8.54, y, y + .05, line_, out=.02, near=-.03) for y in (.98, 1.4, 1.82, 2.24, 2.66, 3.08, 3.45)]
+    b += [on(q, 0, n, -.3, .82, brick, out=.05, near=0, pattern="brick") for q, n in ((front, 8.54), (cut, long), (side, 7.53))]
+    for c in (2.55, 6.5):
+        b += [on(front, c - .8, c + .8, 1.55, 3.1, "#8f9196", out=.022)] + glazed(front, c - .72, c + .72, 1.6, 3.05, frame, glass, 2, out=.045) + [on(front, c - .92, c + .92, 1.44, 1.53, brick, out=.12)]
+        b += [on(front, c - 1.0, c + 1.0, 4.78, 6.6, trim, out=.07), on(front, c - .72, c + .72, 4.85, 6.35, "#8f9196", out=.085, near=.05)] + glazed(front, c - .62, c + .62, 4.88, 6.3, frame, glass, 2, out=.1) + [on(front, c - 1.06, c + 1.06, 4.66, 4.78, trim, out=.18)]
+        b += [on(front, c - .45, c + .45, .1, .45, "#3a3532", out=.07)]                                 # cellar lights in the brick foot
+        # The attic storey rises in two plastered gables between pieces of tiled eave.
+        g = c + .1
+        b += [face(front, [(g - 1.65, 7.3), (g + 1.65, 7.3), (g + 1.65, 8.45), (g, 10.1), (g - 1.65, 8.45)], wall, out=.08, near=-.35)]
+        b += [spire([(g - 1.78, -.04), (g + 1.78, -.04), (g + 1.78, 4.6), (g - 1.78, 4.6)], [(g, -.04), (g, 4.6)], 8.4, 10.2, tile)]
+        b += glazed(front, g - .47, g + .47, 7.85, 8.95, frame, glass, 1, out=.13) + [on(front, g - .65, g + .65, 7.73, 7.83, brick, out=.16)]
+    for a, z in ((0, .92), (4.4, 4.85), (8.35, 8.75)):                                                  # the pieces of eave
+        b += [wedge(a, z, -.62, .3, 7.75, 7.95, 8.5, tile), slab(a, z, -.6, 0, 7.8, 7.9, "#5a2f28")]
+    # The cut corner: a shuttered shop door, a balcony on scrolled consoles before a tall window, its own small gable.
+    b += [on(cut, .45, 1.72, .5, 3.12, "#d9d6cd", out=.03), on(cut, .52, 1.65, .5, 2.95, "#b9ab97", out=.05), on(cut, .45, 1.72, 2.95, 3.15, "#cfc9bc", out=.12)] + [on(cut, .52, 1.65, .6 + .12 * i, .62 + .12 * i, "#9f927f", out=.056, near=.03) for i in range(20)]
+    b += [on(cut, .5, 1.6, 3.95, 6.55, trim, out=.06)] + glazed(cut, .68, 1.42, 4.05, 6.3, frame, glass, 1, (5.5,), out=.09)
+    b += [on(cut, .02, 2.06, 3.72, 3.9, "#cfccc4", out=.95), on(cut, -.02, 2.1, 3.9, 3.96, brick, out=1.0)] + [on(cut, a, a + .16, y0, y1, "#cfccc4", out=o) for a in (.2, 1.72) for y0, y1, o in ((3.5, 3.72, .8), (3.3, 3.5, .5), (3.12, 3.3, .25))]
+    b += [on(cut, .02, 2.06, y, y + .04, iron, out=.95, near=.91) for y in (4.06, 4.86)] + [on(cut, a, a + .04, y, y + .04, iron, out=.95) for a in (.02, 2.02) for y in (4.06, 4.86)]
+    b += [on(cut, .04 + .125 * i, .06 + .125 * i, 3.96, 4.5, iron, out=1.0, near=.98) for i in range(17)] + [on(cut, .04 + .125 * i, .06 + .125 * i, 4.5, 4.88, iron, out=.945, near=.925) for i in range(17)]
+    b += [on(cut, a, a + .02, 3.96, 4.88, iron, out=.2 + .15 * i, near=.18 + .15 * i) for a in (.03, 2.03) for i in range(5)]
+    q = along(cut)
+    b += [face(cut, [(0, 7.3), (long, 7.3), (long, 8.6), (long / 2, 9.75), (0, 8.6)], wall, out=.03, near=-.3), spire([q(-.08, 0), q(long + .08, 0), q(long + .08, 3.0), q(-.08, 3.0)], [q(long / 2, 0), q(long / 2, 3.0)], 8.55, 9.85, tile)]
+    b += [pipe(front, s, .1, 7.9, "#6b3a33", out=.16) for s in (.12, 4.5, 8.42)]
+    # The roof: a ridge along the street, hipped to Żabia; a lower wing behind.
+    b += [spire([(6.6, .1), (8.5, .1), (10.0, 1.62), (10.35, 1.95), (10.4, 11.25), (6.6, 11.25)], [(6.6, 5.65)], 8.1, ridge, tile), slab(10.3, 10.45, 1.9, 9.2, 7.95, 8.12, "#5a2f28")]
+    b += [w for a in (.95, 4.75) for y in (1.55, 4.85) for w in glazed(side, a - .55, a + .55, y, y + 1.45, frame, glass, 2) + [on(side, a - .65, a + .65, y - .1, y - .02, trim, out=.12)]]
+    windows = [dict(at_m=11.4, width_m=1.1, sill_m=1.55, height_m=1.4, frame=frame), dict(at_m=10.0, width_m=.95, sill_m=.3, height_m=2.2, color="#4a3a34", frame="#4a3a34", steps=2)]
+    town("245869499", "Dom na rogu z balkonem, ul. Wojska Polskiego 4",
+         "a corner house of two storeys and an attic in grey plaster on a foot of red brick, the ground floor drawn with thin pale lines; two windows on each floor, those upstairs in moulded frames; the attic rises in two "
+         "plastered gables between pieces of tiled eave; the corner to Żabia is cut: a door behind a beige roller shutter, above it a balcony with a bowed black railing on scrolled consoles before a tall window, and a small gable of its own; "
+         "roof of dark red tiles. Seen: the front, the cut corner and the side to Żabia, September 2024. The wing behind and the rear are estimates.",
+         dict(wall=wall, side=wall, gable=wall, trim=trim, plinth=brick, roof=tile, frame=frame, door="#4a3a34", glass=glass, chimney="#a08a6c", panes=[glass]),
+         eave_m=eave, plinth_m=.8, quiet_sides=dict(levels=[dict(sill_m=1.5, height_m=1.4, width_m=1.1), dict(sill_m=4.8, height_m=1.4, width_m=1.1)], seed=9499, door=False), blank=["left"],
+         annexes=[dict(rect_m=[-1, 11, 11.2, 15], height_m=7.1, color=wall)], facades=dict(right=dict(plain=True, openings=windows)),
+         roof=dict(overhang_m=0, dormers=[], parts=[dict(kind="gable", ridge="parallel", ridge_m=ridge, eave_m=eave, rect_m=[0, 6.6, .1, 11.2], color=tile, verge_m=[0, 0]),
+                                                     dict(kind="gable", ridge="perpendicular", ridge_m=9.7, eave_m=7.1, rect_m=[3.0, 7.4, 8.0, 14.15], color=tile, verge_m=[0, .3])]),
+         blocks=b, **dict(bare(), chimneys=[dict(t_m=3.0, d_m=5.8, top_m=11.9), dict(t_m=6.4, d_m=6.6, top_m=11.7)]))
+
+
 def entries(h):
     out = []
     town = writers(out, DATES, view("ulice Wojska Polskiego, Żabia i Jonkajtysa", "2024-09"), "Every street side read off Street View")[0]
     pharmacy(town)
     bank(town)
+    pavilions(town)
+    corner_four(town)
     for e in out:                                    # the sides were measured, not estimated; the automatic survey of no. 2A had called its roof flat
-        e["evidence"] = "Heights from the GUGiK surface model. Every" + e["evidence"].replace(" Opening sizes, the sides and the back are estimates.", "").split("Every", 1)[1]
+        e["evidence"] = "Heights from the GUGiK surface model. Every street" + e["evidence"].replace(" Opening sizes, the sides and the back are estimates.", "").split("Every street", 1)[1]
     return unlined(out)

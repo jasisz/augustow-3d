@@ -112,7 +112,6 @@ SIDES = {
     "245163301": dict(right=dict(color="#d5d6d8", openings=[*row(8.5, 1.1, .95, 4.1, frame=IR), *row(7.9, 1.9, .95, 5.55, frame=IR), *row(4.8, 2.2, 1.0, 1.9, 3.7, 5.5, frame=IR), *row(1.4, 2.3, 1.0, 2.1, 4.0, frame=IR)], blocks=[
         wall(T54A, a, b, lo, hi, c, .03) for a, b, lo, hi, c in ((0, 6.3, .3, 7.9, "#a5a5a6"), (2.45, 2.75, 1.0, 7.1, "#d9b27c"), (4.25, 4.55, 1.0, 7.1, "#d9b27c"), (1.4, 2.4, 3.8, 4.75, "#d9b27c"), (3.2, 4.2, 3.8, 4.75, "#d9b27c"), (5.0, 6.1, .6, 4.75, "#8d858a"), (5.0, 6.1, 7.05, 7.8, "#8d858a"))])),
     "245163298": dict(right=dict(openings=row(1.2, 1.4, 1.1, 9.7, 11.6, frame="#8a6a4e"))),
-    "245869499": dict(right=dict(openings=[*row(4.4, 1.55, 1.1, 1.4, 5.3, frame=W), *row(1.5, 1.4, 1.1, 1.4, 5.3, 11.4, frame=W), *row(.3, 2.2, .95, 10.0, color="#4a3a34", frame="#4a3a34", steps=2)])),
     "245867641": dict(right=dict(color="#b9b2a4", openings=row(4.3, 1.3, .9, 4.6, 7.4, frame=W))),
     "245865945": dict(right=dict(openings=[*row(5.1, 1.3, 1.15, 8.3, frame=W), *row(2.2, 1.35, 1.15, 8.3, frame=W)])),
     "245864589": dict(right=dict(openings=[])),
