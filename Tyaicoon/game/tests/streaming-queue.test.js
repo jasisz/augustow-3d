@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {motionFrames, sharedUploads} from '../src/gpu-upload.js';
+import {cameraMotion, motionFrames, sharedUploads} from '../src/gpu-upload.js';
 import {BAKE_FORMAT} from '../src/hlod-bake.js';
 import {assemblyPause, createTileBuilder} from '../src/tile-build.js';
 
@@ -205,4 +205,25 @@ test('cancelling while fallback inputs are in flight releases their claims', asy
   assert.equal(posts[2].abort, posts[1].id);
   assert.deepEqual(builder.prefetchStats(), {bytes: 0, loading: 0, entries: 0});
   assert.equal(builder.pending, 0);
+});
+
+test('a moving camera is strained while its frames come late, and what waited starts when it rests', () => {
+  let time = 0, timer = null, eased = 0;
+  const motion = cameraMotion(() => eased++, {clock: () => time, schedule: (fn, ms) => { timer = {fn, at: time + ms}; return 1; }});
+  const move = gap => { time += gap; if (timer && time >= timer.at) { const {fn} = timer; timer = null; fn(); } motion.moved(time); };
+  assert.equal(motion.moving(), false);
+  for (let i = 0; i < 120; i++) move(i % 40 ? 16.7 : 33.4);
+  assert.deepEqual([motion.moving(), motion.strained(), eased], [true, false, 0]);
+  for (let i = 0; i < 5; i++) move(33.4);
+  assert.equal(motion.strained(), true);
+  // A run of frames in time ends it, without a rest.
+  for (let i = 0; i < 90; i++) move(16.7);
+  assert.deepEqual([motion.strained(), eased], [false, 1]);
+  // A display that shows every second frame is regular; one that needs a tenth of a second is not.
+  for (let i = 0; i < 200; i++) move(33.4);
+  assert.equal(motion.strained(), false);
+  for (let i = 0; i < 90; i++) move(100);
+  assert.equal(motion.strained(), true);
+  while (timer) { const {fn, at} = timer; timer = null; time = at; fn(); }
+  assert.deepEqual([motion.moving(), motion.strained(), eased], [false, false, 3]);
 });

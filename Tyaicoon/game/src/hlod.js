@@ -4,7 +4,7 @@
 // where such an element projects below one pixel, i.e. at distances of at least dropSize(L) * pixelScale,
 // pixelScale = viewport height / (2 tan(fov / 2)) from the live viewport. Building shells and roofs, trees,
 // streets and ground are never dropped. Pure data; no THREE.
-import {joinParcels} from './parcel-rings.js';
+import {joinParcels} from './parcel-pieces.js';
 
 export const MAX_LEVEL = 6;
 
@@ -129,9 +129,12 @@ export function mergeTiles(children, {level, column, row}) {
       out.street_lighting.push(f);
     }
     for (const f of child.land_cover ?? []) {
-      // Each leaf has the vertices its own window needs (harness/parcel_trim.py); the parent needs those of all its leaves.
+      // A trimmed leaf has the vertices its own window needs; the parent needs those of all its leaves.
       const known = f.id == null ? undefined : parcels.get(f.id);
-      if (known !== undefined) { out.land_cover[known] = joinParcels(out.land_cover[known], f); continue; }
+      if (known !== undefined) {
+        if (f.kept || out.land_cover[known].kept) out.land_cover[known] = joinParcels(out.land_cover[known], f);
+        continue;
+      }
       parcels.set(f.id, out.land_cover.length);
       out.land_cover.push(f);
     }

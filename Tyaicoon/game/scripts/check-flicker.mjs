@@ -12,7 +12,7 @@ import path from 'node:path';
 import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads';
 import {fileURLToPath} from 'node:url';
 import {modelFlicker} from '../src/flicker-audit.js';
-import {parseTile} from '../src/tile-binary.js';
+import {parseTile} from '../src/tile-file.js';
 import {packMember, tileFileUrl} from '../src/tile-pack.js';
 import {parseArgs} from './lib/browser.mjs';
 

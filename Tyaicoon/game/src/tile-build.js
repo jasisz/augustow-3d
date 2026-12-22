@@ -9,7 +9,7 @@ import {terrainBankMaterial, landCoverMaterial, landCoverGrain, terrainParcels, 
 import {paintPlaza} from './plaza-material.js';
 import {batchMesh, featureOutlineGeometries} from './building-fabric.js';
 import {pointInParcel} from './parcel-rings.js';
-import {parseTile} from './tile-binary.js';
+import {parseTile} from './tile-file.js';
 import {streetTexture} from './terrain-palette.js';
 import {waterSurface} from './shoreline.js';
 import {entryIndexAt} from './feature-ranges.js';

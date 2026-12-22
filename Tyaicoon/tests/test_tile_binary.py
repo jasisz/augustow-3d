@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Binary tiles (harness/tile_binary.py) and trimmed parcels (harness/parcel_trim.py)."""
+"""Binary tiles (harness/tile_binary.py)."""
 
 import copy
 import hashlib
@@ -13,15 +13,19 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-from shapely.geometry import box, shape
+from shapely.geometry import shape
 
 sys.path.insert(0, str(Path(__file__).parent))
 from test_cli import CityCommands
+from test_tile_trim import FRAME, ORIGIN, SIZE, wide_scene
+from test_tile_trim import tile as export_tiles
 
-from harness import parcel_trim, tile_binary, tile_packs
+from harness import tile_binary, tile_files, tile_packs, tile_trim
 from harness.context import ROOT
 from harness.package import runtime_files
-from harness.scene_tiles import Frame, load_bundle, reassemble, store
+from harness.scene_tiles import Source, export, load_bundle, reassemble, store
+from harness.scene_tiles import encode as encode_json
+from harness.tile_memory import Ground, memory_bytes
 from harness.validation import validate_scene, verify
 
 FIXTURES = ROOT / "game" / "tests" / "fixtures"
@@ -51,7 +55,7 @@ def box_mesh(x, y, z, a, b, c, turn=0.3, **more):
 
 def sample_tile():
     """A small tile with one of everything the format treats on its own."""
-    lon, lat = 22.98, 53.84
+    lon, lat = -2.0, 39.0
     square = [lon, lat, lon + 0.0019, lat + 0.0011]
     pane = box_mesh(2, 1, 0, 0.8, 1.2, 0.05, illumination="window")
     pane["samples"] = [[2.4, 1.6, 0.0]] * 12 + [[2.5, 1.6, 0.025]] * 12
@@ -72,16 +76,18 @@ def sample_tile():
     trees = [
         feature(f"survey-tree-{round(x * 1e6)}-{round(y * 1e6)}", point(x, y), order, kind="tree", form="broadleaf",
                 height_m=h, crown_diameter_m=4.6, trunk_diameter_m=0.204)
-        for x, y, order, h in ((22.980476, 53.840174, 40, 8.2), (22.980513, 53.840606, 41, 12.25), (22.9811, 53.8407, 60, 9.0))
-    ] + [feature("osm-node-1", point(22.9812345, 53.8401234), 61, kind="tree", leaf_type="needle")]
+        for x, y, order, h in ((-1.999524, 39.000174, 40, 8.2), (-1.999487, 39.000606, 41, 12.25), (-1.9989, 39.0007, 60, 9.0))
+    ] + [feature("osm-node-1", point(-1.9987655, 39.0001234), 61, kind="tree", leaf_type="needle")]
     ring = [[lon, lat], [lon + 0.0021, lat], [lon + 0.0021, lat + 0.0012], [lon, lat + 0.0012], [lon, lat]]
     hole = [[lon + 0.0005, lat + 0.0005], [lon + 0.0006, lat + 0.0005], [lon + 0.0006, lat + 0.0006], [lon + 0.0005, lat + 0.0005]]
     clipped = [[lon + 0.01 / 3, lat], [lon + 0.02 / 3, lat + 1 / 700], [lon + 0.005, lat - 1 / 900], [lon + 0.01 / 3, lat]]
-    trimmed = dict(feature("forest", dict(type="Polygon", coordinates=[ring, hole]), 3, cover="woodland"), kept=[[9, [0, 1, 4, 5]], None])
+    onto = lambda points: [[round(x, 7), round(y, 7)] for x, y in points]
+    ring, hole = onto(ring), onto(hole)
+    trimmed = dict(feature("forest", dict(type="Polygon", coordinates=[ring, hole]), 3, cover="woodland"), kept=[[9, 2, 2, 2], None])
     # The window reaches four kilometres east, the road in it only one and a half: the rest of the terrain is absent.
     rows, columns = 24, 240
     heights = [round(120 + 3 * math.sin(c / 9) + r / 50, 2) for r in range(rows) for c in range(columns)]
-    return dict(
+    return tile_trim.trim_terrain(dict(
         version=3, column=-3, row=4, bbox=square, content_bounds=[lon, lat, lon + 0.06, lat + 0.0011],
         architecture=architecture, buildings=[feature("b", dict(type="Polygon", coordinates=[ring]), 1, height_m=7)],
         geography=[feature("road", dict(type="LineString", coordinates=[[lon, lat], [lon + 0.015, lat + 0.0006], [lon + 0.0212345, lat]]), 2, kind="road"),
@@ -93,32 +99,54 @@ def sample_tile():
         shorelines=[dict(type="Polygon", coordinates=[ring]), dict(type="Polygon", coordinates=[clipped])],
         terrain=dict(bbox=[lon - 0.0002, lat - 0.0002, lon + 0.0618, lat + 0.0013], rows=rows, columns=columns, elevations=heights,
                      datum_m=122.87, lattice=dict(index=0, column=5, row=6)),
-    )
-
-
-def without_absent(source, decoded):
-    """The decoded tile with the absent terrain samples filled from the source; returns (tile, how many)."""
-    decoded = copy.deepcopy(decoded)
-    terrain, absent = decoded["terrain"], decoded["terrain"].pop("absent", 0)
-    terrain["elevations"] = [s if d is None else d for s, d in zip(source["terrain"]["elevations"], terrain["elevations"], strict=True)]
-    return decoded, absent
+    ))  # fmt: skip
 
 
 class RoundTrip(unittest.TestCase):
     maxDiff = 2000
 
-    def test_everything_comes_back_and_only_parcels_are_rounded(self):
+    def test_everything_comes_back(self):
         tile = sample_tile()
         source = copy.deepcopy(tile)
         data = tile_binary.encode(tile)
         self.assertEqual(tile, source, "the encoder changed its input")
-        decoded, absent = without_absent(tile, tile_binary.decode(data))
-        self.assertEqual(decoded, tile_binary.quantise_render(tile))
-        self.assertGreater(absent, 2000)
-        for section in ("buildings", "geography", "vegetation", "context", "shorelines", "architecture"):
-            self.assertEqual(decoded[section], tile[section])
-        self.assertLess(len(data), len(json.dumps(tile)) / 4)
+        self.assertEqual(tile_files.loads(data), tile)
+        self.assertGreater(tile["terrain"]["absent"], 2000)
+        self.assertLess(len(data), len(encode_json(tile_trim.compact(tile))) / 3)
         self.assertEqual(data, tile_binary.encode(tile), "the same tile gives the same bytes")
+        # Nothing here is on the grid of the format, so everything stays in the head, exactly.
+        for name, value in (("coordinates", [0.1 + 1e-9, 1 / 3]), ("coordinates", [1, 2, 3])):
+            odd = dict(bbox=[0, 0, 1, 1], buildings=[feature("b", dict(type="Point", **{name: value}))])
+            self.assertEqual(tile_binary.decode(tile_binary.encode(odd)), odd)
+
+    def test_tiles_with_little_or_nothing_in_them(self):
+        whole = sample_tile()
+        for tile in ({}, dict(bbox=[0, 0, 1, 1]), {k: [] for k in whole if isinstance(whole[k], list)}, dict(terrain=None, land_cover=[], vegetation=[]),
+                     *({name: whole[name]} for name in whole)):  # fmt: skip
+            self.assertEqual(tile_binary.decode(tile_binary.encode(tile)), tile, list(tile)[:3])
+
+    def test_what_a_later_version_may_add_passes_through(self):
+        tile = sample_tile()
+        tile.update(aliens=[dict(id=1, geometry=point(1, 2))], weather=dict(rain=0.1), mood=None)
+        tile["architecture"].append(dict(target="new", origin=[-2.0, 39.0], parts=[dict(kind="torus", vertices=[[1, 2, 3]], twist=[1]), dict(kind="mesh", vertices=[[0, 0, 0]], faces=[])]))
+        tile["geography"][0].update(note="x")
+        tile["vegetation"][0]["properties"].update(nested=dict(a=[1]), flag=True)
+        self.assertEqual(tile_binary.decode(tile_binary.encode(tile)), tile)
+
+    def test_names_the_format_uses_itself_are_refused(self):
+        good = sample_tile()
+        part = dict(good["architecture"][0]["parts"][1], mesh=1)
+        for change in (dict(mesh_units_per_m=5), dict(terrain=dict(good["terrain"], scale=1)), dict(buildings=[dict(id="x")]),
+                       dict(architecture=[dict(target="a", origin=[0, 0], parts=[part])]),
+                       dict(architecture=[dict(target="a", origin=[0, 0], parts=[dict(kind="set", parts=[part])])])):  # fmt: skip
+            with self.assertRaisesRegex(ValueError, "uses itself"):
+                tile_binary.encode(good | change)
+
+    def test_numbers_that_are_none_are_refused(self):
+        for change in (dict(buildings=[feature("b", point(float("nan"), 1))]), dict(bbox=[0, 0, 1, float("inf")]),
+                       dict(architecture=[dict(target="a", origin=[0, 0], parts=[dict(kind="mesh", vertices=[[0, 0, float("inf")]] * 3, faces=[[0, 1, 2]])])])):  # fmt: skip
+            with self.assertRaises(ValueError):
+                tile_binary.encode(dict(bbox=[0, 0, 1, 1]) | change)
 
     def test_the_committed_fixture_is_what_the_encoder_writes(self):
         # game/tests/tile-binary.test.js decodes it, so the two readers cannot drift apart. TILE_FIXTURES=write renews it.
@@ -128,34 +156,44 @@ class RoundTrip(unittest.TestCase):
         if os.environ.get("TILE_FIXTURES") == "write":
             FIXTURES.mkdir(exist_ok=True)
             (FIXTURES / "tile.ctb").write_bytes(data)
-            (FIXTURES / "tile.json").write_text(json.dumps(tile_binary.decode(data), separators=(",", ":")) + "\n")
+            (FIXTURES / "tile.json").write_text(encode_json(tile_trim.compact(sample_tile())).decode())
         self.assertEqual((FIXTURES / "tile.ctb").read_bytes(), data)
-        self.assertEqual(json.loads((FIXTURES / "tile.json").read_text()), tile_binary.decode(data))
+        self.assertEqual(tile_files.load(FIXTURES / "tile.json"), tile_binary.decode(data))
 
-    def test_rounding_is_within_half_a_unit_and_the_same_everywhere(self):
-        tile = sample_tile()
+    def test_a_parcel_is_rounded_once_for_all_its_tiles(self):
         random.seed(1)
-        rough = [[22.98 + random.random() / 50, 53.84 + random.random() / 50] for _ in range(40)]
-        ring = [*rough, rough[0]]
-        tile["land_cover"] = [feature("a", dict(type="Polygon", coordinates=[ring]), 0, cover="lawn"),
-                              feature("b", dict(type="Polygon", coordinates=[ring[::-1]]), 1, cover="paving")]
-        first = tile_binary.decode(tile_binary.encode(tile))["land_cover"]
-        other = dict(tile, column=9, land_cover=tile["land_cover"][1:])
-        second = tile_binary.decode(tile_binary.encode(other))["land_cover"]
-        self.assertLessEqual(np.abs(np.array(first[0]["geometry"]["coordinates"][0]) - np.array(ring)).max(), 0.5e-7 + 1e-14)
-        # A border shared by two parcels, or by one parcel in two tiles, is the same doubles.
-        self.assertEqual(first[0]["geometry"]["coordinates"][0], first[1]["geometry"]["coordinates"][0][::-1])
-        self.assertEqual(first[1]["geometry"], second[0]["geometry"])
+        angles = sorted(random.random() * math.tau for _ in range(60))
+        ring = [[-2 + math.cos(a) * r, 39 + math.sin(a) * r] for a in angles for r in [0.01 + random.random() / 900]]
+        parcel = lambda name, ring: feature(name, dict(type="Polygon", coordinates=[[*ring, ring[0]]]), 0, cover="lawn")
+        tree = feature("tree", point(-1 / 3, 1 / 7))
+        first, second = [parcel("a", ring), parcel("b", ring[::-1])], [parcel("a", ring)]
+        tile_binary.round_records([dict(land_cover=first, vegetation=[tree]), dict(land_cover=second, vegetation=[])])
+        self.assertEqual(tree["geometry"], point(-0.3333333, 0.1428571))
+        rounded = first[0]["geometry"]["coordinates"][0]
+        self.assertLessEqual(np.abs(np.array(rounded[:-1]) - np.array(ring)).max(), 0.5e-7 + 1e-14)
+        self.assertEqual(rounded, [[round(x, 7), round(y, 7)] for x, y in [*ring, ring[0]]])
+        self.assertEqual(rounded[:-1], first[1]["geometry"]["coordinates"][0][-2::-1])
+        self.assertIs(second[0]["geometry"], first[0]["geometry"])
 
-    def test_a_hair_wide_neck_may_close_in_a_packaged_parcel(self):
-        ring = [[0, 0], [1e-3, 0], [1e-3, 1e-3], [5e-4, 1e-3], [5e-4, 2e-8], [4e-4, 1e-3], [0, 1e-3], [0, 0]]
-        lawn = feature("lawn", dict(type="Polygon", coordinates=[ring]), 0, cover="lawn")
-        scene = dict(version=1, land_cover=dict(features=[lawn]))
-        validate_scene(scene)
-        scene["land_cover"]["features"] = [tile_binary.quantise_feature("land_cover", lawn)]
-        with self.assertRaisesRegex(ValueError, "Invalid geometry for lawn"):
-            validate_scene(scene)
-        validate_scene(scene, rounded=("land_cover",))
+    def test_a_neck_may_close_and_a_speck_stays_as_it_is(self):
+        neck = [[0, 0], [1e-3, 0], [1e-3, 1e-3], [5e-4, 1e-3], [5e-4, 2e-8], [4e-4, 1e-3], [0, 1e-3], [0, 0]]
+        square = lambda x, y, d: [[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]]
+        speck, hole = square(0.1, 0.1, 2e-8), square(5e-4, 5e-4, 3e-8)[::-1]
+        for rings, moves in (([[neck]], True), ([[square(0, 0, 1e-3), hole]], True), ([[square(1 / 7, 0, 1e-3)], [speck]], True), ([[speck]], False)):
+            geometry = dict(type="MultiPolygon", coordinates=rings)
+            self.assertTrue(shape(geometry).is_valid)
+            rounded = tile_binary.round_geometry("land_cover", geometry)
+            self.assertEqual(rounded is not geometry, moves)
+            self.assertIs(tile_binary.round_geometry("land_cover", rounded), rounded)
+            parcel = lambda geometry: feature("p", geometry, 0, cover="lawn", unit=1)
+            tile = dict(bbox=[0, 0, 1, 1], land_cover=[parcel(rounded), sample_tile()["land_cover"][1]])
+            self.assertEqual(tile_binary.decode(tile_binary.encode(tile)), tile)
+            # Packaging draws the staged tiles and accepts such an outline there, and only there.
+            scene = dict(version=1, land_cover=dict(features=[parcel(rounded)]))
+            validate_scene(scene, rounded=("land_cover",))
+            if not shape(rounded).is_valid:
+                with self.assertRaisesRegex(ValueError, "Invalid geometry for p"):
+                    validate_scene(scene)
 
     def test_mesh_unit(self):
         part = dict(kind="mesh", vertices=[[0.00014, 0, 0], [1.23456, 0, 0], [1, 1, 0]], faces=[[0, 1, 2]])
@@ -173,6 +211,17 @@ class RoundTrip(unittest.TestCase):
         tile = dict(bbox=[0, 0, 1, 1], geography=[feature(str(i), g, i) for i, g in enumerate(shapes)])
         self.assertEqual(tile_binary.decode(tile_binary.encode(tile)), tile)
 
+    def test_tree_identifiers(self):
+        # Positions whose millionths end in a half, near zero and on both sides of the meridian.
+        random.seed(4)
+        places = [[-2.0000005, 39.0000015], [-0.0000005, 0.0000004], [2.5e-6, -3.5e-6], [180, -90]]
+        places += [[round(random.uniform(-180, 180), 7), round(random.uniform(-90, 90), 7)] for _ in range(400)]
+        trees = [feature(tile_binary._tree_id("survey-tree", *p), point(*p), i, kind="tree", height_m=i / 10) for i, p in enumerate(places)]
+        tile = dict(bbox=[0, 0, 1, 1], vegetation=trees)
+        data = tile_binary.encode(tile)
+        self.assertEqual(tile_binary.decode(data), tile)
+        self.assertEqual(tile_binary.Cursor(data).head["vegetation"]["ids"], [])
+
     def test_random_meshes(self):
         random.seed(2)
         for _ in range(60):
@@ -188,18 +237,6 @@ class RoundTrip(unittest.TestCase):
             tile = dict(bbox=[0, 0, 1, 1], terrain=dict(bbox=[0, 0, 1, 1], rows=2, columns=2, elevations=heights))
             self.assertEqual(tile_binary.decode(tile_binary.encode(tile)), tile)
 
-    def test_absent_terrain_is_far_from_the_square_and_the_content(self):
-        tile = sample_tile()
-        terrain = tile_binary.decode(tile_binary.encode(tile))["terrain"]
-        w, s, e, n = terrain["bbox"]
-        # Along the road the ground is there, 200 m beside its end it is not.
-        def value(lon, lat):
-            c = round((lon - w) / (e - w) * (terrain["columns"] - 1))
-            r = round((n - lat) / (n - s) * (terrain["rows"] - 1))
-            return terrain["elevations"][min(max(r, 0), terrain["rows"] - 1) * terrain["columns"] + min(max(c, 0), terrain["columns"] - 1)]
-        for k in range(101):
-            self.assertIsNotNone(value(22.98 + 0.015 * k / 100, 53.84 + 0.0006 * k / 100))
-        self.assertIn(None, terrain["elevations"])
 
 
 class Damage(unittest.TestCase):
@@ -247,52 +284,6 @@ class Damage(unittest.TestCase):
         for bad in ({"units": 1}, {"mesh_units_per_m": 0}, {"mesh_units_per_m": True}, "yes"):
             with self.assertRaises(ValueError):
                 tile_binary.settings(bad)
-
-
-class Trim(unittest.TestCase):
-    def pieces(self):
-        """One wide wobbly parcel with a hole over a grid of 125 m tiles."""
-        frame = Frame([23.0, 53.8], 125)
-        random.seed(5)
-        around = lambda r, n, jitter: [frame.unproject(*(np.array([math.cos(a), math.sin(a)]) * (r + random.random() * jitter)))
-                                       for a in np.linspace(0, 2 * math.pi, n, endpoint=False)]
-        rings = [[list(p) for p in ring] + [list(ring[0])] for ring in (around(600, 900, 60), around(180, 200, 30)[::-1])]
-        whole = feature("forest", dict(type="Polygon", coordinates=rings), 0, cover="woodland")
-        cells = [(c, r) for c in range(-6, 6) for r in range(-6, 6)]
-        tiles = {cell: [copy.deepcopy(whole)] for cell in cells}
-        windows = {(c, r): [c * 125 - 100, r * 125 - 100, c * 125 + 225, r * 125 + 225] for c, r in cells}
-        return frame, whole, tiles, windows
-
-    def test_the_window_shows_the_same_and_the_pieces_make_the_whole(self):
-        frame, whole, tiles, windows = self.pieces()
-        before, after = parcel_trim.trim(tiles, windows, frame.project)
-        self.assertLess(after, before / 2)
-        project = lambda geometry: shape(dict(type="Polygon", coordinates=[[frame.project(*p) for p in ring] for ring in geometry["coordinates"]]))
-        full, joined = project(whole["geometry"]), None
-        for cell, (piece,) in tiles.items():
-            self.assertTrue(parcel_trim.piece_of(piece, whole))
-            window = box(*windows[cell])
-            # Rings of a trimmed parcel can touch themselves outside the window: buffer(0) is safe inside it.
-            seen = shape(project(piece["geometry"])).buffer(0).intersection(window)
-            self.assertLess(seen.symmetric_difference(full.intersection(window)).area, 1e-6, cell)
-            joined = piece if joined is None else parcel_trim.join(joined, piece)
-        self.assertEqual(joined, whole)
-
-    def test_what_no_window_shows_stays_in_the_first_tile(self):
-        frame, whole, tiles, windows = self.pieces()
-        tiles = {cell: tiles[cell] for cell in ((4, 0), (5, 0))}
-        parcel_trim.trim(tiles, windows, frame.project)
-        self.assertEqual(parcel_trim.join(tiles[4, 0][0], tiles[5, 0][0]), whole)
-
-    def test_pieces_of_different_parcels_are_refused(self):
-        frame, whole, tiles, windows = self.pieces()
-        parcel_trim.trim(tiles, windows, frame.project)
-        a, b = tiles[4, 0][0], copy.deepcopy(tiles[4, 1][0])
-        shared = next(i for i in b["kept"][0][1] if i in a["kept"][0][1])
-        b["geometry"]["coordinates"][0][b["kept"][0][1].index(shared)][0] += 1e-6
-        self.assertFalse(parcel_trim.piece_of(b, whole))
-        with self.assertRaisesRegex(ValueError, "different parcels"):
-            parcel_trim.join(a, b)
 
 
 class Packs(unittest.TestCase):
@@ -367,43 +358,85 @@ class Packs(unittest.TestCase):
 
 
 class Build(CityCommands):
+    def test_a_bundle_is_the_scene_on_the_grid(self):
+        scene = wide_scene()
+        with tempfile.TemporaryDirectory() as temp:
+            units = tile_binary.settings(True)
+            for name, options in (("whole", dict(binary_tiles=units)), ("cut", dict(binary_tiles=units, trim_tiles=True)), ("json", {})):
+                export_tiles(Path(temp) / name, scene, **options)
+                verify(Path(temp) / name, scene)
+            size = {name: sum(p.stat().st_size for p in (Path(temp) / name).glob("tile-*")) for name in ("whole", "cut", "json")}
+            self.assertLess(size["cut"], size["whole"] / 2)
+            self.assertLess(size["whole"], size["json"] / 3)
+            manifest, tiles = load_bundle(Path(temp) / "cut")
+            for entry, render, _ in tiles:
+                self.assertEqual(entry["memory_bytes"], memory_bytes(render, entry["bytes"], Ground.of(manifest), True))
+            moved = copy.deepcopy(scene)
+            moved["land_cover"]["features"][0]["geometry"]["coordinates"][0][5][0] += 2e-7
+            with self.assertRaisesRegex(ValueError, "changed land_cover"):
+                verify(Path(temp) / "cut", moved)
+
+    def test_two_joined_districts_and_a_twin_parcel(self):
+        west = wide_scene()
+        twin = dict(copy.deepcopy(west["land_cover"]["features"][0]), id="twin")
+        west["land_cover"]["features"].append(twin)
+        text = json.dumps(west)
+        step = 1100 / FRAME.metres_lon
+        east = json.loads(text)
+        moved = lambda v: [moved(x) for x in v] if isinstance(v[0], list) else [v[0] + step, v[1]]
+        for section in ("land_cover", "geography"):
+            for item in east[section]["features"]:
+                item["geometry"]["coordinates"] = moved(item["geometry"]["coordinates"])
+                item["id"] += "-east"
+        west_box, east_box = west["bbox"], [west["bbox"][0] + step, west["bbox"][1], west["bbox"][2] + step, west["bbox"][3]]
+        east["bbox"] = east["terrain"]["bbox"] = east_box
+        details = [dict(id=i, title=i, bbox=b, sha256=i) for i, b in (("west", west_box), ("east", east_box))]
+        read = {}
+        with tempfile.TemporaryDirectory() as temp:
+            for name, options in (("json", {}), ("binary", dict(trim_tiles=True, binary_tiles=tile_binary.settings(True)))):
+                sources = [Source(json.loads(json.dumps(scene)), i, k) for i, (k, scene) in enumerate((("west", west), ("east", east)))]
+                export(sources, Path(temp) / name, ORIGIN, size=SIZE, origin_kind="city", title="Two",
+                       bbox=[*west_box[:2], *east_box[2:]], details=details, **options)  # fmt: skip
+                tile_packs.pack(Path(temp) / name, True)
+                verify(Path(temp) / name)
+                read[name] = reassemble(Path(temp) / name)[1]
+        for section, features in read["json"].items():
+            self.assertEqual(read["binary"][section], {k: tile_binary.quantise_feature(section, f) for k, f in features.items()})
+        self.assertEqual(read["binary"]["land_cover"]["twin"]["geometry"], read["binary"]["land_cover"]["wood"]["geometry"])
+
     def test_build_verifies_against_the_scene_reuses_tiles_and_switches_back(self):
-        project = self.root / "orchard"
-        shutil.copytree(ROOT / "examples" / "orchard", project)
+        project = self.root / "harbor"
+        shutil.copytree(ROOT / "examples" / "harbor", project)
         config = project / "area.json"
         options = json.loads(config.read_text())
         self.build(config, "--tiles")
-        folder = self.output / "orchard-tiles"
-        plain = reassemble(folder)
-        names = {p.name for p in folder.glob("tile-*")}
-        original = dict(options)
-        options.update(binary_tiles=True, tile_size_m=60)
-        config.write_text(json.dumps(options))
+        folder = self.output / "harbor-tiles"
+        plain, files = reassemble(folder), {p.name: p.read_bytes() for p in folder.iterdir() if p.is_file()}
+        config.write_text(json.dumps(options | {"binary_tiles": True, "tile_packs": True}))
         out = self.build(config, "--tiles")
         self.assertIn("Verified", out)
-        self.assertNotIn("did not read the profile key 'binary_tiles'", out)
+        self.assertNotIn("did not read the profile key", out)
         manifest, sections, architecture = reassemble(folder)
         self.assertEqual(manifest["binary_tiles"], dict(version=1, mesh_units_per_m=10000))
         self.assertTrue(all(tile["file"].endswith(".ctb") for tile in manifest["tiles"]))
         self.assertFalse(list(folder.glob("tile-*.json")))
-        self.assertTrue(all(tile["json_bytes"] > tile["bytes"] for tile in manifest["tiles"] if tile["counts"]["buildings"]))
         for name, features in plain[1].items():
             self.assertEqual(sections[name], {k: tile_binary.quantise_feature(name, f) for k, f in features.items()}, name)
         self.assertEqual(architecture, {k: tile_binary.quantise_spec(r, 10000) for k, r in plain[2].items()})
-        self.assertTrue({t["file"] for t in manifest["tiles"]} <= runtime_files(manifest))
+        self.assertTrue(all((folder / name).is_file() for name in runtime_files(manifest)))
         verify(folder)
-        # A second build takes every tile from its receipts; a changed one is checked next to reused pieces of its parcels.
-        self.assertRegex(self.build(config, "--tiles"), rf"{len(manifest['tiles'])}/{len(manifest['tiles'])} tile pairs reused")
+        # A second build takes every tile from its receipts; a changed one is written again next to reused ones.
+        count = len(manifest["tiles"])
+        self.assertIn(f"{count}/{count} tile pairs reused", self.build(config, "--tiles"))
         next(folder.glob("tile-*.ctb")).unlink()
-        self.assertIn("Verified", self.build(config, "--tiles"))
+        self.assertIn(f"{count - 1}/{count} tile pairs reused", self.build(config, "--tiles"))
         victim = next(folder.glob("tile-*.ctb"))
         victim.write_bytes(victim.read_bytes()[:-1])
         with self.assertRaisesRegex(ValueError, "Checksum mismatch"):
             verify(folder)
-        config.write_text(json.dumps(original))
+        config.write_text(json.dumps(options))
         self.build(config, "--tiles")
-        self.assertFalse(list(folder.glob("*.ctb")))
-        self.assertEqual({p.name for p in folder.glob("tile-*")}, names)
+        self.assertEqual({p.name: p.read_bytes() for p in folder.iterdir() if p.is_file()}, files)
 
 
 if __name__ == "__main__":

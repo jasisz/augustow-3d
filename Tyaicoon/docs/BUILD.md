@@ -59,6 +59,20 @@ Stage-cache entries written before entry ids covered the stored contents are not
 
 Use `--no-stage-cache` to recompute stages, models, tiles and facts without reading or updating build receipts. Use `--cache` or `CITY_CACHE` to select an external directory you own. The defaults are `~/Library/Application Support/Tyaicoon/sources` on macOS and `$XDG_DATA_HOME/tyaicoon/sources` on Linux, falling back to `~/.local/share/tyaicoon/sources`. Intermediate data lives under `.stages/`. Keep the cache local and separate from any files you publish.
 
+### Smaller tiles
+
+Every tile carries the whole outline of every ground parcel near it, and a terrain window over everything it owns, however far a street runs. The area option `trim_tiles` leaves out what the tile cannot show. It is off by default.
+
+```json
+"trim_tiles": true
+```
+
+A tile then has only the parcel vertices its own square and the 100 m around it need, and no terrain far from its square and its content. Nothing is moved or rounded: the fill inside that window is the same, every vertex stays in at least one tile, and `verify --against` joins the pieces and compares them with the scene as before. Large parcels, small tiles and long streets gain most. In 1.8 × 1.8 km of a city centre from OpenStreetMap the render files shrank by 9% of their gzip size at 500 m tiles and 24% at 125 m.
+
+The build writes the same tile format with two additions, described in [the scene guide](SCENES.md#trimmed-tiles). A viewer older than the option cannot build the distant views of a trimmed bundle. Baked parents must be baked again. Implementation: [harness/tile_trim.py](../harness/tile_trim.py).
+
+`"binary_tiles": true` goes further and writes the render file of each tile in a [binary format](TILE-FORMAT.md) instead of JSON, trimmed as above. It is off by default. Mesh coordinates are kept to 0.1 mm, ground parcels and trees to 1e-7 degrees (11 mm), everything else exactly, and the build compares every tile with the scene. It helps most where tiles hold hand-made models. Publish `.ctb` files under a content type your host compresses ([Serving](TILE-FORMAT.md#serving)). Only viewers at least as new as the option open such a bundle.
+
 ### Fewer files to publish
 
 Static hosts limit the number of files of one site (Cloudflare Workers static assets: 20,000 per version), and every leaf is two files. A large area of small tiles is mostly woods, fields and water. The area option `tile_packs` joins the leaves without buildings or architecture into packs. It is off by default.
@@ -528,6 +542,8 @@ For scheduled service, add this object to the area. Use a GTFS ZIP with the text
 ```
 
 Use feeds with routes, trips, stops, explicit arrival and departure times, and calendar or calendar exceptions. Shapes are optional. Without a usable shape, the exported call stays unmatched. The schedule covers the supplied feed for the service date. Use a local subset when the feed is large.
+
+Where the OpenStreetMap stops carry the feed's `stop_id` in a tag, name that tag in the area's `transit` object, for example `"platform_ref_tag": "ref"`. The [lane sequences](MUNICIPAL.md) then link each call to its mapped platform. Shapes that only trams or trains use get no lane sequence: they stay on the timetable's shape.
 
 ## Check open water
 

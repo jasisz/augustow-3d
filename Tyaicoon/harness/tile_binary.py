@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Binary tiles: one compact file per render tile instead of JSON.
+"""Binary tiles: one compact file per render tile instead of JSON. Opt-in, off by default.
 
 The weight of a detailed tile is numbers: mesh vertices, ground parcels, terrain samples and trees. JSON writes each as
 decimal text, which is slow to download and to parse. With the area option
@@ -7,8 +7,8 @@ decimal text, which is slow to download and to parse. With the area option
     "binary_tiles": true                 # or {"mesh_units_per_m": n}, whole units per metre (10000 = 0.1 mm)
 
 the export writes render files as `tile-<column>-<row>-<hash>.ctb`: a small JSON head with everything irregular, then
-streams of whole numbers for the rest. Properties files stay JSON. Readers use `loads(data)`, which takes either form;
-the browser reads the same format in game/src/tile-binary.js. docs/TILE-FORMAT.md is the byte-level description.
+streams of whole numbers for the rest. Properties files stay JSON. Readers use tile_files.loads(data), which takes either
+form; the browser reads the same format in game/src/tile-binary.js. docs/TILE-FORMAT.md is the byte-level description.
 
     "CTIL"  version (1)  number of streams                 the last two as bytes, then two zero bytes
     per stream: tag (4 ASCII bytes), byte length, number of values      both unsigned 32-bit little endian
@@ -17,26 +17,21 @@ the browser reads the same format in game/src/tile-binary.js. docs/TILE-FORMAT.m
 HEAD is UTF-8 JSON (its value count is 0). Every other stream is a run of unsigned LEB128 numbers below 2^32; signed
 ones are zigzag coded, and differences wrap at 32 bits. The order of the streams is fixed (STREAMS).
 
-What is exact: a value goes into a stream only if it comes back as the same double, with two exceptions. Coordinates
-of mesh parts are rounded to 1 / mesh_units_per_m metres (models are written to 0.1 mm, so the default keeps them
-exactly), and ground parcels are rounded to 1e-7 degrees (11 mm north, less east), the grid of the source map. The grid
-is the same for every tile, so a border shared by two tiles or two parcels stays shared. Anything that does not fit stays
-in the head as it was. `quantise_render` says what a tile gives back for a source record.
-
-Terrain: a tile whose content reaches far beyond its square (a long road, a river) has a window over all of it. Only the
-blocks of samples near the square and near the content are written; the others are absent (None here; the game repeats
-the nearest sample to the west). `terrain.absent` in a decoded tile says that there are such blocks.
+A value goes into a stream only if it comes back as the same double; anything else stays in the head as it was. Two things
+are rounded so that they fit. The export puts ground parcels and trees on the 1e-7 degree grid of the source map (11 mm
+north, less east; `round_records`) before it cuts the parcels for the tiles, so a border shared by two tiles or two parcels
+stays shared. And coordinates of mesh parts are rounded to 1 / mesh_units_per_m metres. `quantise_feature` and `quantise_spec` say what a
+bundle gives back for a source record.
 """
 
 import json
-import math
 import struct
-from pathlib import Path
 
 import numpy as np
+from shapely import make_valid
+from shapely.geometry import shape
 
-from .geo import METRES_PER_DEGREE_LAT, METRES_PER_DEGREE_LON_EQUATOR
-from .parcel_trim import rings_of
+from .tile_trim import block_runs, indices_of, present_samples, rings_of
 
 MAGIC = b"CTIL"
 VERSION = 1
@@ -82,11 +77,6 @@ GEOMETRY_SECTIONS = (
     "street_lighting_context",
 )
 TERRAIN_SCALES = (100, 1000)
-TERRAIN_BLOCK = 16
-# Absent blocks lie at least this far from the tile square and from everything the tile draws or looks at.
-TERRAIN_REACH_M = 80
-# Windows with fewer samples are written whole.
-TERRAIN_SPARSE_FROM = 4096
 
 
 def settings(option):
@@ -455,22 +445,8 @@ def _lines(geometry):
     return counts, [p for line in lines for p in (line[:-1] if closed else line)]
 
 
-def _runs(total, here):
-    """Indices of kept vertices as run lengths: kept, left out, kept, ..., ending with the last kept run."""
-    here = np.asarray(here, dtype=np.int64)
-    if not len(here) or here[0] != 0 or here[-1] >= total or (np.diff(here) < 1).any():
-        raise ValueError("Binary tile: bad list of kept vertices")
-    breaks = np.flatnonzero(np.diff(here) > 1)
-    takes = np.diff(np.concatenate([[-1], breaks, [len(here) - 1]]))
-    skips = here[breaks + 1] - here[breaks] - 1
-    out = np.empty(len(takes) + len(skips), dtype=np.int64)
-    out[0::2], out[1::2] = takes, skips
-    return out.tolist()
-
-
-def _grid(points, exact):
-    """Positions in 1e-7 degrees as an (n, 2) array; None when they are not plain [lon, lat] pairs or, with `exact`,
-    when rounding would change one."""
+def _grid(points):
+    """Positions in 1e-7 degrees as an (n, 2) array; None when they are not plain [lon, lat] pairs on that grid."""
     if not all(isinstance(p, (list, tuple)) and len(p) == 2 for p in points):
         return None
     try:
@@ -480,9 +456,7 @@ def _grid(points, exact):
     if not np.isfinite(array).all() or np.abs(array).max(initial=0) > 200:
         return None
     q = np.rint(array * DEGREE_UNITS)
-    if exact and not np.array_equal(q / DEGREE_UNITS, array):
-        return None
-    return q.astype(np.int64)
+    return q.astype(np.int64) if np.array_equal(q / DEGREE_UNITS, array) else None
 
 
 class Positions:
@@ -491,16 +465,15 @@ class Positions:
     def __init__(self, out, counts, positions):
         self.out, self.tags, self.last = out, (counts, positions), np.zeros((1, 2), dtype=np.int64)
 
-    def write(self, geometry, exact=True, kept=None):
-        """False when the geometry does not fit the streams. `kept`: per ring as harness/parcel_trim.py gives it."""
+    def write(self, geometry, kept=None):
+        """False when the geometry does not fit the streams. `kept`: per ring as tile_trim.py gives it."""
         found = _lines(geometry) if isinstance(geometry, dict) else None
-        grid = None if found is None else _grid(found[1], exact)
+        grid = None if found is None else _grid(found[1])
         if grid is None:
             return False
         self.out.add(self.tags[0], [TYPES.index(geometry["type"]) | (TRIMMED if kept else 0), *found[0]])
-        for ring in kept or ():
-            # Per ring: vertices of the whole ring, then the runs; 0 for a whole ring.
-            self.out.add(self.tags[0], [0] if ring is None else [ring[0], *_runs(*ring)])
+        for runs in kept or ():
+            self.out.add(self.tags[0], [0] if runs is None else runs)
         self.out.add(self.tags[1], np.diff(grid, axis=0, prepend=self.last).ravel())
         self.last = grid[-1:]
         return True
@@ -527,20 +500,17 @@ class PositionReader:
         """The `kept` lists after a trimmed geometry."""
         kept = []
         for ring in rings:
-            total, count = self.cursor.one(self.tags[0]), len(ring) - 1
-            if not total:
+            whole, here = self.cursor.one(self.tags[0]), 0
+            if not whole:
                 kept.append(None)
                 continue
-            here, at = [], 0
-            while True:
-                take = self.cursor.one(self.tags[0])
-                here.extend(range(at, at + min(take, count - len(here) + 1)))
-                if not take or len(here) > count or at + take > total:
-                    raise ValueError("Binary tile: bad runs of kept vertices")
-                if len(here) == count:
-                    break
-                at += take + self.cursor.one(self.tags[0])
-            kept.append([total, here])
+            runs = [whole, self.cursor.one(self.tags[0])]
+            here = runs[1]
+            while runs[-1] and here < len(ring) - 1:
+                runs += self.cursor.take(self.tags[0], 2).tolist()
+                here += runs[-1]
+            indices_of(runs, len(ring) - 1)
+            kept.append(runs)
         return kept
 
     def read_parcel(self):
@@ -604,13 +574,14 @@ def _write_trees(out, trees, positions):
         geometry, properties, order = tree["geometry"], tree["properties"], tree["order"]
         if (geometry or {}).get("type") != "Point" or type(order) is not int or not 0 <= order <= LIMIT:
             return None
-        if tree["type"] != "Feature" or _grid([geometry["coordinates"]], True) is None:
+        if tree["type"] != "Feature" or _grid([geometry["coordinates"]]) is None:
             return None
         numbers = sorted(k for k, v in properties.items() if type(v) in (int, float))
         same = {k: v for k, v in properties.items() if k not in numbers}
         lon, lat = geometry["coordinates"]
-        prefix = tree["id"].rsplit("-", 2)[0]
-        if tree["id"] != _tree_id(prefix, lon, lat):
+        place = _tree_id("", lon, lat)
+        prefix = tree["id"].removesuffix(place)
+        if prefix == tree["id"]:
             prefix = None
             ids.append(tree["id"])
         template = dict(properties=same, numbers=numbers, id=prefix)
@@ -678,96 +649,17 @@ def _read_trees(cursor, table, positions):
 # ---------------------------------------------------------------------------------------------- terrain
 
 
-def _content_boxes(render):
-    """lon/lat boxes [w, s, e, n] of everything of a tile that may ask for a ground height: its square, every segment
-    of its features and of the neighbours' it looks at, its models."""
-    boxes = [np.asarray([render["bbox"]], dtype=float)]
-
-    def lines(value):
-        if value and isinstance(value[0], (int, float)):
-            yield [value]
-        elif value and value[0] and isinstance(value[0][0], (int, float)):
-            yield value
-        else:
-            for item in value:
-                yield from lines(item)
-
-    def add(geometry):
-        for line in lines((geometry or {}).get("coordinates") or []):
-            p = np.asarray([q[:2] for q in line], dtype=float)
-            a, b = (p[:-1], p[1:]) if len(p) > 1 else (p, p)
-            boxes.append(np.concatenate([np.minimum(a, b), np.maximum(a, b)], axis=1))
-
-    for section, records in render.items():
-        if section == "land_cover" or not isinstance(records, list):
-            continue  # parcels are painted on the tile's own ground
-        for record in records:
-            if isinstance(record, dict) and isinstance(record.get("geometry"), dict):
-                add(record["geometry"])
-            elif section == "shorelines" and isinstance(record, dict):
-                add(record)
-            elif section in ("airfield_lights", "airfield_objects"):
-                boxes.append(np.asarray([[record[1], record[2], record[1], record[2]]], dtype=float))
-    lat = math.radians((render["bbox"][1] + render["bbox"][3]) / 2)
-    east, north = 1 / (METRES_PER_DEGREE_LON_EQUATOR * math.cos(lat)), 1 / METRES_PER_DEGREE_LAT
-
-    def model(spec, lon, lat):
-        for part in spec.get("parts", []):
-            points = [part[k] for k in ("center", "start", "end") if part.get(k)] or [[0, 0, 0]]
-            points = np.asarray([p[:3] for p in points] + list(part.get("vertices") or []), dtype=float)
-            sizes = [abs(v) for v in part.get("size") or []]
-            sizes += [abs(part.get(k) or 0) for k in ("radius", "top", "bottom", "height")]
-            reach = max(sizes, default=0)
-            x0, z0 = points[:, 0].min() - reach, points[:, 2].min() - reach
-            x1, z1 = points[:, 0].max() + reach, points[:, 2].max() + reach
-            boxes.append(np.asarray([[lon + x0 * east, lat - z1 * north, lon + x1 * east, lat - z0 * north]]))
-            for placement in part.get("placements") or []:
-                at = lon + placement[0] * east, lat - placement[1] * north
-                boxes.append(np.asarray([[*at, *at]]))
-
-    for spec in render.get("architecture") or []:
-        if isinstance(spec.get("origin"), list):
-            model(spec, *spec["origin"][:2])
-    return np.concatenate(boxes)
-
-
-def _present_blocks(render):
-    """Which TERRAIN_BLOCK x TERRAIN_BLOCK blocks of the terrain window are written, row by row."""
-    terrain = render["terrain"]
-    rows, columns = terrain["rows"], terrain["columns"]
-    shape = -(-rows // TERRAIN_BLOCK), -(-columns // TERRAIN_BLOCK)
-    if rows * columns < TERRAIN_SPARSE_FROM:
-        return np.ones(shape, dtype=bool)
-    west, south, east, north = terrain["bbox"]
-    step_x, step_y = (east - west) / (columns - 1), (north - south) / (rows - 1)
-    boxes = _content_boxes(render)
-    reach_y = TERRAIN_REACH_M / METRES_PER_DEGREE_LAT
-    reach_x = TERRAIN_REACH_M / (METRES_PER_DEGREE_LON_EQUATOR * math.cos(math.radians((south + north) / 2)))
-    block = lambda v, size: np.clip(np.floor(v / TERRAIN_BLOCK).astype(np.int64), 0, size - 1)
-    c0 = block((boxes[:, 0] - reach_x - west) / step_x, shape[1])
-    c1 = block((boxes[:, 2] + reach_x - west) / step_x + 1, shape[1])
-    r0 = block((north - boxes[:, 3] - reach_y) / step_y, shape[0])
-    r1 = block((north - boxes[:, 1] + reach_y) / step_y + 1, shape[0])
-    present = np.zeros(shape, dtype=bool)
-    for a, b, c, d in np.unique(np.stack([r0, r1, c0, c1], axis=1), axis=0).tolist():
-        present[a : b + 1, c : d + 1] = True
-    return present
-
-
-def _spread(present, rows, columns):
-    """The block mask as a mask of samples."""
-    return np.repeat(np.repeat(present, TERRAIN_BLOCK, axis=0), TERRAIN_BLOCK, axis=1)[:rows, :columns]
-
-
 def _write_terrain(out, render):
     terrain = render.get("terrain")
     values = (terrain or {}).get("elevations")
-    if not isinstance(values, list) or len(values) != terrain["rows"] * terrain["columns"] or len(values) < 4:
+    rows, columns = (terrain or {}).get("rows"), (terrain or {}).get("columns")
+    if not isinstance(values, list) or len(values) != rows * columns or min(rows, columns) < 2:
         return None
-    if not all(type(v) in (int, float) for v in values) or min(terrain["rows"], terrain["columns"]) < 2:
+    runs = block_runs(terrain) if terrain.get("absent") else None
+    if not all(type(v) in (int, float) or (v is None and runs) for v in values):
         return None
-    rows, columns = terrain["rows"], terrain["columns"]
-    array = np.asarray(values, dtype=float).reshape(rows, columns)
+    mask = np.asarray([v is not None for v in values]).reshape(rows, columns)
+    array = np.asarray([0 if v is None else v for v in values], dtype=float).reshape(rows, columns)
     for scale in TERRAIN_SCALES:
         q = np.rint(array * scale)
         if np.abs(q).max() < LIMIT // 16 and np.array_equal(q / scale, array):
@@ -775,20 +667,11 @@ def _write_terrain(out, render):
     else:
         return None
     q = q.astype(np.int64)
-    present = _present_blocks(render)
-    head = {k: v for k, v in terrain.items() if k != "elevations"}
-    head["scale"] = scale
-    if present.all():
-        out.add("TERR", (q - _predict(q)).ravel())
-        return head
-    flat = present.ravel()
-    edges = np.flatnonzero(np.diff(flat.astype(np.int8), prepend=0))
-    out.add("TBLK", np.diff(np.concatenate([[0], edges, [len(flat)]])))
-    head["absent"] = int((~_spread(present, rows, columns)).sum())
-    mask = _spread(present, rows, columns)
-    _hold(q, mask)
+    if runs:
+        out.add("TBLK", runs)
+        _hold(q, mask)
     out.add("TERR", (q - _predict(q))[mask])
-    return head
+    return {k: v for k, v in terrain.items() if k != "elevations"} | {"scale": scale}
 
 
 def _hold(q, mask):
@@ -814,15 +697,12 @@ def _read_terrain(cursor, terrain):
     rows, columns, scale, absent = (terrain.get(k) for k in ("rows", "columns", "scale", "absent"))
     if not all(type(v) is int and v >= 2 for v in (rows, columns)) or scale not in TERRAIN_SCALES:
         raise ValueError("Binary tile: bad terrain window")
-    shape = -(-rows // TERRAIN_BLOCK), -(-columns // TERRAIN_BLOCK)
     if absent:
-        runs = cursor.take("TBLK", len(cursor.values.get("TBLK", ())))
-        if runs.sum() != shape[0] * shape[1]:
-            raise ValueError("Binary tile: bad terrain blocks")
-        present = np.repeat(np.arange(len(runs)) % 2 == 1, runs).reshape(shape)
+        mask = present_samples(terrain, cursor.take("TBLK", len(cursor.values.get("TBLK", ()))).tolist())
+    elif rows * columns == len(cursor.values.get("TERR", ())):
+        mask = np.ones((rows, columns), dtype=bool)
     else:
-        present = np.ones(shape, dtype=bool)
-    mask = _spread(present, rows, columns)
+        raise ValueError("Binary tile: bad terrain window")
     residual = cursor.take("TERR", int(mask.sum())).tolist()
     residual.reverse()
     q, above = [], None
@@ -852,8 +732,27 @@ def _read_terrain(cursor, terrain):
 # ---------------------------------------------------------------------------------------------- tiles
 
 
+def _check_names(render):
+    """Refuse a record that uses the format's own marks: it would be read back as something else."""
+
+    def marked(parts):
+        return any("mesh" in part or (isinstance(part.get("parts"), list) and marked(part["parts"])) for part in parts)
+
+    if (
+        "mesh_units_per_m" in render
+        or "scale" in (render.get("terrain") or {})
+        or any(marked(spec.get("parts") or []) for spec in render.get("architecture") or [])
+        or any("geometry" not in f for name in (*GEOMETRY_SECTIONS, "land_cover") for f in render.get(name) or [])
+    ):
+        raise ValueError(
+            f"Tile {render.get('column')},{render.get('row')} has a feature without geometry or a field named "
+            "mesh_units_per_m, terrain.scale or parts[].mesh, which binary_tiles uses itself"
+        )
+
+
 def encode(render, mesh_units=DEFAULT_MESH_UNITS):
     """The bytes of a render tile record."""
+    _check_names(render)
     out, head = Writer(), dict(render)
     if head.get("architecture"):
         head["architecture"] = [
@@ -871,7 +770,7 @@ def encode(render, mesh_units=DEFAULT_MESH_UNITS):
     for section in GEOMETRY_SECTIONS:
         if head.get(section):
             head[section] = [
-                _without_geometry(f) if positions.write(f.get("geometry")) else f for f in head[section]
+                _without_geometry(f) if positions.write(f["geometry"]) else f for f in head[section]
             ]
     # Shorelines are bare geometries; 0 stands for one in the streams. Those cut at the tile window stay in the head: the
     # ground is cut along them, and rounding would move its edge.
@@ -880,7 +779,7 @@ def encode(render, mesh_units=DEFAULT_MESH_UNITS):
     if head.get("land_cover"):
         parcels = Positions(out, "LAND", "LPOS")
         head["land_cover"] = [
-            _without_geometry(f) if parcels.write(f.get("geometry"), exact=False, kept=f.get("kept")) else f
+            _without_geometry(f) if parcels.write(f["geometry"], kept=f.get("kept")) else f
             for f in head["land_cover"]
         ]
     return out.bytes(head)
@@ -928,37 +827,54 @@ def is_binary(data):
     return bytes(data[:4]) == MAGIC
 
 
-def loads(data):
-    """A render or properties file of a tile, binary or JSON, as a record."""
-    return decode(data) if is_binary(data) else json.loads(data)
-
-
-def load(path):
-    return loads(Path(path).read_bytes())
-
-
 # ---------------------------------------------------------------------------------------------- the round trip
 
 
-def _round_geometry(geometry):
-    """Rounded one number at a time, on purpose not with the encoder's code."""
-    found = _lines(geometry) if isinstance(geometry, dict) else None
-    if found is None or _grid(found[1], False) is None:
+def _on_grid(value):
+    if isinstance(value, (list, tuple)):
+        return [_on_grid(v) for v in value]
+    return round(value * DEGREE_UNITS) / DEGREE_UNITS
+
+
+def valid_area(geometry):
+    """The area a polygon covers when its rings may touch or cross by a grid step, as a valid shape."""
+    return geometry if geometry.is_valid else make_valid(geometry, method="structure", keep_collapsed=False)
+
+
+def round_geometry(section, geometry):
+    """A ground parcel's or a tree's geometry on the 1e-7 degree grid; that of anything else as it is. The neck or the hole
+    of a parcel can close there. A parcel that would not cover what it covered, one of a few millimetres, stays as it is."""
+    kinds = dict(land_cover=("Polygon", "MultiPolygon"), vegetation=("Point",)).get(section, ())
+    found = _lines(geometry) if isinstance(geometry, dict) and geometry.get("type") in kinds else None
+    if found is None or _grid(found[1]) is not None:
         return geometry
+    try:
+        rounded = dict(geometry, coordinates=_on_grid(geometry["coordinates"]))
+        if _grid(_lines(rounded)[1]) is None:
+            return geometry
+        before, after = valid_area(shape(geometry)), valid_area(shape(rounded))
+    except (TypeError, ValueError, OverflowError):
+        return geometry
+    # Each corner moves by half a step at most, so the area by less than a step along the outline.
+    return rounded if not after.is_empty and abs(after.area - before.area) <= before.length / DEGREE_UNITS else geometry
 
-    def walk(value):
-        if isinstance(value, (list, tuple)):
-            return [walk(v) for v in value]
-        return round(value * DEGREE_UNITS) / DEGREE_UNITS
 
-    return dict(geometry, coordinates=walk(geometry["coordinates"]))
+def round_records(renders):
+    """Put the parcels and trees of all tiles' records on the grid, in place, a parcel the same way in every tile."""
+    parcels = {}
+    for render in renders:
+        for record in render["land_cover"]:
+            if record["id"] not in parcels:
+                parcels[record["id"]] = round_geometry("land_cover", record["geometry"])
+            record["geometry"] = parcels[record["id"]]
+        for record in render["vegetation"]:
+            record["geometry"] = round_geometry("vegetation", record["geometry"])
 
 
 def quantise_feature(section, feature):
-    """What a binary tile gives back for a source feature: ground parcels on the 1e-7 degree grid, others as they are."""
-    if section != "land_cover" or not feature.get("geometry"):
-        return feature
-    return dict(feature, geometry=_round_geometry(feature["geometry"]))
+    """What a binary bundle gives back for a source feature."""
+    geometry = round_geometry(section, feature.get("geometry"))
+    return feature if geometry is feature.get("geometry") else dict(feature, geometry=geometry)
 
 
 def quantise_spec(spec, units):
@@ -978,13 +894,3 @@ def quantise_spec(spec, units):
         return out
 
     return dict(spec, parts=parts_of(spec["parts"])) if spec.get("parts") else spec
-
-
-def quantise_render(render, units=DEFAULT_MESH_UNITS):
-    """A whole tile as it comes back, apart from absent terrain samples."""
-    out = dict(render)
-    if render.get("architecture"):
-        out["architecture"] = [quantise_spec(spec, units) for spec in render["architecture"]]
-    if render.get("land_cover"):
-        out["land_cover"] = [quantise_feature("land_cover", f) for f in render["land_cover"]]
-    return out

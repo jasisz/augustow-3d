@@ -21,11 +21,12 @@ from pathlib import Path
 from shapely import STRtree, get_parts, union_all
 from shapely.geometry import LineString, Point, box, mapping, shape
 
+from . import tile_binary, tile_trim
 from .atlas_io import read_detail
 from .buildings import _as_polygon
 from .context import ROOT, area, write_bytes, write_json
-from . import parcel_trim, tile_binary
 from .geo import METRES_PER_DEGREE_LAT as METRES_LAT, METRES_PER_DEGREE_LON_EQUATOR as METRES_LON_EQUATOR, LocalFrame
+from .tile_memory import Ground, memory_bytes
 
 VERSION = 3
 KIND = "city-tiles"
@@ -844,8 +845,8 @@ def encode(value):
 
 
 def store(directory, prefix, value, binary=None):
-    """Write a record under a name made from its content: JSON, or with `binary` (tile_binary.settings) a binary tile."""
-    data = tile_binary.encode(value, binary["mesh_units_per_m"]) if binary else encode(value)
+    """`binary`: tile_binary.settings for a render file in that format, else the file is JSON."""
+    data = tile_binary.encode(value, binary["mesh_units_per_m"]) if binary else encode(tile_trim.compact(value))
     checksum = hashlib.sha256(data).hexdigest()
     name = f"{prefix}-{checksum[:16]}{tile_binary.SUFFIX if binary else '.json'}"
     path = directory / name
@@ -854,8 +855,8 @@ def store(directory, prefix, value, binary=None):
     return name, len(data), len(gzip.compress(data, compresslevel=6, mtime=0)), checksum
 
 
-def store_pair(directory, cell, entry, render, props, binary=None):
-    """Fill one manifest entry and retain the full checksums for the next build."""
+def store_pair(directory, cell, entry, render, props, ground=None, binary=None):
+    """Fill one manifest entry and retain the full checksums for the next build. `ground`: tile_memory.Ground."""
     suffix = f"{cell[0]}-{cell[1]}"
     name, raw, packed, sha = store(directory, "tile-" + suffix, render, binary)
     props_name, props_raw, props_packed, props_sha = store(directory, "props-" + suffix, props)
@@ -863,8 +864,7 @@ def store_pair(directory, cell, entry, render, props, binary=None):
         file=name,
         bytes=raw,
         gzip_bytes=packed,
-        # The viewer predicts what a tile will cost in memory from the size of its JSON (game/src/tiles.js).
-        **({"json_bytes": len(encode(render))} if binary else {}),
+        **({"memory_bytes": memory_bytes(render, raw, ground, bool(binary))} if ground else {}),
         props=props_name,
         props_bytes=props_raw,
         props_gzip_bytes=props_packed,
@@ -993,14 +993,15 @@ def export(
     margin_streets=None,
     writer=None,
     deck_features=None,
+    trim_tiles=False,
     binary_tiles=None,
 ):
     """Write a version 3 bundle for one or more version 1 scenes. Returns the manifest.
 
     margin_streets: render-only street features for the ground margin outside every district (margin_streets.py),
     each placed like a district's street and attributed to the nearest district.
-    binary_tiles: tile_binary.settings(...) writes the render files as binary tiles, their ground parcels cut to what each
-    tile can show (parcel_trim.py)."""
+    trim_tiles: leave out the parcel vertices and terrain a tile cannot show (tile_trim.py).
+    binary_tiles: tile_binary.settings to write the render files in that format."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     frame = Frame(origin, size)
@@ -1125,14 +1126,22 @@ def export(
         from .airfield_network import join_blocks
 
         network = join_blocks([source.scene.get("airfield_network") for source in sources], origin)
-    object_rows, object_meta = {}, None
+    object_rows, object_meta, object_services = {}, None, []
     for source in sources:
         layer = source.scene.get("airfield_objects")
         if not layer:
             continue
-        object_meta = object_meta or {k: v for k, v in layer.items() if k != "rows"}
+        object_meta = object_meta or {k: v for k, v in layer.items() if k not in ("rows", "service")}
+        if layer.get("service"):
+            object_services.append(layer["service"])
         for row in layer["rows"]:
             object_rows.setdefault(row[0], row)
+    if object_services:
+        # The stand service table (airfield_service.py) is small (a few hundred bytes a stand) and the game reads it whole:
+        # it is never split by tile. The tables of windows that overlap merge into one.
+        from .airfield_service import merge_service
+
+        object_meta["service"] = object_services[0] if len(object_services) == 1 else merge_service(object_services)
     object_far_rows, object_far_report = [], []
     if object_rows:
         # The same for the objects (airfield_objects.py): one row per object across windows, a far set per airfield with the
@@ -1455,8 +1464,10 @@ def export(
     for tile in tiles.values():
         tile["render"]["land_cover"].sort(key=lambda row: row["order"])
     if binary_tiles:
-        parcel_trim.trim(
-            {cell: [row for row in tile["render"]["land_cover"] if row.get("geometry")] for cell, tile in tiles.items()},
+        tile_binary.round_records([tile["render"] for tile in tiles.values()])
+    if trim_tiles:
+        tile_trim.trim_parcels(
+            {cell: tile["render"]["land_cover"] for cell, tile in tiles.items()},
             {cell: grow(frame.square(*cell), cover_halo_m) for cell in tiles},
             frame.project,
         )
@@ -1525,8 +1536,9 @@ def export(
     terrain_welds = {}
     order = {fid: i for i, fid in enumerate(rendered)}
     shoreline_index = STRtree(shorelines) if shorelines else None
+    texture = Ground(frame, bbox or first["bbox"], bool(city_lattice) or len(source_lattices) > 1)
     if writer:
-        writer.start(origin, size, binary_tiles)
+        writer.start(origin, size, texture, trim_tiles, binary_tiles)
     for cell in sorted(tiles):
         tile = tiles[cell]
         column, row = cell
@@ -1663,6 +1675,8 @@ def export(
         props = {k: v for k, v in tile["props"].items() if v}
         if tile["unrendered"]:
             props["unrendered"] = tile["unrendered"]
+        if trim_tiles:
+            render = tile_trim.trim_terrain(render)
         manifest_tiles.append(
             dict(
                 column=column,
@@ -1695,7 +1709,7 @@ def export(
         if writer:
             writer.write(cell, manifest_tiles[-1], render, props)
         else:
-            store_pair(directory, cell, manifest_tiles[-1], render, props, binary_tiles)
+            store_pair(directory, cell, manifest_tiles[-1], render, props, texture, binary_tiles)
     if writer:
         writer.finish()
 
@@ -1871,7 +1885,7 @@ GLOBAL_REASONS = {
     "airfield_lights": "the legend of the tiled light rows (columns, kinds, colours, statuses) and their count; the "
     "rows are tiled",
     "airfield_objects": "the legend of the tiled object rows (columns, kinds, parameters, statuses), their count and the far "
-    "set of each airfield (towers and masts); the other rows are tiled",
+    "set of each airfield (towers and masts), and the stand service table of each airfield, whole; the other rows are tiled",
     "airfield_network": "the taxi graph, runway ends, stands, holding positions and exits of each airfield, one bounded block "
     "per airfield in the city frame (docs/SCENES.md): needed whole by the planner of the flights, whichever tiles are loaded",
     "fountains": "mapped fountain basins and jets; kept whole in the city manifest",
@@ -1996,7 +2010,7 @@ def merged_manifest(sources):
     return result
 
 
-TILE_NAME = re.compile(r"^((tile|props|unplaced|pack)-(-?\d+--?\d+-)?[0-9a-f]{16}\.json|(tile|pack)-(-?\d+--?\d+-)[0-9a-f]{16}\.ctb)$")
+TILE_NAME = re.compile(r"^(tile|props|unplaced|pack)-(-?\d+--?\d+-)?[0-9a-f]{16}\.(json|ctb)$")
 
 
 def prune(directory, manifest):
@@ -2043,8 +2057,8 @@ def merge_tile(render, props, result, architecture, rows=None):
         for feature in records:
             assert not feature.get("context")
             whole = merge_feature(feature, props.get(section, {}).get(feature["id"]))
-            if section == "land_cover" and (known := result[section].get(feature["id"])):
-                whole = parcel_trim.join(known, whole)  # each binary tile has the vertices it needs of a parcel
+            if "kept" in whole and (known := result[section].get(feature["id"])):
+                whole = tile_trim.join(known, whole)  # a trimmed tile has only the vertices it needs of a parcel
             result[section][feature["id"]] = whole
     for spec in render["architecture"]:
         architecture[spec["target"]] = merge(spec, props.get("architecture", {}).get(spec["target"], {}))
@@ -2273,6 +2287,7 @@ def export_path(scene_path, out, city=DEFAULT_CITY, origin_kind=None, cache=None
         margin_report["source"] = dict(context.records[osm["key"]], terms=osm.get("terms"))
         print(f"Margin streets: {margin_report['features']} pieces, {margin_report['km']} km", flush=True)
     deck_features = [] if primary.get("trafficNetwork") else None
+    binary = tile_binary.settings(config.get("binary_tiles"))
     manifest = export(
         sources,
         out,
@@ -2288,7 +2303,8 @@ def export_path(scene_path, out, city=DEFAULT_CITY, origin_kind=None, cache=None
         margin_streets=margin,
         writer=writer,
         deck_features=deck_features,
-        binary_tiles=tile_binary.settings(config.get("binary_tiles")),
+        trim_tiles=tile_trim.settings(config.get("trim_tiles", bool(binary))),
+        binary_tiles=binary,
         **extra,
     )
     if margin_report is not None:

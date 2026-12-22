@@ -1184,7 +1184,9 @@ async function loadViewer(data, baseUrl) {
         clock,redraw:render,showBoard:!surveyMode && params.get('hud')!=='0',
         boardUrl:import.meta.env?.VITE_FLIGHT_BOARD_URL,boardAirport:import.meta.env?.VITE_FLIGHT_BOARD_AIRPORT,
         boardSource:import.meta.env?.VITE_FLIGHT_BOARD_SOURCE,
-        frame:streaming.sceneFrame,datum:data.terrain?.datum_m,elevation:model.elevation,profile,date:clock.serviceDate()});
+        frame:streaming.sceneFrame,datum:data.terrain?.datum_m,elevation:model.elevation,profile,date:clock.serviceDate(),
+        // The stand service table lets the flight layer draw the turnaround at the stands and replace the object layer's static equipment.
+        serviceTable:data.airfield_objects?.service??null,objects:streaming.airfieldObjects});
       if(discarded) { layer.dispose(); return; }
       flights=layer;
       render();
@@ -3068,6 +3070,9 @@ async function openTiles(data, baseUrl, scene, primeView = () => null, onStreami
     // with memory to spare. The cache still yields under pressure.
     keepRecentSelections: params.get('keepRecent') !== '0' && (profile.leanTiles ||
       (!surveyMode && (profile.signals.deviceMemoryGb >= 8 || params.get('keepRecent') === '1'))),
+    // ?movingShare=1 and ?strainedTiles=999 let a phone start tiles in motion as at rest, to compare.
+    movingShare: params.has('movingShare') ? Number(params.get('movingShare')) : profile.tileMovingShare,
+    strainedTiles: params.has('strainedTiles') ? Number(params.get('strainedTiles')) : profile.tileStrainedCount,
     // ?rawCache=0 turns the leaf raw-bytes cache off, to compare.
     rawCacheBytes: params.get('rawCache') === '0' ? 0 : (profile.leafRawCacheMb ?? 0) * 1048576,
     recycleParentWorkers: profile.recycleParentWorkers && params.get('recycle') !== '0',

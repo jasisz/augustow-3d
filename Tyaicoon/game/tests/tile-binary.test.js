@@ -4,38 +4,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {decodeTile, isBinaryTile, parseTile, releaseTile} from '../src/tile-binary.js';
-import {eachPolygon, joinParcels, pointInParcel} from '../src/parcel-rings.js';
+import {decodeTile, isBinaryTile} from '../src/tile-binary.js';
+import {parseTile} from '../src/tile-file.js';
 import {meshArrays} from '../src/mesh-arrays.js';
-import {meshElements} from '../src/landmark-elements.js';
-import {landmarkGeometry} from '../src/architecture.js';
-import {computeTile, mosaicSampler} from '../src/geometry.js';
+import {computeTile} from '../src/geometry.js';
 import {mergeTiles} from '../src/hlod.js';
-import {pointInRings} from '../src/hydrography.js';
 import {createPackSource, tileFileUrl} from '../src/tile-pack.js';
-import {renderSize} from '../src/tiles.js';
+import * as THREE from 'three';
+import {createTileManager} from '../src/tiles.js';
 
 const bytes = new Uint8Array(readFileSync(new URL('fixtures/tile.ctb', import.meta.url)));
-const plain = () => JSON.parse(readFileSync(new URL('fixtures/tile.json', import.meta.url), 'utf8'));
-
-function rings(geometry) {
-  const out = [];
-  eachPolygon(geometry, polygon => {
-    const list = [];
-    let ring = null;
-    polygon((lon, lat, index) => { if (!index) list.push(ring = []); ring.push([lon, lat]); }, () => {});
-    out.push(list);
-  });
-  return out;
-}
+const plain = () => parseTile(readFileSync(new URL('fixtures/tile.json', import.meta.url)));
 
 test('a binary tile gives the numbers of its JSON form', () => {
   const tile = decodeTile(bytes), json = plain();
   assert.ok(isBinaryTile(bytes));
   assert.deepEqual(Object.keys(tile).sort(), Object.keys(json).sort());
-  for (const name of Object.keys(json)) {
-    if (!['architecture', 'land_cover', 'terrain'].includes(name)) assert.deepEqual(tile[name], json[name], name);
-  }
+  for (const name of Object.keys(json)) if (!['architecture', 'terrain'].includes(name)) assert.deepEqual(tile[name], json[name], name);
   // Meshes, nested ones too, as whole numbers and a unit.
   const compare = (parts, expected) => parts.forEach((part, i) => {
     const {grid, units, index, sampleGrid, ...rest} = part, {vertices, faces, samples, ...other} = expected[i];
@@ -43,64 +28,34 @@ test('a binary tile gives the numbers of its JSON form', () => {
     if (!grid) return assert.deepEqual(part, expected[i]);
     assert.deepEqual(rest, other);
     const a = meshArrays(part), b = meshArrays(expected[i]);
-    assert.deepEqual(a, b);
-    assert.deepEqual([...a.xyz], vertices.flat());
-    assert.equal(a.samples === null, samples === undefined);
+    for (const name of ['xyz', 'index', 'samples']) assert.deepEqual(a[name] && [...a[name]], b[name] && [...b[name]], name);
   });
   tile.architecture.forEach((spec, i) => compare(spec.parts, json.architecture[i].parts));
   assert.equal(tile.architecture[0].parts.filter(part => part.grid).length, 4);
-  // Parcels as flat rings.
-  tile.land_cover.forEach((parcel, i) => {
-    const {geometry, kept, ...rest} = parcel, {geometry: whole, kept: listed, ...other} = json.land_cover[i];
-    assert.deepEqual(rest, other);
-    assert.deepEqual(rings(geometry), whole.type === 'Polygon' ? [whole.coordinates] : whole.coordinates);
-    assert.deepEqual(rings(geometry), rings(whole));
-    assert.deepEqual(kept?.map(ring => ring && [ring[0], [...ring[1]]]), listed);
-  });
-  // Terrain: absent samples repeat their western neighbour, so no height falls to the datum.
-  const {elevations, present, ...window} = tile.terrain, {elevations: heights, ...expected} = json.terrain;
+  const {elevations, ...window} = tile.terrain, {elevations: heights, ...expected} = json.terrain;
   assert.deepEqual(window, expected);
-  assert.equal(heights.filter(z => z === null).length, tile.terrain.absent);
-  heights.forEach((z, i) => {
-    const row = Math.floor(i / window.columns), column = i % window.columns;
-    assert.equal(present.blocks[Math.floor(row / present.size) * present.across + Math.floor(column / present.size)] === 1, z !== null);
-  });
-  heights.forEach((z, i) => assert.equal(elevations[i], z ?? elevations[i % window.columns ? i - 1 : i - window.columns]));
+  assert.ok(window.present.blocks.includes(0) && window.absent > 2000);
+  assert.deepEqual([...elevations], heights);
 });
 
-test('parseTile reads either form from any buffer', () => {
+test('a tile file is read from any buffer', () => {
   const shifted = new Uint8Array(bytes.length + 3);
   shifted.set(bytes, 3);
   assert.deepEqual(parseTile(shifted.subarray(3)), decodeTile(bytes));
   assert.deepEqual(parseTile(bytes.slice().buffer), decodeTile(bytes));
-  assert.deepEqual(parseTile(new TextEncoder().encode('{"a":[1]}').buffer), {a: [1]});
 });
 
-test('a tile is built the same from both forms', () => {
-  const json = plain();
-  // The decoder fills absent samples; nothing the tile draws may ask for one.
-  const info = {origin: [22.98, 53.84], tile_size_m: 125, datum_m: json.terrain.datum_m, land_cover: true, lean: true, landmarkTiers: true};
-  json.architecture[0].parts = json.architecture[0].parts.filter(part => !part.faces?.flat().includes(9));
-  const binary = decodeTile(bytes);
-  binary.architecture[0].parts = binary.architecture[0].parts.filter(part => !part.vertices);
+test('a tile and a parent are built the same from both forms', () => {
+  const info = {origin: [-2, 39], tile_size_m: 125, datum_m: 122.87, land_cover: true, lean: true, landmarkTiers: true};
+  const [binary, json] = [decodeTile(bytes), plain()];
+  // The fixture also has a mesh with a missing corner, which no build draws, and a part that holds parts.
+  json.architecture = [{...json.architecture[0], parts: json.architecture[0].parts.filter(part => !part.faces?.flat().some(v => v >= part.vertices.length))}];
+  binary.architecture = [{...binary.architecture[0], parts: binary.architecture[0].parts.filter(part => !part.vertices)}];
   for (const tile of [json, binary]) { tile.column = tile.row = 0; tile.geography = tile.geography.filter(f => f.geometry); }
+  assert.ok(json.architecture[0].parts.length === binary.architecture[0].parts.length && json.architecture[0].parts.length === 5);
   assert.deepEqual(computeTile(binary, info), computeTile(json, info));
-});
-
-test('a parent takes a height one leaf left out from a sibling that has it', () => {
-  const frame = {unproject: (x, z) => [x, -z]}, grid = z => Float64Array.from({length: 40 * 40}, () => z);
-  const window = (column, elevations, present) => ({column, row: 0, terrain: {bbox: [0, -39, 39, 0], rows: 40, columns: 40, elevations, present}});
-  const west = {blocks: Uint8Array.of(1, 0, 0, 1, 0, 0, 1, 0, 0), across: 3, size: 16};
-  const sampler = mosaicSampler([window(0, grid(5), west), window(9, grid(7))], frame.unproject, 0, [0, 0], 10);
-  assert.equal(sampler.elevation(4, 4), 5);
-  assert.equal(sampler.elevation(15.5, 4), 7, 'one corner absent');
-  assert.equal(sampler.elevation(30, 4), 7);
-  // Beyond a window the height of its edge counts, unless that is left out.
-  assert.equal(sampler.elevation(4, 45), 5);
-  assert.equal(mosaicSampler([{...window(0, grid(5), west), terrain: {...window(0, grid(5), west).terrain, bbox: [0, -39, 20, 0]}}, window(9, grid(7))], frame.unproject, 0, [0, 0], 10).elevation(30, 4), 7);
-  // With nobody to ask, the nearest leaf answers as it always did.
-  assert.equal(sampler.elevation(-20, 4), 5);
-  assert.equal(mosaicSampler([window(0, grid(5), west)], frame.unproject, 0, [0, 0], 10).elevation(30, 4), 5);
+  const parent = child => computeTile(mergeTiles([child], {level: 1, column: 0, row: 0}), {...info, level: 1, dropBelow: 0.5, leafSize: 125, tile_size_m: 250, landmarkTiers: false});
+  assert.deepEqual(parent(binary), parent(json));
 });
 
 test('a damaged file throws and never hangs or takes memory', () => {
@@ -111,69 +66,54 @@ test('a damaged file throws and never hangs or takes memory', () => {
   assert.throws(() => decodeTile(other), /version 2 is not supported/);
   let seed = 7;
   const random = n => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) % n;
-  for (let i = 0; i < 500; i++) {
+  for (let i = 0; i < 1500; i++) {
     const broken = bytes.slice();
-    broken[random(broken.length)] ^= 1 << random(8);
+    for (let k = random(3); k >= 0; k--) broken[random(broken.length)] ^= 1 << random(8);
     let tile = null;
     try { tile = decodeTile(broken); } catch { continue; }
     // What still decodes has every index in range.
-    for (const {parts} of tile.architecture) for (const part of parts) if (part.index) assert.ok(part.index.every(v => v < part.grid.length / 3));
+    for (const {parts} of tile.architecture ?? []) for (const part of parts ?? []) if (part.index) assert.ok(part.index.every(v => v < part.grid.length / 3));
   }
-  // A directory that promises more numbers than there are bytes.
-  const greedy = bytes.slice();
-  new DataView(greedy.buffer).setUint32(8 + 12 + 8, 0xffffffff, true);
+  // A directory that promises more numbers than there are bytes, and a mesh of more vertices than the file has.
+  const greedy = bytes.slice(), view = new DataView(greedy.buffer);
+  view.setUint32(8 + 12 + 8, 0xffffffff, true);
   assert.throws(() => decodeTile(greedy), /damaged stream/);
-});
-
-test('a leaf record is sent on with its buffers and without what only parents need', () => {
-  const tile = decodeTile(bytes), transfers = new Set();
-  releaseTile(tile, transfers);
-  assert.equal(transfers.size, 4);
-  assert.ok(tile.land_cover.every(parcel => !('kept' in parcel)));
-  const copy = structuredClone(tile, {transfer: [...transfers]});
-  assert.equal(copy.terrain.elevations.length, copy.terrain.rows * copy.terrain.columns);
-  releaseTile(plain(), new Set());  // a JSON tile has nothing to transfer
-});
-
-test('parcels: inside, outside and across holes as with rings of coordinates', () => {
-  for (const parcel of decodeTile(bytes).land_cover) {
-    const whole = rings(parcel.geometry);
-    for (let i = 0; i < 300; i++) {
-      const x = 22.9795 + (i % 20) * 0.00015, y = 53.8395 + Math.floor(i / 20) * 0.00011;
-      assert.equal(pointInParcel(x, y, parcel.geometry), whole.some(polygon => pointInRings(x, y, polygon)));
-    }
-  }
-});
-
-test('a parent joins the pieces its leaves have of a parcel, whichever form they are in', () => {
-  const ring = Array.from({length: 40}, (_, i) => [(23e7 + Math.round(1e5 * Math.cos(i * Math.PI / 20))) / 1e7, (53e7 + Math.round(1e5 * Math.sin(i * Math.PI / 20))) / 1e7]);
-  const piece = (here, flat) => {
-    const points = [...here.map(i => ring[i]), ring[0]];
-    const geometry = {type: 'Polygon', coordinates: [points]};
-    if (flat) Object.assign(geometry, {flat: Int32Array.from(points.flat(), v => Math.round(v * 1e7)), ends: Int32Array.of(points.length), rings: Int32Array.of(1)});
-    if (flat) delete geometry.coordinates;
-    return {id: 'wood', order: 1, properties: {cover: 'woodland'}, geometry, kept: [[40, here]]};
+  const file = (head, streams) => {
+    const text = new TextEncoder().encode(JSON.stringify(head)), all = [['HEAD', text, 0], ...streams.map(([tag, body]) => [tag, Uint8Array.from(body), body.filter(b => b < 128).length])];
+    const out = [67, 84, 73, 76, 1, all.length, 0, 0], u32 = n => [n & 255, n >>> 8 & 255, n >>> 16 & 255, n >>> 24];
+    for (const [tag, body, count] of all) out.push(...tag.split('').map(c => c.charCodeAt()), ...u32(body.length), ...u32(count));
+    return Uint8Array.from([...out, ...all.flatMap(([, body]) => [...body])]);
   };
-  const range = (a, b) => Array.from({length: b - a}, (_, i) => a + i);
-  const a = [0, ...range(5, 20)], b = [0, ...range(12, 40)];
-  const child = land_cover => ({bbox: [0, 0, 1, 1], column: 0, row: 0, land_cover});
-  for (const flat of [true, false]) {
-    const [joined] = mergeTiles([child([piece(a, flat)]), child([piece(b, flat)])], {level: 1, column: 0, row: 0}).land_cover;
-    assert.deepEqual(joined.kept, [[40, [0, ...range(5, 40)]]]);
-    assert.deepEqual(rings(joined.geometry), [[[ring[0], ...ring.slice(5), ring[0]]]]);
-    const whole = joinParcels(joined, piece(range(0, 6), flat));
-    assert.equal(whole.kept, undefined);
-    assert.deepEqual(rings(whole.geometry), [[[...ring, ring[0]]]]);
-    assert.equal(joinParcels(whole, joined), whole);
-    assert.equal(joinParcels(joined, whole), whole);
-    assert.equal(joinParcels(joined, piece([0, 7, 8], flat)), joined, 'nothing new');
-  }
+  const mesh = {mesh_units_per_m: 10, architecture: [{parts: [{kind: 'mesh', mesh: 1}]}]};
+  assert.throws(() => decodeTile(file(mesh, [['MESH', [0xfc, 0xff, 0xff, 0xff, 7, 1, 0]], ['VREF', [0, 0]]])), /VREF ends early/);
+  assert.throws(() => decodeTile(file({terrain: {rows: 90000, columns: 90000, scale: 100}}, [])), /terrain/);
+  assert.deepEqual(decodeTile(file({terrain: null, land_cover: [], vegetation: []}, [])), {terrain: null, land_cover: [], vegetation: []});
+});
+
+test('tree identifiers follow from the position as Python rounds it', () => {
+  // -0.5, 0.5, 1.5 and 2.5 millionths go to the even neighbour.
+  const zigzag = v => v < 0 ? -2 * v - 1 : 2 * v, points = [-5, 5, 15, 25, -15].map(v => [v, -v]);
+  const steps = points.flatMap(([x, y], i) => [x - (points[i - 1]?.[0] ?? 0), y - (points[i - 1]?.[1] ?? 0)]).map(zigzag);
+  const head = new TextEncoder().encode(JSON.stringify({vegetation: {count: 5, ids: [], templates: [{properties: {}, numbers: [], scales: [], id: 't'}]}}));
+  const streams = [['HEAD', head, 0], ['GEOM', [0, 0, 0, 0, 0], 5], ['GPOS', steps, 10], ['TREE', [0, 0, 0, 0, 0], 5], ['TNUM', [0, 2, 2, 2, 2], 5]];
+  const file = new Uint8Array(8 + 12 * streams.length + streams.reduce((sum, [, body]) => sum + body.length, 0)), view = new DataView(file.buffer);
+  file.set([67, 84, 73, 76, 1, streams.length]);
+  let at = 8 + 12 * streams.length;
+  streams.forEach(([tag, body, count], n) => {
+    file.set([...tag].map(c => c.charCodeAt()), 8 + 12 * n);
+    view.setUint32(12 + 12 * n, body.length, true);
+    view.setUint32(16 + 12 * n, count, true);
+    file.set(body, at);
+    at += body.length;
+  });
+  assert.deepEqual(decodeTile(file).vegetation.map(tree => tree.id), ['t-0-0', 't-0-0', 't-2--2', 't-2--2', 't--2-2']);
 });
 
 test('the members of a binary pack are cut out as their own bytes', async () => {
   const pack = new Uint8Array(8 + 2 * bytes.length);
   pack.set([67, 84, 80, 75, 1]);
-  pack.set(bytes, 8); pack.set(bytes, 8 + bytes.length);
+  pack.set(bytes, 8);
+  pack.set(bytes, 8 + bytes.length);
   const source = createPackSource({fetch: async () => new Response(pack)});
   const get = async offset => parseTile(await source.fetchMember(tileFileUrl(
     {file: 'tile.ctb', pack: {file: ['pack.ctb', offset, bytes.length]}}, 'file', name => `https://x/${name}`)));
@@ -182,26 +122,16 @@ test('the members of a binary pack are cut out as their own bytes', async () => 
   source.dispose();
 });
 
-test('elements of a mesh weld corners within a millimetre, whatever the order of their coordinates', () => {
-  // Two unit squares that share an edge up to 0.4 mm, and one far away; many positions to fill the hash table.
-  const square = (x, y) => [x, y, 0, x + 1, y, 0, x + 1, y + 1, 0, x, y + 1, 0];
-  const xyz = [...square(0, 0), ...square(1.0004, 0), ...square(50, -3)], faces = [0, 4, 8].flatMap(q => [q, q + 1, q + 2, q, q + 2, q + 3]);
-  assert.deepEqual([...meshElements(xyz, faces).triangleElement], [0, 0, 0, 0, 1, 1]);
-  const many = Array.from({length: 400}, (_, i) => square(2 * i, -7 * i)).flat();
-  const lots = Array.from({length: 400}, (_, i) => [0, 1, 2, 0, 2, 3].map(v => v + 4 * i)).flat();
-  assert.equal(meshElements(many, lots).count, 400);
-});
-
-test('landmark normals are those of three.js, also for a triangle that uses a corner twice', () => {
-  const part = {kind: 'mesh', color: '#fff', vertices: [[0, 0, 0], [1, 0, 0], [1, 1, 0.3], [0, 1, 0]], faces: [[0, 1, 2], [0, 2, 3], [1, 1, 3], [2, 0, 1]]};
-  const {geometry} = landmarkGeometry({origin: [0, 0], parts: [part]}, () => [3, 4], () => 0.25);
-  const ours = geometry.getAttribute('normal').array.slice();
-  geometry.computeVertexNormals();
-  assert.deepEqual(ours, geometry.getAttribute('normal').array);
-});
-
-test('memory is predicted from the size a tile has as JSON, not from its binary file', () => {
-  assert.equal(renderSize({bytes: 100, json_bytes: 900}), 900);
-  assert.equal(renderSize({bytes: 700}), 700);
-  assert.equal(renderSize({}), undefined);
+test('the record of a binary file counts five bytes per byte in memory, that of a JSON file three', async () => {
+  const tiles = ['a.json', 'b.ctb'].map((file, column) => ({column, row: 0, file, bytes: 1000}));
+  const manager = createTileManager({manifest: {version: 3, origin: [0, 0], bbox: [-.02, -.02, .02, .02], tile_size_m: 500, tiles},
+    fetchJson: async () => ({version: 3}), builder: {build: async () => ({group: new THREE.Group(), bytes: 10}), buildParent() {}}, hlod: false});
+  const camera = new THREE.PerspectiveCamera(80, 2, 1, 4000), target = new THREE.Vector3(500, 0, 250);
+  camera.position.set(500, 900, 251);
+  camera.lookAt(target);
+  camera.updateMatrixWorld(true);
+  manager.update(camera, target, 2000);
+  await manager.ready();
+  assert.deepEqual([...manager.records.values()].map(record => record.bytes), [3000, 5000]);
+  manager.dispose();
 });
