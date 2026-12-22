@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {fasciaLetters} from './station-lettering.js';
+import {lampFalter, lightOf} from './part-light.js';
 import {activityIndex, activityMap, darkness, footprintSeed, nightLook, toneAtNight, windowSpec, workplaceLight} from './building-light.js';
 import {surface, streetTexture} from './terrain-palette.js';
 import {entryIndexAt, entryTriangles} from './feature-ranges.js';
@@ -212,12 +213,14 @@ function vertexNormals(p, index) {
 // The element size in metres (landmark-elements.js) behind each triangle of one part's piece: a number when the whole part
 // is one element, else a Float64Array with one size per triangle (a mesh part is judged per connected component).
 function partSizes(part, mesh, piece, triangles) {
-  if (part.kind === 'mesh') {
+  if (part.kind === 'mesh' && !part.light) {
     const {triangleElement, sizes} = meshElements(mesh.xyz, mesh.index);
     const out = new Float64Array(triangles).fill(Infinity);
     for (let t = 0; t < triangles; t++) if (triangleElement[t] >= 0) out[t] = sizes[triangleElement[t]];
     return out;
   }
+  // A sign is one thing: its letters stay together at every distance, however thin their strokes.
+  if (part.light) return Infinity;
   const points = piece.getAttribute('position');
   return (part.kind === 'fascia-letters' ? orientedSecondExtent(points.array, points.count) : partElementSize(part)) ?? Infinity;
 }
@@ -231,7 +234,7 @@ function partSizes(part, mesh, piece, triangles) {
 export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {dropBelow = 0, tiers = false} = {}) {
   const [originX, originZ] = project(spec.origin);
   const textured = spec.parts.some(p => p.street_finish);
-  const lit = spec.parts.some(p => p.illumination);
+  const lit = spec.parts.some(p => p.illumination || p.light);
   const roles = {'window':1,'cool wash':2,'warm wash':3,'warm aperture':4};
   const tierSizes = tiers && !textured ? (Array.isArray(tiers) ? tiers : LANDMARK_TIER_SIZES) : null;
   // The pieces first, so that every array below is made once, at its size.
@@ -241,7 +244,7 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
     const mesh = part.kind === 'mesh' ? meshArrays(part) : null;
     const piece = geometryForPart(part, mesh);
     if (!piece) continue;
-    if (dropBelow) {
+    if (dropBelow && !part.light) {
       piece.computeBoundingBox();
       const size = piece.boundingBox.getSize(new THREE.Vector3());
       if (Math.max(size.x, size.y, size.z) < dropBelow) {
@@ -270,13 +273,18 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
     const role = roles[part.illumination] || 0, source = points.array;
     // `samples` (one per vertex of a mesh part) keeps each pane of a merged glass mesh lit or dark as a whole.
     const samples = lit && !part.center ? mesh?.samples ?? null : null;
+    // An HLOD parent shows a faltering sign steadily lit.
+    const light = part.light ? lightOf(part.light, points.count, dropBelow > 0) : null;
     masonry.fill(pattern, offset, offset + count);
     for (let vertex = 0, v = offset; vertex < count; vertex++, v++) {
       const i = 3 * (expand ? index[vertex] : vertex);
       const x = source[i] + originX, z = source[i + 2] + originZ;
       positions[3 * v] = x; positions[3 * v + 1] = source[i + 1] + baseAt(x, z); positions[3 * v + 2] = z;
       colors[3 * v] = color.r; colors[3 * v + 1] = color.g; colors[3 * v + 2] = color.b;
-      if (lit) {
+      if (light) {
+        const l = 4 * (light.length > 4 ? expand ? index[vertex] : vertex : 0);
+        for (let k = 0; k < 4; k++) illumination[4 * v + k] = light[l + k];
+      } else if (lit) {
         const from = part.center ?? samples ?? source, at = part.center ? 0 : i;
         illumination[4 * v] = role;
         illumination[4 * v + 1] = from[at]; illumination[4 * v + 2] = from[at + 1]; illumination[4 * v + 3] = from[at + 2];
@@ -379,14 +387,16 @@ function architecturalLightMaterial(base) {
   mat.onBeforeCompile = shader => {
     shader.uniforms.windowProfiles = activityMap;
     shader.uniforms.windowNight = darkness;
+    shader.uniforms.lampFalter = lampFalter;
     shader.vertexShader = 'attribute vec4 nightSurface; attribute vec2 buildingKey; varying vec4 vNightSurface; flat varying vec2 vBuildingKey;\n'+
       shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvNightSurface=nightSurface; vBuildingKey=buildingKey;');
-    shader.fragmentShader = workplaceLight + '\nuniform sampler2D windowProfiles; uniform float windowNight; varying vec4 vNightSurface; flat varying vec2 vBuildingKey;\n'+
+    shader.fragmentShader = workplaceLight + '\nuniform sampler2D windowProfiles; uniform float windowNight; uniform float lampFalter; varying vec4 vNightSurface; flat varying vec2 vBuildingKey;\n'+
       shader.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 float role = vNightSurface.x;
 vec3 glow = vec3(0.);
 if (role > 9.5) {
-  glow = vNightSurface.yzw;
+  // Steady lights and lit parts (part-light.js): 10 plus the share that goes out while a sign falters.
+  glow = vNightSurface.yzw * (1. - clamp(role - 10., 0., 1.) * (1. - lampFalter));
 } else if (role > 7.5) {
   // Curtain walls have no separate panes. The wall tangent, storey and
   // orientation are constant in model space, independent of the camera.
@@ -446,7 +456,7 @@ totalEmissiveRadiance += windowNight*glow;`);
     // Overlay shells also use architectural lighting, but have no landmark attributes.
     if (base.userData.landmarkSurface) wallPatterns(shader);
   };
-  mat.customProgramCacheKey = () => base.customProgramCacheKey() + '|authored-building-light-9';
+  mat.customProgramCacheKey = () => base.customProgramCacheKey() + '|authored-building-light-10';
   nightMaterials.set(base,mat);
   return mat;
 }

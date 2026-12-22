@@ -9,6 +9,7 @@ from pathlib import Path
 from shapely.geometry import shape
 
 from .architecture import SURFACE_PATTERNS
+from .model_lights import check_light
 from .scene_tiles import FEATURE_SECTIONS, ROW_LAYERS, merge_tile
 from .tile_binary import quantise_feature, quantise_spec, valid_area
 from .tile_files import SUFFIXES, loads
@@ -65,6 +66,11 @@ def _validate_patterns(scene):
         for part in spec.get("parts", []):
             if "pattern" in part and part["pattern"] not in SURFACE_PATTERNS:
                 raise ValueError(f"Unknown landmark surface pattern {part['pattern']!r} for {spec.get('target')}")
+            if "light" in part:
+                try:
+                    check_light(part["light"], len(part["vertices"]) if part.get("kind") == "mesh" else None)
+                except ValueError as error:
+                    raise ValueError(f"{error} ({spec.get('target')})") from error
 
 
 def validate_scene(scene, *, check_json=True, rounded=()):

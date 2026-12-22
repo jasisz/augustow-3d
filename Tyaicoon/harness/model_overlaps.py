@@ -13,7 +13,7 @@ nothing is left to fight and nothing in view moves:
 - faces of one colour and finish, faces shut inside the model and pairs seen from both sides are left alone.
 
 A face loses area only to a face that is still there, so a spot can never lose its last cover. Boxes that lose something
-become meshes; round primitives cover others but are not cut themselves.
+become meshes; round primitives and surfaces whose light fades cover others but are not cut themselves.
 """
 
 from collections import defaultdict
@@ -91,7 +91,8 @@ def _mesh_of(part):
 
 
 def _finish(part):
-    return part.get("street_finish"), part.get("pattern"), tuple(int(part["color"][k:k + 2], 16) for k in (1, 3, 5))
+    # A lit face beside an unlit one of the same colour flickers at night.
+    return (part.get("street_finish"), str(part["light"])) if "light" in part else part.get("street_finish"), part.get("pattern"), tuple(int(part["color"][k:k + 2], 16) for k in (1, 3, 5))
 
 
 def _alike(a, b):
@@ -364,7 +365,7 @@ def _rebuild(part, mesh, cut):
                     new_faces.append(corners)
     if not new_faces:
         return None
-    kept = {k: v for k, v in part.items() if k in ("color", "pattern", "illumination", "street_finish")}
+    kept = {k: v for k, v in part.items() if k in ("color", "pattern", "illumination", "street_finish", "light")}
     result = dict(kind="mesh", **kept, vertices=[[round(c, 4) + 0.0 for c in v] for v in new_vertices], faces=new_faces)
     if samples:
         result["samples"] = new_samples
@@ -433,8 +434,14 @@ def _solids(parts):
     return {k: mesh for k, part in enumerate(parts) if (mesh := _mesh_of(part)) is not None}
 
 
+def _light_fades(part):
+    """Whether the light of a part is given for each vertex: a cut would lose it."""
+    light = part.get("light") or {}
+    return isinstance(light.get("color"), list) or isinstance((light.get("falters") or {}).get("share"), list)
+
+
 def _round_parts(parts):
-    return {k for k, part in enumerate(parts) if part["kind"] == "cylinder"}
+    return {k for k, part in enumerate(parts) if part["kind"] == "cylinder" or _light_fades(part)}
 
 
 def _settle(parts, meshes, facets, pairs):

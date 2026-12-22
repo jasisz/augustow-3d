@@ -9,6 +9,7 @@ from shapely.geometry import Point, Polygon, shape
 
 from .geo import METRES_PER_DEGREE_LAT, metres_per_degree_lon
 from .geography_osm import _coordinates, _tags, area_document
+from .model_lights import check_light
 
 SURFACE_PATTERNS = ("brick", "timber", "timber_upright", "timber_rise", "timber_fall")  # boards laid flat, upright, and aslant: rising or falling to the right
 
@@ -72,14 +73,15 @@ class Model:
     def sphere(self, center, size, color, sides=16, *, pattern=None):
         self._add("sphere", color, center=_point(center), size=_point(size), sides=int(sides), pattern=pattern)
 
-    def mesh(self, vertices, faces, color, *, pattern=None):
+    def mesh(self, vertices, faces, color, *, pattern=None, light=None):
         vertices = [_point(vertex) for vertex in vertices]
         triangles = [[int(index) for index in face] for face in faces]
         if not triangles or any(
             len(face) != 3 or min(face) < 0 or max(face) >= len(vertices) for face in triangles
         ):
             raise ValueError("A mesh must reference valid triangles.")
-        self._add("mesh", color, vertices=vertices, faces=triangles, pattern=pattern)
+        lit = {} if light is None else dict(light=check_light(light, len(vertices)))
+        self._add("mesh", color, vertices=vertices, faces=triangles, pattern=pattern, **lit)
 
 
 def _clear_paths(apron, geography):
