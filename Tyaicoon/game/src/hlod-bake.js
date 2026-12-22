@@ -72,7 +72,7 @@ export function parentOutput(children, {level, column, row}, info, now = () => p
     const {elevation} = mosaicSampler(tile.terrainMosaic ?? [], frame.unproject, info.datum_m, frame.offset, info.leafSize ?? 500);
     const g = result.frame.ground;
     result.lightField = coarseLightField([...tile.street_lighting, ...tile.street_lighting_context],
-      {project: frame.project, elevation, rect: [g.x0, g.z0, g.x1, g.z1], texel: info.dropBelow});
+      {project: frame.project, elevation, rect: [g.x0, g.z0, g.x1, g.z1], texel: info.dropBelow, town: info.townLamps});
   }
   const parcels = result.landCover ? terrainParcels(tile) : null;
   return {result, slim, parcels, timings: {merge: t1 - t0, compute: t2 - t1, light: now() - t2}};

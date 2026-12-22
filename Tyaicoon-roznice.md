@@ -43,6 +43,15 @@ niżej, a reszta jest z oryginału. Pliki spoza listy są takie same. Nową list
 | `harness/scene_tiles.py` | pola pomostów, mostów i wyszukiwarki, szybsze wycinki terenu i brzegi, mosty bez drugiego czytania kafli |
 | `harness/build_cache.py` | wyszukiwarka nie unieważnia kafli |
 
+## Latarnie
+
+| Plik | Dlaczego się różni |
+|---|---|
+| `harness/street_lamps.py`, `game/src/lamp-models.js`, `game/src/lamp-points.js` | nasze: latarnie miasta bez rejestru lamp, jeden rysunek na rodzaj latarni w kaflu, światła całego miasta jako punkty |
+| `game/src/street-lighting.js` | nasze: wzory `crook` i `crook-globe` (pastorał), kolor `black`, `lampFoot`, `townPool` |
+| `game/src/tile-lighting.js`, `game/src/hlod-light.js`, `game/src/hlod-bake.js` | pola światła małych kafli: malowane od razu, najwyżej 1 MB, ciepły kolor. Tylko gdy scena ma `streetLamps` |
+| `harness/area_pipeline.py`, `harness/cli.py`, `harness/package.py`, `harness/validation.py`, `harness/scene_tiles.py` | etap `street-lamps` i plik `street-lamps-*.json` obok sceny |
+
 ## Ulice, woda, zieleń
 
 | Plik | Dlaczego się różni |

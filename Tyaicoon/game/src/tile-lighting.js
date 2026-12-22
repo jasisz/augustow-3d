@@ -11,9 +11,10 @@
 // - Receivers: the tile's ground, path/road/plaza surfaces, street space and deck surfaces, as in version 1.
 
 import * as THREE from 'three';
-import {fieldLattice, lampDecks, lampMaterials, lampMeshes, lampParts, lampShapes, lightField} from './street-lighting.js';
+import {fieldLattice, lampDecks, lampFoot, lampMaterials, lampMeshes, lampParts, lampShapes, lightField, townPool} from './street-lighting.js';
 import {releaseAfterUpload, textureUploader} from './gpu-upload.js';
 import {lampCuller} from './lamp-culling.js';
+import {hideThinLamps, lampKindMaterial, lampKindMeshes} from './lamp-models.js';
 import {HIDE_ALL_PARTS_M, lampAt, lampPosition} from './lamp-transfer.js';
 
 const REACH_M = 60;         // farther than any light pool radius (2.45 × the highest optical height)
@@ -39,8 +40,22 @@ export function latticeWindow(lattice, [x0, z0, x1, z1]) {
   ];
 }
 
-export function createTileLighting({frame, manifest, model}) {
+// `lampMinPixels`: lamps of a `streetLamps` town are hidden where their posts are thinner than this.
+// `onDeck([x, y, z])`: where a lamp of such a town shines when it stands on a bridge.
+// The small tiles of a `streetLamps` town carry whole streets, so some fields would span a kilometre. Such a field gets
+// larger texels still. A pool of light is ten to forty metres wide and needs no more than a few texels across.
+const TOWN_TEXELS = 0.625, TOWN_FIELD_BYTES = 1 << 20, TOWN_PAINT_MS = 3;
+export function townLattice(frame, rect) {
+  for (let scale = TOWN_TEXELS; ; scale /= 2) {
+    const lattice = fieldLattice(frame.width, frame.depth, scale);
+    const [i0, j0, i1, j1] = latticeWindow(lattice, rect);
+    if ((i1 - i0) * (j1 - j0) * 4 <= TOWN_FIELD_BYTES) return lattice;
+  }
+}
+
+export function createTileLighting({frame, manifest, model, lampMinPixels = 0, onDeck = () => {}}) {
   const intensity = {value: 0};
+  const kindMaterial = manifest.streetLamps && lampKindMaterial(intensity);
   const shapes = lampShapes();
   const materials = lampMaterials(intensity);
   const colors = new Map();
@@ -48,7 +63,7 @@ export function createTileLighting({frame, manifest, model}) {
     if (!colors.has(rgb)) colors.set(rgb, new THREE.Color(rgb));
     return colors.get(rgb);
   };
-  const lattice = sceneLattice(frame, manifest);
+  const cityLattice = sceneLattice(frame, manifest);
   const tiles = new Map();
   const none = () => {};
 
@@ -126,7 +141,8 @@ export function createTileLighting({frame, manifest, model}) {
     const targets = new Map();
     function paint(key, ...args) {
       if (!state.fields.has(key)) return;
-      if (!targets.has(key)) targets.set(key, lightField(lattice.width, lattice.depth, lattice, state.window));
+      if (kindMaterial) args = townPool(args);
+      if (!targets.has(key)) targets.set(key, lightField(state.lattice.width, state.lattice.depth, state.lattice, state.window));
       targets.get(key).paint(...args);
     }
     const lamps = [...state.candidates.values()].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -174,6 +190,16 @@ export function createTileLighting({frame, manifest, model}) {
       active = null;
     }
     if (!pending.size || !(intensity.value > 0)) return false;
+    // The fields of a town are small and many: a few milliseconds of them a frame, shown at once.
+    if (kindMaterial) {
+      const until = performance.now() + TOWN_PAINT_MS;
+      for (const state of pending) {
+        pending.delete(state);
+        if (tiles.has(state.key)) swap(state, paintFields(state));
+        if (performance.now() > until) break;
+      }
+      return true;
+    }
     const state = pending.values().next().value;
     pending.delete(state);
     if (!tiles.has(state.key)) return false;
@@ -222,11 +248,12 @@ export function createTileLighting({frame, manifest, model}) {
       Math.max(sx0 - SPILL_M, Math.min(sx0, b?.min.x ?? sx0)), Math.max(sz0 - SPILL_M, Math.min(sz0, b?.min.z ?? sz0)),
       Math.min(sx1 + SPILL_M, Math.max(sx1, b?.max.x ?? sx1)), Math.min(sz1 + SPILL_M, Math.max(sz1, b?.max.z ?? sz1)),
     ];
+    const lattice = kindMaterial ? townLattice(frame, rect) : cityLattice;
     const window = latticeWindow(lattice, rect);
     const [i0, j0, i1, j1] = window;
     const extent = [(i0 / lattice.nx - 0.5) * lattice.width, (j0 / lattice.nz - 0.5) * lattice.depth,
       ((i1 - i0) / lattice.nx) * lattice.width, ((j1 - j0) / lattice.nz) * lattice.depth];
-    const state = {key: record.key, window, lamps, outlines, fields: new Map(), candidates: new Map(), meshes: [], clones: [], extent};
+    const state = {key: record.key, lattice, window, lamps, outlines, fields: new Map(), candidates: new Map(), meshes: [], clones: [], extent};
     tiles.set(record.key, state);
     // An HLOD parent (docs/MUNICIPAL.md) brings one coarse field painted in the worker from all its
     // lamps (hlod-light.js); every receiver samples it, and it is never repainted here.
@@ -248,9 +275,16 @@ export function createTileLighting({frame, manifest, model}) {
     // Poles and heads of the tile's own lamps (one batch per form, also for an HLOD parent's merged lamps).
     const batches = new Map();
     const dropBelow = result.dropBelow ?? 0;
-    const visibleLamps = dropBelow >= HIDE_ALL_PARTS_M ? [] : lamps;
+    const visibleLamps = dropBelow >= (kindMaterial ? 0.1 : HIDE_ALL_PARTS_M) ? [] : lamps;
     const deckList = visibleLamps.length ? decks() : [];
-    for (const f of visibleLamps) {
+    if (kindMaterial) {
+      const place = {project: model.project, elevation: model.elevation, decks: deckList};
+      state.meshes = lampKindMeshes(visibleLamps, f => {
+        const {x, y, z, key} = lampFoot(f, place);
+        if (key !== 'ground') onDeck([x, y + f.properties.height, z]);
+        return [x, y, z];
+      }, kindMaterial);
+    } else for (const f of visibleLamps) {
       lampParts(f, {project: model.project, elevation: model.elevation, decks: deckList}, (form, tint, isLit, matrix) => {
         // HLOD parents (docs/MUNICIPAL.md) leave out parts narrower than their drop size; pools stay.
         if (dropBelow) {
@@ -262,7 +296,7 @@ export function createTileLighting({frame, manifest, model}) {
         batches.get(id).items.push([matrix, tint, f]);
       }, none);
     }
-    state.meshes = lampMeshes(batches.values(), shapes, materials, color);
+    if (!kindMaterial) state.meshes = lampMeshes(batches.values(), shapes, materials, color);
     state.cull = lampCuller(state.meshes);
     // Lamps (world coordinates) live in the tile group, offset back, so they show and fade with their tile.
     for (const mesh of state.meshes) {
@@ -317,14 +351,19 @@ export function createTileLighting({frame, manifest, model}) {
 
   return {
     add, remove,
-    cull(camera) { for (const state of tiles.values()) state.cull?.(camera); },
+    cull(camera) {
+      for (const state of tiles.values()) {
+        state.cull?.(camera);
+        if (kindMaterial) hideThinLamps(state.meshes, camera, lampMinPixels);
+      }
+    },
     get meshes() { return [...tiles.values()].flatMap(state => state.meshes); },
     setIntensity(value) { intensity.value = value; },
     tick,
     prepare,
     // The viewer's renderer: repainted fields upload in slices before they blend in.
     setRenderer(value) { renderer = value; },
-    lattice,
+    lattice: cityLattice,
   };
 }
 
