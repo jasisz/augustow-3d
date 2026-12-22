@@ -5,7 +5,7 @@ Local metres: x east, z south, heights above local ground. A catalogue can overr
 
     stacked_shapes  {"parts": [{"shape": "box"|"cylinder"|"sphere", "from_m", "to_m", "color",
                                 "at_m"?: [east, north], "size_m"?: [width, depth],      # box, sphere
-                                "radius_m"?, "top_radius_m"?: radius, "sides"?: 16, "turn_deg"?: 0}
+                                "radius_m"?, "top_radius_m"?: radius, "sides"?: 16, "turn_deg"?: 0, "pattern"?: "brick"}
                                | {"shape": "beam", "start": [east, north, up], "end": [...], "size_m": [width, height], "color"}]}
                     (a beam is a squared timber or a rail between two points; its width lies level)
     grave_field     {"style"?: "modern"|"old"|"jewish", "yaw_deg"?: along a walk or the longest edge,
@@ -43,7 +43,7 @@ def stacked_shapes(model, frame):
         shape, turn = part.get("shape", "box"), -float(part.get("turn_deg", 0)) * pi / 180
         if shape == "box":
             width, depth = _require(part, "size_m", where)
-            model.box(centre, (width, high - low, depth), color, turn)
+            model.box(centre, (width, high - low, depth), color, turn, pattern=part.get("pattern"))
         elif shape == "cylinder":
             radius = float(_require(part, "radius_m", where))
             model.cylinder(centre, float(part.get("top_radius_m", radius)), radius, high - low, color,
