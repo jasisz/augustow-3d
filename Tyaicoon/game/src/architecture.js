@@ -522,7 +522,19 @@ function runtimeLighting(geometry, feature, start, end) {
   surface.needsUpdate = true;
   return true;
 }
+// A parent tile joins its landmarks to one mesh without their features, and windows need a feature to know who is at home. Lit
+// parts need none: they keep shining through the same material, and the other roles stay dark as they were.
+function steadyLight(mesh) {
+  const surface = mesh.geometry.getAttribute('nightSurface');
+  let lit = false;
+  for (let i = 0; i < surface.count; i++) lit ||= surface.getX(i) > 9.5;
+  if (!lit) return;
+  for (let i = 0; i < surface.count; i++) if (surface.getX(i) < 9.5) surface.setX(i, 0);
+  // `buildingKey` is left out: WebGL reads an absent attribute as zero, and nothing here looks at it.
+  mesh.material = architecturalLightMaterial(mesh.material);
+}
 export function installArchitecturalLight(mesh, feature) {
+  if (mesh.userData.mergedBuilding && !feature && mesh.geometry.hasAttribute('nightSurface')) return steadyLight(mesh);
   if (feature && nightLook.profiles) runtimeLighting(mesh.geometry, feature, 0, mesh.geometry.getAttribute('position').count);
   if (!mesh.geometry.hasAttribute('nightSurface') || !feature) return;
   const keys = new Float32Array(mesh.geometry.getAttribute('position').count*2);

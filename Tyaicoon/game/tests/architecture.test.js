@@ -113,6 +113,29 @@ test('worker transfer, batched highlights and baked parents retain the same wall
   assert.deepEqual([...merged.geometry.attributes.masonry.array], expected);
 });
 
+test('lit parts shine in a parent tile, its windows stay dark, and a parent without any keeps its material', async t => {
+  const bbox = [0, -.001, .001, 0], house = {id: 'church', properties: {height_m: 6, height_status: 'Synthetic'}};
+  const wall = {kind: 'box', color: '#aabbcc', center: [0, 5, 0], size: [10, 10, 10]};
+  const pane = {...wall, center: [0, 5, 9], illumination: 'window'}, sign = {...wall, center: [0, 15, 0], light: {color: '#ffffff', strength: 2}};
+  for (const parts of [[wall, pane, sign], [wall, pane]]) {
+    const tile = {version: 3, column: 0, row: 0, bbox, geography: [], buildings: [house], architecture: [{target: 'church', origin: [.0001,-.0001], parts}]};
+    const shared = createSharedResources({origin: [0,0], tile_size_m: 125, bbox}), node = {level: 1, column: 0, row: 0, leaves: [tile]};
+    const info = parentInfo(shared.info, node);
+    const {value} = await decodeBaked(encodeBaked(parentOutput([tile], node, info), {codecs: []}));
+    const parent = makeParent(value.result, value.slim, shared, info);
+    t.after(() => { parent.dispose(); shared.dispose(); });
+    const merged = parent.group.children.find(child => child.userData.mergedBuilding);
+    if (!parts.includes(sign)) {
+      assert.equal(merged.material, landmarkMaterial());
+      continue;
+    }
+    assert.match(merged.material.customProgramCacheKey(), /authored-building-light/);
+    const {nightSurface} = merged.geometry.attributes, roles = Array.from({length: nightSurface.count}, (_, i) => nightSurface.getX(i));
+    assert.deepEqual([...new Set(roles)].sort((a, b) => a - b), [0, 10]);
+    assert.equal(nightSurface.getY(roles.indexOf(10)), 2);
+  }
+});
+
 test('grave prototypes follow the ground, share the snowy landmark material and disappear in distant views', t => {
   const bbox = [0, -.001, .001, 0];
   const site = {id: 'yard', properties: {kind: 'memorial', structure: 'cemetery'},

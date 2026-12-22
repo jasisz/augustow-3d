@@ -72,6 +72,8 @@ After dusk the part sends out `color` times `strength` (0 to 20, 1 when omitted)
 
 The `town_house` recipe draws `signs` of smooth strokes, with or without glass tubes, and works out the `glows` that signs and lamps throw on the blocks around them. See `harness/landmark_townhouse.py`.
 
+The `cross_church` recipe takes `floodlights`: lamps with a place, a colour, a strength and, when aimed, a point and a spread. `harness/model_lights.py` works out the light each flat piece of the finished model gets from the lamps it can see and writes it as `light`, so a floodlit front is brightest near its lamps and dark behind the building. The lamps themselves are not in the scene. A model without the field stays the same.
+
 ### Repeated ground details
 
 Cemetery polygons have `kind: "memorial"` and `structure: "cemetery"`. The [grave field](BUILD.md) uses architecture parts of `kind: "instances"`. Each holds a prototype in `parts` (plain landmark primitives with their own colours) and a list of `placements`. Each row is `[x, z, yaw, scaleX, scaleY, scaleZ, lean]`. Scale the prototype along its local axes, rotate around Z by the lean and then around Y by the yaw, both in radians. Translate by x east and z south in metres from the model origin and use terrain height there. The owner tile retains all placements. The viewer groups them spatially, draws them up close with the ordinary landmark material and omits them from distant parent tiles.
