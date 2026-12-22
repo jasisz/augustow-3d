@@ -4269,5 +4269,6 @@ osm-node-9187941899-memorial-0 830c64bc3e04 Kapliczka św. Jana Nepomucena i pam
 osm-way-1314692349-memorial-0 4c5efc1f0269 Cmentarz ofiar getta przy ul. Waryńskiego
 osm-way-1314900512-memorial-0 ac86412abb4d Cmentarz Żołnierzy Radzieckich
 osm-way-245181985-memorial-0 66b56c0f2d11 Cmentarz katolicki (nagrobki)
+osm-way-385177314-memorial-0 ebcb66ed048e Cmentarz parafialny w Studzienicznej
 study-cmentarz-zydowski-zarzecze 65e029db500f Nowy cmentarz żydowski
 study-pomnik-zarzecze 33fb1045d8b7 Pomnik i lapidarium na nowym cmentarzu żydowskim

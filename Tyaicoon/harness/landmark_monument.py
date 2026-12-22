@@ -9,7 +9,7 @@ Local metres: x east, z south, heights above local ground. A catalogue can overr
                                | {"shape": "beam", "start": [east, north, up], "end": [...], "size_m": [width, height], "color"}
                                | {"shape": "plate", "outline": [[right, up], ...], "thick_m", "color", "at_m"?, "from_m"?: 0,
                                   "turn_deg"?: 0, "lean_deg"?: 0}
-                               | {"shape": "repeat", "parts": [...], "placements": [[east, north, turn_deg?, scale?], ...]}]}
+                               | {"shape": "repeat", "parts": [...], "placements": [[east, north, turn_deg?, scale?], ...]}]}   # scale: one number or [wide, deep, high]
                     (a beam is a squared timber or a rail between two points; its width lies level. A plate is an upright slab
                     of any outline without holes, such as a headstone or a cross; unturned its face looks south, the outline is
                     drawn as seen from there, and it leans back around its foot. A repeat draws its parts, laid out around their
@@ -130,7 +130,8 @@ def _repeat(model, part, frame, where):
     placements = []
     for east, north, *rest in _require(part, "placements", where):
         turn, scale = (*rest, *(0, 1)[len(rest):])
-        placements.append([round(east, 3), round(-north, 3), round(-turn * pi / 180, 4), scale, scale, scale, 0])
+        wide, deep, high = scale if isinstance(scale, (list, tuple)) else (scale, scale, scale)
+        placements.append([round(east, 3), round(-north, 3), round(-turn * pi / 180, 4), wide, high, deep, 0])
     if placements:
         model.parts.append(dict(kind="instances", parts=prototype.parts, placements=placements))
 

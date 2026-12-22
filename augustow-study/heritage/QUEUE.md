@@ -77,7 +77,7 @@ W zasięgu doszły (na razie bryły z pomiaru + typ): cerkiew garnizonowa / koś
 Yacht Club (budynek, portiernia), Dom Turysty (Hetman), willa prezydenta (YKP), dworzec kolejowy, wieża ciśnień,
 Dom Drzewiarza, przystanek Augustów Port, cmentarz żydowski. NASTĘPNE: te obiekty po kolei (zdjęcia z Commons wg
 kategorii z list.json), zaczynając od cerkwi garnizonowej i Yacht Clubu.
-Poza zasięgiem zostają: Studzieniczna (kościół, kaplica, dzwonnica, cmentarze), śluzy Przewięź i Swoboda, obwodnica.
+Poza zasięgiem zostają: Studzieniczna (kościół, kaplica, dzwonnica; cmentarz parafialny już jest), śluzy Przewięź i Swoboda, obwodnica.
 
 ## Nadal poza wycinkiem
 Yacht Club, dworzec, cerkiew garnizonowa,
@@ -542,3 +542,4 @@ Bez światła:
 - Do poprawienia: Młyńska 5, front Delikatesów Mięsnych. Portal, okna i świecący napis stoją około 5 m za daleko od rogu Targowej, bo mapa wycina róg, którego nie ma. Na boku od Targowej wisi drugi taki sam napis i znak.
 - [x] Nowy cmentarz żydowski przy Zarzeczu (tools/cmentarze_zydowskie.py), z pięciu zdjęć na Wikimedia Commons (wrzesień 2024): czarny pomnik z 1981 r., płotek z czarnych słupków, ścieżka z płyt, niski kamień z tablicą, ściana szesnastu macew i siedem okruchów. W mapie brakuje obrysu, więc dodaje go overlays.json (granice z 1944, dokładność ok. 15 m). Zgadnięte: miejsce w lesie co do ok. 4 m, lewy koniec ściany, młode drzewa dookoła.
 - [x] Cmentarz ofiar getta przy Waryńskiego (tools/cmentarze_zydowskie.py): 22 duże kamienie i 23 mniejsze rozłożone według ortofotomapy z 2025, żeliwna macewa, nagrobek z napisem, siatka na podmurówce. Sprostowane: nie jest pewne, że to stary cmentarz z XVII–XIX w. (źródła są sprzeczne), pomnik z 1981 r. stoi przy Zarzeczu, a kamienie przywieziono w latach 2014–2016. W „Dawniej” (1939) tego miejsca nie ma.
+- [x] Cmentarz parafialny w Studzienicznej (tools/cmentarz_studzieniczna.py, heritage/studzieniczna-groby.json): 991 grobów tam, gdzie widać je na ortofotomapach z 2019 i 2025, 28 dawnych i nietypowych nagrobków ze zdjęć na Wikimedia Commons (marzec 2022), kwatera sióstr, ceglana kapliczka, płot, trzy bramy, mogiła 22 ofiar zbrodni w Serwach z 2 czerwca 1944 z wysokim krzyżem. Zgadnięte: miejsca większości dawnych nagrobków, wysokości, płot między drzewami od wschodu, groby pod koronami sosen. Pomogłyby zdjęcia alei z kilku stron i kwatery z łańcuchem pod dębami. W „Dawniej” rzadsze stare groby na dzisiejszym obrysie; zasięg przed wojną nieznany.

@@ -47,7 +47,7 @@ class BeamTest(unittest.TestCase):
     def test_a_repeat_keeps_its_parts_once(self):
         model = Recorder()
         stone = dict(shape="beam", start=[0, 0, 0], end=[0, 0, 1], size_m=[1, 1], color="#aa8855")
-        repeat = dict(shape="repeat", parts=[stone], placements=[[1, 2], [3, 4, 90, 1.5]])
+        repeat = dict(shape="repeat", parts=[stone], placements=[[1, 2], [3, 4, 90, 1.5], [5, 6, 0, [1, 2, 3]]])
         Recorder.mesh, plain = lambda self, *args, **_: self.parts.append(args), Recorder.mesh
         try:
             stacked_shapes(model, dict(id="x", params=dict(parts=[repeat])))
@@ -55,7 +55,7 @@ class BeamTest(unittest.TestCase):
             Recorder.mesh = plain
         (group,) = model.parts
         self.assertEqual((group["kind"], len(group["parts"])), ("instances", 1))
-        self.assertEqual(group["placements"], [[1, -2, 0, 1, 1, 1, 0], [3, -4, -1.5708, 1.5, 1.5, 1.5, 0]])
+        self.assertEqual(group["placements"], [[1, -2, 0, 1, 1, 1, 0], [3, -4, -1.5708, 1.5, 1.5, 1.5, 0], [5, -6, 0, 1, 3, 2, 0]])
         with self.assertRaises(ValueError):
             stacked_shapes(model, dict(id="x", params=dict(parts=[dict(repeat, parts=[repeat])])))
 

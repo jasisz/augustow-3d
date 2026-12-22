@@ -39,6 +39,7 @@ import tartak_dawniej
 import od_mostu
 import cmentarz
 import cmentarze_zydowskie
+import cmentarz_studzieniczna
 import koszary  # noqa: E402
 import studzieniczna  # noqa: E402
 import swierkowa
@@ -811,6 +812,7 @@ def main():
             q["paint"] = [b for b in q.get("paint", []) if b.get("side") != "right" and b.get("from_m", 0) < 97.25]
             q["stacks"] = [b for b in q.get("stacks", []) if b.get("side") != "right" and b.get("at_m", 0) < 97.25]   # windows and doors
     models = [m for m in models if m.get("target") != "osm-way-9001900000-memorial-0"]
+    models.append(cmentarz_studzieniczna.before())
     models.append({"target": "osm-way-9001900000-memorial-0", "recipe": "grave_field", "name": "Cmentarz żydowski (macewy)",
                    "params": {"style": "jewish", "fill": 0.5, "spacing_m": 2.3, "row_gap_m": 3.3, "scatter_m": 0.45, "turn_deg": 8,
                               "clearing_m": 16, "clearings": 0.38, "aisle_every": 5},

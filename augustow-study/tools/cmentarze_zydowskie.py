@@ -134,8 +134,9 @@ def wood():
 
 
 def write_overlays():
-    """The outline and the place of the monument, which OpenStreetMap lacks, as features of our own with their sources."""
+    """The outline and the place of the monument, which OpenStreetMap lacks, as features of our own with their sources; and trodden ground."""
     import cmentarz
+    import cmentarz_studzieniczna
     ring = [[round(v, 7) for v in cmentarz.lonlat(x, y)] for x, y in [*cmentarz.JEWISH, cmentarz.JEWISH[0]]]
     own = dict(kind="memorial", status="Estimated", attribution="Domy Augustowa, own reading")
     features = [dict(type="Feature", id=OUTLINE_ID, properties=dict(own, name="Nowy cmentarz żydowski", structure="cemetery", religion="jewish",
@@ -146,7 +147,9 @@ def write_overlays():
                 dict(type="Feature", id=MEMORIAL_ID + "-ziemia", properties=dict(attribution=own["attribution"], status="Estimated", kind="parcel", parcelCover="earth"),
                      geometry=dict(type="Polygon", coordinates=[[_place(x, y) for x, y in ((-3.4, -1), (-1.4, -2.2), (-1.2, -6), (.9, -6.4), (1.3, -2.4), (4.2, -2.6), (5.2, .5), (4.6, 4), (5.4, 7.2), (3.2, 8.6), (-1, 8), (-3.4, 7.4), (-3, 3), (-3.4, -1))]]))]
     sources = [dict(name="Domy Augustowa: the bounds of the new Jewish cemetery, read off the aerial photograph of 26 October 1944 (frame 640), and the place of its monument, from the positions of photographs on Wikimedia Commons",
-                    url="https://commons.wikimedia.org/wiki/Category:New_Jewish_Cemetery_in_Augustów", license="Own estimate; the pictures were consulted as reference", date="2026-12-22", status="Estimated")]
+                    url="https://commons.wikimedia.org/wiki/Category:New_Jewish_Cemetery_in_Augustów", license="Own estimate; the pictures were consulted as reference", date="2026-12-22", status="Estimated"),
+               dict(name="GUGiK orthophoto of 2019: the alleys of the cemetery in Studzieniczna", url="https://mapy.geoportal.gov.pl/", license="Open data; consulted as reference", date="2026-12-22", status="Derived")]
+    features += cmentarz_studzieniczna.paths()
     OVERLAYS.write_text(json.dumps(dict(features=features, sources=sources), ensure_ascii=False, indent=1) + "\n")
 
 
