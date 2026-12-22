@@ -27,6 +27,21 @@ DATES = {
 }
 
 
+def _garage():
+    """The garage in the yard of no. 22, at Kwaśna 24, which the map lacks: its plan and slope read off the GUGiK surface model
+    and its walls off Street View of September 2024. In the frame of the house it stands behind and to the right of it."""
+    from schematy11 import on, window_on
+    from schematy12 import sheet, wedge
+    pale, wine, brown, panel = "#d6d3ce", "#86363a", "#573a30", "#2a3644"
+    side = ((18.7, 17.5), (18.7, 25.4))                                      # the long low wall towards Kwaśna, seen from the street
+    end = ((13.5, 17.5), (18.7, 17.5))
+    out = [wedge(13.5, 18.7, 17.5, 25.4, -.6, 4.55, 3.4, pale, "t"), sheet(13.5, 18.7, 17.5, 25.4, 4.58, 3.43, wine, "t", over=.25, thick=.14)]
+    out += [on(end, .5, 4.6, -.1, 2.5, brown, pattern="timber")] + window_on(side, 1.75, .85, 1.0, 2.0, "#6a4438", across=1)
+    out += [on(side, 5.8, 6.6, -.1, 2.0, "#cbb78e"), on(side, 0, 7.9, 3.2, 3.36, wine, out=.12, near=.02)]
+    k = (3.43 - 4.58) / 5.2
+    return out + [sheet(t, t + 1.55, d, d + .95, 4.58 + k * (t - 13.5) + .2, 4.58 + k * (t + 1.55 - 13.5) + .2, panel, "t", over=0, thick=.05) for t in (14.3, 15.95) for d in (17.6, 18.6, 19.6, 20.6, 21.6)]
+
+
 def entries(h):
     out = []
     town, block = writers(out, DATES, VIEW, "Street front read off Street View of 2012 and 2024")
@@ -67,10 +82,10 @@ def entries(h):
     low("250105394", "18", "Dom drewniany (róg Kwaśnej)", "a log house clad in dark brown boards at the corner of ul. Kwaśna: horizontal siding over a skirt of upright boards, white windows with decorated heads, a middle door under a small hood, a steep roof of asbestos tiles, a boarded gable.", dark, "#8b8a84",
         [1.7, 3.9, 9.3, 11.5], 6.4, eave=3.3, walls="timber", gable="#54483f", trim="#4d382d", surround="#efede6", chimneys=[(8.3, 4.6, 8.2)], chimney="#b59a72", facades=dict(left=dict(bays_m=[5.5], color=dark)),
         blocks=[*boards("#6b4f3f", [(0, 5.6), (7.2, 12.98)]), *canopy(5.3, 7.6, 2.8, .8, "#8b8a84")])
-    town("250115298", "Dom, ul. Zygmuntowska 22", "a cream cube house set back behind a thuja hedge, a red mono-pitch roof with solar panels, a corner balcony under its own red canopy.",
+    town("250115298", "Dom, ul. Zygmuntowska 22", "a cream cube house set back behind a thuja hedge, a red mono-pitch roof with solar panels, a corner balcony under its own red canopy; in its yard, towards ul. Kwaśna, a garage the map does not have: pale render, a dark brown shutter in the end, a small brown window and a beige door, one slope of wine-red sheet with solar panels (Street View, September 2024; its place and heights from the GUGiK surface model; the sides away from Kwaśna are guesses).",
          dict(wall="#e6e2d6", trim="#d0cbbd", plinth="#a5a198", roof="#a23a38", frame="#f5f4ef", door="#5a3a30", glass="#55626a", rail="#6b3a34"), eave_m=6.6, plinth_m=.7, roof=dict(dormers=[], parts=[dict(kind="gable", ridge="parallel", ridge_m=8.2, rect_m=[0, 9.08, 1.21, 9.25]), dict(kind="gable", ridge="perpendicular", ridge_m=7.6, rect_m=[0, 5.68, 9.25, 12.84])]), drop=("chimneys",),
          storeys=[dict(sill_m=1.6, height_m=1.4, width_m=1.5, bays_t_m=[2.6, 6.9]), dict(sill_m=4.4, height_m=1.4, width_m=1.5, bays_t_m=[6.9])], front=dict(doors=[]),
-         blocks=[*flat_opening(2.6, 1.0, 3.9, 6.0, "#55626a"), *balcony(-.6, 4.8, 3.75, 1.2, slab="#b5b0a4", color="#6b3a34"), dict(rect_m=[-.9, 5.1, -1.5, 1.3], from_m=6.3, to_m=6.45, color="#a23a38", top="#a23a38"), *(dict(rect_m=[-2 + .9 * k, -1.2 + .9 * k, -7.2, -6.4], from_m=-.1, to_m=1.55 + .06 * (k % 3), color="#4f6f3a", top="#5f8047") for k in range(12)), *(dict(rect_m=[t, t + .9, -6.4, -5.5], from_m=-.1, to_m=3.2, color="#456534", top="#547540") for t in (6.9, 8.4))])
+         blocks=[*flat_opening(2.6, 1.0, 3.9, 6.0, "#55626a"), *balcony(-.6, 4.8, 3.75, 1.2, slab="#b5b0a4", color="#6b3a34"), dict(rect_m=[-.9, 5.1, -1.5, 1.3], from_m=6.3, to_m=6.45, color="#a23a38", top="#a23a38"), *(dict(rect_m=[-2 + .9 * k, -1.2 + .9 * k, -7.2, -6.4], from_m=-.1, to_m=1.55 + .06 * (k % 3), color="#4f6f3a", top="#5f8047") for k in range(12)), *(dict(rect_m=[t, t + .9, -6.4, -5.5], from_m=-.1, to_m=3.2, color="#456534", top="#547540") for t in (6.9, 8.4)), *_garage()])
     tile = "#3d4349"
     low("439609685", "22A", "Dom", "a low white house under a steep roof of dark tiles, with a wide front bay whose flat top is the terrace of a broad attic.", "#e3e2df", tile, [(1.9, 1.5), (4.9, 1.0), (7.8, 2.8)], eave=3.6, sill=1.1, high=1.6, trim="#d0cfcb", plinth="#9a9893", chimneys=[(3.2, 5.2, 8.7)],
         blocks=[dict(rect_m=[4.0, 9.6, .9, 6.0], from_m=3.6, to_m=6.5, color="#dcdbd8", top=tile), dict(rect_m=[3.8, 9.8, .6, 6.2], from_m=6.5, to_m=6.65, color=tile, top=tile), *(dict(rect_m=[t - .45, t + .45, .84, .9], from_m=3.9, to_m=5.9, color="#55626a", top="#55626a") for t in (5.4, 7.2, 8.6)), *rail(3.9, 10.2, -.05, 3.7, .9, color="#8d9196", step=.3), dict(rect_m=[3.9, 10.2, -.04, 0], from_m=3.75, to_m=4.4, color="#a5a8ac", top="#a5a8ac")])
