@@ -295,6 +295,9 @@ def windows(capture, depth, first):
         shine = smooth(capture.picture("snow-1"), 5)
         seeds = cluster(shine[flood][::7], 5)
         seeds = seeds[np.argsort(seeds.sum(-1))]
+        # Not the windows and shadows between the lit walls: no lamp makes a wall darker.
+        seeds = np.array([seed for seed in seeds if seed.max() > 90])
+        flood &= shine.max(-1) > 80
         tone = np.where(flood, nearest_seed(shine, seeds), -1)
         steps = []
         for i, seed in enumerate(seeds):
