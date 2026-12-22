@@ -79982,6 +79982,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-439609622": {
+   "absent": true,
+   "evidence": "Pulled down: on ulica Słoneczna 7 Street View of August 2024 shows a heap of broken blocks with the fallen roof on it behind warning tape, and the GUGiK survey of 2025-05-13 reads only 2-3 m of rubble over the outline, though the map still has the house.",
    "height_m": 3.2,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
