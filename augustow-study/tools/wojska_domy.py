@@ -110,7 +110,7 @@ def entries(h):
          "The front seen on a photograph and on the card's; the north gable on the card's photograph; the south gable, the plastered back with its middle door "
          "and the dormer in the back slope after the card's text, their exact places estimated.",
          dict(wall=brick, side=brick, gable=brick, trim=cream, plinth=dark, roof=rust, frame=frame, door="#4a2e22", glass="#3f4a50", chimney="#7a4a3a"),
-         eave_m=eave, plinth_m=.5, walls="brick", square=True, anchors=dict(front=[22.9767207, 53.8417738]),
+         eave_m=eave, plinth_m=.5, walls="brick", square=True, anchors=dict(front=[22.9769558, 53.8416828]),
          storeys=[dict(sill_m=.85, height_m=1.55, width_m=1.1, bays_t_m=[4.3, 6.3, 8.2, 11.9])],
          front=dict(doors=[dict(t_m=10.1, width_m=1.25, height_m=2.3, steps=1)], balconies=[],
                     gables=[dict(t0_m=4.75, t1_m=9.65, eave_m=5.7, peak_m=7.5, kind="gable", trim=False, roof_color=rust)]),
