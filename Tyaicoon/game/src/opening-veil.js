@@ -28,7 +28,7 @@ const BODY = `
       vec3 room = floor(veilPlace / 4.0);
       float late = fract(sin(dot(room, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
       float since = -(veilAway / openingVeil.wave.w + 1.7 * late - 0.7);  // 0 when this room comes on
-      float lit = smoothstep(-0.1, 0.1, since), fresh = lit * exp(-0.9 * max(since, 0.0));
+      float lit = smoothstep(-0.1, 0.1, since), fresh = lit * exp(-0.5 * max(since, 0.0));
       float lamp = smoothstep(0.03, 0.14, veiled.r - veiled.b) * smoothstep(0.30, 0.55, max(veiled.r, veiled.g));
       veiled = mix(veiled, vec3(0.045, 0.065, 0.125), lamp * (1.0 - lit) * openingVeil.mode.x);
       veiled += vec3(0.55, 0.36, 0.10) * lamp * fresh * openingVeil.mode.x;
@@ -37,7 +37,7 @@ const BODY = `
       vec2 lampAt = plot + 0.5 + 0.35 * sin(plot.yx * 12.7 + plot * 3.1);
       float pool = exp(-14.0 * dot(yard - lampAt, yard - lampAt)) * step(0.35, fract(sin(dot(plot, vec2(41.3, 289.1))) * 9371.3));
       float front = exp(-pow(veilAway / openingVeil.wave.w + 0.5, 2.0) * 1.6);
-      veiled += vec3(1.0, 0.66, 0.26) * (0.34 * pool + 0.07) * front * openingVeil.mode.x;
+      veiled += vec3(1.0, 0.66, 0.26) * (0.5 * pool + 0.08) * front * openingVeil.mode.x;
       veiled *= 1.0 - 0.4 * asleep * openingVeil.mode.x;
     }
     float veilGrey = dot(veiled, vec3(0.30, 0.59, 0.11));

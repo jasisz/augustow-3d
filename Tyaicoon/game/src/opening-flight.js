@@ -74,7 +74,7 @@ export function openingFlight(state, {mist, playable, pixels, now = () => perfor
       if (warmed) {
         begun = time;
         performance.mark?.('opening-flight');
-        for (const element of [state.far, state.near, state.bank]) if (element) element.style.willChange = 'transform';
+        for (const element of [state.far, state.near, state.bank, state.name]) if (element) element.style.willChange = 'transform';
       }
       warmed = true;
     }
@@ -88,16 +88,18 @@ export function openingFlight(state, {mist, playable, pixels, now = () => perfor
     sleep(view, t);
     if (!shot || begun === null) return;
     // The bank of mist sinks past the camera. Behind its thickest part the picture gives way to the town.
-    const through = (t - bank.from) / (bank.to - bank.from);
-    state.bank.style.transform = `translateY(${(100 * (bank.start + (1 - bank.start) * Math.min(1, Math.max(0, through)))).toFixed(2)}vh)`;
+    state.bank.style.transform = `translateY(${(100 * bank.top(t)).toFixed(2)}vh)`;
+    // The name stays before the mist once the towers have sunk clear of it, and melts when the town is there.
+    if (t > .13) state.name.style.zIndex = 1;
+    state.name.style.opacity = (1 - smooth(bank.middle + .03, bank.middle + .2, t)).toFixed(3);
+    state.name.style.transform = `translateY(${(-1.2 * smooth(bank.middle, bank.middle + .2, t)).toFixed(2)}vh) scale(${(1 + .06 * smooth(bank.middle, bank.middle + .2, t)).toFixed(4)})`;
     if (t < bank.middle) {
       sink(state.near, t, .75, .3);
       sink(state.far, t, .3, .1);
-      state.name.style.transform = `translateY(${(1.5 * smooth(0, bank.middle, t)).toFixed(2)}vh)`;
       return;
     }
     settle(t);
-    for (const element of [state.sky, state.near, state.far, state.name, state.words]) if (element) element.style.display = 'none';
+    for (const element of [state.sky, state.near, state.far, state.words]) if (element) element.style.display = 'none';
   }
   function after(view) {
     if (!active) return;

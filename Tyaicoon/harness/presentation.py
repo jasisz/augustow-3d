@@ -100,7 +100,7 @@ def window_board(scene, config, read, keep):
         raise ValueError("Provide one to twelve opening shots")
     rows, seen = [], set()
     for shot in shots:
-        if not isinstance(shot, dict) or set(shot) - {"id", "name", "camera", "picture", "first", "smoke", "light"}:
+        if not isinstance(shot, dict) or set(shot) - {"id", "name", "camera", "picture", "first", "smoke", "when"}:
             raise ValueError("Unknown field in an opening shot")
         key = shot.get("id")
         if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,40}", key) or key in seen:
@@ -121,6 +121,10 @@ def window_board(scene, config, read, keep):
         row = dict(id=key, camera=camera, picture=keep(picture))
         if smoke := shot.get("smoke"):
             row["smoke"] = smoke
+        if when := shot.get("when"):
+            if when != "night" or not rows:
+                raise ValueError("A shot may be kept for the night only, and not the first one")
+            row["when"] = when
         rows.append(row)
     board = dict(shots=rows)
     if tone := config.get("tone"):

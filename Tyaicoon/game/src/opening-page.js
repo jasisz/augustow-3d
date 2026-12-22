@@ -6,7 +6,7 @@
 import {readTicket} from './journey-ticket.js';
 import {greetingFor} from './opening-greeting.js';
 import {parts, pictureLayers} from './opening-picture.js';
-import {bank, chooseOpening, FORMS, lens, placed} from './opening-shot.js';
+import {bank, chooseOpening, following, FORMS, lens, placed} from './opening-shot.js';
 import {degreesOn, fixedView, SEASONS, seasonDay} from './season-calendar.js';
 import {buildingTime, civilParts, clockFormatter, lightAt} from './start-time.js';
 import {setSkyLook, skyState} from './sun.js';
@@ -87,16 +87,18 @@ export function paintOpening(all, page, profiles, travel = false) {
   let previous = null, fading = false;
   try { previous = JSON.parse(localStorage.getItem(key)); } catch {}
   try { fading = Boolean(sessionStorage.getItem('version-fade')); } catch {}
-  const choice = chooseOpening(settings, params, {survey: !page.game, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
-    travel: travel && readTicket(params), inside: window.parent !== window, fading, last: previous?.last, index: previous?.index});
-  if (!choice) return null;
-  const {form, index} = choice, shot = settings.shots[index] ?? null;
   const clock = profiles[0], instant = page.instant ?? Date.now();
   setSkyLook(params.get('night') === '1' ? 1 : 2);
-  const light = lightAt(instant, clock.latitude, clock.longitude);
+  const light = lightAt(instant, clock.latitude, clock.longitude), night = light.night > .4;
+  setSkyLook(1);
+  const choice = chooseOpening(settings, params, {survey: !page.game, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    travel: travel && readTicket(params), inside: window.parent !== window, fading, night, last: previous?.last, index: previous?.index});
+  if (!choice) return null;
+  const {form, index} = choice, shot = settings.shots[index] ?? null;
+  setSkyLook(params.get('night') === '1' ? 1 : 2);
   const {hour} = buildingTime(instant, clockFormatter(clock.timeZone));
   const degrees = seasonOfPage(params, instant, clock.timeZone, settings.seasons ?? undefined);
-  const night = light.night > .4, half = lens(innerWidth / innerHeight);
+  const half = lens(innerWidth / innerHeight);
   const sky = shot ? skyGradient(light, shot.camera.tilt, half) : '';
   // As the haze of the live town at this hour. The old view's is the paper of its photograph.
   const haze = settings.tone === 'photograph' && !night ? '222,208,180' : parts(light.background).join();
@@ -123,12 +125,12 @@ export function paintOpening(all, page, profiles, travel = false) {
     const at = placed(innerWidth, innerHeight), layers = pictureLayers(picture, {elevation: light.sun.elevation, degrees});
     let windows = ['', ''];
     if (night) {
-      const [x, y] = picture.first, begin = late ? .2 : .45;
+      const [x, y] = picture.first, glow = picture.windows[0]?.[2] ?? '#ffd68a', begin = late ? .2 : .45;
       // The first window alone for a moment, then its neighbours, then the street.
-      picture.windows.forEach(([path, near], i) => {
-        windows[near] += `<path class="lit" style="animation-delay:${(begin + (i ? .75 + .3 * i : 0)).toFixed(2)}s" fill="${i % 4 === 3 ? '#fbdc9c' : '#f8e6bd'}" d="${path}"/>`;
+      picture.windows.forEach(([path, near, neon, grid], i) => {
+        windows[near] += `<path class="lit" style="animation-delay:${(begin + (i ? .75 + .3 * i : 0)).toFixed(2)}s" fill-rule="evenodd"${grid ? ` transform="scale(${grid})"` : ''} fill="${neon ?? (i % 4 === 3 ? '#fbdc9c' : '#f8e6bd')}" d="${path}"/>`;
       });
-      windows[1] += `<radialGradient id="opening-glow"><stop stop-color="#ffd68a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd68a" stop-opacity="0"/></radialGradient>`
+      windows[1] += `<radialGradient id="opening-glow"><stop stop-color="${glow}" stop-opacity=".5"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>`
         + `<circle class="lit" style="animation-delay:${begin}s" cx="${x}" cy="${y}" r="62" fill="url(#opening-glow)"/>`;
     }
     const far = layer('far', layers.far + windows[0], at), near = layer('near', layers.near + windows[1], at);
@@ -189,12 +191,12 @@ export function paintOpening(all, page, profiles, travel = false) {
     // The mist of the hour that opening-flight.js lets pass between the picture and the town.
     const soft = [0, .12, .5, .88, 1].map((a, i) => [`rgba(${haze},${a})`, bank.edge * i / 4]), whole = 2 * bank.edge + bank.core;
     mist.className = 'mist';
-    mist.style.cssText = `left:0;right:0;top:0;height:${100 * whole}vh;transform:translateY(${100 * bank.start}vh);background:linear-gradient(`
+    mist.style.cssText = `left:0;right:0;top:0;height:${100 * whole}vh;transform:translateY(${100 * bank.start}vh);background:radial-gradient(60% 9% at 24% 44%,#ffffff${night ? '0c' : '66'},transparent),radial-gradient(75% 8% at 80% 58%,#ffffff${night ? '0a' : '4d'},transparent),linear-gradient(`
       + [...soft.map(([c, at]) => `${c} ${100 * at / whole}%`), ...soft.reverse().map(([c, at]) => `${c} ${100 * (1 - at / whole)}%`)].join() + ')';
     cover.append(back, name, mist, air, line);
     Object.assign(state, {sky: back, name, air, bank: mist});
     let picture = shot.picture ?? null;
-    if (!picture) try { const kept = JSON.parse(localStorage.getItem(nextKey)); if (kept?.file === shot.file) picture = kept.picture; } catch {}
+    if (!picture) try { picture = JSON.parse(localStorage.getItem(nextKey))?.[shot.file] ?? null; } catch {}
     document.head.append(style);
     if (picture) draw(picture);
     else fetch(shot.file, {priority: 'high'}).then(r => r.ok ? r.json() : null).then(found => { if (found?.version === 1) draw(found, true); }).catch(() => {});
@@ -220,11 +222,15 @@ export function paintOpening(all, page, profiles, travel = false) {
     if (index < 0) return;
     try { localStorage.setItem(key, JSON.stringify({last: form === 'full' || !previous?.last ? Date.now() : previous.last, index})); } catch {}
     // The next visit starts at the next house: its picture is kept now, when nobody waits for it.
-    const next = settings.shots[(index + 1) % settings.shots.length];
-    if (next.picture || settings.shots.length < 2) return;
-    const keep = () => fetch(next.file).then(r => r.ok ? r.json() : null).then(picture => {
-      if (picture?.version === 1) localStorage.setItem(nextKey, JSON.stringify({file: next.file, picture}));
-    }).catch(() => {});
+    const next = [...new Set([true, false].map(dark => settings.shots[following(settings.shots, index, dark)]))].filter(shot => !shot.picture);
+    const keep = async () => {
+      const kept = {};
+      for (const {file} of next) {
+        const picture = await fetch(file).then(r => r.ok ? r.json() : null).catch(() => null);
+        if (picture?.version === 1) kept[file] = picture;
+      }
+      try { localStorage.setItem(nextKey, JSON.stringify(kept)); } catch {}
+    };
     setTimeout(keep, 8000);
   }
   // Takes the cover away in `ms`. The map under it can be used from the first of them.

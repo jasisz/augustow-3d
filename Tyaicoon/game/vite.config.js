@@ -56,7 +56,7 @@ function windowSettings(scene, file, manifest) {
     if (intro?.style !== 'window') continue;
     const {title, line, lit, greetings, absence_days, tone, font} = intro, seasons = data.experience?.seasons;
     scenes.push({scene: url, title, line, lit, greetings, absence_days, tone, font, ...(seasons && typeof seasons === 'object' && {seasons}),
-      shots: intro.shots.map(({id, camera, smoke, picture}, i) => ({id, camera, smoke, file: dirname(url) + '/' + picture.file,
+      shots: intro.shots.map(({id, camera, smoke, when, picture}, i) => ({id, camera, smoke, when, file: dirname(url) + '/' + picture.file,
         ...(!scenes.length && !i && {picture: JSON.parse(readFileSync(join(dirname(path), picture.file), 'utf8'))})}))});
   }
   // The same letters serve every version: one copy.

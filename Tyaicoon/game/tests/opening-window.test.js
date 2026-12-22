@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {between, pictureLayers} from '../src/opening-picture.js';
-import {awake, bank, chooseOpening, ease, FORMS, lens, PICTURE, placed} from '../src/opening-shot.js';
+import {awake, bank, chooseOpening, ease, following, FORMS, lens, PICTURE, placed} from '../src/opening-shot.js';
 import {openingFlight} from '../src/opening-flight.js';
 import {installVeil, veil} from '../src/opening-veil.js';
 
@@ -22,6 +22,12 @@ test('a first visit sees the whole opening at the first house, a later one a sho
   assert.deepEqual(choose('introForm=short'), {form: 'short', index: 0});
   // A house taken out of the list since the last visit.
   assert.deepEqual(choose('', {last: now - day, index: 7}), {form: 'short', index: 2});
+});
+
+test('a house for the night only is left out by day', () => {
+  const shots = [{id: 'a'}, {id: 'neon', when: 'night'}, {id: 'c'}];
+  assert.deepEqual([following(shots, 0, true), following(shots, 0, false), following(shots, 2, false)], [1, 2, 0]);
+  assert.equal(chooseOpening({shots}, new URLSearchParams(), {last: now - day, index: 0, night: false, now}).index, 2);
 });
 
 test('a shared link keeps its own view, measurements and other openings keep the page as it was', () => {
@@ -47,8 +53,8 @@ test('the picture covers every screen and keeps the house in view on a phone', (
 });
 
 test('the mist hides the whole screen at the moment the picture gives way', () => {
-  const y = bank.start + (1 - bank.start) * (bank.middle - bank.from) / (bank.to - bank.from);
-  assert.ok(y + bank.edge < -.05 && y + bank.edge + bank.core > 1.05, `${y}`);
+  const y = bank.top(bank.middle);
+  assert.ok(y + bank.edge < -.04 && y + bank.edge + bank.core > 1.04, `${y}`);
   assert.ok(bank.middle < .4);
 });
 

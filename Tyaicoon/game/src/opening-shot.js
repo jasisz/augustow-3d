@@ -23,17 +23,33 @@ const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a
 export {smooth};
 // The bank of mist between the picture and the town, in heights of the screen: a soft edge, a core that covers everything, a soft
 // edge. It passes from above to below between the shares `from` and `to` of the flight and covers the whole screen at `middle`.
-const EDGE = .9, CORE = 1.3;
+const EDGE = .9, CORE = 1.14;
 export const bank = {from: .03, to: .55, edge: EDGE, core: CORE, start: -(2 * EDGE + CORE)};
-bank.middle = bank.from + (bank.to - bank.from) * (CORE + EDGE - .15) / (1 - bank.start);
+// Where its top is after the share u of the flight, in heights of the screen: slowly in, quickly past, slowly out, so that nobody
+// looks at mist alone.
+bank.top = u => {
+  const t = Math.min(1, Math.max(0, (u - bank.from) / (bank.to - bank.from)));
+  return bank.start + (1 - bank.start) * (t - .11 * Math.sin(2 * Math.PI * t));
+};
+bank.middle = (bank.from + bank.to) / 2;
+while (bank.top(bank.middle) + EDGE < -.07) bank.middle += .001;
 // The share of the way to the home view: under way when the mist opens, then a long soft landing.
 export const ease = u => 1 - (1 - Math.min(1, Math.max(0, u))) ** 2.2;
 // Metres round the front of the view that have woken up after the share u of the flight: from where the mist opens to the end.
 export const awake = u => 25 + 1500 * Math.min(1, Math.max(0, (u - .3) / .62)) ** 1.9 + 60000 * Math.max(0, u - .9);
 
+// The shot after `index`. Some are for the night only; the first is for any hour.
+export function following(shots, index, night) {
+  for (let i = 1; i <= shots.length; i++) {
+    const next = (index + i) % shots.length;
+    if (night || shots[next].when !== 'night') return next;
+  }
+  return 0;
+}
+
 // Whether an opening plays, and which: null, or {form, index}. Forms: `full` (first visit, and after absence_days), `short` (other
 // visits: the next house, about a second), `own` (a shared link: the veil lifts from its own view), `still` (reduced motion).
-export function chooseOpening(settings, params, {survey, reduced, travel, inside, fading, last = 0, index = -1, now = Date.now()} = {}) {
+export function chooseOpening(settings, params, {survey, reduced, travel, inside, fading, last = 0, index = -1, night = true, now = Date.now()} = {}) {
   const asked = params.get('intro'), wanted = asked === '3' || ['full', 'short'].includes(params.get('introForm'));
   if (!settings || survey || travel || inside || fading || params.has('photo') || params.has('bench') || params.has('shots') ||
       params.has('walk') || params.has('view') || params.get('perf') === 'report' || (asked !== null && asked !== '3')) return null;
@@ -42,7 +58,7 @@ export function chooseOpening(settings, params, {survey, reduced, travel, inside
   if (!shots.length) return null;
   const named = shots.findIndex(shot => shot.id === params.get('introShot'));
   const seen = last > 0 && Number.isInteger(index) && index >= 0;
-  const next = named >= 0 ? named : seen ? (index + 1) % shots.length : 0;
+  const next = named >= 0 ? named : seen ? following(shots, index, night) : 0;
   if (reduced) return {form: 'still', index: next};
   const away = now - last >= (settings.absence_days ?? 14) * 86400000;
   const form = params.get('introForm') === 'short' ? 'short' : wanted || !(last > 0) || away ? 'full' : 'short';

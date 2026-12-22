@@ -151,6 +151,17 @@ def middle(image, mask):
     return np.median(image[mask], 0)
 
 
+def lights(capture):
+    """How bright the warm lights of the night photographs are, and in what colour, and where the tubes of neon are."""
+    night = [capture.picture(name) for name in ("dry-0", "dry-1", "dry-2", "snow-0", "snow-1", "snow-2")]
+    reds = np.array([np.where(p[..., 2] < p[..., 0], p[..., 0], 0) for p in night])
+    colour = np.take_along_axis(np.array(night), reds.argmax(0)[None, ..., None], 0)[0]
+    bright, green = reds.max(0), colour[..., 1]
+    # Tubes are thin and light, on a wall that glows in their colour.
+    tube = (bright > 228) & (green < 0.8 * bright) & (green > 0.36 * bright)
+    return bright, colour, tube if tube.sum() > 40 else np.zeros_like(tube)
+
+
 def shapes(capture):
     normal, depth = capture.geometry("plain")
     sky = depth <= 0
@@ -182,6 +193,12 @@ def shapes(capture):
     near = ndimage.median_filter((depth < NEAR_M).astype(np.uint8), 5).astype(bool) & ~sky
     least = np.where(near, 110, 44) * np.where(x < 0.33, 1, 8)[None]
     labels = drop_small(labels, np.where(sky, 200, least), sky)
+    # The wall round a neon sign is one wall: the sign comes on by itself.
+    if (tube := lights(capture)[2]).any():
+        glow = ndimage.binary_dilation(tube, iterations=9)
+        glow = ndimage.binary_closing(glow, iterations=9) & ~sky
+        where = ndimage.distance_transform_edt(glow | sky, return_distances=False, return_indices=True)
+        labels[glow] = labels[tuple(where)][glow]
     # One row of colours for each region, then a common palette of rows: neighbours of one row become one shape.
     ids, labels = np.unique(labels, return_inverse=True)
     labels = labels.reshape(sky.shape)
@@ -217,9 +234,11 @@ def shapes(capture):
 
 def windows(capture, depth, first):
     """Panes lit in any night photograph, grouped to windows, in the order in which they come on."""
-    night = [capture.picture(name) for name in ("dry-0", "dry-1", "dry-2", "snow-0", "snow-1", "snow-2")]
-    bright = np.max([np.where(p[..., 2] < p[..., 0], p[..., 0], 0) for p in night], 0)
+    bright, colour, tube = lights(capture)
     lit = (bright > 150) & (depth > 0)
+    tube = tube & (depth > 0)
+    wall = ndimage.binary_dilation(tube, iterations=3) | (colour[..., 1] < 0.62 * colour[..., 0])
+    lit &= ~wall
     panes, count = ndimage.label(lit)
     groups, _ = ndimage.label(ndimage.binary_dilation(lit, iterations=4))
     points = capture.points(depth)
@@ -235,12 +254,18 @@ def windows(capture, depth, first):
             text = f"M{round(x) - 1} {round(y) - 1}h2v3h-2z"
         group = found.setdefault(int(groups[mask][0]), dict(path="", at=points[mask].mean(0), near=away < NEAR_M, xy=np.argwhere(mask).mean(0)[::-1]))
         group["path"] += text
+    if tube.any():
+        # Four times finer than the rest, or nobody could read them.
+        fine = ndimage.zoom(np.where(bright > 200, colour[..., 1], 0) * (ndimage.binary_dilation(tube, iterations=2)), 4, order=1)
+        text, _ = drawn(ndimage.binary_opening(fine > 92, iterations=1), 0.8, holes=20)
+        tint = "#" + "".join(f"{int(c):02x}" for c in middle(colour, tube))
+        found["neon"] = dict(path=text, at=points[tube].mean(0), near=float(np.median(depth[tube])) < NEAR_M, xy=np.argwhere(tube).mean(0)[::-1], neon=[tint, 0.25])
     if not found:
         raise SystemExit("No window is lit in any of the night photographs")
     rows = list(found.values())
     start = min(rows, key=lambda r: np.hypot(*(r["xy"] - np.array(first))) if first else np.hypot(*r["at"][[0, 2]]))
     rows.sort(key=lambda r: float(np.linalg.norm(r["at"] - start["at"])))
-    return [[r["path"], int(r["near"]), round(float(np.linalg.norm(r["at"] - start["at"])))] for r in rows], [round(float(v), 1) for v in start["xy"]]
+    return [[r["path"], int(r["near"]), *r.get("neon", [])] for r in rows], [round(float(v), 1) for v in start["xy"]]
 
 
 def trees(capture, depth):
