@@ -178,7 +178,7 @@ def entries(h):
     for line, length, darks in (((A, B), 14.7, ((0.0, .5), (4.6, 5.2), (9.6, 10.2), (14.2, 14.7))), ((B, C), 16.3, ((0, 5.4), (5.4, 5.9), (11.0, 11.5), (15.8, 16.3)))):
         b += [on(line, 0, length, 0, 6.85, red, out=.04, pattern="brick")]
         b += [on(line, s0, s1, 0, 6.85, dark, out=.07, pattern="brick") for s0, s1 in darks]
-    b += [on((A, (0.8, 17.5)), 0, 11.8, 0, 6.85, red, out=.04, pattern="brick")]        # the end wall towards Mostowa
+    b += [on((A, (0.8, 17.5)), 0, 11.8, 0, 6.85, red, out=.04, pattern="brick")]        # the south-eastern end wall
     for line, bays in (((A, B), (2.3, 7.2, 12.0)), ((B, C), (1.5, 3.6, 8.2, 13.6))):
         for s_ in bays:
             b += [on(line, s_ - 1.25, s_ + 1.25, .2, 6.6, dark, out=.09, pattern="brick")]
@@ -190,31 +190,76 @@ def entries(h):
     b += [dict(shape="tent", rect_m=[0, 30.5, .3, 17.5], from_m=9.4, to_m=12.0, plan_m=upper, ridge_m=[[.4, 11.6], [30.5, 6.2]], color=sheet29, top="#45484c")]
     for s_ in (2.3, 4.8, 7.2, 9.6, 12.0, 15.9, 18.0, 20.2, 22.8, 25.3, 27.9):
         b += window_on((A, C), s_, 1.1, 7.3, 9.0, frame29, out=.06) + [on((A, C), s_ - .6, s_ + .6, 7.35, 8.2, "#1e1f20", out=.16, near=.14)]
-    # the white house: a gateway at its left, a pale yellow risalit with a gable in the middle, grey grooves below
-    white29, yel29 = "#e6e6e2", "#e8e0bc"
-    b += [slab(30.6, 34.4, -.3, 1.2, 0, 3.0, "#2a2a2a")]                                   # the dark mouth of the gateway
-    b += [slab(30.6, 47.4, -.06, .3, y, y + .06, "#9a9c9c") for y in (.9, 1.8, 2.7)]
-    b += [slab(38.6, 43.2, -.6, .4, 0, 7.4, yel29), slab(38.5, 43.3, -.75, .4, 7.4, 9.9, yel29, shape="gable", top="#3c3d40")]
-    b += pane(40.9, 1.3, 7.7, 8.9, frame29, 2, d=-.6) + pane(40.9, 1.4, 4.2, 5.6, frame29, 2, d=-.6) + pane(39.7, .9, .5, 2.4, frame29, 1, d=-.6) + pane(42.1, .9, .5, 2.4, frame29, 1, d=-.6)
-    b += pane(36.9, 1.0, .4, 2.6, frame29, 1, d=.3) + [slab(36.0, 37.8, -.05, .3, 0, 2.6, frame29)] + stairs(35.8, 38.0, .7, 3, "#9a9a96", d=-.1, pad=.8) + rail(35.8, 38.0, -1.0, .7, .9, "#2f3133", .3)
-    for t in (33.3, 36.0, 37.4, 45.0):
-        b += pane(t, .9, 4.2, 5.6, frame29, 2, d=.1)
-    b += pane(35.0, .9, .6, 2.4, frame29, 1, d=.2) + pane(45.2, 1.0, .6, 2.4, frame29, 2, d=.1)
-    b += [slab(44.0, 49.0, -3.0, -2.9, .1, 1.0, "#2f3133")] + [slab(44.0, 49.0, -3.0, -.1, 0, .1, "#b0aca4")]   # the ramp with its rail
-    townc("245476223", "Nowa kamienica z cegły czerwonej i grafitowej oraz biały dom z bramą, ul. Kilińskiego 29A",
+    # the white house: two wings under steep roofs of dark tiles, one along Kilińskiego and one with the front to Mostowa, joined
+    # by a cut corner. Lines run left end first, seen from outside.
+    white29, low29, yel29, tile29 = "#dedee1", "#ccced5", "#e8e2c0", "#36444a"
+    K_, corner_, M_ = ((30.8, 1.1), (47.5, 0.0)), ((47.5, 0.0), (52.2, 4.0)), ((52.2, 4.0), (52.9, 17.5))
+
+    def at(line, s_, o):
+        (ax, ad), (bx, bd) = line
+        n = ((bx - ax) ** 2 + (bd - ad) ** 2) ** .5
+        return [round(ax + (bx - ax) / n * s_ + (bd - ad) / n * o, 3), round(ad + (bd - ad) / n * s_ - (bx - ax) / n * o, 3)]
+
+    def solid(shape, plan, y0, y1, color, **more):
+        ts, ds = [q[0] for q in plan], [q[1] for q in plan]
+        return dict(dict(shape=shape, rect_m=[min(ts), max(ts), min(ds), max(ds)], from_m=y0, to_m=y1, plan_m=plan, color=color, top=color), **more)
+
+    def quad(line, s0, s1, back, out):
+        return [at(line, s0, out), at(line, s1, out), at(line, s1, back), at(line, s0, back)]
+
+    def risalit(line, s0, s1):
+        """A pale yellow bay hung out from the upper floor, with its own gable, windows on two floors."""
+        m = (s0 + s1) / 2
+        out = [solid("prism", quad(line, s0, s1, -2.5, .5), 3.5, 8.5, yel29)]
+        out += [solid("tent", quad(line, s0 - .25, s1 + .25, -4.2, .7), 8.5, 10.5, yel29, top=tile29, ridge_m=[at(line, m, .7), at(line, m, -4.2)])]
+        return out + window_on(line, m, 1.5, 4.8, 6.2, frame29, out=.56) + window_on(line, m, 1.4, 7.4, 8.6, frame29, out=.56)
+
+    b += [solid("prism", [[30.8, 1.1], [47.5, 0.0], [48.6, 9.0], [41.7, 9.4], [30.6, 10.1]], 6.85, 7.4, white29)]
+    b += [solid("prism", [[47.5, 0.0], [52.2, 4.0], [52.9, 17.5], [40.7, 17.0], [41.2, 9.0]], 6.85, 7.4, white29)]
+    b += [solid("tent", [[30.65, .7], [47.0, -.4], [47.0, 9.5], [30.65, 10.5]], 7.4, 12.0, white29, top=tile29, ridge_m=[[30.65, 5.6], [47.0, 5.1]])]
+    b += [solid("tent", [[40.2, 17.0], [40.8, 3.5], [47.5, -.45], [49.8, 1.35], [52.6, 3.75], [53.3, 17.5]], 7.4, 12.2, white29, top=tile29, ridge_m=[[47.3, 5.1], [46.9, 17.25]])]
+    for line, cuts in ((K_, ((3.4, 16.7),)), (corner_, ((0, 6.17),)), (M_, ((0, 13.5),))):
+        for s0, s1 in cuts:
+            b += [on(line, s0, s1, .3, 3.4, low29, out=.03)] + [on(line, s0, s1, y, y + .06, "#8e9198", out=.05) for y in (1.0, 1.9, 2.8)]
+    b += [on(K_, .1, 3.3, 0, 3.1, "#2a2b2d", out=.03)]                                  # the mouth of the gateway to the yard
+    b += [on(corner_, 0, 6.17, 3.4, 7.4, yel29, out=.16)] + [on(((52.9, 17.5), (40.7, 17.0)), 0, 12.21, .3, 7.4, white29, out=.12)]   # the gable has no windows
+    def peak(line, s0, s1, y0, y1, color, out):
+        """The upright triangle of a gable: a tent is drawn in the colour of its roof all round."""
+        return dict(on(line, s0, s1, y0, y1, color, out=out, near=out - .04), outline_m=[[s0, y0], [s1, y0], [(s0 + s1) / 2, y1]])
+
+    b += [peak(((52.9, 17.5), (40.7, 17.0)), 0, 12.21, 7.4, 12.15, white29, .02), peak(K_, 8.2, 12.9, 8.5, 10.35, yel29, .74), peak(M_, 3.15, 7.45, 8.5, 10.35, yel29, .74)]
+    b += risalit(K_, 8.2, 12.9) + risalit(M_, 3.15, 7.45)
+    for line, bays in ((K_, ((2.1, 1.1), (5.7, .8), (7.2, .8), (13.9, .8))), (corner_, ((2.1, 1.1), (4.2, 1.1))), (M_, ((2.3, .8), (8.9, .8), (10.4, .8)))):
+        for s_, w_ in bays:
+            b += window_on(line, s_, w_, 4.5, 5.85, frame29, out=.2 if line == corner_ else .08, across=2 if w_ > 1 else 1)
+    for line, bays in ((K_, ((5.5, .85), (9.65, .9), (11.2, .9), (14.1, .85))), (M_, ((2.1, .8), (4.8, .8), (6.15, .8), (10.4, .7)))):
+        for s_, w_ in bays:
+            b += window_on(line, s_, w_, 1.35, 3.1, frame29, out=.09, across=1)
+    for line, bays in ((K_, ((7.1, .7),)), (corner_, ((2.1, .1), (4.2, .1))), (M_, ((8.8, .7),))):
+        for s_, sill in bays:
+            b += window_on(line, s_, 1.05, sill, sill + 2.2, frame29, out=.09, across=1)
+    for line, s0, s1 in ((K_, 5.9, 8.0), (M_, 7.4, 10.2)):                               # landings before the doors, with steps and rails
+        b += [solid("prism", quad(line, s0, s1, 0, 1.4), 0, .7, "#9a9a96")]
+        b += [solid("prism", quad(line, s1, s1 + .3 * k, .1, 1.3), 0, round(.7 - .175 * k, 3), "#9a9a96") for k in (1, 2, 3)]
+        b += [on(line, s0, s1, y, y + .04, "#2f3133", near=1.33, out=1.37) for y in (1.15, 1.6)]
+        b += [on(line, q, q + .04, .7, 1.6, "#2f3133", near=1.33, out=1.37) for q in (s0, (s0 + s1) / 2, s1 - .04)]
+    b += [solid("prism", quad(M_, 6.9, 10.6, 0, 1.6), 3.42, 3.5, "#6f6a5c")] + [on(M_, q, q + .06, 0, 3.42, "#2f3133", near=1.5, out=1.56) for q in (7.0, 10.44)]
+    b += [on(corner_, 0, 6.1, 0, .12, "#c4c0b8", out=2.0)]                               # the low terrace before the corner
+    townc("245476223", "Nowa kamienica z cegły czerwonej i grafitowej, ul. Kilińskiego 29A, i biały dom frontem do Mostowej",
           "on the bend of Kilińskiego by Mostowa a new block of two storeys and a top storey: walls of red brick with piers "
           "and broad frames of anthracite brick round tall windows, shop windows below with lintels of red brick, French "
           "windows with black rails above, the top storey and the steep roof clad in dark grey standing-seam sheet with a row "
-          "of French windows; the end wall towards Mostowa of red brick too. On the same outline to the north-west a white "
-          "house of two storeys with grey grooves along its ground floor, a gateway for cars at its left, a pale yellow "
-          "risalit with a gable in the middle, windows in anthracite frames, a door up grey steps and a ramp with a rail, a "
-          "dark grey roof. Seen: the whole front from Kilińskiego, September 2024; shop signs and stickers are left out; the "
-          "backs are guesses.",
-          dict(wall=white29, side=white29, gable=white29, trim=white29, plinth="#8a8682", roof="#3c3d40", frame=frame29, door=frame29, glass="#4d575c", chimney="#8a8682"),
+          "of French windows; the south-eastern end wall of red brick too. On the same outline, at the corner of Mostowa, a white "
+          "house of two storeys and an attic with its main front to Mostowa: grey grooves along the ground floor, windows in "
+          "anthracite frames, on both street fronts a pale yellow bay hung out from the upper floor with a gable of its own, a "
+          "door up steps under a canopy on slim posts towards Mostowa, another door up steps and a gateway for cars towards "
+          "Kilińskiego, the corner between them cut and yellow above with two glazed doors below, two steep roofs of dark tiles "
+          "along the two streets and a blank white gable to the south-west. Seen: the fronts from Kilińskiego (September 2024) "
+          "and Mostowa and the south-western gable (August 2024); the ridges after the GUGiK surface model; shop signs and "
+          "stickers are left out; the walls to the yard are guesses.",
+          dict(wall=white29, side=white29, gable=white29, trim=white29, plinth="#8a8682", roof=tile29, frame=frame29, door=frame29, glass="#4d575c", chimney="#8a8682"),
           eave_m=6.85, plinth_m=.3, anchors=dict(front=[22.9844501, 53.8466343]), storeys=[], front=dict(doors=[], balconies=[]),
-          roof=dict(overhang_m=.3, parts=[dict(kind="flat", rect_m=[0, 30.5, 0, 17.5], ridge_m=6.95, color=sheet29),
-                                          dict(kind="gable", ridge="parallel", ridge_m=9.8, rect_m=[30.5, 52.8, 0, 17.5], color="#3c3d40")], dormers=[]),
-          facades=dict(right=dict(openings=[dict(at_m=a, width_m=1.2, sill_m=y, height_m=1.4, frame=frame29) for a in (5.0, 10.0) for y in (1.0, 4.2)])),
+          roof=dict(overhang_m=0, parts=[dict(kind="flat", rect_m=[0, 52.9, 0, 17.5], ridge_m=6.95, color=sheet29)], dormers=[]),
           blocks=b, chimneys=[])
 
     # --- ulica Zacisze, August 2024. Houses on the south side face north (their left is east), those on the north side face

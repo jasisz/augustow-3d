@@ -1020,7 +1020,7 @@ building-osm-way-245475774 707c1ed4c0df Dom, ul. Mostowa 28
 building-osm-way-245475775 d00e9d58c20e Dom, ul. Mostowa 28A
 building-osm-way-245475932 28bb1e56d610 Willa, ul. Mostowa 30
 building-osm-way-245475933 fd0ddbb5ad8c Willa, ul. Mostowa 30 (lewe skrzydło)
-building-osm-way-245476223 b2a1c0bbe28d Nowa kamienica z cegły czerwonej i grafitowej oraz biały dom z bramą, ul. Kilińskiego 29A
+building-osm-way-245476223 c598ed522856 Nowa kamienica z cegły czerwonej i grafitowej, ul. Kilińskiego 29A, i biały dom frontem do Mostowej
 building-osm-way-245481816 d8dfd073a1f8 Dom drewniany z loggią na dachu, ul. Nadrzeczna 10
 building-osm-way-245481817 cf7fe7a6cedd Dom, ul. Nadrzeczna 17
 building-osm-way-245481818 cfe655bb65f8 Dom z dwoma szczytami, ul. Nadrzeczna 19
