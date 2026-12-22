@@ -95,7 +95,7 @@ def market31(p):
 @patch("244877275", "ulica Kościelna", "2024-09", "the south-western gable, looked at: no openings, white blocks left bare next to the front and white plaster beyond")
 def koscielna4a(p):
     wall = ((0, 14.4), (0, 0))
-    return coat(wall, 14.4, 7.55, 11.7, "#e6e5e1", at=7.2, out=.05) + [on(wall, 12.2, 14.35, .7, 7.5, "#dedcd5", out=.065, near=0, pattern="brick"), on(wall, 0, 14.4, -.2, .5, "#a5a39c", out=.075)]
+    return coat(wall, 14.4, 7.55, 11.7, "#e6e5e1", at=7.2, out=.05) + [on(wall, 12.2, 14.35, .7, 7.5, "#dedcd5", out=.065, near=0, pattern="brick"), on(wall, .02, 14.37, -.2, .5, "#a5a39c", out=.075)]
 
 
 @patch("244868317", "ulica Wojska Polskiego", "2024-09", "the gable to Wojska Polskiego: the twin of the pavilion of no. 2 on the other side of the low range, white, with the same pilasters, hoods, balcony and grooved ground floor")
@@ -157,7 +157,7 @@ def shed_on_nowomiejska(p):
     gable = ((8.7, 0), (8.7, 4.8))
     b = leaf(gable, 2.4, 1.0, 1.95, "#4a3a34", base=.15, frame="#5a4238", glass=GLASS) + [on(gable, 0, 4.8, 2.55, 2.68, "#6a4632", out=.05)]
     slope = 1.6 / 2.4
-    return b + [wedge(t, t + w, d, d + long, 2.7, 2.7 + slope * d + .17, 2.7 + slope * (d + long) + .17, c) for t, w, d, long, c in ((.6, .7, .2, 1.5, "#a4583a"), (2.1, .6, .9, 1.4, "#b3664a"), (3.6, .8, .1, 1.2, "#a4583a"), (5.2, .7, .7, 1.6, "#9c5236"), (6.9, .6, .3, 1.7, "#b3664a"))]
+    return b + [wedge(t, t + w, d, d + long, 2.7, 2.7 + slope * d + .06, 2.7 + slope * (d + long) + .06, c) for t, w, d, long, c in ((.6, .7, .2, 1.5, "#94604c"), (2.1, .6, .9, 1.4, "#9c6d5a"), (3.6, .8, .1, 1.2, "#94604c"), (5.2, .7, .7, 1.6, "#8c5a46"), (6.9, .6, .3, 1.7, "#9c6d5a"))]
 
 
 @patch("245150838", "ulica 3 Maja", "2024-09", "the north-western gable: a plain gable roof, a white wall above an olive band and one window in the peak")
@@ -184,7 +184,10 @@ def zygmuntowska46(p):
 def hoza29(p):
     old, red = p["colors"]["roof"], "#7a4a44"
     p["colors"]["roof"] = red
-    p["roofs"] = [dict(q, color=red if q.get("color") == old else q.get("color")) for q in p["roofs"]]
+    for part in p["roofs"] + p["blocks"]:
+        for key in ("color", "top"):
+            if part.get(key) == old:
+                part[key] = red
     wall, board = ((0, 7.7), (0, 0)), p["colors"]["wall"]
     b = [face(wall, [(.1, 3.55), (7.6, 3.55), (3.85, 6.8)], board, out=.03, pattern="timber_upright"), on(wall, 0, 7.7, 3.4, 3.55, "#6a4a2c", out=.06), on(wall, 0, 7.7, -.1, .95, "#6f5a48", out=.04, pattern="timber_upright")]
     return b + window(wall, 5.75, 1.05, 1.45, 3.0, around="#e9e6de", out=.06, sill=None) + window(wall, 3.75, .5, 4.1, 5.35, lights=1, around="#e9e6de", out=.07, sill=None)

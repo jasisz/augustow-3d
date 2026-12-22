@@ -348,7 +348,7 @@ def pavilion_front(P, *, flowers=True):
         for low, top, out, color in ((-.2, .02, .3, roof), (-.36, -.18, .2, trim)):
             ends = [(mid + q * (mid + .28), high - .28 * rise), (mid, peak)]
             pts = [(ends[0][0], ends[0][1] + low), (ends[1][0], ends[1][1] + low), (ends[1][0], ends[1][1] + top), (ends[0][0], ends[0][1] + top)]
-            b.append(face(front, pts if q < 0 else [pts[1], pts[0], pts[3], pts[2]], color, out=out, near=-.1))
+            b.append(face(front, pts if q < 0 else [pts[1], pts[0], pts[3], pts[2]], color, out=out, near=-.07))
         for k in range(1, 13):
             s = mid + q * mid * k / 13
             y = peak - rise * abs(s - mid) - .47
@@ -466,7 +466,7 @@ def corner_four(town):
     b += [on(cut, .04 + .125 * i, .06 + .125 * i, 3.96, 4.5, iron, out=1.0, near=.98) for i in range(17)] + [on(cut, .04 + .125 * i, .06 + .125 * i, 4.5, 4.88, iron, out=.945, near=.925) for i in range(17)]
     b += [on(cut, a, a + .02, 3.96, 4.88, iron, out=.2 + .15 * i, near=.18 + .15 * i) for a in (.03, 2.03) for i in range(5)]
     q = along(cut)
-    b += [face(cut, [(0, 7.3), (long, 7.3), (long, 8.6), (long / 2, 9.75), (0, 8.6)], wall, out=.03, near=-.3), spire([q(-.08, 0), q(long + .08, 0), q(long + .08, 3.0), q(-.08, 3.0)], [q(long / 2, 0), q(long / 2, 3.0)], 8.55, 9.85, tile)]
+    b += [face(cut, [(0, 7.3), (long, 7.3), (long, 8.6), (long / 2, 9.75), (0, 8.6)], wall, out=.03, near=-.3), spire([q(-.08, .06), q(long + .08, .06), q(long + .08, 3.0), q(-.08, 3.0)], [q(long / 2, .06), q(long / 2, 3.0)], 8.55, 9.85, tile)]
     b += [pipe(front, s, .1, 7.9, "#6b3a33", out=.16) for s in (.12, 4.5, 8.42)]
     # The roof: a ridge along the street, hipped to Żabia; a lower wing behind.
     b += [spire([(6.6, .1), (8.5, .1), (10.0, 1.62), (10.35, 1.95), (10.4, 11.25), (6.6, 11.25)], [(6.6, 5.65)], 8.1, ridge, tile), slab(10.3, 10.45, 1.9, 9.2, 7.95, 8.12, "#5a2f28")]
