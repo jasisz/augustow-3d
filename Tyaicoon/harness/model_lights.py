@@ -11,6 +11,8 @@ from math import cos, pi, sin
 
 import numpy as np
 
+from .model_overlaps import mesh_of
+
 MAX_STRENGTH = 20
 SOFT_M = 0.2          # nearer than this to a tube the light no longer grows
 _BEND = 0.015          # how far the light may be from a straight run between two corners
@@ -251,3 +253,163 @@ def cast(vertices, faces, color, glows, cell=0.5, solid=None):
     if share.max() > 0:
         light["falters"] = dict(share=share.tolist(), **(timing or {}))
     return vertices, faces, light
+
+
+class Lamp:
+    """A floodlight: where it stands, its colour, the light it gives a facing white surface a metre away and, when it is aimed,
+    the point in the middle of its beam and the angle from there at which half of the light is left."""
+
+    def __init__(self, at, color, strength, aim=None, spread_deg=40):
+        if not 1 <= spread_deg <= 80:
+            raise ValueError("The spread of a floodlight lies between 1 and 80 degrees")
+        self.at, self.light, self.way = np.array(at, float), linear(color) * float(strength), None
+        if aim is not None:
+            way = np.array(aim, float) - self.at
+            self.way, self.power = way / np.linalg.norm(way), np.log(0.5) / np.log(cos(spread_deg * pi / 180))
+
+    def on(self, points, normal=None):
+        """The share of its strength that reaches flat surfaces at `points`, whichever side they turn to it; without a normal, what
+        a round thing there gets on average."""
+        way = self.at - points
+        far = np.maximum(np.linalg.norm(way, axis=1), 1e-6)
+        share = (0.5 if normal is None else np.abs(way @ normal) / far) / (far * far + SOFT_M * SOFT_M)
+        if self.way is not None:
+            share = share * np.maximum(-(way @ self.way) / far, 0) ** self.power
+        return share
+
+
+def _seen(points, lamp, walls):
+    """Which of `points` a lamp sees past the triangles `walls` (their first corners and two edges)."""
+    corner, along, across = walls
+    way = lamp - points
+    result = np.ones(len(points), bool)
+    for k, (start, ray) in enumerate(zip(points, way)):
+        h = np.cross(ray, across)
+        size = np.einsum("ij,ij->i", along, h)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            u = np.einsum("ij,ij->i", start - corner, h) / size
+            q = np.cross(start - corner, along)
+            v, t = q @ ray / size, np.einsum("ij,ij->i", across, q) / size
+            result[k] = not ((np.abs(size) > 1e-9) & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0) & (t < 1)).any()
+    return result
+
+
+def _flats(vertices, faces):
+    """The flat pieces of a mesh, each with corners of its own: (vertices, faces, normal)."""
+    a, b, c = (vertices[faces[:, k]] for k in range(3))
+    normals = np.cross(b - a, c - a)
+    sizes = np.linalg.norm(normals, axis=1)
+    normals /= np.maximum(sizes, 1e-12)[:, None]
+    root = list(range(len(faces)))
+
+    def find(k):
+        while root[k] != k:
+            k = root[k]
+        return k
+
+    edges = {}
+    for t, face in enumerate(faces.tolist()):
+        for x, y in zip(face, face[1:] + face[:1]):
+            other = edges.setdefault((min(x, y), max(x, y)), t)
+            if other != t and abs(normals[t] @ normals[other]) > 0.9999:
+                root[find(t)] = find(other)
+    groups = {}
+    for t in range(len(faces)):
+        groups.setdefault(find(t), []).append(t)
+    for rows in groups.values():
+        used, places = np.unique(faces[rows], return_inverse=True)
+        yield vertices[used], places.reshape(-1, 3), normals[max(rows, key=lambda t: sizes[t])]
+
+
+def _one_wall(flats):
+    """The number of the wall each flat piece (color, vertices, normal) belongs to: pieces of one colour that touch in one plane."""
+    root, planes = list(range(len(flats))), {}
+
+    def find(k):
+        while root[k] != k:
+            k = root[k]
+        return k
+
+    boxes = [(vertices.min(axis=0) - 0.02, vertices.max(axis=0) + 0.02) for _, vertices, _ in flats]
+    for k, (color, vertices, normal) in enumerate(flats):
+        normal = normal * (1 if normal[np.argmax(np.abs(normal) > 0.01)] > 0 else -1)
+        near = planes.setdefault((color, *np.round(normal, 2).tolist()), [])
+        for other, level in near:
+            if abs(vertices[0] @ normal - level) < 0.02 and (boxes[k][0] <= boxes[other][1]).all() and (boxes[other][0] <= boxes[k][1]).all():
+                root[find(k)] = find(other)
+        near.append((k, vertices[0] @ normal))
+    return [find(k) for k in range(len(flats))]
+
+
+def flood(parts, lamps, cell=1.5, clear_m=0.35):
+    """The parts of a model with the light that floodlights throw on them.
+
+    Every flat piece takes the light of the lamps it can see: the share of its corners and its middle from which the straight way
+    to the lamp, begun `clear_m` off the surface, is free of the model's own walls (their
+    triangles of half a square metre or more). Pieces that make one wall
+    share it. A shadow so darkens a whole wall and has no edge on it. Boxes and drums become meshes, which are cut down to `cell`
+    metres where the light bends; balls and beams get one even light. A part that no lamp reaches stays as it was."""
+    solids = [mesh_of(part) for part in parts]
+    corners = np.concatenate([vertices[faces] for vertices, faces in filter(None, solids)])
+    corners = corners[np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1) > 1]
+    walls = corners[:, 0], corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]
+    open_to = [solid is not None and not {"light", "illumination"} & set(part) for part, solid in zip(parts, solids)]
+    pieces = [list(_flats(*solid)) if use else [] for use, solid in zip(open_to, solids)]
+    flats = [(part["color"], vertices, normal) for part, some in zip(parts, pieces) for vertices, _, normal in some]
+    seen = []
+    for color, vertices, normal in flats:
+        middle, strongest = vertices.mean(axis=0), linear(color).max()
+        looks = np.vstack([middle, middle + (vertices - middle) * 0.8])
+        size = 0.5 * np.linalg.norm(np.ptp(vertices, axis=0)) ** 2
+        seen.append([None if lamp.on(looks, normal).max() * lamp.light.max() * strongest < 0.002 else size * _seen(
+            looks + (normal if (lamp.at - middle) @ normal > 0 else -normal) * clear_m, lamp.at, walls).mean() for lamp in lamps] + [size])
+    shares, wall_of = {}, _one_wall(flats)
+    for wall, row in zip(wall_of, seen):
+        shares.setdefault(wall, []).append(row)
+    for wall, rows in shares.items():
+        shares[wall] = [sum(row[k] for row in rows if row[k] is not None) / max(sum(row[-1] for row in rows if row[k] is not None), 1e-9)
+                        for k in range(len(lamps))]
+    wall_of = iter(wall_of)
+    result = []
+    for part, solid, some in zip(parts, solids, pieces):
+        tint = linear(part["color"])
+        if "light" in part or "illumination" in part or part["kind"] == "instances":
+            result.append(part)
+            continue
+        if solid is None:
+            middle = np.array([part["center"] if "center" in part else (np.array(part["start"]) + part["end"]) / 2], float)
+            total = sum(lamp.on(middle)[0] * lamp.light for lamp in lamps
+                        if _seen(middle + clear_m * _unit(lamp.at - middle[0]), lamp.at, walls)[0]) * tint
+            peak = float(np.max(total))
+            if peak >= 0.002:
+                strength = round(min(peak, MAX_STRENGTH), 3)
+                part = dict(part, light=dict(color=_hexes(np.atleast_2d(total / strength))[0], strength=strength))
+            result.append(part)
+            continue
+        places, triangles, lights = [], [], []
+        for vertices, faces, normal in some:
+            reach = [(lamp, share) for lamp, share in zip(lamps, shares[next(wall_of)]) if share]
+            if reach:
+                def level(points, _normals, reach=reach, normal=normal):
+                    return sum(share * lamp.on(points, normal) * (lamp.light * tint).max() for lamp, share in reach)
+                vertices, faces, _ = _split(vertices, faces, np.repeat(normal[None], len(faces), axis=0), level, cell)
+            light = np.zeros((len(vertices), 3))
+            for lamp, share in reach:
+                light += share * lamp.on(vertices, normal)[:, None] * lamp.light * tint
+            triangles.append(faces + sum(map(len, places)))
+            places.append(vertices)
+            lights.append(light)
+        total = np.concatenate(lights)
+        peak = float(total.max())
+        if peak < 0.002:
+            result.append(part)
+            continue
+        strength = round(min(peak, MAX_STRENGTH), 3)
+        kept = {key: part[key] for key in ("pattern", "street_finish") if key in part}
+        result.append(dict(kind="mesh", color=part["color"], vertices=np.round(np.concatenate(places), 4).tolist(),
+                           faces=np.concatenate(triangles).tolist(), light=dict(color=_hexes(total / strength), strength=strength), **kept))
+    return result
+
+
+def _unit(way):
+    return way / max(np.linalg.norm(way), 1e-9)

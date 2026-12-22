@@ -540,3 +540,12 @@ Bez światła:
 - [x] Ślepe ściany przy ulicach (tools/boki.py), obejrzane jedna po drugiej w Street View: 39 domów w Rynku i wzdłuż 3 Maja, Mostowej, Wojska Polskiego, Nowomiejskiej, Zygmuntowskiej, Hożej i Kościelnej. Okna albo prawdziwy tynk dostało 21, reszta jest naprawdę ślepa i ma to zapisane. Niewidoczne: bok 3 Maja 36 od Hożej (kasztany) i Młyńska 25A.
 - [x] Drugi krąg ślepych ścian (tools/boki.py), do około 800 m od Rynku i dalej wzdłuż Portowej, Norwida, Hożej: boki sklepów Społem (Młyńska 5 od Targowej, 3 Maja 21, Waryńskiego 25) i kina Iskra oraz 39 innych domów. 19 poprawionych, 15 sprawdzonych i zostawionych, 5 zasłoniętych (Łabędzia 7 i 4, Polna 9, Partyzantów 1, dom przy Portowej). Hoża 6 stoi 3,7 m bliżej ulicy niż na mapie i ma teraz dach z kalenicą pośrodku.
 - Do poprawienia: Młyńska 5, front Delikatesów Mięsnych. Portal, okna i świecący napis stoją około 5 m za daleko od rogu Targowej, bo mapa wycina róg, którego nie ma. Na boku od Targowej wisi drugi taki sam napis i znak.
+- [x] Ślepe ściany przy ulicach (tools/boki.py), obejrzane jedna po drugiej w Street View: 39 domów w Rynku i wzdłuż 3 Maja, Mostowej, Wojska Polskiego, Nowomiejskiej, Zygmuntowskiej, Hożej i Kościelnej. Okna albo prawdziwy tynk dostało 21, reszta jest naprawdę ślepa i ma to zapisane. Niewidoczne: bok 3 Maja 36 od Hożej (kasztany) i Młyńska 25A. Do zrobienia: brakujący koniec pawilonu przy Młyńskiej (247010342) od Targowej.
+
+## Podświetlone budowle nocą (2026-12-22)
+
+- [x] **Bazylika** (architecture-own.json, `floodlights`): zdjęcie całego frontu na stronie wykonawcy (oswietleniesakralne.pl, „Realizacje”, po remoncie z lat 2023–2024) i zdjęcie z ulicy z grudnia 2026. Białe światło, u dołu cieplejsze; najjaśniej rozeta, figury i gzymsy wież; hełmy i okna ciemne. Miejsca i moc lamp są szacunkiem.
+- [ ] Bazylika w biało-czerwonym świetle: drugie zdjęcie wykonawcy, lewa połowa biała, prawa czerwona. Pomysł na 11 listopada i 3 maja.
+- [ ] **Most drogowy nad Nettą** (ten widoczny z bulwaru): na zdjęciu z grudnia 2026 filary białoróżowe i zielona krawędź pomostu, na starszych zdjęciach żółta krawędź i kolorowe filary. Barwy się zmieniają; mosty rysuje silnik, więc trzeba by osobnego pola dla mostów.
+- [ ] **Napis #AUGUSTÓW nad Nettą** (węzeł 9941109809): białe litery z lampami w podłożu, zimne białe światło od dołu (zdjęcia na augustow.pl). Nie ma jeszcze modelu.
+- Bez zdjęcia z podświetleniem, więc ciemne: kolumna Zygmunta Augusta, fontanna, kościół Matki Boskiej Częstochowskiej, Stara Poczta, budynek Zarządu Wodnego, pałac na wodzie.
