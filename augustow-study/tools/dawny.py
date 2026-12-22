@@ -830,7 +830,7 @@ def main():
     area.setdefault("gone_ways", []).append(dict(way="1314900512", evidence="The Soviet war cemetery opened in 1949, after this view."))
     area["gone_ways"].append(dict(way="1314692349", evidence="The cemetery of the ghetto at ul. Waryńskiego dates from 1941-1942 (Virtual Shtetl, POLIN), its stones were laid there in 2014-2016. Some guides put the town's first Jewish cemetery on this ground; no source knows of stones on it in 1939."))
     area.update(id="augustow-dawny", title="Domy Augustowa · dawniej", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
-                water_checks=[], architecture_file="architecture-dawny.json", building_overrides=overrides,
+                water_checks=[], architecture_file="architecture-dawny.json", intro_file="intro-dawny.json", building_overrides=overrides,
                 grave_field={"style": "old"},
                 # tiles without buildings (forest, fields, lakes) are joined into packs: far fewer files to publish
                 tile_packs=area.get("tile_packs") or {"block": 4},

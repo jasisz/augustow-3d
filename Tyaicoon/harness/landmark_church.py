@@ -32,7 +32,10 @@ right of a viewer facing the front. Heights are above local ground.
                 "openings": {"width_m", "sill_m", "height_m", "count"?: 1, "gap_m"?: 0, "color"?: glass}?,
                 "cornice_m"?: 0.5, "balls_m"?: 0}],
                 "helm": {"dome_m", "dome_width_m", "lantern_m", "lantern_width_m", "spire_m", "spire_width_m",
-                         "cross_m"}}}
+                         "cross_m"}},
+     "floodlights": {"cell_m"?: 1.5,                                         # after dusk only, see model_lights.flood
+                     "lamps": [{"at_m": [[s, c, y], ...], "color", "strength",      # light on a facing white wall 1 m away
+                                "aim_m"?: [s, c, y] or one for each lamp, "spread_deg"?: 40}, ...]}?}
 
 The model declares the nave body and each tower for the far city.
 """
@@ -53,6 +56,8 @@ from .landmark_generic import (
     _shell,
 )
 from .landmark_next import _Side, _Surfaces  # noqa: F401
+from .model_lights import Lamp, flood
+from .model_overlaps import settle
 
 
 class _Builder:
@@ -485,6 +490,23 @@ def _towers(b, towers):
                                                  cross=True, orb_m=0.35, cross_yaw=b.axis.yaw))
 
 
+def _floodlights(b, spec):
+    """The light of lamps around and on the church, laid on its finished parts."""
+    lamps = []
+    for row in _require(spec, "lamps", b.where + " floodlights"):
+        places, aim = row["at_m"], row.get("aim_m")
+        aims = aim if aim and isinstance(aim[0], list) else [aim] * len(places)
+        if len(aims) != len(places):
+            raise ValueError(f"{b.where}: floodlights need one aim_m, or one for each lamp")
+        lamps += [Lamp(b.at(*at), row["color"], row["strength"], b.at(*to) if to else None, float(row.get("spread_deg", 40)))
+                  for at, to in zip(places, aims)]
+    # Two walls of one colour in one plane never flickered, but their light differs. So the overlaps are settled first, with every
+    # part marked as if it had a light of its own.
+    marked = settle([dict(part, light={"color": f"#{k:06x}"}) for k, part in enumerate(b.model.parts)])
+    b.model.parts = flood([{key: value for key, value in part.items() if key != "light"} for part in marked], lamps,
+                          float(spec.get("cell_m", 1.5)))
+
+
 def cross_church(model, frame):
     """A cross-plan church from measured sections; see the module docstring for `params`."""
     params = frame.get("params") or {}
@@ -504,6 +526,8 @@ def cross_church(model, frame):
     b.surfaces.finish(model)
     if towers := params.get("towers"):
         _towers(b, towers)
+    if floodlights := params.get("floodlights"):
+        _floodlights(b, floodlights)
 
 
 RECIPES = {"cross_church": cross_church}

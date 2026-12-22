@@ -56,6 +56,53 @@ The [intro profile](../examples/harbor/intro.json) contains a title, local greet
 
 Use `?intro=3` to replay or `?intro=0` to bypass it. Tap, scroll or press a key to skip. Survey views, explicit camera links and reduced-motion preferences bypass the sequence. Check a narrow window, morning and evening, and a return visit. The player can enter the map if a selected tile does not arrive. For a full municipality the [opening tools](MUNICIPAL.md#choose-a-command) also support landmark scoring and a composition board.
 
+## One window: an opening that starts at a house
+
+The second style, `"style": "window"`, begins with a small drawing of one house. The page contains the drawing, so it is there at the first paint, on any connection. After dark one window lights up, then the others. When the map can be used, the picture sinks as if the viewer rose from it, a bank of mist passes, and the live town comes out of the mist while its camera draws back to the home view. At night the lights of the town come on outward from the front of the view. By day the mist lifts. In a view with `"tone": "photograph"` an old photograph gains its colours.
+
+Nothing is loaded for its sake and nothing waits for it. The map stands at its home view from the start, and the live camera only moves along the line of sight of that view, so it never looks at tiles that have not been asked for. A tap, a key or the wheel ends the opening at once, and a drag already moves the map.
+
+```json
+{
+  "version": 1,
+  "style": "window",
+  "title": "Orchard Grove",
+  "line": "today and long ago",
+  "lit": "today",
+  "font_file": "intro-font.woff2",
+  "absence_days": 14,
+  "shots": [
+    {
+      "id": "mill",
+      "camera": {"lon": 20.001, "lat": 50.002, "height": 7.5, "heading": 8, "tilt": 2},
+      "picture": "intro/mill.json",
+      "smoke": [[611, 428]]
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `shots` | One to twelve houses. The first visit starts at the first, each later visit at the next. `"when": "night"` keeps a shot for the hours after dark. |
+| `camera` | Where the drawing is seen from: height over the ground in metres, heading and tilt in degrees. A house 15 to 25 m away with its windows low in the frame leaves the sky free for the title. A phone shows the middle third. |
+| `picture` | The drawing, beside the profile. `first` names the window that comes on first and `smoke` the chimneys, in pixels of the 1048 x 800 photograph. |
+| `line`, `lit` | Words under the title in place of the `greetings`, and the one of them that is bright. At the end each word settles on the button of the version switch with the same label. |
+| `font_file` | A woff2 file of at most 20 kB with only the letters shown. Check that its licence allows this. |
+
+Serve the built scene, photograph the shot and draw it:
+
+```sh
+node game/scripts/opening-capture.mjs --url http://127.0.0.1:8000/ --out ../shots/mill --shot '{"lon":20.001,"lat":50.002,"height":7.5,"heading":8,"tilt":2}'
+.venv/bin/python -m harness.opening_picture ../shots/mill --out ../orchard-study/intro/mill.json
+```
+
+The script photographs the model at six heights of the sun, dry and under snow, with and without trees. The drawing keeps some 150 flat shapes with their colours in each of these lights, so one file of about 25 kB (10 kB on the wire) serves every hour and season. Windows, neon and floodlit walls are kept apart from the walls, because they come on one after another. Draw a shot again when the house, its neighbours or their lights change. The first shot of the scene the page opens with travels inside the page. The browser fetches the drawing for the next visit once the present one has settled.
+
+`node game/scripts/check-opening.mjs --url http://127.0.0.1:8000/` checks the opening in a browser: skipping, late and missing tiles, a missing picture, shared links and reduced motion.
+
+Visits after the first within `absence_days` get a short form of about a second. A link with a camera (`cam=`) keeps its own view and only the veil over the town lifts. Reduced motion shows the drawing and fades to the map. `?intro=3` replays the whole opening, `?introShot=mill` chooses the house, `?introForm=short` the short form, `?intro=0` turns it off.
+
 ## Credit people and sources
 
 The [original profile](../examples/harbor/credits.json) still supports ordered `cards`. For separate sections use `groups` in place of `cards`. Each nonempty group contains rows with a role, a display name and an optional public HTTPS link. Omit unused groups.

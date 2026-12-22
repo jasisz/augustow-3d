@@ -8,7 +8,7 @@ import numpy as np
 from harness import tile_binary
 from harness.architecture import Model
 from harness.landmark_generic import GENERIC
-from harness.model_lights import Glow, cast, check_light, curve, linear, tube
+from harness.model_lights import Glow, Lamp, cast, check_light, curve, flood, linear, tube
 from harness.model_overlaps import settle
 from harness.validation import validate_scene
 
@@ -178,6 +178,72 @@ class Signs(unittest.TestCase):
         GENERIC["town_house"](model, dict(self.FRAME, params=dict(self.PARAMS, ground_cover_m=[[2, 5, -3, 0]])))
         ((ring,), corners) = model.ground_cover, {(2, 3), (5, 3), (5, 0), (2, 0)}
         self.assertEqual({(round(x, 6), abs(round(z, 6))) for x, z in ring}, corners)
+
+
+CHURCH = {"front_at": "front", "colors": {"wall": "#e9e3d4", "roof": "#4b5457"},
+          "nave": {"start_m": 0.6, "end_m": 30, "half_width_m": 8, "eave_m": 12, "ridge_m": 20},
+          "towers": {"s_m": 4, "c_m": [6], "tiers": [{"plan": "square", "width_m": 6, "top_m": 30}],
+                     "helm": {"dome_m": 2, "dome_width_m": 6, "lantern_m": 3, "lantern_width_m": 2, "spire_m": 5, "spire_width_m": 2, "cross_m": 1}}}
+
+
+class Floodlight(unittest.TestCase):
+    def church(self, **more):
+        model = Model()
+        ring = [(-10, 0), (10, 0), (10, 30), (-10, 30)]
+        frame = dict(ring=ring, anchors={"front": (0, -1)}, id="church", params={**copy.deepcopy(CHURCH), **more})
+        GENERIC["cross_church"](model, frame)
+        return model.parts
+
+    def test_a_wall_is_lit_and_fades_upwards_and_its_back_is_dark(self):
+        model = Model()
+        model.box([0, 5, 0], [6, 10, 2], "#ffffff")
+        part, = flood(model.parts, [Lamp((0, 0.5, 6), "#ffffff", 20)], cell=1)
+        self.assertEqual(part["kind"], "mesh")
+        at = {}
+        for k, (x, y, z) in enumerate(part["vertices"]):
+            if abs(x) < 0.01 and abs(abs(z) - 1) < 1e-6:
+                at[z, round(y)] = brightness(part["light"], k)
+        self.assertGreater(at[1, 0], 4 * at[1, 10])
+        back = [brightness(part["light"], k) for k, v in enumerate(part["vertices"]) if v[2] == -1]
+        self.assertEqual(max(back), 0)
+
+    def test_what_stands_behind_something_gets_nothing_and_stays_as_it_was(self):
+        model = Model()
+        model.box([0, 5, 0], [6, 10, 1], "#ffffff")
+        model.box([0, 2, 6], [60, 40, 1], "#ffffff")
+        model.sphere([0, 3, 2], [1, 1, 1], "#ffffff")
+        hidden, wall, ball = flood(model.parts, [Lamp((0, 0.5, 12), "#ffffff", 20)])
+        self.assertEqual([hidden, ball], [model.parts[0], model.parts[2]])
+        self.assertIn("light", wall)
+
+    def test_pieces_of_one_wall_share_a_shadow(self):
+        model = Model()
+        for x in (0, 4):
+            model.box([x, 3, 0], [4, 6, 1], "#ffffff")
+        model.box([0, 3, 3], [3, 6, 0.5], "#808080")        # hides most of the first from the lamp, little of the second
+        first, second, _ = flood(model.parts, [Lamp((0, 3, 8), "#ffffff", 40)], cell=1)
+        edge = [max(brightness(part["light"], k) for k, (x, y, z) in enumerate(part["vertices"]) if z == 0.5 and x == 2 and y == 6)
+                for part in (first, second)]
+        self.assertGreater(edge[0], 0)
+        self.assertAlmostEqual(edge[0], edge[1], 1)
+
+    def test_an_aimed_lamp_halves_at_its_spread(self):
+        lamp = Lamp((0, 0, 0), "#ffffff", 100, aim=(0, 0, 10), spread_deg=30)
+        points = np.array([[0, 0, 10], [10 * math.sin(math.pi / 6), 0, 10 * math.cos(math.pi / 6)], [0, 0, -10]])
+        middle, side, behind = lamp.on(points)
+        self.assertAlmostEqual(side / middle, 0.5, 6)
+        self.assertEqual(behind, 0)
+
+    def test_a_church_with_floodlights(self):
+        plain = self.church()
+        self.assertFalse(any("light" in part for part in plain))
+        lamps = {"at_m": [[-12, 6, 0.5]], "aim_m": [0, 6, 10], "color": "#ffe9cc", "strength": 60}
+        lit = [part for part in self.church(floodlights={"lamps": [lamps]}) if "light" in part]
+        self.assertTrue(lit)
+        for part in lit:
+            check_light(part["light"], len(part["vertices"]) if part["kind"] == "mesh" else None)
+        with self.assertRaisesRegex(ValueError, "aim_m"):
+            self.church(floodlights={"lamps": [dict(lamps, aim_m=[[0, 0, 1], [0, 0, 2]])]})
 
 
 if __name__ == "__main__":

@@ -1,22 +1,86 @@
 {
-  "version": 1,
-  "title": "Augustów",
-  "absence_days": 14,
-  "greetings": {
-    "05:00": "Dzień dobry",
-    "11:00": "Witaj nad Nettą",
-    "18:00": "Dobry wieczór"
+ "version": 1,
+ "style": "window",
+ "title": "Augustów",
+ "absence_days": 14,
+ "font_file": "intro-font.woff2",
+ "line": "dziś i dawniej",
+ "lit": "dziś",
+ "shots": [
+  {
+   "id": "skorupki-9",
+   "name": "Ks. Skorupki 9, za nim wieże bazyliki",
+   "camera": {
+    "lon": 22.981396,
+    "lat": 53.841782,
+    "height": 7.5,
+    "heading": 7.5,
+    "tilt": 2
+   },
+   "picture": "intro/skorupki-9.json",
+   "first": [
+    598,
+    609
+   ],
+   "smoke": [
+    [
+     611,
+     428
+    ]
+   ]
   },
-  "shots": [
-    {
-      "bearing": 25.0,
-      "distance": 3.7,
-      "eye": 0.36,
-      "aim": 0.46,
-      "title_y": 0.35,
-      "greeting_y": 0.73,
-      "offset": 0,
-      "target": "building-osm-way-220584432"
-    }
-  ]
+  {
+   "id": "sosnowa-18",
+   "name": "Dom z balkonem przy Sosnowej 18",
+   "camera": {
+    "lon": 22.993523,
+    "lat": 53.848129,
+    "height": 6,
+    "heading": 196,
+    "tilt": 4
+   },
+   "picture": "intro/sosnowa-18.json"
+  },
+  {
+   "id": "albatros",
+   "name": "Albatros: najpierw zapala się neon, tylko po zmroku",
+   "camera": {
+    "lon": 22.981281,
+    "lat": 53.844676,
+    "height": 7,
+    "heading": 331,
+    "tilt": 6
+   },
+   "picture": "intro/albatros.json",
+   "first": [
+    455,
+    420
+   ],
+   "when": "night"
+  },
+  {
+   "id": "3-maja-12",
+   "name": "Dom Halickiego, 3 Maja 12",
+   "camera": {
+    "lon": 22.982259,
+    "lat": 53.843006,
+    "height": 8.5,
+    "heading": 113,
+    "tilt": 7
+   },
+   "picture": "intro/3-maja-12.json"
+  },
+  {
+   "id": "mlynska-17",
+   "name": "Młyńska 17, za nią wieże bazyliki",
+   "camera": {
+    "lon": 22.982348,
+    "lat": 53.84453,
+    "height": 8,
+    "heading": 203,
+    "tilt": 3
+   },
+   "picture": "intro/mlynska-17.json"
+  }
+ ]
 }

@@ -321,9 +321,717 @@
      "oculus_m": 0.4,
      "floor_m": 0.9
     }
-   ]
+   ],
+   "floodlights": {
+    "cell_m": 1.5,
+    "lamps": [
+     {
+      "at_m": [
+       [
+        -13,
+        12.5,
+        0.6
+       ],
+       [
+        -13,
+        4.5,
+        0.6
+       ],
+       [
+        -13,
+        -4,
+        0.6
+       ],
+       [
+        -13,
+        -12,
+        0.6
+       ]
+      ],
+      "aim_m": [
+       [
+        0.6,
+        9.5,
+        5
+       ],
+       [
+        0.6,
+        3,
+        8
+       ],
+       [
+        0.6,
+        -2.5,
+        8
+       ],
+       [
+        0.6,
+        -9,
+        5
+       ]
+      ],
+      "spread_deg": 36,
+      "color": "#ffdfbf",
+      "strength": 56
+     },
+     {
+      "at_m": [
+       [
+        -20,
+        12,
+        0.6
+       ],
+       [
+        -20,
+        -11.5,
+        0.6
+       ]
+      ],
+      "aim_m": [
+       [
+        0.9,
+        9.25,
+        27
+       ],
+       [
+        0.9,
+        -8.6,
+        27
+       ]
+      ],
+      "spread_deg": 18,
+      "color": "#fff3df",
+      "strength": 215
+     },
+     {
+      "at_m": [
+       [
+        4,
+        25,
+        0.6
+       ],
+       [
+        4,
+        -24,
+        0.6
+       ]
+      ],
+      "aim_m": [
+       [
+        4,
+        12.7,
+        5
+       ],
+       [
+        4,
+        -12,
+        5
+       ]
+      ],
+      "spread_deg": 34,
+      "color": "#ffdfbf",
+      "strength": 42
+     },
+     {
+      "at_m": [
+       [
+        -1.9,
+        2.9,
+        6.6
+       ],
+       [
+        -1.9,
+        -2.1,
+        6.6
+       ]
+      ],
+      "aim_m": [
+       0.6,
+       0.4,
+       12.8
+      ],
+      "spread_deg": 28,
+      "color": "#fff3df",
+      "strength": 9
+     },
+     {
+      "at_m": [
+       [
+        -0.4,
+        7.35,
+        27.2
+       ],
+       [
+        -0.4,
+        9.25,
+        27.2
+       ],
+       [
+        -0.4,
+        11.15,
+        27.2
+       ],
+       [
+        -0.4,
+        -10.5,
+        27.2
+       ],
+       [
+        -0.4,
+        -8.6,
+        27.2
+       ],
+       [
+        -0.4,
+        -6.7,
+        27.2
+       ]
+      ],
+      "color": "#fff3df",
+      "strength": 0.45
+     },
+     {
+      "at_m": [
+       [
+        0.1,
+        9.25,
+        36.2
+       ],
+       [
+        1.24,
+        12.01,
+        36.2
+       ],
+       [
+        1.24,
+        6.49,
+        36.2
+       ],
+       [
+        4.0,
+        13.15,
+        36.2
+       ],
+       [
+        4.0,
+        5.35,
+        36.2
+       ],
+       [
+        0.1,
+        -8.6,
+        36.2
+       ],
+       [
+        1.24,
+        -5.84,
+        36.2
+       ],
+       [
+        1.24,
+        -11.36,
+        36.2
+       ],
+       [
+        4.0,
+        -4.7,
+        36.2
+       ],
+       [
+        4.0,
+        -12.5,
+        36.2
+       ]
+      ],
+      "color": "#fff3df",
+      "strength": 0.8
+     },
+     {
+      "at_m": [
+       [
+        1.4,
+        9.25,
+        40.2
+       ],
+       [
+        4.0,
+        11.85,
+        40.2
+       ],
+       [
+        4.0,
+        6.65,
+        40.2
+       ],
+       [
+        1.4,
+        -8.6,
+        40.2
+       ],
+       [
+        4.0,
+        -6.0,
+        40.2
+       ],
+       [
+        4.0,
+        -11.2,
+        40.2
+       ]
+      ],
+      "aim_m": [
+       [
+        4,
+        9.25,
+        46
+       ],
+       [
+        4,
+        9.25,
+        46
+       ],
+       [
+        4,
+        9.25,
+        46
+       ],
+       [
+        4,
+        -8.6,
+        46
+       ],
+       [
+        4,
+        -8.6,
+        46
+       ],
+       [
+        4,
+        -8.6,
+        46
+       ]
+      ],
+      "spread_deg": 30,
+      "color": "#f1ffe6",
+      "strength": 70
+     },
+     {
+      "at_m": [
+       [
+        13,
+        25,
+        0.6
+       ],
+       [
+        24,
+        25,
+        0.6
+       ],
+       [
+        13,
+        -25,
+        0.6
+       ],
+       [
+        24,
+        -25,
+        0.6
+       ]
+      ],
+      "aim_m": [
+       [
+        13,
+        12,
+        8
+       ],
+       [
+        24,
+        12,
+        8
+       ],
+       [
+        13,
+        -12,
+        8
+       ],
+       [
+        24,
+        -12,
+        8
+       ]
+      ],
+      "spread_deg": 36,
+      "color": "#ffdfbf",
+      "strength": 50
+     },
+     {
+      "at_m": [
+       [
+        35.3,
+        31,
+        0.6
+       ],
+       [
+        35.3,
+        -31,
+        0.6
+       ]
+      ],
+      "aim_m": [
+       [
+        35.3,
+        17.3,
+        9
+       ],
+       [
+        35.3,
+        -17.3,
+        9
+       ]
+      ],
+      "spread_deg": 36,
+      "color": "#ffdfbf",
+      "strength": 62
+     },
+     {
+      "at_m": [
+       [
+        56,
+        22,
+        0.6
+       ],
+       [
+        56,
+        -22,
+        0.6
+       ]
+      ],
+      "aim_m": [
+       [
+        44,
+        12,
+        9
+       ],
+       [
+        44,
+        -12,
+        9
+       ]
+      ],
+      "spread_deg": 38,
+      "color": "#ffdfbf",
+      "strength": 80
+     },
+     {
+      "at_m": [
+       [
+        66,
+        7,
+        0.6
+       ],
+       [
+        66,
+        -7.8,
+        0.6
+       ]
+      ],
+      "aim_m": [
+       [
+        52,
+        2.8000000000000003,
+        9
+       ],
+       [
+        52,
+        -3.12,
+        9
+       ]
+      ],
+      "spread_deg": 38,
+      "color": "#ffdfbf",
+      "strength": 62
+     },
+     {
+      "at_m": [
+       [
+        4,
+        33,
+        0.6
+       ],
+       [
+        4,
+        -32,
+        0.6
+       ]
+      ],
+      "aim_m": [
+       [
+        4,
+        12.4,
+        27
+       ],
+       [
+        4,
+        -11.7,
+        27
+       ]
+      ],
+      "spread_deg": 18,
+      "color": "#fff3df",
+      "strength": 215
+     },
+     {
+      "at_m": [
+       [
+        20,
+        9.25,
+        16
+       ],
+       [
+        20,
+        -8.6,
+        16
+       ]
+      ],
+      "aim_m": [
+       [
+        7,
+        9.25,
+        28
+       ],
+       [
+        7,
+        -8.6,
+        28
+       ]
+      ],
+      "spread_deg": 24,
+      "color": "#fff3df",
+      "strength": 95
+     },
+     {
+      "at_m": [
+       [
+        4,
+        13.65,
+        27.2
+       ],
+       [
+        4,
+        4.85,
+        27.2
+       ],
+       [
+        8.4,
+        9.25,
+        27.2
+       ],
+       [
+        4,
+        -4.199999999999999,
+        27.2
+       ],
+       [
+        4,
+        -13.0,
+        27.2
+       ],
+       [
+        8.4,
+        -8.6,
+        27.2
+       ]
+      ],
+      "color": "#fff3df",
+      "strength": 0.45
+     },
+     {
+      "at_m": [
+       [
+        7.9,
+        9.25,
+        36.2
+       ],
+       [
+        6.76,
+        12.01,
+        36.2
+       ],
+       [
+        6.76,
+        6.49,
+        36.2
+       ],
+       [
+        7.9,
+        -8.6,
+        36.2
+       ],
+       [
+        6.76,
+        -5.84,
+        36.2
+       ],
+       [
+        6.76,
+        -11.36,
+        36.2
+       ]
+      ],
+      "color": "#fff3df",
+      "strength": 0.8
+     },
+     {
+      "at_m": [
+       [
+        6.6,
+        9.25,
+        40.2
+       ],
+       [
+        6.6,
+        -8.6,
+        40.2
+       ]
+      ],
+      "aim_m": [
+       [
+        4,
+        9.25,
+        46
+       ],
+       [
+        4,
+        -8.6,
+        46
+       ]
+      ],
+      "spread_deg": 30,
+      "color": "#f1ffe6",
+      "strength": 70
+     },
+     {
+      "at_m": [
+       [
+        0,
+        9.25,
+        38.4
+       ],
+       [
+        8,
+        9.25,
+        38.4
+       ],
+       [
+        4,
+        13.25,
+        38.4
+       ],
+       [
+        4,
+        5.25,
+        38.4
+       ],
+       [
+        0,
+        -8.6,
+        38.4
+       ],
+       [
+        8,
+        -8.6,
+        38.4
+       ],
+       [
+        4,
+        -4.6,
+        38.4
+       ],
+       [
+        4,
+        -12.6,
+        38.4
+       ]
+      ],
+      "aim_m": [
+       [
+        4,
+        9.25,
+        41
+       ],
+       [
+        4,
+        9.25,
+        41
+       ],
+       [
+        4,
+        9.25,
+        41
+       ],
+       [
+        4,
+        9.25,
+        41
+       ],
+       [
+        4,
+        -8.6,
+        41
+       ],
+       [
+        4,
+        -8.6,
+        41
+       ],
+       [
+        4,
+        -8.6,
+        41
+       ],
+       [
+        4,
+        -8.6,
+        41
+       ]
+      ],
+      "spread_deg": 40,
+      "color": "#fff3df",
+      "strength": 16
+     },
+     {
+      "at_m": [
+       [
+        50,
+        12,
+        11.6
+       ],
+       [
+        50,
+        -12.6,
+        11.6
+       ]
+      ],
+      "aim_m": [
+       [
+        43,
+        6,
+        17
+       ],
+       [
+        43,
+        -6.6,
+        17
+       ]
+      ],
+      "spread_deg": 60,
+      "color": "#ffe8cc",
+      "strength": 62
+     }
+    ]
+   }
   },
-  "evidence": "Heights and plan sections measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): towers 50-52 m, nave ridge 23.3 m and eave 14.5 m, transept ridge 19.3 m, chancel ridge 19.6 m, annexes 8-11 m. Tier levels above 19 m, openings, stepped gables, roses and colours follow Wikimedia Commons photographs dated 2009-07-18 and 2014-08-19 and are estimates. Entrances follow the 2009 front photograph: an open columned portico on steps with one door behind it, a gabled centre, medallion and statue group, and a small gabled doorway with an oculus at the foot of each tower; their sizes are estimates (the surface model shows the centre porch 6-8 m high and the tower doorways projecting under 1 m). The stepped platform runs along the whole front and joins the portico with both tower doorways, as described by a resident; its height and extent are estimates. A blind arcade under each transept rose and darker gable niches follow a 2008 side photograph (Michal Gorski, Wikimedia Commons, CC BY-SA 3.0); their count and size are estimates.",
+  "evidence": "Heights and plan sections measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): towers 50-52 m, nave ridge 23.3 m and eave 14.5 m, transept ridge 19.3 m, chancel ridge 19.6 m, annexes 8-11 m. Tier levels above 19 m, openings, stepped gables, roses and colours follow Wikimedia Commons photographs dated 2009-07-18 and 2014-08-19 and are estimates. Entrances follow the 2009 front photograph: an open columned portico on steps with one door behind it, a gabled centre, medallion and statue group, and a small gabled doorway with an oculus at the foot of each tower; their sizes are estimates (the surface model shows the centre porch 6-8 m high and the tower doorways projecting under 1 m). The stepped platform runs along the whole front and joins the portico with both tower doorways, as described by a resident; its height and extent are estimates. A blind arcade under each transept rose and darker gable niches follow a 2008 side photograph (Michal Gorski, Wikimedia Commons, CC BY-SA 3.0); their count and size are estimates. Floodlights after dusk: the front follows the installer's own photograph (after the 2023-24 works; white light, slightly warm below, the rose window and the statues lit by lamps on the porch, small lamps under the tower cornices). The whole church is lit, from every side: so the parish priest told Polskie Radio Białystok, and a resident confirmed it in December 2026. No night photograph of the sides, the back or the lit domes was found, so the light there, and the places and strength of all lamps, are estimates; the occasional white and red version of the light is not modelled.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -352,6 +1060,20 @@
     "license": "ODbL 1.0",
     "date": "2026-12-18",
     "status": "Observed"
+   },
+   {
+    "name": "Oświetlenie Sakralne, realizacje: Bazylika w Augustowie (visual reference only)",
+    "url": "https://oswietleniesakralne.pl/realizacje",
+    "license": "All rights reserved, not reproduced",
+    "date": "2026-12-22",
+    "status": "Estimated"
+   },
+   {
+    "name": "Polskie Radio Białystok, Augustowska bazylika odzyskuje dawny blask (text only: lit from every side)",
+    "url": "https://www.radio.bialystok.pl/wiadomosci/suwalki/id/255975",
+    "license": "Consulted as reference",
+    "date": "2026-12-22",
+    "status": "Estimated"
    }
   ]
  }

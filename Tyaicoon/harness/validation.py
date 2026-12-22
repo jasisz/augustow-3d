@@ -173,6 +173,11 @@ def verify_manifest(directory, data, original=None, *, check_facts=True, validat
     for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "search"):
         if ref := data.get(key):
             checked_file(directory, ref["file"], ref.get("sha256"))
+    if data.get("presentation"):
+        from .presentation import opening_pictures
+
+        for picture in opening_pictures(data):
+            checked_file(directory, picture["file"], picture["sha256"])
     if data["version"] == 1:
         if original is not None:
             raise ValueError("--against requires a tiled bundle")

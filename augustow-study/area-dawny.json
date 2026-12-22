@@ -30,7 +30,7 @@
  },
  "binary_tiles": true,
  "architecture_file": "architecture-dawny.json",
- "intro_file": "intro.json",
+ "intro_file": "intro-dawny.json",
  "building_overrides": {
   "building-osm-way-1077415767": {
    "height_m": 4.9,

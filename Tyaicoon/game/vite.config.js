@@ -44,6 +44,27 @@ function postcardSettings(file, scene, district) {
   return {scene,title,greetings,absence_days,shots,framed:board===district};
 }
 
+// The "one window" opening (docs/PRESENTATION.md): the settings of the scene itself and of the other versions of the city built
+// beside it. Only the first picture of the scene the page opens with travels inside the page, for the first paint of a first
+// visit. The others stay files beside their manifests.
+function windowSettings(scene, file, manifest) {
+  const views = (manifest?.experience?.views ?? []).map(view => [`/generated/${view.scene}/scene.json`, join(dirname(dirname(file)), view.scene, 'scene.json')]);
+  const scenes = [];
+  for (const [url, path] of [[scene, file], ...views.filter(([url]) => url !== scene)]) {
+    if (!statSync(path, {throwIfNoEntry: false})?.isFile()) continue;
+    const data = path === file ? manifest : JSON.parse(readFileSync(path, 'utf8')), intro = data.presentation?.intro;
+    if (intro?.style !== 'window') continue;
+    const {title, line, lit, greetings, absence_days, tone, font} = intro, seasons = data.experience?.seasons;
+    scenes.push({scene: url, title, line, lit, greetings, absence_days, tone, font, ...(seasons && typeof seasons === 'object' && {seasons}),
+      shots: intro.shots.map(({id, camera, smoke, when, picture}, i) => ({id, camera, smoke, when, file: dirname(url) + '/' + picture.file,
+        ...(!scenes.length && !i && {picture: JSON.parse(readFileSync(join(dirname(path), picture.file), 'utf8'))})}))});
+  }
+  // The same letters serve every version: one copy.
+  const font = scenes[0]?.font;
+  for (const other of scenes.slice(1)) if (other.font === font) other.font = undefined;
+  return {font, scenes};
+}
+
 // Run as soon as the status markup has been parsed, before the viewer module.
 function showStreetPair(profiles) {
   if (!document.body.classList.contains('game-view')) return;
@@ -95,13 +116,13 @@ function startPageScript(postcard, clock, scene) {
         });
         if (clock) profiles.unshift(clock);
         const {build} = await import('esbuild');
-        const extra = postcard ? `import {paintPostcard} from './src/postcard-page.js'; paintPostcard(${JSON.stringify(postcard).replaceAll('<','\\u003c')},page,${JSON.stringify(profiles)},${process.env.VITE_CITY_TRAVEL==='1'});` : '';
+        const extra = postcard?.scenes ? `import {paintOpening} from './src/opening-page.js'; paintOpening(${JSON.stringify(postcard).replaceAll('<','\\u003c')},page,${JSON.stringify(profiles)},${process.env.VITE_CITY_TRAVEL==='1'});` : postcard ? `import {paintPostcard} from './src/postcard-page.js'; paintPostcard(${JSON.stringify(postcard).replaceAll('<','\\u003c')},page,${JSON.stringify(profiles)},${process.env.VITE_CITY_TRAVEL==='1'});` : '';
         const transfer = process.env.VITE_CITY_TRAVEL==='1'
           ? "import {showTransfer} from './src/journey-cover.js'; if(page.game) showTransfer(new URLSearchParams(location.search));" : '';
         const inline = async contents => (await build({bundle: true, write: false, minify: true, format: 'iife', target: 'es2020',
           stdin: {contents, resolveDir: root, loader: 'js'}})).outputFiles[0].text.trim();
         // In the head, before the style sheet: a script behind it waits until it has downloaded.
-        request = await inline(`import {requestScene} from './src/start-page.js'; requestScene(window, ${JSON.stringify(scene)});`);
+        request = await inline(`import {requestScene} from './src/start-page.js'; requestScene(window, ${JSON.stringify(scene)}${postcard?.scenes?.length > 1 ? ', ' + JSON.stringify(Object.fromEntries(postcard.scenes.slice(1).map(other => [other.scene, other.shots[0].file]))) : ''});`);
         code = await inline(`import {applyStartPage} from './src/start-page.js'; const page=applyStartPage(document, window, ${JSON.stringify(profiles)}); ${transfer} ${extra}`);
       }
       const pairs = JSON.stringify(streetProfiles()).replaceAll('<','\\u003c');
@@ -119,7 +140,22 @@ function pageLanguage(tag, title) {
 
 // asset-guard.js at the top of the page, with the names of the page's own scripts and styles and of those loaded later. The
 // bundle is complete here, workers included.
-function assetGuard() {
+// An opening that paints a picture before anything has loaded (windowSettings) shall not wait for the rest of the page. The style
+// sheet moves behind the script that paints it, and the viewer's own script starts one frame later: it would otherwise run
+// before the first paint whenever it comes out of the cache.
+function pictureFirst(html) {
+  const styles = [], keep = tag => { styles.push(tag.trim()); return ''; };
+  html = html.replace(/<link rel="stylesheet"[^>]*>\s*/g, keep);
+  const [module, src] = html.match(/<script type="module"[^>]* src="([^"]+)"[^>]*><\/script>/);
+  html = html.replace(module, `<link rel="modulepreload" crossorigin href="${src}">`);
+  const start = `<script>(function(){var go=function(){var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src=${JSON.stringify(src)};document.head.append(s);},done=0,once=function(){done++||go();};
+      if(!window.__postcard)return document.readyState==='loading'?addEventListener('DOMContentLoaded',once):once();
+      requestAnimationFrame(function(){setTimeout(once);});setTimeout(once,400);})();</script>`;
+  const painted = html.indexOf('</script>', html.indexOf('<body>')) + 9;
+  return html.slice(0, painted) + '\n    ' + styles.join('\n    ') + html.slice(painted).replace('</body>', () => `  ${start}\n  </body>`);
+}
+
+function assetGuard(windowed) {
   let code = null;
   return {name: 'asset-guard', apply: 'build', transformIndexHtml: {order: 'post', async handler(html, {bundle, chunk, path}) {
     if (!bundle || path.endsWith('/aircraft.html') || path.endsWith('/flight-day.html')) return;
@@ -141,6 +177,7 @@ function assetGuard() {
     const words = {updating: tr('The map is being updated. It will open in a moment.'), slow: tr('Loading takes longer than usual.'), reload: tr('Reload')};
     const guard = `(function(){${code};assetGuard.guardAssets(window,${JSON.stringify({needed: list(needed), others: list(others), words})
       .replaceAll('<', '\\u003c')});})();`;
+    if (windowed) html = pictureFirst(html);
     // After the character set, which browsers look for in the first 1024 bytes only, and before anything that can fail.
     return html.replace(/<meta charset=[^>]*>/i, '').replace(/<head>/i, () => `<head>\n    <meta charset="UTF-8" />\n    <script>${guard}</script>`);
   }}};
@@ -188,7 +225,8 @@ export default defineConfig(async ({command,mode}) => {
     (/^\/generated\/[a-z0-9-]+-tiles\/scene\.json$/.test(scene) && join(root,scene));
   const manifest = file && statSync(file,{throwIfNoEntry:false})?.isFile()
     ? JSON.parse(readFileSync(file, 'utf8')) : null;
-  const opening = postcardSettings(process.env.OPENING_BOARD, scene, manifest?.presentation?.intro);
+  const opening = !process.env.OPENING_BOARD && manifest?.presentation?.intro?.style === 'window' ? windowSettings(scene, file, manifest)
+    : postcardSettings(process.env.OPENING_BOARD, scene, manifest?.presentation?.intro);
   const clock = manifest?.clock;
   const initialClock = clock && {timeZone:clock.timeZone,date:clock.date,latitude:clock.latitude,longitude:clock.longitude};
   return {
@@ -207,7 +245,7 @@ export default defineConfig(async ({command,mode}) => {
     worker: {rollupOptions: {output: {inlineDynamicImports: true}}},
     define: {__CREDIT_PEOPLE__:JSON.stringify(await buildCredits(root)),
       ...(build ? {__TILE_GENERATOR__: JSON.stringify(generatorHash()), __BUILD__: JSON.stringify(build)} : {})},
-    plugins: [demoSite(),pageLanguage(manifest?.language, manifest?.page_title),startPageScript(opening, initialClock, scene),assetGuard(),
+    plugins: [demoSite(),pageLanguage(manifest?.language, manifest?.page_title),startPageScript(opening, initialClock, scene),assetGuard(Boolean(opening?.scenes)),
       process.env.VITE_CITY_TRAVEL==='1' && {name:'city-travel',
         transformIndexHtml:()=>[{tag:'meta',attrs:{name:'tyaicoon-city',content:'1'},injectTo:'head'}]},
        ...(build ? [{
