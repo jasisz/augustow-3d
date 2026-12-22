@@ -1119,11 +1119,11 @@ building-osm-way-245869186 2e409a82e6da Dom, ul. Wojska Polskiego 15
 building-osm-way-245869187 8d844d064119 Dom z noclegami i sklepami, ul. Wojska Polskiego 13
 building-osm-way-245869278 850b7ad674da Dom, ul. Wojska Polskiego 11
 building-osm-way-245869497 f92fef2f5875 Dom ze sklepami, ul. Wojska Polskiego 6
-building-osm-way-245869498 7ff967c35327 Narożna kamienica z dwoma ryzalitami pod łukami, ul. Wojska Polskiego 8
+building-osm-way-245869498 336fd5843ecf Narożna kamienica z łukowymi szczytami i podcieniami, ul. Wojska Polskiego 8
 building-osm-way-245869499 a0e1258eb77a Dom na rogu, ul. Wojska Polskiego 4
 building-osm-way-245870128 f86102d99ca5 Dom ze sklepem, ul. Wojska Polskiego 9
 building-osm-way-245870129 e8d9e05e6d2c Dom, ul. Wojska Polskiego 7
-building-osm-way-245870195 b18ec4489709 Apteka, ul. Wojska Polskiego 2A (róg)
+building-osm-way-245870195 63e07c03d378 Dom narożny z apteką, ul. Wojska Polskiego 2A
 building-osm-way-245870353 4b46b76983da Kamienica, ul. Wojska Polskiego 1
 building-osm-way-245877212 6ebcfd8cbde0 Dom, ul. 3 Maja 55
 building-osm-way-245877213 90eaf1f446dc Dom, ul. 3 Maja 63

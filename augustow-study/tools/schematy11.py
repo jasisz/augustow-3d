@@ -9,7 +9,6 @@ from schematy10 import door, side_windows, tent
 from cegla import banded_brick
 
 DATES = {"440236448": (1900, 1935, "old house in rough render with its gable to the street, built against its brick neighbour"),
-         "245869498": (1995, 2010, "corner house of three storeys with two arched risalits and terraces, shops below"),
          "250098913": (1900, 1940, "ruin of an old timber house, its roof fallen in"),
          "439609718": (1950, 1980, "low house with a boarded front and a red timber deck on posts with a pergola over it"),
          "247010345": (1990, 2005, "market pavilion of white sheet on blue steel posts"),
@@ -70,9 +69,7 @@ def entries(h):
     out = []
     # --- Wojska Polskiego. Frames: t from the left as seen from the street, the front at d = 0.
     W17 = view("ulica Wojska Polskiego", "2017-09")
-    W24 = view("ulica Wojska Polskiego", "2024-09")
     town17, _ = writers(out, DATES, W17, "Street front read off Street View")
-    town24, _ = writers(out, DATES, W24, "Street front read off Street View")
 
     rough, sheet22 = "#d6d2c8", "#94283a"
     b = [slab(.3, 4.2, -.03, 0, .05, .45, "#9c4a38", pattern="brick")]          # the render fallen off the foot of the wall
@@ -90,33 +87,6 @@ def entries(h):
            roof=dict(overhang_m=.25, parts=[dict(kind="gable", ridge="perpendicular", ridge_m=6.3, rect_m=[0, 8.0, 0, 15.3], color=sheet22)], dormers=[]),
            blank=["left"], facades=dict(right=dict(doors=[dict(t_m=9.0, width_m=.9, height_m=2.0)], openings=[dict(at_m=a, width_m=.9, sill_m=1.0, height_m=1.3, frame=WHITE) for a in (2.5, 6.0, 12.5)])),
            blocks=b, chimneys=[dict(t_m=4.0, d_m=6.0, top_m=7.0)])
-
-    beige8, granite, dark8, frame8 = "#d3cabb", "#a5a39e", "#3c3c3e", "#3a3d40"
-    b = [slab(-.06, .55, -.08, 0, 0, 3.9, "#4a4644")]                       # the dark granite pier on the corner
-    b += pane(4.1, 2.8, .45, 3.4, frame8, 2) + pane(8.4, 2.4, .45, 3.4, frame8, 2) + door(11.0, 1.1, 2.6, frame8)
-    for t in (.95, 3.1, 5.0, 8.6, 10.5):                                     # French windows of the first floor behind steel rails
-        b += pane(t, 1.0, 4.3, 6.4, frame8, 2) + rail(t - .6, t + .6, -.12, 4.5, .85, "#b4b8ba", .14)
-    for t in (3.2, 5.0, 8.7, 10.4):
-        b += pane(t, .95, 7.7, 9.3, frame8, 2)
-    for t0, t1 in ((-.1, 2.3), (6.0, 7.6)):                                  # terraces of the top floor on dark cantilevered slabs
-        b += [slab(t0, t1, -1.1, 0, 6.95, 7.35, dark8)] + rail(t0 + .05, t1 - .05, -1.05, 7.35, .9, "#2f3133", .12)
-    town24("245869498", "Narożna kamienica z dwoma ryzalitami pod łukami, ul. Wojska Polskiego 8",
-           "a corner house of three storeys on the corner with Jonkajtysa in beige-grey render, its ground floor faced in grey "
-           "granite slabs with two large shop windows and a door, a pier of dark granite on the corner; on the first floor "
-           "five tall French windows in anthracite frames behind steel rails; the top floor rises in two risalits, each with "
-           "two windows between plain pilaster strips under a segmental arched pediment with a lunette, and between them and "
-           "on the corner terraces on deep dark cantilevered slabs with black railings. Seen: the front from Wojska Polskiego, "
-           "September 2024; the shop signs are left out; the side to Jonkajtysa and the back are guesses.",
-           dict(wall=beige8, side=beige8, gable=beige8, trim="#e2dbcf", plinth=granite, ground=granite, roof="#5a5654", frame=frame8, door=frame8, glass="#4d575c", chimney="#8a8682"),
-           eave_m=10.4, plinth_m=.4, ground_m=3.9, anchors=dict(front=[22.9775881, 53.8422521]), storeys=[], cornice=dict(height_m=.35),
-           string_courses_m=[3.9, 6.95],
-           front=dict(doors=[], balconies=[], gables=[dict(t0_m=t0, t1_m=t1, eave_m=10.4, peak_m=11.6, kind="arched", projection_m=.25, plain=True, trim=True, roundel_m=.4)
-                                                        for t0, t1 in ((2.3, 6.0), (7.6, 11.3))]),
-           pilasters=dict(at_t_m=[2.3, 5.7, 7.6, 11.0], width_m=.3, color="#e2dbcf", from_m=7.35),
-           roof=dict(overhang_m=.2, parts=[dict(kind="hip", ridge="parallel", ridge_m=13.0, rect_m=[0, 11.8, 0, 20.7], color="#5a5654")], dormers=[]),
-           facades=dict(left=dict(openings=[dict(at_m=a, width_m=1.0, sill_m=y, height_m=1.5, frame=frame8) for a in (3.0, 7.0, 11.0, 15.0) for y in (4.6, 7.8)]),
-                        right=dict(plain=True)),
-           blank=["right"], blocks=b, chimneys=[dict(t_m=4.0, d_m=12.0, top_m=13.8)])
 
     # --- Zygmuntowska and Kwaśna, August and September 2024.
     K24 = view("ulice Zygmuntowska i Kwaśna", "2024-09")
