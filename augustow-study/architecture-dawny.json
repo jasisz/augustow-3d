@@ -192491,22 +192491,6 @@
     "height_m": 1.21,
     "color": "#92897a",
     "seed": 194
-   },
-   {
-    "line": [
-     [
-      22.9845371,
-      53.8425479
-     ],
-     [
-      22.984719,
-      53.8427119
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.04,
-    "color": "#9b9384",
-    "seed": 196
    }
   ]
  },
@@ -472691,6 +472675,20 @@
      2.85,
      0.55
     ]
+   },
+   "facades": {
+    "left": {
+     "plain": true
+    },
+    "right": {
+     "plain": true
+    },
+    "front": {
+     "plain": true
+    },
+    "back": {
+     "plain": true
+    }
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: the workshop beside the red deck of no. 9: a tall box in rough pale grey render under a roof of one slope rising away from the street, two little brown windows under the eave, one below, a panelled brown gate under a strip of glass, and at its right a low lean-to with a door; a mesh gate in a yellow-brown frame before it. Seen: from Kwaśna, September 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1970 and 1995: rendered workshop with a boarded gate.",
@@ -473111,7 +473109,21 @@
    "cornice": {
     "height_m": 0.02
    },
-   "chimneys": []
+   "chimneys": [],
+   "facades": {
+    "left": {
+     "plain": true
+    },
+    "right": {
+     "plain": true
+    },
+    "front": {
+     "plain": true
+    },
+    "back": {
+     "plain": true
+    }
+   }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old barn at the end of the lane beyond no. 21: walls of dark upright boards gone grey, a big gate, a high roof of rusty corrugated sheet patched with newer pale sheets, hops climbing up its corner. Seen: the long side from Orzeszkowej, July 2012, the only photograph there is; the GUGiK survey of 2025 still reads its roof. The gate, the ends and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: old barn of dark boards under rusty sheet.",
   "sources": [
@@ -473220,7 +473232,8 @@
        "height_m": 1.3,
        "frame": "#e5e2dd"
       }
-     ]
+     ],
+     "plain": true
     },
     "back": {
      "openings": [
@@ -473245,7 +473258,11 @@
        "height_m": 1.3,
        "frame": "#e5e2dd"
       }
-     ]
+     ],
+     "plain": true
+    },
+    "front": {
+     "plain": true
     }
    },
    "blocks": [
@@ -474383,6 +474400,5926 @@
     "height_m": 1.12,
     "color": "#857c6e",
     "seed": 3337
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440236584",
+  "recipe": "town_house",
+  "name": "Wozownia z żółtej cegły z dwiema lukarnami, w podwórzu przy ul. Młyńskiej 28",
+  "anchors": {
+   "front": [
+    22.9844242,
+    53.8430803
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "colors": {
+    "side": "#ab9566",
+    "gable": "#ab9566",
+    "trim": "#ab9566",
+    "frame": "#5a5046",
+    "wall": "#ab9566",
+    "plinth": "#a49c90",
+    "roof": "#4c423c",
+    "door": "#4a3a30",
+    "glass": "#4d5a62",
+    "chimney": "#895c4d",
+    "panes": [
+     "#4d5a62"
+    ]
+   },
+   "roof": {
+    "overhang_m": 0,
+    "parts": [
+     {
+      "kind": "flat",
+      "rect_m": [
+       0,
+       5.65,
+       0,
+       22.3
+      ],
+      "ridge_m": 3.32,
+      "color": "#4c423c"
+     }
+    ],
+    "dormers": []
+   },
+   "walls": "brick",
+   "eave_m": 3.3,
+   "plinth_m": 0.02,
+   "blank": [
+    "left",
+    "right",
+    "back"
+   ],
+   "blocks": [
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      0,
+      5.65,
+      0,
+      8.0
+     ],
+     "from_m": 3.3,
+     "to_m": 6.430000000000001,
+     "ends_m": [
+      [
+       0,
+       8.0,
+       3.3,
+       6.430000000000001
+      ],
+      [
+       0,
+       8.0,
+       3.3,
+       3.83
+      ]
+     ],
+     "color": "#ab9566",
+     "top": "#ab9566",
+     "pattern": "brick"
+    },
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      -0.25,
+      5.9,
+      -0.25,
+      8.25
+     ],
+     "from_m": 3.7349557522123895,
+     "to_m": 6.685044247787611,
+     "ends_m": [
+      [
+       -0.25,
+       8.25,
+       6.565044247787611,
+       6.685044247787611
+      ],
+      [
+       -0.25,
+       8.25,
+       3.7349557522123895,
+       3.8549557522123896
+      ]
+     ],
+     "color": "#4c423c",
+     "top": "#4c423c"
+    },
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      0,
+      5.65,
+      8.0,
+      22.3
+     ],
+     "from_m": 3.3,
+     "to_m": 5.380000000000001,
+     "ends_m": [
+      [
+       8.0,
+       22.3,
+       3.3,
+       5.380000000000001
+      ],
+      [
+       8.0,
+       22.3,
+       3.3,
+       3.38
+      ]
+     ],
+     "color": "#ab9566",
+     "top": "#ab9566",
+     "pattern": "brick"
+    },
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      -0.25,
+      5.9,
+      7.75,
+      22.55
+     ],
+     "from_m": 3.311504424778761,
+     "to_m": 5.608495575221239,
+     "ends_m": [
+      [
+       7.75,
+       22.55,
+       5.488495575221239,
+       5.608495575221239
+      ],
+      [
+       7.75,
+       22.55,
+       3.311504424778761,
+       3.431504424778761
+      ]
+     ],
+     "color": "#4c423c",
+     "top": "#4c423c"
+    },
+    {
+     "rect_m": [
+      1.5,
+      5.5,
+      1.4,
+      3.7
+     ],
+     "from_m": 3.5,
+     "to_m": 6.0,
+     "color": "#6b5f52",
+     "top": "#6b5f52",
+     "pattern": "timber_upright"
+    },
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      1.1500000000000001,
+      5.75,
+      1.15,
+      3.9499999999999997
+     ],
+     "from_m": 6.036046511627907,
+     "to_m": 6.583953488372093,
+     "ends_m": [
+      [
+       1.15,
+       3.9499999999999997,
+       6.463953488372093,
+       6.583953488372093
+      ],
+      [
+       1.15,
+       3.9499999999999997,
+       6.036046511627907,
+       6.156046511627907
+      ]
+     ],
+     "color": "#5e5450",
+     "top": "#5e5450"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.51,
+      5.55,
+      1.9,
+      3.2
+     ],
+     "from_m": 4.7,
+     "to_m": 5.8,
+     "line_m": [
+      [
+       5.5,
+       1.4
+      ],
+      [
+       5.5,
+       3.6999999999999997
+      ]
+     ],
+     "outline_m": [
+      [
+       0.5,
+       4.7
+      ],
+      [
+       1.8,
+       4.7
+      ],
+      [
+       1.8,
+       5.8
+      ],
+      [
+       0.5,
+       5.8
+      ]
+     ],
+     "reach_m": [
+      0.010000000000000002,
+      0.05
+     ],
+     "color": "#d8d4c8",
+     "top": "#d8d4c8"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.53,
+      5.57,
+      1.95,
+      3.15
+     ],
+     "from_m": 4.75,
+     "to_m": 5.75,
+     "line_m": [
+      [
+       5.5,
+       1.4
+      ],
+      [
+       5.5,
+       3.6999999999999997
+      ]
+     ],
+     "outline_m": [
+      [
+       0.55,
+       4.75
+      ],
+      [
+       1.75,
+       4.75
+      ],
+      [
+       1.75,
+       5.75
+      ],
+      [
+       0.55,
+       5.75
+      ]
+     ],
+     "reach_m": [
+      0.030000000000000002,
+      0.07
+     ],
+     "color": "#4d575c",
+     "top": "#4d575c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.55,
+      5.59,
+      2.52,
+      2.58
+     ],
+     "from_m": 4.75,
+     "to_m": 5.75,
+     "line_m": [
+      [
+       5.5,
+       1.4
+      ],
+      [
+       5.5,
+       3.6999999999999997
+      ]
+     ],
+     "outline_m": [
+      [
+       1.12,
+       4.75
+      ],
+      [
+       1.18,
+       4.75
+      ],
+      [
+       1.18,
+       5.75
+      ],
+      [
+       1.12,
+       5.75
+      ]
+     ],
+     "reach_m": [
+      0.05,
+      0.09
+     ],
+     "color": "#d8d4c8",
+     "top": "#d8d4c8"
+    },
+    {
+     "rect_m": [
+      1.5,
+      5.5,
+      5.0,
+      7.3
+     ],
+     "from_m": 3.5,
+     "to_m": 6.0,
+     "color": "#6b5f52",
+     "top": "#6b5f52",
+     "pattern": "timber_upright"
+    },
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      1.1500000000000001,
+      5.75,
+      4.75,
+      7.550000000000001
+     ],
+     "from_m": 6.036046511627907,
+     "to_m": 6.583953488372093,
+     "ends_m": [
+      [
+       4.75,
+       7.550000000000001,
+       6.463953488372093,
+       6.583953488372093
+      ],
+      [
+       4.75,
+       7.550000000000001,
+       6.036046511627907,
+       6.156046511627907
+      ]
+     ],
+     "color": "#5e5450",
+     "top": "#5e5450"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.51,
+      5.55,
+      5.5,
+      6.8
+     ],
+     "from_m": 4.7,
+     "to_m": 5.8,
+     "line_m": [
+      [
+       5.5,
+       5.0
+      ],
+      [
+       5.5,
+       7.3
+      ]
+     ],
+     "outline_m": [
+      [
+       0.5,
+       4.7
+      ],
+      [
+       1.8,
+       4.7
+      ],
+      [
+       1.8,
+       5.8
+      ],
+      [
+       0.5,
+       5.8
+      ]
+     ],
+     "reach_m": [
+      0.010000000000000002,
+      0.05
+     ],
+     "color": "#d8d4c8",
+     "top": "#d8d4c8"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.53,
+      5.57,
+      5.55,
+      6.75
+     ],
+     "from_m": 4.75,
+     "to_m": 5.75,
+     "line_m": [
+      [
+       5.5,
+       5.0
+      ],
+      [
+       5.5,
+       7.3
+      ]
+     ],
+     "outline_m": [
+      [
+       0.55,
+       4.75
+      ],
+      [
+       1.75,
+       4.75
+      ],
+      [
+       1.75,
+       5.75
+      ],
+      [
+       0.55,
+       5.75
+      ]
+     ],
+     "reach_m": [
+      0.030000000000000002,
+      0.07
+     ],
+     "color": "#4d575c",
+     "top": "#4d575c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.55,
+      5.59,
+      6.12,
+      6.18
+     ],
+     "from_m": 4.75,
+     "to_m": 5.75,
+     "line_m": [
+      [
+       5.5,
+       5.0
+      ],
+      [
+       5.5,
+       7.3
+      ]
+     ],
+     "outline_m": [
+      [
+       1.12,
+       4.75
+      ],
+      [
+       1.18,
+       4.75
+      ],
+      [
+       1.18,
+       5.75
+      ],
+      [
+       1.12,
+       5.75
+      ]
+     ],
+     "reach_m": [
+      0.05,
+      0.09
+     ],
+     "color": "#d8d4c8",
+     "top": "#d8d4c8"
+    },
+    {
+     "rect_m": [
+      2.0,
+      2.45,
+      -0.04,
+      0
+     ],
+     "from_m": 3.6,
+     "to_m": 4.2,
+     "color": "#5a5046",
+     "top": "#5a5046"
+    },
+    {
+     "rect_m": [
+      2.06,
+      2.39,
+      -0.06,
+      0
+     ],
+     "from_m": 3.66,
+     "to_m": 4.14,
+     "color": "#8b8a84",
+     "top": "#8b8a84"
+    },
+    {
+     "rect_m": [
+      3.3,
+      5.6,
+      -0.03,
+      0
+     ],
+     "from_m": 0,
+     "to_m": 0.9,
+     "color": "#a49c90",
+     "top": "#a49c90"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.65,
+      5.7,
+      2.2,
+      4.6
+     ],
+     "from_m": 0.02,
+     "to_m": 2.5,
+     "line_m": [
+      [
+       5.65,
+       0.0
+      ],
+      [
+       5.65,
+       22.3
+      ]
+     ],
+     "outline_m": [
+      [
+       2.2,
+       0.02
+      ],
+      [
+       4.6,
+       0.02
+      ],
+      [
+       4.6,
+       2.5
+      ],
+      [
+       2.2,
+       2.5
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.05
+     ],
+     "color": "#8a8c88",
+     "top": "#8a8c88",
+     "pattern": "timber_upright"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.65,
+      5.72,
+      3.37,
+      3.43
+     ],
+     "from_m": 0.02,
+     "to_m": 2.5,
+     "line_m": [
+      [
+       5.65,
+       0.0
+      ],
+      [
+       5.65,
+       22.3
+      ]
+     ],
+     "outline_m": [
+      [
+       3.37,
+       0.02
+      ],
+      [
+       3.43,
+       0.02
+      ],
+      [
+       3.43,
+       2.5
+      ],
+      [
+       3.37,
+       2.5
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.07
+     ],
+     "color": "#4e504e",
+     "top": "#4e504e"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.65,
+      5.69,
+      5.6,
+      6.5
+     ],
+     "from_m": 1.2,
+     "to_m": 1.9,
+     "line_m": [
+      [
+       5.65,
+       0.0
+      ],
+      [
+       5.65,
+       22.3
+      ]
+     ],
+     "outline_m": [
+      [
+       5.6,
+       1.2
+      ],
+      [
+       6.5,
+       1.2
+      ],
+      [
+       6.5,
+       1.9
+      ],
+      [
+       5.6,
+       1.9
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.04
+     ],
+     "color": "#4a443c",
+     "top": "#4a443c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.65,
+      5.69,
+      1.0,
+      1.7
+     ],
+     "from_m": 2.6,
+     "to_m": 3.0,
+     "line_m": [
+      [
+       5.65,
+       0.0
+      ],
+      [
+       5.65,
+       22.3
+      ]
+     ],
+     "outline_m": [
+      [
+       1.0,
+       2.6
+      ],
+      [
+       1.7,
+       2.6
+      ],
+      [
+       1.7,
+       3.0
+      ],
+      [
+       1.0,
+       3.0
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.04
+     ],
+     "color": "#4a443c",
+     "top": "#4a443c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.65,
+      5.7,
+      9.0,
+      11.4
+     ],
+     "from_m": 0.02,
+     "to_m": 2.4,
+     "line_m": [
+      [
+       5.65,
+       0.0
+      ],
+      [
+       5.65,
+       22.3
+      ]
+     ],
+     "outline_m": [
+      [
+       9.0,
+       0.02
+      ],
+      [
+       11.4,
+       0.02
+      ],
+      [
+       11.4,
+       2.4
+      ],
+      [
+       9.0,
+       2.4
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.05
+     ],
+     "color": "#694b3c",
+     "top": "#694b3c",
+     "pattern": "timber_upright"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.65,
+      5.69,
+      14.0,
+      14.9
+     ],
+     "from_m": 1.1,
+     "to_m": 1.9,
+     "line_m": [
+      [
+       5.65,
+       0.0
+      ],
+      [
+       5.65,
+       22.3
+      ]
+     ],
+     "outline_m": [
+      [
+       14.0,
+       1.1
+      ],
+      [
+       14.9,
+       1.1
+      ],
+      [
+       14.9,
+       1.9
+      ],
+      [
+       14.0,
+       1.9
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.04
+     ],
+     "color": "#4a443c",
+     "top": "#4a443c"
+    }
+   ],
+   "storeys": [],
+   "front": {
+    "doors": [],
+    "balconies": []
+   },
+   "cornice": {
+    "height_m": 0.02
+   },
+   "chimneys": [],
+   "facades": {
+    "left": {
+     "plain": true
+    },
+    "right": {
+     "plain": true
+    },
+    "front": {
+     "plain": true
+    },
+    "back": {
+     "plain": true
+    }
+   }
+  },
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old coach house in the yard between Młyńska 28 and 30: bare yellow brick darkened with age, its end wall to the street rising to the left under a single slope, with one little hatch and a patch of render at the foot, two boarded dormers in a row looking into the yard and a grey double door below them. Seen: the end and a slice of the yard side from Młyńska, September 2024; the rest of the yard side and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1939: coach house of yellow brick under a roof of one slope with two boarded dormers.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, ulica Młyńska, 2024-09 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440237227",
+  "recipe": "town_house",
+  "name": "Niski dom pod starą dachówką z długą lukarną, w podwórzu przy ul. Młyńskiej 28",
+  "anchors": {
+   "front": [
+    22.9842891,
+    53.8431357
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "colors": {
+    "side": "#dad6cb",
+    "gable": "#a39e95",
+    "trim": "#dad6cb",
+    "frame": "#efece4",
+    "wall": "#dad6cb",
+    "plinth": "#a8a298",
+    "roof": "#875446",
+    "door": "#4a3a30",
+    "glass": "#4d5a62",
+    "chimney": "#b9a882",
+    "panes": [
+     "#4d5a62"
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.3,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 6.9,
+      "rect_m": [
+       0.35,
+       7.0,
+       0,
+       13.9
+      ],
+      "color": "#875446",
+      "gable": "#a39e95",
+      "verge_m": [
+       0.12,
+       0.12
+      ]
+     }
+    ],
+    "dormers": []
+   },
+   "eave_m": 3.3,
+   "plinth_m": 0.15,
+   "annexes": [
+    {
+     "rect_m": [
+      -0.6,
+      7.6,
+      13.9,
+      28.0
+     ],
+     "height_m": 0.04,
+     "color": "#8f9270",
+     "top": "#8f9270"
+    }
+   ],
+   "blank": [
+    "left",
+    "right",
+    "back"
+   ],
+   "blocks": [
+    {
+     "rect_m": [
+      0.45,
+      3.6,
+      3.9,
+      8.4
+     ],
+     "from_m": 3.3,
+     "to_m": 5.3,
+     "color": "#38332f",
+     "top": "#38332f"
+    },
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      0.33,
+      3.8200000000000003,
+      3.78,
+      8.52
+     ],
+     "from_m": 5.2983076923076915,
+     "to_m": 6.901692307692308,
+     "ends_m": [
+      [
+       3.78,
+       8.52,
+       5.2983076923076915,
+       5.398307692307691
+      ],
+      [
+       3.78,
+       8.52,
+       6.801692307692308,
+       6.901692307692308
+      ]
+     ],
+     "color": "#38332f",
+     "top": "#38332f"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.4,
+      0.44,
+      5.7,
+      7.3
+     ],
+     "from_m": 3.9,
+     "to_m": 5.15,
+     "line_m": [
+      [
+       0.45,
+       8.4
+      ],
+      [
+       0.45,
+       3.9
+      ]
+     ],
+     "outline_m": [
+      [
+       1.1,
+       3.9
+      ],
+      [
+       2.7,
+       3.9
+      ],
+      [
+       2.7,
+       5.15
+      ],
+      [
+       1.1,
+       5.15
+      ]
+     ],
+     "reach_m": [
+      0.010000000000000002,
+      0.05
+     ],
+     "color": "#a9a498",
+     "top": "#a9a498"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.38,
+      0.42,
+      5.75,
+      7.25
+     ],
+     "from_m": 3.95,
+     "to_m": 5.1,
+     "line_m": [
+      [
+       0.45,
+       8.4
+      ],
+      [
+       0.45,
+       3.9
+      ]
+     ],
+     "outline_m": [
+      [
+       1.15,
+       3.95
+      ],
+      [
+       2.65,
+       3.95
+      ],
+      [
+       2.65,
+       5.1
+      ],
+      [
+       1.15,
+       5.1
+      ]
+     ],
+     "reach_m": [
+      0.030000000000000002,
+      0.07
+     ],
+     "color": "#4d575c",
+     "top": "#4d575c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.36,
+      0.4,
+      6.47,
+      6.53
+     ],
+     "from_m": 3.95,
+     "to_m": 5.1,
+     "line_m": [
+      [
+       0.45,
+       8.4
+      ],
+      [
+       0.45,
+       3.9
+      ]
+     ],
+     "outline_m": [
+      [
+       1.87,
+       3.95
+      ],
+      [
+       1.93,
+       3.95
+      ],
+      [
+       1.93,
+       5.1
+      ],
+      [
+       1.87,
+       5.1
+      ]
+     ],
+     "reach_m": [
+      0.05,
+      0.09
+     ],
+     "color": "#a9a498",
+     "top": "#a9a498"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.35,
+      0.4,
+      1.0,
+      2.2
+     ],
+     "from_m": 0.1,
+     "to_m": 2.5,
+     "line_m": [
+      [
+       0.4,
+       13.9
+      ],
+      [
+       0.4,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       11.7,
+       0.1
+      ],
+      [
+       12.9,
+       0.1
+      ],
+      [
+       12.9,
+       2.5
+      ],
+      [
+       11.7,
+       2.5
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.05
+     ],
+     "color": "#94754c",
+     "top": "#94754c",
+     "pattern": "timber_upright"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.36,
+      0.4,
+      2.7,
+      3.7
+     ],
+     "from_m": 0.1,
+     "to_m": 2.45,
+     "line_m": [
+      [
+       0.4,
+       13.9
+      ],
+      [
+       0.4,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       10.2,
+       0.1
+      ],
+      [
+       11.2,
+       0.1
+      ],
+      [
+       11.2,
+       2.45
+      ],
+      [
+       10.2,
+       2.45
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.04
+     ],
+     "color": "#e6e2d8",
+     "top": "#e6e2d8"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.34,
+      0.4,
+      2.8,
+      3.6
+     ],
+     "from_m": 0.1,
+     "to_m": 2.35,
+     "line_m": [
+      [
+       0.4,
+       13.9
+      ],
+      [
+       0.4,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       10.3,
+       0.1
+      ],
+      [
+       11.1,
+       0.1
+      ],
+      [
+       11.1,
+       2.35
+      ],
+      [
+       10.3,
+       2.35
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.06
+     ],
+     "color": "#34383a",
+     "top": "#34383a"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.35,
+      0.39,
+      4.55,
+      5.25
+     ],
+     "from_m": 1.15,
+     "to_m": 2.55,
+     "line_m": [
+      [
+       0.4,
+       13.9
+      ],
+      [
+       0.4,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       8.65,
+       1.15
+      ],
+      [
+       9.35,
+       1.15
+      ],
+      [
+       9.35,
+       2.55
+      ],
+      [
+       8.65,
+       2.55
+      ]
+     ],
+     "reach_m": [
+      0.010000000000000002,
+      0.05
+     ],
+     "color": "#efece4",
+     "top": "#efece4"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.33,
+      0.37,
+      4.6,
+      5.2
+     ],
+     "from_m": 1.2,
+     "to_m": 2.5,
+     "line_m": [
+      [
+       0.4,
+       13.9
+      ],
+      [
+       0.4,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       8.7,
+       1.2
+      ],
+      [
+       9.3,
+       1.2
+      ],
+      [
+       9.3,
+       2.5
+      ],
+      [
+       8.7,
+       2.5
+      ]
+     ],
+     "reach_m": [
+      0.030000000000000002,
+      0.07
+     ],
+     "color": "#4d575c",
+     "top": "#4d575c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.35,
+      0.4,
+      6.9,
+      7.7
+     ],
+     "from_m": 0.1,
+     "to_m": 2.4,
+     "line_m": [
+      [
+       0.4,
+       13.9
+      ],
+      [
+       0.4,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       6.2,
+       0.1
+      ],
+      [
+       7.0,
+       0.1
+      ],
+      [
+       7.0,
+       2.4
+      ],
+      [
+       6.2,
+       2.4
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.05
+     ],
+     "color": "#efece4",
+     "top": "#efece4"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.35,
+      0.4,
+      8.5,
+      9.3
+     ],
+     "from_m": 0.1,
+     "to_m": 2.5,
+     "line_m": [
+      [
+       0.4,
+       13.9
+      ],
+      [
+       0.4,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       4.6,
+       0.1
+      ],
+      [
+       5.4,
+       0.1
+      ],
+      [
+       5.4,
+       2.5
+      ],
+      [
+       4.6,
+       2.5
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.05
+     ],
+     "color": "#694d3c",
+     "top": "#694d3c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.35,
+      0.39,
+      11.0,
+      12.0
+     ],
+     "from_m": 0.95,
+     "to_m": 2.25,
+     "line_m": [
+      [
+       0.4,
+       13.9
+      ],
+      [
+       0.4,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       1.9,
+       0.95
+      ],
+      [
+       2.9,
+       0.95
+      ],
+      [
+       2.9,
+       2.25
+      ],
+      [
+       1.9,
+       2.25
+      ]
+     ],
+     "reach_m": [
+      0.010000000000000002,
+      0.05
+     ],
+     "color": "#efece4",
+     "top": "#efece4"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.33,
+      0.37,
+      11.05,
+      11.95
+     ],
+     "from_m": 1.0,
+     "to_m": 2.2,
+     "line_m": [
+      [
+       0.4,
+       13.9
+      ],
+      [
+       0.4,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       1.95,
+       1.0
+      ],
+      [
+       2.85,
+       1.0
+      ],
+      [
+       2.85,
+       2.2
+      ],
+      [
+       1.95,
+       2.2
+      ]
+     ],
+     "reach_m": [
+      0.030000000000000002,
+      0.07
+     ],
+     "color": "#4d575c",
+     "top": "#4d575c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      0.31,
+      0.35,
+      11.47,
+      11.53
+     ],
+     "from_m": 1.0,
+     "to_m": 2.2,
+     "line_m": [
+      [
+       0.4,
+       13.9
+      ],
+      [
+       0.4,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       2.37,
+       1.0
+      ],
+      [
+       2.43,
+       1.0
+      ],
+      [
+       2.43,
+       2.2
+      ],
+      [
+       2.37,
+       2.2
+      ]
+     ],
+     "reach_m": [
+      0.05,
+      0.09
+     ],
+     "color": "#efece4",
+     "top": "#efece4"
+    },
+    {
+     "rect_m": [
+      4.329,
+      5.379,
+      -0.363,
+      0.1
+     ],
+     "from_m": 1.104,
+     "to_m": 2.154,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.521,
+      5.294,
+      -0.278,
+      0.1
+     ],
+     "from_m": 1.942,
+     "to_m": 2.715,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.285,
+      5.396,
+      -0.226,
+      0.1
+     ],
+     "from_m": 2.84,
+     "to_m": 3.951,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.359,
+      5.407,
+      -0.293,
+      0.1
+     ],
+     "from_m": 3.451,
+     "to_m": 4.498,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.584,
+      5.317,
+      -0.187,
+      0.1
+     ],
+     "from_m": 4.137,
+     "to_m": 4.87,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.494,
+      5.454,
+      -0.31,
+      0.1
+     ],
+     "from_m": 4.619,
+     "to_m": 5.579,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.059,
+      5.953,
+      -0.242,
+      0.1
+     ],
+     "from_m": 1.159,
+     "to_m": 2.053,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.087,
+      6.054,
+      -0.372,
+      0.1
+     ],
+     "from_m": 1.839,
+     "to_m": 2.805,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.071,
+      5.909,
+      -0.378,
+      0.1
+     ],
+     "from_m": 2.392,
+     "to_m": 3.23,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.062,
+      5.972,
+      -0.195,
+      0.1
+     ],
+     "from_m": 2.961,
+     "to_m": 3.871,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.107,
+      5.979,
+      -0.255,
+      0.1
+     ],
+     "from_m": 3.477,
+     "to_m": 4.349,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.999,
+      5.915,
+      -0.37,
+      0.1
+     ],
+     "from_m": 4.157,
+     "to_m": 5.073,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.054,
+      6.022,
+      -0.279,
+      0.1
+     ],
+     "from_m": 4.605,
+     "to_m": 5.573,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.766,
+      6.515,
+      -0.38,
+      0.1
+     ],
+     "from_m": 1.238,
+     "to_m": 1.987,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.499,
+      6.635,
+      -0.359,
+      0.1
+     ],
+     "from_m": 1.743,
+     "to_m": 2.878,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.612,
+      6.73,
+      -0.353,
+      0.1
+     ],
+     "from_m": 2.324,
+     "to_m": 3.442,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.61,
+      6.583,
+      -0.203,
+      0.1
+     ],
+     "from_m": 2.861,
+     "to_m": 3.833,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.717,
+      6.61,
+      -0.32,
+      0.1
+     ],
+     "from_m": 3.449,
+     "to_m": 4.341,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.69,
+      6.509,
+      -0.283,
+      0.1
+     ],
+     "from_m": 4.169,
+     "to_m": 4.989,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      5.527,
+      6.539,
+      -0.387,
+      0.1
+     ],
+     "from_m": 4.653,
+     "to_m": 5.665,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      6.322,
+      7.068,
+      -0.334,
+      0.1
+     ],
+     "from_m": 1.271,
+     "to_m": 2.016,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      6.333,
+      7.106,
+      -0.211,
+      0.1
+     ],
+     "from_m": 2.488,
+     "to_m": 3.26,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      6.067,
+      7.191,
+      -0.316,
+      0.1
+     ],
+     "from_m": 2.766,
+     "to_m": 3.89,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      6.231,
+      7.168,
+      -0.395,
+      0.1
+     ],
+     "from_m": 3.506,
+     "to_m": 4.443,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      6.24,
+      7.136,
+      -0.354,
+      0.1
+     ],
+     "from_m": 4.053,
+     "to_m": 4.949,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      6.351,
+      7.084,
+      -0.187,
+      0.1
+     ],
+     "from_m": 4.679,
+     "to_m": 5.412,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.35,
+      7.0,
+      -0.03,
+      0
+     ],
+     "from_m": 0.16,
+     "to_m": 3.3,
+     "color": "#a39e95",
+     "top": "#a39e95"
+    }
+   ],
+   "storeys": [],
+   "front": {
+    "doors": [],
+    "balconies": []
+   },
+   "cornice": {
+    "height_m": 0.02
+   },
+   "chimneys": [
+    {
+     "t_m": 3.4,
+     "d_m": 8.8,
+     "top_m": 7.9,
+     "size_m": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "t_m": 3.9,
+     "d_m": 10.6,
+     "top_m": 8.1,
+     "size_m": [
+      0.6,
+      0.6
+     ]
+    }
+   ],
+   "facades": {
+    "left": {
+     "plain": true
+    },
+    "right": {
+     "plain": true
+    },
+    "front": {
+     "plain": true
+    },
+    "back": {
+     "plain": true
+    }
+   }
+  },
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a low old house across the yard from the coach house: whitewashed walls with a row of doors, one of them boarded in ochre, a steep roof of old red tiles, a long dormer covered all over in black felt with a double window in it, two chimneys of pale brick, the grey gable to the street grown over at its right. The far half of the mapped outline is an empty yard in the GUGiK survey of 2025 and is left empty. Seen: the gable and the yard side at a slant from Młyńska, September 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1880 and 1920: low old house under red tiles with a long felted dormer.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, ulica Młyńska, 2024-09 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Observed"
+   }
+  ],
+  "fences": [
+   {
+    "line": [
+     [
+      22.9844979,
+      53.8432616
+     ],
+     [
+      22.9842699,
+      53.843049
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.04,
+    "color": "#9b9384",
+    "seed": 3206
+   },
+   {
+    "line": [
+     [
+      22.9839338,
+      53.8432242
+     ],
+     [
+      22.9842085,
+      53.8431226
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.25,
+    "color": "#7d6a55",
+    "seed": 3207
+   },
+   {
+    "line": [
+     [
+      22.9843551,
+      53.8432824
+     ],
+     [
+      22.984257,
+      53.843191
+     ]
+    ],
+    "kind": "beds",
+    "height_m": 0.2,
+    "color": "#64513f",
+    "seed": 3210,
+    "width_m": 7.5
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440236979",
+  "recipe": "town_house",
+  "name": "Szara oficyna ze skośnym dachem, w podwórzu przy ul. Młyńskiej 30",
+  "anchors": {
+   "front": [
+    22.9849617,
+    53.8428808
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "colors": {
+    "side": "#979188",
+    "gable": "#979188",
+    "trim": "#979188",
+    "frame": "#6e675e",
+    "wall": "#979188",
+    "plinth": "#857e74",
+    "roof": "#7f878a",
+    "door": "#4a3a30",
+    "glass": "#4d5a62",
+    "chimney": "#895c4d",
+    "panes": [
+     "#4d5a62"
+    ]
+   },
+   "roof": {
+    "overhang_m": 0,
+    "parts": [
+     {
+      "kind": "flat",
+      "rect_m": [
+       0,
+       8.1,
+       0,
+       24.4
+      ],
+      "ridge_m": 3.22,
+      "color": "#7f878a"
+     }
+    ],
+    "dormers": []
+   },
+   "eave_m": 3.2,
+   "plinth_m": 0.1,
+   "blank": [
+    "left",
+    "back"
+   ],
+   "facades": {
+    "right": {
+     "doors": [
+      {
+       "t_m": 5.0,
+       "width_m": 1.0,
+       "height_m": 2.1
+      },
+      {
+       "t_m": 14.0,
+       "width_m": 1.0,
+       "height_m": 2.1
+      }
+     ],
+     "openings": [
+      {
+       "at_m": 8.0,
+       "width_m": 0.8,
+       "sill_m": 1.2,
+       "height_m": 1.0,
+       "frame": "#6e675e"
+      },
+      {
+       "at_m": 11.0,
+       "width_m": 0.8,
+       "sill_m": 1.2,
+       "height_m": 1.0,
+       "frame": "#6e675e"
+      },
+      {
+       "at_m": 17.5,
+       "width_m": 0.8,
+       "sill_m": 1.2,
+       "height_m": 1.0,
+       "frame": "#6e675e"
+      },
+      {
+       "at_m": 21.5,
+       "width_m": 0.8,
+       "sill_m": 1.2,
+       "height_m": 1.0,
+       "frame": "#6e675e"
+      }
+     ],
+     "plain": true
+    },
+    "left": {
+     "plain": true
+    },
+    "front": {
+     "plain": true
+    },
+    "back": {
+     "plain": true
+    }
+   },
+   "blocks": [
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      0,
+      8.1,
+      0,
+      19.2
+     ],
+     "from_m": 3.2,
+     "to_m": 5.880000000000001,
+     "ends_m": [
+      [
+       0,
+       19.2,
+       3.2,
+       5.880000000000001
+      ],
+      [
+       0,
+       19.2,
+       3.2,
+       3.28
+      ]
+     ],
+     "color": "#979188",
+     "top": "#979188"
+    },
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      -0.12,
+      8.219999999999999,
+      -0.12,
+      19.32
+     ],
+     "from_m": 3.261481481481481,
+     "to_m": 6.058518518518519,
+     "ends_m": [
+      [
+       -0.12,
+       19.32,
+       5.938518518518519,
+       6.058518518518519
+      ],
+      [
+       -0.12,
+       19.32,
+       3.261481481481481,
+       3.3814814814814813
+      ]
+     ],
+     "color": "#7f878a",
+     "top": "#7f878a"
+    },
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      0,
+      8.1,
+      19.2,
+      24.4
+     ],
+     "from_m": 3.2,
+     "to_m": 6.28,
+     "ends_m": [
+      [
+       19.2,
+       24.4,
+       3.2,
+       6.28
+      ],
+      [
+       19.2,
+       24.4,
+       3.2,
+       3.88
+      ]
+     ],
+     "color": "#979188",
+     "top": "#979188"
+    },
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      -0.12,
+      8.219999999999999,
+      19.08,
+      24.52
+     ],
+     "from_m": 3.8644444444444446,
+     "to_m": 6.455555555555556,
+     "ends_m": [
+      [
+       19.08,
+       24.52,
+       6.335555555555556,
+       6.455555555555556
+      ],
+      [
+       19.08,
+       24.52,
+       3.8644444444444446,
+       3.9844444444444447
+      ]
+     ],
+     "color": "#7f878a",
+     "top": "#7f878a"
+    },
+    {
+     "rect_m": [
+      1.75,
+      2.85,
+      -0.04,
+      0
+     ],
+     "from_m": 2.65,
+     "to_m": 3.45,
+     "color": "#6e675e",
+     "top": "#6e675e"
+    },
+    {
+     "rect_m": [
+      1.85,
+      2.75,
+      -0.06,
+      0
+     ],
+     "from_m": 2.75,
+     "to_m": 3.35,
+     "color": "#3f3a36",
+     "top": "#3f3a36"
+    },
+    {
+     "rect_m": [
+      2.27,
+      2.33,
+      -0.08,
+      0
+     ],
+     "from_m": 2.75,
+     "to_m": 3.35,
+     "color": "#6e675e",
+     "top": "#6e675e"
+    },
+    {
+     "rect_m": [
+      4.6,
+      6.0,
+      -0.02,
+      0
+     ],
+     "from_m": 0.9,
+     "to_m": 1.5,
+     "color": "#b3aea4",
+     "top": "#b3aea4"
+    },
+    {
+     "rect_m": [
+      1.0,
+      2.3,
+      -0.02,
+      0
+     ],
+     "from_m": 0.2,
+     "to_m": 0.8,
+     "color": "#857e74",
+     "top": "#857e74"
+    },
+    {
+     "rect_m": [
+      5.6,
+      7.4,
+      -0.02,
+      0
+     ],
+     "from_m": 0.15,
+     "to_m": 0.7,
+     "color": "#857e74",
+     "top": "#857e74"
+    }
+   ],
+   "storeys": [],
+   "front": {
+    "doors": [],
+    "balconies": []
+   },
+   "cornice": {
+    "height_m": 0.02
+   },
+   "chimneys": []
+  },
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a long yard wing in old grey render patched here and there, its blind end wall to the street falling to the right under one slope, with a single small barred window. Seen: the end wall from Młyńska, September 2024; the long sides and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1950: blind grey yard wing under a roof of one slope.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, ulica Młyńska, 2024-09 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Observed"
+   }
+  ],
+  "fences": [
+   {
+    "line": [
+     [
+      22.9845371,
+      53.8425479
+     ],
+     [
+      22.984719,
+      53.8427119
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.04,
+    "color": "#9b9384",
+    "seed": 196
+   },
+   {
+    "line": [
+     [
+      22.9844321,
+      53.84304
+     ],
+     [
+      22.9848777,
+      53.8428753
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.25,
+    "color": "#7d6a55",
+    "seed": 3208
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-440236809",
+  "recipe": "town_house",
+  "name": "Wysoka oficyna z żółtej cegły w bluszczu, w podwórzu przy ul. Młyńskiej 32",
+  "anchors": {
+   "front": [
+    22.9850427,
+    53.8428473
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "colors": {
+    "side": "#a8946a",
+    "gable": "#a8946a",
+    "trim": "#a8946a",
+    "frame": "#6a5a4a",
+    "wall": "#a8946a",
+    "plinth": "#8f8470",
+    "roof": "#6f6a66",
+    "door": "#4a3a30",
+    "glass": "#4d5a62",
+    "chimney": "#895c4d",
+    "panes": [
+     "#4d5a62"
+    ]
+   },
+   "roof": {
+    "overhang_m": 0,
+    "parts": [
+     {
+      "kind": "flat",
+      "rect_m": [
+       0,
+       5.5,
+       0,
+       15.9
+      ],
+      "ridge_m": 7.25,
+      "color": "#6f6a66"
+     }
+    ],
+    "dormers": []
+   },
+   "walls": "brick",
+   "eave_m": 7.2,
+   "plinth_m": 0.1,
+   "blank": [
+    "left",
+    "right",
+    "back"
+   ],
+   "blocks": [
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      0,
+      5.5,
+      0,
+      15.9
+     ],
+     "from_m": 7.2,
+     "to_m": 8.05,
+     "ends_m": [
+      [
+       0,
+       15.9,
+       7.2,
+       7.4
+      ],
+      [
+       0,
+       15.9,
+       7.2,
+       8.05
+      ]
+     ],
+     "color": "#a8946a",
+     "top": "#a8946a",
+     "pattern": "brick"
+    },
+    {
+     "shape": "loft",
+     "axis": "t",
+     "rect_m": [
+      -0.1,
+      5.6,
+      -0.1,
+      16.0
+     ],
+     "from_m": 7.408181818181818,
+     "to_m": 8.201818181818181,
+     "ends_m": [
+      [
+       -0.1,
+       16.0,
+       7.408181818181818,
+       7.528181818181818
+      ],
+      [
+       -0.1,
+       16.0,
+       8.081818181818182,
+       8.201818181818181
+      ]
+     ],
+     "color": "#6f6a66",
+     "top": "#6f6a66"
+    },
+    {
+     "rect_m": [
+      4.75,
+      5.5,
+      -0.03,
+      0
+     ],
+     "from_m": 0.1,
+     "to_m": 7.2,
+     "color": "#8f887c",
+     "top": "#8f887c"
+    },
+    {
+     "rect_m": [
+      4.9,
+      5.45,
+      1.0,
+      1.6
+     ],
+     "from_m": 7.9,
+     "to_m": 9.0,
+     "color": "#945f4d",
+     "top": "#945f4d",
+     "pattern": "brick"
+    },
+    {
+     "rect_m": [
+      -0.217,
+      0.723,
+      -0.31,
+      0.1
+     ],
+     "from_m": 2.771,
+     "to_m": 3.711,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      -0.097,
+      0.864,
+      -0.325,
+      0.1
+     ],
+     "from_m": 3.267,
+     "to_m": 4.228,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      -0.044,
+      0.756,
+      -0.337,
+      0.1
+     ],
+     "from_m": 4.007,
+     "to_m": 4.807,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      -0.299,
+      0.825,
+      -0.34,
+      0.1
+     ],
+     "from_m": 4.985,
+     "to_m": 6.109,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      -0.204,
+      0.97,
+      -0.371,
+      0.1
+     ],
+     "from_m": 5.481,
+     "to_m": 6.655,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      -0.053,
+      0.748,
+      -0.243,
+      0.1
+     ],
+     "from_m": 6.88,
+     "to_m": 7.681,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      -0.204,
+      0.807,
+      -0.416,
+      0.1
+     ],
+     "from_m": 7.463,
+     "to_m": 8.474,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.361,
+      1.522,
+      -0.222,
+      0.1
+     ],
+     "from_m": 3.133,
+     "to_m": 4.294,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.31,
+      1.388,
+      -0.202,
+      0.1
+     ],
+     "from_m": 3.797,
+     "to_m": 4.876,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.459,
+      1.383,
+      -0.269,
+      0.1
+     ],
+     "from_m": 4.507,
+     "to_m": 5.431,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.373,
+      1.372,
+      -0.229,
+      0.1
+     ],
+     "from_m": 5.035,
+     "to_m": 6.034,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.336,
+      1.427,
+      -0.261,
+      0.1
+     ],
+     "from_m": 5.668,
+     "to_m": 6.76,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.402,
+      1.354,
+      -0.203,
+      0.1
+     ],
+     "from_m": 6.259,
+     "to_m": 7.211,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.517,
+      1.354,
+      -0.291,
+      0.1
+     ],
+     "from_m": 6.959,
+     "to_m": 7.796,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.55,
+      1.394,
+      -0.354,
+      0.1
+     ],
+     "from_m": 7.515,
+     "to_m": 8.359,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.039,
+      1.971,
+      -0.362,
+      0.1
+     ],
+     "from_m": 2.801,
+     "to_m": 3.734,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.032,
+      2.183,
+      -0.308,
+      0.1
+     ],
+     "from_m": 3.205,
+     "to_m": 4.355,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.978,
+      2.025,
+      -0.35,
+      0.1
+     ],
+     "from_m": 3.924,
+     "to_m": 4.97,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.053,
+      2.006,
+      -0.296,
+      0.1
+     ],
+     "from_m": 4.482,
+     "to_m": 5.435,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.894,
+      2.028,
+      -0.233,
+      0.1
+     ],
+     "from_m": 5.057,
+     "to_m": 6.191,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.077,
+      2.022,
+      -0.2,
+      0.1
+     ],
+     "from_m": 5.674,
+     "to_m": 6.619,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      0.972,
+      2.138,
+      -0.221,
+      0.1
+     ],
+     "from_m": 6.116,
+     "to_m": 7.282,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.013,
+      2.125,
+      -0.188,
+      0.1
+     ],
+     "from_m": 6.825,
+     "to_m": 7.937,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.116,
+      2.006,
+      -0.353,
+      0.1
+     ],
+     "from_m": 7.398,
+     "to_m": 8.288,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.698,
+      2.57,
+      -0.389,
+      0.1
+     ],
+     "from_m": 2.814,
+     "to_m": 3.686,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.576,
+      2.59,
+      -0.316,
+      0.1
+     ],
+     "from_m": 3.267,
+     "to_m": 4.282,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.607,
+      2.782,
+      -0.385,
+      0.1
+     ],
+     "from_m": 3.733,
+     "to_m": 4.907,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.626,
+      2.815,
+      -0.409,
+      0.1
+     ],
+     "from_m": 4.345,
+     "to_m": 5.534,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.743,
+      2.596,
+      -0.286,
+      0.1
+     ],
+     "from_m": 5.131,
+     "to_m": 5.984,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.596,
+      2.62,
+      -0.228,
+      0.1
+     ],
+     "from_m": 5.585,
+     "to_m": 6.608,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.533,
+      2.72,
+      -0.292,
+      0.1
+     ],
+     "from_m": 6.131,
+     "to_m": 7.318,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.75,
+      2.533,
+      -0.332,
+      0.1
+     ],
+     "from_m": 6.967,
+     "to_m": 7.75,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      1.814,
+      2.618,
+      -0.387,
+      0.1
+     ],
+     "from_m": 7.449,
+     "to_m": 8.253,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.289,
+      3.076,
+      -0.383,
+      0.1
+     ],
+     "from_m": 2.758,
+     "to_m": 3.545,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.235,
+      3.118,
+      -0.377,
+      0.1
+     ],
+     "from_m": 3.35,
+     "to_m": 4.233,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.27,
+      3.173,
+      -0.308,
+      0.1
+     ],
+     "from_m": 3.877,
+     "to_m": 4.781,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.368,
+      3.16,
+      -0.358,
+      0.1
+     ],
+     "from_m": 4.536,
+     "to_m": 5.328,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.186,
+      3.299,
+      -0.344,
+      0.1
+     ],
+     "from_m": 4.979,
+     "to_m": 6.092,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.33,
+      3.121,
+      -0.353,
+      0.1
+     ],
+     "from_m": 5.794,
+     "to_m": 6.585,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.322,
+      3.263,
+      -0.397,
+      0.1
+     ],
+     "from_m": 6.213,
+     "to_m": 7.154,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.395,
+      3.254,
+      -0.222,
+      0.1
+     ],
+     "from_m": 6.872,
+     "to_m": 7.73,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.979,
+      3.865,
+      -0.247,
+      0.1
+     ],
+     "from_m": 2.712,
+     "to_m": 3.598,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.892,
+      3.87,
+      -0.218,
+      0.1
+     ],
+     "from_m": 3.321,
+     "to_m": 4.3,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.876,
+      3.943,
+      -0.352,
+      0.1
+     ],
+     "from_m": 3.895,
+     "to_m": 4.963,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.859,
+      3.786,
+      -0.365,
+      0.1
+     ],
+     "from_m": 4.432,
+     "to_m": 5.36,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      3.006,
+      3.88,
+      -0.411,
+      0.1
+     ],
+     "from_m": 5.11,
+     "to_m": 5.984,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.885,
+      3.891,
+      -0.403,
+      0.1
+     ],
+     "from_m": 5.71,
+     "to_m": 6.716,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.961,
+      3.841,
+      -0.414,
+      0.1
+     ],
+     "from_m": 6.232,
+     "to_m": 7.112,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      2.91,
+      3.69,
+      -0.209,
+      0.1
+     ],
+     "from_m": 6.92,
+     "to_m": 7.699,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      3.372,
+      4.533,
+      -0.197,
+      0.1
+     ],
+     "from_m": 3.267,
+     "to_m": 4.428,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      3.469,
+      4.511,
+      -0.41,
+      0.1
+     ],
+     "from_m": 3.895,
+     "to_m": 4.937,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      3.538,
+      4.552,
+      -0.212,
+      0.1
+     ],
+     "from_m": 4.398,
+     "to_m": 5.412,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      3.57,
+      4.372,
+      -0.307,
+      0.1
+     ],
+     "from_m": 5.11,
+     "to_m": 5.913,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      3.465,
+      4.406,
+      -0.273,
+      0.1
+     ],
+     "from_m": 5.605,
+     "to_m": 6.547,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      3.485,
+      4.476,
+      -0.38,
+      0.1
+     ],
+     "from_m": 6.298,
+     "to_m": 7.289,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      3.521,
+      4.522,
+      -0.203,
+      0.1
+     ],
+     "from_m": 6.792,
+     "to_m": 7.794,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.087,
+      5.099,
+      -0.285,
+      0.1
+     ],
+     "from_m": 2.735,
+     "to_m": 3.747,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      3.969,
+      5.126,
+      -0.276,
+      0.1
+     ],
+     "from_m": 3.186,
+     "to_m": 4.343,
+     "color": "#51643b",
+     "top": "#768650",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.115,
+      4.929,
+      -0.331,
+      0.1
+     ],
+     "from_m": 4.492,
+     "to_m": 5.305,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.187,
+      4.978,
+      -0.419,
+      0.1
+     ],
+     "from_m": 5.743,
+     "to_m": 6.534,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.141,
+      4.914,
+      -0.322,
+      0.1
+     ],
+     "from_m": 6.342,
+     "to_m": 7.115,
+     "color": "#768650",
+     "top": "#5e7042",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.015,
+      5.099,
+      -0.328,
+      0.1
+     ],
+     "from_m": 6.724,
+     "to_m": 7.808,
+     "color": "#6c7d49",
+     "top": "#51643b",
+     "shape": "bush"
+    },
+    {
+     "rect_m": [
+      4.242,
+      4.996,
+      -0.214,
+      0.1
+     ],
+     "from_m": 7.58,
+     "to_m": 8.334,
+     "color": "#5e7042",
+     "top": "#6c7d49",
+     "shape": "bush"
+    }
+   ],
+   "storeys": [],
+   "front": {
+    "doors": [],
+    "balconies": []
+   },
+   "cornice": {
+    "height_m": 0.02
+   },
+   "chimneys": [],
+   "facades": {
+    "left": {
+     "plain": true
+    },
+    "right": {
+     "plain": true
+    },
+    "front": {
+     "plain": true
+    },
+    "back": {
+     "plain": true
+    }
+   }
+  },
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a tall blind wing of old yellow brick behind the brown timber house no. 32: ivy hangs over its whole end wall and leaves only the lowest courses bare, a strip of render at the right corner, a nearly flat roof. Seen: the end wall from Młyńska, September 2024; the long sides and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1939: tall yard wing of yellow brick grown with ivy.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, ulica Młyńska, 2024-09 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Observed"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245471694",
+  "recipe": "town_house",
+  "name": "Biało-śliwkowy dom ze sklepami i gontowym mansardem, ul. Mostowa 12h",
+  "anchors": {
+   "front": [
+    22.9827359,
+    53.8449503
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "colors": {
+    "side": "#e9e6de",
+    "gable": "#e9e6de",
+    "trim": "#e9e6de",
+    "frame": "#f1efe8",
+    "wall": "#e9e6de",
+    "plinth": "#594850",
+    "roof": "#7b6345",
+    "door": "#594850",
+    "glass": "#4d5a62",
+    "chimney": "#c9c2b4",
+    "panes": [
+     "#4d5a62"
+    ]
+   },
+   "roof": {
+    "overhang_m": 0,
+    "parts": [
+     {
+      "kind": "flat",
+      "rect_m": [
+       0,
+       13.8,
+       0,
+       11.3
+      ],
+      "ridge_m": 10.92,
+      "color": "#7b6345"
+     }
+    ],
+    "dormers": []
+   },
+   "eave_m": 10.9,
+   "plinth_m": 0.6,
+   "blank": [
+    "left"
+   ],
+   "facades": {
+    "back": {
+     "openings": [
+      {
+       "at_m": 2.5,
+       "width_m": 1.3,
+       "sill_m": 2.4,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 2.5,
+       "width_m": 1.3,
+       "sill_m": 5.6,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 2.5,
+       "width_m": 1.3,
+       "sill_m": 8.6,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 6.9,
+       "width_m": 1.3,
+       "sill_m": 2.4,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 6.9,
+       "width_m": 1.3,
+       "sill_m": 5.6,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 6.9,
+       "width_m": 1.3,
+       "sill_m": 8.6,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 11.3,
+       "width_m": 1.3,
+       "sill_m": 2.4,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 11.3,
+       "width_m": 1.3,
+       "sill_m": 5.6,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 11.3,
+       "width_m": 1.3,
+       "sill_m": 8.6,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      }
+     ],
+     "plain": true
+    },
+    "right": {
+     "openings": [
+      {
+       "at_m": 3.0,
+       "width_m": 1.2,
+       "sill_m": 2.4,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 3.0,
+       "width_m": 1.2,
+       "sill_m": 5.6,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 3.0,
+       "width_m": 1.2,
+       "sill_m": 8.6,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 7.5,
+       "width_m": 1.2,
+       "sill_m": 2.4,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 7.5,
+       "width_m": 1.2,
+       "sill_m": 5.6,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      },
+      {
+       "at_m": 7.5,
+       "width_m": 1.2,
+       "sill_m": 8.6,
+       "height_m": 1.4,
+       "frame": "#f1efe8"
+      }
+     ],
+     "plain": true
+    },
+    "left": {
+     "plain": true
+    },
+    "front": {
+     "plain": true
+    }
+   },
+   "blocks": [
+    {
+     "rect_m": [
+      0,
+      13.8,
+      -0.05,
+      0
+     ],
+     "from_m": 0,
+     "to_m": 4.4,
+     "color": "#594850",
+     "top": "#594850"
+    },
+    {
+     "rect_m": [
+      0,
+      5.1,
+      -0.9,
+      0
+     ],
+     "from_m": 4.75,
+     "to_m": 8.85,
+     "color": "#594850",
+     "top": "#594850"
+    },
+    {
+     "rect_m": [
+      5.1,
+      13.8,
+      -0.03,
+      0
+     ],
+     "from_m": 4.4,
+     "to_m": 8.6,
+     "color": "#e6dfca",
+     "top": "#e6dfca"
+    },
+    {
+     "rect_m": [
+      1.0,
+      3.5,
+      -0.1,
+      -0.05
+     ],
+     "from_m": 2.25,
+     "to_m": 4.25,
+     "color": "#d8d2d0",
+     "top": "#d8d2d0"
+    },
+    {
+     "rect_m": [
+      1.05,
+      3.45,
+      -0.12,
+      -0.05
+     ],
+     "from_m": 2.3,
+     "to_m": 4.2,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      2.22,
+      2.28,
+      -0.14,
+      -0.05
+     ],
+     "from_m": 2.3,
+     "to_m": 4.2,
+     "color": "#d8d2d0",
+     "top": "#d8d2d0"
+    },
+    {
+     "rect_m": [
+      1.08,
+      3.42,
+      -0.16,
+      -0.1
+     ],
+     "from_m": 3.45,
+     "to_m": 4.17,
+     "color": "#cfb9b6",
+     "top": "#cfb9b6"
+    },
+    {
+     "rect_m": [
+      4.9,
+      6.8,
+      -0.1,
+      -0.05
+     ],
+     "from_m": 2.25,
+     "to_m": 4.25,
+     "color": "#d8d2d0",
+     "top": "#d8d2d0"
+    },
+    {
+     "rect_m": [
+      4.95,
+      6.75,
+      -0.12,
+      -0.05
+     ],
+     "from_m": 2.3,
+     "to_m": 4.2,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      5.82,
+      5.88,
+      -0.14,
+      -0.05
+     ],
+     "from_m": 2.3,
+     "to_m": 4.2,
+     "color": "#d8d2d0",
+     "top": "#d8d2d0"
+    },
+    {
+     "rect_m": [
+      4.98,
+      6.72,
+      -0.16,
+      -0.1
+     ],
+     "from_m": 3.45,
+     "to_m": 4.17,
+     "color": "#cfb9b6",
+     "top": "#cfb9b6"
+    },
+    {
+     "rect_m": [
+      7.8,
+      9.3,
+      -0.1,
+      -0.05
+     ],
+     "from_m": 2.25,
+     "to_m": 4.25,
+     "color": "#d8d2d0",
+     "top": "#d8d2d0"
+    },
+    {
+     "rect_m": [
+      7.85,
+      9.25,
+      -0.12,
+      -0.05
+     ],
+     "from_m": 2.3,
+     "to_m": 4.2,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      8.52,
+      8.58,
+      -0.14,
+      -0.05
+     ],
+     "from_m": 2.3,
+     "to_m": 4.2,
+     "color": "#d8d2d0",
+     "top": "#d8d2d0"
+    },
+    {
+     "rect_m": [
+      7.88,
+      9.22,
+      -0.16,
+      -0.1
+     ],
+     "from_m": 3.45,
+     "to_m": 4.17,
+     "color": "#cfb9b6",
+     "top": "#cfb9b6"
+    },
+    {
+     "rect_m": [
+      11.0,
+      12.6,
+      -0.1,
+      -0.05
+     ],
+     "from_m": 2.25,
+     "to_m": 4.25,
+     "color": "#d8d2d0",
+     "top": "#d8d2d0"
+    },
+    {
+     "rect_m": [
+      11.05,
+      12.55,
+      -0.12,
+      -0.05
+     ],
+     "from_m": 2.3,
+     "to_m": 4.2,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      11.77,
+      11.83,
+      -0.14,
+      -0.05
+     ],
+     "from_m": 2.3,
+     "to_m": 4.2,
+     "color": "#d8d2d0",
+     "top": "#d8d2d0"
+    },
+    {
+     "rect_m": [
+      11.08,
+      12.52,
+      -0.16,
+      -0.1
+     ],
+     "from_m": 3.45,
+     "to_m": 4.17,
+     "color": "#cfb9b6",
+     "top": "#cfb9b6"
+    },
+    {
+     "rect_m": [
+      2.05,
+      3.85,
+      -0.95,
+      -0.9
+     ],
+     "from_m": 6.65,
+     "to_m": 7.9,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      2.1,
+      3.8,
+      -0.97,
+      -0.9
+     ],
+     "from_m": 6.7,
+     "to_m": 7.85,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      2.92,
+      2.98,
+      -0.99,
+      -0.9
+     ],
+     "from_m": 6.7,
+     "to_m": 7.85,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "shape": "loft",
+     "axis": "d",
+     "rect_m": [
+      0,
+      5.1,
+      -0.9,
+      3.0
+     ],
+     "from_m": 8.85,
+     "to_m": 12.85,
+     "ends_m": [
+      [
+       0,
+       5.1,
+       8.85,
+       8.95
+      ],
+      [
+       0,
+       5.1,
+       8.85,
+       12.85
+      ]
+     ],
+     "color": "#e9e6de",
+     "top": "#e9e6de"
+    },
+    {
+     "shape": "loft",
+     "axis": "d",
+     "rect_m": [
+      -0.2,
+      5.3,
+      -1.1,
+      3.2
+     ],
+     "from_m": 8.797435897435898,
+     "to_m": 13.2725641025641,
+     "ends_m": [
+      [
+       -0.2,
+       5.3,
+       8.797435897435898,
+       8.917435897435897
+      ],
+      [
+       -0.2,
+       5.3,
+       13.152564102564101,
+       13.2725641025641
+      ]
+     ],
+     "color": "#7b6345",
+     "top": "#7b6345"
+    },
+    {
+     "rect_m": [
+      1.2,
+      4.7,
+      -0.2,
+      2.8
+     ],
+     "from_m": 9.9,
+     "to_m": 11.3,
+     "color": "#594850",
+     "top": "#594850"
+    },
+    {
+     "rect_m": [
+      1.0,
+      4.9,
+      -0.45,
+      2.8
+     ],
+     "from_m": 11.3,
+     "to_m": 12.75,
+     "color": "#594850",
+     "top": "#7b6345",
+     "shape": "gable"
+    },
+    {
+     "rect_m": [
+      2.225,
+      3.675,
+      -0.25,
+      -0.2
+     ],
+     "from_m": 10.05,
+     "to_m": 11.25,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      2.275,
+      3.625,
+      -0.27,
+      -0.2
+     ],
+     "from_m": 10.1,
+     "to_m": 11.2,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      2.92,
+      2.98,
+      -0.29,
+      -0.2
+     ],
+     "from_m": 10.1,
+     "to_m": 11.2,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      4.9,
+      9.1,
+      -1.2,
+      0
+     ],
+     "from_m": 5.05,
+     "to_m": 5.25,
+     "color": "#9d6051",
+     "top": "#9d6051"
+    },
+    {
+     "rect_m": [
+      4.95,
+      9.05,
+      -1.17,
+      -1.13
+     ],
+     "from_m": 5.33,
+     "to_m": 5.38,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      4.95,
+      9.05,
+      -1.17,
+      -1.13
+     ],
+     "from_m": 6.2,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      4.938000000000001,
+      4.962,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      5.079379310344828,
+      5.1033793103448275,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      5.220758620689656,
+      5.244758620689655,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      5.362137931034483,
+      5.386137931034482,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      5.503517241379311,
+      5.52751724137931,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      5.6448965517241385,
+      5.668896551724138,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      5.786275862068966,
+      5.810275862068965,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      5.927655172413794,
+      5.951655172413793,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      6.069034482758622,
+      6.093034482758621,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      6.2104137931034495,
+      6.234413793103449,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      6.351793103448276,
+      6.3757931034482755,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      6.493172413793104,
+      6.517172413793103,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      6.634551724137932,
+      6.658551724137931,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      6.77593103448276,
+      6.799931034482759,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      6.9173103448275866,
+      6.941310344827586,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      7.058689655172414,
+      7.0826896551724134,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      7.200068965517242,
+      7.224068965517241,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      7.34144827586207,
+      7.365448275862069,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      7.482827586206898,
+      7.506827586206897,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      7.624206896551725,
+      7.6482068965517245,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      7.765586206896553,
+      7.789586206896552,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      7.906965517241381,
+      7.93096551724138,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      8.048344827586208,
+      8.072344827586209,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      8.189724137931034,
+      8.213724137931035,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      8.331103448275861,
+      8.355103448275862,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      8.47248275862069,
+      8.49648275862069,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      8.613862068965517,
+      8.637862068965518,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      8.755241379310345,
+      8.779241379310346,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      8.896620689655172,
+      8.920620689655173,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      9.038,
+      9.062000000000001,
+      -1.162,
+      -1.138
+     ],
+     "from_m": 5.25,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      4.930000000000001,
+      4.97,
+      -1.15,
+      -0.04999999999999982
+     ],
+     "from_m": 5.33,
+     "to_m": 5.38,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      4.930000000000001,
+      4.97,
+      -1.15,
+      -0.04999999999999982
+     ],
+     "from_m": 6.2,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      9.030000000000001,
+      9.07,
+      -1.15,
+      -0.04999999999999982
+     ],
+     "from_m": 5.33,
+     "to_m": 5.38,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      9.030000000000001,
+      9.07,
+      -1.15,
+      -0.04999999999999982
+     ],
+     "from_m": 6.2,
+     "to_m": 6.25,
+     "color": "#c9ccce",
+     "top": "#c9ccce"
+    },
+    {
+     "rect_m": [
+      5.7,
+      6.9,
+      -0.08,
+      -0.03
+     ],
+     "from_m": 5.25,
+     "to_m": 7.45,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      5.75,
+      6.85,
+      -0.1,
+      -0.03
+     ],
+     "from_m": 5.3,
+     "to_m": 7.4,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      7.7,
+      9.0,
+      -0.08,
+      -0.03
+     ],
+     "from_m": 5.95,
+     "to_m": 7.5,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      7.75,
+      8.95,
+      -0.1,
+      -0.03
+     ],
+     "from_m": 6.0,
+     "to_m": 7.45,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      9.65,
+      10.95,
+      -0.08,
+      -0.03
+     ],
+     "from_m": 5.95,
+     "to_m": 7.5,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      9.7,
+      10.9,
+      -0.1,
+      -0.03
+     ],
+     "from_m": 6.0,
+     "to_m": 7.45,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      11.35,
+      12.75,
+      -0.08,
+      -0.03
+     ],
+     "from_m": 5.95,
+     "to_m": 7.5,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      11.4,
+      12.7,
+      -0.1,
+      -0.03
+     ],
+     "from_m": 6.0,
+     "to_m": 7.45,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "shape": "loft",
+     "axis": "d",
+     "rect_m": [
+      9.2,
+      14.0,
+      -0.95,
+      0.0
+     ],
+     "from_m": 4.7,
+     "to_m": 5.739999999999999,
+     "ends_m": [
+      [
+       9.2,
+       14.0,
+       4.7,
+       4.84
+      ],
+      [
+       9.2,
+       14.0,
+       5.6,
+       5.739999999999999
+      ]
+     ],
+     "color": "#7b6345",
+     "top": "#7b6345"
+    },
+    {
+     "shape": "loft",
+     "axis": "d",
+     "rect_m": [
+      5.15,
+      7.6,
+      -1.0,
+      0.0
+     ],
+     "from_m": 8.1,
+     "to_m": 9.34,
+     "ends_m": [
+      [
+       5.15,
+       7.6,
+       8.1,
+       8.24
+      ],
+      [
+       5.15,
+       7.6,
+       9.2,
+       9.34
+      ]
+     ],
+     "color": "#7b6345",
+     "top": "#7b6345"
+    },
+    {
+     "rect_m": [
+      7.6,
+      13.8,
+      -0.2,
+      0
+     ],
+     "from_m": 8.6,
+     "to_m": 9.0,
+     "color": "#e6dfca",
+     "top": "#e6dfca"
+    },
+    {
+     "rect_m": [
+      5.1,
+      7.6,
+      -0.03,
+      0
+     ],
+     "from_m": 9.35,
+     "to_m": 10.9,
+     "color": "#e9e6de",
+     "top": "#e9e6de"
+    },
+    {
+     "rect_m": [
+      7.6,
+      13.6,
+      -0.28,
+      0
+     ],
+     "from_m": 9.0,
+     "to_m": 10.9,
+     "color": "#594850",
+     "top": "#594850"
+    },
+    {
+     "rect_m": [
+      5.75,
+      7.05,
+      -0.08,
+      -0.03
+     ],
+     "from_m": 9.35,
+     "to_m": 10.55,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      5.8,
+      7.0,
+      -0.1,
+      -0.03
+     ],
+     "from_m": 9.4,
+     "to_m": 10.5,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      6.37,
+      6.43,
+      -0.12,
+      -0.03
+     ],
+     "from_m": 9.4,
+     "to_m": 10.5,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      8.15,
+      10.05,
+      -0.33,
+      -0.28
+     ],
+     "from_m": 9.4,
+     "to_m": 10.75,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      8.2,
+      10.0,
+      -0.35,
+      -0.28
+     ],
+     "from_m": 9.45,
+     "to_m": 10.7,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      9.07,
+      9.13,
+      -0.37,
+      -0.28
+     ],
+     "from_m": 9.45,
+     "to_m": 10.7,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      10.9,
+      12.8,
+      -0.33,
+      -0.28
+     ],
+     "from_m": 9.4,
+     "to_m": 10.75,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "rect_m": [
+      10.95,
+      12.75,
+      -0.35,
+      -0.28
+     ],
+     "from_m": 9.45,
+     "to_m": 10.7,
+     "color": "#4d5a62",
+     "top": "#4d5a62"
+    },
+    {
+     "rect_m": [
+      11.82,
+      11.88,
+      -0.37,
+      -0.28
+     ],
+     "from_m": 9.45,
+     "to_m": 10.7,
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "shape": "tent",
+     "rect_m": [
+      -0.05,
+      14.1,
+      -0.5,
+      11.6
+     ],
+     "from_m": 10.9,
+     "to_m": 14.3,
+     "plan_m": [
+      [
+       -0.05,
+       -0.5
+      ],
+      [
+       14.1,
+       -0.5
+      ],
+      [
+       14.1,
+       11.6
+      ],
+      [
+       -0.05,
+       11.6
+      ]
+     ],
+     "ridge_m": [
+      [
+       -0.05,
+       5.2
+      ],
+      [
+       8.8,
+       5.2
+      ]
+     ],
+     "color": "#e9e6de",
+     "top": "#7b6345"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      -0.05,
+      -0.01,
+      7.95,
+      8.65
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "line_m": [
+      [
+       0.0,
+       11.3
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       2.65,
+       5.35
+      ],
+      [
+       3.35,
+       5.35
+      ],
+      [
+       3.35,
+       6.75
+      ],
+      [
+       2.65,
+       6.75
+      ]
+     ],
+     "reach_m": [
+      0.010000000000000002,
+      0.05
+     ],
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      -0.07,
+      -0.03,
+      8.0,
+      8.6
+     ],
+     "from_m": 5.4,
+     "to_m": 6.7,
+     "line_m": [
+      [
+       0.0,
+       11.3
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       2.7,
+       5.4
+      ],
+      [
+       3.3,
+       5.4
+      ],
+      [
+       3.3,
+       6.7
+      ],
+      [
+       2.7,
+       6.7
+      ]
+     ],
+     "reach_m": [
+      0.030000000000000002,
+      0.07
+     ],
+     "color": "#4d575c",
+     "top": "#4d575c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      -0.05,
+      -0.01,
+      7.95,
+      8.65
+     ],
+     "from_m": 8.35,
+     "to_m": 9.75,
+     "line_m": [
+      [
+       0.0,
+       11.3
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       2.65,
+       8.35
+      ],
+      [
+       3.35,
+       8.35
+      ],
+      [
+       3.35,
+       9.75
+      ],
+      [
+       2.65,
+       9.75
+      ]
+     ],
+     "reach_m": [
+      0.010000000000000002,
+      0.05
+     ],
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      -0.07,
+      -0.03,
+      8.0,
+      8.6
+     ],
+     "from_m": 8.4,
+     "to_m": 9.7,
+     "line_m": [
+      [
+       0.0,
+       11.3
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       2.7,
+       8.4
+      ],
+      [
+       3.3,
+       8.4
+      ],
+      [
+       3.3,
+       9.7
+      ],
+      [
+       2.7,
+       9.7
+      ]
+     ],
+     "reach_m": [
+      0.030000000000000002,
+      0.07
+     ],
+     "color": "#4d575c",
+     "top": "#4d575c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      -0.05,
+      -0.01,
+      3.35,
+      4.05
+     ],
+     "from_m": 5.35,
+     "to_m": 6.75,
+     "line_m": [
+      [
+       0.0,
+       11.3
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       7.25,
+       5.35
+      ],
+      [
+       7.95,
+       5.35
+      ],
+      [
+       7.95,
+       6.75
+      ],
+      [
+       7.25,
+       6.75
+      ]
+     ],
+     "reach_m": [
+      0.010000000000000002,
+      0.05
+     ],
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      -0.07,
+      -0.03,
+      3.4,
+      4.0
+     ],
+     "from_m": 5.4,
+     "to_m": 6.7,
+     "line_m": [
+      [
+       0.0,
+       11.3
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       7.3,
+       5.4
+      ],
+      [
+       7.9,
+       5.4
+      ],
+      [
+       7.9,
+       6.7
+      ],
+      [
+       7.3,
+       6.7
+      ]
+     ],
+     "reach_m": [
+      0.030000000000000002,
+      0.07
+     ],
+     "color": "#4d575c",
+     "top": "#4d575c"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      -0.05,
+      -0.01,
+      3.35,
+      4.05
+     ],
+     "from_m": 8.35,
+     "to_m": 9.75,
+     "line_m": [
+      [
+       0.0,
+       11.3
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       7.25,
+       8.35
+      ],
+      [
+       7.95,
+       8.35
+      ],
+      [
+       7.95,
+       9.75
+      ],
+      [
+       7.25,
+       9.75
+      ]
+     ],
+     "reach_m": [
+      0.010000000000000002,
+      0.05
+     ],
+     "color": "#f1efe8",
+     "top": "#f1efe8"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      -0.07,
+      -0.03,
+      3.4,
+      4.0
+     ],
+     "from_m": 8.4,
+     "to_m": 9.7,
+     "line_m": [
+      [
+       0.0,
+       11.3
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "outline_m": [
+      [
+       7.3,
+       8.4
+      ],
+      [
+       7.9,
+       8.4
+      ],
+      [
+       7.9,
+       9.7
+      ],
+      [
+       7.3,
+       9.7
+      ]
+     ],
+     "reach_m": [
+      0.030000000000000002,
+      0.07
+     ],
+     "color": "#4d575c",
+     "top": "#4d575c"
+    }
+   ],
+   "storeys": [],
+   "front": {
+    "doors": [],
+    "balconies": []
+   },
+   "cornice": {
+    "height_m": 0.02
+   },
+   "chimneys": [
+    {
+     "t_m": 7.6,
+     "d_m": 5.4,
+     "top_m": 15.2
+    },
+    {
+     "t_m": 1.6,
+     "d_m": 8.6,
+     "top_m": 14.6
+    }
+   ],
+   "quiet_sides": {
+    "levels": [
+     {
+      "sill_m": 6.0,
+      "height_m": 1.45,
+      "width_m": 1.3,
+      "frame": "#f1efe8"
+     },
+     {
+      "sill_m": 9.4,
+      "height_m": 1.1,
+      "width_m": 1.2,
+      "frame": "#f1efe8"
+     }
+    ],
+    "seed": 1694,
+    "frame": "#f1efe8",
+    "door": true,
+    "stairs": true
+   }
+  },
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a house of flats over a shop at the back of the Mostowa yards, in white, cream and plum: on the left a plum bay standing out on the first floor under a steep roof of brown shingles with a gabled dormer, beside it a balcony with a pale iron rail over a brown shop front of four windows, on the right a cream wall with tall windows, skirts of shingles and a plum top storey. Seen: the front and the white side from Kilińskiego, September 2024; the cars hide the foot of the wall; the shop sign is left out; the back and the right side are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1998 and 2008: block of flats over shops in white and plum under a mansard of brown shingles.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, ulica Jana Kilińskiego, 2024-09 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Observed"
+   }
+  ],
+  "fences": [
+   {
+    "line": [
+     [
+      22.9827374,
+      53.8446865
+     ],
+     [
+      22.9825497,
+      53.8447616
+     ]
+    ],
+    "kind": "beds",
+    "height_m": 0.2,
+    "color": "#6e5a48",
+    "seed": 4195,
+    "width_m": 8.5
+   },
+   {
+    "line": [
+     [
+      22.9828353,
+      53.8447822
+     ],
+     [
+      22.9826676,
+      53.8448493
+     ]
+    ],
+    "kind": "beds",
+    "height_m": 0.2,
+    "color": "#775f4a",
+    "seed": 4196,
+    "width_m": 8.8
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-439610066",
+  "recipe": "town_house",
+  "name": "Stara stodoła pod łataną rdzawą blachą, za ul. Kilińskiego 21",
+  "anchors": {
+   "front": [
+    22.9838137,
+    53.8458935
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "colors": {
+    "side": "#b3b0aa",
+    "gable": "#b3b0aa",
+    "trim": "#b3b0aa",
+    "frame": "#a7a59f",
+    "wall": "#b3b0aa",
+    "plinth": "#bcb9b3",
+    "roof": "#bfbbb2",
+    "door": "#b1ada7",
+    "glass": "#b6b5b1",
+    "chimney": "#bfb9b2",
+    "panes": [
+     "#b6b5b1"
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.25,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 6.0,
+      "rect_m": [
+       0,
+       12.4,
+       -0.2,
+       6.6
+      ],
+      "color": "#bfbbb2",
+      "gable": "#b3b0aa",
+      "pattern": "timber_upright",
+      "verge_m": [
+       0.3,
+       0.3
+      ]
+     }
+    ],
+    "dormers": []
+   },
+   "walls": "timber_upright",
+   "eave_m": 3.6,
+   "plinth_m": 0.15,
+   "blank": [
+    "left",
+    "right",
+    "back"
+   ],
+   "blocks": [
+    {
+     "shape": "loft",
+     "axis": "d",
+     "rect_m": [
+      7.9,
+      8.700000000000001,
+      0.1,
+      1.8
+     ],
+     "from_m": 3.9173529411764707,
+     "to_m": 5.12235294117647,
+     "ends_m": [
+      [
+       7.9,
+       8.700000000000001,
+       3.9173529411764707,
+       3.9473529411764705
+      ],
+      [
+       7.9,
+       8.700000000000001,
+       5.09235294117647,
+       5.12235294117647
+      ]
+     ],
+     "color": "#d0cfca",
+     "top": "#d0cfca"
+    },
+    {
+     "shape": "loft",
+     "axis": "d",
+     "rect_m": [
+      9.0,
+      9.75,
+      0.1,
+      2.7
+     ],
+     "from_m": 3.9173529411764707,
+     "to_m": 5.744411764705882,
+     "ends_m": [
+      [
+       9.0,
+       9.75,
+       3.9173529411764707,
+       3.9473529411764705
+      ],
+      [
+       9.0,
+       9.75,
+       5.714411764705882,
+       5.744411764705882
+      ]
+     ],
+     "color": "#c0b8b1",
+     "top": "#c0b8b1"
+    },
+    {
+     "shape": "loft",
+     "axis": "d",
+     "rect_m": [
+      9.9,
+      10.700000000000001,
+      0.1,
+      3.0
+     ],
+     "from_m": 3.9173529411764707,
+     "to_m": 5.951764705882353,
+     "ends_m": [
+      [
+       9.9,
+       10.700000000000001,
+       3.9173529411764707,
+       3.9473529411764705
+      ],
+      [
+       9.9,
+       10.700000000000001,
+       5.921764705882353,
+       5.951764705882353
+      ]
+     ],
+     "color": "#d3d1cc",
+     "top": "#d3d1cc"
+    },
+    {
+     "shape": "loft",
+     "axis": "d",
+     "rect_m": [
+      11.0,
+      11.7,
+      0.8,
+      3.0
+     ],
+     "from_m": 4.401176470588235,
+     "to_m": 5.951764705882353,
+     "ends_m": [
+      [
+       11.0,
+       11.7,
+       4.401176470588235,
+       4.431176470588235
+      ],
+      [
+       11.0,
+       11.7,
+       5.921764705882353,
+       5.951764705882353
+      ]
+     ],
+     "color": "#bdb6af",
+     "top": "#bdb6af"
+    },
+    {
+     "shape": "loft",
+     "axis": "d",
+     "rect_m": [
+      3.4,
+      4.4,
+      0.1,
+      2.1
+     ],
+     "from_m": 3.9173529411764707,
+     "to_m": 5.3297058823529415,
+     "ends_m": [
+      [
+       3.4,
+       4.4,
+       3.9173529411764707,
+       3.9473529411764705
+      ],
+      [
+       3.4,
+       4.4,
+       5.299705882352941,
+       5.3297058823529415
+      ]
+     ],
+     "color": "#b8b3ac",
+     "top": "#b8b3ac"
+    },
+    {
+     "shape": "loft",
+     "axis": "d",
+     "rect_m": [
+      5.4,
+      6.300000000000001,
+      1.0,
+      2.9
+     ],
+     "from_m": 4.539411764705882,
+     "to_m": 5.88264705882353,
+     "ends_m": [
+      [
+       5.4,
+       6.300000000000001,
+       4.539411764705882,
+       4.569411764705882
+      ],
+      [
+       5.4,
+       6.300000000000001,
+       5.852647058823529,
+       5.88264705882353
+      ]
+     ],
+     "color": "#c3c0b6",
+     "top": "#c3c0b6"
+    },
+    {
+     "rect_m": [
+      2.2,
+      4.6,
+      -0.08,
+      0.0
+     ],
+     "from_m": 0.02,
+     "to_m": 2.4,
+     "color": "#aeaba6",
+     "top": "#aeaba6",
+     "pattern": "timber_upright"
+    },
+    {
+     "rect_m": [
+      3.38,
+      3.42,
+      -0.1,
+      0
+     ],
+     "from_m": 0.02,
+     "to_m": 2.38,
+     "color": "#a6a39e",
+     "top": "#a6a39e"
+    },
+    {
+     "rect_m": [
+      9.0,
+      9.9,
+      -0.05,
+      0
+     ],
+     "from_m": 0.9,
+     "to_m": 1.7,
+     "color": "#a7a59f",
+     "top": "#a7a59f"
+    }
+   ],
+   "storeys": [],
+   "front": {
+    "doors": [],
+    "balconies": []
+   },
+   "cornice": {
+    "height_m": 0.02
+   },
+   "chimneys": [],
+   "facades": {
+    "left": {
+     "plain": true
+    },
+    "right": {
+     "plain": true
+    },
+    "front": {
+     "plain": true
+    },
+    "back": {
+     "plain": true
+    }
+   }
+  },
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old barn at the end of the yard beyond a grey house: walls of black weathered boards with a double gate, a roof of rusty sheet gone mossy ochre, patched with strips of silver and of red-brown. Seen: the long side from Kilińskiego, September 2024, its middle behind a tall thuja; the ends and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: old timber barn under patched rusty sheet.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, ulica Jana Kilińskiego, 2024-09 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Observed"
+   }
+  ],
+  "fences": [
+   {
+    "line": [
+     [
+      22.9834786,
+      53.8458441
+     ],
+     [
+      22.9838059,
+      53.8461051
+     ],
+     [
+      22.9840929,
+      53.8463421
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.13,
+    "color": "#6a6156",
+    "seed": 517
+   },
+   {
+    "line": [
+     [
+      22.9835333,
+      53.8457278
+     ],
+     [
+      22.9837201,
+      53.845859
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.12,
+    "color": "#6a6156",
+    "seed": 3866
+   },
+   {
+    "line": [
+     [
+      22.983514,
+      53.8457753
+     ],
+     [
+      22.983627,
+      53.8458547
+     ]
+    ],
+    "kind": "beds",
+    "height_m": 0.2,
+    "color": "#6e5a48",
+    "seed": 3868,
+    "width_m": 9.4
+   },
+   {
+    "line": [
+     [
+      22.9836838,
+      53.8456985
+     ],
+     [
+      22.9838211,
+      53.8457949
+     ]
+    ],
+    "kind": "beds",
+    "height_m": 0.2,
+    "color": "#64513f",
+    "seed": 3869,
+    "width_m": 8.8
+   },
+   {
+    "line": [
+     [
+      22.9838676,
+      53.8459403
+     ],
+     [
+      22.9842228,
+      53.8462252
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.11,
+    "color": "#766d60",
+    "seed": 4214
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-245946556",
+  "recipe": "town_house",
+  "name": "Niski biały dom pod czerwoną blachą, w głębi ogrodu, ul. Rybacka 11",
+  "anchors": {
+   "front": [
+    22.9859771,
+    53.8458861
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "colors": {
+    "side": "#e3e1dc",
+    "gable": "#e3e1dc",
+    "trim": "#e3e1dc",
+    "frame": "#e5e2dd",
+    "wall": "#e3e1dc",
+    "plinth": "#cecbc6",
+    "roof": "#beb6b0",
+    "door": "#b1ada7",
+    "glass": "#b6b5b1",
+    "chimney": "#bfb9b2",
+    "panes": [
+     "#b6b5b1"
+    ]
+   },
+   "roof": {
+    "overhang_m": 0.35,
+    "parts": [
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "ridge_m": 6.2,
+      "rect_m": [
+       0,
+       11.7,
+       0,
+       6.4
+      ],
+      "color": "#beb6b0",
+      "gable": "#e3e1dc",
+      "verge_m": 0.15
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "ridge_m": 5.7,
+      "rect_m": [
+       3.0,
+       7.4,
+       3.0,
+       9.3
+      ],
+      "color": "#beb6b0",
+      "gable": "#e3e1dc",
+      "verge_m": [
+       0,
+       0.2
+      ]
+     }
+    ],
+    "dormers": []
+   },
+   "eave_m": 3.8,
+   "plinth_m": 0.02,
+   "facades": {
+    "left": {
+     "openings": [
+      {
+       "at_m": 3.0,
+       "width_m": 1.0,
+       "sill_m": 1.0,
+       "height_m": 1.2,
+       "frame": "#e5e2dd"
+      }
+     ],
+     "plain": true
+    },
+    "right": {
+     "openings": [
+      {
+       "at_m": 3.2,
+       "width_m": 1.0,
+       "sill_m": 1.0,
+       "height_m": 1.2,
+       "frame": "#e5e2dd"
+      }
+     ],
+     "plain": true
+    },
+    "front": {
+     "plain": true
+    }
+   },
+   "blocks": [
+    {
+     "rect_m": [
+      2.0,
+      3.7,
+      -0.05,
+      0
+     ],
+     "from_m": 0.75,
+     "to_m": 2.4,
+     "color": "#b8b3ac",
+     "top": "#b8b3ac"
+    },
+    {
+     "rect_m": [
+      2.05,
+      3.65,
+      -0.09,
+      -0.04
+     ],
+     "from_m": 0.8,
+     "to_m": 2.35,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      2.1,
+      3.6,
+      -0.11,
+      -0.04
+     ],
+     "from_m": 0.85,
+     "to_m": 2.3,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      2.82,
+      2.88,
+      -0.13,
+      -0.04
+     ],
+     "from_m": 0.85,
+     "to_m": 2.3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      9.35,
+      10.55,
+      -0.05,
+      0
+     ],
+     "from_m": 0.75,
+     "to_m": 2.4,
+     "color": "#b8b3ac",
+     "top": "#b8b3ac"
+    },
+    {
+     "rect_m": [
+      9.4,
+      10.5,
+      -0.09,
+      -0.04
+     ],
+     "from_m": 0.8,
+     "to_m": 2.35,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      9.45,
+      10.45,
+      -0.11,
+      -0.04
+     ],
+     "from_m": 0.85,
+     "to_m": 2.3,
+     "color": "#b6b5b1",
+     "top": "#b6b5b1"
+    },
+    {
+     "rect_m": [
+      9.92,
+      9.98,
+      -0.13,
+      -0.04
+     ],
+     "from_m": 0.85,
+     "to_m": 2.3,
+     "color": "#e5e2dd",
+     "top": "#e5e2dd"
+    },
+    {
+     "rect_m": [
+      6.415,
+      7.385,
+      -0.05,
+      0.0
+     ],
+     "from_m": 0.15,
+     "to_m": 2.36,
+     "color": "#e2dfd9",
+     "top": "#e2dfd9"
+    },
+    {
+     "rect_m": [
+      6.475,
+      7.325,
+      -0.08,
+      0.0
+     ],
+     "from_m": 0.15,
+     "to_m": 2.3,
+     "color": "#bab4ae",
+     "top": "#bab4ae"
+    },
+    {
+     "rect_m": [
+      6.2,
+      7.6,
+      -0.9,
+      0
+     ],
+     "from_m": 0,
+     "to_m": 0.15,
+     "color": "#cecbc6",
+     "top": "#cecbc6"
+    },
+    {
+     "rect_m": [
+      -0.06,
+      0.1,
+      -0.1,
+      -0.02
+     ],
+     "from_m": 0,
+     "to_m": 3.6,
+     "color": "#b8b3ac",
+     "top": "#b8b3ac"
+    },
+    {
+     "shape": "panel",
+     "rect_m": [
+      5.0,
+      6.0,
+      -0.58,
+      -0.5
+     ],
+     "from_m": 2.95,
+     "to_m": 3.95,
+     "line_m": [
+      [
+       5.0,
+       -0.5
+      ],
+      [
+       6.0,
+       -0.5
+      ]
+     ],
+     "outline_m": [
+      [
+       0.3,
+       2.95
+      ],
+      [
+       0.7,
+       2.95
+      ],
+      [
+       1.0,
+       3.25
+      ],
+      [
+       1.0,
+       3.65
+      ],
+      [
+       0.7,
+       3.95
+      ],
+      [
+       0.3,
+       3.95
+      ],
+      [
+       0,
+       3.65
+      ],
+      [
+       0,
+       3.25
+      ]
+     ],
+     "reach_m": [
+      0.0,
+      0.08
+     ],
+     "color": "#dedbd6",
+     "top": "#dedbd6"
+    }
+   ],
+   "storeys": [],
+   "front": {
+    "doors": [],
+    "balconies": []
+   },
+   "cornice": {
+    "height_m": 0.02
+   },
+   "chimneys": [
+    {
+     "t_m": 4.5,
+     "d_m": 3.0,
+     "top_m": 7.0,
+     "size_m": [
+      0.6,
+      0.6
+     ]
+    }
+   ],
+   "quiet_sides": {
+    "levels": [
+     {
+      "sill_m": 0.85,
+      "height_m": 1.45,
+      "width_m": 1.5,
+      "frame": "#e5e2dd"
+     }
+    ],
+    "seed": 6556,
+    "frame": "#e5e2dd"
+   }
+  },
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a low white house at the far end of an orchard: rough white walls, two white windows of small lights in brown casings and a brown door between them, a tall roof of red-brown sheet peeling here and there, one brick chimney and an old white satellite dish on the eave. Seen: the front from Rybacka, September 2024, between two little apple trees; the wing behind and the other sides are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: low white house under red-brown sheet at the end of a garden.",
+  "sources": [
+   {
+    "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
+    "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "license": "Open data (Prawo geodezyjne i kartograficzne, art. 40a)",
+    "date": "2025-05-13",
+    "status": "Derived"
+   },
+   {
+    "name": "Google Street View, ulica Rybacka, 2024-09 (looked at in a browser; visual reference only, not copied)",
+    "url": "https://www.google.com/maps",
+    "license": "(c) Google; consulted as reference",
+    "date": "2024-09",
+    "status": "Observed"
    }
   ]
  },
@@ -535126,40 +541063,6 @@
    {
     "line": [
      [
-      22.9827374,
-      53.8446865
-     ],
-     [
-      22.9825497,
-      53.8447616
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#6e5a48",
-    "seed": 4195,
-    "width_m": 8.5
-   },
-   {
-    "line": [
-     [
-      22.9828353,
-      53.8447822
-     ],
-     [
-      22.9826676,
-      53.8448493
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#775f4a",
-    "seed": 4196,
-    "width_m": 8.8
-   },
-   {
-    "line": [
-     [
       22.9825809,
       53.8444827
      ],
@@ -542266,23 +548169,6 @@
    {
     "line": [
      [
-      22.9836838,
-      53.8456985
-     ],
-     [
-      22.9838211,
-      53.8457949
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#64513f",
-    "seed": 3869,
-    "width_m": 8.8
-   },
-   {
-    "line": [
-     [
       22.9838362,
       53.8455252
      ],
@@ -548109,22 +553995,6 @@
    {
     "line": [
      [
-      22.9837681,
-      53.8458604
-     ],
-     [
-      22.9842228,
-      53.8462252
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.11,
-    "color": "#766d60",
-    "seed": 4214
-   },
-   {
-    "line": [
-     [
       22.9846524,
       53.8461665
      ],
@@ -552316,39 +558186,6 @@
    }
   ],
   "fences": [
-   {
-    "line": [
-     [
-      22.9835333,
-      53.8457278
-     ],
-     [
-      22.9837201,
-      53.845859
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.12,
-    "color": "#6a6156",
-    "seed": 3866
-   },
-   {
-    "line": [
-     [
-      22.983514,
-      53.8457753
-     ],
-     [
-      22.983627,
-      53.8458547
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#6e5a48",
-    "seed": 3868,
-    "width_m": 9.4
-   },
    {
     "line": [
      [
@@ -587866,39 +593703,6 @@
     "height_m": 7.2,
     "color": "#5d5348",
     "seed": 3144
-   },
-   {
-    "line": [
-     [
-      22.9844979,
-      53.8432616
-     ],
-     [
-      22.9842699,
-      53.843049
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.04,
-    "color": "#9b9384",
-    "seed": 3206
-   },
-   {
-    "line": [
-     [
-      22.9843551,
-      53.8432824
-     ],
-     [
-      22.984257,
-      53.843191
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#64513f",
-    "seed": 3210,
-    "width_m": 7.5
    }
   ]
  },
@@ -588736,22 +594540,6 @@
     "height_m": 1.06,
     "color": "#9b9384",
     "seed": 3205
-   },
-   {
-    "line": [
-     [
-      22.9843271,
-      53.8430788
-     ],
-     [
-      22.9848777,
-      53.8428753
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.25,
-    "color": "#7d6a55",
-    "seed": 3208
    },
    {
     "line": [
@@ -850487,24 +856275,6 @@
     "license": "See the file pages",
     "date": "2026-12-18",
     "status": "Estimated"
-   }
-  ],
-  "fences": [
-   {
-    "line": [
-     [
-      22.9839338,
-      53.8432242
-     ],
-     [
-      22.9842085,
-      53.8431226
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.25,
-    "color": "#7d6a55",
-    "seed": 3207
    }
   ]
  },
@@ -1145784,22 +1151554,6 @@
    {
     "line": [
      [
-      22.9807762,
-      53.8443823
-     ],
-     [
-      22.9821919,
-      53.8454617
-     ]
-    ],
-    "kind": "poles",
-    "height_m": 7.2,
-    "color": "#5d5348",
-    "seed": 476
-   },
-   {
-    "line": [
-     [
       22.9812204,
       53.8448176
      ],
@@ -1146863,6 +1152617,22 @@
     "color": "#6e5a48",
     "seed": 449,
     "width_m": 7.8
+   },
+   {
+    "line": [
+     [
+      22.9807762,
+      53.8443823
+     ],
+     [
+      22.9821919,
+      53.8454617
+     ]
+    ],
+    "kind": "poles",
+    "height_m": 7.2,
+    "color": "#5d5348",
+    "seed": 476
    }
   ]
  },
@@ -1331012,26 +1336782,6 @@
     "height_m": 1.26,
     "color": "#857c6e",
     "seed": 513
-   },
-   {
-    "line": [
-     [
-      22.9834786,
-      53.8458441
-     ],
-     [
-      22.9838059,
-      53.8461051
-     ],
-     [
-      22.9840929,
-      53.8463421
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.13,
-    "color": "#6a6156",
-    "seed": 517
    },
    {
     "line": [
