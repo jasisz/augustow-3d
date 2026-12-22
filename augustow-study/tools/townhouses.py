@@ -4432,6 +4432,9 @@ import sides  # noqa: E402
 
 sides.SIDES = mellow(sides.SIDES)
 sides.apply(E)
+import boki  # noqa: E402
+
+print("walls looked at again:", boki.apply(E))
 import karty  # noqa: E402
 
 print("walls after the monument cards:", karty.apply(E))
