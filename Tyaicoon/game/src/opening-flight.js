@@ -64,7 +64,7 @@ export function openingFlight(state, {mist, playable, filled, pixels, now = () =
 
   function ripe(time) {
     const usable = playable();
-    return warmed || usable !== null && time - state.painted >= state.atLeast && (time - usable >= FORMS[form].patience || filled());
+    return warmed || usable !== null && time - state.painted >= state.atLeast && (time - usable >= FORMS[form].patience + (innerWidth > innerHeight ? FORMS[form].wide ?? 0 : 0) || filled());
   }
   function before(view, target) {
     if (done) return;

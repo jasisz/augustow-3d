@@ -89,11 +89,12 @@ export function openingTiles(frame, shot, portrait) {
 }
 
 // The two lightest tiles round the middle of a view {target, position}: enough for a viewer that nobody sees yet, behind the
-// picture of opening-page.js, to be put together. The nearest ones follow at once.
+// picture of opening-page.js, to be put together. The nearest ones follow at once. Not one that travels in a pack: its whole pack
+// would have to come first.
 export function lightestTiles(frame, tiles, {target, position}, count = 2) {
   if (!frame.tileSize) return [];
   const at = [0, 2].map(i => Math.floor((target[i] + .15 * (position[i] - target[i]) + frame.center[i / 2]) / frame.tileSize));
-  return tiles.filter(tile => !tile.parent && tile.file && Math.abs(tile.column - at[0]) <= 1 && Math.abs(tile.row - at[1]) <= 1)
+  return tiles.filter(tile => !tile.parent && !tile.pack && tile.file && Math.abs(tile.column - at[0]) <= 1 && Math.abs(tile.row - at[1]) <= 1)
     .sort((a, b) => (a.memory_bytes ?? a.bytes) - (b.memory_bytes ?? b.bytes)).slice(0, count).map(tile => tileKey(tile.column, tile.row));
 }
 

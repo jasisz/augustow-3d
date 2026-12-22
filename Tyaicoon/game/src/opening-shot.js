@@ -18,8 +18,9 @@ export function placed(w, h) {
 }
 
 // Milliseconds. The picture stands at least `atLeast`. Once the map can be used it goes as soon as the tiles of the home view are
-// nearly all there, or `patience` later without them: a tap leads to the map in the meantime. `flight`: from the picture to the map.
-export const FORMS = {full: {atLeast: 1500, patience: 1200, flight: 2600}, short: {atLeast: 350, patience: 500, flight: 1000},
+// nearly all there, or `patience` later without them: a tap leads to the map in the meantime. A wide screen shows more tiles and
+// waits `wide` more. `flight`: from the picture to the map.
+export const FORMS = {full: {atLeast: 1500, patience: 500, wide: 700, flight: 2600}, short: {atLeast: 350, patience: 300, wide: 300, flight: 1000},
   own: {atLeast: 0, patience: 0, flight: 900}, still: {atLeast: 500, patience: 0, flight: 0}};
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
