@@ -97,7 +97,9 @@ node game/scripts/opening-capture.mjs --url http://127.0.0.1:8000/ --out ../shot
 .venv/bin/python -m harness.opening_picture ../shots/mill --out ../orchard-study/intro/mill.json
 ```
 
-The script photographs the model at six heights of the sun, dry and under snow, with and without trees. The drawing keeps some 150 flat shapes with their colours in each of these lights, so one file of about 25 kB (10 kB on the wire) serves every hour and season. The first shot of the scene the page opens with travels inside the page. The browser fetches the drawing for the next visit once the present one has settled.
+The script photographs the model at six heights of the sun, dry and under snow, with and without trees. The drawing keeps some 150 flat shapes with their colours in each of these lights, so one file of about 25 kB (10 kB on the wire) serves every hour and season. Windows, neon and floodlit walls are kept apart from the walls, because they come on one after another. Draw a shot again when the house, its neighbours or their lights change. The first shot of the scene the page opens with travels inside the page. The browser fetches the drawing for the next visit once the present one has settled.
+
+`node game/scripts/check-opening.mjs --url http://127.0.0.1:8000/` checks the opening in a browser: skipping, late and missing tiles, a missing picture, shared links and reduced motion.
 
 Visits after the first within `absence_days` get a short form of about a second. A link with a camera (`cam=`) keeps its own view and only the veil over the town lifts. Reduced motion shows the drawing and fades to the map. `?intro=3` replays the whole opening, `?introShot=mill` chooses the house, `?introForm=short` the short form, `?intro=0` turns it off.
 

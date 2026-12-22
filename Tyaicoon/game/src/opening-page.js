@@ -125,19 +125,19 @@ export function paintOpening(all, page, profiles, travel = false) {
   function draw(picture, late) {
     if (stop.signal.aborted || state.picture) return;
     state.picture = picture;
-    const at = placed(innerWidth, innerHeight), layers = pictureLayers(picture, {elevation: light.sun.elevation, degrees});
-    let windows = ['', ''];
+    const at = placed(innerWidth, innerHeight), windows = ['', ''];
     if (night) {
       const [x, y] = picture.first, glow = picture.windows[0]?.[2] ?? '#ffd68a', begin = late ? .2 : .45;
       // The first window falters on, alone for a moment, then its neighbours, then the street. These come on at once: a fade inside
       // the drawing would be painted by the thread that is busy loading the map.
       picture.windows.forEach(([path, near, neon, grid], i) => {
-        windows[near] += `<path class="lit${i ? ' next' : ''}" style="animation-delay:${(begin + (i ? .75 + .3 * i : 0)).toFixed(2)}s" fill-rule="evenodd"${grid ? ` transform="scale(${grid})"` : ''} fill="${neon ?? (i % 4 === 3 ? '#fbdc9c' : '#f8e6bd')}" d="${path}"/>`;
+        windows[near] += `<path class="lit${i ? ' next' : ''}" style="animation-delay:${(begin + (i ? .5 + .17 * i : 0)).toFixed(2)}s" fill-rule="evenodd"${grid ? ` transform="scale(${grid})"` : ''} fill="${neon ?? (i % 4 === 3 ? '#fbdc9c' : '#f8e6bd')}" d="${path}"/>`;
       });
       windows[1] += `<radialGradient id="opening-glow"><stop stop-color="${glow}" stop-opacity=".5"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>`
         + `<circle class="lit" style="animation-delay:${begin}s" cx="${x}" cy="${y}" r="62" fill="url(#opening-glow)"/>`;
     }
-    const far = layer('far', layers.far + windows[0], at), near = layer('near', layers.near + windows[1], at);
+    const layers = pictureLayers(picture, {elevation: light.sun.elevation, degrees, lamps: windows});
+    const far = layer('far', layers.far, at), near = layer('near', layers.near, at);
     if (late) for (const el of [far, near]) el.style.animation = 'opening-in .5s ease-out';
     cover.insertBefore(far, mist);
     // Chimneys: in the cold, and in the old view.

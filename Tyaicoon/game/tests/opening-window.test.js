@@ -83,6 +83,9 @@ test('the picture takes the light of the hour, the snow and the trees of the sea
   const summer = pictureLayers(picture, {elevation: 40}), winter = pictureLayers(picture, {elevation: 40, degrees: {bare: 1}});
   assert.ok(summer.far.includes('M2 2') && !summer.near.includes('M3 3'));
   assert.ok(!winter.far.includes('M2 2') && winter.near.includes('M3 3'));
+  // Lamps stand on the walls, behind the trees.
+  const {far} = pictureLayers(picture, {elevation: 40, lamps: ['<lamp/>', '']});
+  assert.ok(far.indexOf('M0 0h1z') < far.indexOf('<lamp/>') && far.indexOf('<lamp/>') < far.indexOf('M2 2'));
 });
 
 function flight(form = 'full') {

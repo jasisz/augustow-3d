@@ -147,6 +147,11 @@ def code(colour):
     return "".join(SIXTY_FOUR[int(min(63, max(0, round(float(c) / 255 * 63))))] for c in colour)
 
 
+def between_lights(row, i):
+    """The colour of a row at its i-th light, 0 to 255 for red, green and blue."""
+    return [round(SIXTY_FOUR.index(c) / 63 * 255) for c in row[3 * i : 3 * i + 3]]
+
+
 def middle(image, mask):
     return np.median(image[mask], 0)
 
@@ -162,6 +167,17 @@ def lights(capture):
     return bright, colour, tube if tube.sum() > 40 else np.zeros_like(tube)
 
 
+def floodlit(capture, depth):
+    """Walls far off that stand in the light of floodlights at every hour of the night: bright, not
+    blue as the night is, and wider than a window."""
+    night = [capture.picture(name) for name in ("dry-0", "dry-1", "dry-2", "snow-0", "snow-1", "snow-2")]
+    bright = np.all([(p.max(-1) > 76) & (p[..., 0] > 0.86 * p[..., 2]) for p in night], 0) & (depth >= NEAR_M)
+    solid = ndimage.binary_opening(bright, iterations=4)
+    if solid.sum() < 900:
+        return np.zeros_like(bright)
+    return ndimage.binary_closing(bright & ndimage.binary_dilation(solid, iterations=9), iterations=3) & (depth >= NEAR_M)
+
+
 def shapes(capture):
     normal, depth = capture.geometry("plain")
     sky = depth <= 0
@@ -175,6 +191,13 @@ def shapes(capture):
             lit = (days[i][..., 0] > 140) & (days[i][..., 0] > days[i][..., 2] + 12) & (depth > 0) & (depth < 400)
             lit = ndimage.binary_dilation(ndimage.binary_opening(lit) & (days[i].sum(-1) > dry[5].sum(-1) * 1.15), iterations=1)
             days[i][lit] = 120 * tint
+    # Floodlights come on too (windows below). Before that a floodlit wall is as dark as others of its colour.
+    if (flood := floodlit(capture, depth)).any():
+        plain = ~sky & ~flood & (depth > 20)
+        for i, days in [(i, days) for days in (dry, snow) for i in range(3)]:
+            bright = plain & (dry[5].min(-1) > 110) & (days[i].max(-1) < 118)
+            share = np.median(days[i][bright] / dry[5][bright], 0) if bright.sum() > 200 else np.array([0.24, 0.31, 0.52])
+            days[i][flood] = dry[5][flood] * share
     noon = smooth(dry[5])
     seeds = cluster(noon[~sky][::37], COLOURS)
     tone = np.where(sky, -1, nearest_seed(noon, seeds))
@@ -237,7 +260,8 @@ def windows(capture, depth, first):
     bright, colour, tube = lights(capture)
     lit = (bright > 150) & (depth > 0)
     tube = tube & (depth > 0)
-    wall = ndimage.binary_dilation(tube, iterations=3) | (colour[..., 1] < 0.62 * colour[..., 0])
+    flood = floodlit(capture, depth)
+    wall = ndimage.binary_dilation(tube, iterations=3) | (colour[..., 1] < 0.62 * colour[..., 0]) | ndimage.binary_dilation(flood, iterations=10)
     lit &= ~wall
     panes, count = ndimage.label(lit)
     groups, _ = ndimage.label(ndimage.binary_dilation(lit, iterations=4))
@@ -265,7 +289,21 @@ def windows(capture, depth, first):
     rows = list(found.values())
     start = min(rows, key=lambda r: np.hypot(*(r["xy"] - np.array(first))) if first else np.hypot(*r["at"][[0, 2]]))
     rows.sort(key=lambda r: float(np.linalg.norm(r["at"] - start["at"])))
-    return [[r["path"], int(r["near"]), *r.get("neon", [])] for r in rows], [round(float(v), 1) for v in start["xy"]]
+    lamps = [[r["path"], int(r["near"]), *r.get("neon", [])] for r in rows]
+    # The floodlights come on after the first windows, from the dimmer parts of the wall to the brightest.
+    if flood.any():
+        shine = smooth(capture.picture("snow-1"), 5)
+        seeds = cluster(shine[flood][::7], 5)
+        seeds = seeds[np.argsort(seeds.sum(-1))]
+        tone = np.where(flood, nearest_seed(shine, seeds), -1)
+        steps = []
+        for i, seed in enumerate(seeds):
+            part = ndimage.binary_opening(tone >= i, iterations=1) if i else flood
+            text, _ = drawn(part, 1.05, holes=40)
+            if text:
+                steps.append([text, 0, "#" + "".join(f"{int(c):02x}" for c in seed)])
+        lamps[3:3] = steps
+    return lamps, [round(float(v), 1) for v in start["xy"]]
 
 
 def trees(capture, depth):

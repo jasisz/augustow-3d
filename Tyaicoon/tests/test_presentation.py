@@ -158,3 +158,23 @@ class Presentation(CityCommands):
         ):
             with self.assertRaises(ValueError, msg=str(bad)):
                 board(**bad)
+
+    def test_window_opening_travels_with_the_tiles(self):
+        src = self.root / "source"
+        shutil.copytree(ROOT / "examples/orchard", src)
+        area = json.loads((src / "area.json").read_text())
+        west, south, east, north = area["bbox"]
+        camera = dict(lon=(west + east) / 2, lat=(south + north) / 2, height=7, heading=0, tilt=2)
+        (src / "mill.json").write_text(json.dumps(dict(version=1, planes=[["M0 0h1z", 0, 0]])))
+        (src / "intro.json").write_text(json.dumps(dict(
+            version=1, style="window", title="Orchard", greetings={"05:00": "Hello"},
+            shots=[dict(id="mill", camera=camera, picture="mill.json")])))
+        (src / "area.json").write_text(json.dumps(area | dict(intro_file="intro.json")))
+        self.build(src / "area.json", "--tiles")
+        staged = self.root / "site"
+        self.cli("package", self.output / "orchard-tiles", "--out", staged)
+        bundle = staged / "generated" / "orchard-tiles"
+        shot = json.loads((bundle / "scene.json").read_text())["presentation"]["intro"]["shots"][0]
+        self.assertEqual(json.loads((bundle / shot["picture"]["file"]).read_text())["planes"], [["M0 0h1z", 0, 0]])
+        (bundle / shot["picture"]["file"]).write_text("{}")
+        self.cli("verify", bundle, success=False)

@@ -14,8 +14,9 @@ export function between(list, elevation) {
   return [list.length - 2, 1];
 }
 
-// {far, near}: the markup of the two layers. `degrees` is season.js degreesOn: {snow, bare, turned, fresh}.
-export function pictureLayers(picture, {elevation, degrees = {}}) {
+// {far, near}: the markup of the two layers. `degrees` is season-calendar.js degreesOn: {snow, bare, turned, fresh}. `lamps`: markup for
+// the lights of the far and the near layer, which stand on the walls and behind the trees.
+export function pictureLayers(picture, {elevation, degrees = {}, lamps = ['', '']}) {
   const [i, u] = between(picture.sun.summer, elevation), [j, v] = between(picture.sun.winter, elevation);
   const snow = Math.min(1, Math.max(0, degrees.snow ?? 0)), layers = {far: '', near: ''};
   // With the sun low the model's shadows are nearly black. A drawing may show a little more.
@@ -32,6 +33,7 @@ export function pictureLayers(picture, {elevation, degrees = {}}) {
       const dry = mix(part(table, i), part(table, i + 1), u), white = mix(part(table, 6 + j), part(table, 7 + j), v);
       put(near, path, lifted(mix(dry, white, snow)));
     }
+    layers[near ? 'near' : 'far'] += lamps[near];
     if ((degrees.bare ?? 0) > .6) {
       for (const [path, close, table] of picture.branches) if (close === near)
         put(near, path, lifted(mix(part(table, j), part(table, j + 1), v)), ' fill-rule="evenodd" stroke-width=".3" transform="scale(2)"');
