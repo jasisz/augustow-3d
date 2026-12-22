@@ -508,3 +508,16 @@ W „Dziś” świecą tylko te, które dziś wiszą i na zdjęciach naprawdę s
 - [ ] **Bank Spółdzielczy, 3 Maja 13** (way 244949308), naprzeciw bazyliki. We wrześniu 2024 wisi tam zwykła zielona tablica z nazwą banku, nie neon. Dawny neon znany tylko z pamięci właściciela strony, bez zdjęcia: kształt i kolor nieznane.
 - [ ] **Port żeglugi, Portowa** (way 229425999): stare niebieskie litery i maszt z napisem PORT stoją, ale nic nie potwierdza, że świecą. Zostają ciemne.
 - [ ] Pomysł na zimę: zimne białe sople świetlne na krawędzi sali Albatrosa (dekoracja świąteczna ze zdjęcia właściciela). Silnik nie umie jeszcze pokazać części budynku tylko w jednej porze roku.
+
+### Sklepy Społem (2026-12-22)
+
+Właściciel strony pozwolił na szyldy tylko tej spółdzielni. Zdjęcia sklepów z około 2022 roku są na spolem.augustow.pl/sklepy. Że wypukłe litery świecą, wiemy z pamięci właściciela; żadne zdjęcie nocne tego nie potwierdza.
+
+- [x] Jedynka i Delikatesy Mięsne, Młyńska 5 (way 247010342, tools/spolem.py): wspólny front.
+- [x] Delikatesy Hoża, Hoża 4 (way 225005371): żółte litery z rurkami w środku; miejsce wzdłuż frontu wywnioskowane z sąsiednich drzwi.
+- [ ] Market Borki, Nowomiejska 83 (way 247029912): złote litery MARKET BORKI na jasnym pasie, czerwony portal, w oknie nad drzwiami świecący czerwony znak „Społem” (na zdjęciu widać go zapalonego). Brakuje: który bok budynku jest frontem.
+- [ ] Market Bystry, Waryńskiego 25: złote pochyłe litery na szarym pasie z czerwonym polem. Brakuje: który to budynek na mapie.
+- [ ] Aldona, Malinowa 1: żółte litery w ochrowym obrysie na czerwonym pasie, płaski znak „Społem”. Brakuje: który to budynek na mapie.
+- [ ] Market Lipowiec, Turystyczna 35 (zapewne way 440039749): kremowe litery i okrągły czerwono-żółty znak nad wejściem. Brakuje: potwierdzenie budynku i strony wejścia.
+- [ ] Bistro Ptyś: czerwony pisany napis na szarych panelach pod półokrągłym daszkiem. Brakuje: adres i budynek.
+- [ ] Gama i Gama Mini (Nadrzeczna 105, Ułanów Krechowieckich 4, Śródmieście 1a, 29 Listopada 8a, sklep nr 16): znak sieci Gama, nie spółdzielni, więc bez niego; małe znaki „Społem” są płaskie.

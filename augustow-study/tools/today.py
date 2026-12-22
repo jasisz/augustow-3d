@@ -7,8 +7,14 @@ Wall lines, storeys and roof planes are fitted to the GUGiK surface model; openi
 projecting the footprint corners into the panorama, so they are good to about 0.3 m."""
 from math import cos, pi, sin, sqrt
 
+import sys
+from pathlib import Path
+
 from shapely import get_parts
 from shapely.geometry import Polygon
+
+sys.path.insert(0, str(Path(__file__).parent))
+import spolem  # noqa: E402
 
 
 def _street_view(street, date="2024-08"):
@@ -7167,27 +7173,24 @@ def _mlynska(h):
         "9.5 x 10.2 m, eaves 7.6 m, hipped roof to 9 m.",
         "a two-storey grey-brown plaster house with small attic slots, a door with a grille up side steps. Seen: the front, partly through trees." + unseen, cube)
 
-    # --- the shop hall behind
+    # --- the shop hall behind: the cooperative's Jedynka and Delikatesy Mięsne
     o = _School(h)
-    wall = "#d9d8d4"
-    o.body(5.3, 38.4, 1.3, 11.4, 4.2, plinth_m=0.4)
+    o.body(5.3, 38.4, 1.3, 11.4, 4.2, plinth_m=0.1)
     o.body(0.1, 5.4, 5.1, 10.6, 4.2, plinth_m=0.4)
-    for a, b in ((12.7, 15.4), (34.5, 37.2)):
-        o.body(a, b, 0.05, 1.4, 4.2, plinth_m=0.1)
-    o.block(5.2, 38.5, 1.2, 1.5, 4.15, 4.75, "#b9bab8")
     o.block(5.2, 38.5, 11.2, 11.5, 4.15, 4.5, "#b9bab8")
     o.block(0.0, 38.5, 1.6, 11.3, 4.15, 4.3, "#8f8f8c")
-    for a, b in ((6.0, 8.4), (9.0, 12.3), (16.2, 19.2), (19.8, 22.8), (23.4, 26.4), (27.0, 30.0), (30.6, 33.8)):
-        pane(o, "front", 1.3, a, b, 0.5, 2.9, "#6d7072", panes=3)
-    for a, b in ((12.9, 15.2), (34.7, 37.0)):
-        pane(o, "front", 0.05, a, b, 0.1, 2.6, "#6d7072", panes=2)
+    signs = spolem.pavilion(o)
     leaf(o, "back", 11.4, 12.0, 1.2, 0.1, 2.3, "#8d9092")
     leaf(o, "back", 11.4, 30.0, 2.4, 0.1, 2.8, "#8d9092")
-    add(o, 247010342, "Pawilon handlowy przy ul. Młyńskiej", [22.9801842, 53.8450468], [[5.3, 38.4, 1.3, 11.4], [0.1, 5.4, 5.1, 10.6]],
-        dict(wall=wall, roof="#8f8f8c", plinth="#77787a"),
-        "38.4 x 10.1 m, flat roof 4.3 m, two small entrance boxes.",
-        "a flat light grey shop hall with a band above the glazing and two glazed entrance boxes. Only partly seen behind kiosks and cars, so the division of the glass, the rear and the sides are estimates. The coloured fascia and the sign of the chain are left out on purpose; the band is neutral grey.",
-        "1990s to 2010s by its form.", base=0.0)
+    add(o, 247010342, "Sklepy Społem: Jedynka i Delikatesy Mięsne, ul. Młyńska 5", [22.9801842, 53.8450468], [[5.3, 38.4, 1.3, 11.4], [0.1, 5.4, 5.1, 10.6]],
+        dict(wall="#b3b8bd", roof="#8f8f8c", plinth="#575a5b"),
+        "33 x 10 m, flat roof 4.3 m under a band that ends at 4.75 m; the front was rebuilt since the map was drawn, so its doors and windows are set out from the photographs.",
+        "two shops of the town's Społem cooperative behind one front of light grey, white and dark grey panels under a broad red band: raised golden letters Jedynka at the right and Delikatesy Mięsne at the left, each over a grey double "
+        "door with a red portal like a gable, and two flat dark red marks of the cooperative. Seen: the whole front in the cooperative's photographs of about 2022 and in part in Street View of September 2024. "
+        "The pictures in the windows are plain colours; the stretch between the two shops is partly inferred; the sides and the rear are estimates. "
+        "That the golden letters glow after dusk is the recollection of the site's owner (2026-12-22, \"probably\"), not verified; the colour of the light is an estimate.",
+        "1990s hall, front rebuilt in the 2010s.", base=0.0, signs=signs)
+    E[-1]["sources"][:0] = [dict(spolem.SOURCE), dict(spolem.OWNER)]
 
     # --- 15, a building left unfinished
     o = _School(h)
@@ -9951,13 +9954,15 @@ def _hoza(h):
     many(o, "front", 0, [1.8, 4.1, 6.4, 8.6], 1.5, [4.6], 2.1)
     pane(o, "front", 0, 10.4, 14.0, 2.9, 7.2, "#d9d9d2", panes=3, transom=0.45)
     many(o, "front", 0, [16.0 + 1.75 * k for k in range(15)], 1.15, [4.6], 1.9, panes=2, transom=0.5)
-    for a, b in ((3.6, 9.6), (18.4, 28.6), (36.8, 42.0)):
-        n = round((b - a) / 2.0)
+    for a, b in ((3.6, 9.6), (18.2, 22.4), (24.6, 29.7), (36.8, 42.0)):
+        n = 3 if a == 18.2 else 4 if a == 24.6 else round((b - a) / 2.0)
         for k in range(n):
             pane(o, "front", 0, a + (b - a) * k / n + 0.1, a + (b - a) * (k + 1) / n - 0.1, 0.9, 3.0, transom=0.55, panes=2)
     for a, b in ((0.6, 2.8), (15.0, 17.6), (30.2, 35.4)):
         pane(o, "front", 0, a, b, 0.2, 2.7, "#4a4d4e", panes=4 if b - a > 4 else 2, transom=0.5)
         o.box("front", 0, a - 0.4, b + 0.4, 0, 1.3, 3.1, 3.4, dark)
+    leaf(o, "front", 0, 23.5, 1.4, 0.45, 2.9, "#dfe2e2", steps=3)       # the grocery's own door under its flat canopy
+    o.box("front", 0, 23.0, 27.0, 0, 1.0, 3.2, 3.42, "#3a2f2c")
     o.text("front", 0, 24.5, 6.9, 0.75, "SPÓŁDZIELNIA MIESZKANIOWA", "#5f625c", out=0.12)
     for k in range(4):
         pane(o, "right", 42.8, 5.0 + 1.3 * k, 5.7 + 1.3 * k, 4.4, 6.6, panes=1)
@@ -9967,8 +9972,10 @@ def _hoza(h):
     o.box("right", 42.8, 12.6, 13.3, 0, 0.5, 2.5, 8.8, "#a9adaf")
     add(o, 225005371, "Siedziba spółdzielni mieszkaniowej, ul. Hoża 4", [22.9834308, 53.8404545], [[0, 42.8, 0, 18.6]],
         dict(wall=wall, roof="#8f8f89", plinth="#8c7a6c"), "42.8 x 18.6 m, two storeys, parapet 8.1 m.",
-        "a long flat-roofed pavilion in grey-green plaster over a salmon ground floor of shops, a row of tall narrow office windows, one window two storeys high and the words SPÓŁDZIELNIA MIESZKANIOWA on the parapet. Seen: the left half of the front and the right corner; spruces and limes hide the middle, its ground floor is an estimate. Shop boards are left out." + unseen,
-        "1970s to 1980s by its forms.", base=0.0)
+        "a long flat-roofed pavilion in grey-green plaster over a salmon ground floor of shops, a row of tall narrow office windows, one window two storeys high and the words SPÓŁDZIELNIA MIESZKANIOWA on the parapet. Seen: the left half of the front and the right corner; spruces and limes hide the middle, its ground floor is an estimate. Shop boards are left out, but for the raised yellow capitals DELIKATESY HOŻA of the town's Społem cooperative: boxes with glass tubes inside, seen in the cooperative's photograph of about 2022 "
+        "with the door and the seven panes under them; where they stand along the front is inferred from the doors beside them. That they glow is the recollection of the site's owner (2026-12-22), not verified; the colour of the light is an estimate." + unseen,
+        "1970s to 1980s by its forms.", base=0.0, signs=[spolem.slabs("DELIKATESY HOŻA", 19.6, 28.9, 3.78, 4.38, 0)])
+    E[-1]["sources"][:0] = [dict(spolem.SOURCE)]
 
     # --- 6
     o = _School(h)
