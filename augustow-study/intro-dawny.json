@@ -13,7 +13,38 @@
       "name": "Ks. Skorupki 9, za nim wieże bazyliki",
       "camera": {"lon": 22.981396, "lat": 53.841782, "height": 7.5, "heading": 7.5, "tilt": 2},
       "picture": "intro/dawniej-skorupki-9.json",
+      "first": [598, 609],
       "smoke": [[611, 428]]
+    },
+    {
+      "id": "sosnowa-18",
+      "name": "Dom z balkonem przy Sosnowej 18",
+      "camera": {"lon": 22.993523, "lat": 53.848129, "height": 6, "heading": 196, "tilt": 4},
+      "picture": "intro/dawniej-sosnowa-18.json"
+    },
+    {
+      "id": "3-maja-12",
+      "name": "Dom Halickiego, 3 Maja 12",
+      "camera": {"lon": 22.982164, "lat": 53.843034, "height": 9, "heading": 110, "tilt": 5},
+      "picture": "intro/dawniej-3-maja-12.json"
+    },
+    {
+      "id": "kilinskiego-2",
+      "name": "Kilińskiego 2 i bazylika",
+      "camera": {"lon": 22.982287, "lat": 53.844114, "height": 8.5, "heading": 208, "tilt": 7},
+      "picture": "intro/dawniej-kilinskiego-2.json"
+    },
+    {
+      "id": "hoza-17",
+      "name": "Hoża 17 z okiennicami",
+      "camera": {"lon": 22.984577, "lat": 53.841414, "height": 6, "heading": 318, "tilt": 4},
+      "picture": "intro/dawniej-hoza-17.json"
+    },
+    {
+      "id": "mlynska-17",
+      "name": "Młyńska 17, za nią bazylika",
+      "camera": {"lon": 22.982367, "lat": 53.844516, "height": 8, "heading": 205, "tilt": 3},
+      "picture": "intro/dawniej-mlynska-17.json"
     }
   ]
 }
