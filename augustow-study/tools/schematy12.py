@@ -100,7 +100,7 @@ def unlined(out):
     for e in out:
         p = e["params"]
         facades = p.setdefault("facades", {})
-        for side in {"front", *facades, *(p.get("blank") or [])}:
+        for side in sorted({"front", *facades, *(p.get("blank") or [])}):
             facades[side] = dict(facades.get(side) or {}, plain=True)
     return out
 

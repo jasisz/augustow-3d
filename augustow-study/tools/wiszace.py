@@ -38,7 +38,9 @@ def hanging(entry, ring, far):
         low, high = b["from_m"], b["to_m"]
         if b.get("shape") == "panel":
             line = b.get("line_m")
-            if line and high - low >= .7 and low > .7 and max(t1 - t0, d1 - d0) <= 2.6:
+            if min(t1 - t0, d1 - d0) > .8 and high - low > 1 and max(b.get("reach_m") or (0, 0)) - min(b.get("reach_m") or (0, 0)) > .8:
+                solid.append((box(t0, d0, t1, d1), low, high))    # a body with a drawn cross section: a bay under its own gable
+            elif line and high - low >= .7 and low > .7 and max(t1 - t0, d1 - d0) <= 2.6:
                 thin.append((box(t0, d0, t1, d1).centroid, low, high, b["color"]))
             continue
         if b.get("shape") not in (None, "prism", "gable", "loft"):
