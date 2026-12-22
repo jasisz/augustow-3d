@@ -454,7 +454,7 @@ def corner_four(town):
         # The attic storey rises in two plastered gables between pieces of tiled eave.
         g = c + .1
         b += [face(front, [(g - 1.65, 7.3), (g + 1.65, 7.3), (g + 1.65, 8.45), (g, 10.1), (g - 1.65, 8.45)], wall, out=.08, near=-.35)]
-        b += [spire([(g - 1.78, -.04), (g + 1.78, -.04), (g + 1.78, 4.6), (g - 1.78, 4.6)], [(g, -.04), (g, 4.6)], 8.4, 10.2, tile)]
+        b += [spire([(g - 1.78, .08), (g + 1.78, .08), (g + 1.78, 4.6), (g - 1.78, 4.6)], [(g, .08), (g, 4.6)], 8.4, 10.2, tile)]
         b += glazed(front, g - .47, g + .47, 7.85, 8.95, frame, glass, 1, out=.13) + [on(front, g - .65, g + .65, 7.73, 7.83, brick, out=.16)]
     for a, z in ((0, .92), (4.4, 4.85), (8.35, 8.75)):                                                  # the pieces of eave
         b += [wedge(a, z, -.62, .3, 7.75, 7.95, 8.5, tile), slab(a, z, -.6, 0, 7.8, 7.9, "#5a2f28")]
