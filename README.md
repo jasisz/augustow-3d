@@ -39,7 +39,7 @@ Jeśli coś się nie zgadza albo masz stare zdjęcie, załóż zgłoszenie w zak
 
 | Folder | Zawartość |
 |---|---|
-| `Tyaicoon/` | silnik [Tyaicoon](https://github.com/shalenchanka/Tyaicoon) w wersji `3a65c0a`, z naszymi zmianami |
+| `Tyaicoon/` | silnik [Tyaicoon](https://github.com/shalenchanka/Tyaicoon) w wersji `8c507ac`, z naszymi zmianami |
 | `augustow-study/` | dane Augustowa: opisy budynków, daty, źródła, narzędzia pomiarowe |
 | `augustow-study/tools/` | skrypty, z których powstają opisy; `dawny.py` składa widok „Dawniej” |
 | `augustow-study/heritage/` | lista zabytków, daty budynków, dziennik prac i zburzone domy |
