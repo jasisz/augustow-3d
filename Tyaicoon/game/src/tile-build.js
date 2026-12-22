@@ -10,6 +10,7 @@ import {paintPlaza} from './plaza-material.js';
 import {batchMesh, featureOutlineGeometries} from './building-fabric.js';
 import {pointInParcel} from './parcel-rings.js';
 import {parseTile} from './tile-file.js';
+import {windowBytes} from './terrain-blocks.js';
 import {streetTexture} from './terrain-palette.js';
 import {waterSurface} from './shoreline.js';
 import {entryIndexAt} from './feature-ranges.js';
@@ -701,6 +702,7 @@ function finishParent(result, computed, slim, info) {
     result.lightField = {...computed.lightField, rect: [x + result.group.position.x, z + result.group.position.z, w, d]};
   }
   result.pickable = false;
+  result.windowBytes = (slim.terrainMosaic ?? []).reduce((sum, {terrain}) => sum + windowBytes(terrain), 0);
   // What tile-lighting.js reads from a record's render data: the merged lamps and deck outlines.
   result.render = {street_lighting: slim.street_lighting, street_lighting_context: slim.street_lighting_context,
     geography: slim.deckOutlines, context: []};
@@ -921,6 +923,7 @@ export function createTileBuilder({manifest = {}, shared = createSharedResources
         if (data.slim) return makeParent(data.result, data.slim, shared, job.info, timings, assemble);
         const result = await assemble(data.result, data.render ?? job.tile, shared, {info: job.info, timings});
         if (data.render) result.render = data.render;
+        result.recordBytes = data.record;
         return result;
       });
       made.then(job.resolve, job.reject);

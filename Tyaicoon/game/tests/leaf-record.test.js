@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseTile} from '../src/tile-file.js';
+import {heightReader, windowBytes} from '../src/terrain-blocks.js';
 import {pointInParcel, releaseTile} from '../src/parcel-rings.js';
 import {meshElements} from '../src/landmark-elements.js';
 import {landmarkGeometry} from '../src/architecture.js';
@@ -13,15 +14,23 @@ const read = name => parseTile(readFileSync(new URL('fixtures/' + name, import.m
 
 test('a leaf record is sent on with its buffers and without what only parents need', () => {
   const tile = read('tile.ctb'), transfers = new Set(), sent = releaseTile(tile, transfers);
-  assert.equal(transfers.size, 4);
+  assert.equal(transfers.size, 5);
   assert.ok(tile.land_cover.some(parcel => parcel.kept));
   assert.ok(sent.land_cover.every(parcel => !('kept' in parcel)));
   const copy = structuredClone(sent, {transfer: [...transfers]});
-  assert.equal(copy.terrain.elevations.length, copy.terrain.rows * copy.terrain.columns);
+  // The trimmed window goes as it is, moved and not copied.
+  assert.equal(tile.terrain.samples.length, 0);
+  assert.equal(windowBytes(copy.terrain), windowBytes(read('tile.ctb').terrain));
+  assert.ok(windowBytes(copy.terrain) < copy.terrain.rows * copy.terrain.columns * 4);
+  const [sentOn, whole] = [copy, read('tile.ctb')].map(({terrain}) => heightReader(terrain));
+  for (let row = 0; row < copy.terrain.rows; row += 5) for (let column = 0; column < copy.terrain.columns; column += 7) assert.equal(sentOn(row, column), whole(row, column));
   assert.deepEqual(copy.land_cover.map(parcel => [parcel.id, parcel.properties]), tile.land_cover.map(parcel => [parcel.id, parcel.properties]));
   const json = read('tile.json'), none = new Set();
   releaseTile({...json, land_cover: []}, none);
-  assert.equal(none.size, ArrayBuffer.isView(json.terrain.elevations) ? 1 : 0);
+  assert.equal(none.size, 2);
+  const plain = new Set();
+  releaseTile({terrain: {rows: 2, columns: 2, elevations: [1, 2, 3, 4]}, land_cover: []}, plain);
+  assert.equal(plain.size, 0);
 });
 
 test('packed parcels: inside, outside and across holes as with rings of coordinates', () => {

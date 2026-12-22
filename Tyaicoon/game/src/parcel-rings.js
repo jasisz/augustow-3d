@@ -30,7 +30,9 @@ export function packParcels(parcels) {
 
 // A leaf's record as the worker sends it on. The buffers to transfer are added to `transfers` (a Set).
 export function releaseTile(tile, transfers) {
-  if (ArrayBuffer.isView(tile.terrain?.elevations)) transfers.add(tile.terrain.elevations.buffer);
+  const {samples, present} = tile.terrain ?? {};
+  if (ArrayBuffer.isView(samples)) transfers.add(samples.buffer);
+  if (ArrayBuffer.isView(present?.slots)) transfers.add(present.slots.buffer);
   if (!tile.land_cover?.length) return tile;
   const parcels = packParcels(tile.land_cover), {flat, ends, rings} = parcels[0].geometry;
   transfers.add(flat.buffer).add(ends.buffer).add(rings.buffer);
