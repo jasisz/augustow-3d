@@ -238,6 +238,7 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
     from .landmark_perimeter import glazed_highrise, panel_point_block, perimeter_bays
     from .landmark_ribbon import ribbon_block
     from .landmark_monument import MONUMENTS
+    from .model_overlaps import settle
     from .model_platforms import coach_platform, platform_canopy
     recipes = dict(GENERIC, ribbon_block=ribbon_block, **MONUMENTS,
         market_pyramids=market_pyramids,
@@ -409,7 +410,7 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
             recipes[spec["recipe"]](model, frame)
             if not model.parts and spec["recipe"] != "grave_field":
                 raise ValueError(f"Empty landmark model for {target}.")
-            return model.parts, model.ground_cover
+            return settle(model.parts), model.ground_cover
 
         if root := getattr(context, "build_cache", None):
             from .build_cache import recipe
@@ -447,4 +448,20 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
             result[-1]["ground_anchor"] = dict(
                 location=anchor["location"], offset_m=_number(anchor["offset_m"])
             )
+    _settle_row(result, {f["id"] for f in buildings["features"]}, terrain, metres_lon)
     return result
+
+
+def _settle_row(models, buildings, terrain, metres_lon):
+    """Houses that stand wall to wall are drawn by themselves, often a little into each other."""
+    from .model_overlaps import settle_neighbours
+    from .scene_tiles import elevation
+
+    houses = [m for m in models if m["target"] in buildings]
+    places = []
+    for house in houses:
+        anchor = house.get("ground_anchor") or dict(location=house["origin"], offset_m=0)
+        base = elevation(terrain, 0, *anchor["location"]) if terrain else 0
+        lon, lat = house["origin"]
+        places.append((lon * metres_lon, base + anchor["offset_m"], -lat * METRES_PER_DEGREE_LAT))
+    settle_neighbours([house["parts"] for house in houses], places)

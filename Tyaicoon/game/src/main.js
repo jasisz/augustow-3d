@@ -1169,6 +1169,7 @@ async function loadViewer(data, baseUrl) {
   let fleetPreview, scheduled, displayBodies=[];
   // Aircraft and paint are optional. A scene without a timetable requests no flight modules.
   let flights=null,flightError=null,journey=null;
+  streaming.setNearGuard?.(() => Boolean(flights));  // an aircraft may pass between the camera and the roofs
   function disableFlights(error) {
     flightError=String(error?.message??error);
     console.warn('Flight layer unavailable:',flightError);

@@ -116,8 +116,30 @@ export function selectWanted({tiles, frustum, eye, target, loadRadius, targetCel
 }
 
 // Depth range (2.5): near from the height above ground, far from the farthest corner of the wanted tiles.
-export function nearPlane(heightAboveGround) {
-  return Math.max(0.5, 0.02 * (Number.isFinite(heightAboveGround) ? heightAboveGround : 0));
+// `clearance` (clearanceOf below) lets a camera above the roofs keep the plane much farther out.
+export function nearPlane(heightAboveGround, clearance = 0) {
+  return Math.max(0.5, 0.05 * (Number.isFinite(heightAboveGround) ? heightAboveGround : 0), NEAR_SHARE * clearance);
+}
+
+// How far the eye is from anything drawn in view, in metres along the line of sight: from the measured boxes of the tiles in
+// view and the ground below. A 24 bit depth buffer spends its steps next to the near plane, so at half a metre it no
+// longer tells apart faces a centimetre from each other a few hundred metres away, and they flicker. What a box leaves
+// out is allowed for: trees up to TREE_M over the highest thing measured, and LOOSE_M around for vehicles and the like.
+// NEAR_SHARE leaves the greater part of the way free besides.
+const LOOSE_M = 6, TREE_M = 30, NEAR_SHARE = 0.4;
+const roomy = new THREE.Box3();
+export function clearanceOf(camera, boxes, heightAboveGround, frustum) {
+  let distance = Math.max(0, heightAboveGround - LOOSE_M);
+  for (const box of boxes) {
+    if (!distance) return 0;
+    if (box.isEmpty()) continue;
+    roomy.copy(box).expandByScalar(LOOSE_M);
+    roomy.max.y = box.max.y + TREE_M;
+    if (frustum.intersectsBox(roomy)) distance = Math.min(distance, roomy.distanceToPoint(camera.position));
+  }
+  // The near plane is measured straight ahead; the corner of the picture sees past it at a slant.
+  const across = Math.tan(camera.fov * Math.PI / 360);
+  return Number.isFinite(distance) ? distance / Math.hypot(1, across, across * camera.aspect) : 0;
 }
 
 const corner = new THREE.Vector3();
@@ -2083,7 +2105,8 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
     : radius ? radius.far + 250 : legacyFar;
   const eye = new THREE.Vector3(), aim = new THREE.Vector3();
   let primeKeys = [];
-  let lastProjection = null, lastGoal = null, lastUpdate = 0, animating = false, extraFar = null;
+  let lastProjection = null, lastGoal = null, lastUpdate = 0, animating = false, extraFar = null, nearGuard = null;
+  const view = new THREE.Frustum();
 
   function update(camera, target, radius, goal = null) {
     camera.updateMatrixWorld();
@@ -2093,8 +2116,15 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
   }
   function depthRange(camera) {
     const ground = model.elevation(camera.position.x, camera.position.z);
-    const near = nearPlane(camera.position.y - ground);
+    const height = camera.position.y - ground;
     const boxes = manager.wanted().map(record => record.box);
+    let clearance = 0;
+    if (!nearGuard?.() && height > LOOSE_M) {
+      camera.updateMatrixWorld();
+      loadFrustum(camera, legacyFar, view);  // its own near plane: a box must not leave the view for being close
+      clearance = clearanceOf(camera, boxes, height, view);
+    }
+    const near = nearPlane(height, clearance);
     // Ground drawn beyond the tiles (the base layer) may need a farther plane: extraFar(camera) in metres.
     const far = Math.max(boxes.length ? farPlane(camera.position, boxes) : legacyFar, extraFar?.(camera) ?? 0);
     if (camera.near !== near || camera.far !== far) {
@@ -2152,6 +2182,8 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
     },
     // Far-plane distance needed by ground drawn outside the tiles (the base layer); null removes it.
     setExtraFar(fn) { extraFar = fn; },
+    // fn() is true while something may fly between the camera and the roofs (aircraft): the near plane then stays close.
+    setNearGuard(fn) { nearGuard = fn; },
     // The viewer's renderer and camera, for pre-upload and pre-compilation of arriving tiles.
     setRenderer(renderer, camera) {
       gpu = {renderer, camera};
