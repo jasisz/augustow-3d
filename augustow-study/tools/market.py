@@ -2,11 +2,13 @@
 panoramas of 2018. `entries(h)` is called by townhouses.py. Depths, eaves, ridges and the back parts of the roofs come from the
 measured record of each house (heritage/street_auto.json); this file gives every house its own front.
 
-No shop signs: shops change, the houses stay. DATES holds the range in which each house may have been built, judged by eye.
+No shop signs: shops change, the houses stay. The one exception is the neon of the town's own Społem cooperative. DATES holds the range in which each house may have been built, judged by eye.
 """
 import copy
 import json
 import zlib
+
+from shapely.geometry import Polygon
 
 VIEW = {"name": "Google Street View, Rynek Zygmunta Augusta, September 2024, and public panoramas of 2018 (looked at in a browser; visual reference only, not copied)",
         "url": "https://www.google.com/maps", "license": "(c) Google and the panoramas' authors; consulted as reference", "date": "2024-09", "status": "Observed"}
@@ -44,6 +46,40 @@ def stairs(t0, t1, top, n, color="#8d5a48", deep=.3, d=0.0, pad=0.0):
     """Outside steps straight down to the street from a landing `pad` deep."""
     out = [dict(rect_m=[t0, t1, d - pad, d], from_m=-.4, to_m=top, color=color, top=color)] if pad else []
     return out + [dict(rect_m=[t0, t1, d - pad - deep * (k + 1), d - pad - deep * k], from_m=-.4, to_m=top * (n - k) / (n + 1), color=color, top=color) for k in range(n)]
+
+
+# The neon "ASS społem" (Augustowska Spółdzielnia Spożywców) on the roof of Rynek 36: white boxes with a glass tube round the edge of
+# each. Outlines traced from the cooperative's own photograph, in its picture points; `cooperative_neon` takes the slant out.
+_ASS = [
+    [(265, 193), (330, 196), (224, 498), (157, 490)],
+    [(338, 205), (350, 199), (397, 201), (397, 240), (411, 375), (408, 405), (385, 430), (358, 432), (350, 428), (352, 402), (285, 400), (288, 365), (300, 342), (345, 342), (343, 300), (332, 235)],
+    [(485, 250), (505, 222), (522, 215), (602, 219), (586, 272), (556, 277), (549, 290), (497, 470), (480, 500), (455, 517), (304, 508), (325, 450), (415, 452), (425, 440)],
+    [(620, 255), (640, 232), (660, 228), (730, 232), (712, 288), (688, 290), (682, 300), (625, 490), (608, 515), (585, 526), (500, 521), (518, 465), (543, 467), (553, 455)],
+    [(740, 330), (748, 308), (768, 300), (803, 303), (880, 440), (893, 465), (890, 492), (836, 490), (755, 365)], [(825, 308), (878, 311), (878, 398), (868, 402)], [(745, 395), (755, 392), (818, 488), (765, 486), (748, 480)],
+    [(893, 315), (962, 318), (982, 573), (915, 571)], [(968, 323), (990, 325), (1030, 345), (1055, 385), (1062, 425), (1050, 470), (1025, 498), (985, 503)],
+    [(1145, 337), (1157, 515), (1120, 505), (1085, 470), (1068, 425), (1075, 385), (1100, 350)], [(1151, 340), (1185, 345), (1220, 375), (1240, 420), (1240, 465), (1215, 505), (1170, 518)],
+    [(1232, 283), (1305, 285), (1308, 350), (1340, 333), (1342, 350), (1312, 374), (1328, 525), (1270, 523), (1255, 500)],
+    [(1400, 362), (1375, 368), (1340, 395), (1325, 435), (1340, 480), (1375, 518), (1410, 533), (1450, 530), (1480, 508), (1487, 490), (1470, 500), (1440, 512), (1415, 505), (1408, 470)],
+    [(1406, 365), (1440, 372), (1470, 395), (1485, 425), (1487, 455), (1425, 460), (1412, 445)],
+    [(1482, 375), (1550, 377), (1564, 547), (1515, 545), (1500, 530)], [(1566, 382), (1625, 383), (1638, 553), (1595, 552), (1580, 540)], [(1642, 390), (1660, 388), (1690, 393), (1705, 410), (1720, 568), (1670, 560), (1655, 540)]]
+
+
+def cooperative_neon(t0, rail_m, line_d, light="#fff1dc"):
+    """The signs of `_ASS` standing on a rail `rail_m` high from t0 on, 8.7 m long; the colour of the light is an estimate."""
+    scale = 8.7 / 1570
+    faces = []
+    for shape in _ASS:
+        points = []
+        for x, y in shape:
+            up = 425 + 0.0845 * x - y
+            points.append((t0 + (x + 0.085 * up - 150) * scale, rail_m + up * scale))
+        faces.append(Polygon(points).buffer(0))
+    line = dict(line_m=[[0, line_d], [30, line_d]])
+    corners = lambda ring: [[round(s, 3), round(y, 3)] for s, y in list(ring.coords)[:-1] for _ in (0, 1)]  # noqa: E731
+    tubes = [face.buffer(-0.035, join_style="mitre") for face in faces]
+    return [dict(line, depth_m=[0, 0.16], color="#e6e9ec", side="#2b3d6b", light=dict(color="#dfe3ee", strength=0.5), outlines_m=[corners(face.exterior) for face in faces]),
+            dict(line, depth_m=[0, 0.16], strokes_m=[[*corners(t.exterior), corners(t.exterior)[0]] for t in tubes if t.geom_type == "Polygon"],
+                 tube=dict(radius_m=0.014, sides=4, color="#ece6d6", out_m=0.18, light=dict(color=light, strength=3)))]
 
 
 def rail(t0, t1, d, base, high=.95, color="#2f3133", step=.16, ends=0.0):
@@ -382,13 +418,17 @@ def entries(h):
                     balconies=[dict(t_m=7.2, width_m=3.4, level_m=4.35, depth_m=.9), dict(t_m=7.2, width_m=3.4, level_m=7.45, depth_m=.9)]))
     ribbon = [win(8.3 + 1.2 * k, 1.12, s, hh) for k in range(15) for s, hh in ((1.15, 2.95), (5.35, 2.55))]
     iron = "#a9b2b8"
-    block("244831443", "Dom handlowy, Rynek Zygmunta Augusta 36", "a department store of grey panels: the entrance at the left, a ribbon of glass above and a glazed ground floor, a pale band between them and a light steel frame on the roof.",
+    block("244831443", "Dom handlowy, Rynek Zygmunta Augusta 36", "a department store of grey panels: the entrance at the left, a ribbon of glass above and a glazed ground floor, a pale band between them. On the roof the steel frame of a longer sign, "
+          "empty but for the neon ASS społem at its right end: white boxes with glass tubes round their edges, as in the cooperative's own photographs and Street View of October 2023. "
+          "That it glows was told by the site's owner on 2026-12-22; the white of the light and its strength are estimates. The other shop signs are left out.",
           base_m=7.9, colors=dict(wall="#b3aca4", roof="#6b6d6f", trim="#e9ebe8", frame="#eceeed", glass="#5d7078", plinth="#8c8980", base="#b3aca4", sheet="#c9cbc9"),
           bodies=[dict(rect_m=[0, 24.4, 1.0, 17], height_m=8.8), dict(rect_m=[0, 29.2, 0, 13.2], height_m=8.7, bands=[[8.45, 8.7, "#d5d7d5", .1]])],
           blocks=[dict(rect_m=[7.4, 27.0, -.1, 0], from_m=4.25, to_m=5.1, color="#e9ebe8", top="#e9ebe8"), *(dict(rect_m=[t, t + .04, -.03, 0], from_m=.5, to_m=8.4, color="#8b857e", top="#8b857e") for t in (.1, 1.9, 3.7, 5.5, 7.3)),
                   *(dict(rect_m=[0, 7.4, -.03, 0], from_m=y, to_m=y + .04, color="#8b857e", top="#8b857e") for y in (3.2, 4.5, 5.8, 7.1)),
-                  *(dict(rect_m=[.6, 28.6, 1.2, 1.26], from_m=y, to_m=y + .07, color=iron, top=iron) for y in (9.1, 9.9)), *(dict(rect_m=[t, t + .06, 1.2, 1.26], from_m=8.7, to_m=9.95, color=iron, top=iron) for t in [.6 + 2 * k for k in range(15)]),
+                  *(dict(rect_m=[a, b, .5, .55], from_m=y, to_m=y + .05, color=iron, top=iron) for a, b, y in ((.85, 29.0, 9.45), (.85, 9.35, 10.2), (10.8, 13.65, 10.2), (13.65, 16.0, 10.55), (16.0, 18.5, 10.2), (20.4, 29.0, 10.2))),
+                  *(dict(rect_m=[t, t + .05, .5, .55], from_m=8.7, to_m=top, color=iron, top=iron) for t, top in [(.85, 10.25), (3.0, 10.25), (5.1, 10.25), (7.2, 10.25), (9.3, 10.25), (10.8, 10.25), (13.65, 10.6), (15.95, 10.6), (18.45, 10.25), (20.4, 10.25), (22.6, 9.5), (24.8, 9.5), (26.9, 9.5), (28.95, 9.5)]),
                   *stairs(1.6, 7.0, .35, 2, "#a9a49b", pad=1.2), *rail(8.0, 10.6, -.9, .0)],
+          signs=cooperative_neon(20.35, 9.45, .48),
           stacks=[win(t, 1.2, .4, 2.5) for t in (3.0, 4.25, 5.5)] + ribbon + [win(d, 1.6, 5.4, 1.8, side="left") for d in (4, 8, 12)])
     block("244829125", "Dom ze sklepem, Rynek Zygmunta Augusta 34", "a plain two-storey house of cream plaster with brown upper windows, a black balcony in the middle and two shop windows, a dark roof.",
           anchors={"front": [22.9788945, 53.8446511]}, colors=dict(wall="#e9e6d4", roof="#4a4d50", trim="#d8d4bf", frame="#8a5232", glass="#4b565a", plinth="#8f8c82", base="#e9e6d4", sheet="#3d4043", door="#e4e6e4"),

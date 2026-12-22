@@ -514,7 +514,7 @@ building-osm-way-217424560 4fdc69e1df77 Biały blok z łamanymi balkonami, ul. L
 building-osm-way-220232029 6ca11f830835 Pałac nad Neckiem, ul. Rajgrodzka 186
 building-osm-way-220584432 77350ba3d408 Bazylika Najświętszego Serca Pana Jezusa
 building-osm-way-222699682 83c5622886cf Blok w odcieniach miodu i pomarańczu, ul. Norwida 6
-building-osm-way-225005371 cb7e2af5ca47 Siedziba spółdzielni mieszkaniowej, ul. Hoża 4
+building-osm-way-225005371 e5f25f06224a Siedziba spółdzielni mieszkaniowej, ul. Hoża 4
 building-osm-way-225005373 5880f6d55142 Różowy punktowiec z zielonymi polami, Śródmieście 22
 building-osm-way-225005374 580ee15d6224 Punktowiec w zieleni i brudnym różu, Śródmieście 25
 building-osm-way-225005375 f5a86ee0da1d Różowobiały punktowiec, Śródmieście 21
@@ -693,7 +693,7 @@ building-osm-way-244830639 04f7f5fb9aad Dom ze sklepami, Rynek Zygmunta Augusta 
 building-osm-way-244830640 735458cbb66f Narożna kamienica, Rynek Zygmunta Augusta (róg Mostowej)
 building-osm-way-244830641 24e4fda44c85 Dom ze sklepami, Rynek Zygmunta Augusta 39
 building-osm-way-244830642 f16ddca42ad8 Kamienica z wieżyczkami, Rynek Zygmunta Augusta 40
-building-osm-way-244831443 5d8c502900b6 Dom handlowy, Rynek Zygmunta Augusta 36
+building-osm-way-244831443 e875429038c8 Dom handlowy, Rynek Zygmunta Augusta 36
 building-osm-way-244850494 1f1a67272752 Dom, ul. Nadrzeczna 4
 building-osm-way-244850495 c47026acbca8 Dom pod szarym dachem, ul. Nadrzeczna 11
 building-osm-way-244850496 d60a50e65715 Dom drewniany, ul. Nadrzeczna 3
@@ -889,7 +889,7 @@ building-osm-way-244949321 039cf800223e Kamienica, ul. 3 Maja 27
 building-osm-way-244949359 615e9ba2c88a Dom, ul. 3 Maja 41
 building-osm-way-245150838 dbbb3fedb173 Dom ze sklepami, ul. 3 Maja 40
 building-osm-way-245150839 72441dbf1e3d Dom, ul. 3 Maja 46
-building-osm-way-245150840 522fb7a600f0 Kino Iskra, ul. 3 Maja 38 (róg Hożej)
+building-osm-way-245150840 99c50804ce78 Kino Iskra, ul. 3 Maja 38 (róg Hożej)
 building-osm-way-245150841 6e39d245ef9e Dom, ul. 3 Maja 42
 building-osm-way-245151715 467910140d35 Piętrowy dom z czerwonymi drzwiami, ul. Hoża 6
 building-osm-way-245152097 4ab3bcdf4654 Dom za blokami, ul. Licealna 1
@@ -1429,7 +1429,7 @@ building-osm-way-246799402 58491b0b2964 Zielony drewniany domek pod malinową bl
 building-osm-way-246799403 c3f67bce4204 Szara kostka z ceglanymi narożnikami, ul. Sadowa 5
 building-osm-way-246799404 5d45d703b211 Dom pod brązową dachówką, ul. Garncarska 17
 building-osm-way-247010341 639e0c34a81b Dom handlowy z czarnymi mansardami, część od Targowej, ul. Nowomiejska 3C
-building-osm-way-247010342 3804bb05475f Pawilon handlowy przy ul. Młyńskiej
+building-osm-way-247010342 b922722e306e Sklepy Społem: Jedynka i Delikatesy Mięsne, ul. Młyńska 5
 building-osm-way-247010343 4d7fd3e6b7be Dom handlowy z czarnymi mansardami, część środkowa, ul. Nowomiejska 3B
 building-osm-way-247010344 49e90e8e6686 Narożny dom handlowy z łukową ścianą, ul. Nowomiejska 3A
 building-osm-way-247010345 72f801635d56 Pawilon targowy z białej blachy na niebieskich słupach, ul. Targowa
