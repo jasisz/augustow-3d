@@ -543,9 +543,10 @@ TREE, SLEIGH, WREATH, FOUNTAIN = (22.978797, 53.843366), (22.979037, 53.843672),
 # One garland around the whole market: the park side by side with the streets, and back along the maples of the square.
 # The posts on the side of the houses carry petals too, without the lattice, and a second garland from post to post (seen from the south corner).
 HOUSES = [post(*p) for p in ((22.978751, 53.843033), (22.978969, 53.843229), (22.979199, 53.843396), (22.979378, 53.843521), (22.97963, 53.843704), (22.979762, 53.843797), (22.980005, 53.843965))]
-# Three streets with an ornament on every other post of each side. How far they reach is read from the pictures only as "to the end of the view".
+# Three streets with an ornament on every other post of each side. Wojska Polskiego carries them from the Rynek to Rondo Solidarności, as a resident
+# says; how far the other two reach is read from the pictures only as "to the end of the view".
 STREETS = {
-    "gwiazda": (5.9, [(22.9710, 53.8364), (22.9787, 53.8431)], ("beton-9", "nowa", "rynek"), "Wojska Polskiego"),
+    "gwiazda": (5.9, [(22.97250, 53.83753), (22.9787, 53.8431)], ("beton-9", "nowa", "rynek"), "Wojska Polskiego"),
     "sniezynka": (5.7, [(22.9804, 53.8440), (22.9903, 53.8404)], ("maja",), "3 Maja"),
     "korona": (4.5, [(22.9807, 53.8443), (22.9837, 53.8465)], ("rynek",), "Mostowa"),
 }
