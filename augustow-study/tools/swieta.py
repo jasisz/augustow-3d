@@ -13,6 +13,7 @@ import math
 import random
 from pathlib import Path
 
+import napis
 from shapely.geometry import LineString
 from shapely.ops import unary_union
 
@@ -419,6 +420,26 @@ def golden_tree():
     return m
 
 
+def bent_tree(height=7.6, foot=1.5):
+    """The tree behind the town's name, its tip bent over to the west of north: a cone on a bow, in warm and blue lights."""
+    m = Model()
+    axis = lambda t: (-2.6 * max(0, t - .35) ** 1.7, 0, .3 + (height - .3) * (t - .1 * max(0, t - .6) ** 1.5))  # noqa: E731
+    wide = lambda t: foot * (1 - t) ** .85 + .05  # noqa: E731
+    rings, sides = 15, 14
+    V = [(axis(k / rings)[0] + wide(k / rings) * math.cos(TAU * i / sides), wide(k / rings) * math.sin(TAU * i / sides), axis(k / rings)[2]) for k in range(rings + 1) for i in range(sides)]
+    F = [f for k in range(rings) for i in range(sides) for a, b in ((k * sides + i, k * sides + (i + 1) % sides),) for f in ((a, b, b + sides), (a, b + sides, a + sides))]
+    m.solid(GREEN, V, F, .35)
+    warm, blue = [], []
+    for k in range(560):
+        t = 1 - math.sqrt((k + .5) / 560)
+        a, (x, _, h) = k * 2.39996, axis(t)
+        (blue if k % 5 == 2 else warm).append((x + (wide(t) + .08) * math.cos(a), (wide(t) + .08) * math.sin(a), h))
+    m.bulb(WARM, warm, .26)
+    m.bulb("#6fa0ff", blue, .26)
+    m.pool(WARM, (0, 0, .05), 4, .35)
+    return m
+
+
 lamps = json.loads((STUDY / "street-lamps.json").read_text())["lamps"]
 posts = [tuple(row[:2]) if isinstance(row, list) else (row["lon"], row["lat"]) for row in lamps]
 KX, KY = 65690, 111290
@@ -447,6 +468,12 @@ TREE, SLEIGH, WREATH, FOUNTAIN = (22.978797, 53.843366), (22.979037, 53.843672),
 LOOP = [*PARK[:19], *reversed(SQUARE), PARK[0]]
 WINGED = [PARK[k] for k in (0, 22, 21, 20, 19, 18)] + SQUARE
 # The young maples along the flower beds of the square.
+# Beyond the Rynek. The ball stands past the harbour basin of the boulevard, the flowers hang on the posts along the water with their heads
+# over it (the bearing of the water beside each post), the golden tree on the lawn by the library in ulica Hoża.
+BAUBLE, GOLDEN = (22.988579, 53.84493), (22.981788, 53.839191)
+FLOWERS = [((22.987642, 53.845185), 30), ((22.98789, 53.84507), 30), ((22.988225, 53.844961), 30), ((22.988464, 53.844885), 25), ((22.988795, 53.844896), 25),
+           ((22.989018, 53.844774), 45), ((22.989215, 53.844603), 62), ((22.989322, 53.844421), 78), ((22.989349, 53.844184), 90), ((22.989268, 53.843987), 100)]
+NAME = (22.9879384, 53.8463134)                            # the letters of the town, tools/napis.py
 YOUNG = [(22.979186, 53.843519), (22.97912, 53.843479), (22.97909, 53.843443), (22.979033, 53.843408), (22.978994, 53.843377), (22.978918, 53.84333),
          (22.978888, 53.843302), (22.978831, 53.843261), (22.979563, 53.843815), (22.979709, 53.843909), (22.979808, 53.843987), (22.979873, 53.84403)]
 
@@ -465,6 +492,13 @@ def main():
         name = f"drzewko-{k}"
         models[name] = crown(near[2] * .8, near[3] * .85, 420, k)
         sites.append(dict(model=name, at=near[:2]))
+    models.update(bombka=bauble(), kwiat=flower(), zlota=golden_tree(), pochylona=bent_tree())
+    sites += [dict(model="bombka", at=BAUBLE, turn_deg=-55), dict(model="zlota", at=GOLDEN, turn_deg=-42)]
+    sites += [dict(model="kwiat", at=post(*p), standing_m=2.55, turn_deg=water) for p, water in FLOWERS]
+    u, d = 6.6, -2.3                                       # metres along the letters toward the south-east, and behind them
+    a = math.radians(napis.TURN)
+    east, north = u * math.cos(a) - d * math.sin(a), -u * math.sin(a) - d * math.cos(a)
+    sites.append(dict(model="pochylona", at=(round(NAME[0] + east / KX, 6), round(NAME[1] + north / KY, 6)), turn_deg=napis.TURN))
     string = dict(height_m=4.7, sag_m=.7, every_m=.7, color="#ffe2b0", size_m=.95)
     document = {
         "version": 1, "from": "12-05", "to": "02-02",

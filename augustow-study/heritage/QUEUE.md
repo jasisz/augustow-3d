@@ -571,5 +571,6 @@ Zrobione w „Dziś”: położenie z mapy uzbrojenia terenu (KIUT), rodzaj z mi
 - [ ] Ozdobne latarnie: wysokość zmierzona na Street View z dokładnością do około metra.
 - [ ] „Dawniej”: dawne zdjęcia z latarniami nie były jeszcze przeglądane.
 - [x] Święta na Rynku (tools/swieta.py, festive.json): choinka, skrzydła na latarniach, sanie z reniferami, świetlna fontanna, wianek z napisem, jedna girlanda dookoła całego Rynku, dwanaście klonów przy rabatach w lampkach (siedem dosadzonych: na ortofotomapie widać ich cienie). Widoczne od 5 grudnia do 2 lutego, tylko w widoku „Dziś”. Miejsce sań i wianka co do kilku metrów, wymiary oszacowane.
-- [ ] Iluminacje poza Rynkiem, ze zdjęć właściciela (grudzień 2026, tylko do wglądu): bombka-tunel i kwiaty na latarniach nad wodą, złota choinka z ławeczką między blokami, korony na słupach parkingu. Modele gotowe w tools/swieta.py (`bauble`, `flower`, `golden_tree`, `crown_on_post`), brakuje pewnych miejsc.
-- [ ] Napis AUGUSTÓW na północnym brzegu Netty (przy Portowej, około 18 m długości i 3 m wysokości według portali; na ortofotomapie 53.8463, 22.9880): stały obiekt, podświetlony na biało, w święta z choinką w lampkach obok.
+- [x] Iluminacje poza Rynkiem, ze zdjęć właściciela (grudzień 2026, tylko do wglądu): bombka-tunel i kwiaty na latarniach na bulwarach, złota choinka z ławeczką na skwerku przy bibliotece (Hoża 7), pochylona choinka za napisem AUGUSTÓW.
+- [ ] Korony z gałązek na słupach parkingu (model `crown_on_post` w tools/swieta.py): nie wiadomo, który to parking.
+- [x] Napis #AUGUSTÓW na północnym brzegu Netty (tools/napis.py, węzeł OSM 9941109811): różowy hasztag i białe litery podświetlone od dołu. Pominięte: drobne IS THE FUTURE i zmieniające się rysunki na literach.

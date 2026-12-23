@@ -7,7 +7,7 @@ Local metres: x east, z south, heights above local ground. A catalogue can overr
                                 "at_m"?: [east, north], "size_m"?: [width, depth],      # box, sphere
                                 "radius_m"?, "top_radius_m"?: radius, "sides"?: 16, "turn_deg"?: 0, "pattern"?: "brick"}
                                | {"shape": "beam", "start": [east, north, up], "end": [...], "size_m": [width, height], "color"}
-                               | {"shape": "plate", "outline": [[right, up], ...], "thick_m", "color", "at_m"?, "from_m"?: 0,
+                               | {"shape": "plate", "outline": [[right, up], ...], "thick_m", "color", "at_m"?, "light"? (docs/SCENES.md, "Lit parts"), "from_m"?: 0,
                                   "turn_deg"?: 0, "lean_deg"?: 0}
                                | {"shape": "block", "size_m": [wide, deep], "top_m"?: [wide, deep], "from_m", "to_m", "color", "at_m"?, "turn_deg"?}
                                | {"shape": "repeat", "parts": [...], "placements": [[east, north, turn_deg?, scale?, tint?], ...]}]}   # scale: one number or [wide, deep, high]
@@ -127,7 +127,7 @@ def _plate(model, part, where):
         j, k = (i + 1) % n, len(vertices)
         vertices.extend([vertices[i], vertices[n + i], vertices[n + j], vertices[j]])
         faces.extend([[k, k + 1, k + 2], [k, k + 2, k + 3]])
-    model.mesh(vertices, faces, _require(part, "color", where), pattern=part.get("pattern"))
+    model.mesh(vertices, faces, _require(part, "color", where), pattern=part.get("pattern"), light=part.get("light"))
 
 
 def _block(model, part, where):

@@ -104,6 +104,8 @@ import listopada  # noqa: E402
 E.append(listopada.skeleton())
 import kladka  # noqa: E402
 E.append(kladka.footbridge())
+import napis  # noqa: E402
+E.append(napis.sign())
 import cmentarz_radziecki  # noqa: E402
 E.append(cmentarz_radziecki.cemetery())
 import cmentarze_zydowskie  # noqa: E402
