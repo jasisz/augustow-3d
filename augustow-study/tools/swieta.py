@@ -473,6 +473,8 @@ WINGED = [PARK[k] for k in (0, 22, 21, 20, 19, 18)] + SQUARE
 BAUBLE, GOLDEN = (22.988579, 53.84493), (22.981788, 53.839191)
 FLOWERS = [((22.987642, 53.845185), 30), ((22.98789, 53.84507), 30), ((22.988225, 53.844961), 30), ((22.988464, 53.844885), 25), ((22.988795, 53.844896), 25),
            ((22.989018, 53.844774), 45), ((22.989215, 53.844603), 62), ((22.989322, 53.844421), 78), ((22.989349, 53.844184), 90), ((22.989268, 53.843987), 100)]
+# Crowns of spruce on the posts of the court and the car park behind the town hall, ulica Młyńska 35.
+CROWNED = [(22.98678, 53.842923), (22.986937, 53.842797), (22.987015, 53.842979), (22.987194, 53.843002), (22.9872, 53.8427), (22.987262, 53.842823), (22.987386, 53.84292)]
 NAME = (22.9879384, 53.8463134)                            # the letters of the town, tools/napis.py
 YOUNG = [(22.979186, 53.843519), (22.97912, 53.843479), (22.97909, 53.843443), (22.979033, 53.843408), (22.978994, 53.843377), (22.978918, 53.84333),
          (22.978888, 53.843302), (22.978831, 53.843261), (22.979563, 53.843815), (22.979709, 53.843909), (22.979808, 53.843987), (22.979873, 53.84403)]
@@ -495,6 +497,8 @@ def main():
     models.update(bombka=bauble(), kwiat=flower(), zlota=golden_tree(), pochylona=bent_tree())
     sites += [dict(model="bombka", at=BAUBLE, turn_deg=-55), dict(model="zlota", at=GOLDEN, turn_deg=-42)]
     sites += [dict(model="kwiat", at=post(*p), standing_m=2.55, turn_deg=water) for p, water in FLOWERS]
+    models["korona"] = crown_on_post()
+    sites += [dict(model="korona", at=post(*p), standing_m=3.0) for p in CROWNED]
     u, d = 6.6, -2.3                                       # metres along the letters toward the south-east, and behind them
     a = math.radians(napis.TURN)
     east, north = u * math.cos(a) - d * math.sin(a), -u * math.sin(a) - d * math.cos(a)
