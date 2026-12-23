@@ -6,7 +6,8 @@ A neighbourhood says how common each thing is and in which colours. Which home h
 and the building's id, so it stays the same in every build and says nothing about the people who live there.
 
 The geometry is the building's own: the walls, eaves and window grid of the game's ordinary buildings
-(game/src/building-fabric.js, fabric-materials.js) or the outer roof edges and the lit panes of a modelled one. Everything is a
+(game/src/building-fabric.js, fabric-materials.js) or the outer roof edges, the lit panes and the balcony rails (festive_balconies.py) of a
+modelled one. Everything is a
 row of 16 bytes that the viewer hands to the graphics card as it is (game/src/festive-homes.js)."""
 
 import hashlib
@@ -18,6 +19,7 @@ from shapely import STRtree, constrained_delaunay_triangles, get_parts
 from shapely.geometry import LineString, Point, Polygon, shape
 
 from .city_roofs import roof_mesh
+from .festive_balconies import Balcony, Rail, model_balconies
 from .geo import LocalFrame
 from .scene_tiles import elevation
 
@@ -25,9 +27,9 @@ CELL_M = 1000
 UNIT_M = 0.02          # a 16-bit number then reaches 655 m
 # Row: two points in units from the centre of the cell (east, up, south), kind, palette, size in centimetres, dice.
 ROW = struct.Struct("<6h4B")
-KINDS = ("string", "icicles", "garland", "halo", "wash", "small-tree", "star", "candles", "frame", "wreath")
+KINDS = ("string", "icicles", "garland", "halo", "wash", "small-tree", "star", "candles", "frame", "wreath", "swags")
 TREES = ("fir", "bush")
-FAR = {"string", "icicles", "garland", "halo"}      # what is still drawn when a whole cell is far away
+FAR = {"string", "icicles", "garland", "halo", "swags"}      # what is still drawn when a whole cell is far away
 CODE = {name: i for i, name in enumerate(KINDS)} | {name: i for i, name in enumerate(TREES)}
 PALETTES = {
     "warm": ["#ffd08a"] * 4,
@@ -50,6 +52,7 @@ NOT_HOMES = {
     "transportation", "transformer_tower", "presbytery", "convent",
 }
 FLATS = {"apartments", "dormitory"}
+MOST_BALCONIES, MOST_WINDOWS = 12, 12                   # of one block of flats
 # The window of one bay of the wall texture: width in 128ths of the bay, top and height in 128ths of the storey
 # (fabric-materials.js paintFacade). Families with a texture of their own per bay (panel blocks) are left alone for now.
 PANES = {
@@ -397,6 +400,15 @@ class Town:
             return None
         return ordinary_home(feature, polygon, max(self.ground(x, z) for x, z in polygon.exterior.coords), flats)
 
+    def balconies(self, index, home):
+        """The balconies of a home. Those of a model are read from its triangles, so only a home that may use them asks."""
+        if not (model := self.models.get(home.id)):
+            return [Balcony([Rail(w.left, w.right, w.sill, w.out, 0.06, True)], w.sill - w.height, None) for w in home.balconies]
+        ox, oz = self.frame.project(*model["origin"])
+        move = lambda p: (float(p[0]) + ox, float(p[1]) + oz)  # noqa: E731
+        return [Balcony([r._replace(left=move(r.left), right=move(r.right), top=home.base + r.top) for r in b.rails],
+                        home.base + b.floor, b.spot and move(b.spot)) for b in model_balconies(model)]
+
     def free(self, x, z, own, reach=0.35):
         """Whether the open air at x, z is not inside another building."""
         spot = Point(x, z).buffer(reach)
@@ -427,7 +439,7 @@ class Decorator:
         # The door to the street, or else one at the side of the house.
         toward = lambda w: w.out[0] * self.street[0] + w.out[1] * self.street[1] if self.street else 0  # noqa: E731
         self.door = max(filter(self._open, home.doors), key=toward, default=None)
-        self.taken = set()
+        self.taken, self.balconies = set(), Counter()
 
     def _faces(self, out):
         return not self.street or out[0] * self.street[0] + out[1] * self.street[1] > 0.45
@@ -491,7 +503,7 @@ class Decorator:
         elif thing == "garden-tree":
             return self._garden(palette)
         elif thing == "balcony":
-            rows = [w for w in home.balconies if w not in self.taken and self._open(w)]
+            rows = self.open_balconies() if home.balconies else []
             if not rows:
                 return False
             self.on_balcony(rows[int(dice("balcony") * len(rows))], palette)
@@ -511,13 +523,41 @@ class Decorator:
         self.taken.add(thing)
         return True
 
-    def on_balcony(self, w, palette):
-        """A garland in swags along the rail, or a string of lights."""
-        self.taken.add(w)
-        name = f"balcony {w.left[0]:.1f} {w.left[1]:.1f} {w.sill:.1f}"
-        a, b = ((p[0] + w.out[0] * 0.06, w.sill, p[1] + w.out[1] * 0.06) for p in (w.left, w.right))
-        green = self.dice(name) < 0.6
-        self.quad("garland" if green else "string", a, b, 0.24 if green else 0.2, palette, name)
+    def open_balconies(self):
+        return [b for b in self.town.balconies(self.index, self.home) if self._open(b.rails[0])]
+
+    def on_balcony(self, balcony, palette, things=DEFAULTS["things"]):
+        """A garland or lights in swags along the rail, a straight string, icicles under it or a little tree on the floor. Where the town asks
+        for modest things only, `things` without icicles or garden trees leaves those out here too."""
+        front, *others = balcony.rails
+        name = f"balcony {front.left[0]:.1f} {front.left[1]:.1f} {front.top:.1f}"
+        roll, style = self.dice(name), self.dice(name + " style")
+        kind = "garland" if roll < 0.42 else "icicles" if roll < 0.6 else "string" if roll < 0.78 else "swags"
+        if kind == "icicles" and not things.get("icicles"):
+            kind = "string"
+        if self.home.balconies:                            # the game's own panel blocks have a plain board for a rail
+            kind, style = "garland" if roll < 0.6 else "string", 0.5
+        if balcony.spot and things.get("garden-tree") and (tree := self.dice(name + " tree")) < 0.24:
+            # Behind a board it stands on something, and nothing green shows in the gap between the board and the floor.
+            (x, z), foot = balcony.spot, balcony.floor + (0 if front.open else 0.35)
+            tall = min(balcony.floor + 1.65, front.top + (0.3 if front.open else 0.5) + 0.25 * style) - foot
+            wide = math.dist(front.left, front.right)
+            dx, dz = (0.33 * tall * (front.right[k] - front.left[k]) / wide for k in (0, 1))
+            self.quad("small-tree", (x - dx, foot, z - dz), (x + dx, foot, z + dz), tall, palette, name + " fir")
+            self.balconies["tree"] += 1
+            if tree < 0.08 and front.open:
+                return
+        around = self.dice(name + " sides") < 0.75
+        for k, rail in enumerate(balcony.rails):
+            # The pieces between piers and the faces of a bay go together. The sides of a balcony follow its front, or stay bare.
+            if k and not around and rail.out[0] * front.out[0] + rail.out[1] * front.out[1] < 0.5:
+                continue
+            how = kind if rail.hangs else "string"
+            a, b = ((p[0] + rail.out[0] * rail.off, rail.top, p[1] + rail.out[1] * rail.off) for p in (rail.left, rail.right))
+            named = name if not k else f"{name} {k}"
+            size = {"garland": 0.24, "icicles": 0.3 + 0.18 * style, "swags": 0.2 + 0.08 * style}.get(how) or (0.16, 0.2, 0.26)[int(3 * style)]
+            self.quad(how, a, b, size, palette, named)
+        self.balconies[kind if front.hangs else "string"] += 1
 
     def in_window(self, w, thing, palette):
         self.taken.add(w)
@@ -606,6 +646,7 @@ def decorate_home(town, index, home, dice, rules, neighbours):
             if rules["things"].get(name):
                 other = dice.pick("second palette", rules["palettes"]) if name in ("garden-tree", "window-frames") else palette
                 d.hang(name, other, everywhere=name != "window-star")
+        decorate_balconies(d, much, palette, rules)
         return d
     left, done = dict(rules["things"]), 0
     for k in range(len(left)):
@@ -618,7 +659,23 @@ def decorate_home(town, index, home, dice, rules, neighbours):
         for name in (("eaves", "icicles", "gable") if done and thing in ("eaves", "icicles", "gable") else (thing,)):
             left.pop(name, None)
         thing = dice.pick(f"next {k}", left)
+    decorate_balconies(d, much, palette, rules)
     return d
+
+
+def decorate_balconies(d, much, palette, rules):
+    """A modelled home with lights may have some on a balcony too. The question is its own and changes nothing else on the home."""
+    things, dice = rules["things"], d.dice
+    weight, others = things.get("balcony", 0), [w for name, w in things.items() if w > 0 and name != "balcony"]
+    # As likely as the balcony is against one other thing of common weight.
+    if d.home.id not in d.town.models or not weight or much != "lavish" and dice("on the balcony") >= weight / (weight + (sum(others) / len(others) if others else 0)):
+        return
+    rows = d.open_balconies()
+    if much != "lavish":
+        rows = sorted([b for b in rows if d._faces(b.rails[0].out)] or rows, key=lambda b: dice(f"balcony of {b.rails[0].left[0]:.1f} {b.rails[0].left[1]:.1f} {b.rails[0].top:.1f}"))
+        rows = rows[: 2 if much == "some" and dice("two balconies") < 0.4 else 1]
+    for b in rows:
+        d.on_balcony(b, palette, things)
 
 
 def decorate_flats(town, index, home, dice, rules):
@@ -630,9 +687,14 @@ def decorate_flats(town, index, home, dice, rules):
         return d
     order = lambda w: dice(f"flat {w.left[0]:.1f} {w.left[1]:.1f} {w.sill:.1f}")
     if inside.pop("balcony", 0):
-        for w in sorted((w for w in home.balconies if d._open(w)), key=order)[: min(8, round(len(home.balconies) * rules["flats_share"] * 3))]:
-            d.on_balcony(w, dice.pick(f"balcony palette {order(w)}", rules["palettes"]))
-    for w in sorted(windows, key=order)[: min(12, max(1, round(len(windows) * rules["flats_share"])))] if inside else ():
+        # Each flat asks for itself, so one block has five and the next one none. Lights on a balcony are more common than in a window.
+        asked = lambda b: dice(f"flat {b.rails[0].left[0]:.1f} {b.rails[0].left[1]:.1f} {b.rails[0].top:.1f}")  # noqa: E731
+        rows = sorted(d.open_balconies(), key=asked)
+        # The game's own panel blocks, whose balconies stand in regular rows, always have their share.
+        least = min(8, round(len(rows) * rules["flats_share"] * 3)) if home.balconies else 0
+        for b in [b for k, b in enumerate(rows) if k < least or asked(b) < 3 * rules["flats_share"]][:MOST_BALCONIES]:
+            d.on_balcony(b, dice.pick(f"balcony palette {asked(b)}", rules["palettes"]), rules["things"])
+    for w in sorted(windows, key=order)[: min(MOST_WINDOWS, max(1, round(len(windows) * rules["flats_share"])))] if inside else ():
         name = f"{w.left[0]:.1f} {w.left[1]:.1f} {w.sill:.1f}"
         d.in_window(w, dice.pick("flat thing " + name, inside), dice.pick("flat palette " + name, rules["palettes"]))
     return d
@@ -696,6 +758,9 @@ def compile_homes(spec, scene, recipes=None, where="The homes"):
             report["flats" if home.flats else "houses"] += 1
             for row in d.rows:
                 report[row[0]] += 1
+            for kind, count in d.balconies.items():
+                report[f"balcony {kind} on {'flats' if home.flats else 'houses'}"] += count
+            report["homes with a lit balcony"] += bool(d.balconies)
             spot = home.polygon.representative_point()
             quads, trees = cells[round(spot.x / CELL_M), round(spot.y / CELL_M)]
             quads += d.rows

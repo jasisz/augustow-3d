@@ -49,7 +49,8 @@ const quadVertex = ROW + `
   void main() {
     vec4 row = four();
     vec3 a = from * .02, b = to * .02, along = b - a;
-    float kind = row.x, size = row.z * .01, len = max(length(along), .01);
+    // Swags are a garland without its needles: the same rectangle.
+    float kind = row.x > 9.5 ? 2. : row.x, size = row.z * .01, len = max(length(along), .01);
     vec3 eye = cameraPosition - modelMatrix[3].xyz, middle = mix(a, b, .5);
     float away = distance(eye, middle);
     float px = 2. * away / (projectionMatrix[1][1] * viewportHeight);
@@ -94,7 +95,8 @@ const quadFragment = COMMON + `
     return mix(tint(palette, i) * each, blend(palette) * even, far);
   }
   void main() {
-    float kind = vWhat.x, palette = vWhat.y, dice = vWhat.w, s = vAt.x, t = vAt.y, len = vSize.x, high = vSize.y;
+    float bare = step(9.5, vWhat.x), kind = bare > .5 ? 2. : vWhat.x;
+    float palette = vWhat.y, dice = vWhat.w, s = vAt.x, t = vAt.y, len = vSize.x, high = vSize.y;
     float day = mix(1., .1, power), cover = 0.;
     vec3 body = vec3(0.), light = vec3(0.);
     vec2 mid = vec2(s - len * .5, t - high * .5);
@@ -114,13 +116,14 @@ const quadFragment = COMMON + `
       light = mix(tint(palette, i + k) * each, blend(palette) * even, smoothstep(.3, .75, vPx / gap)) * on;
       float wire = max(edge(abs(s - (i + .5) * gap) - .004) * step(-t, drop_) * step(0., -t), edge(abs(t) - .007));
       body = vec3(.75); cover = wire * on * min(1., .012 / max(vPx, .001));
-    } else if (kind < 2.5) {              // garland of needles in swags
+    } else if (kind < 2.5) {              // garland of needles in swags, or bulbs on a bare wire
       float gap = len / max(1., floor(len / 1.3 + .5)), u = fract(s / gap) * 2. - 1.;
       float y = t + high * .75 * (1. - u * u) + .03, on = step(0., s) * step(s, len);
       float needles = .07 + .035 * hash(floor(s * 60.) + floor(t * 40.) * 7.);
       cover = edge(abs(y) - needles) * on;
       body = mix(vec3(.07, .19, .09), vec3(.16, .34, .17), hash(floor(s * 45.) + 3. * floor(t * 45.)));
-      light = row(s, y, .19, palette, dice) * on;
+      if (bare > .5) { cover = edge(abs(y) - .008) * min(1., .016 / max(vPx, .001)) * on; body = vec3(.13); }
+      light = row(s, y, bare > .5 ? .14 : .19, palette, dice) * on;
     } else if (kind < 3.5) {              // the glow around a tree
       vec2 q = vec2(t / high, (s - len * .45) / (len * .75));
       light = blend(palette) * .2 * exp(-3.2 * dot(q, q)) * max(0., 1. - dot(q, q));

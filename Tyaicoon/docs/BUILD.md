@@ -709,8 +709,10 @@ A group may also have `homes`: small lights on ordinary homes, without drawing o
 
 - `share` of the homes have something. Of those, `lavish` go wild, three in ten have two things and the others one. Two homes side by side normally do not start from the same thing in the same colours.
 - `things` and `palettes` are weights; a name left out is not used. Things: `eaves`, `gable`, `icicles`, `door`, `wreath`, `garden-tree`, `window-frames`, `path`, `window-tree`, `window-star`, `window-candles` and `balcony`. Palettes: `warm`, `amber`, `cool`, `mixed`, `red-white` and `blue`.
-- A block of flats gets a few windows and balconies (`flats_share`, at most 12 and 8) and never a façade of lights. Churches, schools, shops, garages and other public buildings get nothing.
+- A block of flats gets a few windows (`flats_share`, at most 12) and never a façade of lights. Each balcony asks for itself, three times as readily as a window, at most 12 on a block. Churches, schools, shops, garages and other public buildings get nothing.
 - A `wreath`, `door` or `path` needs a door. The game draws one on ordinary houses; on a modelled building the build looks for a door leaf within its frame. A home without one picks something else.
+- A `balcony` carries a fir garland or bulbs in swags, a straight string, or icicles under the rail, and sometimes a little lit tree on the floor. The sides of a balcony mostly follow its front. Leaving `icicles` or `garden-tree` out of `things` leaves them out on balconies too.
+- The balconies of a modelled building are read from its triangles (`festive_balconies.py`), so any recipe will do: a narrow level edge about a metre over a floor that ends under it, with open air above and in front and the wall behind. Terraces on the ground, landings of steps, parapets of roofs, glazed loggias and grilles in front of a window do not count. Piers and boxes of flowers cut the edge, and flowers below it leave room for a straight string only. A house with lights has them on a balcony in addition to its other things.
 - `uses` are the uses that count as homes, by default `residential`. A hand-modelled building is left alone unless `recipes` names its recipe. `without` lists ids to leave out.
 - `neighbourhoods` change the rules inside a `polygon`. The first one that holds the building counts.
 
