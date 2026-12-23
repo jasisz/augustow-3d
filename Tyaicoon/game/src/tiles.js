@@ -21,6 +21,8 @@ import {windowBytes} from './terrain-blocks.js';
 import {createSharedResources, createTileBuilder, wrapV1} from './tile-build.js';
 export {warmTileDownloads} from './tile-build.js';
 import {createLampPoints} from './lamp-points.js';
+import {createFestiveLights} from './festive-lights.js';
+import {dayShown} from './season.js';
 import {createTileLighting} from './tile-lighting.js';
 import {streetBatches} from './street-batches.js';
 import {installStaticRanges} from './static-ranges.js';
@@ -2209,6 +2211,12 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
     const {setIntensity, cull} = lighting;
     lighting.setIntensity = value => { setIntensity(value); lampPoints.setIntensity(value); };
     lighting.cull = camera => { cull(camera); lampPoints.setPixelScale(pixelScale(camera.userData.viewportHeight ?? 800, camera.fov)); };
+  }
+  if (lighting && manifest.festive) {
+    const festive = createFestiveLights({reference: manifest.festive, baseUrl: new URL(baseUrl, globalThis.location?.href), parent: root, day: () => dayShown, render: () => render()});
+    const {setIntensity, cull} = lighting;
+    lighting.setIntensity = value => { setIntensity(value); festive.setIntensity(value); };
+    lighting.cull = camera => { cull(camera); festive.update(pixelScale(camera.userData.viewportHeight ?? 800, camera.fov)); };
   }
   if (lighting && !ordered) {
     // At this point in the render pass all world matrices are current and

@@ -133,6 +133,11 @@ def _build_locked(args, config, directory):
         from .street_lamps import far_points
 
         scene["streetLamps"] = store(directory, "street-lamps", far_points(scene))
+    if config.get("festive_file"):
+        from .festive_lights import festive_lights
+
+        lights = festive_lights(context, scene)
+        scene["festive"] = {**store(directory, "festive", lights), "from": lights["from"], "to": lights["to"]}
     if config.get("intro_file") or config.get("credits_file"):
         from .presentation import compile_presentation
 
