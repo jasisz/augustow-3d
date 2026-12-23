@@ -535,6 +535,32 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 - [x] Paczka 87 (tools/schematy27.py), Piaskowa. Czerwiec 2019: 1 (gołe bloczki), 6 (białe bloczki), 10, brzoskwiniowy dom za żywotnikami (440049561), dom z długim balkonem i jego garaż (440049569, 1106005782), dom z czerwoną wiatą (440050180, parter częściowo zgadnięty); lipiec 2012: dwie obory na łące (440049902, 440049844). Późniejszego wyglądu nie znamy. Widać tylko z daleka: 1106005785.
 - [x] Paczka 88 (tools/schematy27.py), Jesionowa. Sierpień 2024: 1; lipiec 2012 (nowszych zdjęć nie ma): 4, 6, 8, 9, 11, z tego 6 i 8 jeszcze bez elewacji.
 - [ ] Jesionowa, domy nowsze niż Street View (w lipcu 2012 łąka); potrzebne zdjęcia z miejsca: 3 (1085122156), 7 (440042763), 10 (1191273907).
+- [x] Paczka 89 (tools/schematy28.py), Rajgrodzka 193 i dalej, sierpień 2024: biurowiec i pięć hal stoczni (978800731, 466546111, 466546120, 466546119, 466546110), granatowa hala składu (1223695465). Szyldy pominięte. Brak wysokiego ciemnego płotu przed halami: na mapie biegnie tam droga wewnętrzna i silnik dosuwa płot pod ścianę.
+- [ ] Rajgrodzka 227C i cztery budynki gospodarcze na końcu (978801561, 978801588, 978801594, 978801582, 978801558): Street View tam nie wjeżdża.
+- [x] Paczka 90 (tools/schematy28.py), Skrajna, maj 2013 (nowszych zdjęć nie ma): 1, 3, 4, 5, 6, 7, garaże (440237147) i rząd komórek (440236523).
+- [x] Paczka 91 (tools/schematy28.py), Ziemiańska. Wrzesień 2024: tyły pawilonów 1 i 1A (fronty od parkingu zgadnięte), 6 i 8 (jeszcze bez elewacji); maj 2013: stodoła (440236447).
+- [ ] Ziemiańska: 12 zamazana (440237003); 28 (1107489312) i dom obok (1085184737) są nowsze niż Street View (maj 2013, łąka).
+- [x] Paczka 92 (tools/schematy28.py), Targowa. Czerwiec 2019: 11, 17; lipiec 2012: 13, 15.
+- [ ] Targowa: 8 (1085184697) w czerwcu 2019 na budowie, 9 (440050036) przebudowana po zdjęciach, 12 i 14 (1192609993, 1192609994) nowsze niż zdjęcia.
+- [x] Paczka 93 (tools/schematy28.py), Sasankowa, czerwiec 2019: 1 (439564896), 4, 6, 8.
+- [ ] Sasankowa: zamazane 3 (439564704), 5 (439564740), 7 (629977965) i dom naprzeciw (439564742).
+- [x] Paczka 94 (tools/schematy28.py), Wypusty, sierpień 2024: biuro placu budowlanego z halami (439564943; hale zgadnięte z daleka i z pomiaru), dom 19 w trzech częściach (440049972, 440050227, 440049871), myjnia 9B (1085184718).
+- [ ] Wypusty: 29 na budowie w sierpniu 2024 (440049847); schowane za świerkami i żywotnikami: 64 (440050128), 72 (440049819), hala 439564710.
+- [ ] **Bagienna**: jedyne zdjęcia są z lipca 2012 i pokazują łąkę, domy są nowsze: 4 (834029464), 12 (834029461), 14 (834029460), 15 (834029462), 16 (834029459), 1491859818, 440049557; za żywopłotem 24 (440049905). Potrzebne zdjęcia z miejsca.
+- [ ] **Mirabelki**: w lipcu 2012 łąka albo brak zdjęć: 440236548, 1495462493, 440236395, 440236362, 440237333, 629993307, 440237409, 1106005666. Potrzebne zdjęcia z miejsca.
+- [ ] **Pogodna**: Street View tam nie wjeżdża: 896764926, 896764928, 896764925, 896764927, 896789108, 896789116, 896789117, 896789118. Potrzebne zdjęcia z miejsca.
+- [ ] **Krzywa**: Street View tam nie wjeżdża: 440049806, 440049737, 1106005803, 440049823, 440049855, 440049965.
+- [x] Paczka 95 (tools/schematy28.py), Orla, sierpień 2024: 1 z garażem (1106005656), 3, dom z portykiem (440049759), biały dom na rogu (440049632), długi ślepy budynek (440049979), oficyna w chwastach (440050013). Schowany: 440050029.
+- [x] Paczka 96 (tools/schematy28.py), Miłkowa, sierpień 2024: 5, 6, 7.
+- [ ] Miłkowa: schowane za żywopłotami i drzewami 3 (440050007), 4 (440049904), 9 (440050151), 440049792.
+- [x] Paczka 97 (tools/schematy28.py), Łąkowa, czerwiec 2019: 8, 9, 22 (252114471), stodoła z oborą (440236844). Zamazana: 10 (252114474). Pominięta otwarta wiata za kamiennym murem (1223695333).
+- [x] Paczka 98 (tools/schematy28.py), Ludowa. Wrzesień 2024: 8, niski dom na rogu (439594900), bliższa część domu Limanowskiego 3 (439595297; szczyt od południa z lipca 2012); lipiec 2012: 10 (439594680).
+- [ ] Ludowa: 4 (439594692, 439594814) za ścianą żywotników, 439594668 za drzewami.
+- [x] Paczka 99 (tools/schematy28.py), Kalmusowa i Lasanek, maj 2013 i lipiec 2012 (nowszych zdjęć nie ma): Kalmusowa 978800654, 978800647, 978800645, 978800704, 978800803, 978800821, 978800723; Lasanek 12 (978800714) i 18 (978800734).
+- [ ] Lasanek: 978800695 w maju 2013 na budowie, 1495462499 wtedy las, 978800707 za żywotnikami.
+- [x] Paczka 100 (tools/schematy28.py), Kręta i Masztowa, październik 2023: Masztowa 2, 9, stodoła (440236495); Żywiczna, sierpień 2024: 2 (szopa), żółty dom obok (440236473). Rozebrany: 440237606.
+- [x] Paczka 101 (tools/schematy28.py), Weterynaryjna, lipiec 2012 (nowszych zdjęć nie ma): 2 (440049678), 4 (440050157, jeszcze bez elewacji), zielony dom (440050025), Słowicza 1, Żurawia 46.
+- [ ] Bez zdjęć albo nowsze niż Street View: Spójna (440050067, 440050125), Miła 11 (1086921632), Żytnia 8 (1080097058); Dębowa 8 (1191273910) za drzewami.
 - [ ] **Przewięź** (20 budynków od strony jeziora: 364882091, 439075634, 439075635, 439075636, 439075628, 439075629, 638348949, 439075630, 439075631, 439075632, 439075633, 638348960, 638348957, 638348959, 638348953, 638348956, 638348944, 638348954, 638348948, 638348947). Street View nie wjeżdża w tę drogę, a z szosy widać tylko płoty i zieleń. Potrzebne zdjęcia z miejsca.
 - [x] Wojska Polskiego 2A i 8 od nowa (tools/wojska_rogi.py), po uwadze właściciela. Zdjęcia z września 2024, nr 8 także z września 2017; miejsca okien zmierzone na zdjęciach z kamer dopasowanych do narożników z mapy. 2A: ścięty róg z własnym szczytem, cofnięte wejście z wygiętą szklaną ścianą, okna z luksferów od podwórza. 8: nadwieszone piętra nad podcieniami od Jonkajtysa, cztery łukowe szczyty, wygięty balkon, ścięte przeszklone rogi. Schowany: bok nr 8 za sąsiadem nr 6 (sześć zgadniętych okien).
 

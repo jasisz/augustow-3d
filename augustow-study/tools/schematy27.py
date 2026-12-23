@@ -1358,12 +1358,12 @@ PROUD = {
 }
 
 
-def finish(e):
+def finish(e, backs=BACKS, proud=PROUD):
     """The guessed openings of the walls no picture shows, open ground left open, and whatever stands on it sunk into it."""
     way, p = e["target"].rsplit("-", 1)[1], e["params"]
-    for line, places, heights in BACKS.get(way, ()):
+    for line, places, heights in backs.get(way, ()):
         p["blocks"] = p["blocks"] + [q for lo, hi in heights for q in lit(line, [(s, 1.2, lo, hi, 2) for s in places], p["colors"]["frame"])]
-    for axis, at, tones, by in PROUD.get(way, ()):
+    for axis, at, tones, by in proud.get(way, ()):
         for b in p["blocks"]:
             if b.get("shape") == "panel" and all(abs(q["td".index(axis)] - at) < .03 for q in b["line_m"]) and (not tones or b["color"] in tones) and b["reach_m"][0] > -1 and b["reach_m"][1] < .2:
                 b["reach_m"] = [b["reach_m"][0], round(b["reach_m"][1] + by, 3)]
