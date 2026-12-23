@@ -9,11 +9,16 @@ Local metres: x east, z south, heights above local ground. A catalogue can overr
                                | {"shape": "beam", "start": [east, north, up], "end": [...], "size_m": [width, height], "color"}
                                | {"shape": "plate", "outline": [[right, up], ...], "thick_m", "color", "at_m"?, "from_m"?: 0,
                                   "turn_deg"?: 0, "lean_deg"?: 0}
-                               | {"shape": "repeat", "parts": [...], "placements": [[east, north, turn_deg?, scale?], ...]}]}   # scale: one number or [wide, deep, high]
+                               | {"shape": "block", "size_m": [wide, deep], "top_m"?: [wide, deep], "from_m", "to_m", "color", "at_m"?, "turn_deg"?}
+                               | {"shape": "repeat", "parts": [...], "placements": [[east, north, turn_deg?, scale?, tint?], ...]}]}   # scale: one number or [wide, deep, high]
                     (a beam is a squared timber or a rail between two points; its width lies level. A plate is an upright slab
                     of any outline without holes, such as a headstone or a cross; unturned its face looks south, the outline is
                     drawn as seen from there, and it leans back around its foot. A repeat draws its parts, laid out around their
-                    own point, at many places on the ground: they are kept once, and distant parent tiles leave them out.)
+                    own point, at many places on the ground: they are kept once, and distant parent tiles leave them out.
+                    Optional in a repeat: "tints": [hex, ...], picked by a fifth number of a placement and multiplied with the
+                    colours of the parts; "far": {"parts": [...], "beyond_m": 90}, a plainer model for groups of places farther
+                    away; "cell_m": 240, the size of such a group; "reach_m": 320, how far it is drawn at all. A block is a box
+                    without an underside, tapered if its top has a size of its own.)
     grave_field     {"style"?: "modern"|"old"|"jewish", "yaw_deg"?: along a walk or the longest edge,
                      "row_gap_m"?: 3.0, "spacing_m"?: 1.8, "margin_m"?: 2.0, "fill"?: 0.85,
                      "aisle_every"?: 6,  # every n-th row is left as a walk, 0 to disable
@@ -44,6 +49,9 @@ def stacked_shapes(model, frame):
             continue
         if part.get("shape") == "plate":
             _plate(model, part, where)
+            continue
+        if part.get("shape") == "block":
+            _block(model, part, where)
             continue
         if part.get("shape") == "repeat":
             _repeat(model, part, frame, where)
@@ -122,18 +130,48 @@ def _plate(model, part, where):
     model.mesh(vertices, faces, _require(part, "color", where), pattern=part.get("pattern"))
 
 
+def _block(model, part, where):
+    low, high = float(part["from_m"]), float(part["to_m"])
+    if high <= low:
+        raise ValueError(f"{where}: a part needs to_m above from_m")
+    size = _require(part, "size_m", where)
+    (east, north), turn = part.get("at_m", (0, 0)), -float(part.get("turn_deg", 0)) * pi / 180
+    rings = []
+    for (wide, deep), y in ((size, low), (part.get("top_m", size), high)):
+        corners = [(-wide / 2, deep / 2), (wide / 2, deep / 2), (wide / 2, -deep / 2), (-wide / 2, -deep / 2)]
+        rings.append([[east + x * cos(turn) + z * sin(turn), y, -north + z * cos(turn) - x * sin(turn)] for x, z in corners])
+    bottom, top = rings
+    quads = [[bottom[k], bottom[(k + 1) % 4], top[(k + 1) % 4], top[k]] for k in range(4)] + [top]
+    vertices = [point for quad in quads for point in quad]
+    faces = [face for k in range(0, 20, 4) for face in ([k, k + 1, k + 2], [k, k + 2, k + 3])]
+    model.mesh(vertices, faces, _require(part, "color", where), pattern=part.get("pattern"))
+
+
 def _repeat(model, part, frame, where):
-    if any(p.get("shape") == "repeat" for p in _require(part, "parts", where)):
-        raise ValueError(f"{where}: a repeat cannot hold another one")
-    prototype = type(model)()
-    stacked_shapes(prototype, dict(frame, params=dict(parts=part["parts"])))
+    far = part.get("far")
+
+    def prototype(parts):
+        if any(p.get("shape") == "repeat" for p in parts):
+            raise ValueError(f"{where}: a repeat cannot hold another one")
+        made = type(model)()
+        stacked_shapes(made, dict(frame, params=dict(parts=parts)))
+        return made.parts
+
+    tints = part.get("tints")
     placements = []
     for east, north, *rest in _require(part, "placements", where):
-        turn, scale = (*rest, *(0, 1)[len(rest):])
+        turn, scale, tint = (*rest, *(0, 1, 0)[len(rest):])
+        if tint and not 0 <= tint < len(tints or ()):
+            raise ValueError(f"{where}: a placement picks a tint that is not there")
         wide, deep, high = scale if isinstance(scale, (list, tuple)) else (scale, scale, scale)
-        placements.append([round(east, 3), round(-north, 3), round(-turn * pi / 180, 4), wide, high, deep, 0])
+        placements.append([round(east, 3), round(-north, 3), round(-turn * pi / 180, 4), wide, high, deep, 0, *([tint] if tints else [])])
     if placements:
-        model.parts.append(dict(kind="instances", parts=prototype.parts, placements=placements))
+        group = dict(kind="instances", parts=prototype(_require(part, "parts", where)), placements=placements)
+        if tints:
+            group["tints"] = list(tints)
+        if far:
+            group["far"] = dict(parts=prototype(_require(far, "parts", where)), beyond_m=float(_require(far, "beyond_m", where)))
+        model.parts.append(group | {key: float(part[key]) for key in ("cell_m", "reach_m") if key in part})
 
 
 def _tablet(model, centre, bottom, width, thickness, height, color, arch):

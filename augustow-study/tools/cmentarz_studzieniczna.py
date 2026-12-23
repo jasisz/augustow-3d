@@ -150,13 +150,13 @@ def _posts(P, o, color=GRANITE, half=.62, back=1.5):
     """Low granite posts joined by a bar, round an old grave."""
     spots = [(-half, .1), (half, .1), (half, -back), (-half, -back)]
     for x, y in spots:
-        P.drum(o, x, y, .1, .09, -.1, .55, color, sides=6)
+        P.drum(o, x, y, .1, .09, -.5, .55, color, sides=6)
     for (a, b), (c, d) in zip(spots, spots[1:]):
         P.bar(o, (a, b, .4), (c, d, .4), .025, .025, RUST)
 
 
 def _obelisk(P, o, color, low=.52, top=.4, high=1.25, thick=.34, base=CONCRETE, shoulder=False):
-    P.box(o, 0, 0, low + .3, thick + .3, -.15, .1, base)
+    P.box(o, 0, 0, low + .3, thick + .3, -.55, .1, base)
     P.box(o, 0, 0, low + .14, thick + .14, .1, .38, base)
     if shoulder:
         outline = [[-low / 2, 0], [low / 2, 0], [top / 2, high * .82], [top / 2 - .1, high * .9], [.1, high], [-.1, high], [-top / 2 + .1, high * .9], [-top / 2, high * .82]]

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import {setNightLook} from '../src/building-light.js';
-import {installArchitecturalLight, assembleLandmark, landmarkMaterial, setLandmarkHighlight,
+import {landmarkInstances, installArchitecturalLight, assembleLandmark, landmarkMaterial, setLandmarkHighlight,
   highlightLandmarks, clearLandmarkHighlight, LANDMARK_HIGHLIGHT_EMISSIVE} from '../src/architecture.js';
 import {computeTile, transferables} from '../src/geometry.js';
 import {parentInfo} from '../src/hlod.js';
@@ -291,4 +291,21 @@ test('boards set aslant keep their own masonry codes and the windows get a dayti
   }
   const mesh = assembleLandmark({origin: [0, 0], parts: [boards, pane]}, project, () => 0);
   assert.match(shaderFor(mesh.material).fragmentShader, /lean \* vWallPosition\.y/);
+});
+
+test('repeated parts keep their tints and hand over to a plainer model far away', () => {
+  const box = (size, color = '#ffffff') => ({kind: 'box', size, center: [0, size[1] / 2, 0], color});
+  const part = {kind: 'instances', parts: [box([1, 1, 2]), box([0.5, 2, 0.2])], far: {parts: [box([1, 2, 2])], beyond_m: 90},
+    cell_m: 100, reach_m: 700, tints: ['#000000', '#ffffff'], placements: [[0, 0, 0, 1, 1, 1, 0, 1], [10, 0, 0, 1, 1, 1, 0], [120, 0, 0, 1, 1, 1, 0, 1]]};
+  const {geometry, far, beyond, reach, instances} = landmarkInstances(part, [5, 0], () => 3);
+  assert.equal(geometry.index.count, 72);
+  assert.equal(far.index.count, 36);
+  assert.deepEqual([beyond, reach], [90, 700]);
+  assert.deepEqual(instances.map(cell => cell.matrices.length / 16), [2, 1]);
+  assert.deepEqual(Array.from(instances[0].colors), [1, 1, 1, 0, 0, 0]);
+  assert.equal(instances[1].matrices[12], 125);
+  assert.equal(instances[1].matrices[13], 3);
+  const plain = landmarkInstances({kind: 'instances', parts: [box([1, 1, 1])], placements: [[0, 0, 0, 1, 1, 1, 0]]}, [0, 0], () => 0);
+  assert.equal(plain.far, null);
+  assert.equal(plain.instances[0].colors, undefined);
 });

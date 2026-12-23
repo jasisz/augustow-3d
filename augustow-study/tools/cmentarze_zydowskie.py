@@ -136,6 +136,7 @@ def wood():
 def write_overlays():
     """The outline and the place of the monument, which OpenStreetMap lacks, as features of our own with their sources; and trodden ground."""
     import cmentarz
+    import cmentarz_parafialny
     import cmentarz_studzieniczna
     ring = [[round(v, 7) for v in cmentarz.lonlat(x, y)] for x, y in [*cmentarz.JEWISH, cmentarz.JEWISH[0]]]
     own = dict(kind="memorial", status="Estimated", attribution="Domy Augustowa, own reading")
@@ -148,9 +149,10 @@ def write_overlays():
                      geometry=dict(type="Polygon", coordinates=[[_place(x, y) for x, y in ((-3.4, -1), (-1.4, -2.2), (-1.2, -6), (.9, -6.4), (1.3, -2.4), (4.2, -2.6), (5.2, .5), (4.6, 4), (5.4, 7.2), (3.2, 8.6), (-1, 8), (-3.4, 7.4), (-3, 3), (-3.4, -1))]]))]
     sources = [dict(name="Domy Augustowa: the bounds of the new Jewish cemetery, read off the aerial photograph of 26 October 1944 (frame 640), and the place of its monument, from the positions of photographs on Wikimedia Commons",
                     url="https://commons.wikimedia.org/wiki/Category:New_Jewish_Cemetery_in_Augustów", license="Own estimate; the pictures were consulted as reference", date="2026-12-22", status="Estimated"),
-               dict(name="GUGiK orthophoto of 2019: the alleys of the cemetery in Studzieniczna", url="https://mapy.geoportal.gov.pl/", license="Open data; consulted as reference", date="2026-12-22", status="Derived")]
-    features += cmentarz_studzieniczna.paths()
-    OVERLAYS.write_text(json.dumps(dict(features=features, sources=sources), ensure_ascii=False, indent=1) + "\n")
+               dict(name="GUGiK orthophotos of 2019 and 2025: the alleys of the cemeteries in Studzieniczna and in Augustów", url="https://mapy.geoportal.gov.pl/", license="Open data; consulted as reference", date="2026-12-22", status="Derived")]
+    features += cmentarz_studzieniczna.paths() + cmentarz_parafialny.paths()
+    line = lambda rows: ",\n".join("  " + json.dumps(row, ensure_ascii=False) for row in rows)  # noqa: E731
+    OVERLAYS.write_text('{\n "features": [\n' + line(features) + '\n ],\n "sources": [\n' + line(sources) + "\n ]\n}\n")
 
 
 # --- ul. Waryńskiego ---------------------------------------------------------------------------------------------------------------------

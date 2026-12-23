@@ -352,24 +352,32 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
 
 // Repeated ground details share the complete, coloured prototype. A large enclosure can extend far
 // beyond its owner tile, so cull its instances in small groups. Sample ground once per rigid model.
+// Optional: `far` ({parts, beyond_m}) is a plainer prototype for the groups farther away, `cell_m` the size of a group,
+// `reach_m` how far it is drawn at all, `tints` colours that the eighth number of a placement picks from.
 export function landmarkInstances(part, [ox, oz], elevation) {
-  const {geometry} = landmarkGeometry(part, () => [0, 0], () => 0);
-  geometry.computeBoundingBox();
+  const prototype = model => {
+    const {geometry} = landmarkGeometry(model, () => [0, 0], () => 0);
+    geometry.computeBoundingBox();
+    return geometry;
+  };
+  const geometry = prototype(part), far = part.far ? prototype(part.far) : null;
+  const size = part.cell_m ?? 240, tints = part.tints?.map(hex => new THREE.Color(hex));
   const cells = new Map(), matrix = new THREE.Matrix4(), rotation = new THREE.Euler(), scale = new THREE.Vector3();
   const bounds = new THREE.Box3();
-  for (const [dx, dz, yaw, sx, sy, sz, lean] of part.placements) {
-    const key = Math.round(dx / 240) + ',' + Math.round(dz / 240);
-    if (!cells.has(key)) cells.set(key, {matrices: [], box: new THREE.Box3()});
+  for (const [dx, dz, yaw, sx, sy, sz, lean, tint = 0] of part.placements) {
+    const key = Math.round(dx / size) + ',' + Math.round(dz / size);
+    if (!cells.has(key)) cells.set(key, {matrices: [], colors: [], box: new THREE.Box3()});
     const cell = cells.get(key), x = ox + dx, z = oz + dz;
     matrix.makeRotationFromEuler(rotation.set(0, yaw, lean, 'YXZ')).scale(scale.set(sx, sy, sz));
     matrix.setPosition(x, elevation(x, z), z);
     matrix.toArray(cell.matrices, cell.matrices.length);
+    if (tints) tints[tint].toArray(cell.colors, cell.colors.length);
     cell.box.union(bounds.copy(geometry.boundingBox).applyMatrix4(matrix));
   }
-  const instances = Array.from(cells.values(), ({matrices, box}) => ({
-    matrices: new Float32Array(matrices), bounds: [...box.min.toArray(), ...box.max.toArray()],
+  const instances = Array.from(cells.values(), ({matrices, colors, box}) => ({
+    matrices: new Float32Array(matrices), ...(tints ? {colors: new Float32Array(colors)} : {}), bounds: [...box.min.toArray(), ...box.max.toArray()],
   }));
-  return {geometry, instances};
+  return {geometry, far, beyond: part.far?.beyond_m, reach: part.reach_m, instances};
 }
 
 // Materials for landmarkGeometry's finishes, created in group order as assembleLandmark always did.

@@ -123,7 +123,7 @@ Zrobione i obejrzane na zrzutach:
 - Kościół Miłosierdzia Bożego (way 229427625): nowy parametr `frame_turn_deg` (plan obrócony o 45° w działce); ściany boczne schodkowo.
 - Sześć obiektów NE od Codexa/Astry (OYC 303728338, Dom Turysty 245170407, wieża ciśnień 289951617, Dom Drzewiarza 440039663, willa YKP 245272671 — NIE 245272584, dworzec 70993213 przy Kolejowej 13). Podglądy w views/heritage-ne/.
 - Rynek: kolumna Zygmunta Augusta (`stacked_shapes`, cel osm-node-846078373-memorial-0, area.json `memorial_nodes`), 81 drzew w parku (`planted_covers`), fontanna (fountains.json; wygląd SZACOWANY, brak zdjęcia), start mapy na Rynku (`experience.home`).
-- Nagrobki: `grave_field` na obrysie cmentarza katolickiego (`memorial_ways` 245181985), wzór ilustracyjny, jako proste boksy (siatka trójkątów dawała kafel 12,8 MB).
+- Nagrobki cmentarza katolickiego: od 23.12.2026 prawdziwe miejsca z ortofotomapy (tools/cmentarz_parafialny.py) zamiast `grave_field`.
 - Mostowa 21 (drewniany dom z gankiem, way 245475206).
 - tools/slender.py: 110 małych budynków z wysokością korony drzewa dostało domyślną wysokość (w grow.sh przed typology.py).
 - Typologia v1.1: domy ceglane, więcej drewnianych, szersze palety.
@@ -139,7 +139,7 @@ Otwarte:
 - Atol (way 244913029): moja wersja odrzucona przez użytkownika; przerabia Codex/Astra ze zdjęcia z drona (references/atol/a1.jpg), podglądy mają trafić do views/atol/.
 - Mostowa: 44 budynki, zrobione tylko nr 3 (Albatros) i 21. Commons nie ma więcej zdjęć — potrzebne zdjęcia uliczne (Mapillary/KartaView) albo wskazówki użytkownika.
 - Fontanna na Rynku: znaleźć zdjęcie. Ścieżka wchodzi na cokół kolumny. Nawierzchnia placu (mozaiki) niezrobiona.
-- Cmentarze: nagrobki stoją też na alejkach. (Cmentarze żydowskie: zrobione, tools/cmentarze_zydowskie.py.) (Cmentarz żołnierzy radzieckich, 1314900512: zrobiony, tools/cmentarz_radziecki.py.)
+- Cmentarze: (nagrobki na alejkach: poprawione. Cmentarze żydowskie: zrobione, tools/cmentarze_zydowskie.py.) (Cmentarz żołnierzy radzieckich, 1314900512: zrobiony, tools/cmentarz_radziecki.py.)
 - Iglica cerkwi: prawdziwa jest wklęsła; schody boczne Miłosierdzia Bożego do wygładzenia.
 
 ## 2026-12-18 (wieczór)
@@ -552,3 +552,4 @@ Bez światła:
 - [ ] **Most drogowy nad Nettą** (ten widoczny z bulwaru): na zdjęciu z grudnia 2026 filary białoróżowe i zielona krawędź pomostu, na starszych zdjęciach żółta krawędź i kolorowe filary. Barwy się zmieniają; mosty rysuje silnik, więc trzeba by osobnego pola dla mostów.
 - [ ] **Napis #AUGUSTÓW nad Nettą** (węzeł 9941109809): białe litery z lampami w podłożu, zimne białe światło od dołu (zdjęcia na augustow.pl). Nie ma jeszcze modelu.
 - Bez zdjęcia z podświetleniem, więc ciemne: kolumna Zygmunta Augusta, fontanna, kościół Matki Boskiej Częstochowskiej, Stara Poczta, budynek Zarządu Wodnego, pałac na wodzie.
+- [x] Główny cmentarz parafialny (tools/cmentarz_parafialny.py, heritage/augustow-groby.json): 10620 grobów tam, gdzie widać je na ortofotomapach z 2019 i 2025, 55 dawnych nagrobków ze zdjęć, żeliwny baldachim z sąsiadami, lapidarium przy kaplicy, kopiec żeliwnych krzyży, pomnik żołnierzy, kwatera z białymi obramowaniami, anioł, obelisk z pochodniami, ceglana kaplica rodzinna, mur, płoty i bramy ze Street View, aleje. Zgadnięte: rzędy pod koronami (ok. 9 % terenu), pojedyncze groby w głębokim cieniu, część zwrotów nagrobków poza nową częścią, płot od lasu, krany, ławki, tył ceglanej kaplicy. Pomogłyby zdjęcia kwatery wojennej z bliska, rogu z grobami dzieci i bramy od środka.

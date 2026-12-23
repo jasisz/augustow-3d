@@ -247,8 +247,11 @@ function tileOutput(tile, vegetationSource, {merge = false, indexed = false, lea
       }
       if (!geometry.boundingSphere) geometry.computeBoundingSphere();
       // Single meshes are one entry: their vertices are welded as a whole, the triangles keep their order.
-      const pack = packGeometry(geometry);
-      items.push({type: 'mesh', geometry: indexed && options.type === undefined ? indexPack(pack, null, {normalBytes: lean ? 3 : 12}).pack : pack, material, ...options});
+      const packed = made => {
+        const pack = packGeometry(made);
+        return indexed && options.type === undefined ? indexPack(pack, null, {normalBytes: lean ? 3 : 12}).pack : pack;
+      };
+      items.push({type: 'mesh', geometry: packed(geometry), material, ...options, ...(options.far ? {far: packed(options.far)} : {})});
     },
     // Appends the merged meshes; called once, after everything else was emitted.
     flush() {
@@ -1144,8 +1147,8 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
         if (spec.parts.some(part => part.kind === 'instances')) {
           if (!info.level) for (const part of spec.parts) {
             if (part.kind !== 'instances') continue;
-            const {geometry, instances} = landmarkInstances(part, project(spec.origin), elevation);
-            out.mesh(geometry, use('landmark'), {instances, castShadow: true, receiveShadow: true,
+            const {geometry, instances, far, beyond, reach} = landmarkInstances(part, project(spec.origin), elevation);
+            out.mesh(geometry, use('landmark'), {instances, ...(far ? {far, beyond} : {}), ...(reach ? {reach} : {}), castShadow: true, receiveShadow: true,
               feature: ref(feature), architecture: out.spec(spec), list: 'detailed'});
           }
           renderSpec = {...spec, parts: spec.parts.filter(part => part.kind !== 'instances')};

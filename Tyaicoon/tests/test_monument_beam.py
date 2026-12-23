@@ -68,3 +68,32 @@ class BeamTest(unittest.TestCase):
         finally:
             geography_osm._document = original
         self.assertEqual(len(document[1]), 2)
+
+    def test_a_block_has_no_underside_and_may_taper(self):
+        model = Recorder()
+        stacked_shapes(model, dict(id="x", params=dict(parts=[dict(shape="block", size_m=[2, 1], top_m=[1, .5], from_m=1, to_m=3, color="#aa8855")])))
+        self.assertEqual(len(model.faces), 10)
+        flat = [face for face in model.faces if len({model.vertices[k][1] for k in face}) == 1]
+        self.assertEqual({model.vertices[k][1] for face in flat for k in face}, {3})
+        centre = [0, 2, 0]
+        for face in model.faces:                                                        # every face looks away from the middle
+            a, b, c = (model.vertices[k] for k in face)
+            u, v = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)]
+            normal = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+            self.assertGreater(sum(normal[i] * (a[i] - centre[i]) for i in range(3)), 0)
+
+    def test_a_repeat_carries_its_tints_and_its_far_model(self):
+        class Whole(Recorder):
+            def mesh(self, *args, **_):
+                self.parts.append(args)
+        stone = dict(shape="block", size_m=[1, 1], from_m=0, to_m=1, color="#ffffff")
+        repeat = dict(shape="repeat", parts=[stone, stone], tints=["#111111", "#eeeeee"], placements=[[0, 0, 0, 1, 1], [1, 1]],
+                      far=dict(parts=[stone], beyond_m=90), cell_m=100, reach_m=700)
+        model = Whole()
+        stacked_shapes(model, dict(id="x", params=dict(parts=[repeat])))
+        (group,) = model.parts
+        self.assertEqual([row[7] for row in group["placements"]], [1, 0])
+        self.assertEqual((len(group["parts"]), len(group["far"]["parts"]), group["far"]["beyond_m"]), (2, 1, 90))
+        self.assertEqual((group["cell_m"], group["reach_m"], group["tints"]), (100, 700, ["#111111", "#eeeeee"]))
+        with self.assertRaises(ValueError):
+            stacked_shapes(Whole(), dict(id="x", params=dict(parts=[dict(repeat, placements=[[0, 0, 0, 1, 2]])])))
