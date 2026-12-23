@@ -311,6 +311,8 @@ PARK = [post(*p) for p in (
     (22.979641, 53.844261), (22.979401, 53.844146), (22.979268, 53.843856), (22.978983, 53.843649), (22.978767, 53.843494), (22.978577, 53.843354))]
 SQUARE = [post(*p) for p in ((22.978741, 53.843274), (22.978944, 53.84342), (22.9791511, 53.8435558), (22.979438, 53.843774), (22.979676, 53.843944), (22.979946, 53.844138))]
 TREE, SLEIGH, WREATH, FOUNTAIN = (22.978797, 53.843366), (22.979037, 53.843672), (22.978746, 53.843319), (22.977993, 53.844219)
+# One garland around the whole market: the park side by side with the streets, and back along the maples of the square.
+LOOP = [*PARK[:19], *reversed(SQUARE), PARK[0]]
 WINGED = [PARK[k] for k in (0, 22, 21, 20, 19, 18)] + SQUARE
 # The young maples along the flower beds of the square.
 YOUNG = [(22.979186, 53.843519), (22.97912, 53.843479), (22.97909, 53.843443), (22.979033, 53.843408), (22.978994, 53.843377), (22.978918, 53.84333),
@@ -338,7 +340,7 @@ def main():
         "evidence": __doc__.split("\n\n")[2].replace("\n", " "),
         "sources": [{"name": "Augustów Online: relacja z rozświetlenia Rynku Zygmunta Augusta, 5 grudnia 2026 (tylko obejrzana)", "url": "https://www.facebook.com/augustowonline", "date": "2026-12-05", "license": "Bez wykorzystania zdjęć", "status": "Observed"}],
         "models": {k: m.json() for k, m in models.items()}, "sites": sites,
-        "strings": [dict(string, path=PARK), dict(string, path=SQUARE)]}
+        "strings": [dict(string, path=LOOP)]}
     text = json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n"
     (STUDY / "festive.json").write_text(text)
     print(len(sites), "places,", sum(len(b["at"]) for s in sites for b in document["models"][s["model"]].get("bulbs", ())), "bulbs,", len(text) // 1000, "kB")
