@@ -1,0 +1,350 @@
+"""Christmas on the Rynek: writes festive.json, the festive lights of today's view (Tyaicoon/harness/festive_lights.py).
+
+    ../Tyaicoon/.venv/bin/python tools/swieta.py
+
+Drawn after press photographs of the evening of 5 December 2026 and of earlier years (looked at, none copied): the cone-shaped
+tree with four red bands and bows and a star, the winged ornaments on the lamp posts, the sleigh with reindeer, the fountain of
+lights in the park, the wreath with the greeting, the strings of bulbs from post to post around the park and the young trees in
+lights. Sizes are estimated from people in the pictures. The posts and the fountain are the surveyed ones; the tree
+stands behind the stone half-circle, as a resident says; the sleigh and the wreath stand where the pictures show them against the row of spruces and the houses, to a few metres."""
+
+import json
+import math
+import random
+from pathlib import Path
+
+from shapely.geometry import LineString
+from shapely.ops import unary_union
+
+STUDY = Path(__file__).resolve().parent.parent
+WARM, GOLD, COOL, RED, GREEN = "#ffc46b", "#ffb347", "#d6e8ff", "#ff3b2e", "#1c4022"
+ROD = "#c98a2c"
+R = random.Random(1557)                                    # the year of the town charter
+TAU = 2 * math.pi
+r3 = lambda p: [round(v, 3) for v in p]                    # noqa: E731
+
+
+class Model:
+    def __init__(self):
+        self.solids, self.tubes, self.bulbs, self.pools = [], [], [], []
+
+    def solid(self, color, vertices, faces, glow=0):
+        self.solids.append(dict(color=color, glow=glow, vertices=[r3(v) for v in vertices], faces=[list(f) for f in faces]))
+
+    def tube(self, color, path, radius=.02, glow=2.5, every=None, size=.16, bulb=None):
+        """A line of light; with `every`, bulbs along it too, which carry its shine."""
+        self.tubes.append(dict(color=color, radius_m=radius, glow=glow, path=[r3(p) for p in path]))
+        if every:
+            self.bulb(bulb or color, along(path, every), size)
+
+    def bulb(self, color, at, size=.2):
+        self.bulbs.append(dict(color=color, size_m=size, at=[r3(p) for p in at]))
+
+    def pool(self, color, at, radius, strength):
+        self.pools.append(dict(color=color, at=r3(at), radius_m=radius, strength=strength))
+
+    def lathe(self, color, profile, sides=20, glow=0):
+        V = [(r * math.cos(TAU * k / sides), r * math.sin(TAU * k / sides), h) for r, h in profile for k in range(sides)]
+        F = []
+        for i in range(len(profile) - 1):
+            for k in range(sides):
+                a, b, c, d = i * sides + k, i * sides + (k + 1) % sides, (i + 1) * sides + k, (i + 1) * sides + (k + 1) % sides
+                F += [(a, b, d), (a, d, c)]
+        self.solid(color, V, F, glow)
+
+    def box(self, color, lo, hi, glow=0):
+        V = [(x, y, z) for z in (lo[2], hi[2]) for y in (lo[1], hi[1]) for x in (lo[0], hi[0])]
+        F = [(0, 2, 1), (1, 2, 3), (4, 5, 6), (5, 7, 6), (0, 1, 4), (1, 5, 4), (2, 6, 3), (3, 6, 7), (0, 4, 2), (2, 4, 6), (1, 3, 5), (3, 7, 5)]
+        self.solid(color, V, F, glow)
+
+    def json(self):
+        return {k: v for k, v in vars(self).items() if v}
+
+
+def along(path, every):
+    out, left = [], every / 2
+    for a, b in zip(path, path[1:]):
+        d = math.dist(a, b)
+        while left < d:
+            out.append([a[k] + (b[k] - a[k]) * left / d for k in range(3)])
+            left += every
+        left -= d
+    return out
+
+
+def smooth(points, n=6):
+    """A Catmull-Rom curve through the points."""
+    P = [points[0], *points, points[-1]]
+    out = []
+    for a, b, c, d in zip(P, P[1:], P[2:], P[3:]):
+        for i in range(n):
+            t = i / n
+            out.append([.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t
+                              + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3) for k in range(len(b))])
+    return [*out, list(points[-1])]
+
+
+ring = lambda r, h, n=32: [(r * math.cos(TAU * k / n), r * math.sin(TAU * k / n), h) for k in range(n + 1)]  # noqa: E731
+
+
+def tree(height=7.7, foot=1.6, top=.2):
+    m = Model()
+    radius = lambda h: foot + (top - foot) * (h - .5) / (height - .5)  # noqa: E731
+    m.lathe("#2c2a28", [(1.35, 0), (1.35, .5)])
+    tiers = 13                                             # shallow tiers, so that the cone is not a smooth one by day
+    profile = []
+    for i in range(tiers):
+        h0, h1 = .45 + (height - .45) * i / tiers, .45 + (height - .45) * (i + 1) / tiers
+        profile += [(radius(h0) + .05, h0), (radius(h1) - .02, h1)]
+    m.lathe(GREEN, [(.05, .45), *profile, (0, height)], 28, .6)
+    white, colored = [], {"#ff5a48": [], "#6fa0ff": []}
+    n = 1150
+    for i in range(n):                                     # even over the surface: the share grows with the square from the top
+        h = height - (height - .5) * math.sqrt((i + .5) / n)
+        a = i * 2.39996 + R.uniform(-.2, .2)
+        p = ((radius(h) + .09) * math.cos(a), (radius(h) + .09) * math.sin(a), h)
+        (white if i % 16 else colored["#ff5a48" if i % 32 else "#6fa0ff"]).append(p)
+    m.bulb(WARM, white[::2], .27)
+    m.bulb("#ffe0ae", white[1::2], .22)
+    for color, at in colored.items():
+        m.bulb(color, at, .24)
+    for k, share in enumerate((.13, .36, .6, .83)):
+        h, half = .5 + (height - .5) * share, .17 - .03 * k
+        m.lathe("#a3130f", [(radius(h - half) + .12, h - half), (radius(h + half) + .12, h + half)], 28, .35)
+        for q in (h - half, h + half):
+            m.tube(RED, ring(radius(q) + .14, q), .018, 3, .16, .2, "#ff6a52")
+        for bow in range(3):
+            a = TAU * bow / 3 + .5 * k + .4
+            size = 1.0 - .17 * k
+            out = radius(h) + .2
+            at = lambda u, v, a=a, h=h, out=out, size=size: (out * math.cos(a) - u * size * math.sin(a),  # noqa: E731
+                                                             out * math.sin(a) + u * size * math.cos(a), h + v * size)
+            for s in (-1, 1):
+                loop = [(0, 0), (.2 * s, .2), (.42 * s, .24), (.45 * s, 0), (.3 * s, -.1), (0, 0)]
+                tail = [(0, 0), (.13 * s, -.2), (.2 * s, -.5), (.34 * s, -.47), (.2 * s, -.1), (0, 0)]
+                for shape in (loop, tail):
+                    m.solid("#c01a14", [at(u, v) for u, v in shape[:-1]], [(0, i, i + 1) for i in range(1, len(shape) - 2)], .4)
+                    m.tube(RED, [at(*p) for p in shape], .016, 3, .13, .17, "#ff7a62")
+    for turn in (0, math.pi / 2):                          # a star that shows from every side
+        c, s = math.cos(turn), math.sin(turn)
+        for k in range(8):
+            a = TAU * k / 8
+            length = (.62, .34)[k % 2]
+            tip = (length * math.cos(a) * c, length * math.cos(a) * s, height + .62 + length * math.sin(a))
+            m.tube("#ffe9b8", [(0, 0, height + .62), tip], .022, 5, .09, .26, "#ffdf9a")
+    m.bulb("#ffe7b5", [(0, 0, height + .62)], 1.5)
+    m.pool(WARM, (0, 0, .04), 9, .55)
+    return m
+
+
+def wings():
+    """The ornament of a lamp post: pointed petals, bright at the edge, with warm lights inside; both faces alike."""
+    m = Model()
+    petals = [[(0, -.55), (.22, -.2), (.3, .15), (.16, .5), (0, .8)], [(0, -.55), (.45, -.35), (.8, .1), (.86, .85), (.5, .45), (.3, .15)]]
+    for shape in petals:
+        for s in (-1, 1):
+            path = [(.14 + 0 * u, s * u, v) for u, v in smooth(shape, 4)]
+            m.tube(COOL, path, .02, 4, .085, .2, COOL)
+    inside = []
+    while len(inside) < 46:
+        u, v = R.uniform(-.75, .75), R.uniform(-.4, .7)
+        if abs(u) < .28 or abs(v - (abs(u) * .9 - .1)) < .3:
+            inside.append((.14, u, v))
+    m.bulb(WARM, inside, .15)
+    m.bulb("#cfe0ff", [(.14, 0, .1)], 1.5)
+    return m
+
+
+def light_fountain():
+    m = Model()
+    for h, r in ((.62, 3.0), (1.0, 3.0)):
+        m.tube(COOL, ring(r, h, 48), .025, 4, .13, .18)
+    scrolls = 14
+    for k in range(scrolls):                               # hanging loops along the rim
+        a0, a1 = TAU * k / scrolls, TAU * (k + 1) / scrolls
+        arc = [(3.03 * math.cos(a0 + (a1 - a0) * t / 6), 3.03 * math.sin(a0 + (a1 - a0) * t / 6), .98 - .3 * math.sin(math.pi * t / 6)) for t in range(7)]
+        m.tube("#9cc4ff", arc, .018, 4, .12, .16)
+    column = [(1.25, 1.0), (1.25, 1.55), (.62, 1.6), (.55, 3.6), (1.2, 4.05), (1.25, 4.2), (.4, 4.3), (.34, 5.3), (.62, 5.6), (.66, 5.72)]
+    for k in range(14):
+        a = TAU * k / 14
+        m.tube(GOLD, [(r * math.cos(a), r * math.sin(a), h) for r, h in column], .012, 1.6, .1, .15, WARM)
+    for r, h in ((1.25, 1.0), (1.25, 1.55), (.56, 2.6), (1.25, 4.2), (.66, 5.72)):
+        m.tube(GOLD, ring(r, h, 24), .02, 3, .1, .16, WARM)
+    for k in range(10):                                    # the water: arcs that fall from the bowl
+        a = TAU * k / 10
+        arc = smooth([(1.25, 4.2), (1.7, 4.15), (1.95, 3.6), (2.05, 2.5), (2.1, 1.3)], 4)
+        m.tube(COOL, [(r * math.cos(a), r * math.sin(a), h) for r, h in arc], .014, 3, .16, .17)
+    for s in (-1, 1):                                      # the plume on top
+        m.tube("#9cc4ff", [(s * u, 0, h) for u, h in smooth([(0, 5.7), (.12, 6.3), (.42, 6.55), (.5, 6.2), (.3, 6.1)], 5)], .016, 4, .08, .17)
+    m.tube("#9cc4ff", [(0, 0, 5.7), (0, 0, 6.9)], .016, 4, .1, .18)
+    m.pool("#8fb4ff", (0, 0, .06), 6, .3)
+    m.pool(WARM, (0, 0, .07), 4, .3)
+    return m
+
+
+def sleigh():
+    """The sleigh of golden rods with its red bench, and two reindeer in front of it (toward the east)."""
+    m = Model()
+    side = smooth([(-1.7, 1.75), (-1.55, .85), (-.9, .5), (.1, .5), (.6, .75), (.85, 1.25), (1.25, 1.35)], 6)
+    for y in (-.75, .75):
+        m.tube(ROD, [(x, y, h) for x, h in side], .024, 1.3, .06, .2, WARM)
+        m.tube(ROD, [(-1.7, y, 1.75), (-.7, y, 1.25), (.6, y, .8)], 0.020, 1.2, 0.064, 0.20, WARM)
+        m.tube(ROD, [(x, y, h) for x, h in smooth([(-1.9, .12), (.9, .12), (1.5, .3), (1.6, .7), (1.35, .8)], 5)], 0.020, 1.2, 0.080, 0.19, WARM)
+        for x in (-1.2, .3):
+            m.tube(ROD, [(x, y, .12), (x, y, .55)], .02, 1.2)
+    rows = []
+    for k in range(10):                                    # net of small lights over the back and the front
+        for x, h in (side[2], side[5], side[9], side[-6], side[-3]):
+            rows.append((x + R.uniform(-.06, .06), -.7 + 1.4 * k / 9, h + R.uniform(-.05, .05)))
+    m.bulb(WARM, rows, .17)
+    net = []                                               # and over both sides, between the rail and the seat
+    for y in (-.76, .76):
+        for x, h in side[3:-8]:
+            top = 1.75 - (x + 1.7) * .42
+            net += [(x + R.uniform(-.05, .05), y, h + (top - h) * t) for t in (.2, .4, .6, .8) if top > h]
+    m.bulb("#ffd58f", net, .16)
+    m.box("#a51512", (-1.25, -.65, .6), (-.4, .65, .95), .25)
+    m.solid("#a51512", [(-1.45, -.65, .9), (-1.45, .65, .9), (-1.62, .65, 1.65), (-1.62, -.65, 1.65)], [(0, 1, 2), (0, 2, 3)], .25)
+    for x0, y in ((3.0, -.6), (3.0, .6)):
+        for r in (-.24, 0, .24):                           # the body: a barrel of rods
+            for h in (-.24, .24):
+                m.tube(ROD, [(x0 - .65, y + r, 1.15 + h), (x0 + .65, y + r, 1.15 + h)], 0.018, 1.2, 0.088, 0.17, WARM)
+        m.bulb(WARM, [(x0 - .62 + 1.24 * k / 69, y + .3 * math.cos(2.4 * k), 1.15 + .3 * math.sin(2.4 * k)) for k in range(70)], .17)
+        for x in (-.65, 0, .65):
+            m.tube(ROD, [(x0 + x, y + .3 * math.cos(TAU * k / 10), 1.15 + .3 * math.sin(TAU * k / 10)) for k in range(11)], 0.018, 1.2, 0.080, 0.17, WARM)
+        for x in (-.55, .55):
+            for s in (-.18, .18):
+                m.tube(ROD, [(x0 + x, y + s, .95), (x0 + x + .04, y + s, 0)], 0.020, 1.2, 0.104, 0.17, WARM)
+        m.tube(ROD, smooth([(x0 + .6, y, 1.35), (x0 + .85, y, 1.8), (x0 + 1.0, y, 2.0), (x0 + 1.35, y, 1.85)], 4), 0.020, 1.2, 0.056, 0.19, WARM)
+        for s in (-1, 1):
+            m.tube(ROD, smooth([(x0 + .98, y, 2.05), (x0 + .85, y + .22 * s, 2.35), (x0 + .95, y + .38 * s, 2.75)], 4), 0.016, 1.2, 0.064, 0.18, WARM)
+            m.tube(ROD, [(x0 + .87, y + .27 * s, 2.45), (x0 + 1.1, y + .3 * s, 2.62)], 0.014, 1.2, 0.064, 0.17, WARM)
+        m.bulb("#ff3a2a", [(x0 + 1.38, y, 1.85)], .4)
+    m.pool(GOLD, (0, 0, .05), 4, .5)
+    m.pool(GOLD, (3.1, 0, .05), 3, .4)
+    return m
+
+
+def greeting():
+    """The wreath with "Wesołych" in cool script and "ŚWIĄT" in warm outlined letters; it faces south."""
+    m = Model()
+    middle, big = 1.75, 1.15
+    for k in range(3):
+        r = big + (-.09, 0, .09)[k]
+        m.tube(("#1d4a26", "#173d20", "#235a2d")[k], [(x, (.05, -.04, .05)[k], h + middle) for x, h, _ in ring(r, 0, 36)], .1, 0)
+    dots = [(big + R.uniform(-.17, .17), TAU * k / 150) for k in range(150)]
+    P = [(r * math.cos(a), -.12, middle + r * math.sin(a)) for r, a in dots]
+    m.bulb(WARM, [p for i, p in enumerate(P) if i % 4], .15)
+    m.bulb("#ff5040", P[::8], .19)
+    m.bulb("#8fc0ff", P[4::8], .16)
+    for s in (-1, 1):
+        for shape in ([(0, 0), (.18 * s, .2), (.42 * s, .22), (.4 * s, -.08), (0, 0)], [(0, 0), (.1 * s, -.42), (.27 * s, -.4), (.12 * s, 0)]):
+            m.solid("#d01f1a", [(u, -.2, middle + big + .02 + v) for u, v in shape], [(0, i, i + 1) for i in range(1, len(shape) - 1)], .3)
+    write = lambda strokes, x0, y0, k: [[(x0 + x * k, -.26, y0 + y * k) for x, y in smooth(s, 5)] for s in strokes]  # noqa: E731
+    script = [
+        [(-.1, 1.5), (.15, 1.7), (.3, 1.5), (.3, .4), (.5, 0), (.75, .5), (.95, 1.5), (.95, .5), (1.15, 0), (1.45, .6), (1.6, 1.7), (1.85, 1.75)],       # W
+        [(1.7, .35), (2.0, .5), (2.15, .8), (1.95, 1.0), (1.75, .6), (1.85, .1), (2.15, 0), (2.45, .3), (2.65, .95), (2.8, .5), (2.7, .05), (2.45, .1)],  # es
+        [(2.75, .1), (3.0, .3), (3.35, .95), (3.1, .75), (3.05, .25), (3.3, 0), (3.6, .35), (3.5, .85), (3.35, .95), (3.7, .75)],                        # o
+        [(3.7, .75), (4.1, 1.4), (4.1, 1.8), (3.95, 1.6), (3.9, .3), (4.1, 0), (4.35, .3)], [(3.65, .75), (4.35, 1.15)],                                 # l with its stroke
+        [(4.35, .3), (4.45, .95), (4.5, .3), (4.7, .05), (4.95, .5), (5.0, .95), (4.95, 0), (4.75, -.65), (4.5, -.6), (4.75, -.15), (5.3, .3)],          # y
+        [(5.75, .85), (5.5, .95), (5.3, .6), (5.4, .1), (5.65, 0), (6.0, .35), (6.3, 1.4), (6.25, 1.8), (6.1, 1.5), (6.05, 0), (6.25, .7), (6.5, .9), (6.6, .5), (6.6, .1), (6.8, 0), (7.1, .3)],  # ch
+        [(.9, -.42), (2.5, -.32), (5.4, -.86), (7.2, -.42)]]
+    for path in write(script, -1.33, 1.38, .38):
+        m.tube("#bfe4ff", path, .022, 6, .055, .17, "#7cc4ff")
+    letters = {
+        "S": [[(.62, .82), (.45, 1), (.2, .95), (.12, .73), (.35, .55), (.6, .38), (.55, .1), (.3, 0), (.05, .15)], [(.3, 1.22), (.48, 1.42)]],
+        "W": [[(0, 1), (.22, 0), (.45, .75), (.68, 0), (.9, 1)]], "I": [[(.1, 0), (.1, 1)]],
+        "A": [[(0, 0), (.38, 1), (.76, 0)], [(.16, .34), (.6, .34)], [(.76, 0), (.66, -.2), (.82, -.28)]], "T": [[(0, 1), (.8, 1)], [(.4, 1), (.4, 0)]]}
+    x = -1.35
+    for letter, advance in (("S", .84), ("W", 1.12), ("I", .42), ("A", .98), ("T", .8)):
+        k = .66
+        strokes = [LineString([(x + u * k, .13 + v * k) for u, v in (smooth(s, 5) if letter == "S" and len(s) > 2 else s)]) for s in letters[letter]]
+        shape = unary_union([s.buffer(.075, quad_segs=3) for s in strokes])
+        for piece in getattr(shape, "geoms", [shape]):
+            for line in (piece.exterior, *piece.interiors):
+                m.tube("#ffd9a0", [(u, -.3, v) for u, v in line.simplify(.008).coords], .02, 6, .06, .19, GOLD)
+        x += advance * k
+    m.pool("#ffcf90", (0, -.9, .05), 2.8, .7)
+    return m
+
+
+def crown(height=5.6, width=3.4, count=240, seed=0):
+    """The lights wound around a young tree: along limbs that rise from the trunk."""
+    m, q = Model(), random.Random(seed)
+    at = [(.13 * math.cos(24 * h), .13 * math.sin(24 * h), h) for h in [.4 + .045 * k for k in range(40)]]
+    limbs = 15
+    for k in range(limbs):
+        a, up = TAU * k * .381966, k / (limbs - 1)
+        reach = width / 2 * (1 - .55 * up) * q.uniform(.8, 1.1)
+        end = (reach * math.cos(a), reach * math.sin(a), 2.7 + (height - 2.7) * up + .4)
+        foot = (0, 0, 1.7 + (height - 3) * up * .8)
+        n = (count - len(at)) // limbs
+        for i in range(n):
+            t = (i + 1) / n
+            at.append([foot[j] + (end[j] - foot[j]) * t ** (.8 if j < 2 else 1.15) + q.uniform(-.13, .13) for j in range(3)])
+    m.bulb("#ffd68c", at, .24)
+    m.pool(WARM, (0, 0, .05), 3.2, .25)
+    return m
+
+
+lamps = json.loads((STUDY / "street-lamps.json").read_text())["lamps"]
+posts = [tuple(row[:2]) if isinstance(row, list) else (row["lon"], row["lat"]) for row in lamps]
+KX, KY = 65690, 111290
+
+
+def post(lon, lat):
+    """The surveyed lamp at this place."""
+    best = min(posts, key=lambda p: math.hypot((p[0] - lon) * KX, (p[1] - lat) * KY))
+    if math.hypot((best[0] - lon) * KX, (best[1] - lat) * KY) > 1:
+        raise SystemExit(f"No lamp at {lon}, {lat}: the lamps have changed")
+    return best
+
+
+def bearing(a, b):
+    return round(math.degrees(math.atan2((b[0] - a[0]) * KX, (b[1] - a[1]) * KY)) % 360, 1)
+
+
+PARK = [post(*p) for p in (
+    (22.978577, 53.843354), (22.978323, 53.843363), (22.978015, 53.843491), (22.9777, 53.84362), (22.977389, 53.843748), (22.977077, 53.843878),
+    (22.976762, 53.844009), (22.976814, 53.844127), (22.977019, 53.84428), (22.977228, 53.844433), (22.977399, 53.844558), (22.977647, 53.844739),
+    (22.977863, 53.844898), (22.978045, 53.844891), (22.97836, 53.844766), (22.978683, 53.84464), (22.979015, 53.844512), (22.979314, 53.844394),
+    (22.979641, 53.844261), (22.979401, 53.844146), (22.979268, 53.843856), (22.978983, 53.843649), (22.978767, 53.843494), (22.978577, 53.843354))]
+SQUARE = [post(*p) for p in ((22.978741, 53.843274), (22.978944, 53.84342), (22.9791511, 53.8435558), (22.979438, 53.843774), (22.979676, 53.843944), (22.979946, 53.844138))]
+TREE, SLEIGH, WREATH, FOUNTAIN = (22.978797, 53.843366), (22.979037, 53.843672), (22.978746, 53.843319), (22.977993, 53.844219)
+# One garland around the whole market: the park side by side with the streets, and back along the maples of the square.
+LOOP = [*PARK[:19], *reversed(SQUARE), PARK[0]]
+WINGED = [PARK[k] for k in (0, 22, 21, 20, 19, 18)] + SQUARE
+# The young maples along the flower beds of the square.
+YOUNG = [(22.979186, 53.843519), (22.97912, 53.843479), (22.97909, 53.843443), (22.979033, 53.843408), (22.978994, 53.843377), (22.978918, 53.84333),
+         (22.978888, 53.843302), (22.978831, 53.843261), (22.979563, 53.843815), (22.979709, 53.843909), (22.979808, 53.843987), (22.979873, 53.84403)]
+
+
+def main():
+    models = {"choinka": tree(), "skrzydla": wings(), "fontanna": light_fountain(), "sanie": sleigh(), "wianek": greeting()}
+    sites = [dict(model="choinka", at=TREE), dict(model="fontanna", at=FOUNTAIN), dict(model="sanie", at=SLEIGH, turn_deg=-52), dict(model="wianek", at=WREATH, turn_deg=32)]
+    axis = bearing(SQUARE[0], SQUARE[-1])
+    for k, p in enumerate(WINGED):                         # across the square, so that they show along it
+        sites.append(dict(model="skrzydla", at=p, standing_m=4.3, turn_deg=round(axis + (90 if k % 2 else -90) - 90 + 90, 1)))
+    trees = json.loads((STUDY / "trees.json").read_text())["trees"]
+    for k, p in enumerate(YOUNG):
+        near = min(trees, key=lambda t: math.hypot((t[0] - p[0]) * KX, (t[1] - p[1]) * KY))
+        if math.hypot((near[0] - p[0]) * KX, (near[1] - p[1]) * KY) > 1.5:
+            raise SystemExit(f"No tree at {p}")
+        name = f"drzewko-{k}"
+        models[name] = crown(near[2] * .8, near[3] * .85, 420, k)
+        sites.append(dict(model=name, at=near[:2]))
+    string = dict(height_m=4.7, sag_m=.7, every_m=.7, color="#ffe2b0", size_m=.95)
+    document = {
+        "version": 1, "from": "12-05", "to": "02-02",
+        "note": "Lit on 5 December (city events page, 2026). The last day is an assumption: Candlemas, when Christmas trees traditionally go in Poland.",
+        "evidence": __doc__.split("\n\n")[2].replace("\n", " "),
+        "sources": [{"name": "Augustów Online: relacja z rozświetlenia Rynku Zygmunta Augusta, 5 grudnia 2026 (tylko obejrzana)", "url": "https://www.facebook.com/augustowonline", "date": "2026-12-05", "license": "Bez wykorzystania zdjęć", "status": "Observed"}],
+        "models": {k: m.json() for k, m in models.items()}, "sites": sites,
+        "strings": [dict(string, path=LOOP)]}
+    text = json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n"
+    (STUDY / "festive.json").write_text(text)
+    print(len(sites), "places,", sum(len(b["at"]) for s in sites for b in document["models"][s["model"]].get("bulbs", ())), "bulbs,", len(text) // 1000, "kB")
+
+
+if __name__ == "__main__":
+    main()

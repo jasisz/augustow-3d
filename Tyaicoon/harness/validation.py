@@ -173,7 +173,7 @@ def verify(directory, original=None):
 def verify_manifest(directory, data, original=None, *, check_facts=True, validated=False, receipts=None, read=()):
     """`receipts`: a build_cache.TileWriter whose `checked` tiles are known good. `read`: (file, props) names of tiles
     whose content the caller has checked under these names, so only their bytes are compared with the names."""
-    for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "search", "streetLamps"):
+    for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "search", "streetLamps", "festive"):
         if ref := data.get(key):
             checked_file(directory, ref["file"], ref.get("sha256"))
     if data.get("presentation"):

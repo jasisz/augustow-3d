@@ -1927,6 +1927,7 @@ GLOBAL_REASONS = {
     "roadTraffic": "traffic parameters; not spatial",
     "liveTransit": "reference to a separate file copied next to the manifest",
     "streetLamps": "reference to the lamps as points for the far view (harness/street_lamps.py), copied next to the manifest",
+    "festive": "reference to the festive lights (harness/festive_lights.py) with their first and last day, copied next to the manifest",
     "trafficNetwork": "reference to an offline lane network copied next to the manifest",
     "transitSetbacks": "reference to derived transit hold setbacks copied next to the manifest",
     "sources": "attribution and terms",
@@ -2238,7 +2239,7 @@ def export_path(scene_path, out, city=DEFAULT_CITY, origin_kind=None, cache=None
         raise ValueError(f"Unknown origin: {origin_kind}")
     from .presentation import opening_pictures
 
-    companions = [(key, primary.get(key)) for key in ("liveTransit", "trafficNetwork", "transitSetbacks", "search", "streetLamps")]
+    companions = [(key, primary.get(key)) for key in ("liveTransit", "trafficNetwork", "transitSetbacks", "search", "streetLamps", "festive")]
     for key, reference in companions + [(None, picture) for picture in opening_pictures(primary)]:
         if reference:
             from shutil import copyfile
