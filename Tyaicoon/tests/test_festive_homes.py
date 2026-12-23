@@ -11,6 +11,8 @@ from harness import festive_homes as homes
 from harness.build_cache import BuildCache
 from harness.context import ROOT
 from harness.decorations import built_homes, compile_decorations
+from harness.festive_balconies import model_balconies
+from harness.landmark_model import Model
 
 METRE = 1 / 111320
 FIXTURE = ROOT / "game/tests/fixtures/festive-walls.json"
@@ -52,6 +54,32 @@ def walls():
                         windows=near([*w.left, *w.right, w.sill, w.height] for w in home.windows),
                         door=near([[*home.doors[0].left, *home.doors[0].right]])[0] if home.doors else None))
     return out
+
+
+def balcony_house(rail="bars", extra=(), floor=3.0, over=0.0):
+    """A model 10 by 8 m whose front (toward +z) has a balcony 4 m wide and 1.4 m deep."""
+    m = Model()
+    m.box((0, 3.5, 0), (10, 7, 8), "#dddddd")
+    m.box((0, floor - 0.1, 4.7), (4 + over, 0.2, 1.4 + over), "#aaaaaa")
+    if rail == "bars":
+        for y in (floor + 0.1, floor + 1):
+            m.box((0, y, 5.37), (4, 0.06, 0.05), "#222222")
+            for x in (-1.97, 1.97):
+                m.box((x, y, 4.7), (0.05, 0.06, 1.4), "#222222")
+        for k in range(12):
+            m.box((-1.9 + k * 0.345, floor + 0.5, 5.37), (0.03, 0.9, 0.03), "#222222")
+    elif rail == "board":
+        m.box((0, floor + 0.5, 5.35), (4, 1, 0.1), "#666666")
+    for center, size in extra:
+        m.box(center, size, "#994444")
+    pane = [(-3, 1, 4.05), (-2, 1, 4.05), (-2, 2.4, 4.05), (-3, 2.4, 4.05)]
+    m.mesh(pane, [(0, 1, 2), (0, 2, 3)], "#334455")
+    m.parts[-1]["illumination"] = "window"
+    return m.parts
+
+
+def with_model(parts, **changes):
+    return dict(scene([house(1, -5, -4, 10, 8, **changes)]), architecture=[dict(target="house-1", origin=[0, 0], parts=parts)])
 
 
 class FestiveHomesTests(unittest.TestCase):
@@ -145,6 +173,103 @@ class FestiveHomesTests(unittest.TestCase):
         self.assertEqual(rows(frame), [])                                  # a board without a frame may be anything
         glass = board(1.2, 2.0, 0.4, 2.4, 4.1, "#334455", illumination="window")
         self.assertEqual(rows(frame, leaf, glass), [])                     # the door of a terrace
+
+    def test_the_rail_of_a_balcony_is_read_from_the_model(self):
+        for rail, see_through in (("bars", True), ("board", False)):
+            [balcony] = model_balconies(dict(parts=balcony_house(rail)))
+            front, *sides = balcony.rails
+            self.assertAlmostEqual(balcony.floor, 3, delta=0.05)
+            self.assertAlmostEqual(front.top, 4.03 if rail == "bars" else 4, delta=0.03)
+            self.assertAlmostEqual(math.dist(front.left, front.right), 4, delta=0.1)
+            self.assertEqual([round(v) for v in front.out], [0, 1])
+            self.assertTrue(front.left[0] < front.right[0])                # seen from the street, which is south of it
+            self.assertAlmostEqual(front.left[1], 5.4, delta=0.03)
+            self.assertEqual((front.hangs, front.open), (True, see_through))
+            self.assertEqual(sorted(round(r.out[0]) for r in sides), [-1, 1] if rail == "bars" else [])
+            self.assertTrue(4.2 < balcony.spot[1] < 5.2)
+
+    def test_what_is_no_balcony_gets_no_lights(self):
+        found = lambda *a, **k: model_balconies(dict(parts=balcony_house(*a, **k)))  # noqa: E731
+        self.assertEqual(found(floor=0.6), [])                             # a terrace
+        landing = Model()
+        landing.box((0, 3.5, 0), (10, 7, 8), "#dddddd")
+        landing.box((0, 1.05, 4.7), (1.5, 2.1, 1.4), "#aaaaaa")
+        landing.box((0, 3.1, 5.37), (1.5, 0.06, 0.05), "#222222")
+        self.assertEqual(model_balconies(dict(parts=landing.parts)), [])   # the landing of outdoor steps
+        self.assertEqual(found(None), [])                                  # a slab without a rail
+        roof = Model()
+        roof.box((0, 3, 0), (10, 6, 8), "#dddddd")
+        for x, z, w, d in ((0, 3.95, 10, 0.1), (0, -3.95, 10, 0.1), (4.95, 0, 0.1, 8), (-4.95, 0, 0.1, 8)):
+            roof.box((x, 6.5, z), (w, 1, d), "#888888")
+        self.assertEqual(model_balconies(dict(parts=roof.parts)), [])      # the parapet of a flat roof
+        shallow = Model()
+        shallow.box((0, 3.5, 0), (10, 7, 8), "#dddddd")
+        shallow.box((0, 2.9, 4.15), (1.6, 0.2, 0.3), "#aaaaaa")
+        shallow.box((0, 4, 4.27), (1.6, 0.06, 0.05), "#222222")
+        self.assertEqual(model_balconies(dict(parts=shallow.parts)), [])   # a grille before a window
+        glazed = [((0, 4.8, 5.35), (4, 1.6, 0.04))]
+        self.assertEqual(found("board", glazed), [])
+
+    def test_flowers_and_partitions_stand_in_the_way(self):
+        def read(*extra):
+            return model_balconies(dict(parts=balcony_house("board", extra)))
+
+        [low] = read(((0, 3.8, 5.52), (3.6, 0.2, 0.2)))                    # a box of flowers in front of the board
+        self.assertFalse(low.rails[0].hangs)
+        [half] = read(((1, 4.15, 5.35), (1.9, 0.4, 0.3)))                  # flowers over one half of the rail
+        self.assertLess(max(half.rails[0].left[0], half.rails[0].right[0]), 0.05)
+        flats = read(((0, 4.3, 4.7), (0.15, 2.6, 1.5)))                    # a partition between two flats
+        self.assertEqual([round(math.dist(b.rails[0].left, b.rails[0].right), 1) for b in flats], [1.9, 1.9])
+        [post] = read(((0, 4.3, 5.35), (0.15, 2.6, 0.15)))                 # a post in line with the rail
+        self.assertEqual(len(post.rails), 2)
+
+    def test_lights_on_a_modelled_balcony_hang_on_its_rail(self):
+        rules = dict(share=1, lavish=0, recipes=["manor"], things=dict(balcony=1))
+        kinds = set()
+        for seed in range(40):
+            there = with_model(balcony_house())
+            _, files, report = homes.compile_homes(dict(rules, seed=str(seed)), there, {"house-1": "manor"})
+            [data] = files
+            rows = list(homes.ROW.iter_unpack(data))
+            kinds |= {homes.KINDS[row[6]] for row in rows}
+            for row in rows:
+                self.assertAlmostEqual(row[1] * homes.UNIT_M, 4.03, delta=0.03)
+            self.assertAlmostEqual(max(max(row[2], row[5]) for row in rows) * homes.UNIT_M, 5.45, delta=0.04)
+            self.assertEqual(report["homes with a lit balcony"], 1)
+        # No icicles and no trees where the town leaves them out of its things.
+        self.assertEqual(kinds, {"garland", "string", "swags"})
+        self.assertFalse(homes.compile_homes(dict(rules, things=dict(eaves=1)), there, {"house-1": "manor"})[2].get("homes with a lit balcony"))
+
+    def test_a_balcony_changes_nothing_else_on_a_home(self):
+        there, plain = with_model(balcony_house()), with_model(balcony_house(None))
+        things = {**homes.DEFAULTS["things"], "garden-tree": 0, "eaves": 0, "gable": 0, "icicles": 0}
+        for seed in range(30):
+            rows = [{row for data in homes.compile_homes(dict(share=1, seed=str(seed), recipes=["manor"], things=things), s, {"house-1": "manor"})[1]
+                     for row in homes.ROW.iter_unpack(data)} for s in (plain, there)]
+            self.assertTrue(rows[0] <= rows[1])
+
+    def test_each_flat_of_a_block_decides_for_itself(self):
+        block = Model()
+        block.box((0, 8, 0), (60, 16, 12), "#dddddd")
+        for floor in range(1, 5):
+            for k in range(10):
+                x, y = -27 + 6 * k, 3.0 * floor
+                block.box((x, y - 0.1, 6.6), (3, 0.2, 1.2), "#aaaaaa")
+                block.box((x, y + 0.5, 7.15), (3, 1, 0.08), "#666666")
+        block.mesh([(-1, 1, 6.05), (0, 1, 6.05), (0, 2.4, 6.05), (-1, 2.4, 6.05)], [(0, 1, 2), (0, 2, 3)], "#334455")
+        block.parts[-1]["illumination"] = "window"
+        there = dict(scene([house(1, -30, -6, 60, 12, building_type="apartments", height_m=16, floors=5)]),
+                     architecture=[dict(target="house-1", origin=[0, 0], parts=block.parts)])
+        self.assertEqual(len(model_balconies(there["architecture"][0])), 40)
+        lit = []
+        for seed in range(30):
+            report = homes.compile_homes(dict(share=1, seed=str(seed), recipes=["manor"]), there, {"house-1": "manor"})[2]
+            lit.append(sum(v for k, v in report.items() if k.endswith("on flats") and "tree" not in k))
+        self.assertLessEqual(max(lit), homes.MOST_BALCONIES)
+        self.assertTrue(3 < sum(lit) / len(lit) < 9)
+        self.assertGreater(len(set(lit)), 4)
+        without = homes.compile_homes(dict(share=1, recipes=["manor"], without=["house-1"]), there, {"house-1": "manor"})[1]
+        self.assertEqual(without, [])
 
     def test_a_build_keeps_the_homes_until_something_they_stand_on_changes(self):
         with tempfile.TemporaryDirectory() as folder:

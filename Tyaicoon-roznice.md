@@ -71,7 +71,9 @@ z nimi, nie z `8c507ac`.
 | Plik | Dlaczego się różni |
 |---|---|
 | `harness/decorations.py` | `on_post` i `on_posts`: ozdoba idzie na latarnię tam, gdzie ją rysuje scena; `paving_m`: jedna wysokość bruku dla całej grupy (u nas 0,34 m); ozdoby na domach zapamiętane między budowami |
-| `harness/festive_homes.py` | drzwi w naszych modelach; wianek, światełka przy drzwiach i na ścieżce tylko tam, gdzie są drzwi; więcej rodzajów budynków, które nie są domami |
+| `harness/festive_balconies.py` | nasz: balkony i loggie czytane z trójkątów gotowego modelu (poręcz, boki, miejsce na choinkę) |
+| `game/src/festive-homes.js` | jeden rodzaj więcej: `swags`, girlanda bez igieł, czyli żarówki na drucie w łukach |
+| `harness/festive_homes.py` | ozdoby na balkonach modeli; drzwi w naszych modelach; wianek, światełka przy drzwiach i na ścieżce tylko tam, gdzie są drzwi; więcej rodzajów budynków, które nie są domami |
 | `harness/cli.py` | podaje ozdobom skróty części sceny, z których powstaje klucz pamięci |
 | `game/src/main.js` | o ozdobach decyduje dzień pokazywanej pory roku, nie sam zegar |
 
