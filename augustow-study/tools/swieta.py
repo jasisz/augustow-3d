@@ -14,7 +14,7 @@ import random
 from pathlib import Path
 
 import napis
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Point
 from shapely.ops import unary_union
 
 STUDY = Path(__file__).resolve().parent.parent
@@ -138,8 +138,9 @@ def tree(height=7.7, foot=1.6, top=.2):
     return m
 
 
-def wings():
-    """The ornament of a lamp post: pointed petals, bright at the edge, with warm lights inside; both faces alike."""
+def wings(column=0):
+    """The ornament of a lamp post: pointed petals, bright at the edge, with warm lights inside; both faces alike. With `column`,
+    the height of its middle over the ground, it grows out of a waisted lattice of lights that stands around the post."""
     m = Model()
     petals = [[(0, -.55), (.22, -.2), (.3, .15), (.16, .5), (0, .8)], [(0, -.55), (.45, -.35), (.8, .1), (.86, .85), (.5, .45), (.3, .15)]]
     for shape in petals:
@@ -153,6 +154,14 @@ def wings():
             inside.append((.14, u, v))
     m.bulb(WARM, inside, .15)
     m.bulb("#cfe0ff", [(.14, 0, .1)], 1.5)
+    if column:
+        waist = lambda t: .24 + (.95 * (.66 - t) ** 1.4 if t < .66 else 1.5 * (t - .66) ** 1.4)  # noqa: E731   radius from the ground (0) to the petals (1)
+        for way in (-1, 1):
+            for k in range(6):
+                path = [(waist(t) * math.cos(TAU * k / 6 + way * 1.35 * t), waist(t) * math.sin(TAU * k / 6 + way * 1.35 * t), -column + .04 + (column - .4) * t) for t in [j / 12 for j in range(13)]]
+                m.tube(COOL, path, .013, 3.5, .17, .17)
+        m.tube(COOL, ring(waist(0), -column + .04, 14), .016, 3.5, .16, .17)
+        m.pool("#c4d8ff", (0, 0, -column + .05), 2.4, .3)
     return m
 
 
@@ -368,6 +377,73 @@ def flower():
     return m
 
 
+def drape(edge, top, step=.105, gap=.13):
+    """Bulbs on strings that hang from the height `top` down to edge(u), for u across the street from the post."""
+    out, u = [], edge.first
+    while u <= edge.last:
+        v, k = top - .05, 0
+        while v > edge(u):
+            out.append((0, u, v + .03 * (k % 2)))
+            v, k = v - gap, k + 1
+        u += step
+    return out
+
+
+def star_with_drape():
+    """Ulica Wojska Polskiego: a flower of six pointed petals, warm at the edge and blue inside, over a drape of cool lights that narrows to a
+    point. The post is at 0, the street toward the north of the model; the middle of the flower is at the height 0."""
+    m, c, r = Model(), .78, .66
+    at = lambda q, a: (0, c + q * math.cos(a), q * math.sin(a))  # noqa: E731
+    for k in range(6):
+        a = TAU * k / 6 + math.pi / 2
+        for size, color, bulb in ((1, "#ffb46a", "#ffc98a"), (.62, "#8fb0ff", "#a9c2ff")):
+            m.tube(color, smooth([at(.12, a), at(.36 * size, a + .42), at(r * size, a), at(.36 * size, a - .42), at(.12, a)], 4), .015, 4, .08, .18, bulb)
+        b = a + TAU / 12                                   # the small frosty twigs between the petals
+        m.tube(COOL, [at(.2, b), at(.58, b)], .011, 3, .1, .16)
+        for q in (.36, .47):
+            for s in (-1, 1):
+                m.tube(COOL, [at(q, b), at(q + .12, b + s * .2)], .009, 3, .08, .14)
+    m.bulb("#dfe8ff", [(0, c, 0)], 1.6)
+    top, low, half = -.45, -2.75, .55
+    m.tube(COOL, [(0, c - half, top), (0, c - half, -1.75), (0, c, low), (0, c + half, -1.75), (0, c + half, top)], .014, 3.5, .1, .17)
+
+    def edge(u):
+        return -1.75 - (1 - abs(u - c) / half) * (-1.75 - low)
+    edge.first, edge.last = c - half + .1, c + half - .09
+    m.bulb("#b9ccff", drape(edge, top), .17)
+    for h in (.12, -.62):                                  # the arms that hold it
+        m.tube("#3a3d42", [(0, 0, h), (0, c - half + .02, h)], .02, 0)
+    return m
+
+
+def snowflake_with_sail():
+    """Ulica 3 Maja: a golden snowflake on a sail of cool lights: straight along the post, its outer edge bent down to the post."""
+    m, c, r = Model(), .72, .52
+    at = lambda q, a: (0, c + q * math.cos(a), q * math.sin(a))  # noqa: E731
+    for k in range(8):
+        a = TAU * k / 8
+        long = r if k % 2 == 0 else r * .8
+        m.tube("#ffc56a", [at(.05, a), at(long, a)], .014, 4, .07, .18, "#ffd08a")
+        for q in (.5, .74):
+            for s in (-1, 1):
+                m.tube("#ffc56a", [at(long * q, a), at(long * (q + .24), a + s * .3)], .011, 4, .06, .16, "#ffd08a")
+    m.bulb("#ffe2b0", [(0, c, 0)], 1.5)
+    top, low, wide = -.18, -3.05, 1.55
+    curve = smooth([(wide, top + .1), (1.12, -.75), (.62, -1.75), (.2, -2.6), (.12, low)], 6)
+    m.tube("#fff0cf", [(0, u, v) for u, v in curve], .017, 4, .08, .19, "#fff0d2")
+    m.tube(COOL, [(0, .12, top), (0, .12, low)], .013, 3.5, .1, .17)
+    m.tube(COOL, [(0, .12, top), (0, wide, top + .1)], .013, 3.5, .1, .17)
+
+    def edge(u):
+        a, b = next((p, q) for p, q in zip(curve, curve[1:]) if q[0] <= u <= p[0])
+        return b[1] + (a[1] - b[1]) * (u - b[0]) / ((a[0] - b[0]) or 1)
+    edge.first, edge.last = .22, wide - .12
+    m.bulb("#b9ccff", drape(edge, top), .17)
+    for h in (top, -1.5):
+        m.tube("#3a3d42", [(0, 0, h), (0, .14, h)], .02, 0)
+    return m
+
+
 def crown_on_post():
     """A crown on a lamp post: a drum of warm strings, spruce twigs with red baubles above it and icicles of light below."""
     m, r = Model(), .62
@@ -465,6 +541,14 @@ PARK = [post(*p) for p in (
 SQUARE = [post(*p) for p in ((22.978741, 53.843274), (22.978944, 53.84342), (22.9791511, 53.8435558), (22.979438, 53.843774), (22.979676, 53.843944), (22.979946, 53.844138))]
 TREE, SLEIGH, WREATH, FOUNTAIN = (22.978797, 53.843366), (22.979037, 53.843672), (22.978746, 53.843319), (22.977993, 53.844219)
 # One garland around the whole market: the park side by side with the streets, and back along the maples of the square.
+# The posts on the side of the houses carry petals too, without the lattice, and a second garland from post to post (seen from the south corner).
+HOUSES = [post(*p) for p in ((22.978751, 53.843033), (22.978969, 53.843229), (22.979199, 53.843396), (22.979378, 53.843521), (22.97963, 53.843704), (22.979762, 53.843797), (22.980005, 53.843965))]
+# Three streets with an ornament on every other post of each side. How far they reach is read from the pictures only as "to the end of the view".
+STREETS = {
+    "gwiazda": (5.9, [(22.9710, 53.8364), (22.9787, 53.8431)], ("beton-9", "nowa", "rynek"), "Wojska Polskiego"),
+    "sniezynka": (5.7, [(22.9804, 53.8440), (22.9903, 53.8404)], ("maja",), "3 Maja"),
+    "korona": (4.5, [(22.9807, 53.8443), (22.9837, 53.8465)], ("rynek",), "Mostowa"),
+}
 LOOP = [*PARK[:19], *reversed(SQUARE), PARK[0]]
 WINGED = [PARK[k] for k in (0, 22, 21, 20, 19, 18)] + SQUARE
 # The young maples along the flower beds of the square.
@@ -480,12 +564,43 @@ YOUNG = [(22.979186, 53.843519), (22.97912, 53.843479), (22.97909, 53.843443), (
          (22.978888, 53.843302), (22.978831, 53.843261), (22.979563, 53.843815), (22.979709, 53.843909), (22.979808, 53.843987), (22.979873, 53.84403)]
 
 
+def streets():
+    """{model: [(post, bearing of the street from it)]}: every other post on each side, along the line of the street in the lamp list's OSM extract."""
+    lines = json.loads((STUDY / "festive-streets.json").read_text())
+    out = {}
+    for name, (_, (first, last), kinds, street) in STREETS.items():
+        axis = [(x * KX, y * KY) for x, y in lines[street]]
+        line = LineString(axis)
+        lo, hi = sorted(line.project(Point(x * KX, y * KY)) for x, y in (first, last))
+        sides = {-1: [], 1: []}
+        for row in lamps:
+            x, y, kind = row[:3] if isinstance(row, list) else (row["lon"], row["lat"], row["type"])
+            p = Point(x * KX, y * KY)
+            s = line.project(p)
+            if kind not in kinds or not lo <= s <= hi or p.distance(line) > 9.5:
+                continue
+            q, ahead = line.interpolate(max(0, s - 30)), line.interpolate(s + 30)
+            side = 1 if (ahead.x - q.x) * (p.y - q.y) - (ahead.y - q.y) * (p.x - q.x) > 0 else -1
+            along = math.degrees(math.atan2(ahead.x - q.x, ahead.y - q.y))
+            sides[side].append((s, (x, y), round((along + 90 * side) % 360, 1)))
+        out[name] = []
+        for rows in sides.values():
+            last_s = -99
+            for s, p, turn in sorted(rows):
+                if s - last_s >= 42:                       # posts stand 25 to 35 m apart on a side
+                    out[name].append((p, turn))
+                    last_s = s
+    return out
+
+
 def main():
-    models = {"choinka": tree(), "skrzydla": wings(), "fontanna": light_fountain(), "sanie": sleigh(), "wianek": greeting()}
+    models = {"choinka": tree(), "skrzydla": wings(4.3), "fontanna": light_fountain(), "sanie": sleigh(), "wianek": greeting()}
     sites = [dict(model="choinka", at=TREE), dict(model="fontanna", at=FOUNTAIN), dict(model="sanie", at=SLEIGH, turn_deg=-52), dict(model="wianek", at=WREATH, turn_deg=32)]
     axis = bearing(SQUARE[0], SQUARE[-1])
     for k, p in enumerate(WINGED):                         # across the square, so that they show along it
-        sites.append(dict(model="skrzydla", at=p, standing_m=4.3, turn_deg=round(axis + (90 if k % 2 else -90) - 90 + 90, 1)))
+        sites.append(dict(model="skrzydla", on_post=True, at=p, standing_m=4.3, turn_deg=round(axis + (90 if k % 2 else -90) - 90 + 90, 1)))
+    models["skrzydla-bez-kolumny"] = wings()
+    sites += [dict(model="skrzydla-bez-kolumny", on_post=True, at=p, standing_m=4.6, turn_deg=round(axis + 90, 1)) for p in HOUSES[1:]]
     trees = json.loads((STUDY / "trees.json").read_text())["trees"]
     for k, p in enumerate(YOUNG):
         near = min(trees, key=lambda t: math.hypot((t[0] - p[0]) * KX, (t[1] - p[1]) * KY))
@@ -496,21 +611,24 @@ def main():
         sites.append(dict(model=name, at=near[:2]))
     models.update(bombka=bauble(), kwiat=flower(), zlota=golden_tree(), pochylona=bent_tree())
     sites += [dict(model="bombka", at=BAUBLE, turn_deg=-55), dict(model="zlota", at=GOLDEN, turn_deg=-42)]
-    sites += [dict(model="kwiat", at=post(*p), standing_m=2.55, turn_deg=water) for p, water in FLOWERS]
+    sites += [dict(model="kwiat", on_post=True, at=post(*p), standing_m=2.55, turn_deg=water) for p, water in FLOWERS]
     models["korona"] = crown_on_post()
-    sites += [dict(model="korona", at=post(*p), standing_m=3.0) for p in CROWNED]
+    sites += [dict(model="korona", on_post=True, at=post(*p), standing_m=3.0) for p in CROWNED]
+    models.update(gwiazda=star_with_drape(), sniezynka=snowflake_with_sail())
+    for name, places in streets().items():
+        sites += [dict(model=name, on_post=True, at=p, standing_m=STREETS[name][0], turn_deg=turn) for p, turn in places]
     u, d = 6.6, -2.3                                       # metres along the letters toward the south-east, and behind them
     a = math.radians(napis.TURN)
     east, north = u * math.cos(a) - d * math.sin(a), -u * math.sin(a) - d * math.cos(a)
     sites.append(dict(model="pochylona", at=(round(NAME[0] + east / KX, 6), round(NAME[1] + north / KY, 6)), turn_deg=napis.TURN))
-    string = dict(height_m=4.7, sag_m=.7, every_m=.7, color="#ffe2b0", size_m=.95)
+    string = dict(on_posts=True, height_m=4.7, sag_m=.7, every_m=.7, color="#ffe2b0", size_m=.95)
     document = {
         "version": 1, "from": "12-05", "to": "02-02",
         "note": "Lit on 5 December (city events page, 2026). The last day is an assumption: Candlemas, when Christmas trees traditionally go in Poland.",
         "evidence": __doc__.split("\n\n")[2].replace("\n", " "),
         "sources": [{"name": "Augustów Online: relacja z rozświetlenia Rynku Zygmunta Augusta, 5 grudnia 2026 (tylko obejrzana)", "url": "https://www.facebook.com/augustowonline", "date": "2026-12-05", "license": "Bez wykorzystania zdjęć", "status": "Observed"}],
         "models": {k: m.json() for k, m in models.items()}, "sites": sites,
-        "strings": [dict(string, path=LOOP)]}
+        "strings": [dict(string, path=LOOP), dict(string, path=HOUSES)]}
     text = json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n"
     (STUDY / "festive.json").write_text(text)
     print(len(sites), "places,", sum(len(b["at"]) for s in sites for b in document["models"][s["model"]].get("bulbs", ())), "bulbs,", len(text) // 1000, "kB")

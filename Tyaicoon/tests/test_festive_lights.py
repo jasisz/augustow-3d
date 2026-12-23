@@ -30,6 +30,13 @@ class FestiveLightsTests(unittest.TestCase):
         self.assertEqual(out["sites"][-1][0], "string-0")
         self.assertEqual(len(out["models"]["string-0"]["bulbs"][0]["at"]), 3 * 10)
 
+    def test_a_decoration_on_a_post_goes_to_the_drawn_lamp(self):
+        site = dict(model="star", at=[0.00001, 0], on_post=True)
+        out = compile_festive(document(sites=[site]), BBOX, FLAT, [(0.00003, 0), (0.0005, 0)])
+        self.assertAlmostEqual(out["sites"][0][1], 0.00003 * 111320, places=1)
+        with self.assertRaisesRegex(ValueError, "No lamp post"):
+            compile_festive(document(sites=[site]), BBOX, FLAT, [(0.0005, 0)])
+
     def test_mistakes_are_refused(self):
         for wrong in (
             document(version=2),

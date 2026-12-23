@@ -667,7 +667,7 @@ The game draws each kind of lamp of a tile as one instanced mesh ([lamp-models.j
 `festive_file` names a file of the study with the decorations that a town puts up for some weeks of the year: `from` and `to` (`MM-DD`, both included, New Year may lie between them), `models`, `sites` and `strings`.
 
 - A model is in metres, `[east, north, up]`, and has `solids` (`color`, `glow`, `vertices`, triangular `faces`), `tubes` (`color`, `radius_m`, `glow`, `path`), `bulbs` (`color`, `size_m`, `at`: a list of points) and `pools` of light on the ground (`color`, `radius_m`, `strength`, `at`).
-- A site puts a `model` `at` a longitude and latitude, turned clockwise by `turn_deg` and raised by `standing_m`.
+- A site puts a `model` `at` a longitude and latitude, turned clockwise by `turn_deg` and raised by `standing_m`. With `on_post` it goes to the nearest lamp as the scene draws it; `on_posts` does the same for a string.
 - A string of bulbs hangs along its `path` of posts at `height_m`, with `sag_m` between two posts and a bulb `every_m`.
 
 The build puts everything on the ground of the scene in one small file (`festive-….json`). The game asks for it only when the day shown lies in the season, and draws all of it in three draws; the light comes on with the street lamps ([festive-lights.js](../game/src/festive-lights.js)).

@@ -14,6 +14,7 @@ from .scene_tiles import elevation
 PAVED_M = 0.34            # paving is drawn this much above the measured ground (game/src/street-space.js)
 _DAY = re.compile(r"(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
 _COLOR = re.compile(r"#[0-9a-f]{6}")
+POST_M = 4.5             # a decoration on a post goes to the drawn lamp, which may stand this far from its surveyed place
 PARTS = {"solids", "tubes", "bulbs", "pools"}
 
 
@@ -65,7 +66,8 @@ def hang(a, b, sag_m, every_m):
     ]
 
 
-def compile_festive(document, bbox, terrain):
+def compile_festive(document, bbox, terrain, lamps=()):
+    """`lamps`: longitude and latitude of the lamps as the scene draws them, for sites and strings `on_posts`."""
     if document.get("version") != 1:
         raise ValueError("Unknown version of the festive lights")
     if any(not isinstance(document.get(k), str) or not _DAY.fullmatch(document[k]) for k in ("from", "to")):
@@ -80,19 +82,30 @@ def compile_festive(document, bbox, terrain):
         x, z = frame.project(lon, lat)
         return x, elevation(terrain, datum, lon, lat) + PAVED_M, z
 
+    posts = [frame.project(*p) for p in lamps]
+
+    def place(at, on_posts):
+        x, y, z = ground(*at)
+        if on_posts:
+            near = min(range(len(posts)), key=lambda k: math.dist(posts[k], (x, z)), default=None)
+            if near is None or math.dist(posts[near], (x, z)) > POST_M:
+                raise ValueError(f"No lamp post near {at[0]}, {at[1]}")
+            x, y, z = ground(*lamps[near])
+        return x, y, z
+
     models = {name: compile_model(m) for name, m in document["models"].items()}
     sites = []
     for site in document["sites"]:
         if site["model"] not in models:
             raise ValueError(f"No festive model {site['model']!r}")
-        x, y, z = ground(*site["at"])
+        x, y, z = place(site["at"], site.get("on_post"))
         sites.append([site["model"], round(x, 2), round(y + site.get("standing_m", 0), 2), round(z, 2), site.get("turn_deg", 0)])
     for k, string in enumerate(document.get("strings", ())):
-        posts = [ground(*p) for p in string["path"]]
-        if len(posts) < 2:
+        stops = [place(p, string.get("on_posts")) for p in string["path"]]
+        if len(stops) < 2:
             raise ValueError("A string of lights needs two posts or more")
-        x0, y0, z0 = posts[0]
-        local = [(x - x0, z0 - z, y - y0 + string["height_m"]) for x, y, z in posts]
+        x0, y0, z0 = stops[0]
+        local = [(x - x0, z0 - z, y - y0 + string["height_m"]) for x, y, z in stops]
         tubes, bulbs = [], []
         for a, b in zip(local, local[1:]):
             line = hang(a, b, string["sag_m"], string["every_m"])
@@ -108,4 +121,5 @@ def festive_lights(context, scene):
     document = json.loads(context.reference(context.config["festive_file"]).read_text())
     known = {s.get("url") for s in scene["sources"]}
     scene["sources"] = scene["sources"] + [s for s in document.get("sources", ()) if s.get("url") not in known]
-    return compile_festive(document, scene["bbox"], scene["terrain"])
+    lamps = [f["geometry"]["coordinates"] for f in (scene.get("street_lighting") or {}).get("features", ())]
+    return compile_festive(document, scene["bbox"], scene["terrain"], lamps)
