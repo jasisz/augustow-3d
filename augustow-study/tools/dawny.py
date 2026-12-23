@@ -819,7 +819,7 @@ def main():
         if tags(node).get("natural") == "tree" and near(*nodes[node.get("id")]):
             root.remove(node)
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
-    for name in ("stories_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file", "osm_signals"):
+    for name in ("stories_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file", "osm_signals", "street_lamps"):
         area.pop(name, None)
     area.setdefault("gone_ways", []).append(dict(way="1314900512", evidence="The Soviet war cemetery opened in 1949, after this view."))
     area.update(id="augustow-dawny", title="Domy Augustowa · dawniej", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,

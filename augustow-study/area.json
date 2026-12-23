@@ -129574,6 +129574,19 @@
  "memorial_ways": [
   "245181985"
  ],
+ "street_lamps": {
+  "file": "street-lamps.json",
+  "rows": {
+   "service": {
+    "spacing_m": 40,
+    "type": "nowa"
+   },
+   "trunk": {
+    "spacing_m": 40,
+    "type": "nowa"
+   }
+  }
+ },
  "woodland_origin": [
   22.98,
   53.845
