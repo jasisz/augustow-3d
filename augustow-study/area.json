@@ -106455,7 +106455,9 @@
     "roof_color": "#8b8a87",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building by itself: the garage under the terrace of the neighbouring house, modelled with it on way 440237659 (Street View, August 2024)."
   },
   "building-osm-way-440236484": {
    "height_m": 4.7,
@@ -129379,7 +129381,9 @@
     "roof_color": "#94908b",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not standing: 0 m above ground over nearly the whole outline in the GUGiK surface model and an open garden with stacks of firewood on Street View of August 2024, though the map still has it."
   },
   "building-osm-way-440237606": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
