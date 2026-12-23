@@ -552,3 +552,10 @@ Bez światła:
 - [ ] **Most drogowy nad Nettą** (ten widoczny z bulwaru): na zdjęciu z grudnia 2026 filary białoróżowe i zielona krawędź pomostu, na starszych zdjęciach żółta krawędź i kolorowe filary. Barwy się zmieniają; mosty rysuje silnik, więc trzeba by osobnego pola dla mostów.
 - [ ] **Napis #AUGUSTÓW nad Nettą** (węzeł 9941109809): białe litery z lampami w podłożu, zimne białe światło od dołu (zdjęcia na augustow.pl). Nie ma jeszcze modelu.
 - Bez zdjęcia z podświetleniem, więc ciemne: kolumna Zygmunta Augusta, fontanna, kościół Matki Boskiej Częstochowskiej, Stara Poczta, budynek Zarządu Wodnego, pałac na wodzie.
+
+## Latarnie (2026-12-23, `tools/latarnie.py`)
+Zrobione w „Dziś”: położenie z mapy uzbrojenia terenu (KIUT), rodzaj z miejskiego audytu oświetlenia i ze Street View. „Dawniej” bez latarni.
+- [ ] Latarnie na podwórkach i przy alejkach (`podworze`, `alejka`) mają wygląd szacowany z rodzaju drogi. Do obejrzenia: osiedla, park przy bazylice, Oficerski Yacht Club.
+- [ ] Audyt podaje słup i wysokość każdej lampy z jej numerem. Jego załącznik 3 to schemat rozmieszczenia opraw; jeśli ma numery, można by dopasować lampy po kolei, a nie ulicami.
+- [ ] Ozdobne latarnie: wysokość zmierzona na Street View z dokładnością do około metra.
+- [ ] „Dawniej”: dawne zdjęcia z latarniami nie były jeszcze przeglądane.

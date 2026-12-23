@@ -608,6 +608,40 @@ Use feeds with routes, trips, stops, explicit arrival and departure times, and c
 
 Where the OpenStreetMap stops carry the feed's `stop_id` in a tag, name that tag in the area's `transit` object, for example `"platform_ref_tag": "ref"`. The [lane sequences](MUNICIPAL.md) then link each call to its mapped platform. Shapes that only trams or trains use get no lane sequence: they stay on the timetable's shape.
 
+### Street lamps
+
+A city with a municipal lamp register reads it through `street_lighting_file` ([MUNICIPAL.md](MUNICIPAL.md)). Without one, set `street_lamps` to light the streets of an area ([street_lamps.py](../harness/street_lamps.py)). `true` draws the lamps mapped in OpenStreetMap (`highway=street_lamp`). An object adds two more sources:
+
+```json
+"street_lamps": {
+  "osm": true,
+  "file": "street-lamps.json",
+  "rows": {"residential": {"spacing_m": 35, "side": "alternate"}}
+}
+```
+
+- `file` is a list of lamps the study has reviewed, from field notes, an open data set or a public map. It wins over a mapped lamp within 4 m.
+- `rows` estimates lamps along the ways of a street class that carry `lit=yes`, at `spacing_m`, on one `side` (`left`, `right`, `both` or `alternate`, seen along the way), `setback_m` from the edge (0.8). It leaves out places near a known lamp. A way without `lit`, or with `lit=no`, gets none.
+
+```json
+{
+  "sources": {"walk": {"name": "Evening walk", "url": "https://example.org/walk", "date": "2026-03-01"}},
+  "types": {
+    "old-town": {"style": "crook", "material": "black", "height_m": 7, "kelvin": 3000, "evidence": "Observed",
+      "heads": [{"height_m": 7}, {"height_m": 6, "turn": 180, "role": "path"}]}
+  },
+  "defaults": {"source": "walk", "evidence": "Observed"},
+  "columns": ["lon", "lat", "type"],
+  "lamps": [[25.0012, 54.0034, "old-town"]]
+}
+```
+
+A `type` has a `style`: `pendant` (a mast with an arm), `bowl` (a lantern on a post), `twin-lantern`, `globe-cluster`, `crook` (a swan neck with a bell-shaped lantern) or `crook-globe` (the same with a globe). `material` is `steel`, `galvanized`, `concrete`, `painted` or `black`. Each of its `heads` can hang at a height of its own, be turned from the street by `turn` degrees and light the `roadway` or a `path`. The types `roadway` and `path` are built in. A lamp can also give its `bearing`, `id`, `source` and `evidence`.
+
+Every lamp keeps `positionEvidence` and `positionSource`, and its bearing, height, look and colour have an evidence of their own. A lamp faces the carriageway it stands at. A pole that falls on a drawn street is moved to its edge, because mapped widths are often estimates, and `positionMoved` says by how much. A lamp just inside the water comes ashore or onto its pier. One inside a building or farther out in the water is left out. The build reports the counts as `street_lighting` in the metrics. State only what a source shows: a row estimated from the spacing of one street is `Estimated`, however likely it is.
+
+The game draws each kind of lamp of a tile as one instanced mesh ([lamp-models.js](../game/src/lamp-models.js)). At dusk it also loads `streetLamps`, one small file with every lamp of the area as a point of light ([lamp-points.js](../game/src/lamp-points.js)). The points take over where the posts are too thin to see, on every tile level and beyond the loaded tiles. An area without the setting builds and draws as before.
+
 ## Check open water
 
 The `water` stage follows terrain corrections. It uses mapped surfaces and channels. Add [water checks and a seasonal service](WATER.md) for a waterfront. Use `./city water harbor-tiles --expect-surface harbour` to check the packaged geometry. Ornamental fountains have their own builder.

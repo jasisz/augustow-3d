@@ -4,11 +4,11 @@
 // across). Each pool uses the same lamp model and weight as street-lighting.js lightField().paint, averaged
 // over sub-samples at the leaf spacing inside every coarse texel, so the light a texel receives matches the
 // mean of the leaf texels it covers (Class B: a box-filtered field, as a mip level would be).
-import {lampParts} from './street-lighting.js';
+import {lampParts, townPool} from './street-lighting.js';
 
 const LEAF_TEXEL = 0.8;
 
-export function coarseLightField(lamps, {project, elevation, rect: [x0, z0, x1, z1], texel}) {
+export function coarseLightField(lamps, {project, elevation, rect: [x0, z0, x1, z1], texel, town = false}) {
   texel = Math.max(LEAF_TEXEL, texel, (x1 - x0) / 2048, (z1 - z0) / 2048);
   const nx = Math.max(1, Math.ceil((x1 - x0) / texel)), nz = Math.max(1, Math.ceil((z1 - z0) / texel));
   const sub = Math.min(8, Math.max(1, Math.ceil(texel / LEAF_TEXEL)));
@@ -45,7 +45,8 @@ export function coarseLightField(lamps, {project, elevation, rect: [x0, z0, x1, 
       }
     }
   }
-  for (const f of lamps) lampParts(f, {project, elevation, decks: []}, null, enqueue);
+  const add = town ? (key, ...pool) => enqueue(key, ...townPool(pool)) : enqueue;
+  for (const f of lamps) lampParts(f, {project, elevation, decks: []}, null, add);
   const pixels = new Uint8Array(nx * nz * 4);
   const light = new Float32Array(nx * rows * 3);
   for (let b = 0; b < bands.length; b++) {
