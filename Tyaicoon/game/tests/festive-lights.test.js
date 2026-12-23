@@ -43,3 +43,18 @@ test('the file is asked for in its season only, once, and hides again after it',
   lights.update(700);
   assert.ok(!lights.group.visible);
 });
+
+test('a file that is missing for a moment is asked for again', async () => {
+  let asked = 0;
+  const later = [], parent = new THREE.Group();
+  const lights = createFestiveLights({reference: season, baseUrl: 'https://example.org/', parent, day: () => '2026-12-24', wait: f => later.push(f),
+    load: async () => ++asked === 1 ? {ok: false, status: 404} : {ok: true, json: async () => file}});
+  await lights.update(700);
+  await lights.update(700);
+  assert.equal(asked, 1);
+  assert.equal(lights.group, null);
+  later.shift()();
+  await lights.update(700);
+  assert.equal(asked, 2);
+  assert.ok(lights.group.visible);
+});

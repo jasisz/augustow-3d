@@ -152,9 +152,9 @@ const poolMaterial = uniforms => new THREE.ShaderMaterial({
 });
 
 // `day()` is the day shown, YYYY-MM-DD, or null for a view without one.
-export function createFestiveLights({reference, baseUrl, parent, day, render = () => {}, load = fetch}) {
+export function createFestiveLights({reference, baseUrl, parent, day, render = () => {}, load = fetch, wait = setTimeout}) {
   const uniforms = {pixels: {value: 700}, power: {value: 0}};
-  let group = null, lit = [], asked = false;
+  let group = null, lit = [], asked = false, failed = 0;
   const show = () => {
     if (!group) return;
     group.visible = inSeason(day(), reference);
@@ -175,7 +175,9 @@ export function createFestiveLights({reference, baseUrl, parent, day, render = (
       parent.add(group);
       render();
     } catch (error) {
-      console.warn('Festive lights unavailable', error);
+      // Just after a release a file can be missing for a moment: ask again, a few times and ever later.
+      if (++failed < 5) wait(() => { asked = false; render(); }, 2000 * failed);
+      else console.warn('Festive lights unavailable', error);
     }
   }
   return {
