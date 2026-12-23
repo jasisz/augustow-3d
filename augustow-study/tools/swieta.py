@@ -287,6 +287,138 @@ def crown(height=5.6, width=3.4, count=240, seed=0):
     return m
 
 
+def twigs(m, places, count, reach, seed=5):
+    """Spruce twigs: thin green blades that stand out from the given places."""
+    q = random.Random(seed)
+    V, F = [], []
+    for x, y, h, dx, dy, dh in places:
+        for _ in range(count):
+            d = [dx + q.uniform(-.7, .7), dy + q.uniform(-.7, .7), dh + q.uniform(-.5, .5)]
+            size = math.sqrt(sum(v * v for v in d)) or 1
+            d = [v / size * reach * q.uniform(.6, 1) for v in d]
+            side = (-d[1] * .28, d[0] * .28, .05)
+            k = len(V)
+            V += [(x - side[0], y - side[1], h - side[2]), (x + side[0], y + side[1], h + side[2]), (x + d[0], y + d[1], h + d[2])]
+            F.append((k, k + 1, k + 2))
+    m.solid("#2b5a2f", V, F, .12)
+
+
+def bauble(r=1.95):
+    """The glass ball to walk through: a round frame of white lights, two broad rims of silver tinsel edged in gold and red, a red
+    ribbon over the top with its tails on the ground and a bow. The way through runs north to south."""
+    m = Model()
+    mid, cut = 1.36, 1.2                                   # the ball is cut flat at the ground and at both doors
+    door = math.sqrt(r * r - cut * cut)
+    low = math.asin(min(1, mid / r))
+    for k in range(-9, 10):                                # the frame between the doors: hoops of white lights
+        y = cut * k / 9
+        q = math.sqrt(r * r - y * y)
+        a0 = -math.asin(min(1, mid / q))
+        path = [(q * math.cos(a), y, mid + q * math.sin(a)) for a in [a0 + (math.pi - 2 * a0) * t / 30 for t in range(31)]]
+        m.tube("#dfe6ee", path, .014, 1.2, .17 if k % 3 else .1, .16, "#e6f0ff")
+    for a in [low * -.6 + (math.pi + low * 1.2) * t / 12 for t in range(13)]:
+        m.tube("#dfe6ee", [(math.sqrt(r * r - y * y) * math.cos(a), y, max(.03, mid + math.sqrt(r * r - y * y) * math.sin(a))) for y in [cut * k / 6 for k in range(-6, 7)]], .014, .9)
+    for s in (-1, 1):                                      # the rims of the doors
+        y, inner, outer = s * cut, door - .28, door + .12
+        a0 = -math.asin(min(1, mid / outer)) + .03
+        arc = [a0 + (math.pi - 2 * a0) * t / 40 for t in range(41)]
+        at = lambda q, a, d=0, y=y: (q * math.cos(a), y + d, max(.02, mid + q * math.sin(a)))  # noqa: E731
+        for color, q0, q1, d, glow in (("#8f949c", inner, outer, .06 * s, .5), ("#a3130f", outer, outer + .09, .02 * s, .7), ("#a3130f", inner - .07, inner, 0, .7)):
+            V = [at(q, a, d) for a in arc for q in (q0, q1)]
+            m.solid(color, V, [f for k in range(40) for f in ((2 * k, 2 * k + 1, 2 * k + 3), (2 * k, 2 * k + 3, 2 * k + 2))], glow)
+        for q in (inner, outer):
+            m.tube(GOLD, [at(q, a, .08 * s) for a in arc], .024, 4, .08, .2, "#ffc650")
+        m.bulb("#e6f2ff", [at(R.uniform(inner + .05, outer - .05), R.choice(arc), .1 * s) for _ in range(46)], .22)
+    over = [(q * math.cos(a), q * math.sin(a) + mid) for q, a in [(r + .05, math.pi * t / 24) for t in range(25)]]
+    tail = [(2.05, 1.0), (2.3, .5), (2.9, .2), (3.8, .08)]  # the ribbon from the one side over the top and down to the ground
+    line = [*reversed([(-x, h) for x, h in tail]), *reversed(over), *tail]
+    for w0, w1 in ((-.2, .2),):
+        V = [(x, y, h) for x, h in line for y in (w0, w1)]
+        n = len(line)
+        m.solid("#b0120e", V, [f for k in range(n - 1) for f in ((2 * k, 2 * k + 1, 2 * k + 3), (2 * k, 2 * k + 3, 2 * k + 2))], .8)
+        for y in (w0, w1):
+            m.tube(GOLD, [(x, y, h + .02) for x, h in line], .02, 4, .09, .19, "#ffc650")
+        m.bulb("#fff0e0", [(x, R.uniform(-.15, .15), h + .03) for x, h in smooth(line, 3)], .2)
+    top = mid + r + .05
+    for s in (-1, 1):                                      # the bow
+        loop = smooth([(0, .05), (.35, .5), (.85, .62), (1.0, .3), (.6, .08), (0, .05)], 4)
+        for y in (-.14, .14):
+            m.solid("#b0120e", [(s * x, y, top + h) for x, h in loop], [(0, k, k + 1) for k in range(1, len(loop) - 1)], .8)
+            m.tube(GOLD, [(s * x, y * 1.15, top + h) for x, h in loop], .02, 4, .09, .19, "#ffc650")
+        m.bulb("#fff0e0", [(s * R.uniform(.2, .85), R.choice((-.17, .17)), top + R.uniform(.12, .45)) for _ in range(16)], .2)
+    m.pool("#ffd9a0", (0, 0, .05), 5.5, .55)
+    return m
+
+
+def flower():
+    """The ornament of a lamp post on the boulevard: a snow flower with a tail that narrows down along the post."""
+    m = Model()
+    x, c = .16, (.62, 1.0)
+    for k in range(8):
+        a = TAU * k / 8
+        tip = lambda q, d, a=a: (x, c[0] + q * math.cos(a + d), c[1] + q * math.sin(a + d))  # noqa: E731
+        m.tube("#fff3dc", smooth([tip(.1, 0), tip(.34, .3), tip(.55, 0), tip(.34, -.3), tip(.1, 0)], 4), .014, 4, .08, .17, "#fff0d2")
+    m.tube(COOL, [(x, c[0] + p, c[1] + q) for p, q, _ in ring(.18, 0, 12)], .014, 4, .08, .17)
+    for s, reach in ((-1, .3), (1, .62)):                  # the two edges of the tail
+        m.tube(COOL, [(x, u, v) for u, v in smooth([(c[0] + (.1 if s < 0 else .5) * 1, .55), (reach + .12, .1), (.2 + .06 * s, -.6), (.1, -1.35)], 5)], .016, 4, .09, .18)
+    for v, u, q in ((.25, .55, .17), (-.12, .42, .13), (-.45, .3, .1), (-.75, .22, .07)):
+        m.tube("#fff3dc", [(x, u + a, v + b) for a, b, _ in ring(q, 0, 10)], .012, 4, .08, .16, "#fff0d2")
+    m.bulb("#e9f1ff", [(x, *c), (x, .45, .1)], 1.4)
+    return m
+
+
+def crown_on_post():
+    """A crown on a lamp post: a drum of warm strings, spruce twigs with red baubles above it and icicles of light below."""
+    m, r = Model(), .62
+    for h in (0, .34):
+        m.tube(GOLD, ring(r, h, 24), .026, 4, .07, .2, "#ffc650")
+    m.bulb(WARM, [(r * math.cos(TAU * k / 30), r * math.sin(TAU * k / 30), h) for k in range(30) for h in (.09, .17, .25)], .15)
+    for k in range(18):
+        a, long = TAU * k / 18, R.uniform(.45, 1.25)
+        drop = [(r * math.cos(a), r * math.sin(a), 0), (r * math.cos(a) + .02, r * math.sin(a) - .02, -long / 2), (r * math.cos(a), r * math.sin(a), -long)]
+        m.tube("#b9853a", drop, .006, .6, .13, .17, WARM)
+    spots = [(.45 * math.cos(TAU * k / 14), .45 * math.sin(TAU * k / 14), .36 + .18 * (k % 3), .6 * math.cos(TAU * k / 14), .6 * math.sin(TAU * k / 14), .9) for k in range(14)]
+    twigs(m, spots, 13, .55)
+    m.bulb(WARM, [(R.uniform(-.75, .75), R.uniform(-.75, .75), R.uniform(.45, 1.0)) for _ in range(34)], .15)
+    m.bulb("#ff4030", [(.6 * math.cos(TAU * k / 7), .6 * math.sin(TAU * k / 7), .62) for k in range(7)], .24)
+    return m
+
+
+def golden_tree():
+    """A tree of golden rods with garlands on three hoops and a bench of light before it, to the south."""
+    m = Model()
+    m.lathe("#8d8a84", [(.55, 0), (.55, .5), (0, .5)], 14)
+    trunk = [(.3, .5), (.13, 1.7), (.1, 6.1)]
+    for k in range(8):
+        a = TAU * k / 8
+        m.tube(ROD, [(q * math.cos(a), q * math.sin(a), h) for q, h in trunk], .016, 1.2, .16, .17, WARM)
+    q = random.Random(9)
+    for r0, h0, r1, h1 in ((1.15, 3.0, .28, 4.5), (.9, 4.2, .22, 5.4), (.6, 5.2, .06, 6.3)):
+        m.tube(ROD, ring(r0, h0, 24), .02, 1.4, .1, .2, WARM)
+        for k in range(28):
+            a = TAU * k / 28
+            m.bulb(WARM, along([(r0 * math.cos(a), r0 * math.sin(a), h0), (r1 * math.cos(a), r1 * math.sin(a), h1)], .16), .14)
+        n = round(26 * r0) + 6
+        twigs(m, [(r0 * math.cos(TAU * k / n), r0 * math.sin(TAU * k / n), h0, math.cos(TAU * k / n) * .5, math.sin(TAU * k / n) * .5, .15) for k in range(n)], 10, .26)
+        m.bulb("#ffb648", [((r0 + .12) * math.cos(TAU * k / 9), (r0 + .12) * math.sin(TAU * k / 9), h0 + q.uniform(-.1, .1)) for k in range(9)], .26)
+    m.bulb("#ffe7b5", [(0, 0, 6.5)], 1.0)
+    back, y = [(-1.05, 1.32), (-.75, 1.36), (-.35, 1.58), (0, 1.66), (.35, 1.58), (.75, 1.36), (1.05, 1.32)], -1.5
+    for d in (0, .2):
+        m.tube(ROD, [(u, y, v - d) for u, v in smooth(back, 5)], .026, 1.6, .055, .19, WARM)
+    for s in (-1, 1):
+        m.tube(ROD, [(1.05 * s, y, 1.32), (1.05 * s, y, .52)], .026, 1.6, .06, .19, WARM)
+        for yy in (y, y - .55):
+            m.tube(ROD, [(1.12 * s, yy, .5), (1.12 * s, yy, .02)], .03, 1.4, .07, .18, WARM)
+        m.tube(ROD, [(s * (.06 + u), y - .57, v) for u, v in smooth([(0, .4), (.3, .2), (.6, .16), (.95, .38)], 5)], .02, 1.6, .06, .18, WARM)
+    for k in range(5):
+        m.box("#b98a3c", (-1.15, y - .56 + .115 * k, .47), (1.15, y - .47 + .115 * k, .51), .5)
+    m.bulb(WARM, [(u, y, R.uniform(.6, 1.35 if abs(u) > .5 else 1.5)) for u in [-.98 + 1.96 * k / 79 for k in range(80)]], .15)
+    m.bulb("#7fb0ff", [(R.uniform(-.9, .9), y, R.uniform(.6, 1.3)) for _ in range(6)], .18)
+    m.pool(GOLD, (0, -1.6, .05), 3.6, .6)
+    m.pool(GOLD, (0, 0, .05), 3, .3)
+    return m
+
+
 lamps = json.loads((STUDY / "street-lamps.json").read_text())["lamps"]
 posts = [tuple(row[:2]) if isinstance(row, list) else (row["lon"], row["lat"]) for row in lamps]
 KX, KY = 65690, 111290
