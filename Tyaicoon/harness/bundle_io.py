@@ -12,8 +12,12 @@ def store(directory, prefix, value):
         json.dumps(value, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")).encode()
         + b"\n"
     )
+    return store_bytes(directory, prefix, ".json", data)
+
+
+def store_bytes(directory, prefix, suffix, data):
     checksum = hashlib.sha256(data).hexdigest()
-    filename = f"{prefix}-{checksum[:16]}.json"
+    filename = f"{prefix}-{checksum[:16]}{suffix}"
     path = directory / filename
     if not path.exists() or digest(path) != checksum:
         write_bytes(path, data)

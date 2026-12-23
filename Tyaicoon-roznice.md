@@ -62,6 +62,19 @@ niżej, a reszta jest z oryginału. Pliki spoza listy są takie same. Nową list
 | `game/src/tile-lighting.js`, `game/src/hlod-light.js`, `game/src/hlod-bake.js` | pola światła małych kafli: malowane od razu, najwyżej 1 MB, ciepły kolor. Tylko gdy scena ma `streetLamps` |
 | `harness/area_pipeline.py`, `harness/cli.py`, `harness/package.py`, `harness/validation.py`, `harness/scene_tiles.py` | etap `street-lamps` i plik `street-lamps-*.json` obok sceny |
 
+## Ozdoby świąteczne
+
+Dekoracje miasta (`harness/decorations.py`, `game/src/decorations.js`) są takie jak w zgłoszeniu 127 do oryginału, a ozdoby na domach
+(`harness/festive_homes.py`, `game/src/festive-homes.js`) jak w przygotowanym dla niego prototypie. Oba są jeszcze w drodze, więc lista porównuje
+z nimi, nie z `8c507ac`.
+
+| Plik | Dlaczego się różni |
+|---|---|
+| `harness/decorations.py` | `on_post` i `on_posts`: ozdoba idzie na latarnię tam, gdzie ją rysuje scena; `paving_m`: jedna wysokość bruku dla całej grupy (u nas 0,34 m); ozdoby na domach zapamiętane między budowami |
+| `harness/festive_homes.py` | drzwi w naszych modelach; wianek, światełka przy drzwiach i na ścieżce tylko tam, gdzie są drzwi; więcej rodzajów budynków, które nie są domami |
+| `harness/cli.py` | podaje ozdobom skróty części sceny, z których powstaje klucz pamięci |
+| `game/src/main.js` | o ozdobach decyduje dzień pokazywanej pory roku, nie sam zegar |
+
 ## Ulice, woda, zieleń
 
 | Plik | Dlaczego się różni |

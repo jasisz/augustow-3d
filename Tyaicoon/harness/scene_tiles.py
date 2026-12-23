@@ -21,6 +21,8 @@ from pathlib import Path
 from shapely import STRtree, get_parts, union_all
 from shapely.geometry import LineString, Point, box, mapping, shape
 
+from deploy.scene_assets import decoration_references
+
 from . import tile_binary, tile_trim
 from .atlas_io import read_detail
 from .buildings import _as_polygon
@@ -1927,7 +1929,7 @@ GLOBAL_REASONS = {
     "roadTraffic": "traffic parameters; not spatial",
     "liveTransit": "reference to a separate file copied next to the manifest",
     "streetLamps": "reference to the lamps as points for the far view (harness/street_lamps.py), copied next to the manifest",
-    "festive": "reference to the festive lights (harness/festive_lights.py) with their first and last day, copied next to the manifest",
+    "decorations": "references to the decorations of some days of the year, with their first and last day, copied next to the manifest",
     "trafficNetwork": "reference to an offline lane network copied next to the manifest",
     "transitSetbacks": "reference to derived transit hold setbacks copied next to the manifest",
     "sources": "attribution and terms",
@@ -2239,13 +2241,13 @@ def export_path(scene_path, out, city=DEFAULT_CITY, origin_kind=None, cache=None
         raise ValueError(f"Unknown origin: {origin_kind}")
     from .presentation import opening_pictures
 
-    companions = [(key, primary.get(key)) for key in ("liveTransit", "trafficNetwork", "transitSetbacks", "search", "streetLamps", "festive")]
-    for key, reference in companions + [(None, picture) for picture in opening_pictures(primary)]:
+    companions = [(key, primary.get(key)) for key in ("liveTransit", "trafficNetwork", "transitSetbacks", "search", "streetLamps")]
+    for key, reference in companions + [(None, group) for group in opening_pictures(primary) + decoration_references(primary)]:
         if reference:
             from shutil import copyfile
 
             name = reference["file"]
-            if Path(name).name != name or not name.endswith(".json"):
+            if Path(name).name != name or not name.endswith((".json", ".bin")):
                 raise ValueError(f"Bad sidecar filename: {name}")
             out = Path(out)
             out.mkdir(parents=True, exist_ok=True)

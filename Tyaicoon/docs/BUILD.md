@@ -662,15 +662,59 @@ Every lamp keeps `positionEvidence` and `positionSource`, and its bearing, heigh
 
 The game draws each kind of lamp of a tile as one instanced mesh ([lamp-models.js](../game/src/lamp-models.js)). At dusk it also loads `streetLamps`, one small file with every lamp of the area as a point of light ([lamp-points.js](../game/src/lamp-points.js)). The points take over where the posts are too thin to see, on every tile level and beyond the loaded tiles. An area without the setting builds and draws as before.
 
-### Festive lights
+### Festive decorations
 
-`festive_file` names a file of the study with the decorations that a town puts up for some weeks of the year: `from` and `to` (`MM-DD`, both included, New Year may lie between them), `models`, `sites` and `strings`.
+Trees, garlands and other things that a place puts up for some days of the year go into a file of their own. Name it as `decorations_file` in the area. [Alder Harbor](../examples/harbor/decorations.json) has a small tree that stays until 6 January and a garland that comes down after 27 December. Build it with `./city build harbor --tiles` and open the game with `?date=2026-12-24&time=20:00`, then with `?date=2027-01-03&time=20:00`.
 
-- A model is in metres, `[east, north, up]`, and has `solids` (`color`, `glow`, `vertices`, triangular `faces`), `tubes` (`color`, `radius_m`, `glow`, `path`), `bulbs` (`color`, `size_m`, `at`: a list of points) and `pools` of light on the ground (`color`, `radius_m`, `strength`, `at`).
-- A site puts a `model` `at` a longitude and latitude, turned clockwise by `turn_deg` and raised by `standing_m`. With `on_post` it goes to the nearest lamp as the scene draws it; `on_posts` does the same for a string.
-- A string of bulbs hangs along its `path` of posts at `height_m`, with `sag_m` between two posts and a bulb `every_m`.
+```json
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "spring-fair", "from": "2026-03-06", "to": "2026-03-08",
+      "source": {"name": "Programme of the fair", "url": "https://example.org/fair", "date": "2026-02-10"},
+      "models": {"post": {"tubes": [{"color": "#46505a", "radius_m": 0.05, "path": [[0, 0, 0], [0, 0, 4]]}]}},
+      "sites": [{"model": "post", "at": [25.001, 54.001]}, {"model": "post", "at": [25.0012, 54.001]}],
+      "strings": [{"path": [[25.001, 54.001], [25.0012, 54.001]], "height_m": 4, "sag_m": 0.5, "every_m": 0.8, "color": "#ffd68f", "size_m": 0.4}]
+    }
+  ]
+}
+```
 
-The build puts everything on the ground of the scene in one small file (`festive-….json`). The game asks for it only when the day shown lies in the season, and draws all of it in three draws; the light comes on with the street lamps ([festive-lights.js](../game/src/festive-lights.js)).
+- Each group has its own days, also beside another group in the same square. `from` and `to` are both included and use the city's local date. `MM-DD` comes back every year and may cross New Year. `YYYY-MM-DD` is one edition. Use the same form for both.
+- A model is in metres, `[east, north, up]`. It has `solids` (`color`, `vertices`, triangular `faces`), `tubes` (`color`, `radius_m`, `path`), `bulbs` (`color`, `size_m`, `at` with a list of points) and `pools` of light on the ground (`color`, `radius_m`, `strength`, `at` with one point). `glow` makes a solid or a tube shine at night. A pool is a flat disc, so leave it out on a slope or beside a wall.
+- A site puts a `model` `at` a longitude and latitude inside the area, turned clockwise by `turn_deg`. It stands on the measured ground, or on the paving where the point lies in a mapped square. `standing_m` raises it. The pavement of a street is drawn 0.34 m above the ground: `paving_m` of the group puts all its places that high instead, in squares too.
+- A string hangs along its `path` of posts at `height_m`, with `sag_m` between two posts and a bulb `every_m`. Draw the posts as sites, or hang things on the [street lamps](#street-lamps): with `on_post` a site goes to the nearest lamp as the scene draws it, at most 4.5 m away, and `on_posts` does the same for a string.
+- `source` is optional and joins the credits of the scene.
+
+The build refuses unknown keys, days that are not in the calendar and places outside the area. It writes one small `decorations-*.json` per group. The game asks for that file on the first day shown that belongs to the group, and never outside its days. By day the objects stand unlit. They light up with the street lamps, and the lamp switch turns them off too. The day of the season shown decides: a view fixed in summer has no decorations, and `season=winter` shows those of its typical day. A visible group costs one draw by day and at most three at night.
+
+This works for a district built with `./city build`. A merged [city atlas](MUNICIPAL.md) does not read the setting yet.
+
+### Festive homes
+
+A group may also have `homes`: small lights on ordinary homes, without drawing or placing anything. Which home has what is invented. It follows from the `seed` and the id of the building, so it stays the same in every build, and the file is marked `Synthetic`.
+
+```json
+{
+  "id": "homes", "from": "12-06", "to": "01-06",
+  "homes": {
+    "seed": "alder", "share": 0.4, "lavish": 0.06,
+    "palettes": {"warm": 9, "amber": 3, "mixed": 3},
+    "things": {"eaves": 5, "wreath": 4, "garden-tree": 4, "window-star": 5},
+    "neighbourhoods": [{"polygon": [[25.0, 54.0], [25.01, 54.0], [25.01, 54.01], [25.0, 54.01]], "share": 0.7, "palettes": {"mixed": 1}}]
+  }
+}
+```
+
+- `share` of the homes have something. Of those, `lavish` go wild, three in ten have two things and the others one. Two homes side by side normally do not start from the same thing in the same colours.
+- `things` and `palettes` are weights; a name left out is not used. Things: `eaves`, `gable`, `icicles`, `door`, `wreath`, `garden-tree`, `window-frames`, `path`, `window-tree`, `window-star`, `window-candles` and `balcony`. Palettes: `warm`, `amber`, `cool`, `mixed`, `red-white` and `blue`.
+- A block of flats gets a few windows and balconies (`flats_share`, at most 12 and 8) and never a façade of lights. Churches, schools, shops, garages and other public buildings get nothing.
+- A `wreath`, `door` or `path` needs a door. The game draws one on ordinary houses; on a modelled building the build looks for a door leaf within its frame. A home without one picks something else.
+- `uses` are the uses that count as homes, by default `residential`. A hand-modelled building is left alone unless `recipes` names its recipe. `without` lists ids to leave out.
+- `neighbourhoods` change the rules inside a `polygon`. The first one that holds the building counts.
+
+The build writes one binary file per square kilometre, 16 bytes for each string, star or tree. The game asks for the squares near the camera, in season only, and spends one draw on each, with one more for its garden trees close by. The build keeps a receipt of the homes and works them out again only when the rules, the buildings or what stands around them change.
 
 ## Check open water
 

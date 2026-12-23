@@ -1,4 +1,4 @@
-"""Christmas on the Rynek: writes festive.json, the festive lights of today's view (Tyaicoon/harness/festive_lights.py).
+"""Christmas on the Rynek: writes decorations.json, the festive decorations of today's view (Tyaicoon/harness/decorations.py).
 
     ../Tyaicoon/.venv/bin/python tools/swieta.py
 
@@ -11,10 +11,13 @@ stands behind the stone half-circle, as a resident says; the sleigh and the wrea
 import json
 import math
 import random
+import re
 from pathlib import Path
+from xml.etree import ElementTree
 
 import napis
-from shapely.geometry import LineString, Point
+from shapely import STRtree
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
 STUDY = Path(__file__).resolve().parent.parent
@@ -550,6 +553,9 @@ STREETS = {
     "sniezynka": (5.7, [(22.9804, 53.8440), (22.9903, 53.8404)], ("maja",), "3 Maja"),
     "korona": (4.5, [(22.9807, 53.8443), (22.9837, 53.8465)], ("rynek",), "Mostowa"),
 }
+# Lit on 5 December (city events page, 2026). The last day is an assumption: Candlemas, when Christmas trees traditionally go in Poland.
+SEASON = {"from": "12-05", "to": "02-02"}
+PAVED_M = .34                                              # how high above the measured ground our streets are drawn (Tyaicoon/game/src/street-space.js)
 LOOP = [*PARK[:19], *reversed(SQUARE), PARK[0]]
 WINGED = [PARK[k] for k in (0, 22, 21, 20, 19, 18)] + SQUARE
 # The young maples along the flower beds of the square.
@@ -594,6 +600,75 @@ def streets():
     return out
 
 
+# The homes with lights are invented. Everything in the town that is not a home is named in `without`, for the build itself knows
+# only what OpenStreetMap calls a building, and here that is mostly "yes".
+OTHER = re.compile(
+    r"sklep|market|salon|aptek|\bbiur|urz[ąę]d|hotel|hostel|motel|pensjonat|zajazd|karczm|restaurac|bistro|\bbar\b|kawiarn|cukiern|piekarn|pizz|szkoł|szkol|"
+    r"przedszkol|żłob|internat|bursa|liceum|kości[oó]ł|kościel|kaplic|plebani|dzwonnic|bazylik|klasztor|modlitw|cmentar|pomnik|garaże?\b|garaży|^garaż|warsztat|szop[ayę]|"
+    r"stodoł|\bobor|\bhal[aei]\b|hangar|magazyn|wiat[ay]\b|altan|drewutni|komórki|komin|toalet|\bport\b|portow|dworzec|stacj|kolejow|straż|komend|\bsąd|\bbank|"
+    r"poczt|bibliotek|\bkino|galeri|amfiteatr|sanator|ośrod|uzdrowisk|hospicj|szpital|przychodni|pływaln|muze|opuszczon|ruin|niedokończ|niewykończ|"
+    r"w budowie|\bpust|kiosk|pawilon|zakład|\bbaza|siedzib|nadleśnictw|koszar|remiz|letnisk|\bletni|łącznik|przybud|dobud|wozown|portierni|mostek|tunel|"
+    r"szklarn|dom kultury|dom pomocy|dom dziecka|klub|wypoczynk|wczas|noclegi|pokoje|gości|usług|handl|gospodarcz|kasyn|młyn|tartak|pałac|dworek|schronisk|"
+    r"apartament|yacht|atol|gmach|budynek|browar|spichlerz|kotłown|trafo|wieża|śluz", re.I)
+HOME_TAGS = {"yes", "house", "detached", "residential", "apartments", "semidetached_house", "terrace"}
+HOME_TYPES = {"dom", "drewniany", "kostka", "cegla", "kamienica", "blok"}    # tools/typology.py and what the streets were read to be
+NO_HOME_KEYS = {"amenity", "office", "tourism", "leisure", "shop", "craft", "healthcare", "man_made", "ruins", "abandoned", "disused", "military", "religion", "historic"}
+NO_HOMES_ON = {"tourism": None, "landuse": {"industrial", "military", "cemetery", "railway", "garages", "allotments", "religious", "education"},
+               "leisure": {"resort", "summer_camp", "marina", "sports_centre", "stadium"},
+               "amenity": {"school", "kindergarten", "hospital", "college", "clinic", "social_facility", "place_of_worship", "fire_station", "police", "grave_yard"}}
+
+
+def title(name):
+    """The name of a model without its address: a home in ulica Szkolna is no school."""
+    return re.split(r",? (?:przy )?(?:ul\.|Rynek|aleja|al\.)", name or "")[0]
+
+
+def not_homes():
+    """Ids of the buildings that a build would take for a home and that are none, or of which nobody has said yet what they are."""
+    nodes, ways = {}, []
+    for _, e in ElementTree.iterparse(STUDY / "district.osm"):
+        if e.tag == "node":
+            nodes[e.get("id")] = float(e.get("lon")) * KX, float(e.get("lat")) * KY
+        elif e.tag == "way":
+            ways.append((e.get("id"), [n.get("ref") for n in e.iter("nd")], {t.get("k"): t.get("v") for t in e.iter("tag")}))
+        if e.tag in ("node", "way"):
+            e.clear()
+    shape = lambda refs: Polygon([nodes[r] for r in refs]).buffer(0)  # noqa: E731
+    closed = [(way, refs, tags) for way, refs, tags in ways if len(refs) > 3 and refs[0] == refs[-1] and all(r in nodes for r in refs)]
+    grounds = [shape(refs) for _, refs, tags in closed if "building" not in tags and any(k in tags and (v is None or tags[k] in v) for k, v in NO_HOMES_ON.items())]
+    index = STRtree(grounds)
+    area = json.loads((STUDY / "area.json").read_text())
+    names = {m["target"]: m["name"] for m in json.loads((STUDY / "architecture.json").read_text())}
+    out = []
+    for way, refs, tags in closed:
+        if tags.get("building") not in HOME_TAGS | {"bungalow", "presbytery", "convent", "monastery"}:      # the build leaves the other kinds out itself
+            continue
+        target, plan = f"building-osm-way-{way}", shape(refs)
+        seen = area["building_overrides"].get(target, {})
+        kind, high = (seen.get("finish") or {}).get("type"), seen.get("height_m") or 0
+        name = names.get(target)
+        home = (tags["building"] in HOME_TAGS and not NO_HOME_KEYS & set(tags) and not OTHER.search(title(name)) and not OTHER.search(tags.get("name", ""))
+                and (kind in HOME_TYPES or kind is None and (name or tags["building"] != "yes"))
+                and plan.area >= 45 and high >= 3.6 and not len(index.query(plan.representative_point(), predicate="intersects")))
+        if not home:
+            out.append(target)
+    for target, seen in area["building_overrides"].items():          # buildings with a yard of their own are relations
+        if "-relation-" in target and not (target in names and (seen.get("finish") or {}).get("type") in HOME_TYPES and not OTHER.search(title(names[target]))):
+            out.append(target)
+    return sorted(out)
+
+
+def homes():
+    """The rules of the lights on homes. Around the Rynek, where the town's own decorations are drawn after pictures, people have something in a
+    window or on a balcony at most, so that nobody takes an invented garland on a town house for one of them."""
+    return {
+        "note": "Invented: which home has lights follows from the seed and the id of the building.",
+        "seed": "augustow", "share": .4, "lavish": .06, "flats_share": .05, "uses": ["residential", "unknown"], "recipes": ["town_house", "estate_block"],
+        "neighbourhoods": [{"polygon": [[22.9752, 53.8446], [22.9783, 53.8426], [22.9790, 53.8424], [22.9812, 53.8440], [22.9812, 53.8447], [22.9783, 53.8458], [22.9772, 53.8456]],
+                            "share": .3, "lavish": 0, "things": {"window-tree": 3, "window-star": 5, "window-candles": 4, "balcony": 5}}],
+        "without": not_homes()}
+
+
 def main():
     models = {"choinka": tree(), "skrzydla": wings(4.3), "fontanna": light_fountain(), "sanie": sleigh(), "wianek": greeting()}
     sites = [dict(model="choinka", at=TREE), dict(model="fontanna", at=FOUNTAIN), dict(model="sanie", at=SLEIGH, turn_deg=-52), dict(model="wianek", at=WREATH, turn_deg=32)]
@@ -623,16 +698,16 @@ def main():
     east, north = u * math.cos(a) - d * math.sin(a), -u * math.sin(a) - d * math.cos(a)
     sites.append(dict(model="pochylona", at=(round(NAME[0] + east / KX, 6), round(NAME[1] + north / KY, 6)), turn_deg=napis.TURN))
     string = dict(on_posts=True, height_m=4.7, sag_m=.7, every_m=.7, color="#ffe2b0", size_m=.95)
-    document = {
-        "version": 1, "from": "12-05", "to": "02-02",
-        "note": "Lit on 5 December (city events page, 2026). The last day is an assumption: Candlemas, when Christmas trees traditionally go in Poland.",
-        "evidence": __doc__.split("\n\n")[2].replace("\n", " "),
-        "sources": [{"name": "Augustów Online: relacja z rozświetlenia Rynku Zygmunta Augusta, 5 grudnia 2026 (tylko obejrzana)", "url": "https://www.facebook.com/augustowonline", "date": "2026-12-05", "license": "Bez wykorzystania zdjęć", "status": "Observed"}],
+    town = {
+        "id": "miasto", **SEASON, "paving_m": PAVED_M,
+        "source": {"name": "Augustów Online: relacja z rozświetlenia Rynku Zygmunta Augusta, 5 grudnia 2026 (tylko obejrzana)", "url": "https://www.facebook.com/augustowonline", "date": "2026-12-05", "license": "Bez wykorzystania zdjęć", "status": "Observed"},
         "models": {k: m.json() for k, m in models.items()}, "sites": sites,
         "strings": [dict(string, path=LOOP), dict(string, path=HOUSES)]}
-    text = json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n"
-    (STUDY / "festive.json").write_text(text)
-    print(len(sites), "places,", sum(len(b["at"]) for s in sites for b in document["models"][s["model"]].get("bulbs", ())), "bulbs,", len(text) // 1000, "kB")
+    invented = {"id": "domy", **SEASON, "homes": homes()}
+    text = json.dumps({"version": 1, "groups": [town, invented]}, ensure_ascii=False, separators=(",", ":")) + "\n"
+    (STUDY / "decorations.json").write_text(text)
+    print(len(sites), "places,", sum(len(b["at"]) for s in sites for b in models[s["model"]].json().get("bulbs", ())), "bulbs,", len(text) // 1000, "kB,",
+          len(invented["homes"]["without"]), "buildings kept out of the homes")
 
 
 if __name__ == "__main__":

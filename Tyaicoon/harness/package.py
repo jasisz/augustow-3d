@@ -9,7 +9,7 @@ from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
-from deploy.scene_assets import flight_day_reference, read_flight_day
+from deploy.scene_assets import decoration_references, flight_day_reference, read_flight_day
 
 from .geography_osm import OSM_SOURCE
 from .presentation import opening_pictures
@@ -27,13 +27,14 @@ def runtime_files(manifest):
         names.add(ref["file"])
     if any(not TILE_NAME.fullmatch(name) for name in names):
         raise ValueError("Unexpected tile filename")
-    for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "search", "streetLamps", "festive"):
+    for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "search", "streetLamps"):
         if ref := manifest.get(key):
             name = ref["file"]
-            if not re.fullmatch(r"(festive|search|street-lamps|traffic-network|transit|transit-lanes|transit-setbacks)-[0-9a-f]{16}\.json", name):
+            if not re.fullmatch(r"(search|street-lamps|traffic-network|transit|transit-lanes|transit-setbacks)-[0-9a-f]{16}\.json", name):
                 raise ValueError(f"Unexpected companion filename: {name}")
             names.add(name)
     names |= {picture["file"] for picture in opening_pictures(manifest)}
+    names |= {ref["file"] for ref in decoration_references(manifest)}
     if ref := flight_day_reference(manifest):
         names.add(ref["file"])
     return names

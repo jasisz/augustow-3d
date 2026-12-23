@@ -5,3 +5,6 @@
 # Binary tiles (.ctb): Cloudflare compresses by content type, and this is the binary one on its list.
 /generated/:scene/*.ctb
   Content-Type: application/x-protobuf
+# The lights on homes (.bin) for the same reason.
+/generated/:scene/*.bin
+  Content-Type: application/x-protobuf

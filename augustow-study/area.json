@@ -129591,7 +129591,7 @@
  "memorial_ways": [
   "245181985"
  ],
- "festive_file": "festive.json",
+ "decorations_file": "decorations.json",
  "street_lamps": {
   "file": "street-lamps.json",
   "rows": {

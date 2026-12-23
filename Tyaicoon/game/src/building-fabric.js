@@ -229,7 +229,9 @@ export function appendOrdinaryBuilding(feature, shape, base, elevation, out = {p
     }
   }
   // The generic panel balconies and the single-door fallback use the longest wall.
-  const entrance = spans.filter(span => span[3]).sort((a, b) => b[2] - a[2])[0];
+  // Of walls that are equally long within a centimetre, the first one: rounding must not choose, since the harness puts
+  // things on the same door (harness/festive_homes.py).
+  const entrance = spans.reduce((best, span) => span[3] && !(span[2] <= best?.[2] + .01) ? span : best, undefined);
   if (panels) panels.fittings(quad, elevation, spans, walkEndAt);
   else if (apartments) apartments.fittings(walkEndAt);
   else if (!roofGrid && entrance && entrance[2] > 4 && !['canopy', 'service'].includes(family)) {
