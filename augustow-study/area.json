@@ -120101,7 +120101,9 @@
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated",
+   "absent": true,
+   "evidence": "No longer standing: the timber house of Street View, May 2013, is a bare floor on the newer GUGiK orthophoto and 1 to 2 m of rubble in the surface model."
   },
   "building-osm-way-896760709": {
    "height_m": 10.8,
@@ -129227,7 +129229,9 @@
     "roof_color": "#6e706c",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not standing: 0 m above ground over nearly the whole outline in the GUGiK surface model, a lawn on the orthophoto and on Street View of June 2019, though the map still has it."
   },
   "building-osm-way-440236214": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
