@@ -49,7 +49,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                   "size_m"?: 2.0,                                         # cut or rounded corners of the outline
                   "bays_m"?: [...], "storeys"?: [...], "doors"?: [...], "balconies"?: [...],   # a cut corner's own face,
                   "attic": {"height_m", "kind"?: "arched", "m0_m"?, "m1_m"?, "balls"?: true}?}],  # metres from its left end
-     "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed)
+     "annexes": [{"rect_m": [t0, t1, d0, d1], "height_m", "color"?}],    # lower parts of the outline (flat roofed); 0 leaves open ground
      "ground_cover_m"?: [[t0, t1, d0, d1], ...],   # ground the model covers itself, steps or paving: mapped paths stop at its edge
      "ground_reach_m": 27,  # how far from the outline garden blocks still follow the ground
      "blocks": [{"rect_m": [t0, t1, d0, d1], "from_m", "to_m", "color"?, "top"?, "pattern"?: as `walls`,
@@ -338,6 +338,8 @@ def _walls(st):
     gate = front.get("gate")
     taken = [(door["t_m"], door["width_m"]) for door in doors] + ([(gate["t_m"], gate["width_m"])] if gate else [])
     for piece, annex in st.annexes:
+        if float(annex["height_m"]) <= 0:
+            continue  # open ground: a slab here would stand out of a slope
         for part in _pieces(piece):
             surfaces.prism(list(part.exterior.coords)[:-1], -SINK_M, float(annex["height_m"]), annex.get("color", st.wall),
                            annex.get("top", st.roof), pattern=st.pattern)
