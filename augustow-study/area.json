@@ -129397,6 +129397,10 @@
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
   },
+  "building-osm-way-440049794": {
+   "absent": true,
+   "evidence": "Not standing: a second outline of the house beside it, drawn on the lawn between that house and the street; 0 m above ground over the whole outline in the GUGiK surface model, grass and paving on the orthophoto."
+  },
   "building-osm-way-440237649": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
    "finish": {
