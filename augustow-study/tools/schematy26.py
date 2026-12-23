@@ -1353,3 +1353,5 @@ def finish(e):
         for a in p["annexes"]:
             if a["height_m"] < .2:
                 a.update(color=LAWN, top=LAWN)
+                if way == "440050228":                                        # on a slope: a slab of grass would stand out of it as a platform
+                    a["height_m"] = 0

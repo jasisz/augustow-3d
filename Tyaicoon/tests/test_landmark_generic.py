@@ -89,6 +89,18 @@ class TownHouseTest(unittest.TestCase):
             self.assertEqual(any(abs(v[2] - 8) < 0.05 for v in low), square)
             self.assertEqual(any(abs(v[2] - 7.6) < 0.05 for v in low), not square)
 
+    def test_an_annex_without_height_leaves_open_ground(self):
+        def corners(height):
+            model = Model()
+            town_house(model, dict(
+                ring=[[-20, -8], [20, -8], [20, 8], [-20, 8], [-20, -8]], id="building-test", height=10, anchors={"street": [0, -10]},
+                params=dict(front_at="street", eave_m=6, colors=dict(wall="#ba7351", side="#a46342", roof="#553333"),
+                            roof=dict(parts=[dict(kind="flat", rect_m=[12, 38, 2, 14], ridge_m=6.1)]), blank=["left", "right", "back"],
+                            annexes=[dict(rect_m=[0, 10, 0, 16], height_m=height, color="#aa7744")])))
+            return [p for p in model.parts if p["color"] == "#aa7744"]
+        self.assertTrue(corners(3))
+        self.assertEqual(corners(0), [])
+
     def test_patterns_follow_wall_faces_even_when_trim_and_plinth_share_the_wall_colour(self):
         for pattern in ("brick", "timber"):
             with self.subTest(pattern=pattern):
