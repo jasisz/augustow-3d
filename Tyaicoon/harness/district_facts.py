@@ -68,6 +68,7 @@ def compile_facts(bundle, scene, config, *, cache=None):
         # The scene pointer changes with render tiles. The fact records do not depend on models.
         facts_key = build_cache.fingerprint(
             [
+                build_cache.ENGINE.code_key(["district_facts"]),
                 manifest["origin"],
                 manifest["tile_size_m"],
                 scene["title"],
@@ -135,7 +136,7 @@ def compile_facts(bundle, scene, config, *, cache=None):
         raise ValueError(f"Unmatched story IDs: {sorted(stories)}")
     city = dict(name=scene["title"], districts={}, cards=dict(version=2, sources=sources, transit={}))
     doc = city_facts.write_bundle(folder, base, tiles, {}, {}, city, sources, cards=cards)
-    if cache:
+    if cache and not build_cache.ENGINE.moved():
         build_cache.save(cache / "facts", facts_key, doc)
     city_facts.write_pointer(manifest_path, folder, (folder / "manifest.json").read_bytes(), stamp)
     print(f"Facts for {sum(map(len, tiles.values()))} objects, {sum(map(len, cards.values()))} stories")

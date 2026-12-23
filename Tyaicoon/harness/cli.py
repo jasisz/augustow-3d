@@ -94,14 +94,13 @@ def _build_locked(args, config, directory):
     if args.tiles:
         scene_tiles.city_frame(args.config)
     context = BuildContext(config, args.cache, offline=True)
-    stage_cache = root = None
+    context.model_workers = args.model_workers
+    stage_cache = receipts = None
     if not args.no_stage_cache:
         stage_cache = stages.StageStore(stages.default_root(context.cache))
-        scope = build_cache.fingerprint(
-            [build_cache.source_key(), config["_directory"], list(map(str, context.roots))]
+        receipts = context.build_cache = build_cache.BuildCache(
+            stage_cache.root / stages.RECEIPTS, config["id"], directory
         )
-        root = stage_cache.root / ".build" / config["id"] / scope
-        context.build_cache = root
     state = {}
     rows = AREA.run(context, state, args, store=stage_cache)
     scene, lanes = scene_of(state, config)
@@ -213,7 +212,6 @@ def _build_locked(args, config, directory):
     hits = stages.write_manifest(directory / "stages.json", AREA, config["id"], rows, stage_cache)
     if stage_cache:
         stage_cache.record_run(config["id"])
-        stage_cache.prune()
     verify_manifest(directory, scene, validated=True)
     print(
         f"{scene['title']}  |  {len(scene['buildings']['features'])} buildings  |  "
@@ -248,6 +246,9 @@ def _build_locked(args, config, directory):
     print(path)
     if args.tiles:
         bundle = directory.with_name(directory.name + "-tiles")
+        # The models and the terrain are most of the scene, and the export reads its own copy of them.
+        scene = {k: v for k, v in scene.items() if k not in ("architecture", "terrain", "vegetation", "land_cover")}
+        state.clear()
         # Normalize tuples and mapping keys exactly as a standalone export does.
         primary = json.loads(path.read_bytes())
         # Packed leaves (harness/tile_packs.py) go back to single files first, so the export, its receipts and
@@ -258,12 +259,12 @@ def _build_locked(args, config, directory):
         except (OSError, ValueError) as error:
             # The export below writes every tile it cannot reuse, and drops the damaged packs.
             print(f"Tile packs of the previous build not reused: {error}")
-        with build_cache.TileWriter(bundle, root, shared) as writer:
+        with build_cache.TileWriter(bundle, receipts and receipts.receipts, shared) as writer:
             manifest = scene_tiles.export_path(path, bundle, args.config, primary=primary, writer=writer)
             if config.get("facts") or config.get("stories_file"):
                 from .district_facts import compile_facts
 
-                compile_facts(bundle, scene, config, cache=root)
+                compile_facts(bundle, scene, config, cache=receipts and receipts.receipts)
             verify_manifest(
                 bundle,
                 json.loads((bundle / "scene.json").read_bytes()),
@@ -274,13 +275,22 @@ def _build_locked(args, config, directory):
         print(scene_tiles.summary(manifest, bundle))
         if packing:
             # The packed bundle is checked like any other before its manifest replaces the unpacked one.
+            # The round trip above has read every tile, under names that are hashes of the content.
+            read = {(tile["file"], tile["props"]) for tile in manifest["tiles"]}
             report = tile_packs.pack(
-                bundle, packing, check=lambda packed: verify_manifest(bundle, packed, validated=True)
+                bundle, packing, check=lambda packed: verify_manifest(bundle, packed, validated=True, read=read)
             )
             print(tile_packs.summary(report))
         print(f"Verified {bundle / 'scene.json'}")
     if args.preview:
         preview(path)
+    if receipts:
+        # Last, so that a failed build drops nothing.
+        used = receipts.record_run()
+        stage_cache.prune()
+        build_cache.prune(receipts.root, keep=used)
+        if build_cache.ENGINE.moved():
+            print("Note: the engine was edited during this build. Its results were not cached.", file=sys.stderr)
     return config, rows
 
 
@@ -329,6 +339,10 @@ def main():
     builder.add_argument("--cache", type=Path, default=os.environ.get("CITY_CACHE", DEFAULT_CACHE))
     builder.add_argument(
         "--no-stage-cache", action="store_true", help="Recompute all stages, models, tiles and facts."
+    )
+    builder.add_argument(
+        "--model-workers", type=int, metavar="N",
+        help="Landmark models compiled at once (default: CITY_MODEL_WORKERS, else half the cores, at most 4).",
     )
     builder.add_argument("--offline", action="store_true", help="Local inputs only (the default).")
     commands.add_parser("stages", help="List stages, versions and their dependencies.")

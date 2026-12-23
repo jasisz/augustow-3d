@@ -4,11 +4,12 @@
 import hashlib
 import json
 import math
+from functools import partial
 from pathlib import Path
 
 from shapely.geometry import shape
 
-from .architecture import SURFACE_PATTERNS
+from .landmark_model import SURFACE_PATTERNS
 from .model_lights import check_light
 from .scene_tiles import FEATURE_SECTIONS, ROW_LAYERS, merge_tile
 from .tile_binary import quantise_feature, quantise_spec, valid_area
@@ -169,7 +170,9 @@ def verify(directory, original=None):
     verify_manifest(directory, data, original)
 
 
-def verify_manifest(directory, data, original=None, *, check_facts=True, validated=False, receipts=None):
+def verify_manifest(directory, data, original=None, *, check_facts=True, validated=False, receipts=None, read=()):
+    """`receipts`: a build_cache.TileWriter whose `checked` tiles are known good. `read`: (file, props) names of tiles
+    whose content the caller has checked under these names, so only their bytes are compared with the names."""
     for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "search", "streetLamps"):
         if ref := data.get(key):
             checked_file(directory, ref["file"], ref.get("sha256"))
@@ -205,6 +208,10 @@ def verify_manifest(directory, data, original=None, *, check_facts=True, validat
         cells.add(cell)
         if receipts and (tile["file"], tile["props"]) in receipts.checked:
             continue
+        if (tile["file"], tile["props"]) in read:
+            for field in ("file", "props"):
+                packs.bytes(tile, field) if tile.get("pack") else checked_bytes(directory, tile[field])
+            continue
         # A packed leaf (harness/tile_packs.py) is checked by the hash of its slice of the pack.
         render = packs.json(tile) if tile.get("pack") else checked_file(directory, tile["file"])
         _validate_patterns(render)
@@ -231,24 +238,26 @@ def verify_manifest(directory, data, original=None, *, check_facts=True, validat
         if not validated:
             validate_scene(original)
 
-        def compare(name, expected, actual):
+        def compare(name, source, actual, rounded=None):
             # A feature (e.g. land cover) can occur in both a new and a reused tile.
             # Always compare new copies, even if a previous tile also covers the ID.
             covered = receipts.covered[name] if receipts else set()
 
             def same(key, value):
                 # The new copies of a trimmed parcel are pieces of it. Without a reused tile they make the whole.
-                return piece_of(value, expected[key]) if "kept" in value and key in covered else value == expected[key]
+                expected = rounded(source[key]) if rounded else source[key]  # one at a time: a copy of all models is large
+                return piece_of(value, expected) if "kept" in value and key in covered else value == expected
 
-            if actual.keys() | covered != expected.keys() or not all(same(*item) for item in actual.items()):
+            if actual.keys() | covered != source.keys() or not all(same(*item) for item in actual.items()):
                 raise ValueError(f"Tile round trip changed {name}")
 
         # Binary tiles (tile_binary.py) give back the source rounded to their units, exactly.
         units = (data.get("binary_tiles") or {}).get("mesh_units_per_m")
         for name in FEATURE_SECTIONS:
             features = original.get(name, {}).get("features", [])
-            compare(name, {f["id"]: quantise_feature(name, f) if units else f for f in features}, sections[name])
+            compare(name, {f["id"]: f for f in features}, sections[name], units and partial(quantise_feature, name))
         models = original.get("architecture", [])
-        compare("architecture", {r["target"]: quantise_spec(r, units) if units else r for r in models}, architecture)
+        compare("architecture", {r["target"]: r for r in models}, architecture,
+                units and partial(quantise_spec, units=units))
         for name in ROW_LAYERS:
             compare(name, {row[0]: row for row in (original.get(name) or {}).get("rows", [])}, rows.get(name, {}))

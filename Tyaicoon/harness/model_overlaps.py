@@ -513,9 +513,32 @@ def _may_touch(first, second):
     return False
 
 
-def settle_neighbours(models, places):
+def _settle_pair(first, second, placed, places):
+    """New parts of two models that may touch, or None if neither changes. `placed` and `places` are theirs."""
+    # The second is drawn where it stands beside the first, and goes back to its own place afterwards.
+    count, shift = len(first), np.array(places[1], float) - np.array(places[0], float)
+    parts = first + second
+    meshes = dict(placed[0].meshes)
+    meshes.update({count + k: (vertices + shift, faces) for k, (vertices, faces) in placed[1].meshes.items()})
+    facets = _facets(meshes)
+    pairs = [(i, j) for i, j in _near_pairs(facets, meshes, placed[0].finishes + placed[1].finishes)
+             if (facets[i].part < count) != (facets[j].part < count)]
+    result = _settle(parts, meshes, facets, pairs) if pairs else parts
+    if result is parts:
+        return None
+    for k in range(count, len(parts)):
+        if result[k] is not parts[k] and result[k]:
+            result[k]["vertices"] = [[round(c - s, 4) + 0.0 for c, s in zip(v, shift.tolist())] for v in result[k]["vertices"]]
+            if "samples" in result[k] and parts[k]["kind"] == "box":
+                result[k]["samples"] = [list(parts[k]["center"])] * len(result[k]["vertices"])
+    return [[part for part in new if part] for new in (result[:count], result[count:])]
+
+
+def settle_neighbours(models, places, remember=None):
     """The same between models that stand wall to wall, such as houses of a row drawn a little into each other. `models` are
-    lists of parts, changed in place; `places` say where each stands, in metres (x east, y up, z south)."""
+    lists of parts, changed in place; `places` say where each stands, in metres (x east, y up, z south). The result for a
+    pair depends on the two models as the pairs before left them and on their places: `remember(a, b, compute)` may return
+    an earlier one."""
     placed = [_Placed(parts, np.array(place, float)) for parts, place in zip(models, places)]
     here = [k for k, model in enumerate(placed) if len(model.triangles)]
     if len(here) < 2:
@@ -526,24 +549,13 @@ def settle_neighbours(models, places):
     for a, b in touching:
         if not _may_touch(placed[a], placed[b]):
             continue
-        # The second is drawn where it stands beside the first, and goes back to its own place afterwards.
-        count, shift = len(models[a]), np.array(places[b], float) - np.array(places[a], float)
-        parts = models[a] + models[b]
-        meshes = dict(placed[a].meshes)
-        meshes.update({count + k: (vertices + shift, faces) for k, (vertices, faces) in placed[b].meshes.items()})
-        facets = _facets(meshes)
-        pairs = [(i, j) for i, j in _near_pairs(facets, meshes, placed[a].finishes + placed[b].finishes)
-                 if (facets[i].part < count) != (facets[j].part < count)]
-        result = _settle(parts, meshes, facets, pairs) if pairs else parts
-        if result is parts:
+        def compute():
+            return _settle_pair(models[a], models[b], (placed[a], placed[b]), (places[a], places[b]))
+
+        if (result := remember(a, b, compute) if remember else compute()) is None:
             continue
         settled += 1
-        for k in range(count, len(parts)):
-            if result[k] is not parts[k] and result[k]:
-                result[k]["vertices"] = [[round(c - s, 4) + 0.0 for c, s in zip(v, shift.tolist())] for v in result[k]["vertices"]]
-                if "samples" in result[k] and parts[k]["kind"] == "box":
-                    result[k]["samples"] = [list(parts[k]["center"])] * len(result[k]["vertices"])
-        for model, new in ((a, result[:count]), (b, result[count:])):
-            models[model][:] = [part for part in new if part]
-            placed[model] = _Placed(models[model], np.array(places[model], float))
+        for model, new in zip((a, b), result):
+            models[model][:] = new
+            placed[model] = _Placed(new, np.array(places[model], float))
     return settled

@@ -106,8 +106,8 @@ from shapely.affinity import rotate
 from shapely.geometry import LineString, Point, Polygon
 from shapely.geometry.polygon import orient
 
-from .architecture import SURFACE_PATTERNS
 from .landmark_generic import SINK_M, _declare_body, _require
+from .landmark_model import SURFACE_PATTERNS
 from .landmark_next import _Side, _Surfaces
 from .model_lights import Glow, cast, check_light, curve, tube
 

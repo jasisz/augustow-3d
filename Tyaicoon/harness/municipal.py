@@ -727,7 +727,7 @@ def main(argv=None, *, build_fn=None):
 
             dump_command(args)
         elif args.command == "stages":
-            from .stages import stages_command
+            from .stage_commands import stages_command
 
             stages_command(args)
         elif args.command == "cards":
