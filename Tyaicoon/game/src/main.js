@@ -3137,7 +3137,7 @@ async function openTiles(data, baseUrl, scene, primeView = () => null, onStreami
   const poolCap = profile.tileWorkersMax < workerCount() ? profile.tileWorkersMax : undefined;
   const workers = params.has('workers') ? Number(params.get('workers')) : poolCap;
   const budgetMb = Number(params.get('tileBudgetMb')) > 0 ? Number(params.get('tileBudgetMb')) : profile.tileBudgetMb;
-  const streaming = createStreaming({manifest: data, baseUrl, scene, workers, ordered: perfFlags.shots, survey: surveyMode,
+  const streaming = createStreaming({manifest: data, baseUrl, scene, workers, ordered: perfFlags.shots, survey: surveyMode, lampMinPixels: surveyMode ? 0 : profile.lampMinPixels,
     budgetBytes: budgetMb * 1048576, ceilingBytes: (Number(params.get('tileCeilingMb')) > 0 ? Number(params.get('tileCeilingMb')) : profile.tileCeilingMb) * 1048576,
     idleUnloadMs: profile.idleUnloadSeconds * 1000, graceMs: profile.tileGraceSeconds * 1000,
     unloadFactor: profile.unloadRadiusFactor, maxParentLevel: profile.maxParentLevel, maxParentBuilds: profile.maxParentBuilds,

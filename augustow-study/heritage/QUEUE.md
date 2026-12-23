@@ -558,3 +558,10 @@ Bez światła:
 - [ ] **Napis #AUGUSTÓW nad Nettą** (węzeł 9941109809): białe litery z lampami w podłożu, zimne białe światło od dołu (zdjęcia na augustow.pl). Nie ma jeszcze modelu.
 - Bez zdjęcia z podświetleniem, więc ciemne: kolumna Zygmunta Augusta, fontanna, kościół Matki Boskiej Częstochowskiej, Stara Poczta, budynek Zarządu Wodnego, pałac na wodzie.
 - [x] Główny cmentarz parafialny (tools/cmentarz_parafialny.py, heritage/augustow-groby.json): 10620 grobów tam, gdzie widać je na ortofotomapach z 2019 i 2025, 55 dawnych nagrobków ze zdjęć, żeliwny baldachim z sąsiadami, lapidarium przy kaplicy, kopiec żeliwnych krzyży, pomnik żołnierzy, kwatera z białymi obramowaniami, anioł, obelisk z pochodniami, ceglana kaplica rodzinna, mur, płoty i bramy ze Street View, aleje. Zgadnięte: rzędy pod koronami (ok. 9 % terenu), pojedyncze groby w głębokim cieniu, część zwrotów nagrobków poza nową częścią, płot od lasu, krany, ławki, tył ceglanej kaplicy. Pomogłyby zdjęcia kwatery wojennej z bliska, rogu z grobami dzieci i bramy od środka.
+
+## Latarnie (2026-12-23, `tools/latarnie.py`)
+Zrobione w „Dziś”: położenie z mapy uzbrojenia terenu (KIUT), rodzaj z miejskiego audytu oświetlenia i ze Street View. „Dawniej” bez latarni.
+- [ ] Latarnie na podwórkach i przy alejkach (`podworze`, `alejka`) mają wygląd szacowany z rodzaju drogi. Do obejrzenia: osiedla, park przy bazylice, Oficerski Yacht Club.
+- [ ] Audyt podaje słup i wysokość każdej lampy z jej numerem. Jego załącznik 3 to schemat rozmieszczenia opraw; jeśli ma numery, można by dopasować lampy po kolei, a nie ulicami.
+- [ ] Ozdobne latarnie: wysokość zmierzona na Street View z dokładnością do około metra.
+- [ ] „Dawniej”: dawne zdjęcia z latarniami nie były jeszcze przeglądane.

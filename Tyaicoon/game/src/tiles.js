@@ -20,6 +20,7 @@ import {parseTile} from './tile-file.js';
 import {windowBytes} from './terrain-blocks.js';
 import {createSharedResources, createTileBuilder, wrapV1} from './tile-build.js';
 export {warmTileDownloads} from './tile-build.js';
+import {createLampPoints} from './lamp-points.js';
 import {createTileLighting} from './tile-lighting.js';
 import {streetBatches} from './street-batches.js';
 import {installStaticRanges} from './static-ranges.js';
@@ -2072,7 +2073,7 @@ class TileRoot extends THREE.Group {
 }
 
 // onLimited (createTileManager), workers (pool size; 0 builds inline).
-export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingBytes, idleUnloadMs, graceMs, unloadFactor, maxParentLevel, maxParentBuilds, maxHeavyBuilds, maxReachLeaves, reachManaged, heavyBuildBytes, startAllowanceBytes, ceilingMode, minShowMs, releaseStandIns, countFirstWave, ownCostParents, parentCost, prefetchHeldParents, keepPostedMerges, keepRecentSelections, panRelease, rawCacheBytes, movingShare = 1, strainedTiles = Infinity, recycleParentWorkers = false, recycleEvery = 0, onLimited, onEvent, workers, ordered = false, survey = false}) {
+export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingBytes, idleUnloadMs, graceMs, unloadFactor, maxParentLevel, maxParentBuilds, maxHeavyBuilds, maxReachLeaves, reachManaged, heavyBuildBytes, startAllowanceBytes, ceilingMode, minShowMs, releaseStandIns, countFirstWave, ownCostParents, parentCost, prefetchHeldParents, keepPostedMerges, keepRecentSelections, panRelease, rawCacheBytes, movingShare = 1, strainedTiles = Infinity, recycleParentWorkers = false, recycleEvery = 0, onLimited, onEvent, workers, ordered = false, survey = false, lampMinPixels = 0}) {
   const frame = sceneFrame(manifest);
   const root = new TileRoot();
   root.name = 'Tiles';
@@ -2201,7 +2202,14 @@ export function createStreaming({manifest, baseUrl, scene, budgetBytes, ceilingB
     }});
   model = createTileModel(manager, manifest);
   // Version 3: street lighting per tile (tile-lighting.js). A version 1 scene uses buildStreetLighting.
-  const lighting = manifest.wrapped ? null : createTileLighting({frame, manifest, model});
+  const lampPoints = !manifest.wrapped && manifest.streetLamps
+    ? createLampPoints({reference: manifest.streetLamps, baseUrl: new URL(baseUrl, globalThis.location?.href), parent: root, render: () => render()}) : null;
+  const lighting = manifest.wrapped ? null : createTileLighting({frame, manifest, model, lampMinPixels, onDeck: lampPoints?.raise});
+  if (lampPoints) {
+    const {setIntensity, cull} = lighting;
+    lighting.setIntensity = value => { setIntensity(value); lampPoints.setIntensity(value); };
+    lighting.cull = camera => { cull(camera); lampPoints.setPixelScale(pixelScale(camera.userData.viewportHeight ?? 800, camera.fov)); };
+  }
   if (lighting && !ordered) {
     // At this point in the render pass all world matrices are current and
     // Three.js has not submitted the instance buffers yet.

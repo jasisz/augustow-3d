@@ -132,8 +132,9 @@ For citywide work use `--map ../study/region.osm.pbf --boundary ../study/city.ge
    Where does the carriageway change material? Compare the mapped [road surfaces](SCENES.md#road-surfaces) with street views, especially at junctions. Check sidewalks separately. A `sett` tag identifies the material but leaves the laying pattern uncertain.
 2. Confirm water polygons and flow, including missing members beyond the extract. Check buried channels and culverts. Inspect bridge clearance and continuity from above and beside the deck. Verify the river visually even when the data contains water records.
 3. Review land cover, street trees, parks, surfaces, sports areas and paved plazas against dated orthophotos. Distinguish individual mapped trees from procedural canopy. Keep imagery with uncertain redistribution rights out of the release.
-4. Check road signs, signal heads and supports. Inspect poles against above-ground footprints and bridge decks. Record freestanding, attached and unresolved supports separately. Inspect daytime rooflines and nighttime pavement.
-5. Find operator lists of illuminated structures, façade floodlights, crown lights and signs. Check business premises, vacancies, entrances, illuminated windows, advertising and stop shelters. Tie the fixture to its support. Keep promotional artwork separate from reusable geometry.
+4. Find out where the street lamps stand. Look for a municipal register, then the lamps in OpenStreetMap, a public utility map that draws them, and a town's lighting audit or tender, which often lists the posts, their height and the colour of the light. Without a register, put the result in a [reviewed list](BUILD.md#street-lamps) and compare a few posts with street-level pictures.
+5. Check road signs, signal heads and supports. Inspect poles against above-ground footprints and bridge decks. Record freestanding, attached and unresolved supports separately. Inspect daytime rooflines and nighttime pavement.
+6. Find operator lists of illuminated structures, façade floodlights, crown lights and signs. Check business premises, vacancies, entrances, illuminated windows, advertising and stop shelters. Tie the fixture to its support. Keep promotional artwork separate from reusable geometry.
 
 ## 5. Research the vehicles
 

@@ -120,6 +120,7 @@ export function tileInfo(manifest = {}, {parcels = 'scene'} = {}) {
     ...(roofDetail ? {roofDetail} : {}),
     ...(stripTolerance > 0 ? {stripTolerance} : {}),
     ...(landmarkTiers ? {landmarkTiers} : {}),
+    ...(manifest.streetLamps ? {townLamps: true} : {}),  // lamps of a town without a register (lamp-models.js)
   };
 }
 

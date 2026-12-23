@@ -129,6 +129,10 @@ def _build_locked(args, config, directory):
         from .search_index import build as build_search
 
         scene["search"] = build_search(context, scene, directory)
+    if config.get("street_lamps"):
+        from .street_lamps import far_points
+
+        scene["streetLamps"] = store(directory, "street-lamps", far_points(scene))
     if config.get("intro_file") or config.get("credits_file"):
         from .presentation import compile_presentation
 

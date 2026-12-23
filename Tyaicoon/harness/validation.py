@@ -170,7 +170,7 @@ def verify(directory, original=None):
 
 
 def verify_manifest(directory, data, original=None, *, check_facts=True, validated=False, receipts=None):
-    for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "search"):
+    for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "search", "streetLamps"):
         if ref := data.get(key):
             checked_file(directory, ref["file"], ref.get("sha256"))
     if data.get("presentation"):

@@ -1,13 +1,14 @@
 import {streetOffset} from './street-space.js';
 import * as THREE from 'three';
 
-const shaftStyles = new Set(['pendant', 'bowl', 'twin-lantern', 'globe-cluster', 'support']);
+const shaftStyles = new Set(['pendant', 'bowl', 'twin-lantern', 'globe-cluster', 'support', 'crook', 'crook-globe']);
 const rad = Math.PI / 180;
 const palette = {
   steel: '#768181',
   concrete: '#9e9a8d',
   galvanized: '#aeb8b7',
   painted: '#374340',
+  black: '#1b1e20',
   housing: '#485150',
   rim: '#666c62',
 };
@@ -99,6 +100,25 @@ export function lampShapes() {
   };
 }
 
+// A light pool in a town of `streetLamps` lamps, as paint() below takes it: x, z, angle, long, short, rgb, strength. It adds
+// light to the colour of a surface, so its own colour is linear, and it is dimmer than on a city's main streets.
+export function townPool([x, z, angle, long, short, rgb, strength]) {
+  return [x, z, angle, long, short, rgb.map(c => c ** 2.2), 0.8 * strength];
+}
+
+// A swan neck: how far its lantern hangs from the post, and the neck as [out, up] from the post to the lantern.
+const CROOK_M = 0.85;
+const CROOK_ARC = [[0, 0.05], [0.12, 0.6], [0.45, 0.85], [0.76, 0.66], [CROOK_M, 0.26]];
+
+// Where a lamp stands: on the deck it is on, else on the ground. key is the light field, as below.
+export function lampFoot(f, {project, elevation, decks}) {
+  const p = f.properties, [x, z] = project(f.geometry.coordinates);
+  const attachedDeck = p.style === 'railing' && decks.find((d) => d.key === 'osm-way-' + p.bridgeOutline + '-bridge-0');
+  const deck = attachedDeck || decks.find((d) => inside(x, z, d.ring));
+  const y = deck ? deck.height(x, z) + (p.style === 'railing' ? 0 : streetOffset + 0.03) : elevation(x, z) + (p.standing_m ?? 0.16);  // standing_m: on a pier, over the ground below it
+  return {x, y, z, key: deck?.key ?? 'ground'};
+}
+
 // With a null put callback only the light pools are needed.
 // One lamp: calls put(form, tint, isLit, matrix) for every instanced part and paint(key, x, z, angle, long,
 // short, rgb, strength) for every head's light pool, in a fixed order. key is the light field: 'ground' or
@@ -107,19 +127,17 @@ const transform = new THREE.Object3D();
 const vertical = new THREE.Vector3(0, 1, 0),
   a = new THREE.Vector3(),
   b = new THREE.Vector3();
-export function lampParts(f, {project, elevation, decks}, put, paint) {
+export function lampParts(f, place, put, paint) {
   if (f.properties.poolOnly) put = null;       // a light with no pole of its own (an airfield mast, airfield-objects.js): the pool only
   const p = f.properties,
-    h = p.height,
-    [x, z] = project(f.geometry.coordinates);
+    h = p.height;
   if (p.style === 'unresolved-mount') return null;
-  const attachedDeck = p.style === 'railing' && decks.find((d) => d.key === 'osm-way-' + p.bridgeOutline + '-bridge-0');
-  const deck = attachedDeck || decks.find((d) => inside(x, z, d.ring)),
-    key = deck?.key ?? 'ground';
-  const y = deck ? deck.height(x, z) + (p.style === 'railing' ? 0 : streetOffset + 0.03) : elevation(x, z) + 0.16;
+  const {project} = place;
+  const {x, y, z, key} = lampFoot(f, place);
   const shape = p.style,
     twin = shape === 'twin-lantern',
-    path = shape === 'bowl';
+    path = shape === 'bowl',
+    crook = shape === 'crook' || shape === 'crook-globe';  // swan necks, each lantern at its own height
   const finish = twin || shape === 'globe-cluster' ? palette.painted : (palette[p.material] ?? palette.steel);
   function emit(form, tint, isLit = false) {
     transform.updateMatrix();
@@ -143,7 +161,7 @@ export function lampParts(f, {project, elevation, decks}, put, paint) {
   }
   const globe = shape === 'globe-cluster';
   if (shaftStyles.has(shape)) {
-    const top = y + h + (globe ? -0.75 : twin ? 0.45 : path ? -0.12 : -0.45);
+    const top = y + h + (globe ? -0.75 : twin ? 0.45 : path ? -0.12 : crook ? 0.3 : -0.45);
     rod(x, y, z, x, top, z, p.material === 'concrete' ? 0.34 : twin ? 0.23 : 0.17, finish, 'pole');
     solid('round', x, y + 0.4, z, twin ? 0.42 : 0.24, 0.8, twin ? 0.42 : 0.24, finish);
     if (globe) {
@@ -161,6 +179,8 @@ export function lampParts(f, {project, elevation, decks}, put, paint) {
       dz = -Math.cos(theta);
     const arm = globe ? (head.mountHeight < h ? 0.62 : 0) : twin
       ? 1.12
+      : crook
+      ? CROOK_M
       : path || shape === 'suspended' || shape === 'railing'
         ? 0
         : shape === 'wall'
@@ -175,6 +195,12 @@ export function lampParts(f, {project, elevation, decks}, put, paint) {
       rod(x, hy + 0.2, z, x + dx * 0.6, hy + 0.6, z + dz * 0.6, 0.08, finish);
       rod(x + dx * 0.6, hy + 0.6, z + dz * 0.6, hx, hy + 0.42, hz, 0.08, finish);
       rod(hx, hy + 0.42, hz, hx, hy + 0.1, hz, 0.07, finish);
+    } else if (crook) {
+      let px = x, py = hy + CROOK_ARC[0][1], pz = z;
+      for (const [out, up] of CROOK_ARC.slice(1)) {
+        rod(px, py, pz, x + dx * out, hy + up, z + dz * out, 0.075, finish);
+        px = x + dx * out, py = hy + up, pz = z + dz * out;
+      }
     } else if (arm) {
       rod(x, hy - 0.52, z, hx, hy, hz, 0.1, finish);
     }
@@ -185,6 +211,12 @@ export function lampParts(f, {project, elevation, decks}, put, paint) {
       solid('lens', hx, hy, hz, 0.46, 0.49, 0.46, tint, 0, true);
     } else if (shape === 'railing') {
       solid('lens', hx, hy, hz, 0.24, 0.14, 0.24, tint, 0, true);
+    } else if (shape === 'crook') {
+      solid('shade', hx, hy + 0.12, hz, 0.66, 0.26, 0.66, finish);
+      solid('lens', hx, hy - 0.08, hz, 0.36, 0.34, 0.36, tint, 0, true);
+    } else if (shape === 'crook-globe') {
+      solid('shade', hx, hy + 0.26, hz, 0.26, 0.14, 0.26, finish);
+      solid('lens', hx, hy, hz, 0.5, 0.46, 0.5, tint, 0, true);
     } else if (path || twin || shape === 'suspended') {
       solid('shade', hx, hy + 0.03, hz, 0.68, 0.21, 0.68, path ? palette.rim : finish);
       solid('lens', hx, hy - 0.13, hz, 0.43, 0.33, 0.43, tint, 0, true);

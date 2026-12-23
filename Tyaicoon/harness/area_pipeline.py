@@ -182,6 +182,19 @@ def assemble(context, slots, args):
         slots["clock"] = dict(latitude=(s + n) / 2, longitude=(w + e) / 2) | clock
 
 
+@stage(
+    "street-lamps",
+    version=1,
+    reads=("terrain", "geography", "buildings", "hydrography", "metrics", "sources"),
+    writes=("street_lighting", "metrics", "sources"),
+    attributes={"street_lighting": ("Per lamp", "positionEvidence, appearanceEvidence and colorEvidence")},
+)
+def street_lamps(context, slots, args):
+    from .street_lamps import add_street_lamps
+
+    add_street_lamps(context, slots)
+
+
 @stage("airfield-lights", version=3, reads=("metrics", "buildings", "geography"), writes=("metrics", "airfield_lights"))
 def airfield_lights(context, slots, args):
     from .layers import airfield_lights as attach
