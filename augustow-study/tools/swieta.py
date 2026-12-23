@@ -5,8 +5,8 @@
 Drawn after press photographs of the evening of 5 December 2026 and of earlier years (looked at, none copied): the cone-shaped
 tree with four red bands and bows and a star, the winged ornaments on the lamp posts, the sleigh with reindeer, the fountain of
 lights in the park, the wreath with the greeting, the strings of bulbs from post to post around the park and the young trees in
-lights. Sizes are estimated from people in the pictures. The posts and the fountain are the surveyed ones; the tree, the sleigh and
-the wreath stand where the pictures show them against the row of spruces and the houses, to a few metres."""
+lights. Sizes are estimated from people in the pictures. The posts and the fountain are the surveyed ones; the tree
+stands behind the stone half-circle, as a resident says; the sleigh and the wreath stand where the pictures show them against the row of spruces and the houses, to a few metres."""
 
 import json
 import math
@@ -271,7 +271,7 @@ def greeting():
 def crown(height=5.6, width=3.4, count=240, seed=0):
     """The lights wound around a young tree: along limbs that rise from the trunk."""
     m, q = Model(), random.Random(seed)
-    at = [(.09 * math.cos(9 * h), .09 * math.sin(9 * h), h) for h in [.5 + .09 * k for k in range(18)]]
+    at = [(.13 * math.cos(24 * h), .13 * math.sin(24 * h), h) for h in [.4 + .045 * k for k in range(40)]]
     limbs = 15
     for k in range(limbs):
         a, up = TAU * k * .381966, k / (limbs - 1)
@@ -310,15 +310,16 @@ PARK = [post(*p) for p in (
     (22.977863, 53.844898), (22.978045, 53.844891), (22.97836, 53.844766), (22.978683, 53.84464), (22.979015, 53.844512), (22.979314, 53.844394),
     (22.979641, 53.844261), (22.979401, 53.844146), (22.979268, 53.843856), (22.978983, 53.843649), (22.978767, 53.843494), (22.978577, 53.843354))]
 SQUARE = [post(*p) for p in ((22.978741, 53.843274), (22.978944, 53.84342), (22.9791511, 53.8435558), (22.979438, 53.843774), (22.979676, 53.843944), (22.979946, 53.844138))]
-TREE, SLEIGH, WREATH, FOUNTAIN = (22.978629, 53.8433), (22.978907, 53.843528), (22.978737, 53.843344), (22.977993, 53.844219)
+TREE, SLEIGH, WREATH, FOUNTAIN = (22.978797, 53.843366), (22.978926, 53.843538), (22.978746, 53.843319), (22.977993, 53.844219)
 WINGED = [PARK[k] for k in (0, 22, 21, 20, 19, 18)] + SQUARE
-YOUNG = [(22.97912, 53.843479), (22.979285, 53.843456), (22.979154, 53.843352), (22.979119, 53.843308),
-         (22.978957, 53.843197), (22.97884, 53.843093), (22.979546, 53.843636), (22.979563, 53.843815)]
+# The young maples along the flower beds of the square.
+YOUNG = [(22.979186, 53.843519), (22.97912, 53.843479), (22.97909, 53.843443), (22.979033, 53.843408), (22.978994, 53.843377), (22.978918, 53.84333),
+         (22.978888, 53.843302), (22.978831, 53.843261), (22.979563, 53.843815), (22.979709, 53.843909), (22.979808, 53.843987), (22.979873, 53.84403)]
 
 
 def main():
     models = {"choinka": tree(), "skrzydla": wings(), "fontanna": light_fountain(), "sanie": sleigh(), "wianek": greeting()}
-    sites = [dict(model="choinka", at=TREE), dict(model="fontanna", at=FOUNTAIN), dict(model="sanie", at=SLEIGH, turn_deg=-52), dict(model="wianek", at=WREATH, turn_deg=-40)]
+    sites = [dict(model="choinka", at=TREE), dict(model="fontanna", at=FOUNTAIN), dict(model="sanie", at=SLEIGH, turn_deg=-52), dict(model="wianek", at=WREATH, turn_deg=32)]
     axis = bearing(SQUARE[0], SQUARE[-1])
     for k, p in enumerate(WINGED):                         # across the square, so that they show along it
         sites.append(dict(model="skrzydla", at=p, standing_m=4.3, turn_deg=round(axis + (90 if k % 2 else -90) - 90 + 90, 1)))
@@ -328,9 +329,9 @@ def main():
         if math.hypot((near[0] - p[0]) * KX, (near[1] - p[1]) * KY) > 1.5:
             raise SystemExit(f"No tree at {p}")
         name = f"drzewko-{k}"
-        models[name] = crown(near[2] * .8, near[3] * .85, 260, k)
+        models[name] = crown(near[2] * .8, near[3] * .85, 420, k)
         sites.append(dict(model=name, at=near[:2]))
-    string = dict(height_m=4.7, sag_m=.7, every_m=.95, color="#ffdca0", size_m=.75)
+    string = dict(height_m=4.7, sag_m=.7, every_m=.7, color="#ffe2b0", size_m=.95)
     document = {
         "version": 1, "from": "12-05", "to": "02-02",
         "note": "Lit on 5 December (city events page, 2026). The last day is an assumption: Candlemas, when Christmas trees traditionally go in Poland.",
