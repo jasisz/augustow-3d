@@ -23,7 +23,8 @@ import {validRoofCapRows, validRoofFixtureRows, validRoofHousingRows} from './fa
 import {apartmentEntranceFamilies, panelBays, validPanelEntranceRows} from './panel-blocks.js';
 import {entryColors} from './building-fabric.js';
 import * as THREE from 'three';
-import {calendarFor, dressTheSeason, followSeasons} from './season.js';
+import {calendarFor, dayShown, dressTheSeason, followSeasons} from './season.js';
+import {createDecorations} from './decorations.js';
 import {followSnowReports, liveSnowWanted, snowSettings} from './snow-report.js';
 import {onWeatherChange} from './weather.js';
 import {installSnow} from './snow.js';
@@ -1216,7 +1217,12 @@ async function loadViewer(data, baseUrl) {
     seasonButton('water-season', 'Open summer ferry scene', hydro.view);
   }
   streaming.onVisualChange(render);
-  const clock = startClock(clockData,scene,renderer,cascades,hemisphere,lighting,model,render,streaming.advertising,streaming.airfield,showDate);
+  // Decorations of some days of the year (decorations.js): the clock tells them when the date changes, and the power of the lamps.
+  const decorations = data.decorations?.length ? createDecorations({groups: data.decorations, baseUrl, parent: scene,
+    project: streaming.sceneFrame.project, changed: () => { cascades.invalidate('all'); render(); }}) : null;
+  const clock = startClock(clockData,scene,renderer,cascades,hemisphere,lighting,model,render,streaming.advertising,streaming.airfield,showDate,
+    // The day of the season shown, not of the clock: a fixed summer view opened in December has no Christmas tree.
+    decorations && {...decorations, setDate: () => decorations.setDate(dayShown)});
   if (clock) citySettings.clockReady?.({clock, sceneUrl, surveyMode});
   // Live snow on the ground where the scene names a snow provider (experience.weather.snow, docs/WEATHER.md); survey mode
   // and pinned views keep the calendar.
@@ -1405,6 +1411,7 @@ async function loadViewer(data, baseUrl) {
     const card=window.__postcard, openingShot=card?.player;
     try {
       openingShot?.before(camera,card.style==='window' ? controls.target : massing);
+      decorations?.follow(camera);
       if (perf && !yard) perf.render(scene,camera);
       else renderer.render(yard ?? scene,camera);
     } finally { openingShot?.after(camera); }
@@ -2951,6 +2958,8 @@ async function loadViewer(data, baseUrl) {
     airfieldLights: () => streaming.airfield.stats(),
     // Airfield objects: rows, instances drawn, the device cap, draw calls, triangles, mast pools (airfield-objects.js).
     airfieldObjects: () => streaming.airfieldObjects.stats(),
+    // Decorations of some days of the year: which groups are loaded, visible and lit, and their draw calls (decorations.js).
+    decorations: () => decorations?.stats() ?? [],
     loadSteps: () => loadSteps.map(entry => ({...entry})),
     // Where a stop's marker belongs on the screen (CSS px, page coordinates): over its own shelter or sign, whatever stands in front of it.
     stopAnchor: id => {

@@ -9,6 +9,8 @@ from pathlib import Path
 
 from shapely.geometry import shape
 
+from deploy.scene_assets import decoration_references
+
 from .landmark_model import SURFACE_PATTERNS
 from .model_lights import check_light
 from .scene_tiles import FEATURE_SECTIONS, ROW_LAYERS, merge_tile
@@ -148,7 +150,7 @@ def validate_airfield(scene):
 
 
 def checked_bytes(directory, name, sha=None):
-    if not name or Path(name).name != name or not name.endswith(SUFFIXES):
+    if not name or Path(name).name != name or not name.endswith((*SUFFIXES, ".bin")):
         raise ValueError(f"Invalid bundle filename: {name}")
     path = Path(directory) / name
     if path.is_symlink():
@@ -173,9 +175,11 @@ def verify(directory, original=None):
 def verify_manifest(directory, data, original=None, *, check_facts=True, validated=False, receipts=None, read=()):
     """`receipts`: a build_cache.TileWriter whose `checked` tiles are known good. `read`: (file, props) names of tiles
     whose content the caller has checked under these names, so only their bytes are compared with the names."""
-    for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "search", "streetLamps", "festive"):
+    for key in ("trafficNetwork", "liveTransit", "transitJunctions", "transitSetbacks", "search", "streetLamps"):
         if ref := data.get(key):
             checked_file(directory, ref["file"], ref.get("sha256"))
+    for ref in decoration_references(data):
+        (checked_file if ref["file"].endswith(".json") else checked_bytes)(directory, ref["file"], ref["sha256"])
     if data.get("presentation"):
         from .presentation import opening_pictures
 

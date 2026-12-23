@@ -10,9 +10,9 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 if __package__:
-    from .scene_assets import flight_day_reference, read_flight_day
+    from .scene_assets import decoration_references, flight_day_reference, read_flight_day
 else:
-    from scene_assets import flight_day_reference, read_flight_day
+    from scene_assets import decoration_references, flight_day_reference, read_flight_day
 
 LIMIT = 25 * 1024**2  # Cloudflare asset size limit
 
@@ -73,6 +73,9 @@ def pack_scene(source, target, *, transit_crossings=None, transit_bays=None, tra
             names.add(scene[key]["file"])
     names |= {shot["picture"]["file"] for shot in ((scene.get("presentation") or {}).get("intro") or {}).get("shots", ())
               if isinstance(shot.get("picture"), dict)}
+    decorations = decoration_references(scene)
+    names |= {ref["file"] for ref in decorations}
+    homes = {ref["file"]: ref["sha256"] for ref in decorations if ref["file"].endswith(".bin")}
     if any(Path(name).name != name or (source / name).is_symlink() for name in names):
         raise ValueError("Invalid or linked scene asset")
     if scene.get("transitJunctions"):
@@ -191,9 +194,9 @@ def pack_scene(source, target, *, transit_crossings=None, transit_bays=None, tra
                     digest, size = traffic[name]
                     if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
                         raise ValueError(f"Far-traffic size or hash mismatch: {name}")
-                elif name in baked or name in images:
+                elif name in baked or name in images or name in homes:
                     data = (source / name).read_bytes()
-                    if hashlib.sha256(data).hexdigest() != (images.get(name) or baked[name]):
+                    if hashlib.sha256(data).hexdigest() != (images.get(name) or homes.get(name) or baked[name]):
                         raise ValueError(f"Content hash mismatch: {name}")
                 else:
                     match = re.fullmatch(r"[a-z0-9-]+-([a-f0-9]{16})\.(?:json|ctb)", name)
