@@ -4,15 +4,16 @@
 import importlib.util
 import json
 import os
+import pickle
 import re
 import shutil
 import sys
 import tempfile
 import time
 import unittest
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from concurrent.futures.process import BrokenProcessPool
-from multiprocessing import get_context
+from contextlib import redirect_stderr
+from concurrent.futures import ThreadPoolExecutor
+from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -187,6 +188,20 @@ class CodeKeyTests(unittest.TestCase):
         os.utime(self.folder / "lazy.py", ns=(since + 1, since + 1))
         self.assertTrue(engine.moved(since))
 
+    def test_a_half_written_module_stops_no_build(self):
+        engine = build_cache.Engine(self.folder)
+        (self.folder / "helper.py").write_text("def size(:\n")
+        cache = build_cache.BuildCache("root", "area", "out", engine)
+        self.assertIsNone(cache.model_key(self.draw, "spec", "feature", "frame", "compiler"))
+        with self.assertRaises(SyntaxError):  # it was broken before the build began
+            self.key()
+
+    def test_a_copy_that_keeps_its_time_is_an_edit(self):
+        engine = build_cache.Engine(self.folder)
+        self.assertFalse(engine.moved())
+        os.utime(self.folder / "lazy.py", ns=(1, 1))
+        self.assertTrue(engine.moved())
+
     def test_no_recipe_depends_on_the_whole_engine(self):
         """A module of the recipes that reads files would silently bring back a cold build after every edit."""
         engine = build_cache.Engine()
@@ -255,33 +270,47 @@ class ModelQueueTests(unittest.TestCase):
         self.assertNotEqual(edited[1]["parts"][0]["faces"], alone[1]["parts"][0]["faces"])  # its roof shows whole
         self.assertEqual(self.build(1, "cache"), edited)
 
-    def test_a_worker_can_load_every_recipe(self):
-        # A fresh process loads the modules of the recipes in an order of its own.
-        with ProcessPoolExecutor(1, mp_context=get_context("spawn"), initializer=model_queue._start) as pool:
-            for recipe in recipe_table().values():
-                self.assertTrue(model_queue._portable(recipe))
-                self.assertEqual(pool.submit(getattr, recipe, "__name__").result(), recipe.__name__)
+    def test_a_worker_finds_every_recipe_by_name(self):
+        for recipe in recipe_table().values():
+            self.assertTrue(model_queue._portable(recipe))
+            self.assertIs(pickle.loads(pickle.dumps(recipe)), recipe)
 
-    def test_a_stopped_worker_is_replaced_by_this_process(self):
+    def test_a_worker_that_dies_is_replaced_by_this_process(self):
         alone = self.build(1)
+        start = model_queue.ModelQueue._start
 
-        class Broken:
-            def __init__(self, *args, **options):
-                self.jobs = 0
+        def fragile(queue):
+            start(queue)
+            queue.processes[-1].kill()
 
-            def submit(self, *job):
-                self.jobs += 1
-                if self.jobs > 3:
-                    raise BrokenProcessPool()
-                future = model_queue.Future()
-                future.set_exception(BrokenProcessPool())
-                return future
-
-            def shutdown(self, **options):
-                pass
-
-        with patch.object(model_queue, "ProcessPoolExecutor", Broken):
+        with patch.object(model_queue.ModelQueue, "_start", fragile), redirect_stderr(StringIO()) as said:
             self.assertEqual(self.build(3), alone)
+        self.assertIn("This process compiles the other models", said.getvalue())
+
+    def test_a_worker_of_an_edited_engine_makes_nothing(self):
+        job = pickle.dumps((recipe_table()["stacked_shapes"], dict(id="b", params=self.entries[0]["params"]), False, None, None))
+        self.assertIsNotNone(model_queue._work(job, time.time_ns())[0])
+        self.assertEqual(model_queue._work(job, 1), (None, "a file of the engine changed"))
+
+    def test_a_callable_object_is_drawn_each_time_in_this_process(self):
+        calls = []
+
+        class Recipe:
+            def __call__(self, model, frame):
+                calls.append(os.getpid())
+                model.box([0, 0, 0], [1, 1, 1], "#123456")
+
+        for entry in self.entries:
+            entry["recipe"] = "fixture"
+        with patch.dict(GENERIC, fixture=Recipe()):
+            self.assertEqual(self.build(3, "cache"), self.build(3, "cache"))
+        self.assertEqual(calls, [os.getpid()] * 2 * len(self.entries))
+
+    def test_nothing_is_looked_up_or_stored_after_an_engine_edit(self):
+        alone = self.build(1)
+        with patch.object(build_cache.ENGINE, "since", 1):
+            self.assertEqual(self.build(1, "cache"), alone)
+        self.assertFalse(list((self.folder / "cache").rglob("models/*/*")))
 
     def test_an_error_in_a_worker_names_the_model(self):
         self.entries[9]["params"]["parts"][0]["to_m"] = -1
@@ -300,7 +329,7 @@ class PruneTests(unittest.TestCase):
         """A finished build that used these models."""
         (self.folder / output).mkdir(exist_ok=True)
         cache = build_cache.BuildCache(self.root, "area", self.folder / output)
-        for key in keys:
+        for key in (key * 32 for key in keys):
             if cache.model(key) is None:
                 build_cache.write_bytes(cache.model_path(key), build_cache.pack(key, [key, []]))
         cache.record_run()
@@ -314,7 +343,7 @@ class PruneTests(unittest.TestCase):
                 os.utime(path, (then, then))
 
     def left(self):
-        return {p.name for p in self.root.glob("area/models/*/*")}
+        return {p.name[:2] for p in self.root.glob("area/models/*/*")}
 
     def test_only_what_no_output_uses_goes(self):
         self.use("one", "aa", "bb", age=9)
@@ -340,11 +369,11 @@ class PruneTests(unittest.TestCase):
 
     def test_recent_receipts_of_a_running_build_stay(self):
         running = build_cache.BuildCache(self.root, "area", self.folder / "running")
-        build_cache.write_bytes(running.model_path("aa"), build_cache.pack("aa", []))
+        build_cache.write_bytes(running.model_path("aa" * 32), build_cache.pack("aa" * 32, []))
         self.assertEqual(build_cache.prune(self.root)["removed"], 0)
         self.assertEqual(self.left(), {"aa"})
         self.age(2)
-        self.assertEqual(running.model("aa"), [])  # asked for again, so in use
+        self.assertEqual(running.model("aa" * 32), [])  # asked for again, so in use
         self.assertEqual(build_cache.prune(self.root)["removed"], 0)
 
     def test_the_cap_takes_the_oldest_but_never_the_current_build(self):
@@ -360,13 +389,28 @@ class PruneTests(unittest.TestCase):
 
     def test_receipts_of_an_earlier_layout_go_when_unused(self):
         old = self.root / "area" / ("0" * 64)
-        build_cache.save(old / "models" / "x", "key", [])
+        build_cache.save(old / "models" / ("1" * 64), "key", [])
         build_cache.save(old / "tiles", "key", {})
         build_cache.prune(self.root)
         self.assertTrue(old.is_dir())
         self.age(2)
         build_cache.prune(self.root)
         self.assertFalse(old.exists())
+
+    def test_foreign_files_stay(self):
+        self.use("one", "aa", age=9)
+        outside = self.folder / "outside"
+        outside.mkdir()
+        foreign = [self.root / "area" / "notes.txt", self.root / "area" / "models" / "aa" / "notes.txt",
+                   self.root / "area" / "outputs" / ("0" * 24) / "notes.txt", outside / ("b" * 64)]
+        for path in foreign:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("mine")
+        (self.root / "area" / "models" / "bb").symlink_to(outside)
+        self.age(9)
+        os.utime(outside / ("b" * 64), (1, 1))
+        build_cache.prune(self.root, cap=0)
+        self.assertTrue(all(path.is_file() for path in foreign))
 
 
 class TileCacheTests(unittest.TestCase):

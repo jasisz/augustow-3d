@@ -11,18 +11,21 @@ or foreign receipt is a miss, which only costs time.
 """
 
 import ast
+import contextlib
 import hashlib
 import inspect
 import json
 import os
 import platform
-import shutil
+import re
 import sys
 import time
+import types
 import zlib
 from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from stat import S_ISREG
 
 import numpy
 import shapely
@@ -135,6 +138,7 @@ class Engine:
 
     def __init__(self, folder=HARNESS):
         self.folder = Path(folder)
+        self.since = STARTED if self.folder == HARNESS else time.time_ns()
         self._modules = {}
         self._whole = self._tables = None
 
@@ -144,9 +148,14 @@ class Engine:
             path = self.folder / f"{name}.py"
             record = None
             if path.is_file():
-                source = path.read_bytes()
-                tree = ast.parse(source)
-                record = (hashlib.sha256(source).hexdigest(), harness_imports(tree), *_escapes(tree))
+                try:
+                    source = path.read_bytes()
+                    tree = ast.parse(source)
+                    record = (hashlib.sha256(source).hexdigest(), harness_imports(tree), *_escapes(tree))
+                except (OSError, SyntaxError, ValueError):
+                    if not self.moved():
+                        raise
+                    record = "half written", set(), True, True  # nothing is looked up or stored any more
             self._modules[name] = record
         return self._modules[name]
 
@@ -183,19 +192,44 @@ class Engine:
 
     def function_key(self, function, *helpers):
         """Key of a function that depends on its arguments only, called through modules of the harness (`helpers`)."""
-        path = Path(inspect.getsourcefile(function)).absolute()
-        name = getattr(function, "__qualname__", None)
-        found = getattr(sys.modules.get(function.__module__), name or "", None)
-        if path.parent == self.folder and found is function and function.__closure__ is None:
-            return fingerprint([name, self.code_key([path.stem, *helpers], pure=True)])
+        name = function.__qualname__
+        if self.owns(function):
+            return fingerprint([name, self.code_key([function_file(function).stem, *helpers], pure=True)])
         # From outside the harness, or made at run time: its values cannot be read off the source.
-        around = [(p.name, digest(p)) for p in sorted(path.parent.iterdir()) if p.suffix in {".py", ".json"}]
+        folder = function_file(function).parent
+        around = [(p.name, digest(p)) for p in sorted(folder.iterdir()) if p.suffix in {".py", ".json"}]
         return fingerprint([name, around, self.whole()])
 
-    def moved(self, since=None):
-        """Whether a file of the engine was edited after this process loaded it: its results fit no key."""
-        since = since or STARTED
-        return any(p.stat().st_mtime_ns > since for p in self.folder.iterdir() if p.suffix in {".py", ".json"})
+    def owns(self, function):
+        """Whether this is a function of the harness that its module and name are enough to find."""
+        found = getattr(sys.modules.get(function.__module__), function.__qualname__, None)
+        return function_file(function).parent == self.folder and found is function and function.__closure__ is None
+
+    def moved(self, since=None, function=None):
+        """Whether a file of the engine, or one beside this `function`, was edited after this process loaded it: its
+        results fit no key, and a key made from the files names other code than the process runs."""
+        since = since or self.since
+        folders = {self.folder} | ({function_file(function).parent} if function else set())
+        return any(_changed(folder, since) for folder in folders)
+
+
+def function_file(function):
+    return Path(function.__code__.co_filename).absolute()
+
+
+def _changed(folder, since):
+    if not folder.is_dir():
+        return False
+    with os.scandir(folder) as entries:
+        for entry in entries:
+            if entry.name.endswith((".py", ".json")):
+                try:
+                    stat = entry.stat()
+                except FileNotFoundError:  # being replaced
+                    return True
+                if max(stat.st_mtime_ns, stat.st_ctime_ns) > since:  # a copy can keep the modification time
+                    return True
+    return False
 
 
 ENGINE = Engine()
@@ -254,9 +288,28 @@ class BuildCache:
         self._recipes = {}
 
     def model_key(self, function, spec, feature, frame, *helpers):
+        """None if the model is not to be cached. A callable object also has a state and a class, which may come from
+        anywhere. And once a file was edited, a key would name other code than this process runs."""
+        if not isinstance(function, types.FunctionType):
+            return None
         if function not in self._recipes:
-            self._recipes[function] = self.engine.function_key(function, *helpers)
-        return fingerprint([self._recipes[function], spec, feature, frame])
+            self._recipes[function] = self._current(lambda: self.engine.function_key(function, *helpers), function)
+        code = self._recipes[function]
+        return code and fingerprint([code, spec, feature, frame])
+
+    def code_key(self, names):
+        """Key of these modules as this process runs them, or None."""
+        return self._current(lambda: self.engine.code_key(names, pure=True))
+
+    def _current(self, make, function=None):
+        try:
+            key = make()
+        except (OSError, SyntaxError, ValueError):  # perhaps a file that is being replaced
+            if not self.engine.moved(function=function):
+                raise
+            return None
+        # Asked after the files were read, so a key that is kept always names the code that runs.
+        return None if self.engine.moved(function=function) else key
 
     def model_path(self, key):
         return self.models / key[:2] / key
@@ -293,16 +346,36 @@ def _run(path):
     return None
 
 
-def _files(folder):
-    """(path, size, modification time) of every file below a folder that another build may be changing."""
+# The paths this module writes below the folder of the receipts, and those of its earlier versions. Anything else there is
+# not ours to delete.
+_KEY = "[0-9a-f]{64}"
+RECEIPT = re.compile(
+    rf"[^/]+/(models/[0-9a-f]{{2}}/{_KEY}|outputs/[0-9a-f]{{24}}/(run\.json|tiles|facts)|homes/[0-9a-f]{{32}}"
+    rf"|{_KEY}/(tiles|facts|(models|settled)/{_KEY}))")
+
+
+def _files(folder, root):
+    """(path, size, modification time) of every receipt below a folder that another build may be changing."""
     for parent, _, names in os.walk(folder):
+        # A linked folder may lead anywhere, so its files are left alone.
+        if Path(parent).resolve() != Path(parent):
+            continue
         for name in names:
             path = Path(parent, name)
+            if not RECEIPT.fullmatch(path.relative_to(root).as_posix()):
+                continue
             try:
-                stat = path.stat()
+                stat = path.lstat()
             except FileNotFoundError:
                 continue
-            yield path, stat.st_size, stat.st_mtime
+            if S_ISREG(stat.st_mode):
+                yield path, stat.st_size, stat.st_mtime
+
+
+def _drop_empty(folder):
+    for parent, _, _ in os.walk(folder, topdown=False):
+        with contextlib.suppress(OSError):  # something is left in it
+            os.rmdir(parent)
 
 
 def cap_bytes():
@@ -316,7 +389,7 @@ def prune(root, keep=(), cap=None, grace=GRACE_SECONDS, dry_run=False):
     (another build may be running), and always the models named in `keep`. Safe beside other builds: they publish
     whole files, and a receipt that disappears is a miss.
     """
-    root = Path(root)
+    root = Path(root).resolve()
     cap = cap_bytes() if cap is None else cap
     old = time.time() - grace
     keep = set(keep)
@@ -339,7 +412,7 @@ def prune(root, keep=(), cap=None, grace=GRACE_SECONDS, dry_run=False):
             else:
                 groups = [folder]  # the receipts of one whole engine version, as earlier versions kept them
             for group in groups:
-                files = list(_files(group))
+                files = list(_files(group, root))
                 run = _run(group / "run.json")
                 live = run and Path(run["output"]).is_dir()
                 if live or any(changed > old for _, _, changed in files):
@@ -349,8 +422,8 @@ def prune(root, keep=(), cap=None, grace=GRACE_SECONDS, dry_run=False):
                 for path, size, _ in files:
                     drop(path, size)
                 if not dry_run:
-                    shutil.rmtree(group, ignore_errors=True)
-        for path, size, changed in _files(area / "models"):
+                    _drop_empty(group)
+        for path, size, changed in _files(area / "models", root):
             if path.name not in used and path.name not in keep and changed < old:
                 drop(path, size)
                 continue
@@ -406,6 +479,8 @@ class TileWriter:
             window = ground and [ground.x0, ground.z0, ground.width, ground.depth, ground.scale]
             self.key = fingerprint([code, origin, size, trim, binary, window])
             self.previous = load(self.root / "tiles", self.key) or {}
+            if ENGINE.moved():  # the key may then name other code than this process runs
+                self.previous = {}
             self.written = {record[3]: record for record in self.previous.values()}
 
     def reuse(self, cell, tile, terrain):

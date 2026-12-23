@@ -78,7 +78,7 @@ def compile_facts(bundle, scene, config, *, cache=None):
                 scene["geography"],
             ]
         )
-        previous = build_cache.load(cache / "facts", facts_key)
+        previous = None if build_cache.ENGINE.moved() else build_cache.load(cache / "facts", facts_key)
         if previous and all(
             build_cache.matches(folder / ref["file"], ref["sha256"])
             for ref in [previous["sources"], previous["city"], previous["routes"], *previous["tiles"].values()]

@@ -420,7 +420,7 @@ def _settle_row(models, buildings, terrain, metres_lon, queue, keys):
     def remember(a, b, compute):
         value, key = queue.settled([keys[a], keys[b], places[a], places[b]], compute)
         if value:
-            keys[a], keys[b] = [key, "first"], [key, "second"]
+            keys[a], keys[b] = (key and [key, "first"]), (key and [key, "second"])
         return value
 
     settle_neighbours([house["parts"] for house in houses], places, remember if queue.cache else None)

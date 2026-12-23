@@ -114,7 +114,13 @@ def _closure(names):
             continue
         seen.add(name)
         if name not in _closures:
-            _closures[name] = harness_imports(ast.parse(_module_source(name)), module_level=True)
+            try:
+                tree = ast.parse(_module_source(name))
+            except (SyntaxError, ValueError):
+                if not ENGINE.moved():
+                    raise
+                continue  # half written during this build, which looks up and stores nothing any more
+            _closures[name] = harness_imports(tree, module_level=True)
         queue.extend(_closures[name] - seen)
     return seen
 
@@ -580,6 +586,8 @@ class Pipeline:
             attributes=stage.attributes,
         )
         hit = store.lookup(area, stage.name, static, context, args) if store and stage.cache else None
+        if hit is not None and scope and ENGINE.moved():  # the key names other code than this process runs
+            hit = None
         if hit is not None:
             entry, deps, entry_id = hit
             for key in entry["removed"]:

@@ -208,7 +208,7 @@ def built_homes(context, scene, spec, recipes, where, slots):
     parts = {k: slots.get(k) for k in ("buildings", "geography", "terrain", "vegetation", "architecture")}
     key = build_cache.fingerprint([build_cache.ENGINE.code_key(["festive_homes"]), spec, recipes, scene["bbox"], parts]) if cache and parts["buildings"] else None
     path = key and cache.area / "homes" / key[:32]
-    if key and (kept := build_cache.load(path, key)):
+    if key and not build_cache.ENGINE.moved() and (kept := build_cache.load(path, key)):
         return kept[0], [bytes.fromhex(data) for data in kept[1]], kept[2]
     index, cells, report = compile_homes(spec, scene, recipes, where)
     if key and not build_cache.ENGINE.moved():
