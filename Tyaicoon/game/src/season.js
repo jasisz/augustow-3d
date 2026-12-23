@@ -18,6 +18,8 @@ const opening = typeof document === 'undefined' ? null : new URLSearchParams(glo
 export let openedDay = opening && shownDay({search: opening});
 export let season = openedDay ? seasonOf(openedDay) : 'summer';
 export let winter = season === 'winter';
+// The day the city shows now, also for a season chosen in a menu; null for a view without a day.
+export let dayShown = openedDay;
 if (openedDay) setFoliage(degreesOn(openedDay));
 
 export {isBare as bareInWinter, dressTheSeason, paintLeaves} from './foliage.js';
@@ -47,6 +49,7 @@ export function followSeasons(params, starts = defaults) {
     if (shown === previous && !turned) return;
     const replaceReport = turned || (override !== null && shown !== previous);
     previous = shown;
+    dayShown = shown;
     const degrees = degreesOn(shown, starts);
     season = degrees.season;
     winter = season === 'winter';
