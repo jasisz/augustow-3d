@@ -1565,7 +1565,7 @@ def export(
     shoreline_index = STRtree(shorelines) if shorelines else None
     texture = Ground(frame, bbox or first["bbox"], bool(city_lattice) or len(source_lattices) > 1)
     if writer:
-        writer.start(origin, size, texture, trim_tiles, binary_tiles)
+        writer.start(origin, size, texture, trim_tiles, binary_tiles, features)
     for cell in sorted(tiles):
         tile = tiles[cell]
         column, row = cell

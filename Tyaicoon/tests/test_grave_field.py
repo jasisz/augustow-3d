@@ -12,6 +12,7 @@ from shapely.affinity import rotate, translate
 from shapely.geometry import LineString, Point, Polygon, box, mapping
 
 from harness.architecture import Model, compile_architecture
+from harness.build_cache import BuildCache
 from harness.geo import LocalFrame
 from harness.geography_osm import build_vectors
 from harness.landmark_monument import grave_field
@@ -128,7 +129,8 @@ class GraveFieldTests(unittest.TestCase):
             (folder / "test.osm").write_text("".join(xml))
             config = dict(osm_file="test.osm", source=dict(status="Synthetic"), grave_field=dict(style="old"))
             ctx = SimpleNamespace(config=config, bbox=[-0.001, -0.001, 0.001, 0.001],
-                                  reference=folder.joinpath, build_cache=folder)
+                                  reference=folder.joinpath,
+                                  build_cache=BuildCache(folder / "cache", "area", folder / "out"))
             geography, _ = build_vectors(ctx)
             buildings = dict(features=[])
             tree = dict(id="tree", properties={}, geometry=mapping(Point(frame.unproject(-30, 0))))

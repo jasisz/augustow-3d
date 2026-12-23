@@ -39,7 +39,7 @@ from shapely import constrained_delaunay_triangles, union_all
 from shapely.geometry import Polygon
 from shapely.geometry.polygon import orient
 
-from .business_signs import letters_width
+from .sign_letters import letters_width
 from .landmark_next import _Surfaces
 from .geo import polygon_rings as _rings
 

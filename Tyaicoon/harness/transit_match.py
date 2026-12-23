@@ -24,9 +24,9 @@ from shapely.geometry import LineString, Point
 from shapely.ops import substring
 from shapely.strtree import STRtree
 
-from .geo import NorthFrame
+from .geo import METRES_PER_DEGREE_LAT, METRES_PER_DEGREE_LON_EQUATOR, NorthFrame
+from .geo import cumulative as _cumulative
 from .stages import Pipeline
-from .geo import METRES_PER_DEGREE_LAT, METRES_PER_DEGREE_LON_EQUATOR, cumulative as _cumulative
 
 DEFAULTS = dict(
     step_m=20.0,
@@ -1587,7 +1587,7 @@ def match_timetable(context, args, directory, live_transit):
     shapes from the stage registry and return the new liveTransit reference; else return it unchanged."""
     if not context.config.get("transit_match_city"):
         return live_transit
-    from .street_atlas import store as store_hashed
+    from .bundle_io import store as store_hashed
 
     matched = registry_matched(context, args)
     path = Path(directory) / live_transit["file"]
@@ -1955,9 +1955,9 @@ def transit_match_command(args):
     import os
     import shutil
 
+    from .bundle_io import store as store_hashed
     from .context import ROOT, BuildContext, area, write_json
     from .stages import DEFAULT_CAP_BYTES, StageStore, default_root, write_manifest
-    from .street_atlas import store as store_hashed
 
     config = area(args.city)
     context = BuildContext(config, args.cache, args.offline)

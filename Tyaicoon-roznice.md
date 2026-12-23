@@ -41,7 +41,17 @@ niżej, a reszta jest z oryginału. Pliki spoza listy są takie same. Nową list
 | `harness/tile_memory.py` | margines gruntu, mapa ponad 4 km, powtarzane modele |
 | `harness/tile_trim.py` | teren pod powtarzanymi modelami |
 | `harness/scene_tiles.py` | pola pomostów, mostów i wyszukiwarki, szybsze wycinki terenu i brzegi, mosty bez drugiego czytania kafli |
-| `harness/build_cache.py` | wyszukiwarka nie unieważnia kafli |
+
+## Pamięć podręczna budowy
+
+| Plik | Dlaczego się różni |
+|---|---|
+| `harness/build_cache.py` | klucze modeli, etapów, kafli i faktów z treści kodu, który naprawdę je wyznacza; jeden magazyn modeli dla wszystkich kopii roboczych; sprzątanie z limitem bajtów; kafel przepisywany tylko wtedy, gdy zmienił się jego zapis; wyszukiwarka nie unieważnia kafli |
+| `harness/model_queue.py`, `harness/landmark_compile.py` | nasze: brakujące modele liczone w kilku procesach, wyniki w kolejności katalogu |
+| `harness/landmark_model.py`, `harness/sign_letters.py` | nasze: klasa `Model` i szerokość liter wydzielone, żeby przepis nie zależał od połowy silnika |
+| `harness/stages.py`, `harness/stage_commands.py` | etapy z kluczem z zasięgu importów; polecenie sprzątania osobno |
+| `harness/architecture.py`, `harness/model_overlaps.py` | modele przez kolejkę, poprawki między sąsiadami zapamiętane parami |
+| `harness/validation.py`, `harness/cli.py`, `harness/district_facts.py`, `harness/scene_tiles.py`, `harness/transit_match.py`, `harness/municipal.py`, `harness/business_signs.py`, `harness/landmark_*.py` | drobne: podpięcie powyższego, kafle czytane przy sprawdzaniu raz, węższe importy |
 
 ## Latarnie
 

@@ -275,7 +275,7 @@ def _row_angle(frame, outline, obstacles):
 
 
 def grave_field(model, frame):
-    from .architecture import Model
+    from .landmark_model import Model
 
     p = frame.get("params") or {}
     style = p.get("style", "modern")

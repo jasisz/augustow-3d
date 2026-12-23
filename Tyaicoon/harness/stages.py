@@ -29,6 +29,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from .build_cache import ENGINE, harness_imports
 from .context import ROOT, write_bytes, write_json
 
 # sys.monitoring (code recording, CodeRecorder) arrived in Python 3.12.
@@ -44,6 +45,7 @@ ALL = "*"
 MANIFEST_VERSION = 1
 DEFAULT_CAP_BYTES = 2 * 1024**3
 KEEP_RUNS = 2
+RECEIPTS = ".build"  # folder of the model, tile and fact receipts (build_cache.py)
 HARNESS = Path(__file__).absolute().parent
 
 
@@ -101,26 +103,6 @@ def _module_source(name):
     return _module_sources[name]
 
 
-def _harness_imports(tree, module_level=False):
-    names = set()
-    nodes = tree.body if module_level else ast.walk(tree)
-    for node in nodes:
-        if isinstance(node, ast.ImportFrom):
-            if node.level == 1 and node.module:
-                names.add(node.module.split(".")[0])
-            elif node.level == 1:
-                names.update(alias.name for alias in node.names)
-            elif node.level == 0 and node.module and node.module.split(".")[0] == "harness":
-                parts = node.module.split(".")
-                names.add(parts[1]) if len(parts) > 1 else names.update(a.name for a in node.names)
-        elif isinstance(node, ast.Import):
-            for alias in node.names:
-                parts = alias.name.split(".")
-                if parts[0] == "harness" and len(parts) > 1:
-                    names.add(parts[1])
-    return names
-
-
 _closures = {}
 
 
@@ -132,7 +114,7 @@ def _closure(names):
             continue
         seen.add(name)
         if name not in _closures:
-            _closures[name] = _harness_imports(ast.parse(_module_source(name)), module_level=True)
+            _closures[name] = harness_imports(ast.parse(_module_source(name)), module_level=True)
         queue.extend(_closures[name] - seen)
     return seen
 
@@ -143,6 +125,29 @@ def code_digest(fn, extra_modules=()):
     modules = sorted(_closure(set(extra_modules) | {"stages"}))
     parts = [source] + [f"{m}:{_module_digest(m)}" for m in modules]
     return hashlib.sha256("\n".join(parts).encode()).hexdigest(), modules
+
+
+def stage_modules(fn, extra_modules=()):
+    """The harness modules a stage function names, itself or through other definitions of its own module."""
+    tree = ast.parse(Path(inspect.getsourcefile(fn)).read_bytes())
+    defined = {}
+    for node in tree.body:
+        names = [node.name] if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else [
+            n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)]
+        for name in names:
+            defined.setdefault(name, []).append(node)
+    # Not this module: `code_digest` covers the runner, whose commands name every pipeline.
+    modules = harness_imports(tree, module_level=True) - {"stages"} | set(extra_modules)
+    seen, queue = set(), [fn.__name__]
+    while queue:
+        name = queue.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        for node in defined.get(name, ()):
+            modules |= harness_imports(node)
+            queue.extend(n.id for n in ast.walk(node) if isinstance(n, ast.Name))
+    return sorted(name for name in modules if ENGINE.module(name))
 
 
 def _module_digest(name):
@@ -388,7 +393,7 @@ def collect_dependencies(recorder, args):
     files = {}
     derived = getattr(context, "build_cache", None)
     for path in sorted(recorder.files):
-        if derived and Path(path).is_relative_to(derived):
+        if derived and Path(path).is_relative_to(derived.root):
             continue  # Model receipts are results, not inputs.
         if (label := _file_label(path, cache_root, config_root, recorder.catalogues)) is not None:
             files[label] = _file_state(path, cache_root)
@@ -558,8 +563,12 @@ class Pipeline:
         code, _ = stage.code()
         read_names = sorted(hashes) if ALL in stage.reads else sorted(k for k in stage.reads if k in hashes)
         inputs = {k: hashes[k] for k in read_names}
-        # A cached recipe can hide a lazy import from the stage's code recorder.
-        scope = getattr(context, "build_cache", None)
+        # A model from the cache, or from another process, hides its recipe from the stage's code recorder, and so
+        # does a lazily imported table. So such a build keys every stage by all the code within its reach.
+        scope = None
+        if getattr(context, "build_cache", None):
+            scope = [ENGINE.code_key(stage_modules(stage.fn, stage.code_modules)),
+                     [str(root) for root in context.roots]]
         static = value_hash([REGISTRY_VERSION, self.name, stage.name, stage.version, code, inputs, scope])
         started = time.perf_counter()
         row = dict(
@@ -610,7 +619,7 @@ class Pipeline:
             receipts = recorder.receipts()
             hashes.clear()
             hashes.update(after)
-            if store and stage.cache:
+            if store and stage.cache and not (scope and ENGINE.moved()):
                 entry = dict(
                     slots={k: state[k] for k in changed},
                     hashes={k: after[k] for k in changed},
@@ -633,7 +642,7 @@ class Pipeline:
         return row
 
 
-_CONTEXT_OWN = {"config", "records", "fetch", "reference", "cache", "bbox", "offline"}
+_CONTEXT_OWN = {"config", "records", "fetch", "reference", "cache", "bbox", "offline", "build_cache", "model_workers"}
 
 
 def _safe_hash(value):
@@ -742,7 +751,17 @@ class StageStore:
         write_json(runs_path, runs[-KEEP_RUNS:])
 
     def size(self):
-        return sum(p.stat().st_size for p in self.root.rglob("*") if p.is_file())
+        """Bytes of stage entries. The build receipts beside them have their own cap (build_cache.prune)."""
+        total = 0
+        for parent, folders, names in os.walk(self.root):
+            if Path(parent) == self.root:
+                folders[:] = [name for name in folders if name != RECEIPTS]
+            for name in names:
+                try:
+                    total += os.path.getsize(os.path.join(parent, name))
+                except FileNotFoundError:  # another build pruned it
+                    pass
+        return total
 
     # Published outputs: a city stage's result that area builds find by a content key (for example the matched
     # transit shapes by feed and extract), as JSON, never pickled, so reading one runs no code. Not pruned.
@@ -814,20 +833,3 @@ def write_manifest(path, pipeline, area, rows, store):
         ),
     )
     return hits
-
-
-def stages_command(args):
-    """`./city municipal stages list|prune`."""
-    if args.action == "list":
-        from .area_pipeline import AREA
-
-        for stage in AREA.stages:
-            code, modules = stage.code()
-            print(
-                f"{stage.name:20} v{stage.version} code {code[:12]} reads {','.join(stage.reads) or '-'} "
-                f"writes {','.join(stage.writes) or '-'}{'' if stage.cache else ' (not cached)'}"
-            )
-        return
-    store = StageStore(args.stage_cache or default_root(args.cache))
-    result = store.prune(args.cap or DEFAULT_CAP_BYTES, dry_run=args.dry_run)
-    print(json.dumps(dict(root=str(store.root), **result), indent=2))

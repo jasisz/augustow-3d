@@ -2,86 +2,15 @@
 """Compile landmark recipes into self-contained, metre-based scene geometry."""
 
 import json
-import math
-import re
+from functools import partial
 
 from shapely.geometry import Point, Polygon, shape
 
+from .build_cache import fingerprint
 from .geo import METRES_PER_DEGREE_LAT, metres_per_degree_lon
 from .geography_osm import _coordinates, _tags, area_document
-from .model_lights import check_light
-
-SURFACE_PATTERNS = ("brick", "timber", "timber_upright", "timber_rise", "timber_fall")  # boards laid flat, upright, and aslant: rising or falling to the right
-
-
-def _number(value):
-    value = float(value)
-    if not math.isfinite(value):
-        raise ValueError("A model coordinate must be finite.")
-    return round(value, 4)
-
-
-def _point(values):
-    if len(values) != 3:
-        raise ValueError("A model point needs three coordinates.")
-    return [_number(v) for v in values]
-
-
-class Model:
-    """Local Y is up. Each primitive carries its own exterior material color."""
-
-    def __init__(self):
-        self.parts = []
-        # What a recipe declares for the far city (harness/landmark_generic.py massing_proxy): body height and
-        # roof, and the vertical elements; never written to the scene.
-        self.massing = {}
-        # Rings in local metres (x east, z south) that the model covers at ground level, such as entrance steps.
-        # Mapped paths are cut back to their edge; never written to the scene.
-        self.ground_cover = []
-
-    def _add(self, kind, color, *, pattern=None, **fields):
-        if not re.fullmatch(r"#[a-fA-F0-9]{6}", color):
-            raise ValueError(f"Expected a six-digit material color, got {color!r}.")
-        if pattern is not None:
-            if pattern not in SURFACE_PATTERNS:
-                raise ValueError(f"Unknown landmark surface pattern {pattern!r}.")
-            fields["pattern"] = pattern
-        self.parts.append(dict(kind=kind, color=color, **fields))
-
-    def box(self, center, size, color, yaw=0, *, pattern=None):
-        self._add("box", color, center=_point(center), size=_point(size), yaw=_number(yaw), pattern=pattern)
-
-    def cylinder(self, center, radius_top, radius_bottom, height, color, sides=24, yaw=0, *, pattern=None):
-        self._add(
-            "cylinder",
-            color,
-            center=_point(center),
-            top=_number(radius_top),
-            bottom=_number(radius_bottom),
-            height=_number(height),
-            sides=int(sides),
-            yaw=_number(yaw),
-            pattern=pattern,
-        )
-
-    def beam(self, start, end, radius, color, sides=8, *, pattern=None):
-        self._add(
-            "beam", color, start=_point(start), end=_point(end), radius=_number(radius), sides=int(sides),
-            pattern=pattern,
-        )
-
-    def sphere(self, center, size, color, sides=16, *, pattern=None):
-        self._add("sphere", color, center=_point(center), size=_point(size), sides=int(sides), pattern=pattern)
-
-    def mesh(self, vertices, faces, color, *, pattern=None, light=None):
-        vertices = [_point(vertex) for vertex in vertices]
-        triangles = [[int(index) for index in face] for face in faces]
-        if not triangles or any(
-            len(face) != 3 or min(face) < 0 or max(face) >= len(vertices) for face in triangles
-        ):
-            raise ValueError("A mesh must reference valid triangles.")
-        lit = {} if light is None else dict(light=check_light(light, len(vertices)))
-        self._add("mesh", color, vertices=vertices, faces=triangles, pattern=pattern, **lit)
+from .landmark_model import SURFACE_PATTERNS as SURFACE_PATTERNS
+from .landmark_model import Model, _number
 
 
 def _clear_paths(apron, geography):
@@ -122,6 +51,8 @@ def architecture_catalogs(config, reference):
 
 
 YARD_REACH_M, YARD_STEP_M = 27, 3
+# Entries whose frame reads mapped lines, which placing an earlier model may have cut back.
+READS_PLACED = {"mapped_paths", "centerline", "roof_access"}
 
 
 def _yards(buildings, geography, terrain, metres_lon):
@@ -226,12 +157,9 @@ def _grave_obstacles(buildings, geography, vegetation, models, metres_lon):
     return nearby
 
 
-def compile_architecture(context, buildings, geography, terrain=None, vegetation=None):
-    """Resolve recipes against stable geographic IDs before the game loads."""
-    cemeteries = [f for f in geography["features"] if f["properties"].get("structure") == "cemetery"]
-    if not (cemeteries or context.config.get("architecture_file") or context.config.get("architecture_imports")):
-        return []
-    from .city_defaults import DECK_RECIPES, FIT_DECK, LANDMARKS
+def recipe_table():
+    """Every recipe by name: the engine's own and those of the host."""
+    from .city_defaults import LANDMARKS
     from .landmark_community_pitch import community_football_pitch
     from .landmark_facades import diagonal_office, panel_hotel
     from .landmark_generic import GENERIC
@@ -240,7 +168,6 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
     from .landmark_perimeter import glazed_highrise, panel_point_block, perimeter_bays
     from .landmark_ribbon import ribbon_block
     from .landmark_monument import MONUMENTS
-    from .model_overlaps import settle
     from .model_platforms import coach_platform, platform_canopy
     recipes = dict(GENERIC, ribbon_block=ribbon_block, **MONUMENTS,
         market_pyramids=market_pyramids,
@@ -261,11 +188,30 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
     )
     if LANDMARKS:
         recipes.update(LANDMARKS())
+    return recipes
+
+
+def compile_architecture(context, buildings, geography, terrain=None, vegetation=None):
+    """Resolve recipes against stable geographic IDs before the game loads."""
+    from .model_queue import ModelQueue
+
+    with ModelQueue(getattr(context, "build_cache", None), getattr(context, "model_workers", None)) as queue:
+        return _compile(context, buildings, geography, terrain, vegetation, queue)
+
+
+def _compile(context, buildings, geography, terrain, vegetation, queue):
+    cemeteries = [f for f in geography["features"] if f["properties"].get("structure") == "cemetery"]
+    if not (cemeteries or context.config.get("architecture_file") or context.config.get("architecture_imports")):
+        return []
+    from .city_defaults import DECK_RECIPES, FIT_DECK
+
+    recipes = recipe_table()
     features = {f["id"]: f for layer in (buildings, geography) for f in layer["features"]}
     _, south, _, north = context.bbox
     metres_lon = metres_per_degree_lon((south + north) / 2)
     houses = {f["id"] for f in buildings["features"]}
     result = []
+    keys = {}  # target: what decides the parts of its model, for the build cache
     targets = set()
     osm = None
 
@@ -286,8 +232,50 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
                            evidence="Illustrative grave plots within the mapped outline. Individual burials are unknown.",
                            sources=[context.config["source"]])
 
+    def place(spec, lon, lat, local, point_model, key, parts, ground_cover):
+        """Add a compiled model to the scene. Runs in catalogue order, after the models before it."""
+        target, feature = spec["target"], features[spec["target"]]
+        if not parts:
+            return  # Tiny or completely occupied graveyard.
+        if spec.get("fences"):
+            from .fences import draw
+            from .scene_tiles import elevation
+
+            base = elevation(terrain, 0, lon, lat) if terrain else 0.0
+            # The viewer lays a model on a mapped area or line over the ground point by point, unless it is anchored.
+            draped = not (point_model or spec.get("ground_anchor") or target in houses)
+
+            def ground(x, z):
+                if draped or not terrain:
+                    return 0.0
+                return elevation(terrain, 0, lon + x / metres_lon, lat - z / METRES_PER_DEGREE_LAT) - base
+
+            around = Model()
+            draw(around, spec["fences"], local, ground)
+            parts = [*parts, *around.parts]
+            key = key and fingerprint([key, around.parts])
+        keys[target] = key
+        for covered in ground_cover:
+            _clear_paths(Polygon([(lon + x / metres_lon, lat - z / 111132) for x, z in covered]), geography)
+        result.append(
+            dict(
+                target=target,
+                origin=[round(lon, 10), round(lat, 10)],
+                name=spec.get("name") or feature["properties"].get("name"),
+                parts=parts,
+                evidence=spec["evidence"],
+                sources=spec["sources"],
+            )
+        )
+        if anchor := spec.get("ground_anchor"):
+            result[-1]["ground_anchor"] = dict(
+                location=anchor["location"], offset_m=_number(anchor["offset_m"])
+            )
+
     yard = obstacles = None
     for spec in specifications():
+        if READS_PLACED & spec.keys() or spec["recipe"] in ("grave_field", *DECK_RECIPES):
+            queue.drain()
         target = spec["target"]
         if target in targets or target not in features:
             raise ValueError(f"Expected exactly one mapped object for landmark target {target}.")
@@ -299,7 +287,7 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
             raise ValueError(f"Expected one polygon for landmark {target}.")
         lon, lat = footprint.centroid.coords[0]
 
-        def local(coords):
+        def local(coords, lon=lon, lat=lat):  # kept until the model is placed
             return [[(x - lon) * metres_lon, (lat - y) * METRES_PER_DEGREE_LAT] for x, y in coords]
 
         ring = local(footprint.coords if point_model else footprint.exterior.coords)
@@ -408,58 +396,14 @@ def compile_architecture(context, buildings, geography, terrain=None, vegetation
                 frame["roof_aisles"].append(local(aisle["geometry"]["coordinates"]))
         if spec["recipe"] not in recipes:
             raise ValueError(f"Unknown recipe {spec['recipe']!r} for {target}. Choose from {sorted(recipes)}")
-        def compile_model():
-            model = Model()
-            recipes[spec["recipe"]](model, frame)
-            if not model.parts and spec["recipe"] != "grave_field":
-                raise ValueError(f"Empty landmark model for {target}.")
-            return settle(model.parts), model.ground_cover
-
-        if root := getattr(context, "build_cache", None):
-            from .build_cache import recipe
-
-            parts, ground_cover = recipe(root, spec, feature, frame, compile_model)
-        else:
-            parts, ground_cover = compile_model()
-        if not parts:
-            continue  # Tiny or completely occupied graveyard.
-        if spec.get("fences"):
-            from .fences import draw
-            from .scene_tiles import elevation
-
-            base = elevation(terrain, 0, lon, lat) if terrain else 0.0
-            # The viewer lays a model on a mapped area or line over the ground point by point, unless it is anchored.
-            draped = not (point_model or spec.get("ground_anchor") or target in houses)
-
-            def ground(x, z):
-                if draped or not terrain:
-                    return 0.0
-                return elevation(terrain, 0, lon + x / metres_lon, lat - z / METRES_PER_DEGREE_LAT) - base
-
-            around = Model()
-            draw(around, spec["fences"], local, ground)
-            parts = [*parts, *around.parts]
-        for ring in ground_cover:
-            _clear_paths(Polygon([(lon + x / metres_lon, lat - z / 111132) for x, z in ring]), geography)
-        result.append(
-            dict(
-                target=target,
-                origin=[round(lon, 10), round(lat, 10)],
-                name=spec.get("name") or feature["properties"].get("name"),
-                parts=parts,
-                evidence=spec["evidence"],
-                sources=spec["sources"],
-            )
-        )
-        if anchor := spec.get("ground_anchor"):
-            result[-1]["ground_anchor"] = dict(
-                location=anchor["location"], offset_m=_number(anchor["offset_m"])
-            )
-    _settle_row(result, {f["id"] for f in buildings["features"]}, terrain, metres_lon)
+        queue.add(recipes[spec["recipe"]], spec, feature, frame, partial(place, spec, lon, lat, local, point_model),
+                  may_be_empty=spec["recipe"] == "grave_field")
+    queue.drain()
+    _settle_row(result, {f["id"] for f in buildings["features"]}, terrain, metres_lon, queue, keys)
     return result
 
 
-def _settle_row(models, buildings, terrain, metres_lon):
+def _settle_row(models, buildings, terrain, metres_lon, queue, keys):
     """Houses that stand wall to wall are drawn by themselves, often a little into each other."""
     from .model_overlaps import settle_neighbours
     from .scene_tiles import elevation
@@ -471,4 +415,12 @@ def _settle_row(models, buildings, terrain, metres_lon):
         base = elevation(terrain, 0, *anchor["location"]) if terrain else 0
         lon, lat = house["origin"]
         places.append((lon * metres_lon, base + anchor["offset_m"], -lat * METRES_PER_DEGREE_LAT))
-    settle_neighbours([house["parts"] for house in houses], places)
+    keys = [keys[house["target"]] for house in houses]
+
+    def remember(a, b, compute):
+        value, key = queue.settled([keys[a], keys[b], places[a], places[b]], compute)
+        if value:
+            keys[a], keys[b] = [key, "first"], [key, "second"]
+        return value
+
+    settle_neighbours([house["parts"] for house in houses], places, remember if queue.cache else None)

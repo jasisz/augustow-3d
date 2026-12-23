@@ -49,9 +49,29 @@ The first build writes both outputs under `generated/`. To use another directory
 
 The stages track configuration values, code, files and upstream results. Changing the tree positions invalidates the XML-dependent work. Changing a tower cap only affects stages that use the architecture catalogue. Compare the `hits`, `runs` and `stages` entries of `stages.json` after two builds. Timing data and the local cache path can vary. Compare the scene hash in `sources.json` for content identity.
 
-A repeated `--tiles` build checks the contents of the existing render, properties and fact files before reusing them. Keep the output directory between runs. A changed model or terrain window can rebuild just the affected tiles. Large batches of changed tiles are compressed and written in parallel. Builds targeting the same district directory run one at a time.
+A repeated `--tiles` build checks the contents of the existing render, properties and fact files before reusing them. Keep the output directory between runs. A changed model or terrain window rebuilds just the affected tiles. After a change to a road, a tree or another shared layer the export looks at every tile again and writes only those whose records changed. Large batches of changed tiles are compressed and written in parallel. Builds targeting the same district directory run one at a time.
 
 Stage-cache entries written before entry ids covered the stored contents are not read: the first build of every district after that update runs cold once.
+
+#### Engine edits and the caches
+
+Every receipt is keyed by the code that can decide it: the modules within reach through imports, at any depth and inside functions too, all data tables in `harness/`, and the versions of Python, NumPy, Shapely, GEOS, zlib and the system. An edit elsewhere in the engine keeps the receipt.
+
+| Receipt | Drops when you edit |
+| --- | --- |
+| Model | the recipe, what it imports ([landmark_model.py](../harness/landmark_model.py), [model_overlaps.py](../harness/model_overlaps.py) and so on), the catalogue entry, the mapped object or what lies round it |
+| Stage | the modules the stage can reach, the configuration values and files it read, the results before it |
+| Tiles and facts | the exporter, the checks and what they import |
+
+Keep recipes pure and their imports narrow. A recipe draws from its arguments only. If a module within its reach imports a module that can open files or read the environment, or loads code by a computed name, its models depend on the whole engine and every engine edit recompiles them. Import `Model` from `landmark_model.py`, not from `architecture.py`, which reaches most of the engine. A recipe from outside `harness/`, or one made at run time, always depends on the whole engine.
+
+Models lie in one store per area, `.stages/.build/<area>/models`, without any path in their keys. Several checkouts of a project share them: what one compiled, the others find. Tile and fact receipts belong to one output folder. If a file of the engine changes while a build runs, that build finishes but caches nothing further.
+
+Missing models are compiled in several processes, after the first 32 of them, and placed in catalogue order, so the output does not depend on the number. `--model-workers N` or `CITY_MODEL_WORKERS` sets it. The default is half the cores, at most 4. Use 1 to stay in one process.
+
+#### How much disk the caches take
+
+A successful build prunes them. Stage entries are kept for the last two builds of every area, the rest up to 2 GB. Models are kept for the last two builds of every output folder that still exists, and for a day after their last use. If all build receipts exceed `CITY_BUILD_CACHE_BYTES` (default 2 GB), the oldest models go first, but never those of the current build. Pruning is safe while another build runs: a missing receipt is only a miss. `./city municipal stages prune --dry-run` shows what would go.
 
 Use `--no-stage-cache` to recompute stages, models, tiles and facts without reading or updating build receipts. Use `--cache` or `CITY_CACHE` to select an external directory you own. The defaults are `~/Library/Application Support/Tyaicoon/sources` on macOS and `$XDG_DATA_HOME/tyaicoon/sources` on Linux, falling back to `~/.local/share/tyaicoon/sources`. Intermediate data lives under `.stages/`. Keep the cache local and separate from any files you publish.
 
