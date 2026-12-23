@@ -75051,7 +75051,13 @@
     "roof_color": "#8d8e8d",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not standing: 0 m above ground over almost the whole outline in the GUGiK surface model and a front garden with a lawn on Street View of September 2024."
+  },
+  "building-osm-way-439594812": {
+   "absent": true,
+   "evidence": "Not standing: 0 m above ground over the outline in the GUGiK surface model and an empty overgrown plot on Street View of September 2024."
   },
   "building-osm-way-439594711": {
    "height_m": 7.7,
