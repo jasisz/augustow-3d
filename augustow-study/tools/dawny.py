@@ -39,6 +39,7 @@ import tartak_dawniej
 import od_mostu
 import cmentarz
 import cmentarze_zydowskie
+import cmentarz_parafialny
 import cmentarz_studzieniczna
 import koszary  # noqa: E402
 import studzieniczna  # noqa: E402
@@ -829,6 +830,7 @@ def main():
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
     for name in ("stories_file", "geographic_overlays_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file", "osm_signals"):
         area.pop(name, None)
+    area["gone_ways"] = [g for g in area.get("gone_ways", []) if g["way"] not in cmentarz_parafialny.GONE]   # the alleys of the old part were there
     area.setdefault("gone_ways", []).append(dict(way="1314900512", evidence="The Soviet war cemetery opened in 1949, after this view."))
     area["gone_ways"].append(dict(way="1314692349", evidence="The cemetery of the ghetto at ul. Waryńskiego dates from 1941-1942 (Virtual Shtetl, POLIN), its stones were laid there in 2014-2016. Some guides put the town's first Jewish cemetery on this ground; no source knows of stones on it in 1939."))
     area.update(id="augustow-dawny", title="Domy Augustowa · dawniej", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,

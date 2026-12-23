@@ -22,6 +22,14 @@ def oval(wide, high, n=16):
     return [[round(wide / 2 * sin(2 * pi * k / n), 3), round(high / 2 * (1 - cos(2 * pi * k / n)), 3)] for k in range(n)]
 
 
+def ring(wide, high, thick, n=10):
+    """An open ring in one outline: out along the rim, back along the inside, with a hair's breadth between its ends at the foot."""
+    turn = [2 * pi * (k + .01) / (n + .02) for k in range(n + 1)]
+    rim = [(wide / 2 * sin(a), high / 2 * (1 - cos(a))) for a in turn]
+    hole = [((wide / 2 - thick) * sin(a), high / 2 - (high / 2 - thick) * cos(a)) for a in reversed(turn)]
+    return [[round(x, 4), round(y, 4)] for x, y in rim + hole]
+
+
 def taper(low, top, high, head=0.0):
     """A shaft narrowing upwards; `head` is the height of its pointed top."""
     pts = [(-low / 2, 0), (low / 2, 0), (top / 2, high - head)] + ([(0, high)] if head else []) + [(-top / 2, high - head)]
@@ -45,6 +53,11 @@ class Yard(list):
 
     def box(self, spot, right, deep, wide, thick, low, high, color, **more):
         self.append(dict(shape="box", at_m=self.at(spot, right, deep), size_m=[round(wide, 3), round(thick, 3)], from_m=round(low, 3), to_m=round(high, 3), turn_deg=round(spot[2], 1), color=color, **more))
+
+    def block(self, spot, right, deep, wide, thick, low, high, color, top=None):
+        """A box without an underside, for what stands on something; `top` is the size of its upper face if it tapers."""
+        self.append(dict(shape="block", at_m=self.at(spot, right, deep), size_m=[round(wide, 3), round(thick, 3)], from_m=round(low, 3), to_m=round(high, 3), turn_deg=round(spot[2], 1), color=color,
+                         **(dict(top_m=[round(v, 3) for v in top]) if top else {})))
 
     def plate(self, spot, right, deep, outline, thick, low, color, lean=0.0, turn=0.0):
         self.append(dict(shape="plate", at_m=self.at(spot, right, deep), outline=outline, thick_m=round(thick, 3), from_m=round(low, 3), turn_deg=round(spot[2] + turn, 1), lean_deg=round(lean, 1), color=color))
