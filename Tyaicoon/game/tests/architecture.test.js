@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import {setNightLook} from '../src/building-light.js';
-import {landmarkInstances, installArchitecturalLight, assembleLandmark, landmarkMaterial, setLandmarkHighlight,
+import {distantPatches, landmarkInstances, installArchitecturalLight, assembleLandmark, landmarkMaterial, setLandmarkHighlight,
   highlightLandmarks, clearLandmarkHighlight, LANDMARK_HIGHLIGHT_EMISSIVE} from '../src/architecture.js';
 import {computeTile, transferables} from '../src/geometry.js';
 import {parentInfo} from '../src/hlod.js';
@@ -176,6 +176,29 @@ test('grave prototypes follow the ground, share the snowy landmark material and 
   assert.equal(visible(50), false);
   const far = computeTile(tile, {...shared.info, level: 1});
   assert.ok(!far.items.some(item => item.instances || item.material === 'landmark'));
+});
+
+test('graves with a reach leave a patch of their colour inside the stone, on leaves and parents alike', () => {
+  const slab = {kind: 'box', color: '#ffffff', center: [0, .1, 0], size: [1, .2, 2]}, stone = {kind: 'box', color: '#ffffff', center: [0, .5, -.9], size: [.8, 1, .2]};
+  const grave = {kind: 'instances', parts: [slab, stone], far: {parts: [slab], beyond_m: 75}, reach_m: 480, tints: ['#ffffff', '#000000'],
+    placements: [[10, 0, 0, 1, 1, 1, 0, 0], [0, 20, Math.PI / 2, 1, 1, 1, 0, 1]]};
+  const lamp = {...grave, parts: [{kind: 'box', color: '#ffffff', center: [0, .1, 0], size: [.1, .2, .1]}]};
+  assert.equal(distantPatches([lamp, {...grave, reach_m: undefined}, {...grave, far: undefined}], [0, 0], () => 0), null);
+  assert.equal(distantPatches([grave], [0, 0], () => 0, {dropBelow: 2}), null);
+  const {geometry, tiers} = distantPatches([grave, lamp], [5, 0], x => x), {position, color} = geometry.attributes;
+  assert.equal(position.count, 8);
+  assert.equal(tiers.counts[0], 4);
+  const box = k => new THREE.Box3().setFromPoints([0, 1, 2, 3].map(i => new THREE.Vector3().fromBufferAttribute(position, 4 * k + i)));
+  const [first, second] = [box(0), box(1)], size = new THREE.Vector3();
+  first.getSize(size);
+  assert.ok(size.x < 1 && size.x > .9 && size.z < 2 && size.z > 1.8);
+  assert.ok(first.min.y > 15 && first.max.y < 15.2);          // under the top of the slab, on the ground at x = 15
+  second.getSize(size);
+  assert.ok(size.x > 1.8 && size.z < 1);                      // a quarter turn
+  assert.deepEqual([color.getX(0), color.getX(4)], [1, 0]);
+  // Both triangles look up.
+  const at = i => new THREE.Vector3().fromBufferAttribute(position, geometry.index.getX(i));
+  for (let i = 0; i < geometry.index.count; i += 3) assert.ok(at(i + 1).sub(at(i)).cross(at(i + 2).sub(at(i))).y > 0);
 });
 
 test('two landmarks share one material with unchanged parameters', () => {
