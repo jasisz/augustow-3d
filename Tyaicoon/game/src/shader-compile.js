@@ -1,4 +1,4 @@
-import {turns} from './turns.js';
+import {inTurns, turns} from './turns.js';
 
 // Older Chromium GPU processes can still query link status after deleting a program with a
 // pending completion query. Keep the GL handle alive until the query completes, even after
@@ -86,16 +86,14 @@ export function installShaderCompile(renderer, {waitMs = Infinity, onTimeout = (
       }
       await new Promise(resolve => setTimeout(resolve, Math.min(10, remaining)));
     }
-    // Three.js asks for a program's uniforms and attributes at its first draw. Each question waits for the graphics
-    // process, and the first frame of a scene asks for all programs at once. Ask here, a few at a time.
-    if (!gl.completionStalled) {
+    // Three.js asks for the uniforms and attributes of a program at its first draw. Each question waits for the
+    // graphics process, and the first frame of a scene would ask for all its programs at once.
+    if (inTurns()) {
       const turn = turns();
       for (const program of compiled) {
         await turn();
-        if (gl.isContextLost() || !isCurrent() || renderer.info.programs !== cache) break;
-        if (!program.program) continue;
-        program.getUniforms?.();
-        program.getAttributes?.();
+        if (gl.isContextLost() || gl.completionStalled || renderer.info.programs !== cache || !isCurrent()) break;
+        if (program.program) program.getUniforms();
       }
     }
     return scene;

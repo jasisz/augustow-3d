@@ -76,7 +76,7 @@ import { graphicsSettings, motionMeter, readGraphics, withoutMassing } from './g
 import { BUILD, buildLabel } from './build-id.js';
 import { carryOver, decide, fetchLatest, reloadUrl, restoreHop } from './version-check.js';
 import { setLeanTiles, workerCount } from './tile-build.js';
-import {pauseFrame, watchInput} from './turns.js';
+import {answerFirst, inTurns, pauseFrame} from './turns.js';
 import { fadePartner } from './hlod-fade.js';
 import { deferCreatives } from './outdoor-advertising.js';
 import './style.css';
@@ -1341,11 +1341,15 @@ async function loadViewer(data, baseUrl) {
   // Vegetation makes its per-cascade shadow copies when updateVegetation first sees a group in the scene
   // (vegetation.js attach); run it first so their depth programs are compiled too. It runs before every
   // render anyway.
-  const warmScene = () => { model.updateVegetation(camera); return warmObjects(scene); };
+  const warmScene = submitted => { model.updateVegetation(camera); return warmObjects(scene, submitted); };
   // With a base layer the viewer draws its first frame once the base is ready too, so no frame shows the sky where
   // tiles are not loaded yet (docs/MUNICIPAL.md R8); the early base frame covers the wait.
-  const warmed = warmScene();
-  mark('shaders-submitted');
+  let warmed;
+  const submitted = new Promise(resolve => { warmed = warmScene(() => { mark('shaders-submitted'); resolve(); }); });
+  if (inTurns()) {
+    await Promise.race([submitted, warmed]);   // then the driver links them beside the rest of the assembly
+    if (discarded) return;
+  }
   // Without a base layer the first frame waits for the nearest tiles instead (openTiles), and for their programs.
   const wave = streaming.firstWaveBuilt()?.then(() => { mark('first-wave'); return warmScene(); });
   const firstCompile = Promise.all([warmed.then(() => mark('shaders-linked')), base?.ready.catch(() => {}), wave])
@@ -3229,7 +3233,8 @@ try {
   loadStep('Opening the scene');
   // Tile scenes download their files in a worker; it starts while the manifest downloads (docs/MUNICIPAL.md R8),
   // as does the game view's base layer worker.
-  watchInput();
+  // Loading goes in turns in the game view only, so a capture or a benchmark runs as it always did (turns.js).
+  if (!surveyMode && !perfFlags.shots && !perfFlags.loop) answerFirst();
   if (params.get('workers') !== '0') warmTileDownloads();
   if (!surveyMode && params.get('base') !== '0') warmBaseWorker();
   // The manifest selects content-hashed tile files and the current set of

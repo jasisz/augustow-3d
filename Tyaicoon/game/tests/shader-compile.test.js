@@ -1,5 +1,6 @@
 import {strict as assert} from 'node:assert';
 import {test} from 'node:test';
+import {answerFirst} from '../src/turns.js';
 import {installShaderCompile} from '../src/shader-compile.js';
 
 function setup() {
@@ -146,13 +147,16 @@ test('after one shader timeout, later compiles do not wait for completion again'
   assert.equal(timeouts, 1);
 });
 
-test('a compile asks every program for its uniforms before the first draw, but no program that is gone', async () => {
+test('in turns a compile asks its programs for their uniforms before the first draw, but none that is gone', async () => {
   const {renderer, scene, programs} = setup();
   const asked = [];
   for (const name of ['walls', 'roofs', 'gone']) {
-    programs.set(name, {program: name === 'gone' ? undefined : {}, isReady: () => true, getUniforms: () => { asked.push(name); }, getAttributes: () => {}});
+    programs.set(name, {program: name === 'gone' ? undefined : {}, isReady: () => true, getUniforms: () => { asked.push(name); }});
   }
   installShaderCompile(renderer);
+  await renderer.compileAsync(scene);
+  assert.deepEqual(asked, []);   // a capture leaves them to the first draw
+  answerFirst(new EventTarget());
   await renderer.compileAsync(scene);
   assert.deepEqual(asked, ['walls', 'roofs']);
 });
