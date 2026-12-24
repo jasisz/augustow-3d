@@ -50,7 +50,7 @@ NOT_HOMES = {
     "church", "chapel", "cathedral", "mosque", "synagogue", "temple", "monastery", "school", "kindergarten", "hospital", "civic",
     "public", "government", "outbuilding", "garage", "garages", "carport", "shed", "roof", "service", "barn", "farm_auxiliary",
     "greenhouse", "industrial", "warehouse", "retail", "commercial", "supermarket", "office", "hotel", "construction", "ruins",
-    "transportation", "transformer_tower", "presbytery", "convent",
+    "transportation", "transformer_tower", "presbytery", "convent", "allotment_house", "summer_house",
 }
 FLATS = {"apartments", "dormitory"}
 MOST_BALCONIES, MOST_WINDOWS = 12, 12                   # of one block of flats

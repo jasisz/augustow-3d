@@ -21,6 +21,7 @@ niżej, a reszta jest z oryginału. Pliki spoza listy są takie same. Nową list
 | `harness/building_fabric.py` | rodzina budynku z naszego przeglądu typów wygrywa z regułami |
 | `harness/osm_footprints.py` | budynki oznaczone jako nieistniejące i poprawiony kształt dachu |
 | `harness/roof_parts.py`, `game/src/roof-parts.js` | nasze: zmierzone dachy z kilku prostych części, z własnym kierunkiem kalenicy i wysokością okapu (`roof_parts`, `building_roofs_file`), oraz domysł, czym jest budynek (`building_kinds_file`) |
+| `harness/supplied_outlines.py`, `harness/osm_footprints.py` | nasze: budynki, których nie ma na mapie, i obrysy przesunięte na mury (`building_outlines_file`) |
 | `game/src/building-fabric.js`, `game/src/fabric-roofs.js`, `harness/festive_homes.py`, `harness/area_pipeline.py` | ściany, komin, drzwi i ozdoby pod dachem z wiersza wyżej |
 | `game/src/flicker-audit.js`, `game/scripts/check-flicker.mjs` | nasze: kontrola migania |
 
