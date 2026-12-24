@@ -831,7 +831,7 @@ def main():
             root.remove(node)
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
     for name in ("stories_file", "geographic_overlays_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file", "osm_signals", "street_lamps", "decorations_file",
-                 "building_kinds_file"):                                                             # today's garages; the measured roofs stay
+                 "building_kinds_file", "building_outlines_file"):                                   # today's garages and garden houses; the measured roofs stay
         area.pop(name, None)
     area["gone_ways"] = [g for g in area.get("gone_ways", []) if g["way"] not in cmentarz_parafialny.GONE]   # the alleys of the old part were there
     area.setdefault("gone_ways", []).append(dict(way="1314900512", evidence="The Soviet war cemetery opened in 1949, after this view."))

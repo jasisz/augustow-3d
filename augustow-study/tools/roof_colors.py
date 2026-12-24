@@ -1,5 +1,6 @@
 """Read each ordinary building's roof colour off the GUGiK orthophoto (open data, WMS) and write it to area.json.
-Usage: python roof_colors.py STUDY SCENE_JSON   (after typology.py; tiles are cached in STUDY/city/orto)"""
+Usage: python roof_colors.py STUDY SCENE_JSON [new]   (after typology.py; tiles are cached in STUDY/city/orto)
+"new" reads only the buildings that have no such colour yet or were moved onto their walls (tools/missing.py)."""
 import json, math, sys, urllib.request
 from pathlib import Path
 import numpy as np
@@ -37,6 +38,8 @@ def tile(i, j):
 overrides, done, skipped = area["building_overrides"], 0, 0
 for f in scene["buildings"]["features"]:
     if f["id"] in landmarks or f["geometry"]["type"] != "Polygon":
+        continue
+    if sys.argv[3:] == ["new"] and "roof_color_method" in overrides.get(f["id"], {}).get("finish", {}) and "footprint_moved_m" not in f["properties"]:
         continue
     poly = transform(fwd.transform, shape(f["geometry"]))
     inner = poly.buffer(-1.2)

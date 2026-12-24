@@ -199,7 +199,7 @@ def measure(index):
     if len(x) < 10:
         return index, dict(out, kept="few")
     above = z - ground
-    dx, dy, _, _ = lay(outline, x, y, above, [T.outlines[k][0] for k in T.tree.query(outline.buffer(3)) if k != index])
+    dx, dy, _, _ = lay(outline, x, y, above, [T.outlines[k][0] for k in T.near(outline.buffer(3), index)])
     inner = translate(outline, dx, dy).buffer(-0.4 if outline.area > 30 else -0.25)
     inside = contains_xy(inner if not inner.is_empty else translate(outline, dx, dy), x, y)
     out.update(moved=(dx, dy), cells=int(inside.sum()))
@@ -259,8 +259,15 @@ class Town:
         self.modelled = {m["target"] for m in scene["architecture"]}
         self.outlines = [self._outline(f) for f in self.features]
         self.tree = STRtree([p for p, _ in self.outlines])
+        self.added = {k for k, f in enumerate(self.features) if f["id"].startswith(("building-bdot-", "building-gugik-"))}
         self.survey = Survey(grids, self.frame)
         self.models = self._models(json.loads(Path(lod2).read_text())) if lod2 else {}
+
+    def near(self, polygon, index):
+        """The others that touch a polygon. What a building of the map gets does not hang on those tools/missing.py added: the old view
+        has the same houses without them."""
+        mine = index in self.added
+        return [k for k in self.tree.query(polygon) if k != index and (mine or k not in self.added)]
 
     def _outline(self, feature):
         polygon = shape(feature["geometry"])
@@ -346,10 +353,14 @@ def kind_of(index, seen, top):
     outline, area = T.outlines[index][0], seen["area"]
     parts = seen["fit"].parts if "fit" in seen else ()
     home = f["id"][len("building-osm-way-"):] in T.addressed
-    around = [k for k in T.tree.query(outline.buffer(45)) if k != index and T.outlines[k][0].distance(outline) < 45]
+    around = [k for k in T.near(outline.buffer(45), index) if T.outlines[k][0].distance(outline) < 45]
     alike = sum(0.8 < T.outlines[k][0].area / area < 1.25 for k in around)
     house = any(T.outlines[k][0].area > max(60, 1.2 * area) and T.tops[k] > top + 0.8 for k in around)
     low = bool(parts) and all(p.form in ("flat", "shed") for p in parts)
+    if f["id"].startswith("building-gugik-"):               # found in the survey, on no map and in no register (tools/missing.py)
+        if area >= 160:
+            return "hall"
+        return "dwelling" if area >= 60 and top >= 5.5 and not low else "outbuilding"
     sheds = seen.get("bumps", 0) == 0 and not home
     if area >= 400 and top < 10 and not home and seen.get("bumps", 0) < 4:
         return "hall"
