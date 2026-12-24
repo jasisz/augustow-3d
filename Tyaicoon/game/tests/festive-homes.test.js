@@ -81,9 +81,9 @@ test('out of season nothing is asked for, and the homes come and go with their g
 // The build places things from the footprint alone (harness/festive_homes.py). Here its places meet the walls the game draws.
 test('eaves, windows and doors taken by the build are where the game draws them', () => {
   const homes = JSON.parse(readFileSync(new URL('./fixtures/festive-walls.json', import.meta.url)));
-  assert.equal(homes.length, 24);
+  assert.equal(homes.length, 30);
   for (const {ring, properties, edges, windows, door} of homes) {
-    const name = `${properties.fabric.family} ${properties.fabric.roof}`;
+    const name = `${properties.fabric.family} ${properties.roof_parts?.map(row => row[0]).join(" + ") ?? properties.fabric.roof}`;
     const {positions: p, uvs, colors, ...out} = {positions: [], uvs: [], colors: []};
     const part = appendOrdinaryBuilding({id: 'x', properties}, footprintShape([ring], ([x, y]) => [x, -y]), 0, () => 0, Object.assign(out, {positions: p, uvs, colors}));
     const vertex = i => new THREE.Vector3(p[3 * i], p[3 * i + 1], p[3 * i + 2]);

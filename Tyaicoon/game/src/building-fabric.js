@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {apartmentEntrances, panelBlock, panelBays} from './panel-blocks.js';
 import {dormantFacadeTint} from './visible-ruins.js';
 import {derivedRoofColor, mappedColor, renderedTones, wallOf} from './fabric-materials.js';
+import {partsRoof, validRoofParts} from './roof-parts.js';
 import {fabricRoof, roofCaps, roofFixtures, roofHousings, validRoofMutedLids} from './fabric-roofs.js';
 import {entryIndexAt, entryTriangles} from './feature-ranges.js';
 import {weldEntries, simplifyEntries, simplifierReady} from './geometry-optimize.js';
@@ -16,6 +17,27 @@ function seedFor(id) {
   let seed = 2166136261;
   for (const c of String(id)) seed = Math.imul(seed ^ c.charCodeAt(0), 16777619);
   return seed >>> 0;
+}
+
+// A measured wall lower than this, in metres above the plinth, has room for neither a window nor a door.
+const LEAST_WALL = 1.5;
+
+// The part of a facade texture (fabric-materials.js paintFacade) without windows or doors: from, to, and the height in metres it stands
+// for where the wall has courses or boards.
+const blankStrips = {brick: [3 / 128, 23 / 128, .51], timber: [0, 24 / 128, .61], service: [.79, .97, 0], hall: [.05, .4, 0], office: [.03, .2, 0]};
+
+// Whether a point lies in the footprint, at least `gap` metres from its walls.
+function insideRings(p, rings, gap) {
+  let inside = false;
+  for (const ring of rings) {
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i], b = ring[(i + 1) % ring.length], dx = b.x - a.x, dy = b.y - a.y;
+      const t = THREE.MathUtils.clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+      if (Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy) < gap) return false;
+      if ((a.y > p.y) !== (b.y > p.y) && p.x < dx * (p.y - a.y) / dy + a.x) inside = !inside;
+    }
+  }
+  return inside;
 }
 
 const capCircle = Array.from({length: 10}, (_, i) =>
@@ -103,13 +125,20 @@ export function appendOrdinaryBuilding(feature, shape, base, elevation, out = {p
   const {family, roof} = fabric;
   const shop = family === 'shopfront', rendered = family === 'rendered' || family === 'panel-renovated';
   const seed = seedFor(feature.id);
-  const flat = roof === 'flat';
-  const {rings, faces, faceSamples, ends, rise, axis, aboveEave, surfaceNormal, interior, clearance} = fabricRoof(shape, roof, height, {minGrid: roofGrid, detail: roofGrid ? '' : roofDetail});
+  // Measured parts replace the one form over the outline, except on walls that have a layout of their own.
+  const rows = !Object.hasOwn(panelBays, family) && !shop && !fabric.apartment_entrances && !feature.properties.roof_plan
+    && validRoofParts(feature.properties.roof_parts) ? feature.properties.roof_parts : null;
+  const around = rows?.[0][0] === 'around' ? {rise: rows[0][7] - rows[0][6], run: rows[0][10]} : null;
+  const parts = rows && !around ? partsRoof(shape, rows) : null;
+  const flat = roof === 'flat' && !rows;
+  const {rings, faces, faceSamples, ends, rise, axis, aboveEave, surfaceNormal, interior, clearance} = parts
+    ? {...parts, ends: [], rise: height - parts.lowest, aboveEave: p => parts.heightAt(p) - parts.lowest, surfaceNormal: true}
+    : fabricRoof(shape, roof, height, {minGrid: roofGrid, detail: roofGrid ? '' : roofDetail, around});
   const finish = feature.properties.finish ?? {};
   const plan = feature.properties.roof_plan;
   // `fabric.roof_finish` is the city's default for the family (harness/ordinary_defaults.py); a mapped material or a roof plan wins.
   const roofFinish = plan?.finish ?? (finish.roof_material === 'roof_tiles' ? 'tile' : finish.roof_material ? 'metal'
-    : fabric.roof_finish ?? (flat ? 'felt' : (family === 'academic-court' || ['plaster', 'brick', 'shopfront'].includes(family) && (seed >>> 12) % 6) ? 'tile' : 'metal'));
+    : fabric.roof_finish ?? (roof === 'flat' ? 'felt' : (family === 'academic-court' || ['plaster', 'brick', 'shopfront'].includes(family) && (seed >>> 12) % 6) ? 'tile' : 'metal'));
   const palette = roofFinish === 'felt' ? felt : roofFinish === 'tile' ? tile : sheet;
   const roofColor = new THREE.Color(mappedColor(finish.roof_color) ?? plan?.color
     ?? derivedRoofColor(feature.properties) ?? palette[(seed >>> 8) % palette.length]);
@@ -176,7 +205,39 @@ export function appendOrdinaryBuilding(feature, shape, base, elevation, out = {p
     vertex(a, lowA, fromU, from, color); vertex(b, lowB, repeat, from, color); vertex(b, highB, repeat, rows, color);
     vertex(a, lowA, fromU, from, color); vertex(b, highB, repeat, rows, color); vertex(a, highA, fromU, rows, color);
   }
+  // A piece of wall in the plain strip of the facade texture. Courses and boards keep their size, in bands one strip high.
+  function blank(a, b, lowA, lowB, highA, highB) {
+    const [from, to, band] = blankStrips[family] ?? [.03, .15, 0], length = a.distanceTo(b), wide = length / bayWidths[family] / 3;
+    if (Math.max(highA - lowA, highB - lowB) < .01 || length < .01) return;
+    const bottom = Math.min(lowA, lowB), top = Math.max(highA, highB), step = band || top - bottom;
+    for (let y = bottom; y < top - 1e-6; y += step) {
+      let poly = [[0, lowA], [1, lowB], [1, highB], [0, highA]];
+      if (band) for (const [sign, limit] of [[1, y], [-1, y + step]]) {
+        poly = poly.flatMap((p, i) => {
+          const q = poly[(i + 1) % poly.length], dp = sign * (p[1] - limit), dq = sign * (q[1] - limit);
+          const cut = (dp < 0) !== (dq < 0) ? [[p[0] + (q[0] - p[0]) * dp / (dp - dq), limit]] : [];
+          return dp >= 0 ? [p, ...cut] : cut;
+        });
+      }
+      const point = ([t, h]) => vertex(new THREE.Vector2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t), h, t * wide, from + (to - from) * (h - y) / step, white);
+      for (let i = 2; i < poly.length; i++) {
+        const [p, q, r] = [poly[0], poly[i - 1], poly[i]];
+        if (Math.abs((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])) * length > 1e-4) [p, q, r].forEach(point);
+      }
+    }
+  }
   const spans = [], upper = [];
+  // With measured parts a wall ends at the roof above it: each stretch has its own eave and as many storeys as fit under it.
+  const tallest = parts && Math.max(...parts.runs.flat(2).map(run => run.low));
+  function stretches(ring, i, a, b) {
+    if (!parts) return [{a, b, eave, wallTop, levels}];
+    return parts.runs[rings.indexOf(ring)][i].map(run => {
+      const top = Math.max(base + run.low, sill + cap + .1);
+      // A recorded count may include the attic: under a measured eave a storey is not lower than 2.5 m.
+      const rows = floors && run.low > tallest - 1 ? Math.min(floors, Math.round((top - cap - sill) / 2.5)) : Math.round((top - cap - sill) / (family === 'hall' ? 6.5 : fabric.storey_m ?? 3.25));
+      return {a: run.a, b: run.b, eave: top, wallTop: top - cap, levels: Math.max(1, rows), tops: run.tops};
+    });
+  }
   const panels = isPanelBlock && !roofGrid ? panelBlock(rings[0], family, levels, sill, wallTop, seed, white, dropBelow, vertex, {
     gableTint: gableColor ? seen(gableColor, Infinity).multiply(white) : white,
     balconyTint: balconyColor ? seen(balconyColor, Infinity).multiply(white) : null,
@@ -186,12 +247,13 @@ export function appendOrdinaryBuilding(feature, shape, base, elevation, out = {p
   const apartments = fabric.apartment_entrances && !roofGrid && !panels &&
     apartmentEntrances(rings[0], family, levels, sill, wallTop, seed, white, entranceDropBelow, vertex, fabric.apartment_entrances, elevation);
   for (const ring of rings) {
-    ring.forEach((a, i) => {
-      const b = ring[(i + 1) % ring.length], length = a.distanceTo(b);
+    ring.forEach((from, i) => stretches(ring, i, from, ring[(i + 1) % ring.length]).forEach(own => {
+      const {a, b, eave, wallTop, levels} = own, length = a.distanceTo(b);
       // Short survey cuts can belong to a full facade. Real returns keep their trim.
       const split = length < 1.4 && ring === rings[0] && panels?.runLength(i) >= 1.4;
       if (length < 0.01 && !split) return;
-      spans.push([a, b, length, ring === rings[0], split]);
+      spans.push([a, b, length, ring === rings[0], split, own]);
+      if (parts && !roofGrid && family !== 'canopy' && (length < 1.4 || wallTop - sill < LEAST_WALL)) return blank(a, b, sill, sill, wallTop, wallTop);
       if (length < 1.4 && !split && !roofGrid || family === 'canopy') return;
       const bays = Math.max(1, Math.round(length / bayWidths[family]));
       if (roofGrid) quad(a, b, elevation(a.x, -a.y) - 0.15, elevation(b.x, -b.y) - 0.15, eave, eave, white, bays / 3, levels);
@@ -202,12 +264,19 @@ export function appendOrdinaryBuilding(feature, shape, base, elevation, out = {p
       } else if (!apartments || ring !== rings[0] || !apartments.wall(a, b, length, i, bays, quad)) {
         quad(a, b, sill, sill, wallTop, wallTop, white, bays / 3, levels);
       }
-    });
+    }));
+  }
+  if (parts && family !== 'canopy') {
+    // What a wall shows above its eave, and where one part of the roof rises out of another, is wall without windows.
+    for (const [, , , , , own] of spans) {
+      for (const {a, b, ha, hb} of own.tops) blank(a, b, Math.min(own.eave, base + ha), Math.min(own.eave, base + hb), base + ha, base + hb);
+    }
+    for (const {a, b, lowA, lowB, highA, highB} of parts.steps) blank(a, b, base + lowA, base + lowB, base + highA, base + highB);
   }
   const groundEnd = positions.length / 3;
   for (const [a, b, repeat] of upper) quad(a, b, sill + ground, sill + ground, wallTop, wallTop, white, repeat, levels, 1);
   const wallVertices = positions.length / 3;
-  for (const [a, b, length, exterior, split] of roofGrid ? [] : spans) {
+  for (const [a, b, length, exterior, split, {eave, wallTop}] of roofGrid ? [] : spans) {
     const bottomA = elevation(a.x, -a.y) - 0.15, bottomB = elevation(b.x, -b.y) - 0.15;
     if (family === 'canopy') {
       // Only the perimeter supports reach the ground under a mapped open roof.
@@ -216,7 +285,7 @@ export function appendOrdinaryBuilding(feature, shape, base, elevation, out = {p
       corners.forEach((p, i) => quad(p, corners[(i + 1) % 4], bottomA, bottomA, wallTop, wallTop, plinth));
     } else {
       quad(a, b, bottomA, bottomB, sill, sill, plinth);
-      if (length < 1.4 && !split) quad(a, b, sill, sill, wallTop, wallTop, trim);
+      if (length < 1.4 && !split && !parts) quad(a, b, sill, sill, wallTop, wallTop, trim);
     }
     quad(a, b, wallTop, wallTop, eave, eave, trim);
     if (flat && length > .75 && family !== 'canopy') {
@@ -231,11 +300,11 @@ export function appendOrdinaryBuilding(feature, shape, base, elevation, out = {p
   // The generic panel balconies and the single-door fallback use the longest wall.
   // Of walls that are equally long within a centimetre, the first one: rounding must not choose, since the harness puts
   // things on the same door (harness/festive_homes.py).
-  const entrance = spans.reduce((best, span) => span[3] && !(span[2] <= best?.[2] + .01) ? span : best, undefined);
+  const entrance = spans.filter(span => !parts || span[5].wallTop - sill >= LEAST_WALL).reduce((best, span) => span[3] && !(span[2] <= best?.[2] + .01) ? span : best, undefined);
   if (panels) panels.fittings(quad, elevation, spans, walkEndAt);
   else if (apartments) apartments.fittings(walkEndAt);
   else if (!roofGrid && entrance && entrance[2] > 4 && !['canopy', 'service'].includes(family)) {
-    const [a, b, length] = entrance;
+    const [a, b, length, , , {wallTop}] = entrance;
     const direction = b.clone().sub(a).normalize();
     const outside = new THREE.Vector2(direction.y, -direction.x)
       .multiplyScalar(THREE.ShapeUtils.isClockWise(rings[0]) ? -1 : 1);
@@ -327,10 +396,11 @@ export function appendOrdinaryBuilding(feature, shape, base, elevation, out = {p
     // The incircle stays inside a single roof triangle, including on courtyard footprints.
     const across = new THREE.Vector2(-axis.y, axis.x);
     const w = plant ? 1.65 : 0.41, d = plant ? 0.85 : 0.32;
+    const foot = parts?.spot && insideRings(parts.spot, rings, .6) ? parts.spot : interior;
     const corners = [[-w, -d], [w, -d], [w, d], [-w, d]].map(([u, v]) =>
-      interior.clone().addScaledVector(axis, u).addScaledVector(across, v));
+      foot.clone().addScaledVector(axis, u).addScaledVector(across, v));
     const bottom = eave + Math.min(...corners.map(aboveEave)) - 0.2;
-    const top = Math.min(base + height, eave + Math.max(...corners.map(aboveEave)) + (plant ? 0.8 : 0.95));
+    const top = Math.min(base + height + (rows ? .6 : 0), eave + Math.max(...corners.map(aboveEave)) + (plant ? 0.8 : 0.95));
     const body = new THREE.Color(plant ? '#8a9391' : '#985f48');
     const lip = new THREE.Color(plant ? '#b0b5b1' : '#6e6660');
     corners.forEach((p, i) => {
@@ -357,7 +427,7 @@ export function appendOrdinaryBuilding(feature, shape, base, elevation, out = {p
     family: isPanelBlock && roofGrid ? (rendered || plastered ? 'rendered' : 'panel') : family, seed, roofFinish,
     wallFinish: plastered && !roofGrid ? 'plaster' : roofGrid && family === 'panel-renovated' ? 'panel-renovated' : undefined,
     wallColor: isPanelBlock && roofGrid ? wallOf(family, seed, wallColor) : wallColor,
-    roofDeckY, modeledRoof: !flat,
+    roofDeckY, modeledRoof: roof !== 'flat' || !!rows,
   };
 }
 

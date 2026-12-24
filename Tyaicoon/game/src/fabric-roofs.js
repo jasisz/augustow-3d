@@ -308,14 +308,15 @@ export const ROOF_DETAILS = ['exact'];
 // minGrid (metres): the smallest cell irregular hips are cut on; far HLOD parents pass a coarser one (hlod.js roofGrid).
 // mergeCells (on by default): merge coplanar cells (mergeCoplanarCells), lossless; off only to compare.
 // detail: a leaf roof detail (ROOF_DETAILS).
+// around ({rise, run}, metres): a measured hip roof that falls to every wall of any outline (roof_parts, roof-parts.js).
 // coneTolerance (metres, exact only): how far under a reflex corner's cone the faceted fan may lie.
-export function fabricRoof(shape, name, height, {minGrid = 0, mergeCells = true, detail = '', coneTolerance = 0.02} = {}) {
+export function fabricRoof(shape, name, height, {minGrid = 0, mergeCells = true, detail = '', coneTolerance = 0.02, around = null} = {}) {
   const contour = shape.extractPoints(1);
   const rings = [contour.shape, ...contour.holes];
   const indices = THREE.ShapeUtils.triangulateShape(rings[0], rings.slice(1));
   const points = rings.flat();
   const frame = roofFrame(rings[0]);
-  const rise = name === 'flat' ? 0 : Math.min(height * 0.36, Math.min(frame.width, frame.length) * 0.37, 7.5);
+  const rise = around ? around.rise : name === 'flat' ? 0 : Math.min(height * 0.36, Math.min(frame.width, frame.length) * 0.37, 7.5);
   const profile = roofProfile(name, frame);
   const faces = [], ends = [];
   const edgeKey = (a, b) => a < b ? a + ':' + b : b + ':' + a;
@@ -330,14 +331,14 @@ export function fabricRoof(shape, name, height, {minGrid = 0, mergeCells = true,
     start += ring.length;
   }
   const area = Math.abs(THREE.ShapeUtils.area(rings[0]));
-  const irregularHip = name === 'hipped' && (rings.length > 1 || area < 0.74 * frame.length * frame.width);
+  const irregularHip = !!around || name === 'hipped' && (rings.length > 1 || area < 0.74 * frame.length * frame.width);
   // faceSamples (irregular hips only): the hip sample ({height, normal}) of every face vertex, in face order.
   const faceSamples = irregularHip ? [] : null;
   // On bent wings, use distance to the nearest courtyard or street eave.
   // Clip to one common metre grid so neighbouring triangles share the same slopes.
   const grid = Math.max(0.95, minGrid, Math.max(frame.width, frame.length) / 85);
   const exact = irregularHip && detail === 'exact';
-  const hipRun = Math.max(1.5, Math.min(7, frame.width * 0.45, frame.length * 0.45));
+  const hipRun = around ? around.run : Math.max(1.5, Math.min(7, frame.width * 0.45, frame.length * 0.45));
   function gridStrips(poly, coordinate, span, cell = grid) {
     const values = poly.map(coordinate), step = 2 * cell / span;
     const cuts = [];

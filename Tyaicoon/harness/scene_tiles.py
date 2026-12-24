@@ -61,6 +61,7 @@ RENDER_ALLOWLIST = {
         "floors",
         "buildingLight",
         "roof_shape",
+        "roof_parts",
         "fabric.family",
         "fabric.roof",
         # What a city variant or the city defaults chose for the look: building-fabric.js reads them in the detailed view.

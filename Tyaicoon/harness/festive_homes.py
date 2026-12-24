@@ -21,6 +21,7 @@ from shapely.geometry import LineString, Point, Polygon, shape
 from .city_roofs import roof_mesh
 from .festive_balconies import Balcony, Rail, model_balconies
 from .geo import LocalFrame
+from .roof_parts import Roof
 from .scene_tiles import elevation
 
 CELL_M = 1000
@@ -65,6 +66,7 @@ PANES = {
 }
 BAY_M = {"plaster": 3.2, "brick": 3.0, "timber": 2.8, "panel": 3.3, "rendered": 3.4, "shopfront": 4}
 DOOR_M = 1.65
+LEAST_WALL = 1.5                                        # a measured wall lower than this above the plinth has no window or door
 DOOR_WIDE, DOOR_HIGH = (0.72, 2.0), (1.75, 3.2)         # a board of a model that can be a door or its frame
 
 Window = namedtuple("Window", "left right sill height out floor")       # left and right as seen from outside, at the sill
@@ -126,6 +128,15 @@ def _roof_edges(polygon, height, roof, drop, base):
     return edges
 
 
+def _measured(props, polygon):
+    """The surface of measured roof parts where the game draws them (building-fabric.js), else None."""
+    fabric = props["fabric"]
+    if not props.get("roof_parts") or fabric["family"] == "shopfront" or fabric.get("apartment_entrances") or props.get("roof_plan"):
+        return None
+    turned = lambda ring: [(x, -z) for x, z in ring.coords]  # noqa: E731
+    return Roof(props["roof_parts"], Polygon(turned(polygon.exterior), [turned(r) for r in polygon.interiors]))
+
+
 def ordinary_home(feature, polygon, base, flats):
     """Where the game draws the eaves, windows and door of an ordinary building (appendOrdinaryBuilding)."""
     props, fabric = feature["properties"], feature["properties"]["fabric"]
@@ -136,7 +147,15 @@ def ordinary_home(feature, polygon, base, flats):
     if not props.get("roof_plan") and roof == "flat" and height > 7 and family in ("panel", "rendered"):
         inner = max((2 * t.area / t.length for t in get_parts(constrained_delaunay_triangles(polygon))), default=0)
         relief = max(relief, 0.8 if inner > 3 else 0)        # room for a unit on the roof
-    edges = _roof_edges(polygon, height, roof, relief, base)
+    measured = _measured(props, polygon)
+    if measured:
+        north = lambda p: (p[0], -p[1])  # noqa: E731
+        runs = [(run, out, outer) for a, b, out, outer in _walls(polygon) for run in measured.runs(north(a), north(b))]
+        edges = [Edge((p[0], base + hp, -p[1]), (q[0], base + hq, -q[1]), out, abs(hp - hq) < 0.05 * math.dist(p, q))
+                 for run, out, _ in runs for p, q, hp, hq in run.tops]
+        tallest = max(run.low for run, _, _ in runs)
+    else:
+        edges = _roof_edges(polygon, height, roof, relief, base)
     eave = min(min(e.a[1], e.b[1]) for e in edges) - base if edges else height
     cap = min(0.3 if family == "rendered" else 0.25, height * 0.06)
     sill, top, shop = min(height * 0.08, 0.48), eave - cap, family == "shopfront"
@@ -146,9 +165,20 @@ def ordinary_home(feature, polygon, base, flats):
     if shop and levels > 1:
         storey = (top - sill - ground) / (levels - 1)
     windows, balconies, longest, door = [], [], -1, None
-    walls = [math.dist(a, b) for a, b, _, outer in _walls(polygon) if outer]
-    for a, b, out, outer in _walls(polygon):
+    stretches = [(a, b, out, outer, None) for a, b, out, outer in _walls(polygon)]
+    if measured:
+        stretches = [((run.a[0], -run.a[1]), (run.b[0], -run.b[1]), out, outer, run.low) for run, out, outer in runs]
+    walls = [math.dist(a, b) for a, b, _, outer, _ in stretches if outer]
+    door_top = top
+    for a, b, out, outer, low in stretches:
         length = math.dist(a, b)
+        if low is not None:                                  # each stretch has the storeys that fit under its own eave
+            top = max(low, sill + cap + 0.1) - cap
+            if top - sill < LEAST_WALL:
+                continue
+            fit = lambda storey: math.floor((top - sill) / storey + 0.5)  # noqa: E731
+            levels = max(1, min(props["floors"], fit(2.5)) if props.get("floors") and low > tallest - 1 else fit(fabric.get("storey_m", 3.25)))
+            storey = ground = (top - sill) / levels
         if length < 1.4:
             continue
         bays = max(1, math.floor(length / BAY_M[family] + 0.5))
@@ -164,7 +194,7 @@ def ordinary_home(feature, polygon, base, flats):
                 rail = min(0.78, storey * 0.3)
                 balconies += [Window(left, right, base + sill + storey * floor + rail, rail, out, floor) for floor in range(1, levels)]
         if outer and length > longest + 0.01:
-            longest, door = length, (a, along, (door_bay + 0.5) * length / bays, out, flip)
+            longest, door_top, door = length, top, (a, along, (door_bay + 0.5) * length / bays, out, flip)
         for floor in range(1 if shop or fabric.get("apartment_entrances") else 0, levels):
             low = sill + (ground + (floor - 1) * storey if floor else 0)
             tall = storey if floor or not shop else ground
@@ -182,7 +212,7 @@ def ordinary_home(feature, polygon, base, flats):
         a, along, at, out, flip = door
         ends = [(a[0] + along[0] * s, a[1] + along[1] * s) for s in (at - DOOR_M / 2, at + DOOR_M / 2)]
         left, right = ends[::-1] if flip else ends
-        door = Window(left, right, base, min(top, 2.45), out, 0)
+        door = Window(left, right, base, min(door_top, 2.45), out, 0)
         middle = Point((left[0] + right[0]) / 2, (left[1] + right[1]) / 2)
         windows = [w for w in windows if w.floor or LineString([w.left, w.right]).distance(middle) > 0.9]
     if shop or fabric.get("apartment_entrances"):

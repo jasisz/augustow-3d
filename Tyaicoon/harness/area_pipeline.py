@@ -66,7 +66,7 @@ def geography(context, slots, args):
 
 @stage(
     "buildings",
-    version=2,
+    version=3,
     writes=("buildings", "_building_metrics"),
     attributes={"height_m": ("Per building", "height_status, height_method and height_source")},
 )
@@ -82,6 +82,8 @@ def buildings(context, slots, args):
             props.pop("_activity_tags")
         props["sourceTimestamp"] = props.pop("_activity_date")
         props["use"] = mapped_use(tags.get("building:use") or props["building_type"])
+        if props["use"] == "unknown" and "use_estimate" in props:
+            props["use"] = props["use_estimate"]["use"]
     slots["buildings"], slots["_building_metrics"] = collection, metrics
 
 

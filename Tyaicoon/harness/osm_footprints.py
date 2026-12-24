@@ -20,6 +20,7 @@ from .geography_osm import (
 )
 from .ordinary_defaults import load as load_defaults
 from .osm_attributes import mapped_year
+from .roof_parts import apply as apply_building_files
 
 
 def outlines(context):
@@ -158,10 +159,12 @@ def build_osm_footprints(context, surface=None, *, project=None, lidar_source=No
     if overrides:
         raise ValueError(f"Unmatched building overrides: {', '.join(overrides)}")
     features.sort(key=lambda f: f["id"])
+    counts = apply_building_files(context, features)
     metrics = dict(
         sources=list(sources.values()),
         building_count=len(features),
         height_status_counts=dict(Counter(f["properties"]["height_status"] for f in features)),
+        **counts,
         footprint_method="Full mapped OSM outlines intersecting the WGS84 bounds. Missing buildings and tags remain possible.",
     )
     return dict(type="FeatureCollection", features=features), metrics

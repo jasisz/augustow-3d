@@ -432,7 +432,7 @@ function creditsFor(data) {
 }
 // Research notes a study writes in English prose. Another language shows the fact, its status and its source without them.
 const PROSE = new Set(['Reconstruction', 'Method', 'Evidence', 'Site evidence', 'Map evidence', 'Material evidence', 'Boundary evidence', 'Model assumptions',
-  'Roof layout', 'Use evidence', 'Condition evidence', 'Documented features', 'Reference review', 'Placement evidence', 'Species evidence', 'Canopy form',
+  'Roof layout', 'Roof method', 'Use evidence', 'Condition evidence', 'Documented features', 'Reference review', 'Placement evidence', 'Species evidence', 'Canopy form',
   'Paving alignment', 'Paving colour', 'Orientation evidence', 'Head geometry', 'Aiming', 'Footprint match', 'Model', 'Placement', 'Support']);
 function updateInspection(feature, sources, modeledRoof, architecture, partial = false) {
   const inspection = element('inspection');
@@ -703,6 +703,9 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
     row('Roof model', architecture && !architecture.overlay ? 'Architectural model' : modeledRoof ? 'Modeled profile' : roofLabel);
   }
   if (properties.roof_source) row('Roof source', knownSource(properties.roof_source));
+  row('Roof evidence', properties.roof_status);
+  row('Roof method', properties.roof_method);
+  if (properties.use_estimate) row('Use estimate', properties.use_estimate.kind);
   if (properties.footprint_source) row('Footprint source', knownSource(properties.footprint_source));
   if (properties.height_source) row('Height source', knownSource(properties.height_source));
   if (architecture) {
