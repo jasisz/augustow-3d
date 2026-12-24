@@ -735,6 +735,8 @@ def main():
     for target, record in area["building_overrides"].items():
         way = target.rsplit("-", 1)[1]
         if target.startswith("building-osm-way-") and way in inside:
+            if record.get("evidence", "").startswith("Not standing: no walls and no roof over the outline"):                  # gone by 2025 (roofs.py) says nothing of 1939
+                record = {k: v for k, v in record.items() if k not in ("absent", "evidence")}
             overrides[target] = record if way in old else dict(record, finish=dict(PALE, **faded(record.get("finish") or {})))
             if way in old and way in drewniane.LOOK["stood"] and way not in modelled and record.get("height_m", 0) < 7.5:      # its roof is on the photographs of 1944; boards and roofing by type
                 pick = random.Random(int(way))
@@ -828,7 +830,8 @@ def main():
         if tags(node).get("natural") == "tree" and near(*nodes[node.get("id")]):
             root.remove(node)
     ET.ElementTree(root).write(HERE / "city/dawny.osm", encoding="utf-8")
-    for name in ("stories_file", "geographic_overlays_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file", "osm_signals", "street_lamps", "decorations_file"):
+    for name in ("stories_file", "geographic_overlays_file", "memorial_nodes", "memorial_ways", "fountains_file", "monuments", "credits_file", "osm_signals", "street_lamps", "decorations_file",
+                 "building_kinds_file"):                                                             # today's garages; the measured roofs stay
         area.pop(name, None)
     area["gone_ways"] = [g for g in area.get("gone_ways", []) if g["way"] not in cmentarz_parafialny.GONE]   # the alleys of the old part were there
     area.setdefault("gone_ways", []).append(dict(way="1314900512", evidence="The Soviet war cemetery opened in 1949, after this view."))

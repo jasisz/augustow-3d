@@ -7059,7 +7059,7 @@
    "roof_shape": "gabled",
    "finish": {
     "wall_color": "#c5c5c0",
-    "roof_color": "#bdbbb6",
+    "roof_color": "#b5b1ac",
     "family": "timber",
     "type": "drewniany",
     "roof_material": "metal",
@@ -9077,7 +9077,7 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "finish": {
     "wall_color": "#dddbd5",
-    "roof_color": "#c1beb9",
+    "roof_color": "#b8b3ad",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
@@ -9106,7 +9106,7 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "finish": {
     "wall_color": "#dddbd5",
-    "roof_color": "#bdbab6",
+    "roof_color": "#b5b1ab",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
@@ -10509,7 +10509,7 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "finish": {
     "wall_color": "#dddbd5",
-    "roof_color": "#bfbcb8",
+    "roof_color": "#b6b2ac",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
@@ -10573,7 +10573,7 @@
    "roof_shape": "gabled",
    "finish": {
     "wall_color": "#dad4cc",
-    "roof_color": "#c2bfba",
+    "roof_color": "#b9b4ad",
     "family": "plaster",
     "type": "dom",
     "roof_material": "metal",
@@ -10607,7 +10607,7 @@
    "roof_shape": "gabled",
    "finish": {
     "wall_color": "#dad7d0",
-    "roof_color": "#bfbdb8",
+    "roof_color": "#b7b3ad",
     "family": "brick",
     "type": "cegla",
     "roof_material": "metal",
@@ -10847,7 +10847,7 @@
    "roof_shape": "hipped",
    "finish": {
     "wall_color": "#c8c0b8",
-    "roof_color": "#b8b5b1",
+    "roof_color": "#b1ada8",
     "family": "brick",
     "type": "cegla",
     "roof_material": "metal",
@@ -10864,7 +10864,7 @@
    "roof_shape": "gabled",
    "finish": {
     "wall_color": "#dad7d0",
-    "roof_color": "#b7b4af",
+    "roof_color": "#b0ada7",
     "family": "brick",
     "type": "cegla",
     "roof_material": "metal",
@@ -10915,7 +10915,7 @@
    "roof_shape": "hipped",
    "finish": {
     "wall_color": "#ded9cd",
-    "roof_color": "#c0bdb8",
+    "roof_color": "#b7b3ad",
     "family": "plaster",
     "type": "dom",
     "roof_material": "metal",
@@ -11388,6 +11388,7 @@
   "strip_tolerance_m": 0.005,
   "landmark_tiers": true
  },
+ "building_roofs_file": "roofs.json",
  "grave_field": {
   "style": "old"
  }
