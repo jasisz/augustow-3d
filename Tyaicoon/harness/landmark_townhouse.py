@@ -66,6 +66,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                                                            # box by default, top colour applies to
                                                            # boxes, gables and bushes; a block of the wall colour takes `walls`,
                                                            # `pattern` sets its own;
+                                                           # "level" keeps a block at the height of the house (below);
                                                            # "light" makes a block shine at night; "lit_by": ["glow", ...] catches
                                                            # the light of `glows`, fading over triangles of "cell_m" (0.5)
      "signs": [{"line_m": [[t, d], [t, d]],  # lettering and figures on a wall named by two points, the left one first from outside
@@ -90,7 +91,8 @@ eaves at `from_m` to its ridge at `to_m`: the ridge runs back from the street, t
 A bush is a faceted tuft of leaves filling its
 rectangle, lighter above if `top` is given; a cone stands on the rectangle's inscribed ellipse, good for tiers of a spruce.
 Blocks standing in the garden, clear of the walls, follow the slope of the ground and are drawn back from a carriageway
-that they would otherwise stand in.
+that they would otherwise stand in. A block with `"level": true` belongs to the house instead, however far out it reaches: it
+keeps to the level of the floor, as a deep porch, a lean-to or a gutter does.
 `quiet_sides` furnishes the walls the photographs do not show in the manner of the front instead of by an even row of bays:
     {"levels": [{"sill_m", "height_m", "width_m", ...storey dressings}], "small_m"?: [sill, height], "attic"?: true,
      "stairs"?: false, "cellar_m"?: [sill, height], "door"?: false, "frame"?: "#...", "seed"?: 0}
@@ -1294,7 +1296,7 @@ def _blocks(st, blocks):
     for block in blocks:
         t0, t1, d0, d1 = block["rect_m"]
         low, high = float(block["from_m"]), float(block["to_m"])
-        share = _in_garden(st, (t0, t1, d0, d1), low, block.get("shape", "box"))
+        share = 0.0 if block.get("level") else _in_garden(st, (t0, t1, d0, d1), low, block.get("shape", "box"))
         if share:
             middle_t, middle_d = (t0 + t1) / 2, (d0 + d1) / 2
             room = st.kerb(middle_t) if middle_d < 0 else 40.0
