@@ -1,4 +1,8 @@
-"""Spartak: the boathouse of the Warsaw school board on the Netta, behind the bridge on Mostowa; before the war a school marina, later a youth hostel. Gone.
+"""Spartak: the hostel and boathouse of the Wilno school board (Kuratorium Okręgu Szkolnego Wileńskiego) on the Netta, behind the bridge on Mostowa. Gone.
+
+History: P. Kopiczko and A. Krzaczek, "Architektura wypoczynkowa lat 30. XX wieku w Augustowie", pp. 176-177, after "Nasz Głos" 1934 no. 6-7: designed by the engineer E. Rozwadowski after
+the marina in Pińsk, built by the Wilno state school of building crafts under the architect A. Siła-Nowicki, opened at the beginning of July 1933, burnt down in 1999. A caption in the local
+group named the Warsaw school board; the county of Augustów belonged to the Wilno school district from 1932.
 
 Looks: a view over the water by Henryk Poddębski of about 1935 (National Digital Archive), a card of the second half of the 1930s and two photographs of 1962 and 1968, all looked at in
 a local group for old photographs and not copied. Place: local knowledge told there ("between Mostowa and Zarzecze", "beside the bridge") and the aerial photographs of October 1944, where
@@ -70,14 +74,14 @@ def boathouse(ghost):
             P.window(p, q, long * (k + .5) / 4, 1.2, 1.95, 3.2, 2, 2, WHITE, "#5b6468", WHITE)
     for p, q in ((a, b), ((0, D), (0, 0)), ((W, 0), (W, D)), ((W, D), (0, D))):                 # upright boards over the laid ones
         P.on(p, q, 0, abs(p[0] - q[0]) + abs(p[1] - q[1]), low + .14, 4.75, BOARD, .05, pattern="timber_upright")
-    house = ghost(700, "Spartak, dawna przystań Kuratorium Szkolnego Warszawskiego (nie istnieje)", lonlat(*MIDDLE), FACING, W, D, dict(
+    house = ghost(700, "Spartak, schronisko i przystań Kuratorium Okręgu Szkolnego Wileńskiego, 1933 (nie istnieje)", lonlat(*MIDDLE), FACING, W, D, dict(
         colors=colors(BOARD, TAR, trim=WHITE, plinth="#bdb7a8"),
         bodies=[dict(rect_m=[0, W, 0, D], height_m=4.7, plinth_m=.95, color=BOARD, pattern="timber"),
                 dict(rect_m=list(top), height_m=7.55, color=BOARD, pattern="timber_upright")],
         roofs=[], stacks=[], blocks=P.blocks),
         "Seen, not copied, on a view by Henryk Poddebski of about 1935 (National Digital Archive), on a card of the late 1930s and on photographs of 1962 and 1968: boarded walls, flat roofs with thin "
         "eaves under boarded parapets, an upper floor with a band of windows, a porch with a fringe of slats and broad steps. The place, the width and the depth come from the aerial photographs of "
-        "October 1944; the name and the spot are local knowledge. The green paint is remembered, not certain; the sides and the rear are estimates.")
+        "October 1944; the owner and the year from Kopiczko and Krzaczek, Architektura wypoczynkowa lat 30. XX wieku w Augustowie, pp. 176-177; the name Spartak and the spot are local knowledge. The green paint is remembered, not certain; the sides and the rear are estimates.")
     line = lambda *points: [[round(v, 7) for v in lonlat(*p)] for p in points]  # noqa: E731
     house["entry"]["fences"] = [                                                         # the long pale fence along the quay, open where the path comes through
         dict(line=line((251, 662), (259.5, 644), (268.5, 624.8), (271.5, 618.3)), kind="pickets", height_m=1.5, color="#dedacd", seed=1),
