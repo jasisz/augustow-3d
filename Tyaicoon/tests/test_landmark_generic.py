@@ -172,6 +172,19 @@ class TownHouseTest(unittest.TestCase):
         road = [[-30, 12], [30, 12], [30, 18], [-30, 18]]
         self.assertLess(max(v[2] for v in fence(dict(ways=[road]))), 11.3)
 
+    def test_a_level_block_stays_with_the_house(self):
+        def tops(**more):
+            params = dict(front_at="street", eave_m=6, colors=dict(wall="#ba7351", roof="#553333"),
+                          blocks=[dict(rect_m=[2, 6, -6, -3], from_m=0, to_m=2, color="#123456", top="#123456", **more)])
+            slope = dict(x0=-40, z0=-40, step=10, columns=9, cm=[10 * (r + 1) for r in range(9) for _ in range(9)])
+            model = Model()
+            town_house(model, dict(width=24, depth=16, height=10, floors=2, id="test", params=params, anchors={"street": [0, 20]},
+                                   ring=[(-10, -6), (10, -6), (10, 6), (-10, 6), (-10, -6)], yard=dict(grade=slope)))
+            return max(v[1] for p in model.parts if p["color"] == "#123456" for v in p["vertices"])
+
+        self.assertAlmostEqual(tops(level=True), 2)
+        self.assertGreater(tops(), 2.3)
+
     def test_quiet_sides_borrow_the_front_windows_but_not_towards_a_neighbour(self):
         def glass(yard=None, **more):
             model = Model()
