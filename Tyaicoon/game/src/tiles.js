@@ -363,18 +363,20 @@ const REACH_M = 250;
 // Predict that split from the manifest at datum height. Keep the original frustum, priority and
 // coverage boxes. Once measured, the actual 3D bounds always take precedence.
 
-function parentContentBox(leaves, frame) {
-  const box = new THREE.Box3();
-  for (const {entry} of leaves) {
-    const bounds = entry.content_bounds;
-    if (!Array.isArray(bounds) || bounds.length !== 4 || !bounds.every(Number.isFinite)) continue;
-    const [west, south, east, north] = bounds;
-    if (east < west || north < south) continue;
-    const [x0, z0] = frame.project([west, north]), [x1, z1] = frame.project([east, south]);
-    box.expandByPoint(new THREE.Vector3(x0, 0, z0));
-    box.expandByPoint(new THREE.Vector3(x1, 0, z1));
-  }
-  return box.isEmpty() ? null : box;
+function leafReachBox(entry, frame) {
+  const bounds = entry.content_bounds;
+  if (!Array.isArray(bounds) || bounds.length !== 4 || !bounds.every(Number.isFinite)) return null;
+  const [west, south, east, north] = bounds;
+  if (east < west || north < south) return null;
+  const [x0, z0] = frame.project([west, north]), [x1, z1] = frame.project([east, south]);
+  return new THREE.Box3(new THREE.Vector3(Math.min(x0, x1), UNBUILT_Y[0], Math.min(z0, z1)),
+    new THREE.Vector3(Math.max(x0, x1), UNBUILT_Y[1], Math.max(z0, z1)));
+}
+function parentContentBox(reachBox) {
+  if (reachBox.isEmpty()) return null;
+  const box = reachBox.clone();
+  box.min.y = box.max.y = 0;
+  return box;
 }
 
 // The stream and a preview of another scene start with identical, unbuilt bounds.
@@ -384,11 +386,7 @@ function tileIndex(manifest, frame, {hlod = true, contentBounds = true, maxParen
     const [x0, z0, x1, z1] = tileSquare(frame, entry);
     const box = new THREE.Box3(new THREE.Vector3(x0, UNBUILT_Y[0], z0), new THREE.Vector3(x1, UNBUILT_Y[1], z1));
     const key = tileKey(entry.column ?? 0, entry.row ?? 0);
-    const reachBox = parentContentBox([{entry}], frame);
-    if (reachBox) {
-      reachBox.min.y = UNBUILT_Y[0];
-      reachBox.max.y = UNBUILT_Y[1];
-    }
+    const reachBox = leafReachBox(entry, frame);
     records.set(key, {key, reachBox, entry, column: entry.column ?? 0, row: entry.row ?? 0, square: [x0, z0, x1, z1],
       defaultBox: box, box, state: 'idle', wanted: false, lastWanted: -Infinity, lastWantedAt: -Infinity, controller: null, result: null,
       bytes: 0, ids: null});
@@ -398,20 +396,22 @@ function tileIndex(manifest, frame, {hlod = true, contentBounds = true, maxParen
   // builder.buildParent from their leaves' files. `hlod: false` keeps the flat Phase 2 wanted set.
   const tree = !single && hlod ? buildQuadtree(manifest.tiles ?? []) : null;
   if (tree) {
+    // Children come before their parents, so a parent's boxes are those of its children, not of thousands of leaves again.
     for (const node of tree.values()) {
       if (!node.level) {
         records.get(node.key).node = node;
         continue;
       }
-      const leaves = node.leaves.map(entry => records.get(nodeKey(0, entry.column ?? 0, entry.row ?? 0)));
-      const box = new THREE.Box3();
-      for (const leaf of leaves) box.union(leaf.defaultBox);
-      const reachBox = new THREE.Box3();
-      for (const leaf of leaves) if (leaf.reachBox) reachBox.union(leaf.reachBox);
+      const box = new THREE.Box3(), reachBox = new THREE.Box3();
+      for (const key of node.children) {
+        const child = records.get(key);
+        box.union(child.defaultBox);
+        if (child.reachBox) reachBox.union(child.reachBox);
+      }
       const square = [box.min.x, box.min.z, box.max.x, box.max.z];
       records.set(node.key, {key: node.key, reachBox, node, entry: {parent: true, level: node.level, column: node.column, row: node.row, leaves: node.leaves},
         contentBox: contentBounds && node.level <= maxParentLevel && !globalThis.__bisect?.has('noContentBounds')
-          ? parentContentBox(leaves, frame) : null,
+          ? parentContentBox(reachBox) : null,
         column: node.column, row: node.row, level: node.level, square, defaultBox: box, box: box.clone(), state: 'idle', wanted: false,
         lastWanted: -Infinity, lastWantedAt: -Infinity, controller: null, result: null, bytes: 0, ids: null});
     }

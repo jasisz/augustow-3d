@@ -380,6 +380,81 @@ export function landmarkInstances(part, [ox, oz], elevation) {
   return {geometry, far, beyond: part.far?.beyond_m, reach: part.reach_m, instances};
 }
 
+// What is left of repeated models beyond their reach: a flat patch for each place, as large as the model's own top and in
+// the mean colour of it, all in one geometry that joins the tile's landmark batch. So a burial ground of thousands of graves
+// keeps its rows from high above for two triangles a grave and no draw of its own. The patch lies just under the
+// model's largest top face, inside the stone: the model covers it near by, and nothing has to be switched when it goes.
+// Only for repeats that name a plainer model and a reach: those that are drawn far enough to be missed.
+const PATCH_UNDER_M = 0.04, PATCH_SHARE = 0.94, PATCH_AREA_M2 = 1;
+export function distantPatches(parts, [ox, oz], elevation, {dropBelow = 0} = {}) {
+  const places = [];
+  let count = 0;
+  for (const part of parts) {
+    if (part.kind !== 'instances' || !part.far || !part.reach_m) continue;
+    const patch = topPatch(landmarkGeometry(part, () => [0, 0], () => 0).geometry);
+    if (!patch || (patch.x1 - patch.x0) * (patch.z1 - patch.z0) < PATCH_AREA_M2 || Math.max(patch.x1 - patch.x0, patch.z1 - patch.z0) < dropBelow) continue;
+    places.push([part, patch]);
+    count += part.placements.length;
+  }
+  if (!count) return null;
+  const positions = new Float32Array(12 * count), normals = new Float32Array(12 * count), colors = new Float32Array(12 * count);
+  const Index = 4 * count > 65535 ? Uint32Array : Uint16Array, index = new Index(6 * count), color = new THREE.Color();
+  let n = 0;
+  for (const [part, {x0, z0, x1, z1, y, tone}] of places) {
+    const tints = part.tints?.map(hex => new THREE.Color(hex));
+    for (const [dx, dz, yaw, sx, sy, sz, , tint = 0] of part.placements) {
+      const x = ox + dx, z = oz + dz, height = elevation(x, z) + y * sy, cos = Math.cos(yaw), sin = Math.sin(yaw);
+      color.copy(tone);
+      if (tints) color.multiply(tints[tint]);
+      [[x0, z0], [x0, z1], [x1, z1], [x1, z0]].forEach(([u, w], k) => {
+        const v = 12 * n + 3 * k;
+        positions[v] = x + cos * u * sx + sin * w * sz;
+        positions[v + 1] = height;
+        positions[v + 2] = z - sin * u * sx + cos * w * sz;
+        normals[v + 1] = 1;
+        color.toArray(colors, v);
+      });
+      index.set([0, 1, 2, 0, 2, 3].map(k => 4 * n + k), 6 * n);
+      n++;
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  geometry.setAttribute('masonry', new THREE.BufferAttribute(new Uint8Array(4 * count), 1));
+  geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+  geometry.setIndex(new THREE.BufferAttribute(index, 1));
+  // In the first detail tier (landmark-tiers.js), which is always drawn.
+  return {geometry, tiers: {counts: [2 * count, ...LANDMARK_TIER_SIZES.map(() => 0)], sizes: LANDMARK_TIER_SIZES}};
+}
+
+// The largest level face of a small model as a rectangle a little inside it, and the mean colour of everything that faces up.
+function topPatch(geometry) {
+  const {position, color} = geometry.attributes, index = geometry.index.array, levels = new Map(), tone = [0, 0, 0];
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), box = new THREE.Box3();
+  let up = 0;
+  for (let i = 0; i < index.length; i += 3) {
+    a.fromBufferAttribute(position, index[i]); b.fromBufferAttribute(position, index[i + 1]); c.fromBufferAttribute(position, index[i + 2]);
+    const area = ((b.z - a.z) * (c.x - a.x) - (b.x - a.x) * (c.z - a.z)) / 2;     // as seen from above
+    if (area <= 1e-6) continue;
+    up += area;
+    tone[0] += area * color.getX(index[i]); tone[1] += area * color.getY(index[i]); tone[2] += area * color.getZ(index[i]);
+    if (Math.max(a.y, b.y, c.y) - Math.min(a.y, b.y, c.y) > 0.02) continue;
+    const key = Math.round(a.y * 50);
+    if (!levels.has(key)) levels.set(key, {area: 0, box: new THREE.Box3()});
+    const level = levels.get(key);
+    level.area += area;
+    for (const corner of [a, b, c]) level.box.expandByPoint(corner);
+  }
+  let best = null;
+  for (const level of levels.values()) if (!best || level.area > best.area) best = level;
+  if (!best) return null;
+  box.copy(best.box);
+  const inset = [box.max.x - box.min.x, box.max.z - box.min.z].map(size => size * (1 - PATCH_SHARE) / 2);
+  return {x0: box.min.x + inset[0], x1: box.max.x - inset[0], z0: box.min.z + inset[1], z1: box.max.z - inset[1], y: box.min.y - PATCH_UNDER_M,
+    tone: new THREE.Color().fromArray(tone.map(sum => sum / up))};
+}
+
 // Materials for landmarkGeometry's finishes, created in group order as assembleLandmark always did.
 export function landmarkMaterials(finishes) {
   return finishes ? finishes.map(finishMaterial) : landmarkMaterial();

@@ -14,7 +14,7 @@ niżej, a reszta jest z oryginału. Pliki spoza listy są takie same. Nową list
 | `harness/architecture.py` | wzory ścian, podwórka wokół domów, modele cmentarzy, naprawa płaszczyzn w jednym miejscu |
 | `harness/model_surfaces.py` | wzór ściany jako część powierzchni |
 | `harness/model_overlaps.py` | nasz: ściany i listwy w jednej płaszczyźnie nie migają |
-| `harness/landmark_church.py`, `harness/landmark_townhouse.py`, `harness/landmark_estate.py`, `harness/landmark_monument.py` | nasze przepisy: kościoły, kamienice, bloki, pomniki i groby (w pomnikach także płyty dowolnego kształtu i części powtarzane w wielu miejscach, z odcieniem kamienia dla każdej i prostszą postacią z daleka; to ostatnie także w `game/src/architecture.js`, `geometry.js` i `tile-build.js`) |
+| `harness/landmark_church.py`, `harness/landmark_townhouse.py`, `harness/landmark_estate.py`, `harness/landmark_monument.py` | nasze przepisy: kościoły, kamienice, bloki, pomniki i groby (w pomnikach także płyty dowolnego kształtu i części powtarzane w wielu miejscach, z odcieniem kamienia dla każdej prostszą postacią z daleka i płaską plamą w kolorze kamienia jeszcze dalej; to ostatnie także w `game/src/architecture.js`, `geometry.js` i `tile-build.js`) |
 | `harness/landmark_generic.py` | rejestruje przepisy z wiersza wyżej |
 | `harness/fences.py` | nasz: płoty i bramy |
 | `harness/layers.py` | podaje modelom teren i drzewa |
@@ -41,6 +41,17 @@ niżej, a reszta jest z oryginału. Pliki spoza listy są takie same. Nową list
 | `harness/tile_memory.py` | margines gruntu, mapa ponad 4 km, powtarzane modele |
 | `harness/tile_trim.py` | teren pod powtarzanymi modelami |
 | `harness/scene_tiles.py` | pola pomostów, mostów i wyszukiwarki, szybsze wycinki terenu i brzegi, mosty bez drugiego czytania kafli |
+
+## Szybka odpowiedź na dotyk
+
+| Plik | Dlaczego się różni |
+|---|---|
+| `game/src/turns.js` | nasz: długa praca w krótkich turach, a po dotknięciu ekranu najpierw klatka z odpowiedzią |
+| `game/src/main.js`, `game/src/tile-build.js`, `game/src/street-space.js`, `game/src/water-setup.js` | składanie strony, tekstury ulic i woda w turach |
+| `game/src/warmup.js`, `game/src/shader-compile.js` | programy karty graficznej oddawane po jednym, pytania o ich pola przed pierwszą klatką, a nie w niej |
+| `game/src/tiles.js` | spis kafli bez liczenia tych samych pól dla każdego poziomu |
+| `game/src/pick-bvh.js` | dotknięcie domu, zanim gotowe są drzewa wyboru: prosta pętla po trójkątach |
+| `game/src/decorations.js` | siatka ozdób liczona w turach, z normalnymi raz na model |
 
 ## Pamięć podręczna budowy
 

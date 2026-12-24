@@ -61,3 +61,26 @@ test('a geometry changed after the build falls back to three.js', () => {
   const ray = new THREE.Raycaster(new THREE.Vector3(0, 40, -260), new THREE.Vector3(0, -0.15, 1).normalize());
   assert.equal(ray.intersectObject(mesh, false).length, 0);
 });
+
+test('a tap before the tree is ready finds what three.js finds, also in a drawn part of the index', () => {
+  const geometry = batch();
+  const mesh = new THREE.Mesh(geometry, [new THREE.MeshBasicMaterial(), new THREE.MeshBasicMaterial({side: THREE.DoubleSide})]);
+  mesh.position.set(10, 0, -5);
+  mesh.rotation.y = 0.4;
+  mesh.updateMatrixWorld(true);
+  const ray = new THREE.Raycaster();
+  const cast = () => Array.from({length: 200}, (_, i) => {
+    ray.set(new THREE.Vector3(-300 + i * 3, 40, -260), new THREE.Vector3(0.2, -0.15, 1).normalize());
+    return ray.intersectObject(mesh, false).map(h => [h.faceIndex, h.distance, h.point.toArray(), h.face.materialIndex]);
+  });
+  for (const count of [Infinity, geometry.index.count - 3000]) {
+    geometry.setDrawRange(0, count);
+    const quick = cast();
+    mesh.morphTargetInfluences = [0];     // a mesh with morphs is left to three.js
+    const plain = cast();
+    delete mesh.morphTargetInfluences;
+    assert.ok(plain.flat().length > 50);
+    assert.deepEqual(quick, plain);
+    assert.deepEqual(geometry.drawRange, {start: 0, count});
+  }
+});

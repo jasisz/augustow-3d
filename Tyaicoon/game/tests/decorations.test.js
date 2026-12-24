@@ -39,6 +39,13 @@ test('sites are placed east, north and up and turn clockwise', () => {
   assert.deepEqual(at(1), [0, 3, 1]);   // turned a quarter, east points south
   assert.equal(body.attributes.position.count, 2 * 4 * 6);
   assert.equal(pools.attributes.position.count, 8);
+  // Flat faces, turned with their site, and a sphere around all of it.
+  const normal = body.attributes.normal, corner = i => new THREE.Vector3().fromBufferAttribute(body.attributes.position, i);
+  for (let i = 0; i < body.attributes.position.count; i += 3) {
+    const face = corner(i + 2).sub(corner(i + 1)).cross(corner(i).sub(corner(i + 1))).normalize();
+    assert.ok(face.distanceTo(new THREE.Vector3().fromBufferAttribute(normal, i)) < 1e-5);
+    assert.ok(body.boundingSphere.distanceToPoint(corner(i)) < 1e-4);
+  }
   const bare = decorationGeometry({...content, sites: [['lamp', 0, 0, 0, 0]]}, project);
   assert.equal(bare.body, null);
   assert.equal(bare.pools, null);

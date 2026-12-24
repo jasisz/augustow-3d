@@ -12,7 +12,7 @@ import { plazaLayout } from './plaza-material.js';
 import { ordinaryBuilding, appendOrdinaryBuilding, createBuildingBatches } from './building-fabric.js';
 import { weldEntries } from './geometry-optimize.js';
 import { fabricLayers } from './fabric-materials.js';
-import { landmarkGeometry, landmarkInstances, createLandmarkBatches } from './architecture.js';
+import { distantPatches, landmarkGeometry, landmarkInstances, createLandmarkBatches } from './architecture.js';
 import { blockAt, heightReader } from './terrain-blocks.js';
 import { groundWindow } from './hlod.js';
 import { geometryFor as buildV1 } from './tile-build.js';
@@ -1151,6 +1151,9 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
             out.mesh(geometry, use('landmark'), {instances, ...(far ? {far, beyond} : {}), ...(reach ? {reach} : {}), castShadow: true, receiveShadow: true,
               feature: ref(feature), architecture: out.spec(spec), list: 'detailed'});
           }
+          const patches = distantPatches(spec.parts, project(spec.origin), elevation, {dropBelow});
+          if (patches) landmarkMesh(patches.geometry, landmarkKeys(null), {tiers: landmarkTiers.tiers ? patches.tiers : null,
+            castShadow: true, receiveShadow: true, feature: ref(feature), architecture: out.spec(spec), list: 'detailed'});
           renderSpec = {...spec, parts: spec.parts.filter(part => part.kind !== 'instances')};
           if (!renderSpec.parts.length) continue;
         }

@@ -75,7 +75,8 @@ import { GUARD_KEY, PROFILES, crashGuard, onPageDiscard, drawingHeight, hazeFor,
 import { graphicsSettings, motionMeter, readGraphics, withoutMassing } from './graphics.js';
 import { BUILD, buildLabel } from './build-id.js';
 import { carryOver, decide, fetchLatest, reloadUrl, restoreHop } from './version-check.js';
-import { pauseFrame, setLeanTiles, workerCount } from './tile-build.js';
+import { setLeanTiles, workerCount } from './tile-build.js';
+import {pauseFrame, watchInput} from './turns.js';
 import { fadePartner } from './hlod-fade.js';
 import { deferCreatives } from './outdoor-advertising.js';
 import './style.css';
@@ -1153,6 +1154,7 @@ async function loadViewer(data, baseUrl) {
   const aquatic = setupWater({data, model, scene, streaming, base, render, summer, summerDate, seasonButton});
   // The first frame waits for the provisional water (the next lines run after it).
   if (aquatic.provisional) await aquatic.provisional;
+  await pauseFrame();   // the viewer is assembled in several tasks: a touch meanwhile gets its frame between them
   const waterInstalled = aquatic.installFinal();
   if (!waterInstalled) {
     // The opening set can already be complete while the base worker is still loading.
@@ -1324,6 +1326,7 @@ async function loadViewer(data, baseUrl) {
     }
   }
   if (!deferFleet) await installTraffic();
+  else await pauseFrame();
   // Shader warm-up (docs/MUNICIPAL.md): the first visible frame waits until the programs of the scene
   // built so far are linked off the main thread; tiles added later are compiled when they arrive, and
   // templates registered by feature modules (warmup.js) at idle.
@@ -1398,6 +1401,8 @@ async function loadViewer(data, baseUrl) {
     const roots = surveyMode ? pickRoots() : [];
     ensurePickBVH([...roots, ...(result?.selectables ?? []), ...(result?.streetMeshes ?? [])]);
   });
+  // The tiles that were there first: their trees are ready for the first tap, which would otherwise ask for them.
+  if (!surveyMode && !streaming.v1Scene) for (const {result} of streaming.manager.loaded()) ensurePickBVH([...(result?.selectables ?? []), ...(result?.streetMeshes ?? [])]);
   let lastRoadFrame=-Infinity, lastTransitBodies=null;
   // ?perf=1: main-thread milliseconds spent in scheduled transit and road traffic (checks read them over a walk).
   const roadCost=perfFlags.enabled?{transitMs:0,trafficMs:0,ticks:0}:null;
@@ -1474,7 +1479,9 @@ async function loadViewer(data, baseUrl) {
   // still view drew 40 to 50 frames a second instead of 25. Vehicles move on every beat (ROAD_TICK_MS); the scenery
   // beat is a beat at the idle interval, so both always fall on the same frames.
   let lastBeat = -Infinity, lastScenery = -Infinity, lastCovered = -Infinity;
+  let assembled = false;   // the loop reads names of the lines below, which come in tasks of their own
   renderer.setAnimationLoop(time => {
+    if (!assembled) return;
     if (asleep) { drawAsleep(time); return; }
     clock?.tick(time);
     const beat = time - lastBeat >= ROAD_TICK_MS - 4;  // a few ms of slack: frames arrive at the display's own rate
@@ -1773,6 +1780,7 @@ async function loadViewer(data, baseUrl) {
     }
     return landed;
   };
+  await pauseFrame();
   // ?hud=0 leaves the interface out (comparisons and budgets): the city alone, as the HUD finds it.
   if (!surveyMode && params.get('hud') !== '0') {
     hud = createHud({data, params, element, controls, camera, canvas: renderer.domElement, model, streaming, clock, graphics, motion,
@@ -2706,6 +2714,7 @@ async function loadViewer(data, baseUrl) {
   const mode = Object.hasOwn(pools, requested) && pools[requested].length ? requested : '';
   changeMode(mode, params.get('view'));
   viewPlaced();
+  assembled = true;
   if (travel) Promise.all([travel,firstPlayable]).then(([setup])=>{
     if (!setup || discarded) return;
     journey=setup.install({scene,camera,controls,frame:streaming.sceneFrame,model,
@@ -3180,6 +3189,7 @@ async function openTiles(data, baseUrl, scene, primeView = () => null, onStreami
     recycleParentWorkers: profile.recycleParentWorkers && params.get('recycle') !== '0',
     // ?recycleEvery=N: replace a tile worker after N jobs of any kind, to measure what the workers keep (REPORT.md 32).
     recycleEvery: params.has('recycleEvery') ? Number(params.get('recycleEvery')) || 0 : (profile.name==='low'?5:0)});
+  await pauseFrame();   // reading the manifest of a whole city was a long task of its own
   const viewport = element('viewport');
   const aspect = () => viewport.clientWidth / Math.max(1, viewport.clientHeight);
   const view = primeView(streaming.model);
@@ -3219,6 +3229,7 @@ try {
   loadStep('Opening the scene');
   // Tile scenes download their files in a worker; it starts while the manifest downloads (docs/MUNICIPAL.md R8),
   // as does the game view's base layer worker.
+  watchInput();
   if (params.get('workers') !== '0') warmTileDownloads();
   if (!surveyMode && params.get('base') !== '0') warmBaseWorker();
   // The manifest selects content-hashed tile files and the current set of
@@ -3231,6 +3242,7 @@ try {
     return readScene(response);
   };
   const data = await (citySettings.openScene?.(sceneUrl, readManifest) ?? readManifest(sceneUrl));
+  await pauseFrame();
   if (data.version === 2 && data.kind === 'street-atlas') {
     const {showAtlas, streetScene} = await import('./street-atlas.js');
     if (params.get('street') === '1') {

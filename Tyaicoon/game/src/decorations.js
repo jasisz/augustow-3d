@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import {createFestiveHomes} from './festive-homes.js';
 import {fetchNamed, WAITS_S} from './named-fetch.js';
+import {turns} from './turns.js';
 
 // `day` is YYYY-MM-DD. Both `from` and `to` belong to the group: MM-DD comes back every year and may cross New Year, a full
 // date is one edition. A group from or to 02-29 begins on March 1 or ends on February 28 in a year without that day.
@@ -47,34 +48,79 @@ function solidMesh({vertices, faces}) {
 function geometryOf({index, ...attributes}, sizes) {
   const geometry = new THREE.BufferGeometry();
   for (const [name, values] of Object.entries(attributes)) {
-    geometry.setAttribute(name, new THREE.Float32BufferAttribute(values, sizes[name] ?? 3));
+    geometry.setAttribute(name, new THREE.BufferAttribute(new Float32Array(values), sizes[name] ?? 3));
   }
   if (index) geometry.setIndex(index);
+  geometry.computeBoundingSphere();
   return geometry;
 }
 
+// The solid parts of a model as loose triangles with their flat normals, colours and glow, once however many sites it has.
+// Flat faces: a shared vertex would round the edges.
+function bodyOf({solids = [], tubes = []}) {
+  const parts = [...solids.map(s => [s, solidMesh(s)]), ...tubes.map(t => [t, tubeMesh(t)])];
+  const count = parts.reduce((sum, [, mesh]) => sum + mesh.index.length, 0);
+  const body = {position: new Float32Array(3 * count), normal: new Float32Array(3 * count), color: new Float32Array(3 * count), glow: new Float32Array(count)};
+  const color = new THREE.Color(), corners = [0, 1, 2].map(() => new THREE.Vector3()), ab = new THREE.Vector3(), cb = new THREE.Vector3();
+  const box = new THREE.Box3();
+  let at = 0;
+  for (const [part, {position, index}] of parts) {
+    color.set(part.color);
+    for (let i = 0; i < index.length; i += 3) {
+      corners.forEach((corner, k) => corner.fromArray(position, 3 * index[i + k]));
+      cb.subVectors(corners[2], corners[1]);
+      ab.subVectors(corners[0], corners[1]);
+      cb.cross(ab).normalize();
+      for (const corner of corners) {
+        corner.toArray(body.position, 3 * at);
+        box.expandByPoint(corner);
+        cb.toArray(body.normal, 3 * at);
+        color.toArray(body.color, 3 * at);
+        body.glow[at++] = part.glow;
+      }
+    }
+  }
+  return {...body, box};
+}
+
 // The file of one group as up to three geometries, null where it has nothing of the kind. `project` turns longitude and
-// latitude into the scene's x and z.
-export function decorationGeometry({version, models, sites}, project) {
+// latitude into the scene's x and z. A generator, stopping after every model and site: a town has thousands of them.
+function* decorationSteps({version, models, sites}, project) {
   if (version !== 1) throw new Error('Unknown version of the decorations');
-  const body = {position: [], color: [], glow: [], index: []}, bulbs = {position: [], color: [], size: []},
-    pools = {position: [], color: [], place: [], index: []};
+  const bulbs = {position: [], color: [], size: []}, pools = {position: [], color: [], place: [], index: []};
   const color = new THREE.Color(), p = new THREE.Vector3(), matrix = new THREE.Matrix4();
   const up = new THREE.Vector3(0, 1, 0), turn = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
-  const parts = new Map(Object.entries(models).map(([name, {solids = [], tubes = []}]) =>
-    [name, [...solids.map(s => [s, solidMesh(s)]), ...tubes.map(t => [t, tubeMesh(t)])]]));
+  const bodies = new Map();
+  let count = 0;
+  for (const [name] of sites) {
+    if (!bodies.has(name)) {
+      bodies.set(name, bodyOf(models[name]));
+      yield;
+    }
+    count += bodies.get(name).glow.length;
+  }
+  const solid = count ? {position: new Float32Array(3 * count), normal: new Float32Array(3 * count), color: new Float32Array(3 * count), glow: new Float32Array(count)} : null;
+  let first = 0;
+  const box = new THREE.Box3(), around = new THREE.Box3();
   for (const [name, lon, lat, y, degrees] of sites) {
-    const [x, z] = project([lon, lat]), model = models[name];
+    const [x, z] = project([lon, lat]), model = models[name], body = bodies.get(name);
     matrix.compose(new THREE.Vector3(x, y, z), turn.setFromAxisAngle(up, -degrees * Math.PI / 180), one);
-    for (const [part, mesh] of parts.get(name)) {
-      const first = body.position.length / 3;
-      color.set(part.color);
-      for (let i = 0; i < mesh.position.length; i += 3) {
-        body.position.push(...p.fromArray(mesh.position, i).applyMatrix4(matrix));
-        body.color.push(color.r, color.g, color.b);
-        body.glow.push(part.glow);
+    // The turn is about the upright axis only: x and z of a point and of its normal, and its height.
+    const e = matrix.elements, cos = e[0], sin = e[8];
+    if (body.glow.length) {
+      const {position, normal} = body, {position: placed, normal: turned} = solid;
+      for (let i = 0, at = 3 * first; i < position.length; i += 3, at += 3) {
+        placed[at] = cos * position[i] + sin * position[i + 2] + x;
+        placed[at + 1] = position[i + 1] + y;
+        placed[at + 2] = cos * position[i + 2] - sin * position[i] + z;
+        turned[at] = cos * normal[i] + sin * normal[i + 2];
+        turned[at + 1] = normal[i + 1];
+        turned[at + 2] = cos * normal[i + 2] - sin * normal[i];
       }
-      for (const i of mesh.index) body.index.push(first + i);
+      box.union(around.copy(body.box).applyMatrix4(matrix));
+      solid.color.set(body.color, 3 * first);
+      solid.glow.set(body.glow, first);
+      first += body.glow.length;
     }
     for (const {at, size, color: tint} of model.bulbs ?? []) {
       color.set(tint);
@@ -85,24 +131,36 @@ export function decorationGeometry({version, models, sites}, project) {
       }
     }
     for (const {at, radius, strength, color: tint} of model.pools ?? []) {
-      const first = pools.position.length / 3;
+      const corner = pools.position.length / 3;
       color.set(tint).multiplyScalar(strength);
       for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
         pools.position.push(...p.set(at[0] + u * radius, at[2], -at[1] + v * radius).applyMatrix4(matrix));
         pools.color.push(color.r, color.g, color.b);
         pools.place.push(u, v);
       }
-      pools.index.push(first, first + 2, first + 1, first, first + 3, first + 2);
+      pools.index.push(corner, corner + 2, corner + 1, corner, corner + 3, corner + 2);
     }
+    yield;
   }
-  let solid = null;
-  if (body.index.length) {
-    // Flat faces: a shared vertex would round the edges.
-    solid = geometryOf(body, {glow: 1}).toNonIndexed();
-    solid.computeVertexNormals();
+  let solids = null;
+  if (solid) {
+    solids = new THREE.BufferGeometry();
+    for (const [name, values] of Object.entries(solid)) solids.setAttribute(name, new THREE.BufferAttribute(values, name === 'glow' ? 1 : 3));
+    solids.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
   }
-  return {body: solid, bulbs: bulbs.size.length ? geometryOf(bulbs, {size: 1}) : null,
-    pools: pools.index.length ? geometryOf(pools, {place: 2}) : null};
+  yield;
+  const points = bulbs.size.length ? geometryOf(bulbs, {size: 1}) : null;
+  yield;
+  return {body: solids, bulbs: points, pools: pools.index.length ? geometryOf(pools, {place: 2}) : null};
+}
+
+// The same at once.
+export function decorationGeometry(content, project) {
+  const steps = decorationSteps(content, project);
+  for (;;) {
+    const step = steps.next();
+    if (step.done) return step.value;
+  }
 }
 
 function bodyMaterial(power) {
@@ -195,8 +253,14 @@ export function createDecorations({groups, baseUrl, parent, project, changed = (
     uniforms.viewportHeight.value = renderer.getRenderTarget()?.height ?? renderer.getDrawingBufferSize(size).y;
   };
 
-  function build(row, content) {
-    const {body, bulbs, pools} = decorationGeometry(content, project);
+  async function build(row, content) {
+    const steps = decorationSteps(content, project), turn = turns();
+    let step = steps.next();
+    while (!step.done) {
+      await turn();
+      step = steps.next();
+    }
+    const {body, bulbs, pools} = step.value;
     materials ??= {body: bodyMaterial(uniforms.power), pools: poolMaterial(uniforms), bulbs: bulbMaterial(uniforms)};
     const object = new THREE.Group();
     object.name = 'Decorations: ' + row.entry.id;
@@ -229,7 +293,7 @@ export function createDecorations({groups, baseUrl, parent, project, changed = (
     try {
       const content = await read(row.entry);
       if (!content) return;
-      row.object = build(row, content);
+      row.object = await build(row, content);
       row.object.visible = false;
       parent.add(row.object);
       show();

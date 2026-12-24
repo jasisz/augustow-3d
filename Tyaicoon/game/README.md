@@ -95,6 +95,14 @@ Trees use conservative bounds for blocks of 64 instances. Parts touching a view 
 
 To check smoothness, repeat a sideways pan at the same camera distance and viewport size. Record long frame intervals separately for the first pass and the return. The first pass can include new tile builds, uploads and shader compilation. The return often reuses already prepared data.
 
+### Answer a touch first
+
+A touch is answered when the next frame is on the screen. While a city loads, a long task keeps that frame waiting, and so does a chain of short ones without a frame between them. [turns.js](src/turns.js) splits such work: `await turn()` goes on at once until a slice of 8 ms is used up, then lets the browser run. After a press, a release or a key every pause waits until the next frame has been drawn. Moves of a drag do not count, or a city would stop loading under the finger. Use `turns()` or `pauseFrame()` for any loop over a whole scene that runs after the page is visible.
+
+The viewer is assembled in several tasks for the same reason, shader programs are handed over one object at a time, and their uniforms are asked for during the warm-up: at the first draw each question waits for the graphics process, and the first frame would ask for all of them. A tap before the pick trees are ready goes over the triangle arrays in a plain loop ([pick-bvh.js](src/pick-bvh.js)).
+
+To measure it, slow the processor down in Chrome (`Emulation.setCPUThrottlingRate`) and put an event into the page every 100 to 200 ms of the load, from the moment it is due to the message after the next animation frame. Look at the longest answer of each load. Protocol touches (`Input.dispatchTouchEvent`) wait for a presented frame before they reach the page, so on their own they misjudge a busy load in both directions.
+
 ### Tiles that a long street reaches
 
 A tile owns the streets that start in its square, and a long street can run far beyond it. When the manifest carries `content_bounds` for a tile, the viewer also wants that tile when the box of its content comes within 250 m of the eye (`REACH_M` in [tiles.js](src/tiles.js)), so a road does not stop at the edge of the square under the camera.
