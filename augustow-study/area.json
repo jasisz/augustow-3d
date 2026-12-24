@@ -45761,7 +45761,9 @@
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated",
+   "absent": true,
+   "evidence": "Not standing: 0 m above ground over nearly the whole outline in the GUGiK surface model, a lawn on the orthophoto, garden shrubs and no building on Street View of May 2013."
   },
   "building-osm-way-247158788": {
    "height_m": 7.5,
