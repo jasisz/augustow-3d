@@ -44,6 +44,18 @@ def walls():
             turned = house(10 * k + j, 0, 12, 9 + 1.7 * j, 7.5 + 1.3 * k, height_m=5.5 + 1.3 * k + j, floors=None if j % 2 else 2, fabric=dict(family=family, roof=roof))
             turned["geometry"]["coordinates"] = [[[x - 0.1 * y, y + 0.1 * x] for x, y in turned["geometry"]["coordinates"][0]]]
             features.append(turned)
+    # Measured roofs of several parts: a ridge across the long walls, a low part beside a tall one, a wing with an eave of its own.
+    for k, (family, parts) in enumerate((
+        ("plaster", [["gabled", 0, 0, 7.8, 13, 95.7, 3.1, 6.2]]),
+        ("brick", [["gabled", -2.2, 0, 8, 11, 5.7, 5.6, 8.1, 0.2, 5], ["shed", 4.3, 0.6, 11, 5.4, 95.7, 2.4, 3.3]]),
+        ("timber", [["hipped", 0, 0, 13, 11, 5.7, 3, 6, 0, 3, 3.5]]),
+        ("rendered", [["half-hipped", 0, 0, 13, 11, 5.7, 5.9, 8.4, 0, 5.9, 2.4]]),
+        ("timber", [["gabled", 0, 0, 13, 11, 5.7, 1.7, 6]]),
+        ("plaster", [["around", 0, 0, 13, 11, 5.7, 3.2, 6.4, 0, 3.2, 4]]),
+    )):
+        turned = house(100 + k, 0, 12, 11, 8.2, height_m=max(p[7] for p in parts), floors=None if k % 2 else 2, fabric=dict(family=family, roof="gabled"), roof_parts=parts)
+        turned["geometry"]["coordinates"] = [[[x - 0.1 * y, y + 0.1 * x] for x, y in turned["geometry"]["coordinates"][0]]]
+        features.append(turned)
     town = homes.Town(scene(features))
     near = lambda rows: [[round(v, 3) for v in row] for row in rows]
     out = []

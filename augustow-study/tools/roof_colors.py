@@ -61,6 +61,8 @@ for f in scene["buildings"]["features"]:
     # The orthophoto is bright, hazy and slightly blue: deepen real colours, neutralise greys, darken everything.
     if 0.42 < h < 0.78 and sat < 0.34:      # grey sheet and felt read bluish from the air
         sat, v = sat * 0.22, v * 0.72
+    elif 0.035 < sat <= 0.13 and v < 0.74 and (h > 0.8 or h < 0.06):    # brown sheet: the blue haze leaves little of its colour
+        h, sat, v = 0.045, 0.22 + 1.2 * sat, v * 0.62
     elif sat > 0.13:                        # tile and painted sheet
         sat, v = min(0.8, sat * 1.9), v * 0.66
     else:
