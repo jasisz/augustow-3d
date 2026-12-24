@@ -42,6 +42,17 @@ niżej, a reszta jest z oryginału. Pliki spoza listy są takie same. Nową list
 | `harness/tile_trim.py` | teren pod powtarzanymi modelami |
 | `harness/scene_tiles.py` | pola pomostów, mostów i wyszukiwarki, szybsze wycinki terenu i brzegi, mosty bez drugiego czytania kafli |
 
+## Szybka odpowiedź na dotyk
+
+| Plik | Dlaczego się różni |
+|---|---|
+| `game/src/turns.js` | nasz: długa praca w krótkich turach, a po dotknięciu ekranu najpierw klatka z odpowiedzią |
+| `game/src/main.js`, `game/src/tile-build.js`, `game/src/street-space.js`, `game/src/water-setup.js` | składanie strony, tekstury ulic i woda w turach |
+| `game/src/warmup.js`, `game/src/shader-compile.js` | programy karty graficznej oddawane po jednym, pytania o ich pola przed pierwszą klatką, a nie w niej |
+| `game/src/tiles.js` | spis kafli bez liczenia tych samych pól dla każdego poziomu |
+| `game/src/pick-bvh.js` | dotknięcie domu, zanim gotowe są drzewa wyboru: prosta pętla po trójkątach |
+| `game/src/decorations.js` | siatka ozdób liczona w turach, z normalnymi raz na model |
+
 ## Pamięć podręczna budowy
 
 | Plik | Dlaczego się różni |

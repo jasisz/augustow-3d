@@ -3,6 +3,7 @@ import {tileFrame, computeTile, indexOutput, statuses, courtMaterial, deckWay, s
 import {geometryReady} from './geometry-optimize.js';
 import {ROOF_DETAILS} from './fabric-roofs.js';
 import {makeStreetSpace, createStreetMaterials, paintStreetTextures, streetInstanceGeometry} from './street-space.js';
+import {pauseFrame} from './turns.js';
 import {warmStart, watchStart} from './worker-start.js';
 import {clearedStreet, unlitWater} from './snow.js';
 import {streamedVegetation, vegetationResources} from './vegetation.js';
@@ -316,7 +317,6 @@ export function makeTile(computed, tile, shared, options = {}) {
   }
 }
 
-export const pauseFrame = () => globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise(resolve => setTimeout(resolve, 0));
 
 // scheduler.yield() can run a whole chain of continuations between two paints.
 // Share one assembly turn per frame across arriving tiles during a pan. At
@@ -848,7 +848,7 @@ export function createTileBuilder({manifest = {}, shared = createSharedResources
       if (texturesAhead) {
         texturesAhead = false;
         setTimeout(() => {
-          try { paintStreetTextures(); } catch { /* the first tile paints them itself and reports it */ }
+          paintStreetTextures(pauseFrame).catch(() => { /* the first tile paints them itself and reports it */ });
         }, 0);
       }
       if (job.bytes) {

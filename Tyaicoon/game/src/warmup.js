@@ -12,6 +12,7 @@
 // - three.js checks every program for link errors on its first draw (renderer.debug.checkShaderErrors). Those
 //   calls wait for the GPU process, which is busy with the frame's other new pipelines, and made up most of
 //   the remaining first-use stalls. The check runs here instead, in idle time, with the same console error.
+import {turns} from './turns.js';
 import {BackSide, DoubleSide, FrontSide, MeshDepthMaterial, RGBADepthPacking, Scene, WebGLRenderTarget} from 'three';
 
 const jobs = [];
@@ -106,18 +107,32 @@ export function warmObjects(root) {
   if (!fresh.length && !casters.length) return Promise.resolve();
   // compile() walks `scene.traverse` of its first argument (and `traverseVisible` for extra lights): hand
   // it just the fresh objects.
-  const main = fresh.length
-    ? renderer.compileAsync({traverse: callback => fresh.forEach(callback), traverseVisible() {}}, camera, scene)
-    : Promise.resolve();
-  if (!casters.length) return main;
-  // Shadow pass: drawn into a render target (no tone mapping, linear output) with an empty scene (no fog),
-  // and the lights of the real scene.
-  const previous = renderer.getRenderTarget();
-  renderer.setRenderTarget(shadowTarget);
-  const depth = renderer.compileAsync({traverse: callback => casters.forEach(callback),
-    traverseVisible: callback => scene.traverseVisible(object => { if (object.isLight) callback(object); })}, camera, shadowScene);
-  renderer.setRenderTarget(previous);
-  return Promise.all([main, depth]);
+  const submit = [
+    ...fresh.map(object => [object, () => renderer.compileAsync({traverse: callback => callback(object), traverseVisible() {}}, camera, scene)]),
+    // Shadow pass: drawn into a render target (no tone mapping, linear output) with an empty scene (no fog),
+    // and the lights of the real scene.
+    ...casters.map(caster => [caster, () => {
+      const previous = renderer.getRenderTarget();
+      renderer.setRenderTarget(shadowTarget);
+      const compiled = renderer.compileAsync({traverse: callback => callback(caster),
+        traverseVisible: callback => scene.traverseVisible(object => { if (object.isLight) callback(object); })}, camera, shadowScene);
+      renderer.setRenderTarget(previous);
+      return compiled;
+    }]),
+  ];
+  return inTurns(submit);
+}
+
+// A program takes a few milliseconds to hand over, and a first scene has dozens: one object at a time, in turns (turns.js).
+// An object that has left its scene meanwhile is passed over.
+const topOf = object => { while (object.parent) object = object.parent; return object; };
+async function inTurns(jobs) {
+  const turn = turns(), waits = [], tops = jobs.map(([object]) => topOf(object));
+  for (let i = 0; i < jobs.length; i++) {
+    await turn();
+    if (topOf(jobs[i][0]) === tops[i]) waits.push(jobs[i][1]());
+  }
+  await Promise.all(waits);
 }
 
 // The object as compile() sees it, drawn with another material.
