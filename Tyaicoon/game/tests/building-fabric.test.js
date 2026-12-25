@@ -140,17 +140,19 @@ test('the detailed building reads the look a city variant and the city defaults 
 // The build plans the steps at a door (harness/front_doors.py) and the game draws them: the same number, on the same ground.
 test('a door above lower ground keeps its height and gets the steps that the build planned', () => {
   const leaf = new THREE.Color('#504e46'), stone = ['#b6b3a9', '#918e86'].map(c => new THREE.Color(c));
+  const metal = new THREE.Color('#4d4f4e');
   const same = (colors, i, c) => Math.abs(colors[i] - c.r) + Math.abs(colors[i + 1] - c.g) + Math.abs(colors[i + 2] - c.b) < 1e-6;
   const draw = ({ring, slope, properties}, options, steps = properties.fabric.steps) => {
     const ground = (x, z) => slope[0] * x + slope[1] * z, base = Math.max(...ring.map(p => ground(...p)));
-    const out = {positions: [], uvs: [], colors: []}, doors = [], stones = [];
+    const out = {positions: [], uvs: [], colors: []}, doors = [], stones = [], rail = [];
     appendOrdinaryBuilding({id: 'x', properties: {...properties, fabric: {...properties.fabric, steps}}}, footprintShape([ring], p => p), base, ground, out, [0, 0], options);
     for (let i = 0; i < out.colors.length; i += 3) {
       const p = new THREE.Vector3().fromArray(out.positions, i);
       if (same(out.colors, i, leaf)) doors.push(p.y);
       if (stone.some(c => same(out.colors, i, c))) stones.push(p);
+      if (same(out.colors, i, metal)) rail.push(p);
     }
-    return {base, ground, stones, low: Math.min(...doors), high: Math.max(...doors), triangles: out.positions.length / 9};
+    return {base, ground, stones, rail, low: Math.min(...doors), high: Math.max(...doors), triangles: out.positions.length / 9};
   };
   const cases = JSON.parse(readFileSync(new URL('./fixtures/door-steps.json', import.meta.url)));
   assert.deepEqual(cases.map(({properties}) => properties.fabric.steps), ['out', 'right', 'left', 'down', 'down']);
@@ -180,4 +182,11 @@ test('a door above lower ground keeps its height and gets the steps that the bui
     assert.equal(levels.length, plan.steps, steps);
     for (let i = 1; i < levels.length; i++) assert.ok(levels[i - 1] - levels[i] <= .1901 && levels[i - 1] > levels[i]);
   }
+  // A flight higher than a metre has a handrail, above the steps and nowhere else. So has a short one from a landing that is higher.
+  assert.equal(draw(cases[0]).rail.length, 0);
+  assert.equal(draw({...cases[0], slope: [.1, -.07]}, {}, 'right').rail.length, 3 * 24);
+  const [plan] = cases, {base, rail, stones, ground} = draw({...plan, slope: [0, -.16]}, {}, 'left');
+  const steps = new THREE.Box3().setFromPoints(stones), along = new THREE.Box3().setFromPoints(rail);
+  assert.ok(rail.length === 3 * 24 && Math.abs(along.max.y - base - .975) < 1e-6);
+  assert.ok(along.min.x > steps.min.x - .03 && along.max.x < steps.max.x && along.max.z < steps.max.z && rail.every(p => p.y > ground(p.x, p.z)));
 });

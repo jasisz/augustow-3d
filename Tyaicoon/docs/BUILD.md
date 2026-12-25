@@ -463,11 +463,11 @@ Where no wall passes, the door stays in the middle of the longest outer wall, th
 
 The floor of a building is at the highest ground under its outline. Where the ground at the door is more than 15 cm lower, the door keeps its height of up to 2.45 m, and the same stage writes `fabric.steps`:
 
-- `out` is a flight straight out from the door, preferred up to 60 cm. `left` and `right` are flights along the wall as seen from outside, preferred above that. The one with fewer steps wins. Each has a landing of 1.7 × 1.1 m and steps of at most 19 cm.
+- `out` is a flight straight out from the door, preferred up to 60 cm. `left` and `right` are flights along the wall as seen from outside, preferred above that. The one with fewer steps wins. Each has a landing of 1.7 × 1.1 m and steps of at most 19 cm. Where the flight or its landing is more than 1 m above the ground there is a plain handrail.
 - Steps never stand in another building, on another wing or on a road or path. The path that ends at the door is the exception.
 - `down` has no steps: the door stands at the ground, below the floor. This is for a floor more than 2.2 m up and for a door with no room for steps.
 
-Under an eave too low for a door of 1.9 m at the floor, the game always draws the door at the ground, as before. Farther tiles leave the steps out. A scene without `fabric.steps` keeps its tall doors. All steps are plain and `Synthetic`.
+Under an eave too low for a door of 1.9 m at the floor, the game always draws the door at the ground, as before. Farther tiles leave steps and handrails out. A scene without `fabric.steps` keeps its tall doors. All steps are plain and `Synthetic`.
 
 Wreaths and frames of light hang on the door where it now is, a lit path begins after the steps and no lit garden tree stands on them. Schools and kindergartens with their wide lobbies have no steps.
 
