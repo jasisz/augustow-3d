@@ -449,6 +449,16 @@ Check the result with the counts that the build stores next to `fabric_families`
 
 It prints the buildings per rule, evidence, family, context and form, the buildings per supplied fact and status and how the facts records matched, the [rejected records](#check-the-records) (building, record, reference, reason and the two numbers) and the storey conflicts, then lists every building a fallback decided, with its type, use, height, area, context and form. A district atlas works too. `--strict` exits with 1 while any building remains. A city without its own rules reaches the fallback often (every building no built-in rule recognises), so expect a long list and a failing `--strict` until you have written rules for its patterns; use it as a gate only once they exist. Write a rule for each pattern you recognised in the field notes, or record why the fallback stands. The city massing level applies the same rules to buildings outside the detailed scenes. It takes its zones from the massing file, so only `rules`, `variants`, `eras` and `forms` of the fabric file apply there. A variant's palette colour reaches the far city too (a mapped wall colour still wins, and a palette colour outside the far city's lightness and saturation bounds is held to them, as a mapped one is). A city that is already joined can adopt changed rules without rebuilding its districts with the [`fabric` pass of `./city refine`](REFINE.md).
 
+### Front doors
+
+An ordinary building has one generic door. The `front-doors` stage ([front_doors.py](../harness/front_doors.py)) puts it on a wall that faces a road or a path:
+
+- From the middle of the wall, the nearest road lies ahead, at most 60 degrees to the side and 80 m away. No building, annex or other wing stands within 3 m of the door or on the straight way to the road.
+- The wall is longer than 4 m. Under a [measured roof](SCENES.md) a wall ends where the eave jumps, and a low piece of it gets no door. Of the walls whose road is at most 10 m farther than the nearest one, the longest gets the door. Of equally long walls it is the one with the nearer road.
+- A path, a service road or a track counts as 20 m farther away than it is, so that a house does not turn its back to the street. Motorways, trunk roads, tunnels, bridges and ways with `foot=no` do not count.
+
+Where no wall passes, the door stays in the middle of the longest outer wall, the first of those equally long within 1 cm. The stage writes [`fabric.door`](SCENES.md#district-features) only where the door moves. It leaves out buildings with `apartment_entrances`, the panel blocks with their stairwells, buildings in several parts and those with an architecture model. A wall painting (`wall_art`) also keeps the old door.
+
 ### Guard reviewed places
 
 A rule that applies everywhere changes every place it reaches, including streets a person has already looked at and accepted. Three guards keep reviewed places from changing by accident. Use them in this order: **declare the reviewed contexts, build or run the refine pass, read the change table, look at the samples, then publish.**
@@ -716,9 +726,10 @@ A group may also have `homes`: small lights on ordinary homes, without drawing o
 - `share` of the homes have something. Of those, `lavish` go wild, three in ten have two things and the others one. Two homes side by side normally do not start from the same thing in the same colours.
 - `things` and `palettes` are weights; a name left out is not used. Things: `eaves`, `gable`, `icicles`, `door`, `wreath`, `garden-tree`, `window-frames`, `path`, `window-tree`, `window-star`, `window-candles` and `balcony`. Palettes: `warm`, `amber`, `cool`, `mixed`, `red-white` and `blue`.
 - A block of flats gets a few windows (`flats_share`, at most 12) and never a façade of lights. Each balcony asks for itself, three times as readily as a window, at most 12 on a block. Churches, schools, shops, garages and other public buildings get nothing.
-- A `wreath`, `door` or `path` needs a door. The game draws one on ordinary houses; on a modelled building the build looks for a door leaf within its frame. A home without one picks something else.
+- A `wreath`, `door` or `path` needs a door. The game draws one on ordinary houses, on the side of the road [where it can](#front-doors); on a modelled building the build looks for a door leaf within its frame. A home without one picks something else.
 - A `balcony` carries a fir garland or bulbs in swags, a straight string, or icicles under the rail, and sometimes a little lit tree on the floor. The sides of a balcony mostly follow its front. Leaving `icicles` or `garden-tree` out of `things` leaves them out on balconies too.
 - The balconies of a modelled building are read from its triangles (`festive_balconies.py`), so any recipe will do: a narrow level edge about a metre over a floor that ends under it, with open air above and in front and the wall behind. Terraces on the ground, landings of steps, parapets of roofs, glazed loggias and grilles in front of a window do not count. Piers and boxes of flowers cut the edge, and flowers below it leave room for a straight string only. A house with lights has them on a balcony in addition to its other things.
+- Lights of the roof edge and things in windows are on the side of the nearest road, or of the door where the build has turned it to one. No lit garden tree stands in front of such a door.
 - `uses` are the uses that count as homes, by default `residential`. A hand-modelled building is left alone unless `recipes` names its recipe. `without` lists ids to leave out.
 - `neighbourhoods` change the rules inside a `polygon`. The first one that holds the building counts.
 

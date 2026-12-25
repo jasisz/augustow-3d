@@ -23,6 +23,7 @@ niżej, a reszta jest z oryginału. Pliki spoza listy są takie same. Nową list
 | `harness/roof_parts.py`, `game/src/roof-parts.js` | nasze: zmierzone dachy z kilku prostych części, z własnym kierunkiem kalenicy i wysokością okapu (`roof_parts`, `building_roofs_file`), oraz domysł, czym jest budynek (`building_kinds_file`) |
 | `harness/supplied_outlines.py`, `harness/osm_footprints.py` | nasze: budynki, których nie ma na mapie, i obrysy przesunięte na mury (`building_outlines_file`) |
 | `game/src/building-fabric.js`, `game/src/fabric-roofs.js`, `harness/festive_homes.py`, `harness/area_pipeline.py` | ściany, komin, drzwi i ozdoby pod dachem z wiersza wyżej |
+| `harness/front_doors.py`, `game/src/building-fabric.js`, `harness/roof_parts.py`, `harness/festive_homes.py` | drzwi od strony drogi (`fabric.door`), jak w zgłoszeniu 148 do oryginału; u nas także pod zmierzonym dachem, gdzie ściana dzieli się na odcinki (`stretches_of`), a ozdoby domów idą za drzwiami |
 | `game/src/flicker-audit.js`, `game/scripts/check-flicker.mjs` | nasze: kontrola migania |
 
 ## Kafle i telefon

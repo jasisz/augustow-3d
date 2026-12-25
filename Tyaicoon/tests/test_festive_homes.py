@@ -56,6 +56,11 @@ def walls():
         turned = house(100 + k, 0, 12, 11, 8.2, height_m=max(p[7] for p in parts), floors=None if k % 2 else 2, fabric=dict(family=family, roof="gabled"), roof_parts=parts)
         turned["geometry"]["coordinates"] = [[[x - 0.1 * y, y + 0.1 * x] for x, y in turned["geometry"]["coordinates"][0]]]
         features.append(turned)
+    # Doors that the build has put on another wall than the longest (harness/front_doors.py).
+    for k, door in ((0, [-6, 0]), (6, [0, 6]), (24, [-6, 0]), (25, [-6, 0])):
+        turned = json.loads(json.dumps(features[k]))
+        turned["id"], turned["properties"]["fabric"]["door"] = f"house-{200 + k}", door
+        features.append(turned)
     town = homes.Town(scene(features))
     near = lambda rows: [[round(v, 3) for v in row] for row in rows]
     out = []
