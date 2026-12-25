@@ -1,0 +1,562 @@
+{
+ "1106005810": {
+  "built": [
+   1945,
+   1975
+  ],
+  "how": "looks",
+  "note": "barn in the fields"
+ },
+ "1106005804": {
+  "built": [
+   1955,
+   1980
+  ],
+  "how": "looks",
+  "note": "small barn"
+ },
+ "1106005614": {
+  "built": [
+   1995,
+   2010
+  ],
+  "how": "looks",
+  "note": "garden hut"
+ },
+ "1106005602": {
+  "built": [
+   1965,
+   1985
+  ],
+  "how": "looks",
+  "note": "long low house, renovated"
+ },
+ "1107489478": {
+  "built": [
+   1965,
+   1985
+  ],
+  "how": "looks",
+  "note": "narrow house of silicate brick"
+ },
+ "1106006130": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "store of cinder blocks"
+ },
+ "1106006215": {
+  "built": [
+   2008,
+   2022
+  ],
+  "how": "looks",
+  "note": "garage with a grill house"
+ },
+ "1106006170": {
+  "built": [
+   1965,
+   1985
+  ],
+  "how": "looks",
+  "note": "two-storey yard building, renovated"
+ },
+ "bdot-32630a73-fe01-48e0-99dd-0adfae71b2f4": {
+  "built": [
+   1975,
+   1995
+  ],
+  "how": "looks",
+  "note": "yard building"
+ },
+ "1106006194": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "row of garages"
+ },
+ "1106006245": {
+  "built": [
+   1975,
+   1995
+  ],
+  "how": "looks",
+  "note": "workshop, renovated"
+ },
+ "gugik-763112-671607": {
+  "built": [
+   2005,
+   2020
+  ],
+  "how": "looks",
+  "note": "open shelter"
+ },
+ "978800747": {
+  "built": [
+   1965,
+   1985
+  ],
+  "how": "looks",
+  "note": "farm hall"
+ },
+ "440236853": {
+  "built": [
+   1985,
+   2005
+  ],
+  "how": "looks",
+  "note": "workshop in siding"
+ },
+ "gugik-763256-673419": {
+  "built": [
+   2012,
+   2022
+  ],
+  "how": "looks",
+  "note": "canopy with tables"
+ },
+ "gugik-762452-670435": {
+  "built": [
+   2000,
+   2015
+  ],
+  "how": "looks",
+  "note": "garden shed"
+ },
+ "gugik-763014-671018": {
+  "built": [
+   1970,
+   1995
+  ],
+  "how": "looks",
+  "note": "shed of level boards"
+ },
+ "gugik-761005-672685": {
+  "built": [
+   2005,
+   2018
+  ],
+  "how": "looks",
+  "note": "car shelter"
+ },
+ "gugik-762993-670958": {
+  "built": [
+   1990,
+   2008
+  ],
+  "how": "looks",
+  "note": "garage in siding"
+ },
+ "gugik-760252-672245": {
+  "built": [
+   1970,
+   1995
+  ],
+  "how": "looks",
+  "note": "roadside shed"
+ },
+ "gugik-762901-671152": {
+  "built": [
+   2008,
+   2020
+  ],
+  "how": "looks",
+  "note": "car shelter and shed"
+ },
+ "gugik-761359-672279": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "small yard house"
+ },
+ "gugik-762992-671265": {
+  "built": [
+   1985,
+   2005
+  ],
+  "how": "looks",
+  "note": "transformer house"
+ },
+ "gugik-760883-672540": {
+  "built": [
+   1985,
+   2010
+  ],
+  "how": "looks",
+  "note": "flat-roofed shed"
+ },
+ "gugik-760930-672508": {
+  "built": [
+   1980,
+   2000
+  ],
+  "how": "looks",
+  "note": "garage"
+ },
+ "439594777": {
+  "built": [
+   1965,
+   1985
+  ],
+  "how": "looks",
+  "note": "garage in a garden"
+ },
+ "gugik-761151-671629": {
+  "built": [
+   2010,
+   2022
+  ],
+  "how": "looks",
+  "note": "sheet garage"
+ },
+ "gugik-763415-670909": {
+  "built": [
+   1995,
+   2012
+  ],
+  "how": "looks",
+  "note": "cabin in siding"
+ },
+ "gugik-763219-671068": {
+  "built": [
+   1985,
+   2005
+  ],
+  "how": "looks",
+  "note": "pumping station"
+ },
+ "gugik-761087-673076": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "lean-to"
+ },
+ "gugik-761083-673060": {
+  "built": [
+   1985,
+   2005
+  ],
+  "how": "looks",
+  "note": "summer house of sheet"
+ },
+ "gugik-762874-670497": {
+  "built": [
+   2018,
+   2024
+  ],
+  "how": "looks",
+  "note": "car shelter"
+ },
+ "gugik-759749-672515": {
+  "built": [
+   2008,
+   2018
+  ],
+  "how": "looks",
+  "note": "car shelter"
+ },
+ "gugik-762995-671698": {
+  "built": [
+   1965,
+   1990
+  ],
+  "how": "looks",
+  "note": "shed"
+ },
+ "gugik-761252-671410": {
+  "built": [
+   1985,
+   2010
+  ],
+  "how": "looks",
+  "note": "cabin, reclad later"
+ },
+ "gugik-762851-671370": {
+  "built": [
+   1995,
+   2010
+  ],
+  "how": "looks",
+  "note": "shed of level boards"
+ },
+ "gugik-762810-671329": {
+  "built": [
+   1990,
+   2008
+  ],
+  "how": "looks",
+  "note": "garage"
+ },
+ "gugik-761315-670433": {
+  "built": [
+   1980,
+   2005
+  ],
+  "how": "looks",
+  "note": "row of stores"
+ },
+ "gugik-763124-670988": {
+  "built": [
+   1995,
+   2010
+  ],
+  "how": "looks",
+  "note": "shed of boards"
+ },
+ "gugik-760997-672973": {
+  "built": [
+   2010,
+   2022
+  ],
+  "how": "looks",
+  "note": "shed of sheet and garden panels"
+ },
+ "gugik-762716-671517": {
+  "built": [
+   1980,
+   2000
+  ],
+  "how": "looks",
+  "note": "transformer house"
+ },
+ "gugik-761866-670221": {
+  "built": [
+   2005,
+   2018
+  ],
+  "how": "looks",
+  "note": "garage"
+ },
+ "gugik-763291-671015": {
+  "built": [
+   2013,
+   2022
+  ],
+  "how": "looks",
+  "note": "garden pergola"
+ },
+ "gugik-763229-670938": {
+  "built": [
+   1970,
+   1995
+  ],
+  "how": "looks",
+  "note": "garden building"
+ },
+ "gugik-760228-672399": {
+  "built": [
+   1985,
+   2010
+  ],
+  "how": "looks",
+  "note": "small barn of boards"
+ },
+ "gugik-760093-672546": {
+  "built": [
+   1985,
+   2010
+  ],
+  "how": "looks",
+  "note": "lean-to"
+ },
+ "gugik-760146-672442": {
+  "built": [
+   1985,
+   2005
+  ],
+  "how": "looks",
+  "note": "garden shed"
+ },
+ "gugik-760412-672281": {
+  "built": [
+   1995,
+   2015
+  ],
+  "how": "looks",
+  "note": "workshop of sheet"
+ },
+ "gugik-760053-672483": {
+  "built": [
+   1975,
+   2000
+  ],
+  "how": "looks",
+  "note": "shed"
+ },
+ "gugik-760050-672509": {
+  "built": [
+   2012,
+   2022
+  ],
+  "how": "looks",
+  "note": "garage"
+ },
+ "gugik-762741-670725": {
+  "built": [
+   2000,
+   2018
+  ],
+  "how": "looks",
+  "note": "wood store"
+ },
+ "gugik-760951-672353": {
+  "built": [
+   1970,
+   1995
+  ],
+  "how": "looks",
+  "note": "shed"
+ },
+ "1191273906": {
+  "built": [
+   1985,
+   2005
+  ],
+  "how": "looks",
+  "note": "house in a garden"
+ },
+ "440237201": {
+  "built": [
+   1975,
+   1995
+  ],
+  "how": "looks",
+  "note": "unfinished hall"
+ },
+ "440050116": {
+  "built": [
+   1985,
+   2005
+  ],
+  "how": "looks",
+  "note": "unrendered block house"
+ },
+ "439610508": {
+  "built": [
+   1975,
+   1992
+  ],
+  "how": "looks",
+  "note": "house, renovated later"
+ },
+ "439564894": {
+  "built": [
+   1970,
+   1990
+  ],
+  "how": "looks",
+  "note": "hall"
+ },
+ "439594910": {
+  "built": [
+   1980,
+   2000
+  ],
+  "how": "looks",
+  "note": "workshop"
+ },
+ "377721070": {
+  "built": [
+   1960,
+   1980
+  ],
+  "how": "looks",
+  "note": "farm building"
+ },
+ "440049732": {
+  "built": [
+   2000,
+   2011
+  ],
+  "how": "looks",
+  "note": "villa under hipped roofs"
+ },
+ "439595271": {
+  "built": [
+   2008,
+   2020
+  ],
+  "how": "looks",
+  "note": "low house with a car shelter"
+ },
+ "gugik-764838-673285": {
+  "built": [
+   1965,
+   1990
+  ],
+  "how": "looks",
+  "note": "hut by the road"
+ },
+ "gugik-764863-673275": {
+  "built": [
+   1955,
+   1985
+  ],
+  "how": "looks",
+  "note": "shed"
+ },
+ "gugik-764985-673045": {
+  "built": [
+   1955,
+   1980
+  ],
+  "how": "looks",
+  "note": "forest shed"
+ },
+ "gugik-764406-672974": {
+  "built": [
+   1970,
+   1995
+  ],
+  "how": "looks",
+  "note": "cabin"
+ },
+ "gugik-762955-671287": {
+  "built": [
+   1975,
+   2000
+  ],
+  "how": "looks",
+  "note": "shed"
+ },
+ "gugik-757619-673920": {
+  "built": [
+   2015,
+   2023
+  ],
+  "how": "looks",
+  "note": "sheet garage"
+ },
+ "gugik-760046-669623": {
+  "built": [
+   2018,
+   2024
+  ],
+  "how": "looks",
+  "note": "sheet garage"
+ },
+ "gugik-767648-674336": {
+  "built": [
+   1965,
+   1995
+  ],
+  "how": "looks",
+  "note": "shed"
+ },
+ "gugik-767682-674343": {
+  "built": [
+   1965,
+   1995
+  ],
+  "how": "looks",
+  "note": "shed"
+ }
+}
