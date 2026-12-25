@@ -57343,7 +57343,9 @@
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated",
+   "absent": true,
+   "evidence": "Not standing: a paved yard with a parked car, and the edge of a larger new house (BDOT10k has that one) on the GUGiK orthophoto of 2025, though the map still has it."
   },
   "building-osm-way-250098906": {
    "height_m": 7.4,
