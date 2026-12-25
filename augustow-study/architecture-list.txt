@@ -5042,7 +5042,7 @@ building-osm-way-783033413 042890341291 Sklep z łukiem nad wejściem, ul. Turys
 building-osm-way-819215143 da3d2cf0251c Nowy dom z garażem pod czterospadowym dachem, ul. Glinki 21
 building-osm-way-819215144 e336eb7b7262 Szaroniebieski dom pod dachem z blachy na rąbek, ul. Glinki 19
 building-osm-way-834029458 a093c291f047 Biały nowy dom z balkonem pełnym kwiatów, ul. Storczykowa 25a
-building-osm-way-896718698 649cdcf3184b Domek ze stromym czerwonym dachem, Sajenek 44
+building-osm-way-896718698 2f50c4d31fe6 Domek ze stromym czerwonym dachem, Sajenek 44
 building-osm-way-896749916 c742bdd94a4a Drewniany dom z przeszkloną werandą, ul. Sajenek 27
 building-osm-way-896749919 f68be9521d41 Miętowy garaż z warsztatem, ul. Sajenek 31
 building-osm-way-896749920 c9d23dc9bcba Stodoła z szarych desek, ul. Sajenek
