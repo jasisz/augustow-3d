@@ -9,8 +9,11 @@ import json
 import math
 from collections import namedtuple
 
+from shapely.geometry import Polygon
+
 FORMS = ("flat", "shed", "gabled", "gambrel", "hipped", "half-hipped", "around")
 MOST_PARTS = 8
+LEAST_WALL = 1.5         # a measured wall lower than this above the plinth has no window or door
 JUMP_M = 0.35            # roof edges this far apart in height end one stretch of wall and begin another
 # What a kind of building says about its use and its walls (`building_kinds_file`).
 KINDS = {"outbuilding": ("service", "service"), "dwelling": ("residential", None), "hall": ("industrial", "hall")}
@@ -171,3 +174,13 @@ class Roof:
                 last = out[-1]
                 out[-1] = Run(last.a, q, min(last.low, hp, hq), [*last.tops, (p, q, hp, hq)])
         return out
+
+
+def measured(props, polygon):
+    """The surface of measured roof parts where the game draws them (building-fabric.js), else None. `polygon` is in metres
+    east and south, the surface in metres east and north."""
+    fabric = props["fabric"]
+    if not props.get("roof_parts") or fabric["family"] == "shopfront" or fabric.get("apartment_entrances") or props.get("roof_plan"):
+        return None
+    turned = lambda ring: [(x, -z) for x, z in ring.coords]  # noqa: E731
+    return Roof(props["roof_parts"], Polygon(turned(polygon.exterior), [turned(r) for r in polygon.interiors]))

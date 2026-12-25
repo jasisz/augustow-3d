@@ -20,8 +20,9 @@ from shapely.geometry import LineString, Point, Polygon, shape
 
 from .city_roofs import roof_mesh
 from .festive_balconies import Balcony, Rail, model_balconies
+from .front_doors import door_wall
 from .geo import LocalFrame
-from .roof_parts import Roof
+from .roof_parts import LEAST_WALL, measured as measured_roof
 from .scene_tiles import elevation
 
 CELL_M = 1000
@@ -66,7 +67,6 @@ PANES = {
 }
 BAY_M = {"plaster": 3.2, "brick": 3.0, "timber": 2.8, "panel": 3.3, "rendered": 3.4, "shopfront": 4}
 DOOR_M = 1.65
-LEAST_WALL = 1.5                                        # a measured wall lower than this above the plinth has no window or door
 DOOR_WIDE, DOOR_HIGH = (0.72, 2.0), (1.75, 3.2)         # a board of a model that can be a door or its frame
 
 Window = namedtuple("Window", "left right sill height out floor")       # left and right as seen from outside, at the sill
@@ -128,15 +128,6 @@ def _roof_edges(polygon, height, roof, drop, base):
     return edges
 
 
-def _measured(props, polygon):
-    """The surface of measured roof parts where the game draws them (building-fabric.js), else None."""
-    fabric = props["fabric"]
-    if not props.get("roof_parts") or fabric["family"] == "shopfront" or fabric.get("apartment_entrances") or props.get("roof_plan"):
-        return None
-    turned = lambda ring: [(x, -z) for x, z in ring.coords]  # noqa: E731
-    return Roof(props["roof_parts"], Polygon(turned(polygon.exterior), [turned(r) for r in polygon.interiors]))
-
-
 def ordinary_home(feature, polygon, base, flats):
     """Where the game draws the eaves, windows and door of an ordinary building (appendOrdinaryBuilding)."""
     props, fabric = feature["properties"], feature["properties"]["fabric"]
@@ -147,7 +138,7 @@ def ordinary_home(feature, polygon, base, flats):
     if not props.get("roof_plan") and roof == "flat" and height > 7 and family in ("panel", "rendered"):
         inner = max((2 * t.area / t.length for t in get_parts(constrained_delaunay_triangles(polygon))), default=0)
         relief = max(relief, 0.8 if inner > 3 else 0)        # room for a unit on the roof
-    measured = _measured(props, polygon)
+    measured = measured_roof(props, polygon)
     if measured:
         north = lambda p: (p[0], -p[1])  # noqa: E731
         runs = [(run, out, outer) for a, b, out, outer in _walls(polygon) for run in measured.runs(north(a), north(b))]
@@ -164,12 +155,11 @@ def ordinary_home(feature, polygon, base, flats):
     ground = max(storey, min(storey * 1.25, 4.2, top - sill - 2.7 * (levels - 1))) if shop and levels > 1 else storey
     if shop and levels > 1:
         storey = (top - sill - ground) / (levels - 1)
-    windows, balconies, longest, door = [], [], -1, None
+    windows, balconies, fronts = [], [], []
     stretches = [(a, b, out, outer, None) for a, b, out, outer in _walls(polygon)]
     if measured:
         stretches = [((run.a[0], -run.a[1]), (run.b[0], -run.b[1]), out, outer, run.low) for run, out, outer in runs]
     walls = [math.dist(a, b) for a, b, _, outer, _ in stretches if outer]
-    door_top = top
     for a, b, out, outer, low in stretches:
         length = math.dist(a, b)
         if low is not None:                                  # each stretch has the storeys that fit under its own eave
@@ -193,8 +183,8 @@ def ordinary_home(feature, polygon, base, flats):
                 left, right = ends[::-1] if flip else ends
                 rail = min(0.78, storey * 0.3)
                 balconies += [Window(left, right, base + sill + storey * floor + rail, rail, out, floor) for floor in range(1, levels)]
-        if outer and length > longest + 0.01:
-            longest, door_top, door = length, top, (a, along, (door_bay + 0.5) * length / bays, out, flip)
+        if outer:
+            fronts.append(((a, b, length), top, (a, along, (door_bay + 0.5) * length / bays, out, flip)))
         for floor in range(1 if shop or fabric.get("apartment_entrances") else 0, levels):
             low = sill + (ground + (floor - 1) * storey if floor else 0)
             tall = storey if floor or not shop else ground
@@ -206,10 +196,9 @@ def ordinary_home(feature, polygon, base, flats):
                 ends = [(a[0] + along[0] * s, a[1] + along[1] * s) for s in (at - w / 2, at + w / 2)]
                 left, right = ends[::-1] if flip else ends
                 windows.append(Window(left, right, base + low + tall * (1 - (upper + high) / 128), high / 128 * tall, out, floor))
-    if longest <= 4:
-        door = None
-    if door:
-        a, along, at, out, flip = door
+    door = None
+    if (k := door_wall(list(polygon.exterior.coords), fabric.get("door"), [wall for wall, _, _ in fronts])) is not None:
+        _, door_top, (a, along, at, out, flip) = fronts[k]
         ends = [(a[0] + along[0] * s, a[1] + along[1] * s) for s in (at - DOOR_M / 2, at + DOOR_M / 2)]
         left, right = ends[::-1] if flip else ends
         door = Window(left, right, base, min(door_top, 2.45), out, 0)
@@ -461,6 +450,10 @@ class Decorator:
         self.rows, self.trees = [], []
         middle = home.polygon.centroid
         self.street = town.street_side(middle.x, middle.y)
+        # A door that the build has turned to a road shows the street side of the home (front_doors.py), and nothing stands before it.
+        self.turned = home.doors[0] if home.doors and town.features[index]["properties"].get("fabric", {}).get("door") else None
+        if self.turned:
+            self.street = (*self.turned.out, self.street[2] if self.street else 10)
         free = [w for w in home.windows if self._open(w)]
         self.front = sorted((w for w in free if self._faces(w.out)), key=lambda w: (w.floor, w.left))
         self.windows = self.front or free
@@ -608,6 +601,12 @@ class Decorator:
         return not any(self.town.polygons[i].intersects(around) for i in self.town.built.query(around)) and not any(
             self.town.blocked[i].contains(spot) for i in self.town.block_tree.query(spot))
 
+    def _before_the_door(self, x, z, radius):
+        if not (door := self.turned):
+            return False
+        x, z = x - (door.left[0] + door.right[0]) / 2, z - (door.left[1] + door.right[1]) / 2
+        return x * door.out[0] + z * door.out[1] > 0 and abs(x * door.out[1] - z * door.out[0]) < DOOR_M / 2 + radius
+
     def _garden(self, palette):
         dice, town, home = self.dice, self.town, self.home
         near = town.tree_tree.query(home.polygon.buffer(7), predicate="intersects") if town.trees else ()
@@ -641,7 +640,7 @@ class Decorator:
             x, z = x0 + away * math.cos(angle), z0 + away * math.sin(angle)
             bush = dice("bush") < 0.35
             tall = 0.8 + 0.5 * dice("tall") if bush else 1.5 + 1.7 * dice("tall") ** 1.5
-            if self._clear(x, z, tall * 0.45 + 0.3):
+            if self._clear(x, z, tall * 0.45 + 0.3) and not self._before_the_door(x, z, tall * 0.4):
                 self.tree("bush" if bush else "fir", (x, town.ground(x, z), z), tall, tall * (0.62 if bush else 0.36), palette)
                 return True
         return False
