@@ -2,7 +2,10 @@
 GUGiK surface model of 2025 shows one level ridge. Here the halves of a pair get one roof: the ridge runs on across the seam, and only the free end
 of each half keeps its hip or its gable. Ridge, its distance from the front and the eaves are fitted to the surface model; the colours of the sheets
 stay as they were, for many a pair is roofed in two of them. Run from townhouses.py after the streets."""
-from schematy26 import tent
+from schematy8 import slab
+from schematy15 import body
+from schematy24 import lit
+from schematy26 import stack, tent
 from schematy29 import across
 from schematy33 import slope
 
@@ -95,6 +98,101 @@ def villa(entries):
         facades["front"] = dict(facades.get("front") or {}, plain=True)
 
 
+def lidded(p, eave, blocks, drop=(), stacks=()):
+    """Take the old roof off a house, close its walls with a flat lid at `eave` and put `blocks` on them. `drop` names boxes (t0, t1, d0, d1, y) of
+    old windows above y that end up inside the new roof; `stacks` are chimneys as (t, d, foot, top)."""
+    inside = lambda b, q: q[0] <= (b["rect_m"][0] + b["rect_m"][1]) / 2 <= q[1] and q[2] <= (b["rect_m"][2] + b["rect_m"][3]) / 2 <= q[3] and b["from_m"] >= q[4]  # noqa: E731
+    old = [b for b in p.get("blocks") or [] if not any(inside(b, q) for q in drop)]
+    if "bodies" in p:
+        p["roofs"] = []
+    else:
+        rects = [q["rect_m"] for q in p["roof"]["parts"] if q.get("rect_m")]
+        t0, t1, d0, d1 = rects[0]
+        p["eave_m"] = eave
+        p["roof"] = dict(p["roof"], overhang_m=0, dormers=[], parts=[dict(kind="flat", ridge="parallel", ridge_m=eave, rect_m=[t0 + .2, t1 - .2, d0 + .2, d1 - .2], color=p["colors"]["wall"])])
+        p["chimneys"] = []
+    p["blocks"] = old + blocks + [q for c in stacks for q in stack(*c, p["colors"].get("chimney", "#8a5244"), .7, .6)]
+
+
+def saddle(t0, t1, d0, d1, one, top, two, at, wall, roof, *, axis="t", low=None, k=.3):
+    """The attic of a joined house: its gabled body from `low` up and the two slopes. Axis "t" has the ridge run back from the front at t = `at`,
+    axis "d" along the front at d = `at`; the verges stand out by k only where the end is free (k may be a pair)."""
+    k0, k1 = k if isinstance(k, tuple) else (k, k)
+    low = min(one, two) - .3 if low is None else low
+    if axis == "t":
+        a, z = (top - one) / (at - t0), (top - two) / (t1 - at)
+        return [body([(t0, low), (t1, low), (t1, two), (at, top - .04), (t0, one)], d0, d1, wall)] + slope(t0 - OVER, at, d0 - k0, d1 + k1, one - a * OVER, top, roof, axis="t", over=(0, 0), thick=.1) + slope(at, t1 + OVER, d0 - k0, d1 + k1, top, two - z * OVER, roof, axis="t", over=(0, 0), thick=.1)
+    a, z = (top - one) / (at - d0), (top - two) / (d1 - at)
+    return [across(t0, t1, [(d0, low), (d1, low), (d1, two), (at, top - .04), (d0, one)], wall)] + slope(t0 - k0, t1 + k1, d0 - OVER, at, one - a * OVER, top, roof, over=(0, 0), thick=.1) + slope(t0 - k0, t1 + k1, at, d1 + OVER, top, two - z * OVER, roof, over=(0, 0), thick=.1)
+
+
+def turned(have):
+    """The pairs of the second look (ridges that turned a corner at the seam, crossed it or met at right angles). Each half is drawn in the
+    frame of its own front; heights and ridges from the GUGiK surface model of 2025, forms checked on the orthophoto of 2025."""
+    G = .012                                                                 # a finger's breadth on either side of the seam
+    of = lambda way: (have[way]["params"], have[way]["params"]["colors"]["wall"], have[way]["params"]["colors"]["roof"])     # noqa: E731
+    # Jaćwieska 20 and Waryńskiego 44: one saddle across both
+    p, w, r = of("440236549")
+    lidded(p, 3.4, saddle(0, 11.85, 0, 4.4 - G, 3.6, 6.6, 3.3, 4.6, w, r, low=3.2, k=(.3, 0)), drop=((5.2, 6.7, 4.3, 4.7, 3.5),))
+    p, w, r = of("440236878")
+    lidded(p, 3.4, saddle(0, 5.8 - G, 0, 11.85, 3.6, 6.6, 3.3, 4.6, w, r, axis="d", low=3.2, k=(.3, 0)), drop=((2.2, 3.6, 11.8, 12.1, 3.5),))
+    # Żytnia 4 and 2: the ridge runs back from one lane to the other
+    p, w, r = of("439567031")
+    lidded(p, 7.0, saddle(3.2, 11.8, 1.32, 8.7 - G, 7.75, 9.35, 7.15, 8.05, w, r, low=6.8, k=(.35, 0)), stacks=((8.3, 7.6, 9.0, 10.2),))
+    p, w, r = of("439567137")
+    lidded(p, 7.0, saddle(3.5, 12.1, .02, 8.2 - G, 7.15, 9.35, 7.75, 7.25, w, r, low=6.8, k=(.35, 0)), stacks=((6.4, 4.0, 9.0, 10.1),))
+    for q in p["annexes"]:                                                    # the low wing is one floor high in the survey
+        q["height_m"] = 3.0
+    # Ramotowskiego 9 and 7: one hipped roof
+    p, w, r = of("246275410")
+    lidded(p, 8.6, [tent([(G, 1.55), (8.95, 1.55), (8.95, 11.1), (G, 11.1)], [(G, 6.5), (5.3, 6.5)], 8.74, 10.8, r)])
+    p, w, r = of("246275413")
+    lidded(p, 8.6, [tent([(-.45, -.45), (9.15, -.45), (9.15, 8.5 - G), (-.45, 8.5 - G)], [(4.2, 3.2), (4.2, 8.5 - G)], 8.74, 10.8, r)])
+    # Kwaśna 18 and Kościuszki 18: a gabled roof along Kwaśna
+    p, w, r = of("250081585")
+    lidded(p, 7.4, saddle(G, 9.2, 0, 8.6, 7.8, 9.5, 7.45, 4.4, w, r, axis="d", low=7.2, k=(0, .3)), stacks=((3.3, 4.6, 9.2, 10.2),))
+    p, w, r = of("250081595")
+    lidded(p, 7.4, saddle(0, 8.6, 0, 9.95 - G, 7.45, 9.5, 7.8, 4.2, w, r, low=7.2, k=(.3, 0)), stacks=((4.6, 8.6, 9.2, 10.2),))
+    # Agrestowa 12 and 10: a hipped roof along the street and the steep gable that crosses it at the right
+    p, w, r = of("252118573")
+    for b in p["blocks"]:                                                      # its stone facing lay within a centimetre of the window frames
+        if b.get("pattern") == "brick" and b["rect_m"][2] == -.04:
+            b["rect_m"] = [*b["rect_m"][:2], -.035, b["rect_m"][3]]
+    lidded(p, 9.6, [tent([(1.75, -.5), (11.3 - G, -.5), (11.3 - G, 10.6), (1.75, 10.6)], [(6.4, 4.9), (11.3 - G, 4.9)], 9.5, 11.75, r)], stacks=((7.0, 4.8, 11.2, 12.4),))
+    p["annexes"] = list(p.get("annexes") or []) + [dict(rect_m=[-.3, 2.25, 3.5, 7.7], height_m=5.0, top=r), dict(rect_m=[2.5, 5.2, 10.12, 11.6], height_m=4.0, top=r)]
+    p, w, r = of("252118561")
+    lidded(p, 8.2, [body([(4.35, 8.0), (7.5, 8.0), (7.5, 8.5), (5.9, 11.75), (4.35, 9.8)], .01, 5.0, w), slab(G, 4.4, .02, 5.0, 8.0, 9.55, w), slab(G, 9.0, 3.32, 10.1, 8.0, 8.7, w), slab(G, 6.0, 3.32, 10.1, 8.6, 9.55, w),
+                    tent([(G, -.5), (4.9, -.5), (9.5, 3.0), (9.5, 10.6), (G, 10.6)], [(G, 4.9), (6.2, 4.9)], 9.5, 11.75, r)] + slope(4.3, 5.9, -.5, 5.0, 9.85, 11.85, r, axis="t", over=(0, 0), thick=.1) + slope(5.9, 8.3, -.5, 5.0, 11.85, 6.9, r, axis="t", over=(0, 0), thick=.1),
+           stacks=((1.0, 5.0, 11.2, 12.6),))
+    # Malinowa 19 and 21: each half keeps its gable to the street, and a second ridge crosses both
+    for way, inner in (("252116187", 1), ("252116204", 0)):
+        p, w, r = of(way)
+        a, z = (4.05, 8.1 - G) if inner else (.05 + G, 4.05)
+        b, y = (-.1, 4.05) if inner else (4.05, 8.1)
+        k = 2.15 / 4.2
+        p["blocks"] = list(p.get("blocks") or []) + slope(a, z, 3.4, 7.6, 10.12 - 4.2 * k, 10.12, r, over=(0, 0), thick=.1) + slope(a, z, 7.6, 11.9, 10.12, 10.12 - 4.3 * k, r, over=(0, 0), thick=.1)
+        p["blocks"] += [across(b + .15 if inner else b, y if inner else y - .15, [(6.3, 7.8), (9.6, 7.8), (9.6, 8.35), (7.95, 9.75), (6.3, 8.35)], w)] + slope(b - .2 if inner else b, y if inner else y + .2, 5.95, 7.95, 8.1, 9.85, r, over=(0, 0), thick=.1) + slope(b - .2 if inner else b, y if inner else y + .2, 7.95, 9.95, 9.85, 8.1, r, over=(0, 0), thick=.1)
+    # Kwaśna 39A: the ridge of the whole row turns the corner here instead of ending in two pyramids
+    p, w, r = of("250100619")
+    lidded(p, 9.2, [tent([(G, -.5), (12.2, -.5), (12.5, .5), (17.0, 5.0), (18.3, 5.0), (18.3, 13.1), (G, 13.1)], [(G, 6.4), (11.5, 6.4)], 9.15, 12.6, r), tent([(4.6, -.48), (12.2, -.48), (12.5, .52), (17.0, 5.02), (18.28, 5.02), (18.28, 17.7), (4.6, 17.7)], [(11.5, 6.42), (11.5, 17.7)], 9.13, 12.57, r),
+                    body([(5.1, 9.0), (17.7, 9.0), (17.7, 9.35), (11.5, 12.45), (5.1, 9.3)], 13.0, 17.2, w)], stacks=((9.6, 8.0, 11.6, 13.2),))
+    # Ramotowskiego 26 and 28: a ridge along the street that turns back at both ends
+    p, w, r = of("246278263")
+    lidded(p, 8.7, [tent([(G + .1, -.45), (9.65, -.45), (9.65, 8.75), (G + .1, 8.75)], [(G + .1, 4.4), (6.1, 4.4)], 8.8, 11.0, r), tent([(2.75, 3.0), (9.63, 3.0), (9.63, 10.65), (2.75, 10.65)], [(5.7, 5.8), (5.7, 10.65)], 8.78, 10.7, r), body([(3.2, 8.7), (9.2, 8.7), (9.2, 8.75), (5.7, 10.5), (3.2, 8.75)], 8.3, 10.2, w)], drop=((3.0, 9.4, 8.1, 10.4, 8.7),))
+    p, w, r = of("246278266")
+    lidded(p, 8.7, [tent([(-.45, -.45), (9.1 - G, -.45), (9.1 - G, 8.75), (-.45, 8.75)], [(3.2, 4.4), (9.1 - G, 4.4)], 8.8, 11.0, r), tent([(-.43, 2.8), (7.45, 2.8), (7.45, 13.05), (-.43, 13.05)], [(3.3, 6.2), (3.3, 13.05)], 8.78, 10.7, r), body([(0, 8.7), (7.0, 8.7), (7.0, 8.75), (3.3, 10.45), (0, 8.75)], 8.3, 12.6, w)], drop=((-.2, 7.3, 8.1, 12.8, 8.6),))
+    # Kościuszki 40 and 38: a roof along the street between two steep gables at its ends
+    p, w, r = of("250091700")
+    lidded(p, 7.8, [across(3.52, 7.6 - G, [(.05, 7.6), (10.2, 7.6), (10.2, 8.35), (4.9, 10.6), (.05, 8.25)], w), body([(0, 7.6), (5.2, 7.6), (5.2, 8.6), (2.5, 10.95), (0, 7.8)], 1.42, 10.2, w)] + slope(3.4, 7.6 - G, -.45, 4.9, 8.02, 10.7, r, over=(0, 0), thick=.1) + slope(3.4, 7.6 - G, 4.9, 10.65, 10.7, 8.15, r, over=(0, 0), thick=.1)
+           + slope(-.45, 2.5, 1.0, 10.6, 7.25, 11.05, r, axis="t", over=(0, 0), thick=.1) + slope(2.5, 5.3, 1.0, 10.6, 11.05, 8.5, r, axis="t", over=(0, 0), thick=.1), drop=((3.0, 4.7, -.2, .1, 6.8),), stacks=((6.4, 7.6, 9.4, 11.2),))
+    p["blocks"] += lit(((0, 1.42), (3.5, 1.42)), [(2.3, 1.1, 8.0, 9.2, 2)], "#f1efe8")        # the attic window belongs to the gable, not to the bay
+    p, w, _ = of("250091715")
+    p["colors"]["roof"] = r                                                   # both halves are roofed in the same dark blue sheet on the orthophoto
+    lidded(p, 7.8, [across(G, 4.48, [(.02, 7.6), (10.1, 7.6), (10.1, 8.35), (4.9, 10.6), (.02, 8.25)], w), body([(3.6, 7.6), (8.4, 7.6), (8.4, 7.8), (6.3, 10.95), (3.6, 8.6)], 1.42, 10.1, w)] + slope(G, 5.2, -.45, 4.9, 8.02, 10.7, r, over=(0, 0), thick=.1) + slope(G, 5.2, 4.9, 10.65, 10.7, 8.15, r, over=(0, 0), thick=.1)
+           + slope(3.4, 6.3, 1.0, 10.6, 8.5, 11.05, r, axis="t", over=(0, 0), thick=.1) + slope(6.3, 8.85, 1.0, 10.6, 11.05, 7.25, r, axis="t", over=(0, 0), thick=.1), drop=((-.2, 8.6, -.2, .1, 7.95),), stacks=((3.0, 7.6, 9.4, 11.4),))
+    return 17
+
+
 def apply(entries):
     """Rewrite the roofs in place; returns how many halves were joined."""
     have = {e["target"].rsplit("-", 1)[-1]: e for e in entries}
@@ -107,4 +205,4 @@ def apply(entries):
             first = p["storeys"][0]
             p["storeys"] = [dict(first, sill_m=lo, height_m=h) for lo, h in FLOORS[way]]
     villa(have)
-    return len(ROOFS) + 2
+    return len(ROOFS) + 2 + turned(have)
