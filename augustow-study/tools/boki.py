@@ -229,10 +229,11 @@ def maja20(p):
     return coat(((6.33, 0), (6.33, 13.3)), 13.3, 7.3, 10.85, "#bd7252", low=.5, out=.1, pattern="brick")
 
 
-@patch("244877272", "ulica Kościelna", "2024-09", "the north-eastern gable, looked at: really blank, in smooth grey plaster while the front is brick; no lean-to stands against it")
+@patch("244877272", "ulica Kościelna", "2024-09", "both gables, looked at: really blank, the north-eastern in smooth grey plaster, the south-western, seen between the trees, in white, without the four windows drawn there before; no lean-to stands against the house")
 def koscielna12(p):
+    without(p, lambda q: q["rect_m"][1] < .2 and q["rect_m"][0] > -.3 and q["rect_m"][3] - q["rect_m"][2] < 2.2)
     p["blocks"] = [b for b in p["blocks"] if b["rect_m"][0] < 13.9]   # a lean-to that does not stand there
-    return coat(((14.0, 0), (14.0, 14.0)), 14.0, 8.4, 13.2, "#b3b1ac", out=.05)
+    return coat(((14.0, 0), (14.0, 14.0)), 14.0, 8.4, 13.2, "#b3b1ac", out=.05) + coat(((0, 14.0), (0, 0)), 14.0, 8.4, 13.2, "#e3e1db", out=.05)
 
 
 @patch("245864589", "ulica Wojska Polskiego", "2024-09", "the north-eastern side, looked at: really blank, in pale blue plaster with white stones at the corner")
@@ -561,12 +562,569 @@ blank("440237341", "ulica Łabędzia", "2024-09", "looked for from Łabędzia: h
 blank("992806052", "ulica Portowa", "2024-09", "looked for from Portowa: hidden behind an orchard, so the walls stay estimates")
 
 
+# ---- round forty: the walls that streets see over a wide angle and that still had no opening, ranked by a measurement of the built scene
+
+def railing_of(line, s0, s1, y, reach, color="#2f3133", high=1.0, step=.14, slab_color="#b9b5ac", thick=.16):
+    """A balcony on any wall: the slab, two rails and thin uprights along its edge and both ends."""
+    (ax, ad), (bx, bd) = line
+    n = ((bx - ax) ** 2 + (bd - ad) ** 2) ** .5
+    ux, ud = (bx - ax) / n, (bd - ad) / n
+    at = lambda s, o: (ax + ux * s + ud * o, ad + ud * s - ux * o)  # noqa: E731
+    b = [on(line, s0, s1, y - thick, y, slab_color, out=reach, near=-.05)]
+    r = reach - .06
+    for a, z in ((at(s0 + .04, 0), at(s0 + .04, r)), (at(s0 + .04, r), at(s1 - .04, r)), (at(s1 - .04, r), at(s1 - .04, 0))):
+        long = ((z[0] - a[0]) ** 2 + (z[1] - a[1]) ** 2) ** .5
+        b += [on((a, z), 0, long, y + v, y + v + .05, color, out=.02, near=-.02) for v in (.08, high - .05)]
+        k = max(1, round(long / step))
+        b += [on((a, z), long * i / k - .012, long * i / k + .012, y, y + high - .05, color, out=.012, near=-.012) for i in range(k + 1)]
+    return b
+
+
+def boards(line, s0, s1, y0, y1, tone, lines, step=.3, out=.03):
+    """Level siding: the sheet and the shadow line under every board."""
+    n = int((y1 - y0) / step)
+    return [on(line, s0, s1, y0, y1, tone, out=out)] + [on(line, s0, s1, y0 + step * k, y0 + step * k + .03, lines, out=out + .014, near=out - .02) for k in range(1, n + 1)]
+
+
+def repaint(p, old, new):
+    """One colour of the entry changed wherever it stands."""
+    p["colors"] = {k: new if v == old else v for k, v in p["colors"].items()}
+    for part in [*(p.get("bodies") or []), *(p.get("roofs") or []), *(p.get("blocks") or [])]:
+        for key in ("color", "top", "gable"):
+            if part.get(key) == old:
+                part[key] = new
+
+
+@patch("440237296", "Rynek Zygmunta Augusta", "2024-09", "the front to the square: ochre plaster over a high foot of dark green glazed brick, a deep fascia of green sheet, in the middle one long glazed front with the door up three steps, a second door in the corner where the right part steps forward, a window in that part")
+def pavilion17a(p):
+    ochre, tile, sheet, white, grey = "#c6a45c", "#55645b", "#61736a", "#e9e9e5", "#a3a09a"
+    back, wing, turn = ((24.4, 6.4), (6.2, 6.4)), ((6.2, 8.4), (0, 8.4)), ((6.2, 6.4), (6.2, 8.4))
+    for q in p["blocks"][:2]:
+        q.update(from_m=3.75, to_m=5.0, color=sheet, top="#6d7d74")
+    b = []
+    for line, long in ((back, 18.2), (wing, 6.2), (turn, 2.0)):
+        b += [on(line, 0, long, 1.35, 3.8, ochre, out=.02, near=-.03), on(line, 0, long, -.3, 1.35, tile, out=.05, near=-.03)] + [on(line, .02, long - .02, y, y + .025, "#3f4b44", out=.062, near=.03) for y in (.2, .47, .74, 1.01, 1.28)]
+    b += glazed(back, 5.7, 10.35, 1.4, 3.7, white, GLASS, 4, (3.05,), out=.09) + [on(back, 5.95, 8.0, 1.5, 3.0, "#d5d8d8", out=.115, near=.05)] + glazed(back, 11.95, 13.2, 1.4, 3.7, white, GLASS, 1, (3.05,), out=.09)
+    b += [on(back, 10.35, 11.95, .5, 3.7, white, out=.09)] + [on(back, a, z, 1.35, 2.95, GLASS, out=.105, near=.05) for a, z in ((10.5, 11.25), (11.5, 11.85))] + [on(back, 10.5, 11.85, 3.1, 3.6, GLASS, out=.105, near=.05), on(back, 10.1, 12.2, 3.0, 3.1, "#3b3f3d", out=.7, near=.05)]
+    b += [on(back, 9.9 - .25 * k, 12.4 + .25 * k, -.3, .5 - .17 * k, grey, out=1.25 + .32 * k, near=0) for k in range(3)]
+    b += [on(back, s, s + .05, .5, 1.45, "#c3c7c8", out=1.2, near=1.15) for s in (9.95, 10.35, 10.75)] + [on(back, 9.95, 10.8, y, y + .05, "#c3c7c8", out=1.2, near=1.15) for y in (.7, .95, 1.2, 1.42)]
+    b += leaf(turn, 1.0, 1.0, 2.3, "#5b4a40", base=.45, glass=GLASS, frame=white) + [on(turn, .2, 1.9, 2.95, 3.05, "#3b3f3d", out=.7)] + [on(turn, .15, 2.0, -.3, .45 - .17 * k, grey, out=1.0 + .32 * k, near=0) for k in range(3)]
+    return b + glazed(wing, 1.1, 2.4, 1.4, 3.6, "#2d2f31", "#3b3c40", 1, out=.08) + glazed(wing, 2.9, 5.2, 1.4, 3.6, white, GLASS, 2, out=.08)
+
+
+@patch("440236954", "Rynek Zygmunta Augusta", "2024-09", "the front to the square: two shops, the left one in green plaster with a two-light window and an open door on two tiled steps, the right one in mauve-grey with a door and two windows; the side towards the parking place stands behind a chestnut and stays plain")
+def pavilion17(p):
+    front, green, mauve, white, tile = ((12.37, 9.42), (0, 9.42)), "#8fab72", "#a5938b", "#eceae5", "#8d4f3c"
+    b = [on(front, .17, 6.6, .25, 3.2, green, out=.02, near=-.05), on(front, 6.6, 12.2, -.2, 3.2, mauve, out=.02, near=-.05), on(front, .17, 6.6, -.2, .25, "#5b3a32", out=.05, near=-.05, pattern="brick"), on(front, .12, 12.25, 2.8, 3.25, "#59685f", out=.12, near=-.05)]
+    b += glazed(front, 2.15, 4.2, .95, 2.65, white, GLASS, 2, out=.07) + [on(front, 4.25, 5.15, .4, 2.6, "#3a3634", out=.05), on(front, 4.95, 5.12, .4, 2.55, white, out=.75, near=.05)]
+    b += [on(front, 8.35, 9.2, .3, 2.55, "#4f3f3c", out=.05), on(front, 8.5, 9.05, 1.2, 2.4, GLASS, out=.065, near=.03)] + glazed(front, 9.4, 10.7, .95, 2.6, "#5a4a46", GLASS, 1, out=.06) + glazed(front, 10.85, 12.1, .95, 2.6, "#5a4a46", GLASS, 1, out=.06)
+    return b + [on(front, a - .3 * k, z + .3 * k, -.3, .36 - .18 * k, tile, out=.75 + .32 * k, near=0) for a, z in ((3.5, 5.6), (8.1, 9.5)) for k in range(2)]
+
+
+@patch("237779567", "ulica Obrońców Westerplatte", "2024-08", "the end towards the parking place: two windows on the upper floor, one below and a dark door up a stair with rails")
+def office10_end(p):
+    wall, white, dark = ((30.39, 0), (30.39, 12.54)), "#f4f4f2", "#3a4144"
+    b = [w for c, y in ((6.15, 4.75), (10.5, 4.75), (10.5, 1.65)) for w in window(wall, c, 1.45, y, y + 1.4, white, 2, sill="#c9cbca")]
+    b += leaf(wall, 6.35, 1.0, 2.2, dark, base=.85, frame="#c6c9c9", glass=GLASS) + [on(wall, 5.6, 7.2, -.3, .85, "#c3c1bb", out=1.3, near=0)] + [on(wall, 7.2 + .3 * k, 7.5 + .3 * k, -.3, .68 - .17 * k, "#b7b5af", out=1.3, near=0) for k in range(4)]
+    return b + [on(wall, 5.62, 7.2, y, y + .05, "#7d8386", out=1.27, near=1.22) for y in (1.3, 1.75)] + [on(wall, s, s + .05, .85, 1.75, "#7d8386", out=1.27, near=1.22) for s in (5.62, 6.4, 7.15)]
+
+
+@patch("gugik-762759-671112", "ulica Wybickiego", "2024-09", "the long side above the fence: four little white-framed windows at uneven heights and an air conditioner between them")
+def annexe_wybickiego(p):
+    wall = ((3.65, 0), (3.65, 12.2))
+    b = [w for c, wide, y0, y1 in ((5.0, .5, 1.35, 1.95), (7.55, .7, 1.0, 1.95), (11.45, .55, 1.15, 1.85)) for w in window(wall, c, wide, y0, y1, "#e9e7e0", 1, sill=None, out=.06)]
+    return b + [on(wall, 9.3, 10.2, 1.35, 1.95, "#d5d6d3", out=.42, near=.1), on(wall, 9.4, 9.9, 1.4, 1.9, "#8d908e", out=.435, near=.3)]
+
+
+@patch("430332424", "ulica Komunalna", "2024-08", "the end to the street: eleven narrow upright windows in one row high in the wall, one apart on the left, a pale sill under each")
+def works3_end(p):
+    wall = ((0, 28.59), (0, .6))
+    return [w for c in (1.6, 6.4, 8.0, 9.55, 11.2, 12.8, 14.4, 15.95, 17.5, 19.1, 20.7) for w in window(wall, c, .8, 3.35, 4.85, "#e6e4de", 1, sill="#c9c5bb")]
+
+
+@patch("244873559", "ulica Kościuszki", "2024-09", "the two wings round the yard, seen from the street over the parking place: weathered brick with rows of paired white windows on three floors, pale plaster between them, five windows only under the roof of the front part with a door and air conditioners below; the glazed corner of the front turns the corner")
+def office27_yard(p):
+    brick, pale, white = "#c0957c", "#cfb597", "#ecebe7"
+    long, north, side = ((8.8, 13.2), (8.8, 30.65)), ((25.08, 13.2), (8.8, 13.2)), ((25.08, 0), (25.08, 13.2))
+    b = [on(long, .02, 17.4, .72, 10.08, brick, out=.03, near=-.05), on(north, .02, 16.25, .72, 10.08, brick, out=.03, near=-.05), on(((8.8, 30.65), (0, 30.65)), .02, 8.78, .72, 10.08, brick, out=.03, near=-.05)]
+    for y in (2.1, 5.2, 8.3):
+        b += [on(long, 1.2, 15.6, y - .05, y + 1.65, pale, out=.045, near=0)] + window(long, 1.9, .85, y, y + 1.6, white, 1, sill=None, out=.08) + window(long, 3.5, .85, y, y + 1.6, white, 1, sill=None, out=.08)
+        b += [w for c in (5.75, 8.05, 10.35, 12.6, 14.85) for w in window(long, c, 1.45, y, y + 1.6, white, 2, sill=None, out=.08)]
+    b += [w for c in (.9, 3.4, 6.4, 9.3, 12.4) for w in window(north, c, 1.35, 8.3, 9.75, white, 2, sill=None, out=.08)] + window(north, 2.4, 1.5, 1.2, 2.3, "#8a8077", 2, sill=None, out=.07) + leaf(north, 5.9, 1.0, 2.5, "#4a3d38", base=.35, frame="#7c5a48")
+    b += [on(north, s, s + .85, 4.0, 4.65, "#d9dad8", out=.45, near=.1) for s in (10.0, 11.4)] + [on(north, 11.0, 14.5, -.3, .6, "#8f7466", out=1.2, near=0)]
+    b += [w for y0, y1 in ((1.05, 3.55), (4.75, 9.9)) for w in glazed(side, .08, 1.55, y0, y1, "#2c2f33", GLASS, 1, tuple(v for v in (6.5, 8.2) if y0 < v < y1), out=.05)]
+    return b
+
+
+@patch("1106006084", "ulica Kilińskiego", "2024-08", "the long side to the street: a deep dark doorway between posts, a window on each side of it")
+def tavern(p):
+    wall, dark, pale = ((0, 11.91), (0, 0)), "#3a2a22", "#d8cbb2"
+    b = [on(wall, 5.0, 7.6, 0, 2.45, "#2b211c", out=.03), on(wall, 5.8, 6.8, .1, 2.2, "#5c4030", out=.05), on(wall, 5.95, 6.65, 1.0, 2.05, GLASS, out=.065, near=.03)] + [on(wall, s, s + .16, 0, 2.6, "#6a4230", out=.14) for s in (4.85, 7.6)]
+    return b + window(wall, 2.4, 1.5, 1.0, 2.2, dark, 2, sill="#6a4230") + window(wall, 10.4, 2.0, .8, 2.3, dark, 2, sill="#6a4230") + [on(wall, 4.6, 8.0, 2.45, 2.6, pale, out=.1)]
+
+
+@patch("1106006138", "ulica Kilińskiego", "2024-08", "the long side to the street beside the tavern: a shop window, a glazed door and a pale board on the timber wall")
+def landing_stage(p):
+    wall, dark = ((0, 7.0), (0, 0)), "#3a2a22"
+    return window(wall, 1.0, 1.6, .7, 2.3, dark, 2, sill="#6a4230") + leaf(wall, 2.8, .95, 2.15, dark, base=.05, glass=GLASS) + [on(wall, 5.1, 6.7, .9, 2.1, "#d6cdb9", out=.04)]
+
+
+@patch("245272681", "ulica Mickiewicza", "2023-10", "the long side is the shop front: five tall bays of glass through two floors between dark panels, the door in the middle one, a gabled dormer with a balcony over them, the wall below the first floor cased in darker grey; the other side has two slits of window with bars, one above the other")
+def corner37(p):
+    shop, side, dark, panel, dusk, wall = ((0, 11.37), (0, 0)), ((9.59, 0), (9.59, 11.37)), "#2e3236", "#3d4044", "#8d938b", "#b9c3a8"
+    b = [on(shop, .01, 11.36, .2, 4.1, dusk, out=.02, near=-.05), on(shop, .55, 9.95, .4, 7.05, dark, out=.05), on(shop, .6, 9.9, 3.05, 4.15, panel, out=.065, near=.02)]
+    for k in range(5):
+        s = .65 + 1.86 * k
+        b += [on(shop, s, s + 1.42, 4.2, 6.95, GLASS, out=.075, near=.02)] + ([on(shop, s, s + 1.42, .5, 3.0, "#5b686f", out=.075, near=.02)] if k != 2 else [on(shop, s, s + 1.42, .45, 3.0, "#e2e3e0", out=.085, near=.02), on(shop, s + .12, s + .95, .55, 2.35, GLASS, out=.1, near=.05), on(shop, s + .12, s + 1.3, 2.5, 2.92, GLASS, out=.1, near=.05)])
+    b += [on(shop, 2.4 - .3 * k, 6.0 + .3 * k, -.3, .4 - .16 * k, "#6d6b68", out=1.5 + .3 * k, near=0) for k in range(3)] + [on(shop, 6.0, 9.8, y, y + .05, "#b9bdbe", out=1.45, near=1.4) for y in (.75, 1.1)] + [on(shop, s, s + .05, 0, 1.15, "#b9bdbe", out=1.45, near=1.4) for s in (6.0, 7.9, 9.75)]
+    roof = p["colors"]["roof"]
+    b += [face(shop, [(2.5, 7.3), (6.9, 7.3), (6.9, 9.35), (4.7, 11.2), (2.5, 9.35)], wall, out=.03, near=-3.6), face(shop, [(1.95, 8.88), (4.7, 11.2), (4.7, 11.4), (1.95, 9.08)], roof, out=.55, near=-4.2), face(shop, [(4.7, 11.2), (7.45, 8.88), (7.45, 9.08), (4.7, 11.4)], roof, out=.55, near=-4.2)]
+    b += [on(shop, 4.1, 5.3, 7.75, 9.7, "#4a3f3a", out=.05), on(shop, 4.2, 4.66, 7.85, 9.6, GLASS, out=.065, near=.03), on(shop, 4.74, 5.2, 7.85, 9.6, GLASS, out=.065, near=.03)] + railing_of(shop, 2.8, 6.6, 7.7, 1.1, "#6d7376", step=.3) + [on(shop, 2.86, 6.54, y, y + .04, "#6d7376", out=1.055, near=1.025) for y in (7.95, 8.13, 8.31, 8.49)]
+    return b + [w for y in (1.0, 4.1) for w in glazed(side, 4.9, 5.6, y, y + 1.55, "#232628", "#3b4247", 2, (y + .5, y + 1.0), out=.05)] + [on(side, .01, 7.0, 3.95, 4.05, "#93a088", out=.03)]
+
+
+@patch("244829125", "Rynek Zygmunta Augusta", "2024-09", "the south-eastern gable beside the grocery: smooth olive-grey plaster and one small brown window high under the ridge")
+def market34(p):
+    wall = ((11.24, 0), (11.24, 9.5))
+    return coat(wall, 9.5, 7.9, 9.85, "#929a88", low=.5, out=.05) + window(wall, 4.9, .55, 8.35, 9.0, "#6a4232", 1, sill=None, out=.08)
+
+
+@patch("245475772", "ulica Sienkiewicza", "2024-09", "the rear wing, which stands back from the side street: windows on the upper floor, a door with a pane under the second one, letter boxes, a string course as on the front, two air conditioners in the corner")
+def mostowa24_rear(p):
+    wall, white = ((5.95, 8.15), (5.95, 18.6)), "#f6f6f4"
+    b = [w for c in (2.6, 5.6, 8.6) for w in window(wall, c, 1.4, 5.1, 6.6, white, 2, sill="#9a9da2")] + leaf(wall, 5.6, 1.0, 2.35, white, base=.2, glass=GLASS) + window(wall, 8.6, 1.4, 1.1, 2.6, white, 2, sill="#9a9da2")
+    return b + [on(wall, 3.4, 4.4, 1.35, 1.85, "#c9ccca", out=.16), *(on(wall, 3.45 + .33 * k, 3.72 + .33 * k, 1.5, 1.75, "#9da19f", out=.175, near=.1) for k in range(3))] + [on(wall, .5, 1.25, y, y + .75, "#dcdedd", out=.45, near=.1) for y in (3.2, 4.5)] + [pipe(wall, 1.4, .1, 8.1, "#4a5058")]
+
+
+@patch("440236838", "ulica Kościuszki", "2024-09", "the end to the street: cream plaster on the ground floor under bare grey-brown brick, a glazed door up a step, a barred window and above it a hatch behind two timber shutters")
+def store_kosciuszki(p):
+    wall = ((0, 8.61), (0, 0))
+    b = [on(wall, .02, 8.59, .3, 4.45, "#d3c7a6", out=.03, near=-.05), on(wall, .02, 8.59, 4.45, 7.6, "#8d7d6a", out=.02, near=-.05, pattern="brick")]
+    b += [on(wall, 5.35, 7.05, .35, 2.75, "#efeeea", out=.06)] + [on(wall, a, z, .5, 2.6, GLASS, out=.075, near=.03) for a, z in ((5.45, 5.85), (6.0, 6.55), (6.65, 6.97))] + [on(wall, 5.2, 7.2, -.3, .35, "#8d8a84", out=.9, near=0)]
+    b += window(wall, 2.65, 1.1, 1.6, 3.1, "#5a4a3e", 2, sill="#b5aa90") + [on(wall, 2.1 + .22 * k, 2.13 + .22 * k, 1.6, 3.1, "#3a3532", out=.11, near=.09) for k in range(6)]
+    return b + [on(wall, a, a + .62, 3.9, 6.0, c, out=.07, pattern="timber_upright") for a, c in ((2.0, "#a5763f"), (2.66, "#9a6c38"))]
+
+
+@patch("245272663", "ulica Tytoniowa", "2024-09", "both walls to the street over the fence, in white painted blocks under a pale curved roof: a row of narrow dark windows, a glazed door, blue corner strips and a flat arched canopy on tall blue posts along the front; the short end has no window")
+def machines(p):
+    front, end, blue, pale, dark = ((19.81, 13.28), (0, 13.28)), ((19.81, 0), (19.81, 13.28)), "#3f6fa5", "#d5d9da", "#3d444a"
+    p["roof"] = dict(p["roof"], parts=[dict(q, color="#b7bdbd") for q in p["roof"]["parts"]])
+    b = [w for c in (4.2, 6.1, 9.4, 12.7, 14.6, 17.6) for w in window(front, c, .7, 1.15, 2.6, dark, 1, sill=None, out=.05)] + leaf(front, 7.9, 1.0, 2.25, "#eceeed", base=.1, glass=GLASS)
+    b += [on(front, 5.6, 14.6, 2.75, 2.95, pale, out=1.5, near=0), on(front, 5.6, 14.6, 2.72, 2.98, blue, out=1.53, near=1.49)] + [on(front, s, s + .16, 0, 4.4, blue, out=1.68, near=1.54) for s in (8.0, 10.6)] + [on(front, 8.0, 10.76, 4.2, 4.4, blue, out=1.68, near=1.54)]
+    return b + [on(end, 11.4, 12.5, .3, 2.9, blue, out=.03), on(end, .05, .75, .3, 3.2, blue, out=.03), on(front, .05, .7, .3, 3.2, blue, out=.03), on(front, 19.1, 19.75, .3, 3.2, blue, out=.03)]
+
+
+@patch("245272687", "ulica Tytoniowa", "2024-09", "the long low wing behind the showroom, both sides: a close row of windows from end to end between pale mullions; on the right a glazed entrance under a white canopy on blue posts; one window in the left wall of the showroom")
+def salon4(p):
+    right, left, white, blue = ((14.32, 0), (14.32, 33.64)), ((0, 33.64), (0, 0)), "#f3f2ee", "#3d5f9a"
+    b = [w for k in range(11) for w in window(left, 1.5 + 2.05 * k, 1.45, 1.35, 2.85, white, 2, sill="#c9c6bd")] + window(left, 28.8, 1.6, 2.1, 3.1, "#c9cdce", 1, sill=None)
+    b += [w for c in (11.2, 14.2, 22.6, 24.8, 27.0, 29.2, 31.4) for w in window(right, c, 1.45, 1.1, 2.7, white, 2, sill="#c9c6bd")] + glazed(right, 17.2, 20.2, .15, 2.6, white, GLASS, 4, (2.1,), out=.05)
+    b += [on(right, 16.2, 21.2, 2.85, 3.05, white, out=1.7, near=0)] + [on(right, s, s + .14, 0, 3.9, blue, out=1.85, near=1.71) for s in (17.0, 20.3)] + [on(right, 17.0, 20.44, 3.72, 3.9, blue, out=1.85, near=1.71)]
+    return b
+
+
+@patch("247029912", "ulica Malinowa", "2024-09", "the wall to Malinowa: a row of low windows right under the grey panels, a down-pipe on the dark brick")
+def market_borki(p):
+    wall = ((29.2, 0), (29.2, 20.89))
+    return [w for c in (8.1, 11.5, 14.4, 17.5) for w in glazed(wall, c - .75, c + .75, 2.15, 2.85, "#8d9599", "#3a4247", 2, out=.05)] + [pipe(wall, 9.7, .1, 3.0, "#c3c7c8"), pipe(wall, 16.0, .1, 3.0, "#c3c7c8")]
+
+
+@patch("440039749", "ulica Turystyczna", "2012-07", "the end to the side street in July 2012, the only picture: a shop window and a glazed door in white frames under the sheet fascia; the left half stands behind a spruce")
+def market_lipowiec(p):
+    wall, white = ((0, 18.8), (0, 4.05)), "#eceae4"
+    return glazed(wall, 7.9, 9.6, 1.0, 2.75, white, GLASS, 1, out=.06) + leaf(wall, 11.0, 1.0, 2.35, white, base=.1, glass=GLASS) + glazed(wall, 3.0, 4.7, 1.0, 2.75, white, GLASS, 1, out=.06) + [on(wall, 10.3, 11.7, -.3, .1, "#9a978f", out=.9, near=0)]
+
+
+@patch("1086560757", "ulica Sucharskiego", "2024-09", "the right side: a glazed corner entrance and beyond it a row of low windows high in the brick, in groups of two, one and five, with concrete sills")
+def shop1(p):
+    wall, white, sill = ((26.69, 0), (26.69, 25.51)), "#f1f0ec", "#b9b5aa"
+    b = glazed(wall, .15, 3.0, .1, 3.1, white, GLASS, 4, (2.45,), out=.05) + [on(wall, 0, 3.2, 3.2, 4.1, "#b9553a", out=.35, near=0)]
+    for a, z, n in ((5.7, 7.2, 2), (7.9, 9.4, 2), (11.6, 12.4, 1), (13.3, 14.2, 1), (16.0, 19.8, 5), (22.4, 24.8, 3)):
+        b += glazed(wall, a, z, 2.65, 3.45, white, GLASS, n, out=.05) + [on(wall, a - .1, z + .1, 2.5, 2.62, sill, out=.12)]
+    return b
+
+
+@patch("439564801", "ulica Obrońców Westerplatte", "2024-08", "the row seen up the alley: double timber doors in five dull tones between white posts")
+def painted_garages(p):
+    wall = ((12.87, 0), (12.87, 21.64))
+    b = [on(wall, .1, 21.5, 0, 2.38, "#dfdcd5", out=.02)]
+    for k, c in enumerate(("#5c4048", "#75687a", "#54363c", "#8d8994", "#5f5c6a", "#6a5a52")):
+        s = 1.0 + 3.35 * k
+        b += [on(wall, s, s + 2.4, .05, 2.2, c, out=.05, pattern="timber_upright"), on(wall, s + 1.18, s + 1.22, .05, 2.2, "#2f2a2c", out=.062, near=.03), on(wall, s + 1.05, s + 1.35, 1.05, 1.2, "#3a3638", out=.075, near=.03)]
+    return b
+
+
+@patch("440236504", "ulica Kościuszki", "2024-09", "the long side to the yard gate: whitewashed, with a brown panelled door under a narrow tiled roof and a small window beside it; a van hid the rest, which is left plain")
+def clothes_yard(p):
+    wall = ((24.93, 6.12), (0, 6.12))
+    b = [on(wall, .15, 24.8, .2, 2.6, "#ebe9e2", out=.02, near=-.05)] + leaf(wall, 1.0, 1.15, 2.1, "#6e4430", base=.05, frame="#5a3a2a") + [on(wall, .5 + .55 * k, .92 + .55 * k, y, y + .55, "#7d5238", out=.07, near=.03) for k in range(2) for y in (.25, .95, 1.5)]
+    return b + window(wall, 3.4, 1.3, 1.6, 2.2, "#8a6248", 2, sill=None) + [on(wall, .2, 4.4, 2.3, 2.42, "#7a4a3a", out=.75, near=0)]
+
+
+@patch("364436892", "ulica Elektryczna", "2024-09", "the end among the pines: three narrow windows on each floor, one in a red and one in a violet frame, and beside them a painted picture as high as the house, an orange sun over green firs")
+def kindergarten_end(p):
+    wall, near, dark, sun, fir = ((45.9, 0), (45.9, 8.4)), ((46.92, 8.4), (46.92, 17.6)), "#4a3a30", "#d98a3c", "#4f8a45"
+    b = [w for c, y, around in ((3.05, 4.35, "#b33a30"), (4.95, 4.35, None), (6.75, 4.35, None), (3.05, 1.3, None), (4.95, 1.3, "#6a4a8a"), (6.75, 1.3, None)) for w in window(wall, c, .9, y, y + 1.5, dark, 1, sill="#cfc4a4", around=around, out=.06)]
+    from math import cos, pi, sin
+    ring = lambda r, n=14: [(3.2 + r * cos(2 * pi * k / n), 5.0 + r * sin(2 * pi * k / n)) for k in range(n)]  # noqa: E731
+    b += [face(near, ring(.95), sun, out=.02)]
+    for k in range(10):
+        a = 2 * pi * k / 10 + .2
+        u, v = cos(a), sin(a)
+        r0, r1 = 1.3, 2.45 if k % 2 else 2.0
+        b.append(face(near, [(3.2 + u * r0 + v * .12, 5.0 + v * r0 - u * .12), (3.2 + u * r1 + v * .12, 5.0 + v * r1 - u * .12), (3.2 + u * r1 - v * .12, 5.0 + v * r1 + u * .12), (3.2 + u * r0 - v * .12, 5.0 + v * r0 + u * .12)], sun, out=.02))
+    for c, h, w in ((5.1, 2.4, 1.8), (6.6, 4.4, 2.2), (8.3, 3.7, 1.7)):
+        b += [face(near, [(c - w / 2 * (1 - .22 * k), .5 + h * .27 * k), (c + w / 2 * (1 - .22 * k), .5 + h * .27 * k), (c, .5 + h * (.46 + .27 * k))], fir if k % 2 else "#5d9a50", out=.02 + .012 * k) for k in range(3)]
+    return b
+
+
+@patch("247016046", "ulica Nowomiejska", "2024-08", "the south-western end over the gate: a two-light window in a white frame in the middle of the amber boards, another in the low lean-to, and weathered upright boards in the whole gable")
+def nowomiejska47(p):
+    wall, white = ((10.19, 2.4), (10.19, 11.9)), "#eceae2"
+    without(p, lambda q: q["rect_m"][0] > 10.05 and q["rect_m"][2] > 9.5)
+    b = [face(wall, [(.05, 3.12), (9.45, 3.12), (4.75, 7.2)], "#665248", out=.04, near=-.05, pattern="timber_upright"), on(wall, 0, 9.5, 3.02, 3.14, "#54423a", out=.08)]
+    return b + window(wall, 2.0, 1.05, 1.25, 2.65, white, 2, sill="#8a6238") + window(((10.2, 11.8), (10.2, 14.7)), 1.4, .95, 1.2, 2.35, white, 2, sill="#8a6238")
+
+
+@patch("1487283901", "ulica Glinki", "2024-09", "the rear across the meadow: the low part ends in three wide gables edged in grey, dark steel doors and a cage of grey bars under them, a dark door in the long wall")
+def pavilion91(p):
+    low, wall, grey, dark = ((19.7, 37.6), (0, 37.6)), ((44.7, 31.7), (19.7, 31.7)), "#7d8286", "#565d63"
+    b = [face(low, [(a, 3.8), (a + 6.2, 3.8), (a + 3.1, 5.2)], "#e3e5e4", out=.02, near=-1.6) for a in (.45, 6.75, 13.05)]
+    for a in (.35, 6.65, 12.95):
+        b += [face(low, [(a - .1, 3.75), (a + 3.2, 5.2), (a + 3.2, 5.45), (a - .1, 4.0)], grey, out=.3, near=-1.8), face(low, [(a + 3.2, 5.2), (a + 6.5, 3.75), (a + 6.5, 4.0), (a + 3.2, 5.45)], grey, out=.3, near=-1.8)]
+    b += [on(low, a, z, .1, 2.9, dark, out=.04) for a, z in ((5.3, 7.5), (14.6, 18.6))] + [on(low, 8.4 + .3 * k, 8.45 + .3 * k, .05, 3.0, grey, out=1.4, near=1.35) for k in range(20)] + [on(low, 8.4, 14.15, y, y + .06, grey, out=1.41, near=1.34) for y in (.1, 1.55, 2.95)]
+    return b + leaf(wall, 14.6, 1.1, 2.3, dark, base=.1) + leaf(wall, 21.5, 1.1, 2.3, dark, base=.1) + [on(low, 9.8, 11.6, 3.75, 4.6, "#d9dbda", out=.7, near=.32)]
+
+
+@patch("245272744", "ulica Tytoniowa", "2024-09", "the end with the entrance: a two-light window, a glazed door under a white arched canopy on blue posts and a blue strip under the roof")
+def machine_base(p):
+    wall, white, blue = ((50.84, 0), (50.84, 14.34)), "#f1efe8", "#4a86b8"
+    b = window(wall, 2.6, 1.2, 1.3, 2.75, white, 2) + window(wall, 11.6, 1.2, 1.3, 2.75, white, 2) + leaf(wall, 8.0, 1.0, 2.2, white, base=.15, glass=GLASS) + window(wall, 9.1, .8, .9, 2.35, white, 1, sill=None)
+    b += [on(wall, .1, 5.8, 3.35, 3.85, blue, out=.03)] + [on(wall, 6.3 + .5 * k, 6.8 + .5 * k, y, y + .1, "#e6e9ea", out=1.7, near=0) for k, y in enumerate((2.75, 2.9, 3.0, 3.06, 3.08, 3.06, 3.0, 2.9, 2.75))]
+    return b + [on(wall, s, s + .1, 0, 2.8, "#4a5f9a", out=1.65, near=1.55) for s in (6.4, 10.6)]
+
+
+@patch("440236619", "ulica Wiklinowa", "2012-07", "the gable to the crossing: a window with a pale surround in level boards, upright boards above it up to the peak")
+def cottage64(p):
+    wall = ((0, 5.99), (0, 0))
+    return window(wall, 2.5, .95, .95, 2.05, "#7a7468", 2, around="#cfcabd", sill=None, out=.07) + [on(wall, .3, 4.6, 2.3, 2.42, "#463930", out=.07)]
+
+
+@patch("252116200", "ulica Jabłoniowa", "2019-06", "the long side: over the garage a room with a wide window on a ground floor of red brick, a brown gate and a door under a little arched hood; two tiny attic windows and one large window in the tall part, the rest behind trees and repeated by guess")
+def malinowa3(p):
+    low, tall, white, brick = ((-.2, 15.4), (-.2, 9.12)), ((0, 9.1), (0, 0)), "#f1efe8", "#a5603f"
+    p["facades"] = dict(p["facades"], left=dict(plain=True, openings=[]))
+    b = [on(low, .02, 6.25, -.2, 3.1, brick, out=.03, near=-.04, pattern="brick"), on(low, 1.0, 3.7, .05, 2.4, "#7a4f3c", out=.05)] + [on(low, 1.0, 3.7, .45 * k, .45 * k + .03, "#5d3a2c", out=.062, near=.03) for k in range(1, 6)] + window(low, 2.2, 1.9, 4.0, 5.15, white, 2)
+    b += leaf(low, 5.3, 1.0, 2.15, "#5a3828", base=.1, glass=GLASS) + [face(low, [(4.45, 2.45), (6.15, 2.45), (6.15, 2.6), (5.7, 2.95), (4.9, 2.95), (4.45, 2.6)], "#6a5248", out=.8, near=0)]
+    b += [w for c in (2.4, 6.9) for w in window(tall, c, .85, 8.55, 9.05, white, 1, sill=None)] + [w for c in (2.4, 6.6) for y in (6.1, 3.3) for w in window(tall, c, 1.4, y, y + 1.4, white, 2)]
+    return b
+
+
+@patch("217424488", "ulica Mazurska", "2024-09", "the end over the boards: square windows with bars in the white low wall, a small one higher up, a steel ladder to the roof")
+def transport_end(p):
+    wall, grey = ((0, 22.16), (0, 0)), "#8d8f8e"
+    b = [w for c in (2.9, 7.4, 10.4, 15.8, 19.0) for w in window(wall, c, 1.25, 1.55, 2.85, "#d9d9d5", 2, sill=None)] + [on(wall, c - .62, c + .62, y, y + .03, grey, out=.12, near=.1) for c in (2.9, 7.4, 10.4, 15.8, 19.0) for y in (1.8, 2.05, 2.3, 2.55)] + window(wall, 12.8, .6, 3.55, 4.0, "#d9d9d5", 1, sill=None)
+    return b + [on(wall, s, s + .05, .5, 6.0, grey, out=.35, near=.3) for s in (17.2, 17.8)] + [on(wall, 17.2, 17.85, .8 + .35 * k, .83 + .35 * k, grey, out=.35, near=.3) for k in range(15)]
+
+
+@patch("439594788", "ulica Ludowa", "2024-09", "the end in white siding: one window in a dark frame on the upper floor")
+def ludowa8(p):
+    return window(((0, 8.09), (0, 0)), 2.7, 1.15, 4.35, 5.85, "#4a4644", 2, sill=None, out=.08)
+
+
+@patch("246273166", "ulica Legionów", "2024-09", "the end to the parking place: one two-light window in a grey-brown frame, the corners laid in blocks of plaster")
+def old_post_yard(p):
+    wall, cut = ((0, 8.84), (0, 0)), "#dcd8cc"
+    b = window(wall, 4.6, .95, 1.15, 2.75, "#7a6a5c", 2, sill="#c9c4b8", around="#e4e0d5", out=.07)
+    return b + [on(wall, a, z, .55 + .44 * k, .93 + .44 * k, cut, out=.035) for k in range(6) for a, z in ((.02, .75 if k % 2 else .5), (8.82 - (.75 if k % 2 else .5), 8.82))]
+
+
+@patch("247163572", "ulica Konarskiego", "2024-08", "both sides: brown-framed windows on every floor and in the lower wing, the high base laid in red-brown brick right round")
+def konarskiego18(p):
+    right, wing, left, brown, brick = ((10.7, 0), (10.7, 9.2)), ((11.0, 9.2), (11.0, 14.8)), ((0, 9.2), (0, 0)), "#7a4a34", "#a5705a"
+    b = [on(right, 0, 9.18, -.2, 2.08, brick, out=.09, near=-.05, pattern="brick"), on(wing, 0, 5.58, -.2, 2.08, brick, out=.05, near=-.05, pattern="brick"), on(left, 0, 9.2, -.2, 2.08, brick, out=.09, near=-.05, pattern="brick")]
+    b += [w for c, wide, y0, y1 in ((3.6, 1.45, 6.0, 7.45), (3.6, 1.45, 3.25, 4.75), (7.0, 1.7, 3.25, 4.75), (3.6, 1.4, .8, 1.75), (7.0, 1.5, .8, 1.75)) for w in window(right, c, wide, y0, y1, brown, 2, around="#c3b9a2", sill=None, out=.12)]
+    b += window(wing, 2.1, 2.3, 3.3, 4.8, brown, 3, around="#c3b9a2", sill=None, out=.08) + window(wing, 1.9, 1.5, .8, 1.75, brown, 2, sill=None, out=.08)
+    return b + [w for c, wide, y0, y1 in ((1.9, 1.45, 6.0, 7.45), (1.9, 1.45, 3.25, 4.75), (2.7, .8, .8, 1.8), (6.6, .7, .8, 1.8)) for w in window(left, c, wide, y0, y1, brown, 2 if wide > 1 else 1, sill=None, out=.12)]
+
+
+@patch("440237278", "ulica Arnikowa", "2019-06", "the dormer to Arnikowa: two upright windows side by side in white frames")
+def arnikowa56(p):
+    wall = ((0, 8.34), (0, 0))
+    return [w for c in (2.35, 3.75) for w in window(wall, c, .95, 4.6, 6.2, "#f1efe8", 1, sill="#8d8a84", out=.06)]
+
+
+@patch("237779760", "ulica Zawilcowa", "2024-09", "the side with the porch: a gable wall with one window on each floor, beside it a red lean-to roof on posts over the door")
+def zawilcowa2(p):
+    wall, back, white, red = ((9.1, 0), (9.1, 4.0)), ((6.05, 4.0), (6.05, 10.1)), "#f1efe8", "#a04038"
+    b = window(wall, 2.05, .9, 3.35, 4.65, white, 2) + window(wall, 2.05, .9, 1.0, 2.3, white, 2) + leaf(back, 1.6, 1.0, 2.1, "#5a4034", base=.15) + window(back, 4.2, 1.3, 1.0, 2.35, white, 2)
+    return b + [wedge(6.1, 8.7, 4.05, 7.4, 2.45, 3.25, 2.55, red, axis="t")] + [slab(8.45, 8.6, d, d + .15, 0, 2.5, "#7a4a3a") for d in (4.3, 7.1)]
+
+
+@patch("247390168", "ulica Pamięci Narodowej", "2024-09", "both gables of the old house: a window in a brown frame in the attic of each, a white one on the ground floor of the left one, and slits of cellar windows at the foot")
+def pamieci5(p):
+    right, left, brown = ((10.77, 0), (10.77, 10.08)), ((0, 10.08), (0, 0)), "#8a5a40"
+    b = window(right, 6.7, 1.2, 4.95, 6.3, brown, 2) + window(left, 3.4, 1.2, 4.95, 6.35, brown, 2) + window(left, 6.5, 1.1, 1.4, 3.05, "#f1efe8", 2)
+    return b + [w for line, cs in ((left, (1.3, 5.2)), (right, (5.4, 8.2))) for c in cs for w in window(line, c, .7, .55, .85, "#6d6a64", 1, sill=None, out=.07)]
+
+
+@patch("247390171", "ulica Piwna", "2013-05", "the side with the entrance: brick to the eave on the left with an arched window over a white door up a few steps, on the right a loggia with a black railing and flowers, cream siding beside it, a window below")
+def piwna11(p):
+    wall, white, brick, dark, cream = ((0, 11.49), (0, 0)), "#f3f2ec", "#a45c4e", "#4a3c38", "#d9d2ba"
+    for q in p["blocks"]:                                             # the casing of the upper floor ends at this wall, which is drawn piece by piece
+        if q["color"] == "#dcd8cc" and q["rect_m"][0] < 0:
+            q["rect_m"] = [.02, *q["rect_m"][1:]]
+    b = [on(wall, .02, 4.6, 3.4, 6.2, brick, out=.075, near=-.05, pattern="brick"), on(wall, 4.7, 9.3, 3.5, 6.15, "#cfc6b2", out=.035, near=-.05)] + boards(wall, 9.3, 11.47, 3.5, 6.1, cream, "#b5ae98")
+    b += [face(wall, [(2.75, 5.0), (4.05, 5.0), (4.05, 5.45), (3.75, 5.85), (3.05, 5.85), (2.75, 5.45)], white, out=.1), face(wall, [(2.87, 5.1), (3.93, 5.1), (3.93, 5.42), (3.68, 5.74), (3.12, 5.74), (2.87, 5.42)], GLASS, out=.115, near=.05)] + window(wall, 1.2, 1.1, 4.75, 5.9, white, 2, sill=None, out=.125)
+    b += leaf(wall, 3.4, 1.0, 2.15, white, base=.65, glass=GLASS) + [on(wall, 2.4 - .28 * k, 4.4, -.3, .65 - .16 * k, "#8a5a4c", out=1.2 + .28 * k, near=0) for k in range(4)] + window(wall, 7.4, 1.0, 1.4, 2.6, white, 2)
+    b += leaf(wall, 6.0, .9, 2.1, white, base=3.6, glass=GLASS) + window(wall, 7.9, 1.4, 4.4, 5.7, white, 2) + railing_of(wall, 4.7, 9.3, 3.5, .95, dark)
+    return b + [on(wall, 5.0 + .7 * k, 5.55 + .7 * k, 4.3, 4.6, ("#a8423a", "#6a8a4c")[k % 2], out=1.1, near=.95) for k in range(6)]
+
+
+@patch("440050092", "ulica Żurawia", "2019-06", "the gable to the neighbour: honey-brown boards, upright above the ground floor, a white window in the peak and one below")
+def zurawia4(p):
+    wall, amber, white = ((0, 10.1), (0, 0)), "#9a5f38", "#f1efe8"
+    b = [on(wall, 3.8, 10.05, .15, 2.5, amber, out=.03, near=-.05, pattern="timber"), face(wall, [(3.8, 2.62), (9.75, 2.62), (7.0, 5.85), (3.8, 4.0)], "#a5683e", out=.03, near=-.05, pattern="timber_upright")]
+    return b + window(wall, 7.2, .8, 3.85, 4.95, white, 1, sill=None, out=.08) + window(wall, 5.7, .95, .95, 2.05, white, 2, sill=None, out=.08)
+
+
+@patch("440039901", "ulica Jeziorna", "2024-08", "the gable over the porch: a white window in the attic, beside a lime tree that hides the wall below")
+def jeziorna13(p):
+    return window(((1.6, 9.78), (1.6, 0)), 5.9, 1.15, 5.1, 6.45, "#f1efe8", 2, out=.08)
+
+
+@patch("439610003", "ulica Jagodowa", "2012-07", "the gable: mint green over a base of red brick, one square window on each floor near the left corner; the rest stands behind a birch")
+def jagodowa13(p):
+    wall, white = ((0, 11.69), (0, 0)), "#f1efe8"
+    repaint(p, "#7ba56a", "#8fb893")
+    return [on(wall, .02, 11.67, .1, 2.55, "#a0503f", out=.03, near=-.05, pattern="brick")] + window(wall, 1.6, .9, 3.95, 4.95, white, 2, out=.06) + window(wall, 1.7, .8, 1.25, 2.0, white, 1, sill=None, out=.08)
+
+
+@patch("440039852", "ulica Jeziorna", "2024-08", "the gable: a window in the attic and one under the strip of roof on the ground floor, both white")
+def jeziorna4(p):
+    return window(((2.35, 10.1), (2.35, 0)), 5.1, .95, 4.75, 5.9, "#f1efe8", 2, out=.08) + window(((0, 10.1), (0, 0)), 5.9, 1.2, 1.25, 2.45, "#f1efe8", 2, out=.06)
+
+
+@patch("247017967", "ulica Nowomiejska", "2024-08", "the south-western side: really blank, but clad in the same level siding as the front, down to a row of young thujas")
+def nowomiejska69(p):
+    wall = ((8.5, 0), (8.5, 9.9))
+    b = boards(wall, .02, 9.88, 1.55, 8.35, "#d6dadb", "#b3b9bb", out=.02)
+    return b + [slab(9.3, 10.1, 1.0 + 1.35 * k, 1.8 + 1.35 * k, 0, 2.0 + .3 * (k % 2), "#4c6a38", shape="cone") for k in range(6)]
+
+
+@patch("440049900", "ulica Żurawia", "2019-06", "the gable to the street: two windows in the attic and one below in honey-brown frames, the wall still in grey insulation boards up to the peak, bare blocks at the foot")
+def zurawia14(p):
+    wall, brown, grey = ((0, 8.34), (0, 0)), "#a5643c", "#909394"
+    b = [face(wall, [(.05, 1.7), (8.28, 1.7), (8.28, 4.0), (4.4, 8.35), (.05, 4.0)], grey, out=.04, near=-.05), on(wall, .05, 8.28, .3, 1.7, "#c9c5ba", out=.06, near=-.05, pattern="brick")]
+    return b + [w for c, y0, y1 in ((2.9, 5.2, 6.55), (5.7, 5.2, 6.55), (6.1, 2.4, 3.75)) for w in window(wall, c, 1.55, y0, y1, brown, 2, sill=None, out=.08)]
+
+
+@patch("440049955", "ulica Żurawia", "2019-06", "the gable to the street corner: a white window in the attic; the wall below stands behind a tree, its window is a guess")
+def zurawia3(p):
+    wall, white = ((8.82, 0), (8.82, 7.7)), "#f1efe8"
+    return window(wall, 5.0, .9, 4.4, 5.6, white, 2, out=.07) + window(wall, 5.3, 1.3, 1.2, 2.5, white, 2, out=.07)
+
+
+@patch("439594659", "ulica Waryńskiego", "2024-09", "the gable over the hedge: a broad window of three lights in a white frame under the peak")
+def warynskiego23(p):
+    return window(((0, 11.04), (0, 0)), 8.0, 2.1, 3.85, 4.95, "#f1efe8", 3, around="#e6e2d8", sill=None, out=.08)
+
+
+@patch("440236228", "ulica Wrzosowa", "2024-08", "the end over the neighbour's garden: a loggia cut into the corner with an iron railing and a white two-light window beside it on the upper floor")
+def wrzosowa(p):
+    wall, white = ((12.7, 0), (12.7, 9.81)), "#f1efe8"
+    return window(wall, 3.6, 1.4, 5.0, 6.35, white, 2, out=.08) + window(wall, 3.6, 1.4, 2.0, 3.3, white, 2, out=.08) + window(wall, 7.4, 1.4, 5.0, 6.35, white, 2, out=.08)
+
+
+@patch("1106006265", "ulica Słodowa", "2024-09", "the end over the shrubs is a gable, not a hip: white plaster with a small attic window and a large one under it")
+def slodowa1(p):
+    wall, white, roof = ((0, 8.0), (0, 0)), "#ebe8dd", "#50565a"
+    b = [face(wall, [(2.6, 4.8), (7.95, 4.8), (5.3, 6.95)], white, out=.05, near=-2.2)]
+    b += [face(wall, [(2.15, 4.55), (5.3, 6.95), (5.3, 7.13), (2.15, 4.73)], roof, out=.4, near=-2.9), face(wall, [(5.3, 6.95), (8.45, 4.55), (8.45, 4.73), (5.3, 7.13)], roof, out=.4, near=-2.9)]
+    return b + window(wall, 5.5, .9, 5.1, 5.9, "#e6e6e2", 1, sill=None, out=.08) + window(wall, 5.0, 1.3, 2.9, 4.2, "#e6e6e2", 2, out=.06) + window(wall, 5.0, 1.3, .9, 2.2, "#e6e6e2", 2, out=.06)
+
+
+@patch("440039925", "ulica Leśna", "2024-08", "the gable to the street: dark brown level boards above the ground floor and a wide window in them")
+def lesna16(p):
+    wall, bark = ((2.3, 9.87), (2.3, 0)), "#4d3a32"
+    b = [face(wall, [(.02, 3.45), (9.85, 3.45), (4.95, 8.48)], bark, out=.04, near=-.05, pattern="timber"), on(wall, .1, 9.75, 3.35, 3.47, "#3a2b26", out=.08)]
+    return b + window(wall, 4.95, 2.4, 4.6, 6.0, "#6a4a3c", 3, sill=None, out=.09) + window(wall, 2.0, 1.3, 1.2, 2.5, "#593c32", 2, out=.06)
+
+
+@patch("440236377", "ulica Wrzosowa", "2024-09", "the side behind the walnut: a white two-light window and a little red roof over the door near the street")
+def wrzosowa8(p):
+    wall, white = ((12.74, 0), (12.74, 9.92)), "#f1efe8"
+    return window(wall, 5.6, 1.5, 1.25, 2.55, white, 2, out=.07) + leaf(wall, 1.6, 1.0, 2.1, "#6a4a36", base=.2) + [wedge(12.75, 14.3, .6, 2.8, 2.55, 3.1, 2.65, "#9a4034", axis="t")] + [slab(14.1, 14.22, d, d + .12, 0, 2.6, "#5a3a2c") for d in (.75, 2.55)]
+
+
+@patch("1034202756", "ulica Czereśniowa", "2023-10", "the gable: white plaster over a grey foot, a French window with a black railing in the attic and a second one beside it")
+def czeresniowa(p):
+    wall, white, brown = ((0, 10.68), (0, 0)), "#ece8df", "#815740"
+    repaint(p, "#dcc6ac", white)
+    b = [on(wall, .02, 5.6, .1, 1.5, "#8f9193", out=.02, near=-.05)]
+    for c in (3.1, 5.6):
+        b += [on(wall, c - .6, c + .6, 3.45, 5.75, brown, out=.05)] + [on(wall, c - .5 + .52 * k, c - .04 + .54 * k, 3.55, 5.65, GLASS, out=.065, near=.02) for k in range(2)]
+        b += [on(wall, c - .75, c + .75, y, y + .05, "#2b2c2e", out=.2, near=.15) for y in (3.5, 4.45)] + [on(wall, c - .73 + .162 * k, c - .7 + .162 * k, 3.5, 4.5, "#2b2c2e", out=.19, near=.16) for k in range(10)]
+    return b + window(wall, 3.1, 1.2, 1.7, 2.8, brown, 2, sill=None, out=.05)
+
+
+@patch("440049719", "ulica Bluszczowa", "2024-08", "the side over the garden: a dark-framed window beside the boarded bay")
+def bluszczowa46(p):
+    wall = ((10.6, 0), (10.6, 13.12))
+    return window(wall, 1.5, 1.35, 2.0, 3.2, "#4d3a34", 2, out=.07) + window(wall, 10.2, 1.35, 2.0, 3.2, "#4d3a34", 2, out=.07)
+
+
+@patch("440049910", "ulica Żurawia", "2019-06", "the wall to the lane: brown windows one above the other near the right corner, one more pair behind the shrubs by guess, a white dish on the brick")
+def zurawia2(p):
+    wall, brown = ((0, 9.45), (0, 0)), "#663735"
+    return [w for c in (2.6, 7.7) for y0, y1 in ((2.95, 4.3), (.6, 1.55)) for w in window(wall, c, 1.65, y0, y1, brown, 2, sill="#8a4a40", out=.05)] + [on(wall, 0, 9.45, 2.35, 2.5, "#b08a5c", out=.03, pattern="brick")]
+
+
+@patch("439594800", "ulica Flisaków", "2012-07", "the side with the firewood: a low lean-to of upright boards under old red sheet along the whole wall, with one small window; the main roof is grey-violet sheet")
+def flisakow1(p):
+    p["roofs"] = [dict(q, color="#8a8490") for q in p["roofs"]]
+    wall, tones = ((6.5, .3), (6.5, 8.9)), ("#5a4034", "#4d362d", "#66493a")
+    b = [wedge(5.0, 6.5, .3, 8.9, -.3, 2.2, 1.75, "#4d362d", axis="t"), wedge(4.95, 6.75, .1, 9.1, 2.0, 2.3, 1.84, "#7d5750", axis="t")]
+    b += [on(wall, .02 + .215 * k, .2 + .215 * k, .1, 1.72, tones[(k * 5 + k // 3) % 3], out=.02 + .006 * (k % 2)) for k in range(40)] + window(wall, 6.8, .6, .85, 1.3, "#8a7a6a", 1, sill=None, out=.05)
+    return b + [slab(7.2, 7.75, .8 + .32 * k, 1.1 + .32 * k, .1 + .3 * j, .38 + .3 * j, ("#a5825c", "#8f6d4a", "#b8966c")[(k + j) % 3]) for k in range(20) for j in range(4)]
+
+
+@patch("439610416", "ulica Rajgrodzka", "2024-08", "the end behind the garden: one square window on each of the two upper floors, one above the other")
+def rajgrodzka_twin(p):
+    wall, brown = ((2.1, 12.15), (2.1, 0)), "#724739"
+    return [w for y in (6.2, 3.9) for w in window(wall, 5.9, .9, y, y + 1.1, brown, 1, out=.07)]
+
+
+@patch("439567150", "ulica Polna", "2024-09", "the rear wall to Polna: white, not beige, with one tiny window, and a lean-to of old boards under a rusty sheet roof against it")
+def mlodosci1b(p):
+    repaint(p, "#d3c6b0", "#ebe9e4")
+    wall, tones = ((13.4, 9.6), (7.8, 9.6)), ("#5a443a", "#6b5246", "#4d3a32")
+    b = window(((13.48, 7.71), (0, 7.71)), 10.4, .45, 1.85, 2.6, "#6d625a", 1, sill=None) + [wedge(7.8, 13.4, 7.72, 9.6, -.3, 2.2, 1.55, "#5a443a"), wedge(7.6, 13.6, 7.72, 9.9, 1.9, 2.32, 1.55, "#8a5a44")]
+    return b + [on(wall, .02 + .2 * k, .185 + .2 * k, .05, 1.5, tones[(k * 5 + k // 3) % 3], out=.02 + .006 * (k % 2)) for k in range(28)]
+
+
+@patch("439564756", "ulica Żytnia", "2013-05", "the end to the lane: brick-red plaster, a deep awning of red tiles over the entrance on two posts, a shuttered hatch in the gable")
+def zytnia_west(p):
+    wall, red, tile = ((0, 6.57), (0, 0)), "#a5543f", "#a5402f"
+    b = coat(wall, 6.57, 3.6, 5.0, red, low=.1, out=.04) + [wedge(-1.7, 0, 1.6, 6.8, 2.15, 2.27, 2.95, tile, axis="t")] + [slab(-1.6, -1.45, d, d + .15, 0, 2.25, "#6a3a2e") for d in (1.8, 6.5)]
+    return b + leaf(wall, 2.4, 1.0, 2.05, "#6a3a2e", base=.1, frame="#7a4434") + window(wall, 1.0, .8, 1.0, 2.0, "#e9e6de", 1) + [on(wall, 3.5, 4.3, 3.3, 4.0, "#7f2f28", out=.07)]
+
+
+@patch("439609776", "ulica Śliwkowa", "2024-08", "the side beside no. 21: three narrow windows one above the other in a strip of pinkish plaster, the dark foot only as high as a table")
+def sliwkowa23(p):
+    wall, brown = ((0, 13.72), (0, 0)), "#7a4a38"
+    b = [on(wall, .05, 13.68, 1.35, 3.05, "#c8c8a4", out=.05, near=-.05), on(wall, 6.25, 7.15, 1.35, 8.0, "#d3b79c", out=.065, near=-.05)]
+    return b + [w for y in (1.6, 4.0, 6.75) for w in window(wall, 6.7, .72, y, y + 1.15, brown, 1, sill="#7a4a38", out=.1)]
+
+
+@patch("439609918", "ulica Jagodowa", "2012-07", "the gable: two small white windows, not one above the other")
+def jagodowa13_right(p):
+    wall, white = ((5.83, 0), (5.83, 11.69)), "#f1efe8"
+    return window(wall, 2.6, .85, 6.1, 7.35, white, 1, out=.06) + window(wall, 4.4, .85, 3.1, 4.4, white, 1, out=.06)
+
+
+@patch("440050103", "ulica Żurawia", "2024-08", "the rear to the meadow: a balcony with an iron railing before a French window, a two-light window under it, and by guess one pair more behind the tall thuja")
+def wilcza_rear(p):
+    wall, white = ((12.44, 12.84), (0, 12.84)), "#f1efe8"
+    b = [on(wall, 1.5, 2.35, 3.75, 5.85, white, out=.05), on(wall, 1.6, 2.25, 3.85, 5.75, GLASS, out=.065, near=.02)] + window(wall, 2.95, 1.0, 4.45, 5.85, white, 1) + window(wall, 2.4, 1.6, 1.4, 2.8, white, 2) + railing_of(wall, .2, 3.9, 3.7, 1.1, "#4a4648")
+    return b + window(wall, 7.4, 1.4, 4.4, 5.8, white, 2) + window(wall, 7.4, 1.4, 1.4, 2.8, white, 2)
+
+
+@patch("439610215", "ulica Czereśniowa", "2024-08", "the two sides seen over the hedges: loggias with railings and windows in the gable, two small windows one above the other in the long wall behind")
+def czeresniowa_corner(p):
+    left, back, white, brown = ((0, 8.07), (0, 0)), ((10.88, 8.07), (0, 8.07)), "#eceae2", "#774d41"
+    b = [w for y0, y1 in ((5.6, 7.1), (2.75, 4.25)) for w in window(left, 5.2, 1.5, y0, y1, white, 2, sill=brown, out=.06)] + window(left, 4.2, .9, 8.6, 9.5, white, 2, sill=brown, out=.06)
+    for y in (4.85, 2.0):
+        b += [on(left, .5, 2.0, y + .05, y + 2.2, white, out=.05), on(left, .6, 1.2, y + .15, y + 2.1, GLASS, out=.065, near=.02), on(left, 1.3, 1.9, y + .15, y + 2.1, GLASS, out=.065, near=.02)] + railing_of(left, .15, 2.5, y, .9, "#3f3532")
+    return b + [w for y in (4.9, 2.1) for w in window(back, 7.3, 1.35, y, y + .85, white, 2, sill=brown, out=.06)]
+
+
+@patch("440236381", "ulica Jagodowa", "2012-07", "the gable over the hedge: one brown window under the peak")
+def jagodowa23(p):
+    return window(((13.83, 12.1), (0, 12.1)), 4.9, 1.05, 5.0, 6.3, "#4d3a32", 2, sill=None, out=.08)
+
+
+@patch("439567082", "ulica Młodości", "2024-09", "the end wall, looked at past the blue spruce: blank, pink with a level grey band between the floors")
+def mlodosci6(p):
+    return [on(((0, 9.54), (0, 0)), 0, 9.54, 4.1, 4.95, "#bfb6b6", out=.02, near=-.05)]
+
+
+@patch("1135268096", "ulica Kwaśna", "2024-09", "the gable to the fields: bare weathered plaster, grey-beige with dark streaks, and one small whitened window high on the right")
+def wilcza_farm(p):
+    wall = ((15.11, 0), (15.11, 4.74))
+    b = coat(wall, 4.74, 3.6, 5.25, "#a3937f", low=.05, out=.05)
+    return b + [on(wall, 2.75, 3.1, 3.45, 4.2, "#dcd9d0", out=.08)] + [on(wall, s, s + w, y0, y1, "#8d7d6b", out=.064, near=.02) for s, w, y0, y1 in ((.6, .15, 1.6, 3.4), (1.9, .08, 2.2, 4.8), (3.6, .2, 2.4, 2.8), (1.2, .3, 2.8, 2.95))]
+
+
+@patch("247401266", "ulica Portowa", "2024-09", "the front, looked at again: a cube of two full floors under a low roof, not a house with its gable to the street; ivory plaster, a wide white three-light window on each floor, the upper one with a balcony door in a yellow recess, a loggia on the left with geraniums, a thin brown ledge over the ground floor; the dish is left out")
+def portowa60(p):
+    white, brown, yellow, ivory = "#f3f2ec", "#7d5a48", "#d3b574", "#f0e8cf"
+    front = ((0, 0), (11.35, 0))
+    without(p, lambda q: not q.get("shape") and q["rect_m"][2] > -1.35)
+    p.update(eave_m=8.45, plinth_m=1.0, storeys=[], annexes=[dict(rect_m=[-1, 1.35, -1, 6.1], height_m=.05, color="#a8a296", top="#a8a296"), dict(rect_m=[-1, 12.4, 7.9, 13.7], height_m=4.35, color=ivory, top="#8b5c4e")])
+    p["roof"] = dict(p["roof"], overhang_m=.3, parts=[dict(kind="hip", ridge="parallel", ridge_m=9.5, rect_m=[1.35, 11.35, 0, 7.9])])
+    p["chimneys"] = [dict(t_m=4.4, d_m=3.6, top_m=10.2, size_m=[1.1, .6])]
+    b = [w for c in (3.0, 7.0) for line, y in ((((11.35, 7.9), (1.35, 7.9)), 5.6), (((11.35, 12.7), (0, 12.7)), 1.6)) for w in window(line, c, 1.4, y, y + 1.4, white, 2, out=.06)]     # the yard side by guess
+    b += [on(front, 6.7, 10.75, 4.55, 7.15, yellow, out=.02), on(front, 1.37, 5.9, 1.0, 4.15, yellow, out=.02), on(front, .6, 11.4, 4.2, 4.42, brown, out=.5, near=0)]
+    b += window(front, 4.05, 1.8, 5.2, 6.65, white, 2, sill=brown) + window(front, 8.95, 1.55, 5.1, 6.6, white, 2, sill=None) + leaf(front, 7.8, .75, 2.1, white, base=4.5, glass=GLASS)
+    b += window(front, 8.45, 2.65, 2.05, 3.7, white, 3, sill=brown) + window(front, 4.15, 1.6, 2.1, 3.55, white, 2, sill=brown)
+    b += [slab(3.0 + .32 * k, 3.36 + .32 * k, -.38, -.08, 2.0, 2.4, ("#c0463c", "#678847", "#c9604c")[k % 3], shape="bush") for k in range(7)]
+    b += [on(front, 1.75 + .3 * k, 2.05 + .3 * k, -.2, 1.05 - .17 * abs(6 - k) if k < 6 else 1.05, "#a5755f", out=1.05, near=0) for k in range(11)]
+    return b
+
+
+@patch("1085184676", "ulica Kościelna", "2024-09", "the gable with the address is the left one, blank and white, without the windows drawn there before; the right side has balconies with grey panels on both upper floors, as the front has")
+def koscielna10(p):
+    without(p, lambda q: 1.0 < q["rect_m"][0] and q["rect_m"][1] < 1.45 and q["rect_m"][3] < 10.2 and q["rect_m"][3] - q["rect_m"][2] < 2.2)
+    p["lettering"] = [dict(q, side="left", at_m=3.4, height_m=.4, color="#7d8082") for q in p["lettering"]]
+    p["paint"] = [q for q in p["paint"] if q["side"] != "right"]
+    wall, end = ((1.2, 10), (1.2, .2)), ((18.4, 3.9), (18.4, 10))
+    b = [on(wall, 4.35, 8.95, 5.65, 6.45, "#c3c5c5", out=.02, near=-.05)]
+    for y in (3.15, 6.0):
+        b += [on(end, .6, 2.0, y + .05, y + 2.25, "#f0efeb", out=.05), on(end, .7, 1.25, y + .15, y + 2.15, GLASS, out=.065, near=.02), on(end, 1.35, 1.9, y + .15, y + 2.15, GLASS, out=.065, near=.02)]
+        b += [on(end, .1, 3.6, y - .15, y, "#d5d5d2", out=1.3, near=-.05), on(end, .1, 3.6, y + .1, y + 1.0, "#a9abab", out=1.28, near=1.22), on(end, .1, .16, y + .1, y + 1.0, "#a9abab", out=1.22, near=0), on(end, 3.54, 3.6, y + .1, y + 1.0, "#a9abab", out=1.22, near=0)]
+    return b
+
+
+for _way, _where, _date, _seen in (
+        ("250115298", "ulica Zygmuntowska", "2024-09", "the south-eastern gable, looked at: really blank, pale plaster"),
+        ("250115285", "ulica Zygmuntowska", "2024-08", "the south-eastern gable, looked at: really blank, bare brick"),
+        ("629977960", "ulica Obrońców Westerplatte", "2024-08", "the wall to the main road, looked at: really blank"),
+        ("439567135", "ulica Wojska Polskiego", "2024-09", "the two walls to the street, looked at: blank white blocks"),
+        ("245796325", "ulica Mickiewicza", "2024-09", "the side to the crossing, looked at: grey level boards with an air conditioner and no window"),
+        ("250105356", "ulica Zygmuntowska", "2024-08", "looked at: ribbed sheet without an opening on the side to the street"),
+        ("439594731", "ulica Waryńskiego", "2024-09", "the long north-western side, looked at: no window in it"),
+        ("237779789", "ulica Brzostowskiego", "2026-05", "the end to the crossing, looked at: a blank gable hung with boards, which are left out"),
+        ("439610499", "ulica Rajgrodzka", "2024-09", "looked at: a blank old wall, patched and whitewashed"),
+        ("247029927", "ulica Nowomiejska", "2024-08", "the south-western gable, looked at: really blank, white plaster"),
+        ("440050079", "ulica Słowackiego", "2024-08", "looked at over the fence: a blank grey wall with a wavy top, as drawn"),
+        ("247013871", "ulica Nowomiejska", "2024-08", "the south-eastern side, looked at beside a spruce: level boards, no window seen"),
+        ("377719074", "ulica Młodości", "2024-09", "the side next to no. 26, looked at: really blank"),
+        ("439609617", "ulica Wiśniowa", "2024-08", "the long side, looked at over the hedge: blank red plaster under the silver roof"),
+        ("245272610", "aleja Wyszyńskiego", "2024-08", "the end behind the trees, looked at: blank but for a small opening near the top")):
+    blank(_way, _where, _date, _seen)
+
+
+def before(m):
+    """The store at Kościuszki in the old view: the glazed door of the laundry is of our time, so a timber door stands in its place."""
+    kept = []
+    for b in m["params"]["blocks"]:
+        s = [q[0] for q in b.get("outline_m") or []] if b.get("shape") == "panel" else []
+        if s and 5.3 < min(s) and max(s) < 7.1 and b["from_m"] > .3 and b["to_m"] < 2.8:
+            if max(s) - min(s) < 1.5:                                 # its panes
+                continue
+            b = dict(b, color="#6a4a36", top="#6a4a36", pattern="timber_upright")
+        kept.append(b)
+    m["params"] = dict(m["params"], blocks=kept)
+    m["evidence"] = "In the old view its door is a timber one, by guess. " + m["evidence"]
+
+
 def apply(entries):
     """Add the patches to the entries, with their source and what was seen."""
     done = 0
     for e in entries:
-        way = e["target"].rsplit("-", 1)[-1]
-        if way not in PATCHES or not e["target"].startswith("building-osm-way-"):
+        way = e["target"].removeprefix("building-").removeprefix("osm-way-")
+        if way not in PATCHES:
             continue
         f, where, date, seen = PATCHES[way]
         p = e["params"]

@@ -4544,6 +4544,9 @@ print("walls looked at again:", boki.apply(E))
 import wspolne_dachy  # noqa: E402
 
 print("halves put under one roof:", wspolne_dachy.apply(E))
+import dachy  # noqa: E402
+
+print("roofs mended:", dachy.apply(E))
 import karty  # noqa: E402
 
 print("walls after the monument cards:", karty.apply(E))

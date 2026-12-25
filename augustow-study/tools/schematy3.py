@@ -1,13 +1,22 @@
 """Buildings that took their look from the generic recipe, read off Street View of August and September 2024: the shop
-building at Wojska Polskiego 42b and 42c, the corner house with a turret at Wojska Polskiego 40D and the big house at
+buildings at Wojska Polskiego 42a, 42b and 42c, the corner house with a turret at Wojska Polskiego 40D and the big house at
 Rajgrodzka 82 seen across the gardens. The plans from the
 map, the eaves and ridges from the GUGiK surface model; walls that were not seen are guessed and say so."""
 from market import dates as _dates
 from market import writers
+from schematy8 import slab as plate
+from schematy11 import on
+from schematy12 import colors, wedge
+from schematy13 import face
+from schematy24 import leaf, lit
+from schematy26 import prism, tent
+from schematy33 import raised
+from wojska_rogi import glazed, pipe
 
 VIEW = {"name": "Google Street View, ulica Wojska Polskiego, September 2024, and ulica Rajgrodzka, August 2024 (looked at in a browser; visual reference only, not copied)",
         "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": "2024-09", "status": "Observed"}
-DATES = {"245844098": (1995, 2010, "shop building of yellow clinker with wall dormers"), "245844103": (1995, 2010, "shop building of yellow clinker with wall dormers"),
+DATES = {"245844098": (1995, 2010, "shop building of yellow clinker with wall dormers"), "245844103": (1995, 2010, "corner shop building of red brick with loggias in the cut corner"),
+         "245844101": (1995, 2010, "shop building of yellow clinker with wall dormers and a low hall behind"),
          "440236645": (1995, 2015, "large house with a half-hipped roof and solar panels"),
          "245848015": (1995, 2010, "shop building of clinker and render with a corner turret")}
 W = "#f1efe8"
@@ -29,50 +38,116 @@ def pane(at, w, a, b, frame, across=2, glass="#4d5a62", out=0.0):
     return parts
 
 
+def dormer(line, c, half, foot, shoulder, peak, wall, roof, frame, windows, deep, *, over=.35, thick=.2, case=None):
+    """A wall dormer standing on the plane of the wall `line` round the point c: its gable, two slopes that run back into the roof, its windows."""
+    k = (peak - shoulder) / half
+    b = [face(line, [(c - half, foot), (c + half, foot), (c + half, shoulder), (c, peak), (c - half, shoulder)], wall, out=.03, near=-deep, pattern="brick")]
+    for way in (-1, 1):
+        edge, low = c + way * (half + over), shoulder - k * over
+        run = [(edge, low), (c, peak), (c, peak + thick), (edge, low + thick)]
+        b.append(face(line, run if way < 0 else run[::-1], roof, out=.4, near=-deep - 1.2))
+    return b + lit(line, windows, frame, out=.05)
+
+
+def _aside(b, by):
+    """The same block moved along the front."""
+    c = dict(b, rect_m=[round(b["rect_m"][0] + by, 3), round(b["rect_m"][1] + by, 3), *b["rect_m"][2:]])
+    for key in ("line_m", "plan_m", "ridge_m"):
+        if key in b:
+            c[key] = [[round(q[0] + by, 3), *q[1:]] for q in b[key]]
+    if "ends_m" in b and b.get("axis") == "d":
+        c["ends_m"] = [[round(q[0] + by, 3), round(q[1] + by, 3), *q[2:]] for q in b["ends_m"]]
+    return c
+
+
+def red_corner(out):
+    """No. 42c: red-brown brick, its corner to the parking place of the supermarket cut off and opened by loggias."""
+    town, _ = writers(out, DATES, VIEW, "Street front read off Street View")
+    brick, roof, navy, orange, cream, white = "#b06a4e", "#9a4848", "#39424d", "#b8683f", "#dcb98e", "#efeeea"
+    F, S, C, B = ((0, -1.2), (16.8, -1.2)), ((.9, 12.8), (.9, 1.1)), ((.9, 1.1), (3.2, -1.2)), ((16.8, 12.8), (.9, 12.8))
+    b = [prism([(3.2, -1.2), (16.8, -1.2), (16.8, 12.8), (.9, 12.8), (.9, 1.1)], -.5, 12.0, brick, pattern="brick")]
+    b += [tent([(.4, -1.7), (16.8, -1.7), (16.8, 13.3), (.4, 13.3)], [(5.4, 2.9), (16.8, 2.9)], 11.9, 15.2, roof, under="#7a3a3a")]
+    b += dormer(F, 4.75, 1.65, 11.95, 13.35, 14.5, brick, roof, white, [(4.2, .8, 12.15, 13.35, 1), (5.3, .8, 12.15, 13.35, 1)], 2.6) + dormer(F, 14.5, 1.75, 11.95, 13.35, 14.5, brick, roof, white, [(13.85, 1.15, 12.15, 13.35, 2), (15.25, 1.15, 12.15, 13.35, 2)], 2.6)
+    b += dormer(S, 3.1, 1.6, 11.95, 13.35, 14.5, brick, roof, white, [(2.6, .75, 12.15, 13.35, 1), (3.6, .75, 12.15, 13.35, 1)], 3.0) + dormer(S, 8.8, 1.6, 11.95, 13.35, 14.5, brick, roof, white, [(8.3, .75, 12.15, 13.35, 1), (9.3, .75, 12.15, 13.35, 1)], 3.0)
+    pairs = [(t, .8, y, y + 1.6, 1) for t in (4.2, 5.2) for y in (5.2, 9.0)] + [(t, .8, y, y + .85, 1) for t in (7.9, 8.95) for y in (5.6, 9.45)] + [(11.35, .75, 9.0, 10.6, 1), (13.8, 1.2, 9.0, 10.6, 2), (15.35, 1.2, 9.0, 10.6, 2)]
+    b += lit(F, pairs, white, sill="#8a5442") + [on(F, 9.9, 16.75, 4.5, 8.0, orange, out=.03)] + lit(F, [(11.55, 2.5, 5.0, 7.2, 3), (14.7, 2.6, 5.0, 7.2, 3)], white, out=.06)
+    b += [on(F, 9.9, 16.4, 3.3, 4.4, navy, out=.14)] + glazed(F, 10.3, 12.8, .3, 3.1, white, "#56646c", 3, (2.3,), out=.06) + glazed(F, 13.4, 16.1, .3, 3.1, white, "#56646c", 3, (2.3,), out=.06) + glazed(F, 3.6, 6.5, .8, 3.0, "#3a3f44", "#5b6b78", 2, out=.06)
+    b += leaf(F, 8.4, 1.7, .1, 2.8, "#34383b", "#2a2d30", ((.06, .46, .08, .95), (.54, .94, .08, .95))) + [on(F, a, a + .55, y, y + .5, cream, out=.03) for a in (6.95, 9.25) for y in (.4, 1.4, 2.4)] + [on(F, 6.7, 6.85, .1, 11.9, "#5d3a34", out=.12, near=.02), on(F, .02, 16.75, 11.75, 11.95, "#6a3636", out=.45, near=.3)]
+    b += lit(S, [(t, .75, y, y + 1.6, 1) for t in (2.7, 3.7, 6.0, 8.3, 9.3) for y in (5.4, 9.2) if y > 6 or t > 5] + [(2.7, 2.4, 5.5, 7.4, 3)], white, sill="#8a5442") + [on(S, .3, 7.2, 3.7, 4.6, navy, out=.14)]
+    b += glazed(S, .6, 2.7, .4, 3.5, white, "#56646c", 2, (2.7,), out=.06) + glazed(S, 3.4, 6.0, .4, 3.5, white, "#56646c", 3, (2.7,), out=.06) + glazed(S, 7.7, 8.4, 1.0, 3.5, white, "#dfe3e3", 1, out=.06) + [on(S, 10.7, 10.85, .1, 11.9, "#5d3a34", out=.12, near=.02)]
+    for y in (4.75, 8.3):                                             # the loggias in the cut corner
+        b += [on(C, .15, 3.1, y, y + 2.75, cream, out=.03), on(C, .15, 3.1, y - .2, y, "#8d5a48", out=.75, near=0)] + leaf(C, 1.65, .9, y + .05, y + 2.15, white, None, ((.12, .88, .1, .92),)) + [on(C, .15, 3.1, y + v, y + v + .05, "#8a3f38", out=.73, near=.69) for v in (.1, .95)]
+        b += [on(C, .15 + .147 * k, .175 + .147 * k, y, y + .98, "#8a3f38", out=.72, near=.7) for k in range(21)]
+    b += [on(C, .3, 2.95, .05, 3.3, "#2f3336", out=.03), on(C, 1.0, 2.25, .1, 2.6, "#5b686f", out=.05), on(C, 1.6, 1.65, .1, 2.6, "#2f3336", out=.065, near=.03), on(C, .1, 3.15, 3.35, 4.4, navy, out=.14)]
+    b += lit(B, [(s, 1.2, y, y + 1.4, 2) for s in (2.5, 6.0, 9.5, 13.2) for y in (5.6, 9.2)], white) + [plate(.2, 16.7, 12.8, 14.8, -.4, 4.4, "#b9b4ab", top="#8d3f3c"), plate(0, 16.8, -1.27, -1.2, -.4, .1, "#8a857d")]
+    b += [plate(8.0, 8.8, 5.2, 5.9, 14.0, 16.0, "#a5614a", pattern="brick")]
+    from schematy15 import streets
+    from schematy33 import writer
+    writer(streets(out, DATES), "ulica Wojska Polskiego", "2024-09")(
+        "245844103", "Narożny dom z cegły z loggiami w ściętym rogu, ul. Wojska Polskiego 42c",
+        "a corner house of red-brown brick, three storeys and an attic under a red sheet roof: its corner is cut off and holds the shop door with two loggias "
+        "above, behind red-brown railings; narrow white windows in pairs, a broad first-floor glazing in a field of orange render over the shop windows, two "
+        "wall dormers with gables on each street side. The rear and the lowest parts behind the parked cars are guessed.",
+        [22.9735925, 53.8388096], 16.8, 15.0, colors(brick, roof, white, "#8a857d", door="#34383b"), b, cap=[5, 12, 3, 9], seen="the front, the corner and the southern side")
+
+
+def yellow_row(out):
+    """Nos. 42b and 42a: one front of yellow clinker over two glazed storeys, sand-coloured with blue frames in the south, anthracite beyond."""
+    clinker, sand, dark, sheet, blue, black, white = "#c9a765", "#cdb999", "#45484c", "#7a4a40", "#2f539a", "#2c2e31", "#efeeea"
+    pairs = [(1.95, 1.5, 10.6, 11.5, 1), (5.1, 1.4, 8.95, 10.35, 2), (7.4, 1.4, 8.95, 10.35, 2), (11.1, 1.4, 8.95, 10.35, 2), (13.8, 1.4, 8.95, 10.35, 2), (17.4, 1.4, 8.95, 10.35, 2),
+             (19.9, 1.4, 8.95, 10.35, 2), (23.7, 1.4, 8.95, 10.35, 2), (26.35, 1.4, 8.95, 10.35, 2), (29.85, 1.5, 10.5, 11.4, 1), (33.85, 1.4, 8.95, 10.35, 2)]
+    bays = [(.35, 2.9, 2), (3.6, 8.7, 4), (9.3, 15.0, 5), (15.7, 21.5, 5), (22.1, 27.8, 5), (28.4, 31.2, 3), (31.8, 36.1, 4)]
+    peaks, change = (6.4, 12.4, 18.6, 24.9, 33.7), 15.3
+
+    def part(a, z, back, rear, low):
+        F, B, w = ((0, -1.2), (z - a, -1.2)), ((z - a, back), (0, back)), z - a
+        b = [plate(0, w, -1.2, 4.5, -.5, 12.0, clinker, pattern="brick"), plate(0, w, 4.5, back, -.5, rear, clinker, pattern="brick")]
+        b += [wedge(-.02, w + (.25 if z > 30 else .02), -1.75, 4.5, 11.75, 11.95, 15.2, sheet), wedge(-.02, w + (.25 if z > 30 else .02), 4.5, back + .4, rear - .25, 15.2, rear + .1, sheet), plate(0, w, -1.8, -1.72, 11.75, 11.98, "#4a3f3b")]
+        for s0, s1, tone in ((max(a, 0), min(z, change), sand), (max(a, change), z, dark)):
+            if s1 > s0:
+                b += [on(F, s0 - a, s1 - a, .1, 8.05, tone, out=.03)]
+        for s0, s1, n in bays:                                       # a bay on the party line is drawn by the house that holds most of it
+            u, v = max(s0, a + .12) - a, min(s1, z - .12) - a
+            if v - u < 1.2:
+                continue
+            n = max(1, round(n * (v - u) / (s1 - s0)))
+            frame = blue if s0 < change else black
+            b += glazed(F, u, v, 4.75, 7.1, frame, "#64727a", n, out=.07) + glazed(F, u, v, .15, 3.45, frame, "#53616a", n, (2.6,), out=.07) + [on(F, u - .1, v + .1, 3.65, 4.6, "#a03c3a" if s0 < change else "#d9d7d0" if s0 < 28 else "#8d9296", out=.16)]
+        b += lit(F, [(s - a, *rest) for s, *rest in pairs if a + .7 < s < z - .7], white, sill="#a5854f")
+        for c in peaks:
+            if a + 1.6 < c < z - 1.6:
+                b += dormer(F, c - a, 1.45, 11.95, 13.3, 14.4, clinker, sheet, white, [(c - a, 1.9, 12.15, 13.25, 3)], 2.6)
+        b += lit(B, [(w * (k + .5) / 6, 1.2, y, y + 1.4, 2) for k in range(6) for y in ((5.6, 9.4) if low else (6.3, 9.4))], white)
+        return b + [pipe(F, s - a, .1, 11.8, "#4a3a34") for s in (7.95, 14.95, 21.8) if a < s < z]
+
+    from schematy15 import streets
+    from schematy33 import writer
+    put = writer(streets(out, DATES), "ulica Wojska Polskiego", "2024-09")
+    b = part(0, 19.7, 12.8, 13.2, False) + [plate(.1, 19.6, 12.8, 14.8, -.4, 5.4, "#b9ab8c", top="#6d6a66")]
+    put("245844098", "Dom handlowy z żółtego klinkieru z lukarnami, ul. Wojska Polskiego 42b",
+        "the southern half of a long shop building: shop windows below and a glazed first floor, sand-coloured render with blue frames for three quarters of its "
+        "length and anthracite panels beyond, a floor of yellow clinker with white windows in pairs above them, wall dormers with gables under a brown "
+        "sheet roof whose ridge stands close behind the front. The rear is a guess.",
+        [22.9737425, 53.8389459], 19.8, 14.9, colors(clinker, sheet, white, "#8a857d"), b, cap=[6, 14, 3, 9], seen="the front")
+    b = part(19.7, 36.6, 12.6, 13.0, True) + [plate(.2, 16.7, 12.6, 45.0, -.4, 4.45, "#cfc9bb", top="#74777a")] + lit(((16.7, 12.6), (16.7, 45.0)), [(3.0 + 4.6 * k, 1.6, 2.6, 3.5, 2) for k in range(7)], white) + lit(((.2, 45.0), (.2, 12.6)), [(4.0 + 6.0 * k, 1.6, 2.6, 3.5, 2) for k in range(5)], white)
+    b += [on(((16.9, -1.2), (16.9, 12.6)), 0, 13.8, .1, 8.05, dark, out=.03)] + [face(((16.9, -1.2), (16.9, 12.6)), [(0, 12.0), (13.8, 13.0), (5.7, 15.1)], clinker, out=.0, near=-.3, pattern="brick")]
+    b = [_aside(q, .5) for q in raised(b, -.4)]                      # one eave line: the ground is measured higher here; and the plan of the map runs half a metre under the neighbour
+    put("245844101", "Dom handlowy z klinkieru i grafitowych paneli z halą z tyłu, ul. Wojska Polskiego 42a",
+        "the northern half of the same shop building: two glazed storeys clad in anthracite panels, yellow clinker with white windows in pairs above them, "
+        "wall dormers with gables under a brown sheet roof, a blank end wall towards the wooden house; a long low hall with a flat roof runs back from it. The hall and "
+        "the rear are known from the height model only, their windows are guessed.",
+        [22.9738579, 53.8390905], 17.0, 45.0, colors(clinker, sheet, white, "#8a857d"), b, cap=[5, 12, 3, 9], seen="the front and the end wall at a slant")
+
+
 def entries(h):
     out = []
     town, _ = writers(out, DATES, VIEW, "Street front read off Street View")
 
-    # --- Wojska Polskiego 42c (left, south) and 42b (right, north): one long shop building of three storeys under a brown sheet
-    # roof, the top floor and five wall dormers in yellow clinker. 42c below it is faced in sand-coloured render with two wide
-    # first-floor windows in blue frames; 42b is clad in anthracite panels with four dark-framed windows. Shop windows below.
-    # Frame: t along Wojska Polskiego from the south, d into the plot westwards.
-    yellow, sand, dark, roof, blue, grey = "#cfae6a", "#cdb999", "#3c3e41", "#6a4a3e", "#2f539a", "#4a4c50"
-    eave, ridge = 10.0, 15.2
-
-    def shopblock(way, name, wide, deep, render, frame, upper, first, shops, dormers, anchor, look):
-        blocks = [slab(0, wide, -.06, 0, .25, 7.2, render)]                                            # ground and first floor facing
-        blocks += [slab(0, wide, -.12, 0, 7.15, 7.3, "#9a8a70")]                                        # a sill course under the clinker
-        for at, w in first:
-            blocks += pane(at, w, 4.6, 6.75, frame, 4, out=.06)
-        for at, w in upper:
-            blocks += pane(at, w, 8.0, 9.35 if w > .8 else 9.0, W, 2 if w > .8 else 1)
-        for a, b in shops:
-            blocks += [slab(a, b, -.1, 0, .2, 3.3, frame), slab(a + .08, b - .08, -.12, 0, .25, 3.2, "#56646c")]
-            blocks += [slab(a + (b - a) * k / 3 - .03, a + (b - a) * k / 3 + .03, -.14, 0, .25, 3.2, frame) for k in (1, 2)]
-        blocks += [slab(0, wide, -.3, 0, eave - .05, eave + .12, "#5a5550"), slab(0, wide, -.32, -.29, eave + .62, eave + .66, "#3a3a3a")]  # gutter, snow rail
-        blocks += [slab(k * .5, k * .5 + .03, -.32, -.29, eave + .12, eave + .62, "#3a3a3a") for k in range(int(wide / .5) + 1)]
-        town(way, name, look, dict(wall=yellow, side=yellow, gable=yellow, trim=yellow, plinth="#7d7a76", roof=roof, frame=W, door=grey, glass="#4d5a62"),
-             eave_m=eave, plinth_m=.25, walls="brick", anchors=dict(front=anchor), storeys=[], front=dict(bays_t_m=[], doors=[],
-             gables=[dict(t0_m=at - 1.45, t1_m=at + 1.45, eave_m=eave + 2.3, peak_m=eave + 4.0, kind="gable", trim=False, roof_color=roof,
-                          window=dict(width_m=1.7, height_m=1.05, sill_m=eave + .7)) for at in dormers]),
-             roof=dict(overhang_m=.35, parts=[dict(kind="gable", ridge="parallel", ridge_m=ridge, rect_m=[0, wide, 0, deep], color=roof)]),
-             facades=dict(left=dict(plain=True, openings=[]), right=dict(plain=True, openings=[]),
-                          back=dict(plain=True, openings=[dict(at_m=m, width_m=1.2, sill_m=s, height_m=1.3, frame=W) for m in (wide * .2, wide * .5, wide * .8) for s in (4.9, 8.0)])),
-             blocks=blocks)
-
-    shopblock("245844103", "Pawilon z lukarnami, ul. Wojska Polskiego 42c", 16.8, 15.0, sand, blue,
-              [(2.3, .8), (5.3, 1.1), (7.6, 1.1), (11.5, 1.1), (14.2, 1.1)], [(3.9, 7.0), (11.1, 5.6)], [(.4, 2.6), (3.0, 8.0), (8.4, 16.5)], [6.9, 13.3],
-              [22.9735925, 53.8388096],
-              "the southern half of a three-storey shop building: shop windows, a first floor in sand-coloured render with two wide windows in blue frames "
-              "of four lights, a top floor of yellow clinker with pairs of white windows, two wall dormers of the same clinker with gables to the street, "
-              "a brown sheet roof behind a snow rail. Seen from the street; the gable ends and the back are guesses.")
-    shopblock("245844098", "Pawilon z lukarnami, ul. Wojska Polskiego 42b", 19.9, 15.0, dark, "#2c2e31",
-              [(.9, 1.1), (3.4, 1.1), (7.2, 1.1), (9.8, 1.1), (13.1, .8), (17.1, 1.1)], [(2.2, 5.0), (7.5, 4.6), (12.0, 2.3), (16.3, 3.4)],
-              [(.3, 9.8), (10.2, 13.0), (13.4, 16.4), (16.7, 19.6)], [2.4, 8.4, 16.6], [22.9737425, 53.8389459],
-              "the northern half of the same shop building: ground and first floor clad in anthracite panels with dark-framed windows, the top floor "
-              "of yellow clinker with white windows, three wall dormers of clinker with gables to the street under the brown sheet roof. Seen from the "
-              "street; the gable ends and the back are guesses.")
+    # --- Wojska Polskiego 42c, 42b and 42a, one row of three storeys and an attic behind a parking strip. Frames: t along Wojska Polskiego from
+    # the south, d into the plot; the fronts stand 1.2 m nearer to the street than the map draws them. Eaves 12 m at the front and about 13 m at
+    # the back, the ridge 15.2 m only four metres behind the front (GUGiK surface model). Shop signs are left as plain bands.
+    red_corner(out)
+    yellow_row(out)
 
     # --- Rajgrodzka 82, seen only across the gardens from Rajgrodzka (August 2024): a large white house of two storeys and an attic under a
     # half-hipped roof of red sheet, solar panels over the southern slope, a gabled dormer on it, a balcony with a white rail in the eastern
