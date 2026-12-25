@@ -123,7 +123,7 @@ function doorWall(spans, ring, door) {
 // Plain steps from the floor behind a door down to the ground, as harness/front_doors.py chose them: a landing at the door, then a
 // flight straight out or along the wall to the left or right as seen from outside. Every step is a block without the
 // faces that the wall or the step above it hides.
-const stepRiser = .19, stepTread = .3, landingDepth = 1.1, stepWidth = 1.7, mostSteps = 12;
+const stepRiser = .19, stepTread = .3, landingDepth = 1.1, stepWidth = 1.7, mostSteps = 12, railFrom = 1, railHeight = .95, railWidth = .05;
 function doorSteps(side, spot, outside, floor, elevation, vertex) {
   const sign = side === 'left' ? 1 : side === 'right' ? -1 : 0;
   // `outside` turned by a quarter: to the left as seen from outside, in the plane with north up.
@@ -155,6 +155,27 @@ function doorSteps(side, spot, outside, floor, elevation, vertex) {
     const y = floor - i * (floor - foot) / count, from = (i - 1) * stepTread;
     if (sign) block(stepWidth / 2 + from, stepWidth / 2 + from + stepTread, 0, landingDepth, y, true);
     else block(-stepWidth / 2, stepWidth / 2, landingDepth + from, landingDepth + from + stepTread, y);
+  }
+  // Where the flight or a corner of the landing is more than a metre above the ground there is a plain handrail: along the open
+  // sides of the landing and down the flight.
+  if (floor - Math.min(foot, ...[-1, 1].map(s => ground(at(s * stepWidth / 2, landingDepth)))) <= railFrom) return;
+  const metal = new THREE.Color('#4d4f4e'), far = (count - 1) * stepTread, end = floor - far / stepTread * (floor - foot) / count;
+  const s1 = stepWidth / 2 - railWidth, d1 = landingDepth - railWidth, wide = new THREE.Vector3(along.x, along.y, 0), front = new THREE.Vector3(outside.x, outside.y, 0);
+  const rows = sign ? [[[-s1, .1, floor], [-s1, d1, floor], [s1, d1, floor], [s1 + far, d1, end]]]
+    : [-s1, s1].map(x => [[x, .1, floor], [x, d1, floor], [x, d1 + far, end]]);
+  // A bar is two crossed plates, so that it has a width from everywhere.
+  function bar(p, q, plates) {
+    for (const plate of plates) {
+      const w = plate.clone().multiplyScalar(railWidth / 2);
+      quad([p.clone().sub(w), q.clone().sub(w), q.clone().add(w), p.clone().add(w)].map(v => [new THREE.Vector2(v.x, v.y), v.z]), up, metal);
+    }
+  }
+  for (const row of rows) {
+    const feet = row.map(([s, d, y]) => new THREE.Vector3(at(s, d).x, at(s, d).y, y)), hands = feet.map(p => p.clone().setZ(p.z + railHeight));
+    for (let i = 1; i < row.length; i++) {
+      bar(feet[i], hands[i], [wide, front]);
+      bar(hands[i - 1], hands[i], [up, row[i][0] === row[i - 1][0] ? wide : front]);
+    }
   }
 }
 
