@@ -5330,6 +5330,8 @@ def _zabia(h):
         for a in (1.6, 4.4, 7.4):
             pane(o, "back", 12.0, a, a + 1.4, y + 0.85, y + 2.2, pine)
     o.block(0.6, 0.75, 1.2, 6.0, 9.9, 12.3, graphite)                               # the attic is sheathed in dark sheet on this side
+    o.block(0.72, 10.28, 6.1, 10.3, 10.0, 11.95, plaster)                          # the attic wall behind the front roof
+    o.block(10.0, 10.28, 1.02, 6.1, 10.0, 11.95, plaster)                           # and the blank wall on the right beside it
     o.box("front", -1.0, 9.95, 10.1, 0, 0.12, 0.2, 9.6, graphite)
     stack(o, 5.8, 4.4, 13.5, 15.7, (1.0, 0.6), "#8a8f92")
     add(o, 440236489, "Dom z podcieniem i loggiami, ul. Żabia 20", [22.9760569, 53.8432885], [[0.7, 10.3, 1.0, 12.0]],

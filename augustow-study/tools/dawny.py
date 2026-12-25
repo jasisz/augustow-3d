@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import bialy_domek
+import boki
 import dluga
 import kasyno
 import mlyn
@@ -718,6 +719,8 @@ def main():
             m.update(name="Dom Turka, ul. 3 Maja 16", params=rozebrane.turek(m["params"]), evidence=rozebrane.TUREK + m["evidence"])
         elif way == str(bialy_domek.WAY):
             m.update(params=dict(m["params"], **bialy_domek.house(joinery(), old=True)), evidence=bialy_domek.OLD + m["evidence"])
+        elif way == "440236838":
+            boki.before(m)
         elif way in z_wiezy.BEFORE:
             z_wiezy.BEFORE[way](m)
         elif way in widok.BEFORE:

@@ -721,3 +721,13 @@ Zrobione w „Dziś”: położenie z mapy uzbrojenia terenu (KIUT), rodzaj z mi
 - [x] Korony z gałązek na siedmiu słupach dziedzińca i parkingu Urzędu Miejskiego, Młyńska 35 (miejsce podał właściciel; które dokładnie słupy, to odczyt ze zdjęcia).
 - [x] Napis #AUGUSTÓW na północnym brzegu Netty (tools/napis.py, węzeł OSM 9941109811): różowy hasztag i białe litery podświetlone od dołu. Pominięte: drobne IS THE FUTURE i zmieniające się rysunki na literach.
 - [x] Ozdoby na słupach ulic, ze zdjęć właściciela z grudnia 2026 (tylko do wglądu): gwiazda z zasłoną świateł na Wojska Polskiego, śnieżynka z żaglem na 3 Maja, korony na Mostowej, kratownice pod skrzydłami i druga girlanda po stronie kamienic na Rynku. Co drugi słup z każdej strony; na Wojska Polskiego od Rynku do Ronda Solidarności (podał właściciel), na 3 Maja i Mostowej zasięg jest zgadnięty.
+
+## Runda 40: poprawki stojących modeli (2026-12-25)
+
+- [x] Ślepe ściany widoczne z ulic, zmierzone na zbudowanej scenie i obejrzane w Street View (tools/boki.py, tools/schematy3.py). Wynik każdej obejrzanej ściany: heritage/sprawdzone-sciany.json; ścian „blank” i „hidden” nie trzeba sprawdzać drugi raz.
+- [x] Usterki dachów wspólne dla wielu modeli (tools/dachy.py): skrzyżowane połacie, ściany wystające nad własny dach, szpary pod poddaszem.
+- [x] Wojska Polskiego 42a, 42b i 42c narysowane od nowa: 42c to narożny dom z czerwonej cegły, 42a był pomylony z 42b.
+- [ ] Brakujące lukarny: Młodości 38B (377719044) i Jeziorna 1 (440039938).
+- [ ] Bobrowa 5 (440236410): dach nad wykuszem jest cały prawie czarny, a opis mówi tylko o czarnej krawędzi. Do sprawdzenia na zdjęciu.
+- [ ] Krzewy, których korony wiszą 0,5–1 m nad ziemią, przy około 40 domach.
+- [ ] Ślepe ściany przy mniejszych ulicach, jeszcze nieobejrzane: około 500, w większości garaże, szopy i hale.
