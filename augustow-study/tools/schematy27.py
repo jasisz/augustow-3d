@@ -127,7 +127,6 @@ def entries(h):
     mazurska(street)
     kwasna(street)
     komunalna(street)
-    limanowskiego_shed(street)
     for e in unlined(out):
         finish(e)
         e["params"]["blocks"] = settle(clear(e["params"]["blocks"], e["params"]["colors"]))
@@ -674,8 +673,8 @@ def piaskowa(street):
     b = gabled(11.1, 12.7, (4.6, 4.5), (5.4, 9.6), peach, claret, base=4.2, front=.7, over=.85, out=.95, verge="#7a2830") + saddle(8.0, 13.5, 5.6, 8.0, 12.7, 6.0, 7.9, 4.6, 4.2, peach, claret, 1.4, (0, .6)) + seams(8.6, 14.0, 4.3, 8.0, 4.96, 7.9, "#7a2830", .55) + [q for k in range(1, 20) for d in [-.2 + .68 * k] for q in (pitch(-.8, 3.95, 5.4, 9.68, d - .02, d + .02, "#7a2830", .16), pitch(5.4, 9.68, 11.9, 3.85, d - .02, d + .02, "#7a2830", .16)) if d < 12.6]
     b += lit(G, [(1.75, .8, 5.0, 6.1, 1), (7.1, .85, 4.9, 6.1, 2)], WHITE) + lit(G, [(4.0, .85, 4.9, 6.1, 1)], WHITE) + leaf(G, 4.9, .85, 3.55, 6.1, WHITE, WHITE, ((.15, .85, .1, .95),)) + dish(3.2, -.05, 6.8, .42) + [slab(2.7, 7.6, -.5, .7, 3.2, 3.42, peach)] + basketrail(2.75, 7.55, -.5, .7, 3.42, umber, 1.0, .1) + lit(G, [(8.8, 1.6, 1.2, 2.6, 2)], WHITE, sill=umber)
     b += [slab(0, .35, .7, 1.05, 0, 4.2, peach), slab(.35, 2.8, .7, .95, 2.7, 4.2, peach), slab(0, 2.8, .6, 2.5, 0, .4, "#a55a48")] + grid(((.35, .75), (2.8, .75)), 0, 2.45, .4, .9, "iron", umber) + leaf(((0, 2.5), (2.8, 2.5)), 1.5, .95, .4, 2.5, "#5a3a2c", WHITE)
-    b += lit(((2.8, 2.5), (5.1, .1)), [(2.4, .9, 1.2, 2.6, 1)], WHITE) + lit(((5.1, .1), (6.6, 0)), [(.75, 1.1, 1.2, 2.6, 2)], WHITE) + lit(L, [(3.0, 1.3, 1.2, 2.6, 2), (6.8, 1.3, 1.2, 2.6, 2)], WHITE) + lit(((13.5, 7.5), (13.5, 12.7)), [(2.5, 1.3, 1.2, 2.6, 2)], WHITE) + lit(((13.5, 7.5), (13.5, 12.7)), [(2.3, 1.8, 3.6, 5.8, 3)], "#b5683a") + [slab(13.5, 14.9, 7.6, 12.6, 3.3, 3.5, peach), slab(14.75, 14.95, 7.6, 12.6, 3.3, 3.95, peach)] + grid(((14.9, 7.7), (14.9, 12.5)), 0, 4.8, 3.95, .6, "iron", umber) + grid(((13.5, 7.65), (14.9, 7.65)), 0, 1.4, 3.5, 1.0, "iron", umber) + lit(((13.5, 12.7), (0, 12.7)), [(6.9, .7, 3.8, 5.2, 1), (8.6, 1.0, 4.3, 5.8, 1), (6.6, .7, 7.2, 7.9, 1)], WHITE) + [slab(5.4, 14.8, 12.72, 15.8, 0, 2.6, claret, pattern="timber_upright"), sheet(5.2, 15.0, 12.7, 16.1, 3.1, 2.55, claret, over=0, thick=.1)] + foot((F, L, R), .35, umber) + [q for d in (3.4, 4.4, 6.4) for q in [slab(7.4 + .0, 7.55, d, d + .15, 7.4, 8.4, "#7a2830")]]
-    b += lane((15.4, 5.0), (15.5, 12.8), "iron", "#2f2a2c", "#a55a40", ("#a55a40", .4), 1.3, 2.6, "#8a4a36", wide=.45) + lane((15.5, 12.8), (16.0, 18.4), "iron", "#2f2a2c", "#a55a40", ("#a55a40", .4), 1.3, 2.8, "#8a4a36", wide=.45) + net((16.0, 18.6), (17.9, 29.0), "#4a3c3a", high=1.4, gap=2.6, base=("#a5a298", .2)) + [q for k in range(9) for q in cypress(14.9 + .2 * k, 18.6 + 1.2 * k, 1.0, 2.7 + .2 * ((k * 3) % 4), ("#4d7a2a", "#5a8a30", "#436a26"))]
+    b += lit(((2.8, 2.5), (5.1, .1)), [(2.4, .9, 1.2, 2.6, 1)], WHITE) + lit(((5.1, .1), (6.6, 0)), [(.75, 1.1, 1.2, 2.6, 2)], WHITE) + lit(L, [(3.0, 1.3, 1.2, 2.6, 2), (6.8, 1.3, 1.2, 2.6, 2)], WHITE) + lit(((13.5, 7.5), (13.5, 12.7)), [(2.5, 1.3, 1.2, 2.6, 2)], WHITE) + lit(((13.5, 7.5), (13.5, 12.7)), [(2.3, 1.8, 3.6, 5.8, 3)], "#b5683a") + [slab(13.5, 14.9, 7.6, 12.6, 3.3, 3.5, peach), slab(14.75, 14.95, 7.6, 12.6, 3.3, 3.95, peach)] + grid(((14.9, 7.7), (14.9, 12.5)), 0, 4.8, 3.95, .6, "iron", umber) + grid(((13.5, 7.65), (14.9, 7.65)), 0, 1.4, 3.5, 1.0, "iron", umber) + lit(((13.5, 12.7), (0, 12.7)), [(6.9, .7, 3.8, 5.2, 1), (8.6, 1.0, 4.3, 5.8, 1), (6.6, .7, 7.2, 7.9, 1)], WHITE) + foot((F, L, R), .35, umber) + [q for d in (3.4, 4.4, 6.4) for q in [slab(7.4 + .0, 7.55, d, d + .15, 7.4, 8.4, "#7a2830")]]
+    b += lane((15.4, 5.0), (15.5, 12.8), "iron", "#2f2a2c", "#a55a40", ("#a55a40", .4), 1.3, 2.6, "#8a4a36", wide=.45) + net((16.0, 18.6), (17.9, 29.0), "#4a3c3a", high=1.4, gap=2.6, base=("#a5a298", .2)) + [q for k in range(9) for q in cypress(14.9 + .2 * k, 18.6 + 1.2 * k, 1.0, 2.7 + .2 * ((k * 3) % 4), ("#4d7a2a", "#5a8a30", "#436a26"))]
     b += [q for k in range(11) for t in [-3.6 + 1.52 * k] for q in cypress(t, -2.7 - .02 * k, 1.75, 4.1 + .25 * ((k * 3) % 4), ("#5a8a30", "#6a9a3a", "#4d7a2a"))]
     jun("440049561", "Brzoskwiniowy dom za ścianą żywotników, ul. Piaskowa", "a peach-coloured house under claret seamed sheet, two gables at right angles: three white windows and a balcony door look over a wall of tall thujas, a white dish between them; a balcony with a bellied rail lies on a many-sided bay below.",
         [22.9505833, 53.8520315], 13.5, 12.7, colors(peach, claret, WHITE, umber, chimney="#8a5a48"), 4.15, b, cap=[.2, 10.9, 2.7, 12.5], low=[(-1, 2.78, -1, 2.5, .05), (2.78, 8, -1, .7, 3.2)], seen="the gable above the hedge in June 2019 and, in July 2012, the lower floor from the meadow")
@@ -1283,22 +1282,6 @@ def komunalna(street):
     b += [slab(12.6, 22.0, -1.6, -1.0, 0, .35, "#a58a68"), slab(23.0, 24.4, -1.4, -.9, .4, .5, "#7a5a44"), slab(23.0, 24.4, -.95, -.9, .5, .9, "#7a5a44")] + [q for t, d, w, y in ((4.0, -1.9, 3.4, 8.6), (9.9, -2.2, 3.4, 8.0)) for q in cypress(t, d, w * .75, y, ("#5f7a38", "#6d8840", "#547032"))]
     aug("430332410", "Niski warsztat w głębi placu, ul. Komunalna", "a low rendered workshop at the back of the paved yard under pale corrugated sheet: a file of small three-part windows just below the eave, a grey gate, solar panels at the left, two old thujas and a great lime before it.",
         [23.0088949, 53.8565911], 25.3, 16.4, colors(wheat, "#aeb6ba", WHITE, "#b5a88c", chimney="#a5563c"), 3.85, b, facades=dict(front=dict(plain=True)), seen="the middle of the front between the trees; the rest continues the same pattern")
-
-
-DATES["439594777"] = (1950, 1975, "timber shed under rusting sheet")
-
-
-def limanowskiego_shed(street):
-    """The shed across the street from number 30."""
-    jul = houses(street("ulica Limanowskiego", "2012-07"))
-    bark, zinc = "#4a3430", "#aab2b2"
-    F, L, R = wall(12.0), left(5.7), side(12.0, 5.7)
-    b = [sheet(-.4, 12.4, -.7, 5.7, 2.42, 5.1, zinc, over=0, thick=.1), slab(-.4, 12.4, -.78, -.7, 2.3, 2.5, "#7a3a38"), wedge(0, 12.0, 0, 5.7, 2.4, 2.7, 5.0, bark)] + seams(-.4, 12.4, -.7, 5.7, 2.34, 5.02, "#8f9898", 1.05)
-    b += [sheet(round(1.4 + 2.1 * i + .12 * (j % 2), 3), round(1.4 + 2.1 * i + .12 * (j % 2) + .22, 3), d, d + .3, 2.42 + .41875 * (d + .7) + .11, 2.42 + .41875 * (d + 1.0) + .11, "#a5653c", over=0, thick=.03) for i in range(6) for j, d in enumerate((.2, 1.1, 2.0, 2.9, 3.8, 4.7)) if (i * 5 + j * 3) % 7 != 2]
-    b += [on(F, 2.6, 5.6, .05, 2.3, "#33292a", out=.05, pattern="timber_upright"), on(F, 5.7, 8.8, .05, 2.3, "#33292a", out=.05, pattern="timber_upright"), on(F, 5.62, 5.68, .05, 2.3, "#201a1b", out=.06)] + [on(q, 0, z, .12 + .32 * k, .15 + .32 * k, "#3a2826", out=.02) for q, z in ((F, 2.5), (L, 5.7), (R, 5.7)) for k in range(8)] + [on(F, 8.9, 12.0, .12 + .32 * k, .15 + .32 * k, "#3a2826", out=.02) for k in range(8)]
-    b += lane((-9.0, -.1), (-.2, -.1), "boards", "#4a3230", None, None, 1.9, 2.4) + clump(-3.0, 1.6, 3.0, 2.2, "#6d8c44", "#7a9a4c")
-    jul("439594777", "Szopa pod rdzewiejącą blachą, ul. Limanowskiego", "a low shed of dark level boards with a double gate of upright planks under one long slope of grey seamed sheet, the rust coming through in rows of spots; a brown board fence beside it.",
-        [22.9991965, 53.8371071], 12.0, 5.7, colors(bark, zinc, WHITE, "#5a4a44"), 2.35, b, walls="timber", seen="the side of the street")
 
 
 # Walls away from the front that a street still shows from afar and no picture does: guessed windows, at the heights of those that were seen,

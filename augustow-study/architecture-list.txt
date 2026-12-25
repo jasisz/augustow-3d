@@ -10,6 +10,7 @@ building-bdot-1fdcc428-cb77-24ad-e053-ca2ba8c0e5de 5b67937b1cae Budynek gospodar
 building-bdot-1fdcc428-d142-24ad-e053-ca2ba8c0e5de 6d9991f18b7b Biały domek przy parkingu, ul. Marii Konopnickiej
 building-bdot-1fdcc428-d3ce-24ad-e053-ca2ba8c0e5de 191e45ace01c Liliowy dom z wciętym balkonem, ul. Kozi Rynek
 building-bdot-3099079c-b59c-4a97-8c0e-e3c31892be0a 56f1af12b846 Biały dom przyrośnięty do starszego, ul. Jasna
+building-bdot-32630a73-fe01-48e0-99dd-0adfae71b2f4 1f0ec190d442 Dom gospodarczy pod grafitową blachą, ul. Orla
 building-bdot-51aabec9-e4ea-48c1-89ad-6b8732e64488 d2aa6f6f8ba5 Nowoczesny dom z przeszklonym narożnikiem, ul. Kwaśna 11
 building-bdot-548c1c05-48c1-4e01-926d-763731c9a270 704755132c3c Garaż z zadaszonym tarasem przed białym domem, ul. Sasankowa 2
 building-bdot-64a22e41-f232-4ebe-b31f-ed2f21aa8b7c b112dea3bf4e Ochrowy dom pod skośnym dachem, ul. Wypusty 69
@@ -30,27 +31,48 @@ building-bdot-fddb8daa-8dbc-4020-b388-9ce2e201d592 70a95b2be2a7 Grafitowa hala w
 building-bdot-fff1eca5-1e17-4b4d-9762-21de4871066c 2349ec6cd33d Wiata pod stromą połacią, ul. Wiśniowa
 building-gugik-757070-673725 ba0d2e798213 Biała hala z płyt przy ul. Rajgrodzkiej
 building-gugik-757611-673871 77440e5acd22 Długa szopa z bordowej blachy, ul. Pensjonatowa
+building-gugik-757619-673920 1e21f8dbde91 Brązowy garaż blaszany na placu budowy, ul. Pensjonatowa 17
+building-gugik-759749-672515 d42b14f8f567 Bordowa wiata z blachy, ul. Piaskowa 12
 building-gugik-759974-669762 2da3171455ca Rząd kontenerów przy ul. Usługowej
 building-gugik-759980-672480 99fd366e73c8 Namiot baru obok schodów, ul. Rajgrodzka 121
 building-gugik-760009-669721 3e62ef6cbbb9 Kontenery za skarpą, ul. Usługowa
+building-gugik-760046-669623 33663d57a786 Ocynkowany garaż na pustej parceli, ul. Usługowa
+building-gugik-760050-672509 c927e915828c Grafitowy garaż z ceglastym okapem, ul. Wiśniowa 109
+building-gugik-760053-672483 9db665332392 Szopa w bluszczu przy ul. Wiśniowej 105
 building-gugik-760076-672471 8d7686dc8756 Wiata i skład z białych pustaków, ul. Wiśniowa 103
+building-gugik-760093-672546 97f50078d35f Długa przybudówka z desek, ul. Wiśniowa
+building-gugik-760146-672442 10a3e52e3482 Czerwona szopa z daszkiem nad oknem, ul. Wiśniowa 91
+building-gugik-760228-672399 b771949943c3 Ciemna stodółka z desek przy chodniku, ul. Wiśniowa
+building-gugik-760252-672245 3ccd494d33ec Szara szopa przy drodze, ul. Glinki
 building-gugik-760322-672333 41cc3e300e3a Wiata z brązowej blachy i wikliny, ul. Wiśniowa 54
 building-gugik-760330-672425 1ed513ddcabb Dwie niskie szopy z bordowej blachy, ul. Jagodowa
 building-gugik-760336-671944 23b84b8430b9 Szopa w gospodarstwie, między ul. Zakole i Żurawią
 building-gugik-760352-672319 ea2a0cac874f Szopa z surowych desek i drewutnia, ul. Wiśniowa 55
 building-gugik-760369-671801 60e8beaf1f8c Czarna wiata z białym schowkiem, ul. Wilcza
 building-gugik-760403-672287 3db4616868f8 Garaż pod skośnym dachem z podcieniem, ul. Wiśniowa 53
+building-gugik-760412-672281 f403d417aa97 Warsztacik z szarej blachy z pasem okien, ul. Wiśniowa
 building-gugik-760507-672216 46da918c22bc Przeszklona dobudówka, ul. Wiśniowa
 building-gugik-760513-672021 c8c657245ecb Garaż z desek pod jasną blachą, ul. Zielona 7
 building-gugik-760549-672193 3a70573e914c Skład z szarej blachy, ul. Wiśniowa
 building-gugik-760849-672396 adb02c9576f2 Szopka z niebieskawej blachy, ul. Wrzosowa 1
 building-gugik-760869-672552 9e65eba0718e Dwa garaże pod niskimi szczytami, ul. Kręta
+building-gugik-760883-672540 450fe98bf57b Płaska szopa z bordowych desek, ul. Kręta
+building-gugik-760930-672508 a39b46c52cea Szary garaż pod brązową blachą, ul. Kręta
 building-gugik-760941-670752 e4508cd14346 Altana pod strzechą, ul. Ziemiańska 1
+building-gugik-760951-672353 171390ec0073 Wysoka czarna szopa z bramką, ul. Łąkowa
+building-gugik-760997-672973 eddc3370918b Szopa z rdzawej blachy i plecionki, ul. Konarskiego
+building-gugik-761005-672685 615be42fcc7e Wiata z kratami, ul. Borki
 building-gugik-761010-672361 f581c57244bf Szopa z łat, ul. Nowomiejska 100
 building-gugik-761044-673074 5335c81e4677 Wiata z ciemnego drewna, ul. Nadrzeczna 139B
+building-gugik-761083-673060 e2d8df55c797 Letnia altana z szarej blachy, ul. Nadrzeczna 137
 building-gugik-761087-672489 3fee224791b7 Ogrodowa szopa z bejcowanych desek, ul. Złota
+building-gugik-761087-673076 5c76ba71db1a Przybudówka pod starym eternitem, ul. Nad Nettą 24
+building-gugik-761151-671629 d7b84475f2d6 Blaszany garaż za żywopłotem, ul. Kwaśna
 building-gugik-761167-671621 b84d2331a68e Stacja transformatorowa w krzakach, ul. Kwaśna 34
 building-gugik-761182-669998 4438d9b5d605 Skład drewna za białym murem, ul. Słowackiego
+building-gugik-761252-671410 e22262c4fff9 Fioletowo-szary domek z paneli i desek, ul. Polna
+building-gugik-761315-670433 da0a12c5eac1 Rząd komórek z praniem na sznurze, ul. Rosiczkowa
+building-gugik-761359-672279 184300e0cec1 Kremowy domek z czarnym okapem, ul. Dąbrowskiego
 building-gugik-761455-672109 01a5562dc813 Garaż z rdzawą bramą, ul. Kwaśna 2
 building-gugik-761476-671821 93002b61ee06 Blaszany magazynek na rogu podwórza, ul. Szkolna 6
 building-gugik-761521-670260 c1d2134b4d22 Opuszczone szopy pod rdzawą blachą, ul. Torfowa
@@ -59,31 +81,57 @@ building-gugik-761694-670796 b11bf8c1f83c Szopa pod zielonym dachem, ul. Storczy
 building-gugik-761706-671027 d0ed92b851ce Biała stacja transformatorowa, ul. Mickiewicza 25
 building-gugik-761740-671050 00419f995f0d Mały biały lokal pod blokami, ul. Mickiewicza 23a
 building-gugik-761790-671769 77575504db19 Budka z pamiątkami, ul. Mostowa
+building-gugik-761866-670221 210ee037f569 Biały garażyk pod niebieskawą blachą, ul. Widłakowa
 building-gugik-761903-670661 21344f4a6bab Siedem blaszanych garaży, ul. Pełnikowa
 building-gugik-761905-670409 6533807cbe96 Stacja transformatorowa przy rondzie, ul. Konwaliowa
 building-gugik-761910-670207 f8a4756200f4 Brązowa szopa z desek, ul. Widłakowa
 building-gugik-761911-671993 49d4f8132a45 Letnia sala smażalni ryb, ul. Mostowa
 building-gugik-762135-672147 37ada38efebb Biały pawilonik, ul. Portowa 62
 building-gugik-762232-671172 4e0b48ca6426 Drewniany pawilon o dwóch szczytach, ul. Śródmieście
+building-gugik-762452-670435 e296ee8a4672 Szopa z rudych desek w dzikim winie, ul. Bobrowa
 building-gugik-762501-672325 b499a490a80e Biała wiata garażowa z kratką, ul. Zacisze 5
 building-gugik-762533-670487 4f541e5d6441 Szopa ze starych i nowych desek, ul. Rysia
 building-gugik-762690-670761 0952c8d11e8b Szklarnia w ogrodzie przy ul. Sasankowej
 building-gugik-762699-671103 fbe9d5f8decc Wiata pod dachówką, ul. Ramotowskiego 27
+building-gugik-762716-671517 e45e5ebf0ea3 Biała stacja transformatorowa wśród sosen, ul. Stawy
+building-gugik-762741-670725 5a725a9b825a Drewutnia pełna szczap, al. Zawilcowa
 building-gugik-762759-671112 d76969d28877 Długa drewniana dobudówka, ul. Wybickiego
+building-gugik-762810-671329 98d026234be8 Pomarańczowy garaż ze skośnym dachem, ul. Retmańska
 building-gugik-762839-671342 40c7b1a93020 Komórka z trzema drzwiami, ul. Retmańska 1
+building-gugik-762851-671370 92f14228a332 Miodowy domek z desek na rogu, ul. Retmańska
 building-gugik-762855-671456 afa093adc25d Dwa garaże pod różnymi dachami, ul. Waryńskiego
+building-gugik-762874-670497 ee0a8502975e Nowa wiata z jasnych desek, ul. Pagórek
 building-gugik-762879-671245 030e7f16caca Skład z pustaków i płyt, ul. Limanowskiego
+building-gugik-762901-671152 73bbb75b2186 Wiata z szopą z jasnych desek, ul. Lelewela
 building-gugik-762943-671164 474ab5d048d1 Wiata z drewnianą bramą i budką, ul. Proletariacka
 building-gugik-762952-671142 212b769eb091 Garaż i drewutnia z pomarańczowymi wrotami, ul. Proletariacka
+building-gugik-762955-671287 8cf1a9811b71 Brązowa szopa z drabinami, ul. Ludowa 23
 building-gugik-762956-670968 fdf2d57eccf1 Garaż pod grafitową blachą, ul. Kanałowa
 building-gugik-762969-671029 732cce18e4b6 Piętrowy budynek gospodarczy za żywopłotem, ul. Gajowa
 building-gugik-762983-671243 fb305d88d575 Podwójny garaż pod czterospadowym dachem, ul. Proletariacka 18
+building-gugik-762992-671265 2ee48d4deb0a Kremowa stacja transformatorowa na rozstaju, ul. Ludowa
+building-gugik-762993-670958 6e538be06a7e Garaż pod czerwoną blachą, ul. Gajowa
+building-gugik-762995-671698 283ec5ac1692 Szopa zarośnięta winem, ul. Piwna
+building-gugik-763014-671018 bc31c161fd48 Czarna szopa z krzywym dachem, ul. Limanowskiego
 building-gugik-763054-671615 3cfd68fd35e8 Garaż z desek, ul. Pamięci Narodowej 4
+building-gugik-763112-671607 0a31adc4910d Wiata na drewnianych słupach, ul. Przemysłowa
+building-gugik-763124-670988 01b1c214c9cf Złota szopa z kratą, ul. Sarnia
+building-gugik-763219-671068 2bac02758589 Biała przepompownia, ul. Myśliwska
+building-gugik-763229-670938 38e13761000d Budynek w winorośli z wiatraczkiem, ul. Wiklinowa
+building-gugik-763256-673419 6e277c3b188c Drewniany daszek ze stolikami przed sklepem, al. Wyszyńskiego
+building-gugik-763291-671015 09d88871b647 Biała pergola w ogrodzie, ul. Wiklinowa
+building-gugik-763415-670909 6acaa32dd1a7 Jasny domek z długim okapem, ul. Waryńskiego
 building-gugik-763457-670925 cb491c5b4465 Garaż z zadaszonym tarasem, ul. Perstuńska
 building-gugik-763855-672832 6b18cf9f7c61 Rząd garaży z żółtymi wrotami, ul. Tytoniowa
+building-gugik-764406-672974 887f6f3a0024 Czerwonobrązowy domek z podcieniem, ul. Kolejowa 10
 building-gugik-764795-673139 a5075193a90d Stara drewniana szopa pod papą, ul. Robotnicza
+building-gugik-764838-673285 29d795269b97 Brązowy domek przy zakręcie, ul. Jeziorna 41
+building-gugik-764863-673275 51c1045ac694 Smołowana szopa z różowymi drzwiami, ul. Jeziorna 39
+building-gugik-764985-673045 d78bb30d9d09 Leśna szopa z łamanym dachem, ul. Klubowa 20
 building-gugik-765131-672898 33156bc71173 Altana z otwartym drewnianym szczytem, ul. Świerkowa 13
 building-gugik-765290-673046 34015f7823e1 Blaszana szopa za murem z polnych kamieni, ul. Jesionowa
+building-gugik-767648-674336 880c5df85ffe Szopa pod turkusową blachą, Wojciech 3
+building-gugik-767682-674343 6633d87253fd Długa szopa z szarymi wrotami, Wojciech 5
 building-osm-way-1015839581 9a2e64cf55e5 Myjnia bezdotykowa, ul. Arnikowa 12a
 building-osm-way-1029015188 54ddd457b588 Biały blok na łuku ulicy, ul. Turystyczna 12A
 building-osm-way-1034202756 0918b275758f Brzoskwiniowy dom z daszkiem na zastrzałach, ul. Czereśniowa
@@ -201,7 +249,7 @@ building-osm-way-1104997318 03768ac0a953 Dom malowany w kwiaty, Wojciech 7
 building-osm-way-1104997321 52462a31c62f Dom z tarasem na wykuszu, Wojciech 28
 building-osm-way-1104997327 be8faf26327a Dom z brązowych bali ze złotymi oknami, ul. Studzieniczna 5
 building-osm-way-1104997332 77cf330c9272 Biały dom z cegły silikatowej, ul. Studzieniczna 1
-building-osm-way-1104997333 496f637da3e9 Budynek gospodarczy z czerwonym kominkiem, Wojciech 3
+building-osm-way-1104997333 42948944b7e3 Budynek gospodarczy z czerwonym kominkiem, Wojciech 3
 building-osm-way-1104997337 082b5e6d3f4c Leśniczówka z kolumnowym gankiem, Szosa do Sejn
 building-osm-way-1104997343 23dbd7d79ae1 Dom z oszkloną werandą, Wojciech 22
 building-osm-way-1104997345 46c074d685d9 Lewa połowa długiego drewnianego domu, Wojciech 24
@@ -218,7 +266,9 @@ building-osm-way-1106005587 9ce71105aa68 Dom w grafitowym tynku z oknem na dwa p
 building-osm-way-1106005589 a834b68749d0 Biały dom pod grafitową dachówką z kwiatami na balkonie, ul. Młodości 72
 building-osm-way-1106005595 d3197d198b2c Dom z łukowym oknem nad wejściem, ul. Malinowa 4
 building-osm-way-1106005601 774f6cee4dd5 Niski waniliowy dom z daszkiem z czerwonych desek, ul. Wilcza
+building-osm-way-1106005602 d624b291ba6c Dom pod zieloną dachówką w głębi, ul. Glinki
 building-osm-way-1106005609 eb0d181f6d5f Dom z lukarną ścienną na bocznej połaci, ul. Jasna
+building-osm-way-1106005614 258419d9079f Domek ogrodowy obity morską blachą, ul. Czereśniowa
 building-osm-way-1106005615 dfa3069bfaaa Brązowy drewniany dom z zielonymi narożnikami, ul. Żywiczna 1
 building-osm-way-1106005629 e8bf288b87d0 Biały dom z czarnymi oknami za bluszczowym płotem, ul. Słoneczna 14
 building-osm-way-1106005638 6c2612d797e9 Biała willa pod granatowym dachem, ul. Rajgrodzka 89A
@@ -268,7 +318,9 @@ building-osm-way-1106005782 494fd83356c7 Garaż z bordowymi bramami, ul. Piaskow
 building-osm-way-1106005783 d78b83183605 Jasny dom z oknem w ganku, ul. Glinki 24
 building-osm-way-1106005784 bb808dc493eb Kremowy dom z pomarańczowymi pasami, ul. Glinki 26
 building-osm-way-1106005792 fafcc1e5d22e Biały dom z ciemnym dachem na rąbek, ul. Glinki 22
+building-osm-way-1106005804 8edf93b98c1e Mała stodoła pod blachą, ul. Bazaltowa
 building-osm-way-1106005805 2dcf6879184d Dom z nieotynkowanej cegły z białą opaską, ul. Raczkowska 21
+building-osm-way-1106005810 b28c624357dd Stodoła w polu pod jasnozieloną blachą, ul. Bazaltowa
 building-osm-way-1106006084 530a91453e83 Drewniana hala portu, część od rzeki, ul. Kilińskiego
 building-osm-way-1106006086 f6af7ce23bba Nowe skrzydło za pomarańczowym domem, ul. Partyzantów 1
 building-osm-way-1106006087 b2d5d33eca61 Biały dom z antracytowym piętrem nad sklepem, ul. Partyzantów 9A
@@ -278,17 +330,21 @@ building-osm-way-1106006096 89e544e74a8c Szary pawilonik z malowaną ścianą, u
 building-osm-way-1106006110 f164b58f176f Odnowiona stodoła z jasnym szczytem, ul. Młyńska 68
 building-osm-way-1106006124 cbcd276c5445 Długi biały magazyn przy parkingu, ul. Kilińskiego 10
 building-osm-way-1106006126 cb55424cca11 Warsztat z czerwoną krawędzią, ul. Śródmieście 5
+building-osm-way-1106006130 9b4c1d89b263 Magazyn z ciemnych bloczków, ul. Ściegiennego
 building-osm-way-1106006138 9e7b6ac983d3 Drewniana hala portu z zielonym dachem i kioskiem, ul. Kilińskiego
 building-osm-way-1106006140 7fcf6934908a Dom w głębi, ul. Młyńska 23B
 building-osm-way-1106006144 86577906dc47 Drewniana trybuna na pomoście, Baza Sportów Wodnych
 building-osm-way-1106006149 9f892fdc8ac9 Hangar szkutniczy ośrodka sportów wodnych, ul. Zarzecze 1
 building-osm-way-1106006166 00baedfdd4d8 Szopa w podwórku za Rynkiem Zygmunta Augusta 34
+building-osm-way-1106006170 407e1a6ea125 Szary budynek na podwórzu, ul. Mostowa
 building-osm-way-1106006175 9b5d7fb12f19 Apartamenty z pięcioma szczytami, Rynek Zygmunta Augusta 8A
 building-osm-way-1106006187 1d018a52d969 Sklepik pod grafitowym okapem, ul. Wierzbna
+building-osm-way-1106006194 f0f3134bec2f Garaże tyłem do parkingu, ul. Osiedlowa
 building-osm-way-1106006197 b01720a89373 Garaż w podwórku za Rynkiem Zygmunta Augusta 4
 building-osm-way-1106006198 a7eda023e9b1 Szereg garaży z ciemnym drewnianym pasem, ul. Kilińskiego 2
 building-osm-way-1106006210 cf159353f0dc Pawilon z trzema czerwonymi szczytami, ul. Nowomiejska
 building-osm-way-1106006214 2f37b5c6691f Garaż z poddaszem i drewnem, ul. Śluzowa 7
+building-osm-way-1106006215 8f1d07f404da Garaż pod pomarańczową dachówką, ul. Piwna
 building-osm-way-1106006219 1e7bd46ac264 Murowany składzik z pustaków, ul. Retmańska
 building-osm-way-1106006222 fa6027cbfc5e Łososiowa szopa z wysokimi oknami, ul. Konopnickiej
 building-osm-way-1106006223 692f8fdd81c2 Budynek z białego pustaka na tyłach, ul. Limanowskiego 10A
@@ -298,6 +354,7 @@ building-osm-way-1106006227 c3366d1ce794 Garaż pod winoroślą, ul. Piwna 12
 building-osm-way-1106006233 6cda3b9c545f Garaż z altaną z kratki, ul. Kasztanowa 41
 building-osm-way-1106006235 2d307b7d4ebd Bordowa szopa z wystającym poddaszem, ul. Lelewela 11
 building-osm-way-1106006236 51b0e6b7cad3 Beżowy dom pod czerwoną dachówką, ul. Stawy 12
+building-osm-way-1106006245 ec5b9e500983 Szary warsztat z długą lukarną, ul. Przemysłowa
 building-osm-way-1106006247 b1727b23254c Ciemnobrązowy drewniany dom pod zieloną dachówką, ul. Waryńskiego 31a
 building-osm-way-1106006255 14e1413558f5 Warsztat z białych pustaków, ul. Konopnickiej 4
 building-osm-way-1106006259 36c24d9e891d Biały dom z kamiennym gankiem, ul. Saperów 6
@@ -315,6 +372,7 @@ building-osm-way-1107489447 5913153c45b1 Domek letniskowy w Augustowie
 building-osm-way-1107489448 520e26d22e49 Nowy dom z surowego betonu pod czarnym dachem, ul. Jarzębinowa
 building-osm-way-1107489451 99213c5a2ed8 Długi budynek gospodarski z bloczków, ul. Ziemiańska 1
 building-osm-way-1107489455 7b579ae16f74 Biały magazyn w zaroślach, ul. Bagienna
+building-osm-way-1107489478 fbe1fb3ce06a Biały ceglany domek za ogrodem, ul. Chreptowicza
 building-osm-way-1107489490 4f0bdcc3751d Biały dom z cegły na podwórzu, ul. Storczykowa
 building-osm-way-1107489499 826b2e8b0460 Warsztat z blaszanym gankiem, ul. Myśliwska 18
 building-osm-way-1107489513 5f6fb79bb833 Nowy dom z wystawką nad wejściem, ul. Rosiczkowa 15a
@@ -537,6 +595,7 @@ building-osm-way-1191273900 349bb1d853ee Nowy biały dom z wysuniętą płytą, 
 building-osm-way-1191273902 cff1e7648c04 Nowy blok ze szklanymi balkonami, ul. Wypoczynkowa 3
 building-osm-way-1191273903 968a20b571c2 Biały parterowy dom z ceglaną wnęką, ul. Jesionowa 1
 building-osm-way-1191273904 1b4522cef04c Dom między świerkami, ul. Turystyczna 79
+building-osm-way-1191273906 fede4651400e Żółty dom pod brązowym dachem, ul. Turystyczna 77
 building-osm-way-1191273973 f8b4c80cd1b0 Budynek w podwórzu, ul. Klubowa 1A
 building-osm-way-1191552931 1b42389eeae2 Łącznik białych bloków, ul. Turystyczna 12A
 building-osm-way-1191552932 016b93dd3030 Białe skrzydło bloku, ul. Turystyczna 12A
@@ -2783,7 +2842,7 @@ building-osm-way-252113651 4ecb8b290e99 Czerwony dom drewniany z murowanym ganki
 building-osm-way-252113652 671c3825b645 Ceglany dom z balkonami na kolumnach, ul. Zygmuntowska przy rondzie
 building-osm-way-252114469 3d013aab447c Dom ze stromym czerwonym szczytem, ul. Łąkowa 12
 building-osm-way-252114470 9c84d59dfbc5 Beżowy dom z balkonami nad wejściem, ul. Łąkowa 4
-building-osm-way-252114471 9340c7911d01 Nieotynkowany dom z białych bloczków, ul. Łąkowa 22
+building-osm-way-252114471 cf7a7d79b1fb Nieotynkowany dom z białych bloczków, ul. Łąkowa 22
 building-osm-way-252114472 73071b2464ef Szarobeżowy dom z trójkątnym oknem w szczycie, ul. Łąkowa 14
 building-osm-way-252114473 56000579678d Dom w poziome pasy ochry i szarości, z loggiami, ul. Łąkowa 6
 building-osm-way-252114475 f19f17cca3c5 Łososiowy dom z balkonami w podcięciu, ul. Łąkowa 1
@@ -2965,6 +3024,7 @@ building-osm-way-377721059 fd8410307b9d Błękitny dom na szarym cokole, ul. Mł
 building-osm-way-377721062 69f4aa69e9b9 Szary budynek w głębi podwórza, ul. Młodości
 building-osm-way-377721066 019b6235e910 Wiata pod pordzewiałym dachem, ul. Wilcza 27
 building-osm-way-377721069 a71781e6cbb7 Dom z garażem i stromym czerwonobrązowym dachem, ul. Młodości 37A
+building-osm-way-377721070 ddaecbf9d960 Budynek gospodarczy z drabiną, ul. Młodości
 building-osm-way-377721071 2013c86b6803 Miodowy drewniany dom przy Wilczej, ul. Wilcza 25
 building-osm-way-377721073 67209b0ce177 Budynek gospodarczy z garażem na końcu podjazdu, ul. Kwaśna 29
 building-osm-way-377721074 db2d8be0124d Warsztat z wiatą na samochody, ul. Wilcza 66
@@ -3171,6 +3231,7 @@ building-osm-way-439564890 fe41241bb5fe Jasny dom z tarasem i dwiema kulistymi t
 building-osm-way-439564891 89e5ed1d9c40 Dom, ul. Wypusty 6
 building-osm-way-439564892 bdad2b67ed4c Niedokończony dom z białych bloczków, ul. Storczykowa 31
 building-osm-way-439564893 a470d25eb6e9 Biały dom pod jednym wielkim szczytem z łukiem, ul. Liliowa 13
+building-osm-way-439564894 843d9400ee12 Niska hala za ogrodzeniem, ul. Żytnia
 building-osm-way-439564895 b17da8f3626a Bliźniak z drewnianymi balkonami, połowa zachodnia, ul. Storczykowa 20
 building-osm-way-439564896 04f410cebada Miętowy dom ustawiony skosem, ul. Sasankowa 1
 building-osm-way-439564897 073ff763ebc5 Brzoskwiniowy dom z iglicowym szczytem i tarasem, ul. Storczykowa 13
@@ -3416,13 +3477,13 @@ building-osm-way-439594770 23f97f38d9ff Biały domek pod różową blachą, ul. 
 building-osm-way-439594771 b60dc063e322 Budynek gospodarczy na tyłach, ul. Limanowskiego 22A
 building-osm-way-439594772 0346230ae6bc Szara drewniana chata za czerwonym płotem, ul. Kozi Rynek 6
 building-osm-way-439594775 9064aaa336a3 Biały domek w głębi ogrodu, ul. Limanowskiego 11
-building-osm-way-439594777 8dd781dad47c Szopa pod rdzewiejącą blachą, ul. Limanowskiego
+building-osm-way-439594777 522ab6f1f37a Garaż pod czerwoną blachą w ogrodzie, ul. Limanowskiego 31
 building-osm-way-439594778 d351431e6a76 Szopa ze starych bali, ul. Limanowskiego
 building-osm-way-439594779 2b00d63360dd Drewniany dom pod blaszanym dachem, ul. Waryńskiego 14
 building-osm-way-439594783 5ead189ac7ac Miętowy domek z przeszkloną werandą, ul. Limanowskiego 1
 building-osm-way-439594784 4a24e49c1f30 Biały dom pod czerwonym dachem, ul. Kanałowa, róg Ludowej
 building-osm-way-439594785 3e552d4ec62e Wiśniowy drewniany dom, ul. Waryńskiego 24
-building-osm-way-439594787 1bd2f42650c3 Wiata z jasnej blachy w podwórzu, ul. Przemysłowa
+building-osm-way-439594787 4b1c6ab08453 Wiata z jasnej blachy w podwórzu, ul. Przemysłowa
 building-osm-way-439594788 341f1c11f720 Bliźniak: połowa w sidingu, połowa w szarym tynku, ul. Ludowa 8
 building-osm-way-439594789 93ea9cf216d6 Ogrodniczy pawilon w głębi alejki, ul. Tytoniowa
 building-osm-way-439594792 c95c5375d938 Stara stodoła pod łatanym dachem, ul. Armii Krajowej 22
@@ -3503,6 +3564,7 @@ building-osm-way-439594904 9c765ae215e0 Wysoki żółty dom z szeroką lukarną,
 building-osm-way-439594905 a26c0b22b1bd Pawilon pod zielonym daszkiem, ul. Marii Konopnickiej
 building-osm-way-439594906 1cf64dffa3a9 Szara połowa bliźniaka za tujami, ul. Lelewela 9
 building-osm-way-439594909 e22545eb5490 Niski dom z tyłu za żywopłotem, ul. Proletariacka 13
+building-osm-way-439594910 b24be8053bbe Biały warsztat w głębi podwórza, ul. Kasztanowa 17
 building-osm-way-439594914 09ea7dbb2956 Biały domek w deskach pod czerwoną blachą, ul. Proletariacka 10
 building-osm-way-439594915 027c2d19ea34 Dom obłożony brązowymi płytkami, ul. Proletariacka 14
 building-osm-way-439594918 751c65133994 Biały dom pod pomarańczową dachówką, ul. Waryńskiego 15
@@ -3541,6 +3603,7 @@ building-osm-way-439595267 73c13e794587 Miodowy drewniany dom z gankiem pośrodk
 building-osm-way-439595268 248b7ddf2e17 Dom w dzikim winie, ul. Stawy 7
 building-osm-way-439595269 7f36f487e4ac Ciemnobrązowy drewniany dom z białą werandą, ul. Limanowskiego 27
 building-osm-way-439595270 ec9dfc1b350e Szary dom z czerwonymi balkonami, ul. Limanowskiego 38
+building-osm-way-439595271 61630ed44fbb Niski dom z wiatą między sosnami, ul. Zarzecze
 building-osm-way-439595272 32b7b5495352 Dom z tarasem nad oszklonym gankiem, ul. Limanowskiego 25
 building-osm-way-439595275 b403f4792de0 Dom z białym oszklonym gankiem, ul. Gajowa 7
 building-osm-way-439595276 2450f9960332 Opuszczony domek ze szczytem z desek, ul. Saperów 10
@@ -3765,7 +3828,7 @@ building-osm-way-439610164 bf9730cb0522 Waniliowy dom z nieotynkowanymi szczytam
 building-osm-way-439610167 7d509b541aad Żółty dom pod ciemnym łamanym dachem, ul. Porzeczkowa 21
 building-osm-way-439610168 516f5a8b0ad5 Ochrowy dom z dwoma balkonami, ul. Glinki 5
 building-osm-way-439610170 2e1bc2bf14e3 Brązowa połowa bliźniaka z ukwieconym balkonem, ul. Jabłoniowa 7
-building-osm-way-439610171 40fe3abfefa9 Biała połowa bliźniaka z drewnianą szopą od Wiśniowej, ul. Rajgrodzka
+building-osm-way-439610171 1c451c4e1e02 Biała połowa bliźniaka, żółta od Wiśniowej, ul. Rajgrodzka
 building-osm-way-439610173 dfe77b4247a0 Połowa bliźniaka z gołych białych pustaków, ul. Rajgrodzka
 building-osm-way-439610176 e168d4189623 Kasztanowa połowa bliźniaka w białe prążki, ul. Rajgrodzka
 building-osm-way-439610179 eecb0a30cd4f Biała połowa bliźniaka z czerwonym pasem, ul. Rajgrodzka przy al. Jana Pawła II
@@ -3894,6 +3957,7 @@ building-osm-way-439610499 29ea736571e9 Garaż przy ul. Rajgrodzkiej 4
 building-osm-way-439610501 4d89890ae639 Niski szary dom w głębi ogrodu, ul. Rajgrodzka 93b
 building-osm-way-439610503 7570d9770905 Kremowa połowa bliźniaka za płotem z polnych kamieni, ul. Wiśniowa
 building-osm-way-439610505 06c02e293e03 Morelowy dom z długimi balkonami, ul. Rajgrodzka
+building-osm-way-439610508 73997c81ccaa Dom z szarym pasem okien, ul. Czereśniowa
 building-osm-way-439610509 1575c66b83f4 Różowobeżowa kostka z dwoma balkonami, ul. Rajgrodzka 95
 building-osm-way-439610512 f9a4a7d2b6fa Prawa połowa wysokiego bliźniaka, ul. Rajgrodzka 67A
 building-osm-way-439610515 97bdfe605b1a Biały dom z garażem pod brązowym dachem, ul. Śliwkowa 10
@@ -4127,7 +4191,7 @@ building-osm-way-440049548 4b958a2191eb Różowy dom pod łamanym dachem, ul. Wy
 building-osm-way-440049550 16f8c36b4dc6 Kremowy dom z kratownicą w szczycie, ul. Targowa 17
 building-osm-way-440049553 cfb8ad0e9cad Groszkowy dom z garażem na przedzie, ul. Prosta 8
 building-osm-way-440049559 19bed6c3c0ec Brązowy dom z desek z gankiem na dwóch słupach, ul. Glinki
-building-osm-way-440049561 45e474348e1c Brzoskwiniowy dom za ścianą żywotników, ul. Piaskowa
+building-osm-way-440049561 62f46a1cd215 Brzoskwiniowy dom za ścianą żywotników, ul. Piaskowa
 building-osm-way-440049563 351fdfc07142 Wysoki dom z dwoma balkonami pod boazerią w szczycie, ul. Młodości
 building-osm-way-440049567 ecd81bb56d58 Biały dom pod grafitową blachą, ul. Goryczkowa 1
 building-osm-way-440049569 9c1de94da061 Kremowy dom z długim balkonem nad wykuszem, ul. Piaskowa
@@ -4175,6 +4239,7 @@ building-osm-way-440049716 1a74ce660e13 Łososiowy dom z loggią na całą szero
 building-osm-way-440049719 eed9722be93c Biały dom z przeszklonym gankiem z desek, ul. Bluszczowa 46
 building-osm-way-440049721 546c5d25a1a4 Oliwkowozielony dom z kamiennym gankiem, ul. Wilcza 73
 building-osm-way-440049730 d816a24dc26e Dom gościnny z ozdobnym balkonem, al. Chabrowa 14
+building-osm-way-440049732 b825cf6ad11c Kremowy dom pod grafitową dachówką, ul. Rosiczkowa 3
 building-osm-way-440049735 460827ed9424 Biały dom z wykuszem pod balkonem, ul. Bluszczowa 56
 building-osm-way-440049742 2562ab72ac0d Dom, ul. Juliusza Słowackiego
 building-osm-way-440049744 cc7e490fbfab Dom, ul. Juliusza Słowackiego
@@ -4379,6 +4444,7 @@ building-osm-way-440050112 931b894bf30a Budynek gospodarczy z niebieskimi drzwia
 building-osm-way-440050113 2dee2d2e0120 Garaż z zielonej blachy, ul. Żurawia
 building-osm-way-440050114 cce15ef42243 Dom, ul. Juliusza Słowackiego 28
 building-osm-way-440050115 ec205f4b629e Beżowy dom z dwoma tarasami i schodami, ul. Liliowa 4
+building-osm-way-440050116 56598b2e7146 Dom z białych bloczków za garażami, ul. Orla
 building-osm-way-440050120 4261022cb7d5 Dom, ul. Wypusty 56
 building-osm-way-440050121 a7451ab7fe4b Szary dom z kwietnym tarasem, ul. Liliowa 2
 building-osm-way-440050122 fd269c900575 Bladoszary dom na grafitowej cegle, ul. Konwaliowa 14
@@ -4727,6 +4793,7 @@ building-osm-way-440236830 9f9d7859b975 Długi niski warsztat pod szarą falist�
 building-osm-way-440236838 e50a453268a9 Magazyn z żółtej cegły w podwórku, ul. Kościuszki
 building-osm-way-440236844 5db1100c6520 Drewniana stodoła z murowaną oborą, ul. Łąkowa
 building-osm-way-440236850 45869eba4910 Garaże w podwórku przy ul. Młyńskiej 4
+building-osm-way-440236853 52bf604b1098 Biały budynek z altaną, ul. Wiklinowa
 building-osm-way-440236855 5bc0c7b7f572 Budynek z galerią w głębi podwórka, ul. Rajgrodzka 38
 building-osm-way-440236861 92ce701c9d9b Szopy w podwórku za Rynkiem Zygmunta Augusta 31
 building-osm-way-440236869 8923f07ab028 Kremowy dom z wejściem w łuku, ul. Obrońców Westerplatte 41
@@ -4818,6 +4885,7 @@ building-osm-way-440237191 80be4ef5c447 Szary drewniany dom z długą lukarną, 
 building-osm-way-440237192 23ff8d2a12c9 Rdzawy dom z białymi ramami okien, ul. Wiklinowa 3
 building-osm-way-440237195 ced83200f8eb Czerwony drewniany domek z werandą, ul. Bystra 1
 building-osm-way-440237199 23f42b46f50c Biały dom z kwiatami na tarasie, ul. Perstuńska 4
+building-osm-way-440237201 7b379f2638fa Szara hala w ogrodach, ul. Kwaśna
 building-osm-way-440237205 f73208c0fe0d Pomarańczowy drewniany dom z garażem, ul. Bystra 29
 building-osm-way-440237209 ab6043cf9ed8 Tył Domu Kultury z salą i parkingiem, Rynek Zygmunta Augusta 9
 building-osm-way-440237210 495e8fc89cf0 Kremowy dom z tarasem pod dachem, ul. Wrzosowa 26
@@ -5171,6 +5239,7 @@ building-osm-way-978800730 a8aa065e1c59 Wąski dom ukryty za świerkami, ul. Raj
 building-osm-way-978800731 00470f30841a Biurowiec stoczni jachtowej, ul. Rajgrodzka 193
 building-osm-way-978800734 5f168a0e2c42 Dom z ostrołukowym oknem, ul. Lasanek 18
 building-osm-way-978800738 27c58dd0f0e2 Rozłożysty dom za wysokim żywopłotem, ul. Rajgrodzka 167
+building-osm-way-978800747 a5886290c031 Długa hala za świerkami, ul. Rajgrodzka
 building-osm-way-978800751 08111dbd349f Dom z podestem przed drzwiami, ul. Plażowa
 building-osm-way-978800754 001989b3c71c Biały biurowiec pod stromym szarym dachem, ul. Rajgrodzka 195
 building-osm-way-978800760 1277e65d0a4f Domek w surowym tynku z gankiem, ul. Pensjonatowa 6C
