@@ -77,6 +77,7 @@ RENDER_ALLOWLIST = {
         "fabric.panel_entrances",
         "fabric.apartment_entrances",
         "fabric.door",
+        "fabric.steps",
         "fabric.wall_finish",
         "fabric.roof_finish",
         "fabric.chimney",
