@@ -23,6 +23,7 @@ import sluza
 import spartak
 import plywalnia
 import dates
+import dawne_fronty
 import drewniane
 import garrison
 import hospicjum  # noqa: E402
@@ -99,7 +100,7 @@ NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kind
 
 
 # Standing houses with an older form known: way -> (form, name in the old view or None, evidence).
-OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE
+OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE | dawne_fronty.BEFORE
 
 
 def surely_later(way, t, plan, record, name):
@@ -697,6 +698,7 @@ def main():
     models = json.loads((HERE / "architecture.json").read_text())
     rows = models if isinstance(models, list) else next(v for v in models.values() if isinstance(v, list))
     rows += koszary.added_rows({m["target"] for m in rows})                                    # barracks built up into flats later
+    rows[:] = [dict(m, params=dawne_fronty.older(m["params"], rozebrane_ulice.PANELS)) if m["target"][17:] not in OLD_FORMS and m["target"][17:] not in z_wiezy.BEFORE else m for m in rows]
     kept = [m if m["target"][17:] in old else dict(m, **{k: faded(v) for k, v in m.items() if k in ("params", "parts", "model")})
             for m in rows if m["target"].startswith("building-osm-way-") and m["target"][17:] in inside]
     for m in kept:                                               # standing buildings that once looked different
@@ -731,6 +733,7 @@ def main():
             m["params"] = rozebrane_ulice._no_panels(m["params"])
         if re.search(r"roof window|skylight", m["evidence"], re.I) and m["params"].get("blocks"):
             m["params"] = dict(m["params"], blocks=[b for b in m["params"]["blocks"] if not (b.get("shape") == "loft" and b.get("color") in ("#56646d", "#55616a", "#4f5d66", "#505c62") and b["from_m"] > 2.8)])
+        m["params"] = dawne_fronty.older(m["params"], rozebrane_ulice.PANELS)
         if m["params"].get("skylights"):                                                       # nor roof windows
             m["params"] = {k: v for k, v in m["params"].items() if k != "skylights"}
     rows[:] = [*kept, *(g["entry"] for g in ghosts)]

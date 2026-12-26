@@ -1,0 +1,84 @@
+"""Houses of the old view whose front was mended from a picture of today (fronty.py, fronty2.py) and got what the old town did not have: here they keep the
+shape that the picture shows and lose the glass and sheet of our time. The division of the windows follows their neighbours of before the war and is a guess."""
+import copy
+
+from boki import railing_of
+from fronty import F, WHITE
+from wojska_rogi import glazed
+
+GLASS_OF_ROOF = 1.8                                            # square metres: the largest roof window met so far is .85 by 1.7
+
+
+NAVY = {"#1f2733", "#252b36", "#262c36", "#33383f"}                       # other shades of solar panels, used by single models
+
+
+def roof_window(b):
+    """A small sloping plate of bluish grey glass in a roof, whatever colour of glass the drawing used."""
+    if b.get("shape") != "loft" or b["from_m"] < 2.8 or "ends_m" not in b or len(b.get("color", "")) != 7:
+        return False
+    t0, t1, d0, d1 = b["rect_m"]
+    red, green, blue = (int(b["color"][k:k + 2], 16) for k in (1, 3, 5))
+    ends = b["ends_m"]
+    slopes = abs(ends[0][3] - ends[-1][3]) > .25 * (d1 - d0 if b.get("axis") == "d" else t1 - t0)
+    return slopes and .5 <= t1 - t0 <= 1.9 and .5 <= d1 - d0 <= 1.9 and .6 <= (t1 - t0) * (d1 - d0) <= GLASS_OF_ROOF and red < 0x70 and blue >= red + 9 and blue < 0x90
+
+
+def _enamel(color):
+    """The green, blue or silver of a painted or galvanised steel fence; brown, black and warm whites were there before the war as well."""
+    red, green, blue = (int(color[k:k + 2], 16) for k in (1, 3, 5))
+    return max(green, blue) >= red + 12 or blue >= red > 0x80 and red < 0xc8
+
+
+def _steel_fence(b):
+    """A bar, a post or a rail of such a fence, out in front of the house."""
+    if "rect_m" not in b or len(b.get("color", "")) != 7 or b.get("shape", "box") not in ("box", "panel") or b["rect_m"][3] > -1.2 or b["to_m"] > 2.2:
+        return False
+    t0, t1, d0, d1 = b["rect_m"]
+    return min(t1 - t0, d1 - d0) <= .36 and _enamel(b["color"])
+
+
+def older(params, panels):
+    """Every house of the old view, before its later parts are bleached: no solar panels, no roof windows and no steel fences of our time."""
+    blocks = params.get("blocks") or []
+    bars = [b for b in blocks if _steel_fence(b)]
+    if sum(min(b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2]) < .07 and b["to_m"] - b["from_m"] > .6 for b in bars) < 6:
+        bars = []
+    lines = {round(sum(b["rect_m"][2:]) / 2, 1) for b in bars}               # what stood between the bars in one line goes with them: posts, boards of a gate
+    bars += [b for b in blocks if lines and "rect_m" in b and b.get("shape", "box") in ("box", "panel") and round(sum(b["rect_m"][2:]) / 2, 1) in lines and b["to_m"] < 2.2
+             and max(b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2]) <= .36]
+    gone = {id(b) for b in bars} | {id(b) for b in blocks if b.get("color") == panels or b.get("color") in NAVY and b["from_m"] > 2.8 or roof_window(b)}
+    return dict(params, blocks=[b for b in blocks if id(b) not in gone]) if gone else params
+
+
+def _sash(line, s, w, y0, y1, frame=WHITE, cols=2):
+    """A casement window with a bar at two thirds of its height, as before the war."""
+    return glazed(line, s - w / 2, s + w / 2, y0, y1, frame, "#4d575c", cols, bars=(round(y0 + (y1 - y0) * .66, 3),))
+
+
+def zygmuntowska12a(p):
+    """One plain roof over both halves: no newer strip of sheet and no roof windows."""
+    p = copy.deepcopy(p)
+    p["blocks"] = [b for b in p["blocks"] if not (b.get("shape") == "loft" and b["color"] in ("#a8a9a6", "#5a666e"))]
+    return p
+
+
+def maja41(p):
+    """Two ordinary windows in the place of each broad pane, a panelled double door and a balcony with an iron rail."""
+    p = copy.deepcopy(p)
+    p["storeys"] = [dict(sill_m=6.9, height_m=.8, width_m=1.0, bays_t_m=[5.5, 9.1, 12.7])]
+    p["front"] = dict(doors=[dict(t_m=9.1, width_m=1.3, height_m=2.4, steps=2)])
+    p["quiet_sides"] = dict(p["quiet_sides"], levels=[dict(sill_m=.9, height_m=1.6, width_m=1.05), dict(sill_m=4.3, height_m=1.6, width_m=1.05)])
+    side = ((0, 1.6), (3.3, 1.6))
+    b = railing_of(F, 7.6, 10.6, 3.55, .95, "#3a3633") + railing_of(side, .15, 3.2, 3.55, .95, "#3a3633")
+    for t in (4.6, 6.2, 12.0, 13.6):
+        b += _sash(F, t, 1.05, .9, 2.6) + _sash(F, t, 1.05, 4.3, 5.9)
+    b += _sash(F, 9.1, 1.15, 3.6, 5.9) + _sash(side, 1.75, 1.05, .9, 2.6) + _sash(side, 1.75, 1.1, 3.6, 5.8)
+    p["blocks"] = b
+    return p
+
+
+_KNOWN = "The old view keeps the house as today's picture shows it, without what was added after the war: {} "
+BEFORE = {
+    "250105360": (zygmuntowska12a, None, _KNOWN.format("one roof of the same old sheet over both halves, without the roof windows.")),
+    "244949359": (maja41, None, _KNOWN.format("casement windows with bars like those of its neighbours in the place of broad panes; their number and division are guesses.")),
+}

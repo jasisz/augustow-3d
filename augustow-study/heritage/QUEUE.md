@@ -738,4 +738,14 @@ Zrobione w „Dziś”: położenie z mapy uzbrojenia terenu (KIUT), rodzaj z mi
 - [x] Okna i drzwi, które silnik po cichu pomijał za blisko narożnika albo przy zbędnym punkcie obrysu, wracają na ścianę.
 - [x] Migotanie ścian: przyczyny naprawione w silniku (model_overlaps.py), pojedyncze płaszczyzny w tools/odstepy.py.
 - [ ] Nierozstrzygnięte fronty: zasłonięte drzewami albo zamazane. Pomogłyby zdjęcia właściciela, najpierw Rynek (10), ulica Kościuszki (10), Wybickiego (12) i Portowa (11).
-- [ ] Nieporównane jeszcze domy z rodzajów (today.py, schematy3–14) przy mniejszych ulicach oraz dwie trzecie ulicy Nadrzecznej.
+- [x] Reszta ulicy Nadrzecznej i osiem dalszych ulic: runda 42.
+
+## Runda 42: fronty mniejszych ulic (2026-12-26)
+
+- [x] 408 frontów porównanych ze Street View: reszta Nadrzecznej, Łazienna, Kasztanowa, Słowackiego, Wypusty, Partyzantów, Kwaśna i Zarzecze. 227 zgodnych, 82 poprawione (tools/fronty2.py), 82 nierozstrzygnięte, 17 z opisaną różnicą. Lista: heritage/sprawdzone-fronty.json.
+- [x] Wypusty 33: na starym obrysie nic nie stoi, a dom z tego zdjęcia jest już narysowany pod numerem 31. Drugi raz go nie rysujemy.
+- [x] „Dawniej” bez okien dachowych, paneli słonecznych i kolorowych stalowych płotów z naszych czasów (tools/dawne_fronty.py); Zygmuntowska 12A i 3 Maja 41 mają tam własną wersję.
+- [ ] 17 frontów z wynikiem „różni się”: co poprawić, mówi pole „uwaga”.
+- [ ] Nieporównane fronty z pierwszych rund: 323, najwięcej przy Staszica (24), Konarskiego (22), Raginisa (21), Wiejskiej (20), Jarzębinowej (19), Rybackiej i Tartacznej (po 18).
+- [ ] Nierozstrzygnięte fronty przy Kasztanowej (30) zasłaniają kasztany: pomogłyby zdjęcia właściciela zimą.
+- [ ] „Dawniej”: Legionów 7 (246273172) stoi tam, choć według wyglądu jest z lat 1970–1988. Do sprawdzenia na zdjęciu z 1944.
