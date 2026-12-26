@@ -32,6 +32,8 @@ FRAMES = {
 
 # The outline moved onto its walls (outlines.json) and another side came nearer to the anchor: the anchor goes along with the house.
 CARRIED = {
+    "439594877": [22.9989385, 53.8395362],  # Kozi Rynek 15
+    "440236654": [22.9702700, 53.8525885],  # Borki: the new half of the pair, redrawn where it stands
     "439594685": [22.9993323, 53.8391786],  # Kozi Rynek 21
     "1223695373": [22.9293581, 53.8600881],  # the garages of the palace, Rajgrodzka 186
     "440522082": [23.003973, 53.8373654],                          # the white cottage with grey beams, Wiklinowa
@@ -57,7 +59,9 @@ class Town:
             tags = {t.get("k"): t.get("v") for t in way.findall("tag")}
             line = [nodes[n.get("ref")] for n in way.findall("nd") if n.get("ref") in nodes]
             name = f"building-osm-way-{way.get('id')}"
-            if "building" in tags and len(line) > 3 and name not in absent:
+            if "building" in tags and name in more.get("redrawn", {}) and name not in absent:
+                self._house(name, [((x - LON) * KX, (y - LAT) * KY) for x, y in more["redrawn"][name]["outline"]])
+            elif "building" in tags and len(line) > 3 and name not in absent:
                 dx, dy = (more["moved"].get(name) or {}).get("move_m", (0, 0))
                 self._house(name, [(x + dx, y + dy) for x, y in line])
             elif tags.get("highway") in CLASS_WIDTH and len(line) > 1 and "bridge" not in tags and tags.get("area") != "yes" and tags["highway"] not in ("footway", "path", "steps", "cycleway", "track", "bridleway", "pedestrian"):
@@ -449,7 +453,8 @@ def twice_grown(entries, town, trees):
 
 def under_roofs(trees, town):
     """Where the map drew a house beside its walls, the survey of the trees took the uncovered half of its roof for a crown. Returns the trees that stand clear."""
-    moved = json.loads((HERE / "outlines.json").read_text())["moved"]
+    more = json.loads((HERE / "outlines.json").read_text())
+    moved = {*more["moved"], *more.get("redrawn", {}), *(k for k, r in more["buildings"].items() if "part_of" in r)}
     roofs = STRtree([town.plans[town.at[k]].buffer(.6) for k in sorted(moved) if k in town.at])
     points = [Point((t[0] - LON) * KX, (t[1] - LAT) * KY) for t in trees]
     under = set(roofs.query(points, "intersects")[0].tolist())

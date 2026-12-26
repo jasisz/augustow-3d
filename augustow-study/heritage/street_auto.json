@@ -21094,13 +21094,13 @@
   "name": "Dom, ul. Zygmuntowska",
   "anchors": {
    "front": [
-    22.9726239,
-    53.8450425
+    22.9726573,
+    53.845029
    ]
   },
   "params": {
    "front_at": "front",
-   "eave_m": 4.12,
+   "eave_m": 4.5,
    "plinth_m": 0.5,
    "colors": {
     "wall": "#d8d2c4",
@@ -21126,20 +21126,22 @@
      "height_m": 1.75,
      "width_m": 1.15,
      "bays_t_m": [
-      1.28,
-      6.38
+      1.49,
+      4.46,
+      10.4
      ]
     }
    ],
    "front": {
     "bays_t_m": [
-     1.28,
-     3.83,
-     6.38
+     1.49,
+     4.46,
+     7.43,
+     10.4
     ],
     "doors": [
      {
-      "t_m": 3.83,
+      "t_m": 7.43,
       "width_m": 1.05,
       "height_m": 2.3,
       "steps": 1
@@ -21152,15 +21154,15 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 8.65
+      "ridge_m": 8.69
      }
     ]
    },
    "chimneys": [
     {
-     "t_m": 2.68,
-     "d_m": 5.12,
-     "top_m": 9.55,
+     "t_m": 4.16,
+     "d_m": 4.67,
+     "top_m": 9.59,
      "size_m": [
       0.7,
       0.6
@@ -21168,7 +21170,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 7.7 m to Zygmuntowska, depth 10.2 m, eave about 4.1 m, top 8.7 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 11.9 m to Zygmuntowska, depth 9.3 m, eave about 4.5 m, top 8.7 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -65055,13 +65057,13 @@
   "name": "Dom, ul. Nadrzeczna",
   "anchors": {
    "front": [
-    22.9775093,
-    53.8494331
+    22.9775301,
+    53.8494228
    ]
   },
   "params": {
    "front_at": "front",
-   "eave_m": 3.5,
+   "eave_m": 3.88,
    "plinth_m": 0.5,
    "colors": {
     "wall": "#d8d2c4",
@@ -65084,23 +65086,25 @@
    "storeys": [
     {
      "sill_m": 1.45,
-     "height_m": 1.4,
+     "height_m": 1.75,
      "width_m": 1.15,
      "bays_t_m": [
-      1.43,
-      7.14
+      1.44,
+      4.33,
+      10.1
      ]
     }
    ],
    "front": {
     "bays_t_m": [
-     1.43,
-     4.29,
-     7.14
+     1.44,
+     4.33,
+     7.21,
+     10.1
     ],
     "doors": [
      {
-      "t_m": 4.29,
+      "t_m": 7.21,
       "width_m": 1.05,
       "height_m": 2.3,
       "steps": 1
@@ -65113,15 +65117,43 @@
      {
       "kind": "gable",
       "ridge": "perpendicular",
-      "ridge_m": 7.53
+      "ridge_m": 7.49,
+      "rect_m": [
+       3.64,
+       11.54,
+       7.14,
+       24.3
+      ]
+     },
+     {
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       0.0,
+       7.12,
+       0.0,
+       7.14
+      ],
+      "ridge_m": 7.13
+     },
+     {
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       0.0,
+       3.64,
+       7.14,
+       9.97
+      ],
+      "ridge_m": 5.17
      }
     ]
    },
    "chimneys": [
     {
-     "t_m": 3.0,
-     "d_m": 3.86,
-     "top_m": 8.43,
+     "t_m": 4.04,
+     "d_m": 12.15,
+     "top_m": 8.39,
      "size_m": [
       0.7,
       0.6
@@ -65129,7 +65161,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 8.6 m to Nadrzeczna, depth 7.7 m, eave about 3.5 m, top 7.5 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 11.5 m to Nadrzeczna, depth 24.3 m, eave about 3.9 m, top 7.5 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -72500,13 +72532,13 @@
   "name": "Dom, ul. Nadrzeczna",
   "anchors": {
    "front": [
-    22.9721346,
-    53.8551555
+    22.9721539,
+    53.8551281
    ]
   },
   "params": {
    "front_at": "front",
-   "eave_m": 7.66,
+   "eave_m": 8.4,
    "plinth_m": 0.5,
    "colors": {
     "wall": "#d8d2c4",
@@ -72532,12 +72564,13 @@
      "height_m": 1.75,
      "width_m": 1.15,
      "bays_t_m": [
-      1.43,
-      7.16
+      1.64,
+      4.91,
+      11.46
      ]
     },
     {
-     "sill_m": 4.9,
+     "sill_m": 5.28,
      "height_m": 1.75,
      "width_m": 1.15,
      "surround": false
@@ -72545,13 +72578,14 @@
    ],
    "front": {
     "bays_t_m": [
-     1.43,
-     4.29,
-     7.16
+     1.64,
+     4.91,
+     8.18,
+     11.46
     ],
     "doors": [
      {
-      "t_m": 4.29,
+      "t_m": 8.18,
       "width_m": 1.05,
       "height_m": 2.3,
       "steps": 1
@@ -72564,15 +72598,15 @@
      {
       "kind": "gable",
       "ridge": "perpendicular",
-      "ridge_m": 11.66
+      "ridge_m": 11.56
      }
     ]
    },
    "chimneys": [
     {
-     "t_m": 3.01,
-     "d_m": 4.08,
-     "top_m": 12.56,
+     "t_m": 4.58,
+     "d_m": 9.31,
+     "top_m": 12.46,
      "size_m": [
       0.7,
       0.6
@@ -72580,7 +72614,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 8.6 m to Nadrzeczna, depth 8.2 m, eave about 7.7 m, top 11.7 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 13.1 m to Nadrzeczna, depth 18.6 m, eave about 8.4 m, top 11.6 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -77571,13 +77605,13 @@
   "name": "Dom, ul. Zarzecze",
   "anchors": {
    "front": [
-    22.9833565,
-    53.8516924
+    22.9833642,
+    53.8516865
    ]
   },
   "params": {
    "front_at": "front",
-   "eave_m": 6.27,
+   "eave_m": 7.13,
    "plinth_m": 0.5,
    "colors": {
     "wall": "#d8d2c4",
@@ -77600,47 +77634,45 @@
    "storeys": [
     {
      "sill_m": 1.45,
-     "height_m": 1.41,
+     "height_m": 1.75,
      "width_m": 1.15,
      "bays_t_m": [
-      1.56,
-      4.67,
-      7.79,
-      10.9,
-      14.02,
-      17.13,
-      23.36,
-      26.47,
-      29.59,
-      32.7,
-      35.82
+      1.45,
+      4.36,
+      7.26,
+      10.17,
+      13.08,
+      18.89,
+      21.79,
+      24.7,
+      27.61,
+      30.51
      ]
     },
     {
-     "sill_m": 4.21,
-     "height_m": 1.41,
+     "sill_m": 4.64,
+     "height_m": 1.75,
      "width_m": 1.15,
      "surround": false
     }
    ],
    "front": {
     "bays_t_m": [
-     1.56,
-     4.67,
-     7.79,
-     10.9,
-     14.02,
-     17.13,
-     20.24,
-     23.36,
-     26.47,
-     29.59,
-     32.7,
-     35.82
+     1.45,
+     4.36,
+     7.26,
+     10.17,
+     13.08,
+     15.98,
+     18.89,
+     21.79,
+     24.7,
+     27.61,
+     30.51
     ],
     "doors": [
      {
-      "t_m": 20.24,
+      "t_m": 15.98,
       "width_m": 1.05,
       "height_m": 2.3,
       "steps": 1
@@ -77652,33 +77684,16 @@
     "parts": [
      {
       "kind": "gable",
-      "ridge": "parallel",
-      "ridge_m": 8.97,
-      "rect_m": [
-       0.0,
-       32.45,
-       2.57,
-       14.24
-      ]
-     },
-     {
-      "kind": "gable",
       "ridge": "perpendicular",
-      "rect_m": [
-       32.45,
-       37.37,
-       6.54,
-       14.24
-      ],
-      "ridge_m": 7.41
+      "ridge_m": 8.93
      }
     ]
    },
    "chimneys": [
     {
-     "t_m": 13.08,
-     "d_m": 7.58,
-     "top_m": 9.87,
+     "t_m": 11.19,
+     "d_m": 6.62,
+     "top_m": 9.83,
      "size_m": [
       0.7,
       0.6
@@ -77686,7 +77701,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 37.4 m to Zarzecze, depth 15.2 m, eave about 6.3 m, top 9.0 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 32.0 m to Zarzecze, depth 13.2 m, eave about 7.1 m, top 8.9 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -77958,8 +77973,8 @@
   "name": "Dom, ul. Zarzecze",
   "anchors": {
    "front": [
-    22.9827562,
-    53.8528991
+    22.9827568,
+    53.8529016
    ]
   },
   "params": {
@@ -78024,7 +78039,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 8.56,
+      "ridge_m": 8.62,
       "rect_m": [
        1.48,
        11.65,
@@ -78041,7 +78056,7 @@
        0.0,
        2.03
       ],
-      "ridge_m": 6.58
+      "ridge_m": 6.6
      }
     ]
    },
@@ -78049,7 +78064,7 @@
     {
      "t_m": 4.08,
      "d_m": 4.07,
-     "top_m": 9.46,
+     "top_m": 9.52,
      "size_m": [
       0.7,
       0.6
@@ -78088,8 +78103,8 @@
   "name": "Dom, ul. Zarzecze",
   "anchors": {
    "front": [
-    22.9828005,
-    53.8530773
+    22.9827999,
+    53.8530752
    ]
   },
   "params": {
@@ -78154,7 +78169,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 9.39
+      "ridge_m": 9.38
      }
     ]
    },
@@ -78162,7 +78177,7 @@
     {
      "t_m": 3.92,
      "d_m": 6.45,
-     "top_m": 10.29,
+     "top_m": 10.28,
      "size_m": [
       0.7,
       0.6
@@ -86571,8 +86586,8 @@
   "name": "Dom, ul. Kasztanowa",
   "anchors": {
    "front": [
-    22.9913764,
-    53.8465531
+    22.9913482,
+    53.8465579
    ]
   },
   "params": {
@@ -86603,8 +86618,9 @@
      "height_m": 1.1,
      "width_m": 1.15,
      "bays_t_m": [
-      1.75,
-      8.74
+      1.53,
+      4.59,
+      10.71
      ]
     },
     {
@@ -86616,13 +86632,14 @@
    ],
    "front": {
     "bays_t_m": [
-     1.75,
-     5.24,
-     8.74
+     1.53,
+     4.59,
+     7.65,
+     10.71
     ],
     "doors": [
      {
-      "t_m": 5.24,
+      "t_m": 7.65,
       "width_m": 1.05,
       "height_m": 2.3,
       "steps": 1
@@ -86634,33 +86651,33 @@
     "parts": [
      {
       "kind": "gable",
-      "ridge": "parallel",
-      "ridge_m": 8.45,
+      "ridge": "perpendicular",
+      "ridge_m": 8.48,
       "rect_m": [
        0.0,
-       10.49,
+       9.82,
        0.0,
-       8.91
+       12.67
       ]
      },
      {
       "kind": "gable",
-      "ridge": "parallel",
+      "ridge": "perpendicular",
       "rect_m": [
-       3.22,
-       7.7,
-       8.91,
-       11.24
+       9.82,
+       12.25,
+       7.86,
+       14.66
       ],
-      "ridge_m": 6.34
+      "ridge_m": 6.31
      }
     ]
    },
    "chimneys": [
     {
-     "t_m": 3.67,
-     "d_m": 5.62,
-     "top_m": 9.35,
+     "t_m": 4.29,
+     "d_m": 7.33,
+     "top_m": 9.38,
      "size_m": [
       0.7,
       0.6
@@ -86668,7 +86685,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 10.5 m to Kasztanowa, depth 11.2 m, eave about 5.6 m, top 8.4 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 12.2 m to Kasztanowa, depth 14.7 m, eave about 5.6 m, top 8.5 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -109065,8 +109082,8 @@
   "name": "Dom, ul. Marii Konopnickiej",
   "anchors": {
    "front": [
-    22.9934738,
-    53.845817
+    22.9934661,
+    53.8458001
    ]
   },
   "params": {
@@ -109097,8 +109114,9 @@
      "height_m": 1.1,
      "width_m": 1.15,
      "bays_t_m": [
-      1.37,
-      6.84
+      1.32,
+      3.95,
+      9.23
      ]
     },
     {
@@ -109110,13 +109128,14 @@
    ],
    "front": {
     "bays_t_m": [
-     1.37,
-     4.1,
-     6.84
+     1.32,
+     3.95,
+     6.59,
+     9.23
     ],
     "doors": [
      {
-      "t_m": 4.1,
+      "t_m": 6.59,
       "width_m": 1.05,
       "height_m": 2.3,
       "steps": 1
@@ -109129,15 +109148,15 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 8.22
+      "ridge_m": 8.18
      }
     ]
    },
    "chimneys": [
     {
-     "t_m": 2.87,
-     "d_m": 5.8,
-     "top_m": 9.12,
+     "t_m": 3.69,
+     "d_m": 4.82,
+     "top_m": 9.08,
      "size_m": [
       0.7,
       0.6
@@ -109145,7 +109164,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 8.2 m to Marii Konopnickiej, depth 11.6 m, eave about 5.6 m, top 8.2 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 10.5 m to Marii Konopnickiej, depth 9.6 m, eave about 5.6 m, top 8.2 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -113631,13 +113650,13 @@
   "name": "Dom, ul. Stanisława Staszica",
   "anchors": {
    "front": [
-    22.9696714,
-    53.8538527
+    22.9696771,
+    53.8538538
    ]
   },
   "params": {
    "front_at": "front",
-   "eave_m": 8.36,
+   "eave_m": 6.74,
    "plinth_m": 0.5,
    "colors": {
     "wall": "#d8d2c4",
@@ -113660,31 +113679,31 @@
    "storeys": [
     {
      "sill_m": 1.45,
-     "height_m": 1.75,
+     "height_m": 1.64,
      "width_m": 1.15,
      "bays_t_m": [
-      1.41,
-      4.23,
-      9.88
+      1.47,
+      4.42,
+      10.31
      ]
     },
     {
-     "sill_m": 5.26,
-     "height_m": 1.75,
+     "sill_m": 4.44,
+     "height_m": 1.64,
      "width_m": 1.15,
      "surround": false
     }
    ],
    "front": {
     "bays_t_m": [
-     1.41,
-     4.23,
-     7.06,
-     9.88
+     1.47,
+     4.42,
+     7.36,
+     10.31
     ],
     "doors": [
      {
-      "t_m": 7.06,
+      "t_m": 7.36,
       "width_m": 1.05,
       "height_m": 2.3,
       "steps": 1
@@ -113697,15 +113716,15 @@
      {
       "kind": "gable",
       "ridge": "perpendicular",
-      "ridge_m": 10.58
+      "ridge_m": 10.46
      }
     ]
    },
    "chimneys": [
     {
-     "t_m": 3.95,
-     "d_m": 4.93,
-     "top_m": 11.48,
+     "t_m": 4.12,
+     "d_m": 6.86,
+     "top_m": 11.36,
      "size_m": [
       0.7,
       0.6
@@ -113713,7 +113732,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 11.3 m to Stanisława Staszica, depth 9.9 m, eave about 8.4 m, top 10.6 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 11.8 m to Stanisława Staszica, depth 13.7 m, eave about 6.7 m, top 10.5 m, roof gable (perpendicular ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",

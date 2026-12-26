@@ -176,7 +176,7 @@ def build_osm_footprints(context, surface=None, *, project=None, lidar_source=No
     counts = apply_building_files(context, features)
     if supplied.sources:
         ids = {f["id"] for f in features}
-        counts.update(supplied_outlines=len(ids & set(supplied.buildings)), moved_outlines=len(ids & set(supplied.moved)))
+        counts.update(supplied_outlines=len(ids & set(supplied.buildings)), moved_outlines=len(ids & set(supplied.moved)), redrawn_outlines=len(ids & set(supplied.redrawn)))
     metrics = dict(
         sources=list(sources.values()),
         building_count=len(features),

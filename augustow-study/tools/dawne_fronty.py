@@ -3,10 +3,12 @@ shape that the picture shows and lose the glass and sheet of our time. The divis
 import copy
 import math
 
+from shapely import unary_union
 from shapely.geometry import Polygon, box
 
 from boki import railing_of
 from fronty import F, WHITE
+from na_miejscu import _along, _slant, _slant_plan, _strip
 from schematy11 import on
 from wojska_rogi import glazed
 
@@ -30,15 +32,30 @@ def roof_window(b):
 def _enamel(color):
     """The green, blue or silver of a painted or galvanised steel fence; brown, black and warm whites were there before the war as well."""
     red, green, blue = (int(color[k:k + 2], 16) for k in (1, 3, 5))
-    return max(green, blue) >= red + 12 or blue >= red > 0x80 and red < 0xc8
+    return max(green, blue) >= red + 11 or blue >= red > 0x80 and red < 0xc8
+
+
+def _place(b):
+    """The ground under a block and its true thickness: what runs askew is known by its line, not by the box round it."""
+    if _strip(b):
+        s0, s1, plan = _along(b)
+        return Polygon(plan(s0, s1)), min(s1 - s0, abs(b["reach_m"][1] - b["reach_m"][0]))
+    if _slant(b):
+        q = _slant_plan(b)
+        long, wide = (math.dist(q[0], q[1]), math.dist(q[0], q[3]))
+        return Polygon(q), min(long, wide)
+    t0, t1, d0, d1 = b["rect_m"]
+    return box(t0, d0, t1, d1), min(t1 - t0, d1 - d0)
+
+
+def _yard(b):
+    """A low thing that stands clear of the house, before it or beside it."""
+    return "rect_m" in b and b.get("shape", "box") in ("box", "panel", "loft") and b["to_m"] < 2.35 and b["from_m"] < 1.9 and (b["rect_m"][3] <= -1.2 or b["rect_m"][1] <= -1.2)
 
 
 def _steel_fence(b):
-    """A bar, a post or a rail of such a fence, out in front of the house."""
-    if "rect_m" not in b or len(b.get("color", "")) != 7 or b.get("shape", "box") not in ("box", "panel") or b["rect_m"][3] > -1.2 or b["to_m"] > 2.2:
-        return False
-    t0, t1, d0, d1 = b["rect_m"]
-    return min(t1 - t0, d1 - d0) <= .36 and _enamel(b["color"])
+    """A bar, a post or a rail of such a fence, straight or askew."""
+    return _yard(b) and len(b.get("color", "")) == 7 and _enamel(b["color"]) and _place(b)[1] <= .36
 
 
 def _wide(b):
@@ -96,11 +113,11 @@ def older(params, panels):
     blocks = [b for b in blocks if id(b) not in late]
     params = dict(params, blocks=blocks) if late else params
     bars = [b for b in blocks if _steel_fence(b)]
-    if sum(min(b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2]) < .07 and b["to_m"] - b["from_m"] > .6 for b in bars) < 6:
+    if sum(_place(b)[1] < .07 and b["to_m"] - b["from_m"] > .6 for b in bars) < 6 and len(bars) < 9:
         bars = []
-    lines = {round(sum(b["rect_m"][2:]) / 2, 1) for b in bars}               # what stood between the bars in one line goes with them: posts, boards of a gate
-    bars += [b for b in blocks if lines and "rect_m" in b and b.get("shape", "box") in ("box", "panel") and round(sum(b["rect_m"][2:]) / 2, 1) in lines and b["to_m"] < 2.2
-             and max(b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2]) <= .36]
+    if bars:                                                     # what stood in the line of the bars goes with them: posts, boards of a gate
+        line = unary_union([_place(b)[0].buffer(.22) for b in bars])
+        bars += [b for b in blocks if _yard(b) and _wide(b)[0] <= .36 and _wide(b)[1] <= .36 and line.contains(_place(b)[0].centroid)]
     gone = {id(b) for b in bars} | {id(b) for b in blocks if b.get("color") == panels or b.get("color") in NAVY and b["from_m"] > 2.8 or roof_window(b)}
     return dict(params, blocks=[b for b in blocks if id(b) not in gone]) if gone else params
 
@@ -155,9 +172,10 @@ def mostowa22(p):
 
 
 def zabia(p):
-    """The end wall in plain plaster with its two windows, without the painting of our time."""
+    """The end wall in plain plaster with its two windows, without the painting, the awnings, the blue window and the shelter in the yard of our time."""
     p = copy.deepcopy(p)
-    p["blocks"] = [b for b in p["blocks"] if "rect_m" not in b or b["rect_m"][0] < 35.3]
+    p["blocks"] = [b for b in p["blocks"] if "rect_m" not in b or b["rect_m"][0] < 35.3 and b["color"] not in ("#c9a066", "#3f6ea0") and not (b["rect_m"][2] > 10 and b["to_m"] > .2)
+                   and not (b["rect_m"][0] > 26.5 and b["rect_m"][1] < 27.5 and b["to_m"] < 2.4 and b["rect_m"][3] < 1)]
     end = ((35.4, 0), (35.4, 6.8))
     p["blocks"] += _sash(end, 1.46, 1.0, 4.94, 6.5) + _sash(end, 2.14, 1.3, 1.8, 3.1)
     return p
@@ -198,7 +216,9 @@ def bare(entry, plan, frame):
     return dict(entry, params=dict(entry["params"], blocks=[b for b in blocks if id(b) in ids])) if len(kept) < len(blocks) else entry
 
 
-RESTYLED = {"246273172"}                                       # a roof of this plan stood in 1944, but the house has the look of 1970 to 1988: shown in white
+# A roof of this plan stood in 1944, but the house that stands there today looks a generation or two younger: shown in white, without its garden
+RESTYLED = {"246273172",                                       # Legionów 7: 1970 to 1988
+            "440042674", "440050081", "440236484", "439610256", "245471694", "440039839", "247407872", "247029926", "247159932", "243388938"}   # the same, by the ages of their entries
 
 
 _KNOWN = "The old view keeps the house as today's picture shows it, without what was added after the war: {} "

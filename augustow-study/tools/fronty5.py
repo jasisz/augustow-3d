@@ -24,9 +24,22 @@ def disc(line, s, y, r, color, out, n=8, flat=1.0):
 
 
 @patch("440236339", "ulica Żabia", S24, "the end wall is one great painting on dark grey: a young woman in a white blouse with fair plaits, red beads and a crown of flowers and ears of corn, beside her "
-       "a white butterfly and flowers of the meadow; two windows in it one above the other. Drawn in large shapes only")
+       "a white butterfly and flowers of the meadow; two windows in it one above the other. Drawn in large shapes only. Looked at again in round forty-six: "
+       "the long wall towards the car park is a high blank wall of cream plaster in two smooth fields, for a lower house once stood against it, with a tall chimney of pale brick near its far end and one small opening low down at the street end; the wall towards the yard has "
+       "windows in an even row upstairs, below them doors under little sheet awnings")
 def zabia(p):
     w = PAINTED
+    cream = ((0, .55), (35.4, .05))
+    p["bodies"] = [dict(q, color="#d9cfb4") for q in p["bodies"]]
+    p["blocks"] = [dict(q, color="#d9cfb4") if q.get("shape") == "loft" and q["rect_m"][1] - q["rect_m"][0] > 10 else q for q in p["blocks"]
+                   if not (5.8 < q["rect_m"][2] < 6.9 and q["rect_m"][3] < 7.2 and q["from_m"] > .02 and q["to_m"] < 6.6)]            # the windows and doors of the yard, by a rule before
+    plain_wall = [on(cream, 23.4, 23.44, 0, 9.0, "#b9b098", out=.02), on(cream, 26.6, 27.4, 1.15, 2.35, "#3f6ea0", out=.05), on(cream, 26.7, 27.3, 1.25, 2.25, "#4d575c", out=.065), slab(2.6, 3.8, -.75, .25, 0, 11.4, "#c9bda4", pattern="brick"), slab(2.52, 3.88, -.83, .33, 11.4, 11.55, "#a89c86")]
+    deep = lambda t: 6.8 if t > 22.3 else 6.12  # noqa: E731
+    for t in (33.6, 31.6, 29.2, 26.6, 24.0, 21.0, 18.4, 14.4, 11.9, 9.4, 7.2, 5.0, 2.8):
+        plain_wall += lit(((35.4, deep(t)), (0, deep(t))), [(35.4 - t, .95, 4.75, 6.3, 2)], "#f0efeb")
+    for t, door in ((33.4, 0), (28.6, 0), (25.0, 1), (20.2, 0), (17.8, 1), (13.6, 0), (10.4, 1), (6.6, 0), (3.6, 0)):
+        line = ((35.4, deep(t)), (0, deep(t)))
+        plain_wall += [on(line, 34.88 - t, 35.92 - t, .1, 2.25, "#6a4634", out=.05), slab(t - 1.0, t + 1.0, deep(t), deep(t) + 1.0, 2.6, 2.7, "#c9a066")] if door else lit(line, [(35.4 - t, 1.0, 1.2, 2.6, 2)], "#f0efeb")
     gold, skin, white, red, leafy, lilac, pink = "#d8c07a", "#e8cdb8", "#efece4", "#b3363a", "#5f7d52", "#8a6d94", "#c98f96"
     b = [face(w, [(0, 0), (6.8, 0), (6.8, 7.25), (0, 9.0)], "#3f3f3e", out=.03)]
     for k in range(15):                                          # ears of corn, like rays
@@ -45,7 +58,7 @@ def zabia(p):
     b += [disc(w, s, y, r, c, .06, 7) for s, y, r, c in ((.35, 8.3, .32, lilac), (1.0, 8.0, .3, white), (1.7, 7.7, .34, pink), (.45, 7.4, .34, white), (1.25, 7.1, .3, lilac), (2.3, 7.35, .3, white), (2.9, 7.65, .26, lilac), (.35, 6.4, .3, pink),
                                                          (.4, 5.5, .32, lilac), (2.4, 6.4, .28, white), (2.55, 5.5, .28, lilac), (.45, 2.75, .36, lilac), (.45, 1.7, .4, white), (1.0, .7, .3, pink), (2.2, .75, .36, red), (.35, .55, .28, lilac))]
     b += [face(w, [(s, y), (s + .5, y + .1), (s + .75, y + .42), (s + .2, y + .34)], leafy, out=.045) for s, y in ((.6, 8.45), (1.3, 7.35), (.05, 6.85), (2.0, 6.75), (.1, 4.8), (2.4, 4.85), (.1, 3.2), (.75, 1.15), (1.6, .4), (2.6, .2), (0.05, 2.1))]
-    return b + lit(w, [(1.46, 1.0, 4.94, 6.5, 2)], "#f0efeb", case="#8a7466", wide=.08, out=.05) + lit(w, [(2.14, 1.46, 1.8, 3.1, 2)], "#f0efeb", case="#8a7466", wide=.08, out=.05)
+    return plain_wall + b + lit(w, [(1.46, 1.0, 4.94, 6.5, 2)], "#f0efeb", case="#8a7466", wide=.08, out=.05) + lit(w, [(2.14, 1.46, 1.8, 3.1, 2)], "#f0efeb", case="#8a7466", wide=.08, out=.05)
 
 
 @patch("244877271", "ulica Kościelna", S24, "a small window in the boarded gable and an air brick in the wall of blocks below it")

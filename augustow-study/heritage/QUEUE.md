@@ -784,8 +784,20 @@ Wynik każdego obejrzanego miejsca: heritage/sprawdzone-miejsca.json; pozycji �
 - [x] Płyty przed ścianą: pozostałe 172 modele widoczne z ulicy obejrzane, jeden błąd (Kilińskiego 11).
 - [x] „Dawniej”: żaden dom nie ma talerza ani anteny na maszcie (tools/dawne_fronty.py). Rajgrodzka 22 już nie migocze: kawałek płotu biegł wzdłuż ściany domu (tools/ploty.py).
 - [x] Market Borki: mapa miała tylko przednią połowę sklepu, model ma teraz całą długość według rejestru i pomiaru.
-- [ ] **Domy narysowane tylko w części.** U 189 budynków rejestr i pomiar pokazują ponad 20 m² dachu, którego mapa nie ma, tak jak w Market Borki. Najpierw widoczne z ulic: Dom Seniora przy Hożej 29 (245893993), Apteka przy 3 Maja 17 (244949316), Nadrzeczna 147 (1135268676), Śluzowa 4 (439594920), Nadrzeczna 125 (244856012), sklep przy Rynku (244870387), Aldona (439610020), Hotel przy 29 Listopada 9 (247400030), Tytoniowa (299640555). Część modeli mogła już wyjść poza obrys; trzeba sprawdzić każdy.
+- [x] (runda 46) Domy narysowane tylko w części: rejestr i pomiar pokazywały u wielu budynków ponad 20 m² dachu, którego mapa nie ma, tak jak w Market Borki.
 - [ ] Domki letniskowe pod drzewami: przesunięcia nie da się stwierdzić, zostają na mapie.
+
+## Runda 46: domy narysowane tylko w części (2026-12-26)
+
+Wynik każdego miejsca: heritage/sprawdzone-miejsca.json, „czesci” i „otwarty_teren”. Po przesunięciach z rundy 45 pomiar dawał 157 miejsc przy 144 budynkach.
+
+- [x] Brakujące skrzydła i tyły: 91 części ma własny obrys z rejestru (outlines-seen.json, „parts”), a 60 z nich własny model (tools/skrzydla.py, heritage/skrzydla.json) z wysokością i dachem z pomiaru. Tam, gdzie widać je z ulicy, ściany są ze zdjęcia: Dom Seniora przy Hożej 29, Apteka od Młyńskiej, sklep przy Nowomiejskiej 18, Przedszkole nr 2 od Kościuszki, Przedszkole przy Tytoniowej 12, sklep przy Przemysłowej 2, hotel od Portowej, Wojska Polskiego 69, salon samochodowy przy Wypusty 7, oba garaże przy Pensjonatowej 17.
+- [x] 58 domów ma nowy obrys („redrawn”), bo mapa rysowała je za małe, za duże albo obok. Z modelem poprawionym według zdjęcia (tools/fronty6.py): Nadrzeczna 52 i 125, Zygmuntowska 19, Konopnickiej 4, Pamięci Narodowej 17, Staszica 28, Żywiczna 8, Łąkowa 19, Kasztanowa 17, Młodości 31, Kozi Rynek 15, Borki, Zarzecze 17a, stacja paliw przy Wojska Polskiego.
+- [x] Odwrotnie: obrysy i modele na pustym terenie. 15 obrysów usuniętych (tools/roofs.py, `GONE`), modele przycięte do tego, co stoi.
+- [x] Długa oficyna za Rynkiem 13 (440236339): ściana od parkingu jest na zdjęciu naprawdę ślepa, od podwórza ma równy rząd okien i drzwi pod daszkami.
+- [x] „Dawniej”: ukośne stalowe płoty rozpoznawane po linii, a nie po prostokącie (tools/dawne_fronty.py). Dziesięć domów, które wyglądają na zbudowane długo po wojnie, a w 1944 stał tam tylko dach podobnego kształtu, są pokazane na biało.
+- [ ] Części, których nie dało się obejrzeć: Oficerski Yacht Club (narożniki), plebania w Studzienicznej (model stoi kilka metrów obok pomiaru), Słodowa 7, Raginisa 16, Łazienna 74, Wojska Polskiego 53c. Pomogłyby zdjęcia z podwórek.
+- [ ] Większość okien skrzydeł w podwórkach jest zgadnięta według reszty domu i tak opisana.
 
 ## Runda 47: wiek domów z mapy rewitalizacji i ze zdjęć lotniczych (2026-12-26)
 

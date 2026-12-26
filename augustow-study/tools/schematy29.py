@@ -806,7 +806,7 @@ def wojska(street):
     sep("1107489526", "Myjnia samoobsługowa, ul. Wojska Polskiego", "a self-service car wash of four open bays: orange posts carry a flat roof with a rounded dark rim, the bays are parted by dark screens with a chequered band at the foot; a little dark cabin with a gabled roof stands beside it. The signs and the billboard are left out.",
         [22.9675490, 53.8350512], 19.2, 6.5, colors(clad, "#7a8086", steel, "#8a8d90"), .05, b, cap=[1, 2, 2, 3], low=[(-1, 21, -1, 8, 0)], seen="the front and the left end")
     # the filling station
-    # (a right triangle has two smallest rectangles of one size: the turn sets the frame on the two short sides again)
+    # (a right triangle has two smallest rectangles of one size and the frame may fall on either: outlines.json has it with its sharp tip cut)
     sep = houses(street("ulica Wojska Polskiego", "2024-09"))
     zinc, seam, blue, coal = "#8f919a", "#6f717a", "#4a7fc4", "#3a3c42"
     D, L = ((.5, 0), (18.0, 18.3)), ((0, 18.3), (.3, 0))
@@ -815,7 +815,7 @@ def wojska(street):
     b += [face(D, [(8.6, 0), (18.3, 0), (18.3, 4.05), (8.6, 4.05)], "#77757f", out=1.0, near=-.05)] + [on(D, 9.8, 17.7, .05, 3.05, "#4a4f57", out=1.02)] + [on(D, 9.8 + 7.9 * k / 6 - .03, 9.8 + 7.9 * k / 6 + .03, .05, 3.05, coal, out=1.05) for k in range(7)] + [on(D, 9.8, 17.7, 2.3, 2.38, coal, out=1.05), on(D, 7.6, 8.4, 0, 1.1, "#2f3034", out=.6), on(D, 24.2, 25.2, 0, 1.2, "#b03a30", out=.9)]
     b += [on(L, 1.6, 15.4, 2.3, 6.5, "#2b3352", out=.12), on(L, 1.5, 15.5, 2.2, 2.3, coal, out=.14), on(L, 1.5, 15.5, 6.5, 6.6, coal, out=.14), on(L, 13.6, 16.6, .0, 1.9, "#a9abb0", out=.7)] + joints(L, .02, 18.2, (1.6, 6.9), seam, .012, .03)
     sep("268867028", "Klinowy budynek stacji paliw, ul. Wojska Polskiego", "the two-storey building of a filling station, a sharp wedge in plan: grey panels with their joints, a row of eight square blue panes above, a deep portal with glazed doors below; on the short side towards the town a great dark screen, here left blank, under a corner of the wall that rises to a point. The signs and the roof over the pumps are left out.",
-        [22.9640947, 53.8331009], 18.0, 18.3, colors(zinc, "#6a6c74", coal, "#5a5c62"), 7.7, b, cap=[.8, 5.0, 8.0, 17.8], frame_turn_deg=46.185, seen="the long front and the side towards the town")
+        [22.9640947, 53.8331009], 18.0, 18.3, colors(zinc, "#6a6c74", coal, "#5a5c62"), 7.7, b, cap=[.8, 5.0, 8.0, 17.8], seen="the long front and the side towards the town")
     # the food store
     sep = houses(street("ulica Wojska Polskiego", "2026-05"))
     fascia, stone, post = "#8d8f93", "#4f4a47", "#b0b1b2"

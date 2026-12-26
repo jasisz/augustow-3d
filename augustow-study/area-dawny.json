@@ -938,10 +938,10 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "roof_shape": "gabled",
    "finish": {
+    "wall_color": "#d5d4cc",
+    "roof_color": "#bab8b3",
     "family": "plaster",
     "type": "kamienica",
-    "wall_color": "#b9c1ab",
-    "roof_color": "#616161",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -2664,10 +2664,10 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "roof_shape": "gabled",
    "finish": {
+    "wall_color": "#dad4cc",
+    "roof_color": "#c8c5c0",
     "family": "plaster",
     "type": "dom",
-    "wall_color": "#e2b79c",
-    "roof_color": "#908e8c",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -4636,10 +4636,10 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "roof_shape": "gabled",
    "finish": {
+    "wall_color": "#d1d0cc",
+    "roof_color": "#aeafb0",
     "family": "plaster",
     "type": "dom",
-    "wall_color": "#a9b3b8",
-    "roof_color": "#23497d",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -4846,10 +4846,10 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "roof_shape": "gabled",
    "finish": {
+    "wall_color": "#ded9cd",
+    "roof_color": "#c2bfba",
     "family": "plaster",
     "type": "dom",
-    "wall_color": "#e8cf8a",
-    "roof_color": "#7d7a79",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -5856,10 +5856,10 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "roof_shape": "gabled",
    "finish": {
+    "wall_color": "#cac7c1",
+    "roof_color": "#b8b6b2",
     "family": "timber",
     "type": "drewniany",
-    "wall_color": "#9a9488",
-    "roof_color": "#5a5d5e",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -8731,7 +8731,8 @@
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "finish": {
-    "roof_color": "#929394",
+    "wall_color": "#dddbd5",
+    "roof_color": "#c9c7c2",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
@@ -9300,10 +9301,10 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "roof_shape": "gabled",
    "finish": {
+    "wall_color": "#ded9cd",
+    "roof_color": "#c6c4bf",
     "family": "plaster",
     "type": "dom",
-    "wall_color": "#e8cf8a",
-    "roof_color": "#8b888a",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -9600,10 +9601,10 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "roof_shape": "gabled",
    "finish": {
+    "wall_color": "#e3e0d8",
+    "roof_color": "#bebcb8",
     "family": "plaster",
     "type": "dom",
-    "wall_color": "#f1e6c8",
-    "roof_color": "#6b7272",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -9891,10 +9892,10 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "roof_shape": "gabled",
    "finish": {
+    "wall_color": "#d1d0cc",
+    "roof_color": "#b9b7b2",
     "family": "plaster",
     "type": "dom",
-    "wall_color": "#a9b3b8",
-    "roof_color": "#5e5e5f",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
@@ -10296,7 +10297,8 @@
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "finish": {
-    "roof_color": "#737675",
+    "wall_color": "#dddbd5",
+    "roof_color": "#c0beb9",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    }
