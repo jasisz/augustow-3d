@@ -4532,6 +4532,7 @@ for _e in E:
                 _b["pattern"] = "timber_upright"
 
 import fronty4  # noqa: E402  (adds the houses found by measurement to the register of fronty.py)
+import fronty5  # noqa: E402,F401  (and the blank walls of small streets)
 import na_miejscu  # noqa: E402
 
 _town = na_miejscu.Town()

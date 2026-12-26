@@ -1,6 +1,7 @@
 """Houses of the old view whose front was mended from a picture of today (fronty.py, fronty2.py) and got what the old town did not have: here they keep the
 shape that the picture shows and lose the glass and sheet of our time. The division of the windows follows their neighbours of before the war and is a guess."""
 import copy
+import math
 
 from shapely.geometry import Polygon, box
 
@@ -40,9 +41,60 @@ def _steel_fence(b):
     return min(t1 - t0, d1 - d0) <= .36 and _enamel(b["color"])
 
 
+def _wide(b):
+    return b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2]
+
+
+def dish(b):
+    """The round plate of a satellite dish as schematy16.dish draws it: an eight-sided disc five centimetres thick that stands off the wall, high up."""
+    ring = b.get("outline_m") or []
+    if b.get("shape") != "panel" or len(ring) != 8 or b["from_m"] < 1.5 or abs(b["reach_m"][1] - b["reach_m"][0] - .05) > .002 or not .5 < b["to_m"] - b["from_m"] < 1.7:
+        return False
+    s, y = (sum(q[k] for q in ring) / 8 for k in (0, 1))
+    far = [math.hypot(q[0] - s, q[1] - y) for q in ring]
+    red, green, blue = (int(b["color"][k:k + 2], 16) for k in (1, 3, 5))
+    return max(far) - min(far) < .02 and max(red, green, blue) - min(red, green, blue) < 16 and red > 0xa0
+
+
+def _arms(blocks, dishes):
+    """The short arm behind each dish."""
+    return [b for b in blocks if "rect_m" in b and any(b is not q and b["to_m"] - b["from_m"] < .13 and abs(b["from_m"] + b["to_m"] - q["from_m"] - q["to_m"]) < .03
+            and math.dist(_centre(b), _centre(q)) < .4 and max(_wide(b)) < .42 for q in dishes)]
+
+
+def _centre(b):
+    return sum(b["rect_m"][:2]) / 2, sum(b["rect_m"][2:]) / 2
+
+
+def _bars(rod, blocks):
+    """The thin cross bars that a rod carries near its top."""
+    t, d = _centre(rod)
+    return [b for b in blocks if b is not rod and "rect_m" in b and b["to_m"] - b["from_m"] < .08 and min(_wide(b)) < .08 and max(_wide(b)) < 1.8 and rod["to_m"] - 1.6 < b["from_m"] < rod["to_m"] + .1
+            and b["rect_m"][0] - .05 < t < b["rect_m"][1] + .05 and b["rect_m"][2] - .05 < d < b["rect_m"][3] + .05]
+
+
+def aerials(blocks):
+    """Bare rods, no thicker than nine centimetres, that end half a metre and more above everything beside them, with their cross bars. One that stands in the front
+    garden is a flagpole and stays."""
+    out = []
+    for b in blocks:
+        if "rect_m" not in b or b.get("shape", "box") not in ("box", "column") or max(_wide(b)) > .09 or b["to_m"] - b["from_m"] < 1.8 or b["to_m"] < 6 or b["from_m"] < .3 and b["rect_m"][3] < -1:
+            continue
+        (t, d), bars = _centre(b), _bars(b, blocks)
+        own = {id(q) for q in (b, *bars)}
+        if not any(id(q) not in own and "rect_m" in q and q["to_m"] > b["to_m"] - .5 and q["rect_m"][0] - .4 < t < q["rect_m"][1] + .4 and q["rect_m"][2] - .4 < d < q["rect_m"][3] + .4
+                   and q.get("shape") not in ("bush", "cone") for q in blocks):
+            out += [b, *bars]
+    return out
+
+
 def older(params, panels):
-    """Every house of the old view, before its later parts are bleached: no solar panels, no roof windows and no steel fences of our time."""
+    """Every house of the old view, before its later parts are bleached: no solar panels, no roof windows, no satellite dishes, no aerials and no steel fences of our time."""
     blocks = params.get("blocks") or []
+    dishes = [b for b in blocks if dish(b)]
+    late = {id(b) for b in dishes + _arms(blocks, dishes) + aerials(blocks)}
+    blocks = [b for b in blocks if id(b) not in late]
+    params = dict(params, blocks=blocks) if late else params
     bars = [b for b in blocks if _steel_fence(b)]
     if sum(min(b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2]) < .07 and b["to_m"] - b["from_m"] > .6 for b in bars) < 6:
         bars = []
@@ -102,6 +154,15 @@ def mostowa22(p):
     return p
 
 
+def zabia(p):
+    """The end wall in plain plaster with its two windows, without the painting of our time."""
+    p = copy.deepcopy(p)
+    p["blocks"] = [b for b in p["blocks"] if "rect_m" not in b or b["rect_m"][0] < 35.3]
+    end = ((35.4, 0), (35.4, 6.8))
+    p["blocks"] += _sash(end, 1.46, 1.0, 4.94, 6.5) + _sash(end, 2.14, 1.3, 1.8, 3.1)
+    return p
+
+
 def ulanow17(p):
     """Block E1 of the aerial photograph: long and low under one gable roof over the whole plan, without today's tall wing. Bays like those of the lost blocks."""
     p = copy.deepcopy(p)
@@ -145,6 +206,7 @@ BEFORE = {
     "430333953": (ulanow17, "Koszary, ul. 1 Pułku Ułanów Krechowieckich 17", "The old view shows the block as the aerial photograph of 30 October 1944 has it (block E1 of the survey of the barracks, and a second reading of the same roofs): 25 by 12 m, three to five metres "
                   "high, one long roof. Eave, windows and the door are guesses after the other lost blocks; the three-storey wing and the wide windows of today are left out. "),
     "250105360": (zygmuntowska12a, None, _KNOWN.format("one roof of the same old sheet over both halves, without the roof windows.")),
+    "440236339": (zabia, None, _KNOWN.format("the end wall in plain plaster, without the great painting; its windows with bars are guesses.")),
     "245867436": (wojska29a, None, _KNOWN.format("an old boarded door and casement windows in the place of the glazed entrance and the shop windows; their number and division are guesses.")),
     "245475058": (mostowa22, None, _KNOWN.format("casement windows with bars on both sides of the corner; their number and division follow today's openings and are guesses.")),
     "244949359": (maja41, None, _KNOWN.format("casement windows with bars like those of its neighbours in the place of broad panes; their number and division are guesses.")),
