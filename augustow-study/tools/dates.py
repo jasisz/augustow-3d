@@ -8,6 +8,8 @@ A year may be null when that end is open. "how" says what the range rests on, st
   aerial    the aerial photograph of 30 October 1944
   told      local knowledge, told to this project
   looks     judged by eye from the form of the house; the weakest, and always wide
+One exception to that order: a roof of 1944 on the plan of a house whose own look is of after the war was an earlier house. Only a review of both (REVIEWS) may say
+that the two are the same.
 Keys are OpenStreetMap way numbers; lost buildings have names of their own.
 
   python3 -I tools/dates.py            rebuild what the heritage list and the aerial give, then show the totals
@@ -23,6 +25,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 STORE = HERE / "heritage/dates.json"
 RANK = ("looks", "told", "aerial", "photo", "register")
+REVIEWS = ("dates-gpr.json", "dates-powojenne.json")      # the houses of today compared one by one with the photographs of 1944: these speak last
+BULK = ("dates-later.json", "dates-dachy.json")             # guesses made for many buildings at once, by size and by a measure of contrast
 CENTURY = {"XVI": 1500, "XVII": 1600, "XVIII": 1700, "XIX": 1800, "XX": 1900, "XXI": 2000}
 
 
@@ -72,6 +76,8 @@ def merge(store, key, record):
         return
     if have and RANK.index(have["how"]) > RANK.index(record["how"]):
         return
+    if have and have["how"] == record["how"] == "looks" and record["built"] == [None, None]:         # "not judged" takes nothing back
+        return
     if have and have["how"] == record["how"] == "register":       # two items on one plot: the earlier house is the house
         if (have["built"][0] or 0) <= (record["built"][0] or 0):
             return
@@ -91,11 +97,22 @@ def stood(record, year):
 
 def main():
     store = load()
-    for path in sorted(glob.glob(str(HERE / "heritage/dates-*.json")), key=lambda p: (p.endswith("dates-gpr.json"), p)):      # the newest review of the same evidence speaks last
+    paths = sorted(glob.glob(str(HERE / "heritage/dates-*.json")), key=lambda p: (Path(p).name in REVIEWS, REVIEWS.index(Path(p).name) if Path(p).name in REVIEWS else 0, p))
+    modern, reviewed = {}, set()
+    for path in paths:
         for key, record in json.loads(Path(path).read_text()).items():
             if record["how"] not in RANK or len(record["built"]) != 2:
                 sys.exit(f"{path}: bad record {key}")
+            if Path(path).name in REVIEWS:
+                reviewed.add(key)
+                if store.get(key, record)["how"] == "aerial":                     # the photograph is judged again here, together with the house
+                    store.pop(key, None)
+            elif record["how"] == "looks" and Path(path).name not in BULK and (record["built"][0] or 0) >= 1945:
+                modern[key] = record
             merge(store, key, record)
+    for key, record in modern.items():
+        if key not in reviewed and store[key]["how"] == "aerial" and store[key]["built"][1] == 1944:
+            store[key] = dict(record, note=record.get("note", "") + "; the roof of 1944 on this plan was an earlier house")
     STORE.write_text("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in sorted(store.items())) + "\n}\n")
     answers = [stood(v, 1939) for v in store.values()]
     print(len(store), "buildings dated:", {h: sum(v["how"] == h for v in store.values()) for h in RANK})

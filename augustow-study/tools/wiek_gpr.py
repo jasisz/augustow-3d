@@ -3,7 +3,6 @@
 The dates are in heritage/dates-gpr.json. Here: which houses go, which lost roofs are the roofs of houses that still stand, and the older form of the few houses that
 the common reconstruction of timber houses (drewniane.py) cannot make. The model of today stays as it is."""
 import copy
-import re
 
 import drewniane
 from dawne_fronty import F, _sash
@@ -21,11 +20,6 @@ PLAIN = {"439594893", "1106006247", "439594658", "439594659", "439595233", "4395
 LONG_SIDE = {"1106006277": (22.9943138, 53.8414601)}
 
 
-def reread(way, evidence):
-    """Sienkiewicza 8 and 10: the sentence of an earlier reading, which saw no sunlit slope there, does not hold any more."""
-    return re.sub(r"On the aerial photograph of 30 October 1944 no roof stands here[^.]*\. ?", "", evidence) if way in ("245895964", "245895959") else evidence
-
-
 def maja22(p):
     """Two casement windows on each floor, a boarded door and a gable roof along the street, for the panes and the flat roof of today."""
     p = copy.deepcopy(p)
@@ -34,13 +28,6 @@ def maja22(p):
     b = [c for t, y in ((1.7, 4.9), (5.4, 4.9), (5.4, 1.3)) for c in _sash(F, t, 1.05, y, y + 1.6)]
     p["blocks"] = b + [on(F, 1.0, 2.3, .15, 2.75, "#f0e6d0", out=.03), on(F, 1.1, 2.2, .15, 2.6, "#5b4334", out=.05)]
     p["colors"] = dict(p["colors"], frame="#ece6d6", door="#5b4334")
-    return p
-
-
-def sienkiewicza10(p):
-    """Bare boards and darker sheet in the place of the pale siding; no number plate."""
-    p = drewniane.json.loads(drewniane.json.dumps(p).replace("#cfcdc8", "#87775f"))
-    p["lettering"] = []
     return p
 
 
@@ -95,7 +82,6 @@ def timber(way, rect, ridge, eave, top):
 _SEEN = "The old view shows the house as it may have looked before the war; that it stood is read on the aerial photographs of October 1944. {} Today: "
 BEFORE = {
     "245162692": (maja22, None, _SEEN.format("Plan and height are those of today; the sunlit half of the roof shows a ridge along the street; windows and door follow the neighbours and are guesses.")),
-    "245895959": (sienkiewicza10, None, _SEEN.format("Its tall body fits the great shadow of 1944; bare boards for the siding of today are a guess.")),
     "440236301": (koscielna8, None, _SEEN.format("The brick house without its dormers and without the wing behind it, which is not in this form in 1944; the chimney is a guess.")),
     "439594658": (sluzowa, None, _SEEN.format("Boards and roof as in July 2012.")),
     "439594659": (warynskiego23, None, _SEEN.format("Boards and windows as today, without the roof window.")),

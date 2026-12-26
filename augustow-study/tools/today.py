@@ -4016,7 +4016,7 @@ def _sienkiewicza(h):
         "12.7 x 9.8 m (1.5 m deeper than the map), eaves 3.65 m, ridge 8.25 m along the street, a front gable 4.4 m wide with its ridge at 8.1 m.",
         "a low house clad in rounded red-brown boards with graphite window frames and corner posts, a graphite tile-patterned roof, a wide gable flush with the front and two bare brackets under its window. The right wall towards no. 10 is bare white block. "
         "Seen: the front. The left gable was seen at a slant; its windows and the whole rear are estimates.",
-        "a low body of old proportions; the cladding, the gable and the roof are recent. On the aerial photograph of 30 October 1944 no roof stands here, so the house was probably built or put up again after the war.")
+        "a low body of old proportions; the cladding, the gable and the roof are recent.")
 
     # --- 10
     o = _School(h)
@@ -4060,7 +4060,7 @@ def _sienkiewicza(h):
         "14.3 x 10.3 m, upper eaves 6.35 m, ridge 10.1 m along the street, a middle part 6.2 m wide flush with the ground floor and narrow sheet roofs at 4 to 4.9 m on both sides of it.",
         "a symmetrical two-storey house covered with pale grey siding: the upper floor steps back on both sides of a tall middle part, rust-red seamed sheet, four windows below and five above, two brick chimneys. "
         "Seen: the front and the right side at a slant. The left side and the rear are estimates.",
-        "the symmetrical body with the raised middle and the six-pane windows look like a wooden house of the 1930s to 50s under the siding. On the aerial photograph of 30 October 1944 no roof stands here, so the house was probably built or put up again after the war.")
+        "the symmetrical body with the raised middle and the six-pane windows look like a wooden house of the 1930s to 50s under the siding.")
 
     # --- 12
     o = _School(h)
