@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import unittest
 
+import numpy as np
+
 from harness.architecture import Model
 from harness.landmark_generic import domed_drum, model_vertices, part_vertices, tiered_tower, town_house
 
@@ -209,6 +211,34 @@ class TownHouseTest(unittest.TestCase):
         panes = [v for p in model if p["color"] == "#445567" and p["kind"] == "mesh" for v in p["vertices"]]
         self.assertEqual({round(v[1], 1) for v in panes}, {2, 3, 6.5, 7.5})
         self.assertEqual(len({round(v[2], 1) for v in panes}), 2)
+
+    def test_an_opening_asked_for_too_near_a_corner_is_moved_not_dropped(self):
+        def panes(t, width=1.2, ring=None):
+            storeys = [{"sill_m": 1, "height_m": 1.5, "width_m": width, "bays_t_m": [t]}]
+            params = {"front_at": "front", "eave_m": 6, "colors": {"wall": "#ba7351", "roof": "#553333", "glass": "#123456"}, "storeys": storeys, "quiet_sides": {"levels": [{"sill_m": 1, "height_m": 1, "width_m": 1}]}, "blank": ["left", "right", "back"], "roof": {"parts": [{"kind": "flat"}]}}
+            model = Model()
+            town_house(model, dict(frame(params, {"front": [-30, 0]}), **({"ring": ring} if ring else {})))
+            found = [np.array(p["vertices"]) for p in model.parts if p["kind"] == "mesh" and p["color"] == "#123456"]
+            return np.concatenate(found) if found else np.empty((0, 3))
+
+        for t in (0.3, 15.8):                                # the house is 16 m wide
+            pane = panes(t)
+            self.assertAlmostEqual(np.ptp(pane[:, 2]), 1.2, places=3)
+            self.assertLess(np.abs(pane[:, 2]).max(), 8)
+        # a needless point in the middle of the front does not cut the wall in two
+        ring = [[-20, -8], [20, -8], [20, 8], [-20, 8], [-20, 0.2], [-20, -8]]
+        self.assertAlmostEqual(panes(8, 3, ring)[:, 2].mean(), panes(8, 3)[:, 2].mean(), places=3)
+        self.assertAlmostEqual(np.ptp(panes(8, 3, ring)[:, 2]), 3, places=3)
+
+    def test_a_door_leaves_out_only_the_windows_it_would_cut(self):
+        storeys = [{"sill_m": sill, "height_m": 1.4, "width_m": 1.2, "bays_t_m": [8]} for sill in (1, 4)]
+        params = {"front_at": "front", "eave_m": 7, "colors": {"wall": "#ba7351", "roof": "#553333", "glass": "#123456"}, "storeys": storeys[1:], "front": {"doors": [{"t_m": 8, "width_m": 1.1, "height_m": 2.2, "steps": 2}]},
+                  "blank": ["left", "right", "back"], "roof": {"parts": [{"kind": "flat"}]}}
+        for floors, low in ((storeys[1:], 4), (storeys, 4)):
+            model = Model()
+            town_house(model, frame(dict(params, storeys=floors), {"front": [-30, 0]}))
+            panes = np.concatenate([np.array(p["vertices"]) for p in model.parts if p["kind"] == "mesh" and p["color"] == "#123456"])
+            self.assertAlmostEqual(panes[:, 1].min(), low, delta=0.01)
 
     def test_plain_by_default_and_unknown_pattern_rejected(self):
         self.assertTrue(all("pattern" not in p for p in self.house()))

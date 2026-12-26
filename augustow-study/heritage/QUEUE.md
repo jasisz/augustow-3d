@@ -727,7 +727,15 @@ Zrobione w „Dziś”: położenie z mapy uzbrojenia terenu (KIUT), rodzaj z mi
 - [x] Ślepe ściany widoczne z ulic, zmierzone na zbudowanej scenie i obejrzane w Street View (tools/boki.py, tools/schematy3.py). Wynik każdej obejrzanej ściany: heritage/sprawdzone-sciany.json; ścian „blank” i „hidden” nie trzeba sprawdzać drugi raz.
 - [x] Usterki dachów wspólne dla wielu modeli (tools/dachy.py): skrzyżowane połacie, ściany wystające nad własny dach, szpary pod poddaszem.
 - [x] Wojska Polskiego 42a, 42b i 42c narysowane od nowa: 42c to narożny dom z czerwonej cegły, 42a był pomylony z 42b.
-- [ ] Brakujące lukarny: Młodości 38B (377719044) i Jeziorna 1 (440039938).
-- [ ] Bobrowa 5 (440236410): dach nad wykuszem jest cały prawie czarny, a opis mówi tylko o czarnej krawędzi. Do sprawdzenia na zdjęciu.
-- [ ] Krzewy, których korony wiszą 0,5–1 m nad ziemią, przy około 40 domach.
+- [x] Lukarna przy Młodości 38B (377719044) dorysowana ze zdjęcia z 2012 r. Jeziorna 1 (440039938) lukarny nie ma: na zdjęciu z sierpnia 2024 ma ją druga połowa bliźniaka, nr 3, i tam stoi.
+- [x] Bobrowa 5 (440236410): dach nad wykuszem jest z dachówki jak reszta, czarna jest tylko krawędź.
+- [x] Krzewy, których korony wisiały nad ziemią: jedna reguła w tools/krzaki.py, 92 rośliny przy 61 domach. Zostały małe kwiaty na balkonach i parapetach.
 - [ ] Ślepe ściany przy mniejszych ulicach, jeszcze nieobejrzane: około 500, w większości garaże, szopy i hale.
+
+## Runda 41: fronty głównych ulic i migotanie (2026-12-26)
+
+- [x] Fronty porównane ze Street View z tego samego miejsca: 601 budynków, 412 zgodnych, 80 poprawionych (tools/fronty.py), 109 nierozstrzygniętych. Lista: heritage/sprawdzone-fronty.json; zgodnych i poprawionych nie trzeba sprawdzać drugi raz.
+- [x] Okna i drzwi, które silnik po cichu pomijał za blisko narożnika albo przy zbędnym punkcie obrysu, wracają na ścianę.
+- [x] Migotanie ścian: przyczyny naprawione w silniku (model_overlaps.py), pojedyncze płaszczyzny w tools/odstepy.py.
+- [ ] Nierozstrzygnięte fronty: zasłonięte drzewami albo zamazane. Pomogłyby zdjęcia właściciela, najpierw Rynek (10), ulica Kościuszki (10), Wybickiego (12) i Portowa (11).
+- [ ] Nieporównane jeszcze domy z rodzajów (today.py, schematy3–14) przy mniejszych ulicach oraz dwie trzecie ulicy Nadrzecznej.

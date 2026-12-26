@@ -263,12 +263,15 @@ class _Street:
             for k in range(11)
         ], pattern=pattern)
 
-    def opening(self, side, along, width, sill, height, spec=None, color=None, frame=0.14, offset=0.0):
-        """A window or door on a side, centred `along` metres from its start, with its frame and optional dressing."""
+    def opening(self, side, along, width, sill, height, spec=None, color=None, frame=0.14, offset=0.0, known=False):
+        """A window or door on a side, centred `along` metres from its start, with its frame and optional dressing. One that
+        comes too close to an end of the side is left out, but a `known` one, which the entry asks for, is moved to fit."""
         spec = spec or {}
         color = color or self.glass
         if along - width / 2 < 0.25 or along + width / 2 > side.length - 0.25:
-            return
+            if not known or not (place := _fitted(side.length, along, width, 0.28 if spec.get("surround") else frame + 0.02)):
+                return
+            along, width = place
         f = lambda m: m / side.length  # noqa: E731
         arched = spec.get("arched")
         body = height - width / 2 if arched else height
@@ -307,6 +310,33 @@ class _Street:
                                sill - 0.06, self.trim, offset + 0.14)
 
 
+def _fitted(length, along, width, margin):
+    """(along, width) of an opening moved, or narrowed if need be, to stand whole on a wall; None where the wall is too short."""
+    room = length - 2 * margin
+    if room < max(0.45, width * 0.5):
+        return None
+    width = min(width, room)
+    return min(max(along, margin + width / 2), length - margin - width / 2), width
+
+
+def _wall_lines(ring):
+    """The edges of a closed ring, those that run on in one line joined: a point within a straight wall, such as the corner of
+    a neighbour's fence, must not cut the wall in two."""
+    points = list(ring)[:-1]
+    changed = True
+    while changed and len(points) > 3:
+        changed = False
+        for k, (x, z) in enumerate(points):
+            (ax, az), (bx, bz) = points[k - 1], points[(k + 1) % len(points)]
+            dx, dz = bx - ax, bz - az
+            length = hypot(dx, dz)
+            if length > 0.3 and abs(dx * (z - az) - dz * (x - ax)) < 0.03 * length and 0 < (dx * (x - ax) + dz * (z - az)) < length * length:
+                del points[k]
+                changed = True
+                break
+    return list(zip(points, points[1:] + points[:1]))
+
+
 def _edge_class(st, side):
     forward = side.nx * st.nx + side.nz * st.nz
     right = side.nx * st.tx + side.nz * st.tz
@@ -338,7 +368,9 @@ def _walls(st):
     plinth, ground = float(params.get("plinth_m", 0.6)), float(params.get("ground_m", 0))
     doors = front.get("doors") or []
     gate = front.get("gate")
-    taken = [(door["t_m"], door["width_m"]) for door in doors] + ([(gate["t_m"], gate["width_m"])] if gate else [])
+    # (centre, width, top) of the doors and the gate: windows of the ground floor give way to them, those above stay
+    taken = [(door["t_m"], door["width_m"], 0.17 * int(door.get("steps", 0)) + door["height_m"]) for door in doors]
+    taken += [(gate["t_m"], gate["width_m"], gate["height_m"])] if gate else []
     for piece, annex in st.annexes:
         if float(annex["height_m"]) <= 0:
             continue  # open ground: a slab here would stand out of a slope
@@ -349,7 +381,7 @@ def _walls(st):
     for part in _pieces(st.body):
         ring = list(part.exterior.coords)
         surfaces.prism(ring[:-1], -SINK_M, eave, st.wall, st.roof, pattern=st.pattern)
-        edges += [(a, b, part) for a, b in zip(ring, ring[1:])]
+        edges += [(a, b, part) for a, b in _wall_lines(ring)]
     facades = params.get("facades") or {}
     for a, b, part in edges:
         if hypot(b[0] - a[0], b[1] - a[1]) < 0.3:
@@ -388,14 +420,14 @@ def _walls(st):
             width, height, sill = storey["width_m"], storey["height_m"], storey["sill_m"]
             if kind == "front":
                 for t in _bays(storey, front.get("bays_t_m", front.get("bays")), st.width):
-                    if index == 0 and any(abs(t - at) < (w + width) / 2 + 0.15 for at, w in taken):
+                    if any(abs(t - at) < (w + width) / 2 + 0.15 and sill < top - 0.1 for at, w, top in taken):
                         continue
                     if not min(t_a, t_b) < t < max(t_a, t_b):
                         continue
                     risalit = _in_gable(front, t)
                     if risalit and risalit.get("projection_m"):
                         continue  # drawn on the risalit's own face
-                    st.opening(side, abs(t - t_a), width, sill, height, storey)
+                    st.opening(side, abs(t - t_a), width, sill, height, storey, known=True)
             elif kind in facades:
                 facade = facades[kind]
                 own = (facade.get("storeys") or storeys)[index] if index < len(facade.get("storeys") or storeys) else storey
@@ -404,7 +436,7 @@ def _walls(st):
                                           for door in facade.get("doors") or []):
                         continue
                     if (along := _on_facade(st, side, kind, m)) is not None:
-                        st.opening(side, along, own["width_m"], own["sill_m"], own["height_m"], own)
+                        st.opening(side, along, own["width_m"], own["sill_m"], own["height_m"], own, known=True)
             elif side.length >= 2.6 and "quiet_sides" not in params:
                 count = max(1, round(side.length / float(params.get("bay_m", 3.2))))
                 plain = dict(storey, surround=False, pediment=False, apron=False)
@@ -418,7 +450,7 @@ def _walls(st):
                     _seen_opening(st, side, along, item)
             for door in facades[kind].get("doors") or []:
                 if (along := _on_facade(st, side, kind, door["t_m"])) is not None:
-                    _door(st, side, along, door, 0.0)
+                    _door(st, side, along, door, 0.0, known=True)
             for balcony in facades[kind].get("balconies") or []:
                 if (along := _on_facade(st, side, kind, balcony["t_m"])) is not None:
                     _balcony(st, side, along, balcony, 0.0)
@@ -438,10 +470,10 @@ def _walls(st):
         if kind == "front":
             for door in doors:
                 if min(t_a, t_b) < door["t_m"] < max(t_a, t_b) and not (_in_gable(front, door["t_m"]) or {}).get("projection_m"):
-                    _door(st, side, abs(door["t_m"] - t_a), door, 0.0)
+                    _door(st, side, abs(door["t_m"] - t_a), door, 0.0, known=True)
             if gate and min(t_a, t_b) < gate["t_m"] < max(t_a, t_b):
                 st.opening(side, abs(gate["t_m"] - t_a), gate["width_m"], 0.0, gate["height_m"], dict(arched=True, no_sill=True),
-                           color="#1d1d1d")
+                           color="#1d1d1d", known=True)
             pilasters = params.get("pilasters")
             for t in (pilasters or {}).get("at_t_m", []):
                 if min(t_a, t_b) - 0.01 <= t <= max(t_a, t_b) + 0.01:
@@ -478,7 +510,7 @@ def _plain_window(st, side, along, width, sill, height, spec, offset=0.0, seen=F
                      or not _free(st, side, along, width, sill, sill + height)):
         return
     if "frame" not in spec:
-        st.opening(side, along, width, sill, height, spec, offset=offset)
+        st.opening(side, along, width, sill, height, spec, offset=offset, known=seen)
         return
     f = lambda m: (along + m) / side.length  # noqa: E731
     wall = st.surfaces.wall
@@ -501,7 +533,7 @@ def _seen_opening(st, side, along, item):
         spec["color"] = st.side or st.wall
     if "frame" not in spec and "color" in spec:
         color = spec.pop("color")
-        st.opening(side, along, item["width_m"], item["sill_m"], item["height_m"], dict(spec, no_sill=item["sill_m"] < 0.9), color=color)
+        st.opening(side, along, item["width_m"], item["sill_m"], item["height_m"], dict(spec, no_sill=item["sill_m"] < 0.9), color=color, known=True)
     else:
         _plain_window(st, side, along, item["width_m"], item["sill_m"], item["height_m"], spec, seen=True)
     for k in range(int(item.get("steps", 0))):
@@ -685,11 +717,13 @@ def _balcony(st, side, along, balcony, offset):
         st.model.box((x, level + 0.5, z), (0.04, 0.9, 0.04), st.rail, yaw=side.yaw)
 
 
-def _door(st, side, along, door, offset):
+def _door(st, side, along, door, offset, known=False):
     width, height = door["width_m"], door["height_m"]
+    if known and (place := _fitted(side.length, along, width, 0.16)):
+        along, width = place
     rise = 0.17 * int(door.get("steps", 0))
     st.opening(side, along, width, rise, height, dict(arched=door.get("arched"), no_sill=True), color=door.get("color", st.door),
-               offset=offset)
+               offset=offset, known=known)
     for k in range(int(door.get("steps", 0))):
         x, z = side.at(along / side.length, offset + 0.15 + (k + 0.5) * 0.3)
         top = rise - k * 0.17

@@ -4547,6 +4547,9 @@ print("halves put under one roof:", wspolne_dachy.apply(E))
 import dachy  # noqa: E402
 
 print("roofs mended:", dachy.apply(E))
+import fronty  # noqa: E402
+
+print("fronts mended:", fronty.apply(E))
 import karty  # noqa: E402
 
 print("walls after the monument cards:", karty.apply(E))
@@ -4568,6 +4571,13 @@ for _e in E:                                       # windows drawn in the line o
     if _e["recipe"] == "town_house" and len(_ring) > 3 and (_n := wiszace.settle(_e, _ring)):
         _moved[_e["name"]] = _n
 print(sum(_moved.values()), "windows put back on the wall of", len(_moved), "houses")
+import odstepy  # noqa: E402
+
+print(odstepy.apply(E), "blocks moved out of a plane they shared")
+import krzaki  # noqa: E402
+
+_grown = [krzaki.settle(_e, _plans.get(_e["target"].rsplit("-", 1)[-1], [])) for _e in E if len(_plans.get(_e["target"].rsplit("-", 1)[-1], [])) > 3 and _e.get("anchors")]
+print(sum(_grown), "hanging plants brought down at", sum(map(bool, _grown)), "houses")
 print(sum(_smoothed.values()), "slices smoothed on", len(_smoothed), "houses")
 
 for _e in E:                                       # the sides in one order, so every run writes the same file

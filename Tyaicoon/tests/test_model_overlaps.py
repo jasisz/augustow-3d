@@ -2,6 +2,7 @@
 import unittest
 
 import numpy as np
+import shapely
 
 from harness.architecture import Model
 from harness.model_overlaps import settle, settle_neighbours
@@ -71,6 +72,28 @@ class SettleTest(unittest.TestCase):
         tops = [area(p, 1, 2) if p["kind"] == "mesh" else 1 for p in settled]
         self.assertGreaterEqual(sum(tops), 16)
         self.assertLess(sum(tops), 16.05)
+
+    def test_a_plate_is_cut_though_only_a_narrow_rim_of_its_cover_shows(self):
+        # A plate, a frame nine millimetres before it, and a pane before the frame that leaves three centimetres of it in view.
+        parts = house((1, 5, 0.5, 2.5, TRIM, 0.04), (1.2, 4.8, 0.7, 2.3, WALL, 0.049), (1.23, 4.77, 0.73, 2.27, GLASS, 0.07))
+        settled = settle(parts)
+        self.assertEqual(settled[3:], parts[3:])
+        self.assertAlmostEqual(area(settled[2]), 4 * 2 - 3.6 * 1.6, delta=0.25)
+
+    def test_faces_that_cross_at_a_slight_angle_part_close_to_the_line_where_they_cross(self):
+        model = Model()
+        model.box((0, 1, 0), (6, 2, 0.2), WALL)
+        model.box((0, 1, 0), (4, 1, 0.2), TRIM, yaw=0.003)     # three millimetres in a metre: the two fronts pass through each other
+        fronts = []
+        for part in settle(model.parts):
+            points = np.array(part["vertices"])[np.array(part["faces"])]
+            turned = np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0])
+            turned /= np.linalg.norm(turned, axis=1)[:, None]
+            fronts.append(shapely.union_all(shapely.polygons(points[turned[:, 2] > 0.9][:, :, :2])))
+        wall, trim = fronts
+        for x in (-1.5, -0.5, -0.006, 0.006, 0.5, 1.5):
+            spot = shapely.Point(x, 1.013)
+            self.assertNotEqual(wall.contains(spot), trim.contains(spot), x)     # one of the two, and only one
 
     def test_lit_panes_keep_one_light_sample_each(self):
         parts = house((1, 2, 1, 2, GLASS, 0.0), (1.4, 1.6, 0.9, 2.1, TRIM, 0.0))
