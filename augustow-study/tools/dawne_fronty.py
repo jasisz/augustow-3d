@@ -2,6 +2,8 @@
 shape that the picture shows and lose the glass and sheet of our time. The division of the windows follows their neighbours of before the war and is a guess."""
 import copy
 
+from shapely.geometry import Polygon, box
+
 from boki import railing_of
 from fronty import F, WHITE
 from schematy11 import on
@@ -100,11 +102,48 @@ def mostowa22(p):
     return p
 
 
+def ulanow17(p):
+    """Block E1 of the aerial photograph: long and low under one gable roof over the whole plan, without today's tall wing. Bays like those of the lost blocks."""
+    p = copy.deepcopy(p)
+    width, depth, wall = 25.5, 11.8, "#d8c9a8"
+    p.update(square=True, eave_m=3.6, plinth_m=.4, storeys=[], front={"doors": []}, chimneys=[], blocks=[], colors=dict(p["colors"], wall=wall, side=wall, trim=wall, gable=wall, roof="#8d8a84", plinth="#8f8b84"))
+    p["roof"] = dict(overhang_m=.35, parts=[dict(kind="gable", ridge="parallel", rect_m=[0, width, 0, depth], ridge_m=6.4)])
+    p.pop("quiet_sides", None)
+    p["facades"], p["blank"] = {side: dict(plain=True) for side in ("front", "right", "back", "left")}, ["right", "back", "left"]
+    line, back, right, left = F, ((width, depth), (0, depth)), ((width, 0), (width, depth)), ((0, depth), (0, 0))
+    places = [width * (k + .5) / 7 for k in range(7)]
+    b = [c for k, t in enumerate(places) if k != 3 for c in _sash(line, t, 1.1, .95, 2.7)] + [c for t in places for c in _sash(back, t, 1.1, .95, 2.7)] + [c for side in (left, right) for t in (3.4, 8.4) for c in _sash(side, t, 1.1, .95, 2.7)]
+    p["blocks"] = b + [on(line, places[3] - .75, places[3] + .75, .1, 2.75, "#cbbf9f", out=.03), on(line, places[3] - .6, places[3] + .6, .1, 2.6, "#5b4334", out=.05)]
+    return p
+
+
+def bare(entry, plan, frame):
+    """A house of after the war, shown in white, keeps nothing that lies loose about it today: plants, fences, stacks of wood. What is joined to its walls stays: a
+    porch, its posts, a stair. Bleached like the house, the rest looked like boulders."""
+    blocks = entry["params"].get("blocks") or []
+    f = frame(plan, entry)
+    house = Polygon([((x - f.o[0]) * f.t[0] + (y - f.o[1]) * f.t[1], (x - f.o[0]) * f.n[0] + (y - f.o[1]) * f.n[1]) for x, y in plan.exterior.coords]).buffer(.12)
+    left = [b for b in blocks if b.get("shape") not in ("bush", "cone")]
+    cube = lambda b: (b["rect_m"][0], b["rect_m"][2], b["from_m"], b["rect_m"][1], b["rect_m"][3], b["to_m"])  # noqa: E731
+    kept, new = [], [b for b in left if "rect_m" not in b or house.intersects(box(b["rect_m"][0], b["rect_m"][2], b["rect_m"][1], b["rect_m"][3]))]
+    left = [b for b in left if not any(b is q for q in new)]
+    while new:
+        kept += new
+        cubes = [cube(q) for q in new if "rect_m" in q]
+        new = [b for b in left if any(all(c[k] <= q[k + 3] + .1 and q[k] <= c[k + 3] + .1 for k in range(3)) for c in [cube(b)] for q in cubes)]
+        ids = {id(b) for b in new}
+        left = [b for b in left if id(b) not in ids]
+    ids = {id(b) for b in kept}
+    return dict(entry, params=dict(entry["params"], blocks=[b for b in blocks if id(b) in ids])) if len(kept) < len(blocks) else entry
+
+
 RESTYLED = {"246273172"}                                       # a roof of this plan stood in 1944, but the house has the look of 1970 to 1988: shown in white
 
 
 _KNOWN = "The old view keeps the house as today's picture shows it, without what was added after the war: {} "
 BEFORE = {
+    "430333953": (ulanow17, "Koszary, ul. 1 Pułku Ułanów Krechowieckich 17", "The old view shows the block as the aerial photograph of 30 October 1944 has it (block E1 of the survey of the barracks, and a second reading of the same roofs): 25 by 12 m, three to five metres "
+                  "high, one long roof. Eave, windows and the door are guesses after the other lost blocks; the three-storey wing and the wide windows of today are left out. "),
     "250105360": (zygmuntowska12a, None, _KNOWN.format("one roof of the same old sheet over both halves, without the roof windows.")),
     "245867436": (wojska29a, None, _KNOWN.format("an old boarded door and casement windows in the place of the glazed entrance and the shop windows; their number and division are guesses.")),
     "245475058": (mostowa22, None, _KNOWN.format("casement windows with bars on both sides of the corner; their number and division follow today's openings and are guesses.")),
