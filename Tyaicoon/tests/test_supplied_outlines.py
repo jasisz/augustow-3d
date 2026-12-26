@@ -22,12 +22,12 @@ def ring(east, north, width, depth):
 
 
 class Outlines(unittest.TestCase):
-    def build(self, buildings=None, moved=None, sources=SOURCES, **config):
+    def build(self, buildings=None, moved=None, redrawn=None, sources=SOURCES, **config):
         with tempfile.TemporaryDirectory() as name:
             folder = Path(name)
             area = json.loads(towns.write(folder, TOWN).read_text()) | config
-            if buildings is not None or moved is not None:
-                (folder / "outlines.json").write_text(json.dumps(dict(sources=sources, buildings=buildings or {}, moved=moved or {})))
+            if buildings is not None or moved is not None or redrawn is not None:
+                (folder / "outlines.json").write_text(json.dumps(dict(sources=sources, buildings=buildings or {}, moved=moved or {}, redrawn=redrawn or {})))
                 area["building_outlines_file"] = "outlines.json"
             collection, metrics = build_osm_footprints(SimpleNamespace(config=area, bbox=area["bbox"], reference=lambda n: folder / n))
             return {f["id"]: f for f in collection["features"]}, metrics
@@ -66,6 +66,19 @@ class Outlines(unittest.TestCase):
         self.assertAlmostEqual(b.centroid.y - a.centroid.y, north - south, 6)
         self.assertEqual((after["properties"]["footprint_moved_m"], after["properties"]["footprint_reference"]), ([2, -1.5], "https://example.org/survey"))
         self.assertEqual(after["properties"]["footprint_source"], before["properties"]["footprint_source"])
+
+    def test_an_outline_drawn_in_part_is_redrawn_and_keeps_its_identity(self):
+        key = towns.way_id(2001)
+        corners = ring(20, 20, 14, 11)
+        before, (built, metrics) = self.build()[0][key], self.build(redrawn={key: {"from": "register", "outline": corners}})
+        after = built[key]
+        self.assertEqual(shape(after["geometry"]).normalize(), shape(dict(type="Polygon", coordinates=[corners + corners[:1]])).normalize())
+        self.assertEqual((after["properties"]["footprint_redrawn"], after["properties"]["footprint_reference"], metrics["redrawn_outlines"]), (True, "https://example.org/register", 1))
+        self.assertEqual((after["properties"]["name"], after["properties"]["footprint_source"]), (before["properties"]["name"], before["properties"]["footprint_source"]))
+        self.assertNotAlmostEqual(after["properties"]["footprint_area_m2"], before["properties"]["footprint_area_m2"], 0)
+        self.refused("both moved and redrawn", redrawn={key: {"from": "register", "outline": corners}}, moved={key: {"from": "survey", "move_m": [1, 0]}})
+        self.refused("they share", redrawn={key: {"from": "register", "outline": ring(20, 20, 60, 20)}})
+        self.refused("does not cross itself", redrawn={key: {"from": "register", "outline": [corners[k] for k in (0, 2, 1, 3)]}})
 
     def test_nothing_may_stand_in_another_building(self):
         self.refused("building-osm-way-2002", buildings={"building-register-17": {"from": "register", "outline": ring(55, 25, 10, 10)}})

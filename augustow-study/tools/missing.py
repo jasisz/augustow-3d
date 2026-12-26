@@ -3,7 +3,9 @@
     python -I tools/missing.py find  SCENE.json GRIDS BDOT.xml WORK [LOD2.json]    candidates, with outlines, into WORK/candidates.json
     python -I tools/missing.py look  WORK [FROM]                        contact sheets on the orthophoto, 80 to a sheet
     python -I tools/missing.py write WORK SCENE.json GRIDS              outlines.json, and heights and walls in area.json
-    python -I tools/missing.py move                                     only the moved outlines of outlines.json, from outlines-seen.json
+    python -I tools/missing.py move                                     only the moved outlines of outlines.json, the parts of houses
+                                                                        and the redrawn outlines, from outlines-seen.json
+    python -I tools/missing.py parts GRIDS                              the same, and the heights and walls of those parts in area.json
 
 SCENE.json is the built scene; GRIDS as for roofs.py; BDOT.xml the layer OT_BUBD_A of the county (address below). OpenStreetMap was asked
 first and had none of them (24 December 2026). The sources, all GUGiK, in this order:
@@ -15,7 +17,8 @@ first and had none of them (24 December 2026). The sources, all GUGiK, in this o
   orthophoto 2025, 5 cm: every candidate was looked at by eye. outlines-seen.json keeps each verdict by place, east and north in EPSG:2180:
              "" for a building, else why not. What was never looked at is not written, only counted.
 
-The same file holds the outlines that lay beside their walls (`moved`, looked at one by one) and the houses another one replaced (`replaced`)."""
+The same file holds the outlines that lay beside their walls (`moved`, looked at one by one) and the houses another one replaced (`replaced`).
+Where the map holds only a piece of a house, the rest is there as `parts`, outlines of their own beside the mapped one, or the house has a new outline (`redrawn`)."""
 
 import json
 import math
@@ -147,6 +150,17 @@ class Ground:
         x, y = np.meshgrid(x0 + j / 2, y0 - i / 2)
         ours = (self.raster[i[0] * 2:(i[-1] + 1) * 2:2, j[0] * 2:(j[-1] + 1) * 2:2] & 1) > 0
         return x, y, z, z - ground, ground, ours
+
+    def above(self, polygon):
+        """The measured heights inside an outline, a little in from its edge."""
+        inner = polygon.buffer(-0.4)
+        inner = polygon if inner.is_empty else inner
+        b, m = inner.bounds, self.meta
+        i, j = np.arange(int((m["y0"] - b[3]) * 2), int((m["y0"] - b[1]) * 2) + 2), np.arange(int((b[0] - m["x0"]) * 2), int((b[2] - m["x0"]) * 2) + 2)
+        ii, jj = np.meshgrid(i, j, indexing="ij")
+        z, g = self.surface[ii, jj].astype(float) / 100, self.bare[ii // 2, jj // 2].astype(float) / 100
+        keep = contains_xy(inner, m["x0"] + jj / 2, m["y0"] - ii / 2) & (z > -300) & (g > -300) & (z - g > 1.2)
+        return (z - g)[keep] if keep.any() else np.array([2.5])
 
     def under(self, ring):
         """Of an outline: the share our town covers, the share that is high, and the median height."""
@@ -488,6 +502,15 @@ def displaced(seen):
             for way, (east, north, source) in seen["moved"].items()}
 
 
+def rest_of(seen):
+    """The records of the parts of houses that the map leaves out, and those of the outlines drawn anew."""
+    told = {"register": "as the land register has it", "survey": "fitted to the roof in the GUGiK surface model of 2025"}
+    parts = {k: {"from": r["from"], "outline": r["outline"], "building": "yes", "part_of": f"building-osm-way-{r['of']}",
+                 "method": f"the part of a mapped house that the map leaves out, {told[r['from']]}, standing in the GUGiK survey of 2025-05-13 and on the orthophoto of 2025"} for k, r in seen["parts"].items()}
+    redrawn = {f"building-osm-way-{k}": {"from": r["from"], "outline": r["outline"], "method": f"drawn anew {told[r['from']]}, looked at on the orthophoto of 2025"} for k, r in seen["redrawn"].items()}
+    return parts, redrawn
+
+
 def listed(rows):
     """One record a line, by id."""
     return "{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in sorted(rows.items())) + "\n}"
@@ -495,9 +518,35 @@ def listed(rows):
 
 def move():
     """Writes the moved outlines anew and leaves the added buildings as they are."""
-    text, moved = (HERE / "outlines.json").read_text(), displaced(json.loads((HERE / "outlines-seen.json").read_text()))
-    (HERE / "outlines.json").write_text(text[:text.index(',\n"moved": ')] + ',\n"moved": ' + listed(moved) + "\n}\n")
-    print(len(moved), "outlines moved")
+    text, seen = (HERE / "outlines.json").read_text(), json.loads((HERE / "outlines-seen.json").read_text())
+    moved, (parts, redrawn), buildings = displaced(seen), rest_of(seen), json.loads(text)["buildings"]
+    buildings = {k: r for k, r in buildings.items() if "part_of" not in r} | parts
+    (HERE / "outlines.json").write_text(text[:text.index(',\n"buildings": ')] + ',\n"buildings": ' + listed(buildings) + ',\n"moved": ' + listed(moved) + ',\n"redrawn": ' + listed(redrawn) + "\n}\n")
+    print(len(moved), "outlines moved,", len(parts), "parts of houses added,", len(redrawn), "outlines drawn anew")
+
+
+def parts(grids):
+    """Heights of the parts and of the outlines drawn anew. A part of a house without a model takes the walls and the roof of the rest of it."""
+    move()
+    seen, area = json.loads((HERE / "outlines-seen.json").read_text()), json.loads((HERE / "area.json").read_text())
+    ground, old = Ground(Path(grids), np.zeros((1, 1), np.uint8)), area["building_overrides"]
+    for k in [k for k, r in old.items() if r.get("part_of")]:
+        del old[k]
+    for key, record, owner in [*((k, r, f"building-osm-way-{r['of']}" if r["of"].isdigit() else f"building-{r['of']}") for k, r in sorted(seen["parts"].items())),
+                               *((f"building-osm-way-{k}", r, None) for k, r in sorted(seen["redrawn"].items()))]:
+        polygon = plane(Polygon(record["outline"]))
+        above = ground.above(polygon)
+        row = dict(height_m=round(float(np.percentile(above, 90)), 1), height_status="Derived", height_method="90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint", url=roofs.SURFACE)
+        if owner:
+            row["part_of"] = owner
+            same = old.get(owner, {})
+            row.update({k: same[k] for k in ("finish", "roof_shape", "type_method") if k in same})
+            old[key] = row
+        else:
+            old.setdefault(key, {}).update(row)
+    for way, (color, where) in sorted(seen["walls"].items()):                          # walls of plain buildings whose colour a picture shows
+        old[f"building-osm-way-{way}"].setdefault("finish", {}).update(wall_color=color, wall_color_method=f"read off the picture from {where}")
+    (HERE / "area.json").write_text(json.dumps(area, ensure_ascii=False, indent=1))
 
 
 def write(work, scene, grids):
@@ -560,6 +609,7 @@ def write(work, scene, grids):
     head = dict(note="Written by tools/missing.py; do not edit. Verdicts: outlines-seen.json. Fields: Tyaicoon/docs/BUILD.md, building_outlines_file.", sources=SOURCES)
     (HERE / "outlines.json").write_text(json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ',\n"buildings": ' + listed({k: r for k, (r, _) in buildings.items()})
                                         + ',\n"moved": ' + listed(moved) + "\n}\n")
+    move()
     finishes(buildings, seen, ground)
     print(len(buildings), "buildings added,", len(moved), "outlines moved,", len(seen["replaced"]), "replaced;", dict(sorted(tally.items())))
 
@@ -613,4 +663,4 @@ def finishes(buildings, seen, ground):
 
 
 if __name__ == "__main__":
-    dict(find=find, look=look, write=write, move=move)[sys.argv[1]](*sys.argv[2:])
+    dict(find=find, look=look, write=write, move=move, parts=parts)[sys.argv[1]](*sys.argv[2:])
