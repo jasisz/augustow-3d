@@ -4,6 +4,7 @@ import copy
 
 from boki import railing_of
 from fronty import F, WHITE
+from schematy11 import on
 from wojska_rogi import glazed
 
 GLASS_OF_ROOF = 1.8                                            # square metres: the largest roof window met so far is .85 by 1.7
@@ -77,8 +78,35 @@ def maja41(p):
     return p
 
 
+def wojska29a(p):
+    """The tall middle and its two sides with old casement windows; a boarded door and a window in the place of the glazed shop entrance and the shop windows."""
+    p = copy.deepcopy(p)
+    plate = lambda b: min(b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2]) < .2  # noqa: E731
+    p["blocks"] = [b for b in p["blocks"] if not (plate(b) and b["from_m"] > .5)]
+    side, middle, wood = ((0, 2.25), (10, 2.25)), ((0, -.02), (10, -.02)), "#5b4334"
+    b = [c for t in (1.45, 8.4) for y0, y1 in ((1.35, 2.95), (4.2, 5.5)) for c in _sash(side, t, 1.1, y0, y1)] + _sash(middle, 5.05, 1.2, 4.25, 5.7) + _sash(middle, 5.05, 1.1, 6.45, 7.65)
+    b += [on(middle, 3.75, 5.05, .9, 3.15, "#d9d2c2", out=.03), on(middle, 3.85, 4.4, .9, 3.05, wood, out=.05), on(middle, 4.42, 4.95, .9, 3.05, wood, out=.05), *(on(middle, a, a + .37, y, y + .8, "#6e5341", out=.065, near=.03) for a in (3.94, 4.5) for y in (1.1, 2.1))]
+    p["blocks"] += b + _sash(middle, 6.2, 1.1, 1.35, 2.95)
+    return p
+
+
+def mostowa22(p):
+    """The same white house with casement windows; no broad panes in brown frames."""
+    p = copy.deepcopy(p)
+    p["blocks"] = [b for b in p["blocks"] if not (b.get("shape") == "panel" and (b["rect_m"][1] < .3 or -.3 < b["rect_m"][2] and b["rect_m"][3] < .1) and b["from_m"] > 1)]
+    left = ((0, 16.1), (0, 0))
+    b = [c for s, w, y0, y1 in ((3.6, 1.15, 1.4, 2.9), (8.0, 1.15, 1.4, 2.9), (12.6, 1.1, 1.4, 2.8), (3.6, 1.15, 4.9, 6.4), (8.0, 1.15, 4.9, 6.4)) for c in _sash(left, s, w, y0, y1)]
+    p["blocks"] += b + _sash(F, 1.9, 1.15, 1.45, 2.85) + _sash(F, 7.6, 1.15, 1.45, 2.75) + [on(F, 4.3, 5.5, .82, 2.95, "#d9d2c2", out=.03), on(F, 4.4, 5.4, .82, 2.85, "#5b4334", out=.05)]
+    return p
+
+
+RESTYLED = {"246273172"}                                       # a roof of this plan stood in 1944, but the house has the look of 1970 to 1988: shown in white
+
+
 _KNOWN = "The old view keeps the house as today's picture shows it, without what was added after the war: {} "
 BEFORE = {
     "250105360": (zygmuntowska12a, None, _KNOWN.format("one roof of the same old sheet over both halves, without the roof windows.")),
+    "245867436": (wojska29a, None, _KNOWN.format("an old boarded door and casement windows in the place of the glazed entrance and the shop windows; their number and division are guesses.")),
+    "245475058": (mostowa22, None, _KNOWN.format("casement windows with bars on both sides of the corner; their number and division follow today's openings and are guesses.")),
     "244949359": (maja41, None, _KNOWN.format("casement windows with bars like those of its neighbours in the place of broad panes; their number and division are guesses.")),
 }

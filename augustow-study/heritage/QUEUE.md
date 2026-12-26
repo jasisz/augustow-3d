@@ -745,7 +745,17 @@ Zrobione w „Dziś”: położenie z mapy uzbrojenia terenu (KIUT), rodzaj z mi
 - [x] 408 frontów porównanych ze Street View: reszta Nadrzecznej, Łazienna, Kasztanowa, Słowackiego, Wypusty, Partyzantów, Kwaśna i Zarzecze. 227 zgodnych, 82 poprawione (tools/fronty2.py), 82 nierozstrzygnięte, 17 z opisaną różnicą. Lista: heritage/sprawdzone-fronty.json.
 - [x] Wypusty 33: na starym obrysie nic nie stoi, a dom z tego zdjęcia jest już narysowany pod numerem 31. Drugi raz go nie rysujemy.
 - [x] „Dawniej” bez okien dachowych, paneli słonecznych i kolorowych stalowych płotów z naszych czasów (tools/dawne_fronty.py); Zygmuntowska 12A i 3 Maja 41 mają tam własną wersję.
-- [ ] 17 frontów z wynikiem „różni się”: co poprawić, mówi pole „uwaga”.
-- [ ] Nieporównane fronty z pierwszych rund: 323, najwięcej przy Staszica (24), Konarskiego (22), Raginisa (21), Wiejskiej (20), Jarzębinowej (19), Rybackiej i Tartacznej (po 18).
+- [x] 17 frontów z wynikiem „różni się” i nieporównane fronty z pierwszych rund (323): runda 43.
 - [ ] Nierozstrzygnięte fronty przy Kasztanowej (30) zasłaniają kasztany: pomogłyby zdjęcia właściciela zimą.
-- [ ] „Dawniej”: Legionów 7 (246273172) stoi tam, choć według wyglądu jest z lat 1970–1988. Do sprawdzenia na zdjęciu z 1944.
+- [x] „Dawniej”: Legionów 7 (246273172): runda 43.
+
+## Runda 43: ostatnie fronty z pierwszych rund (2026-12-26)
+
+- [x] 323 fronty porównane ze Street View (Staszica, Konarskiego, Raginisa, Wiejska, Jarzębinowa, Rybacka, Tartaczna i dwadzieścia innych ulic): 212 zgodnych, 76 poprawionych (tools/fronty3.py), 35 nierozstrzygniętych. Z pierwszych rund nie ma już żadnego modelu, którego nikt nie porównał ze zdjęciem.
+- [x] 17 frontów z wynikiem „różni się” z rundy 42: 16 poprawionych, a Nadrzeczna 55 po powtórnym porównaniu okazała się zgodna.
+- [x] Próba 60 późniejszych domów (rundy 15–39, co 27. albo 28. numer): 51 rozstrzygniętych, 3 wyraźnie złe (6 %). Kolejna runda porównywania całości się nie opłaca; błędy to ogrody, odcień i dom narysowany dwa razy na sąsiednich obrysach.
+- [x] Partyzantów 20 (247403656 i 439600706): ten sam szczyt stał na dwóch obrysach. Warto poszukać podobnych par.
+- [x] Rynek 20: żółte warstwy cegły wisiały przed ścianą od Polnej, bo dom nie jest prostokątny. Każdy blok na ścianie skośnej do frontu powinien iść po linii obrysu.
+- [x] „Dawniej”: Wojska Polskiego 29A ma stare drzwi i okna zamiast witryn; Legionów 7 jest na biało, bo w 1944 stał tam dach tego kształtu, ale dom wygląda na lata 1970–1988.
+- [ ] Nierozstrzygnięte fronty (35): zasłonięte świerkami i żywopłotami albo zamazane, najwięcej przy Staszica (6) i Ogrodowej (5). Pomogłyby zdjęcia właściciela.
+- [ ] Wioślarska: poza numerami 2 i 4 zdjęcia są z maja 2013. Wioślarska 4 okazała się w 2023 skończonym białym domem, więc inne też mogły się zmienić.

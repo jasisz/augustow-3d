@@ -88,8 +88,8 @@ def lay(root, plans, water, closed, open_fields, trees):
     index = STRtree(plans)
     every = [LineString(l).buffer(width(tags(w)) / 2 + .8, cap_style="flat") for w, l in lines(root).values() if tags(w).get("highway") in ROADS[:8] and len(l) > 1]
     every += [LineString(l).buffer(1.2) for w, l in lines(root).values() if tags(w).get("highway") in ("track", "footway", "path") and len(l) > 1]
-    ways, walls = STRtree(every), [p.buffer(.12) for p in plans]
-    standing, fences, green, taken = STRtree([Point(t) for t in trees]), [], [], []
+    ways, walls = STRtree(every), [p.buffer(.17) for p in plans]
+    standing, fences, green, taken, dug = STRtree([Point(t) for t in trees]), [], [], [], []
 
     def clear(shape, room=0.0):
         out = shape.difference(closed).difference(water.buffer(2))
@@ -183,9 +183,10 @@ def lay(root, plans, water, closed, open_fields, trees):
                         s = s0 + 6.5 + 13 * k + pick.uniform(-1, 1)
                         p, q = (beside(line, side, s, s + .5, x, x).coords[0] for x in (d(s) + deep, d(s) + deep + far))
                         plot = LineString([p, q]).buffer(wide / 2, cap_style="flat")
-                        if clear(plot, .5).area > .985 * plot.area and not len(standing.query(plot, predicate="intersects")):
+                        if clear(plot, .5).area > .985 * plot.area and not len(standing.query(plot, predicate="intersects")) and not any(b.intersects(plot) for b in dug):
                             fences.append((LineString([p, q]), "beds", .2, pick.choice(SOIL), round(wide, 1)))
                             planted.append(plot.buffer(1.2))
+                            dug.append(plot)                   # the gardens of two streets meet: no bed over another
                 # low fruit trees in the gardens behind
                 if long > 8 and pick.random() < .8:
                     for k in range(int(long / 5.5)):
