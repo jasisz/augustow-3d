@@ -24,7 +24,7 @@
     "stone_alt": "#8c887f"
    },
    "nave": {
-    "start_m": 0.6,
+    "start_m": 0.58,
     "end_m": 42.0,
     "half_width_m": 11.95,
     "offset_m": 0.25,

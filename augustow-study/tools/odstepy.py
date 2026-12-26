@@ -33,6 +33,13 @@ def reach(by=.015):
     return push
 
 
+def off(by=.04):
+    """The near face of a plate steps away from the line."""
+    def draw(b):
+        b["reach_m"] = [round(b["reach_m"][0] + by, 4), b["reach_m"][1]]
+    return draw
+
+
 def top(by):
     def lower(b):
         b["to_m"] = round(b["to_m"] + by, 4)
@@ -69,6 +76,7 @@ STEPS = {
     "1029015188": [("#655f5b", _thin, out("d0", "d1"))],
     "1085122162": [("#5a5f66", _thin, out("d0", "d1"))],
     "1104997327": [("#c9924f", _at(1, 9.16), out("t1"))],
+    "1126997496": [("#4c3834", lambda b: _at(2, -.05)(b) and b["to_m"] == .75, out("d1", by=.03))],
     "1106006175": [("#5a5f66", _at(2, .54), out("d0"))],
     "1135268676": [("#8fa3a8", _at(2, .27), out("d0"))],
     "1191273902": [("#a9c0bb", lambda b: _at(2, 15.144)(b) and b["rect_m"][1] - b["rect_m"][0] < .1, out("d0", by=-.015)), ("#a9c0bb", lambda b: _at(2, 15.144)(b) and b["rect_m"][1] - b["rect_m"][0] > 1, out("d0"))],
@@ -77,10 +85,13 @@ STEPS = {
     "232511169": [(color, lambda b: min(b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2]) < .065 and (b["to_m"] - b["from_m"] < .05 or b["to_m"] > 4), every) for color in ("#8f9397", "#9b9fa3", "#7f9fae")],
     "244856036": [("#834840", _at(2, 1.34), out("d0"))],
     "244913029": [("#a3afb4", lambda b: _loft(b) and _at(3, 11.55)(b), out("d1", by=-.02))],
+    "244949309": [("#a3a9ad", lambda b: _panel(b) and b["to_m"] == 4.6, reach(.02))],
+    "245843254": [("#d68e4a", lambda b: _panel(b) and abs(b["reach_m"][0] - 1.12) < .001, off())],
     "245946819": [("#c9c2b5", lambda b: b["to_m"] - b["from_m"] < .05, out("t0", "t1", "d0"))],
     "247160401": [("#532224", _thin, out("d0", "d1"))],
     "247405523": [("#6f7a86", _at(2, 2.15), out("d0"))],
     "247405539": [("#c9a84c", _at(2, -.05), out("d0"))],
+    "247405526": [("#4a3026", lambda b: _at(2, 2.74)(b) and b["to_m"] == 3.5, out("d0", by=.015))],
     "247407867": [("#f1efe8", _panel, reach())],
     "247407873": [("#b9b8b2", _panel, reach())],
     "248213784": [("#a4815e", _at(3, 0), run_on)],

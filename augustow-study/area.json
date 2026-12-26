@@ -129307,7 +129307,9 @@
     "roof_color": "#8f8e8d",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not standing: no walls and no roof over the outline in the GUGiK survey of 2025-05-13, and open ground on the GUGiK orthophoto of 2025, though the map still has it."
   },
   "building-osm-way-440049866": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",

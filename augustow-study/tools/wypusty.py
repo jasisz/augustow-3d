@@ -13,7 +13,7 @@ DATES = {**{w: _P for w in PAIRS}, "440049980": _C, "440050153": _C, "439564942"
          **{w: _C for w in ("439564949", "439564927", "439564857", "439564832", "439564944", "439564844", "439564691", "439564909", "439564933")}, "440050182": _P, "440050015": _P, "439564941": (1975, 1990, "house under a steep roof"), "439564696": (1980, 1995, "gabled villa"),
          "439564915": (1970, 1990, "gabled house"), "439564817": (1965, 1985, "low house lately refaced"), "440049874": (2012, 2024, "modern house"), "439564946": (1995, 2015, "house under a long tiled roof"), "484959412": (1998, 2012, "shop house"), "439564812": (1970, 1995, "low building in siding"),
          "439564718": (1975, 1990, "office building"), "1085184698": (2005, 2018, "block of flats"), "1085184699": (2005, 2018, "block of flats"),
-         "440049956": (1995, 2015, "low house under a tiled roof"), "440049858": (2015, 2024, "new house, not yet standing when the heights were measured")}
+         "440049956": (1995, 2015, "low house under a tiled roof")}
 
 
 def entries(h):
@@ -72,10 +72,6 @@ def entries(h):
     s60 = "#e0dad0"
     box("440049956", "60", "a low house, whitish to the street and salmon on its gable, under a broad grey tiled roof; white pickets between brick piers, a lilac bush at the corner.", s60, (0, 11.7, 1.6, 13.3), 4.4, 9.0, "#6a696b", [(2.4, 1.5, 1.2, 2.6), (5.6, 1.5, 1.2, 2.6)],
         [slab(7.7, 11.7, 0, 1.6, 0, 3.6, s60), slab(11.7, 11.74, 1.6, 13.3, 0, 4.4, "#d3a88c"), slab(7.5, 11.9, -.3, 1.8, 3.6, 3.8, "#6a696b"), *wins((9.7, 1.6, 1.2, 2.6)), *foliage([(0, 4, 0, 2.6)], d=-5, size=.9, colors=("#5a8a35", "#6f9a42")), *piered(-6.8, 4, 11.7, color=brick, bars="#e8e6e0")], flats=[(0, 7.7, 0, 1.6, .2)], kind="gable", over=.5, frame=BROWN, plinth=.4)
-    g33 = "#b3aa9c"
-    box("440049858", "33", "a small new house still in bare grey plaster, its steep gable to the street with twin windows under the peak; a porch on two white posts under a little hipped roof, stone steps set out with pots of chrysanthemums.", g33, (0, 7.5, 0, 11.9), 3.4, 8.2, "#4f3f3a", [(3.0, 1.0, 4.7, 6.1), (4.5, 1.0, 4.7, 6.1), (6.2, 1.5, 1.4, 2.8), (3.6, 1.1, .7, 2.9)],
-        [*steps(1.6, 5.4, .7, 4, "#8f9092", d=-1.8), slab(1.6, 5.4, -1.8, 0, 0, .7, "#8f9092"), *(slab(a, a + .2, -1.7, -1.5, .7, 3.0, "#eceae4") for a in (1.7, 5.1)), *(slab(1.2 + .3 * k, 5.8 - .3 * k, -2.2 + .3 * k, 0, 3.0 + .18 * k, 3.18 + .18 * k, "#4f3f3a") for k in range(6)), slab(3.1, 4.1, -.05, 0, .7, 2.8, "#5a3428"),
-         *foliage([(1.6, 2.4, .7, 1.0), (4.6, 5.4, .7, 1.0)], d=-2, size=.25, colors=("#d0a53a", "#b03a5f", "#5a8a35"))], kind="gable", way_of="perpendicular", over=.6, frame=BROWN, plinth=.7)
     def cube(way, no, seen, wall, body, openings, blocks=(), flats=(), sheet="#5b4a46", top=10.0, base="#8d8b86", **more):
         t0, t1, d0, d1 = body
         box(way, no, seen, wall, body, 8.4, top, sheet, [*openings, *((t, .9, 7.75, 8.1) for t in more.pop("attic", ()))], [slab(t0, t1, d0 - .03, d0, 0, 1.3, base), *blocks], flats=list(flats), kind=more.pop("kind", "hip"), over=.45, plinth=.4, **more)
