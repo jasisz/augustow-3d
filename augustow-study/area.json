@@ -47125,7 +47125,9 @@
     "roof_color": "#878481",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not standing: a lawn in Street View of August 2024 and in the GUGiK survey of 2025-05-13; the building meant stands on another outline, farther from the street."
   },
   "building-osm-way-247161237": {
    "height_m": 6.5,
@@ -74224,7 +74226,9 @@
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated",
+   "absent": true,
+   "evidence": "Not standing: the brick-clad house of Waryńskiego 28 was drawn here a second time; open ground in the GUGiK survey of 2025-05-13 and on the orthophoto of 2025."
   },
   "building-osm-way-439594658": {
    "height_m": 6.5,
@@ -83636,7 +83640,9 @@
     "roof_color": "#979a9b",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 252118557, whose model draws it."
   },
   "building-osm-way-439610038": {
    "height_m": 5.4,
@@ -106978,7 +106984,9 @@
    "height_m": 5.8,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc"
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272715, whose model draws it."
   },
   "building-osm-way-440236519": {
    "height_m": 10.8,
@@ -107302,7 +107310,9 @@
     "roof_color": "#6d6f6f",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272715, whose model draws it."
   },
   "building-osm-way-440236541": {
    "height_m": 6.9,
@@ -107466,7 +107476,9 @@
     "roof_color": "#68696a",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272715, whose model draws it."
   },
   "building-osm-way-440236552": {
    "height_m": 9.0,
@@ -107794,7 +107806,9 @@
     "roof_color": "#6a6b6c",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272715, whose model draws it."
   },
   "building-osm-way-440236578": {
    "height_m": 6.4,
@@ -108344,7 +108358,9 @@
    "height_m": 4.7,
    "height_status": "Derived",
    "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc"
+   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272715, whose model draws it."
   },
   "building-osm-way-440236625": {
    "height_m": 9.4,
@@ -128773,7 +128789,9 @@
     "roof_color": "#8d8e8e",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not standing: no walls and no roof over the outline in the GUGiK survey of 2025-05-13, only a light slab on the orthophoto of 2025."
   },
   "building-osm-way-1104997272": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -128991,7 +129009,9 @@
     "roof_color": "#8b8d8c",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not standing: the white bungalow of Nadrzeczna 84 was drawn here a second time, on the outline of the house that it replaced; open ground in the GUGiK survey of 2025-05-13."
   },
   "building-osm-way-245272629": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129053,7 +129073,9 @@
     "roof_color": "#82817d",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not standing: a house of bare blocks was seen here in June 2019; a cleared plot in the GUGiK survey of 2025-05-13 and on the orthophoto of 2025."
   },
   "building-osm-way-303979978": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129133,7 +129155,9 @@
     "roof_color": "#a1a2a3",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272575, whose model draws it."
   },
   "building-osm-way-439591825": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129141,7 +129165,9 @@
     "roof_color": "#747474",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272575, whose model draws it."
   },
   "building-osm-way-439591829": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129149,7 +129175,9 @@
     "roof_color": "#4f5254",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272575, whose model draws it."
   },
   "building-osm-way-439591830": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129157,7 +129185,9 @@
     "roof_color": "#a1a3a4",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272575, whose model draws it."
   },
   "building-osm-way-439594913": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129371,7 +129401,9 @@
     "roof_color": "#707272",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272769, whose model draws it."
   },
   "building-osm-way-440236476": {
    "absent": true,
@@ -129399,7 +129431,9 @@
     "roof_color": "#757778",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272769, whose model draws it."
   },
   "building-osm-way-440236611": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129435,7 +129469,9 @@
     "roof_color": "#737576",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272769, whose model draws it."
   },
   "building-osm-way-440236675": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",
@@ -129451,7 +129487,9 @@
     "roof_color": "#696b6c",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   },
+   "absent": true,
+   "evidence": "Not a building of its own: a part of way 245272769, whose model draws it."
   },
   "building-osm-way-440236724": {
    "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution",

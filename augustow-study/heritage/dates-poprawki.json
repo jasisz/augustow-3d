@@ -79,5 +79,13 @@
   "corrects": true,
   "how": "register",
   "note": "druga połowa tego samego domu z gminnej ewidencji zabytków (dom: l. 20. XX w.)"
+ },
+ "gugik-760896-672514": {
+  "built": [
+   1975,
+   2000
+  ],
+  "how": "looks",
+  "note": "low outbuilding clad in siding under a flat roof"
  }
 }

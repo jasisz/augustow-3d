@@ -754,8 +754,23 @@ Zrobione w „Dziś”: położenie z mapy uzbrojenia terenu (KIUT), rodzaj z mi
 - [x] 323 fronty porównane ze Street View (Staszica, Konarskiego, Raginisa, Wiejska, Jarzębinowa, Rybacka, Tartaczna i dwadzieścia innych ulic): 212 zgodnych, 76 poprawionych (tools/fronty3.py), 35 nierozstrzygniętych. Z pierwszych rund nie ma już żadnego modelu, którego nikt nie porównał ze zdjęciem.
 - [x] 17 frontów z wynikiem „różni się” z rundy 42: 16 poprawionych, a Nadrzeczna 55 po powtórnym porównaniu okazała się zgodna.
 - [x] Próba 60 późniejszych domów (rundy 15–39, co 27. albo 28. numer): 51 rozstrzygniętych, 3 wyraźnie złe (6 %). Kolejna runda porównywania całości się nie opłaca; błędy to ogrody, odcień i dom narysowany dwa razy na sąsiednich obrysach.
-- [x] Partyzantów 20 (247403656 i 439600706): ten sam szczyt stał na dwóch obrysach. Warto poszukać podobnych par.
+- [x] Partyzantów 20 (247403656 i 439600706): ten sam szczyt stał na dwóch obrysach. Podobnych par szukała runda 44.
 - [x] Rynek 20: żółte warstwy cegły wisiały przed ścianą od Polnej, bo dom nie jest prostokątny. Każdy blok na ścianie skośnej do frontu powinien iść po linii obrysu.
 - [x] „Dawniej”: Wojska Polskiego 29A ma stare drzwi i okna zamiast witryn; Legionów 7 jest na biało, bo w 1944 stał tam dach tego kształtu, ale dom wygląda na lata 1970–1988.
 - [ ] Nierozstrzygnięte fronty (35): zasłonięte świerkami i żywopłotami albo zamazane, najwięcej przy Staszica (6) i Ogrodowej (5). Pomogłyby zdjęcia właściciela.
 - [ ] Wioślarska: poza numerami 2 i 4 zdjęcia są z maja 2013. Wioślarska 4 okazała się w 2023 skończonym białym domem, więc inne też mogły się zmienić.
+
+## Runda 44: błędy szukane pomiarem w całym mieście (2026-12-26)
+
+Wynik każdego obejrzanego miejsca: heritage/sprawdzone-miejsca.json; pozycji „w porządku” nie trzeba oglądać drugi raz.
+
+- [x] Dom na dwóch obrysach: opis i kolory sąsiadów porównane parami, a modele położone na pomiarze wysokości z 2025 r. Usunięte: Nadrzeczna 86 (to dom nr 84), Waryńskiego 30 (to nr 28), Łąkowa 23 (rozebrany po 2019), domek nad jeziorem Białym (1104997262). Budynek z Masztowej 3b stoi teraz na właściwym obrysie, a w podwórku przy Szkolnej 4A nie ma już drugiego domu z sąsiedniej działki.
+- [x] Czternaście wejść i klatek, które mapa ma osobno (Sucharskiego 3 i 11, 1 Pułku Ułanów 11, Malinowa), stało drugi raz jako szopy z bramą: tools/na_miejscu.py, `TWICE`.
+- [x] Modele w poprzek własnego obrysu: Westerplatte 15, Ruciana 8 (wchodziła na Miętową), nowy blok przy Tartacznej, Nowomiejska 94 (tools/na_miejscu.py, `FRAMES`; tools/fronty4.py).
+- [x] Kwaśna 22: dom się zawalił, został płot w winorośli i kawałek ściany.
+- [x] Płyty przed ścianą: z 382 modeli z odstępem ponad 24 cm obejrzane 192, 17 miało widoczny błąd (tools/na_scianie.py, tools/fronty4.py). Reszta to okapy, ganki, ramy i zabudowane balkony.
+- [x] Rośliny i płoty na jezdni albo w ścianie sąsiada: jedna reguła dla wszystkich modeli (tools/na_miejscu.py), 206 posesji, najwięcej nad kanałem (Saperów, Śluzowa, Stawy, Retmańska).
+- [x] Świerki: najwyżej 0,62 wysokości, młode srebrne 0,8, sprawdzone na 50 zdjęciach (84 drzewa). Drzewa z pomiaru, które rysuje już model domu, nie rosną drugi raz w tym samym miejscu (trees.json).
+- [x] „Dawniej”: domy pokazane na biało nie mają roślin, płotów ani stosów drewna; koszary przy 1 Pułku Ułanów 17 są niskie, jak na zdjęciu lotniczym z 1944.
+- [ ] Mapa jest przesunięta względem pomiaru o 2–6 m przy Zarzeczu 21, Nadrzecznej 118, Żywicznej 8, Wojska Polskiego 60 i Widłakowej 5a. Domy stoją na obrysie z mapy; można je przesunąć w outlines.json.
+- [ ] Domki letniskowe w lesie: pomiar pokazuje tam korony drzew, więc nie wiadomo, czy wszystkie jeszcze stoją.

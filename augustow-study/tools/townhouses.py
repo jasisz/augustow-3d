@@ -4531,6 +4531,12 @@ for _e in E:
             if _b.get("pattern") == "timber":
                 _b["pattern"] = "timber_upright"
 
+import fronty4  # noqa: E402  (adds the houses found by measurement to the register of fronty.py)
+import na_miejscu  # noqa: E402
+
+_town = na_miejscu.Town()
+print("houses that do not stand:", fronty4.rearrange(E, na_miejscu.Frame, na_miejscu.Town(keep=fronty4.GONE)))
+print("frames put on the right side of their outline:", na_miejscu.reframe(E))
 print("boards:", sys.modules["deski"].apply(E))
 from market import mellow, quiet  # noqa: E402
 import sides  # noqa: E402
@@ -4581,6 +4587,11 @@ import krzaki  # noqa: E402
 _grown = [krzaki.settle(_e, _plans.get(_e["target"].rsplit("-", 1)[-1], [])) for _e in E if len(_plans.get(_e["target"].rsplit("-", 1)[-1], [])) > 3 and _e.get("anchors")]
 print(sum(_grown), "hanging plants brought down at", sum(map(bool, _grown)), "houses")
 print(sum(_smoothed.values()), "slices smoothed on", len(_smoothed), "houses")
+
+import na_scianie  # noqa: E402
+
+print("plates laid on their wall, at houses:", na_scianie.apply(E, _town, na_miejscu.Frame))
+print("gardens put in place:", na_miejscu.apply(E, _town))
 
 for _e in E:                                       # the sides in one order, so every run writes the same file
     if isinstance(_f := _e["params"].get("facades"), dict):

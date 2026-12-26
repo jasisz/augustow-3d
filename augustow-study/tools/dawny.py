@@ -17,6 +17,7 @@ import boki
 import dluga
 import kasyno
 import mlyn
+import na_miejscu
 import plan1944
 import ploty
 import sluza
@@ -699,6 +700,9 @@ def main():
     rows = models if isinstance(models, list) else next(v for v in models.values() if isinstance(v, list))
     rows += koszary.added_rows({m["target"] for m in rows})                                    # barracks built up into flats later
     rows[:] = [dict(m, params=dawne_fronty.older(m["params"], rozebrane_ulice.PANELS)) if m["target"][17:] not in OLD_FORMS and m["target"][17:] not in z_wiezy.BEFORE else m for m in rows]
+    town = na_miejscu.Town()
+    rows[:] = [dawne_fronty.bare(m, town.plans[town.at[m["target"]]], na_miejscu.Frame) if m["target"][17:] not in old and m["target"] in town.at and m["recipe"] in ("town_house", "estate_block")
+               and "front" in (m.get("anchors") or {}) else m for m in rows]                    # what is shown in white stands alone
     kept = [m if m["target"][17:] in old else dict(m, **{k: faded(v) for k, v in m.items() if k in ("params", "parts", "model")})
             for m in rows if m["target"].startswith("building-osm-way-") and m["target"][17:] in inside]
     for m in kept:                                               # standing buildings that once looked different

@@ -212,6 +212,7 @@ def lay(root, plans, water, closed, open_fields, trees):
                 stand = [p for p in stand if clear(Point(p).buffer(.3)).area > .2]
                 for k in range(0, len(stand) - 1, 2):                                                                # in pairs: the neighbour gives the arm its direction
                     fences.append((LineString(stand[k:k + (3 if k + 3 == len(stand) else 2)]), "poles", 7.2, "#5d5348"))
+    fences[:] = _once(fences, index, plans)
     lot, kept = unary_union([p.buffer(2.2) for p in plans]), []
     for x, y, high, crown in green:
         spot = Point(x, y)
@@ -219,6 +220,28 @@ def lay(root, plans, water, closed, open_fields, trees):
             continue
         kept.append((x, y, high, crown))
     return fences, kept
+
+
+def _once(fences, index, plans):
+    """Two streets meet at a corner, and each fenced the same line: the second fence goes. Nor does a fence run on along a wall, a hand's breadth before it."""
+    out, stand = [], []
+    for item in fences:
+        line = item[0]
+        if item[1] in ("poles", "beds"):
+            out.append(item)
+            continue
+        for i in index.query(line.buffer(.4)):
+            near = plans[i].buffer(.32)
+            if line.intersection(near).length > .3:
+                line = line.difference(near)
+        for old in stand:
+            if old.intersects(line):
+                line = line.difference(old) if line.intersection(old).length > .6 else line
+        for part in pieces(line, "LineString"):
+            if part.length > .3:
+                out.append((part, *item[1:]))
+                stand.append(part.buffer(.16, cap_style="flat"))
+    return out
 
 
 def attach(fences, models, lonlat):
