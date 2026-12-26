@@ -198892,8 +198892,8 @@
   "name": "Dom ze sklepami, ul. 3 Maja 19",
   "anchors": {
    "front": [
-    22.9825301,
-    53.8432083
+    22.982501,
+    53.8432197
    ]
   },
   "params": {
@@ -199101,7 +199101,7 @@
     "seed": 19
    }
   },
-  "evidence": "The house as it stood until about 2020, read off Street View of 2012-2019 (looked at, not copied): lower than today's new building, two gabled attics with iron balconies, five doors, small dormers. The eaves and ridge are estimated from the doors. Measured from the GUGiK surface model: front 26.0 m to 3 Maja, depth 13.6 m, eave about 5.7 m, top 9.6 m, roof gable (parallel ridge). Street front read off Street View of 2024: a new white house in old scale: a dark sheet roof, two gabled attics, each with a balcony and three openings, dark frames. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 2012 and 2023: new house in old scale. Looked at again from ulica 3 Maja, 09/2024: the south-eastern gable towards the bistro: two square windows on the upper floor, one below and a wide dark glazed front beside it, a white dish; the rear end is hidden behind the bistro.",
+  "evidence": "The house as it stood until about 2020, read off Street View of 2012-2019 (looked at, not copied): lower than today's new building, two gabled attics with iron balconies, five doors, small dormers. The eaves and ridge are estimated from the doors. Measured from the GUGiK surface model: front 26.0 m to 3 Maja, depth 13.6 m, eave about 5.8 m, top 13.1 m, roof gable (perpendicular ridge). Street front read off Street View of 2024: a new white house in old scale: a dark sheet roof, two gabled attics, each with a balcony and three openings, dark frames. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 2012 and 2023: new house in old scale. Looked at again from ulica 3 Maja, 09/2024: the south-eastern gable towards the bistro: two square windows on the upper floor, one below and a wide dark glazed front beside it, a white dish; the rear end is hidden behind the bistro.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -202064,8 +202064,8 @@
   "name": "Kamienica, ul. 3 Maja 51",
   "anchors": {
    "front": [
-    22.9882493,
-    53.8410204
+    22.988233,
+    53.8410261
    ]
   },
   "params": {
@@ -202148,7 +202148,7 @@
      {
       "kind": "hip",
       "ridge": "parallel",
-      "ridge_m": 11.18
+      "ridge_m": 11.17
      }
     ]
    },
@@ -202450,7 +202450,7 @@
     "seed": 7217
    }
   },
-  "evidence": "Measured from the GUGiK surface model: front 12.4 m to 3 Maja, depth 12.1 m, eave about 5.9 m, top 11.2 m, roof hip (parallel ridge). Street front read off Street View of 2024: white plaster with brown window surrounds and brown bands, a long balcony with a wrought iron rail, two doors under curved awnings with red steps. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1939: two-storey house with wide window frames. The front put beside the picture from ulica 3 Maja, 09/2024, and mended: five windows on the first floor with a short balcony before the middle one, a door at each end below.",
+  "evidence": "Measured from the GUGiK surface model: front 12.4 m to 3 Maja, depth 12.1 m, eave about 7.9 m, top 11.2 m, roof hip (parallel ridge). Street front read off Street View of 2024: white plaster with brown window surrounds and brown bands, a long balcony with a wrought iron rail, two doors under curved awnings with red steps. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1939: two-storey house with wide window frames. The front put beside the picture from ulica 3 Maja, 09/2024, and mended: five windows on the first floor with a short balcony before the middle one, a door at each end below.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -202569,8 +202569,8 @@
   "name": "Dom zakonny Franciszkanek Rodziny Maryi, ul. 3 Maja 57",
   "anchors": {
    "front": [
-    22.9889784,
-    53.8407634
+    22.988947,
+    53.8407745
    ]
   },
   "params": {
@@ -206788,7 +206788,7 @@
    },
    "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 29.8 m to 3 Maja, depth 16.5 m, eave about 8.4 m, top 13.3 m, roof gable (parallel ridge). Street front read off Street View of 2024: yellow brick with grooved piers and red-brown arches, a sheet-metal mansard that curves out over the eaves between two full brick end walls cut to the same rounded outline, twelve round-headed dormers, two balconies and a tall carved gateway under an arch with a round window. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1914: yellow brick under a mansard roof. The left and right side: openings measured off Street View. Looked at again from ulica 3 Maja, 09/2024: the south-eastern gable, looked at: yellow brick, blank but for the windows under the roof; the great picture hung on it is left out.",
+  "evidence": "Measured from the GUGiK surface model: front 29.8 m to 3 Maja, depth 16.5 m, eave about 8.0 m, top 13.2 m, roof gable (parallel ridge). Street front read off Street View of 2024: yellow brick with grooved piers and red-brown arches, a sheet-metal mansard that curves out over the eaves between two full brick end walls cut to the same rounded outline, twelve round-headed dormers, two balconies and a tall carved gateway under an arch with a round window. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1914: yellow brick under a mansard roof. The left and right side: openings measured off Street View. Looked at again from ulica 3 Maja, 09/2024: the south-eastern gable, looked at: yellow brick, blank but for the windows under the roof; the great picture hung on it is left out.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -235240,8 +235240,8 @@
   "name": "Dom drewniany, ul. Zygmuntowska 40",
   "anchors": {
    "front": [
-    22.9707601,
-    53.8457963
+    22.9707538,
+    53.8457989
    ]
   },
   "params": {
@@ -235712,7 +235712,7 @@
    },
    "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 13.1 m to Zygmuntowska, depth 15.8 m, eave about 3.0 m, top 7.0 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a long red-brown boarded house with a closed porch in the middle: double panelled doors, side windows with small panes and a toothed board along its little gable; white window frames, a faded red sheet roof. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1880 and 1930: boarded house with a carved porch. The left side: openings measured off Street View.",
+  "evidence": "Measured from the GUGiK surface model: front 13.1 m to Zygmuntowska, depth 15.8 m, eave about 2.9 m, top 6.9 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: a long red-brown boarded house with a closed porch in the middle: double panelled doors, side windows with small panes and a toothed board along its little gable; white window frames, a faded red sheet roof. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1880 and 1930: boarded house with a carved porch. The left side: openings measured off Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -249752,8 +249752,8 @@
   "name": "Dom drewniany, ul. Kościuszki 32",
   "anchors": {
    "front": [
-    22.9726211,
-    53.8467145
+    22.9726157,
+    53.8467165
    ]
   },
   "params": {
@@ -249930,7 +249930,7 @@
     "stairs": false
    }
   },
-  "evidence": "Measured from the GUGiK surface model: front 10.5 m to Tadeusza Kościuszki, depth 8.6 m, eave about 2.9 m, top 6.3 m, roof gable (parallel ridge). Street front read off Street View of 2024: a log house in fresh golden boards under a pale steel roof, brown panelled shutters closed over its windows, a brick chimney, a small window in the gable, a black iron fence on a low wall. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1945: old log house: low, steep roof, boarded corners.",
+  "evidence": "Measured from the GUGiK surface model: front 10.5 m to Tadeusza Kościuszki, depth 8.6 m, eave about 3.5 m, top 6.2 m, roof gable (parallel ridge). Street front read off Street View of 2024: a log house in fresh golden boards under a pale steel roof, brown panelled shutters closed over its windows, a brick chimney, a small window in the gable, a black iron fence on a low wall. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1945: old log house: low, steep roof, boarded corners.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -268548,8 +268548,8 @@
   "name": "Dom drewniany z oszklonym gankiem, ul. Nadrzeczna 80",
   "anchors": {
    "front": [
-    22.9749073,
-    53.8515279
+    22.9749057,
+    53.8515291
    ]
   },
   "params": {
@@ -269462,7 +269462,7 @@
     "stairs": false
    }
   },
-  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Nadrzeczna, depth 13.1 m, eave about 3.1 m, top 6.7 m, roof gable (parallel ridge). Street front read off Street View of 2024: one of the street's old timber houses: honey-yellow boards under a huge roof of mossy fibre-cement, a long glazed veranda across the left half, window frames painted red-brown, the gable boarded the other way with one small window. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1945: low timber house under a steep roof.",
+  "evidence": "Measured from the GUGiK surface model: front 9.4 m to Nadrzeczna, depth 13.1 m, eave about 3.1 m, top 6.9 m, roof gable (parallel ridge). Street front read off Street View of 2024: one of the street's old timber houses: honey-yellow boards under a huge roof of mossy fibre-cement, a long glazed veranda across the left half, window frames painted red-brown, the gable boarded the other way with one small window. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1945: low timber house under a steep roof.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -271381,8 +271381,8 @@
   "name": "Dom w rudych deskach, ul. Nadrzeczna 123",
   "anchors": {
    "front": [
-    22.972432,
-    53.8547331
+    22.9724419,
+    53.854719
    ]
   },
   "params": {
@@ -271450,7 +271450,7 @@
     {
      "t_m": 4.64,
      "d_m": 7.91,
-     "top_m": 6.99,
+     "top_m": 6.96,
      "size_m": [
       0.7,
       0.6
@@ -307536,8 +307536,8 @@
   "name": "Dom drewniany za sztachetami, ul. Kasztanowa 14",
   "anchors": {
    "front": [
-    22.9888213,
-    53.847411
+    22.9888182,
+    53.8474134
    ]
   },
   "params": {
@@ -309195,7 +309195,7 @@
     "frame": "#f1efe8"
    }
   },
-  "evidence": "Measured from the GUGiK surface model: front 8.1 m to Kasztanowa, depth 11.9 m, eave about 5.6 m, top 7.6 m, roof gable (parallel ridge). Street front read off Street View of 2013 and 2024: a red-brown timber house with a steep dark roof and a gable towards the street, a glazed porch and white window frames, deep in an overgrown garden behind a row of black pales. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1955: timber house behind a paling.",
+  "evidence": "Measured from the GUGiK surface model: front 8.1 m to Kasztanowa, depth 11.9 m, eave about 5.6 m, top 7.7 m, roof gable (perpendicular ridge). Street front read off Street View of 2013 and 2024: a red-brown timber house with a steep dark roof and a gable towards the street, a glazed porch and white window frames, deep in an overgrown garden behind a row of black pales. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1955: timber house behind a paling.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -1214171,13 +1214171,13 @@
   "name": "Dom, ul. 3 Maja 41",
   "anchors": {
    "front": [
-    22.9869601,
-    53.8414884
+    22.9869503,
+    53.8414922
    ]
   },
   "params": {
    "front_at": "front",
-   "eave_m": 8.3,
+   "eave_m": 9.86,
    "plinth_m": 0.5,
    "colors": {
     "wall": "#f0e3b8",
@@ -1214225,7 +1214225,7 @@
      {
       "kind": "hip",
       "ridge": "parallel",
-      "ridge_m": 11.13
+      "ridge_m": 11.31
      }
     ]
    },
@@ -1214233,7 +1214233,7 @@
     {
      "t_m": 5.3,
      "d_m": 5.04,
-     "top_m": 12.03,
+     "top_m": 12.21,
      "size_m": [
       0.7,
       0.6
@@ -1220109,7 +1220109,7 @@
     "frame": "#efeeea"
    }
   },
-  "evidence": "The old view keeps the house as today's picture shows it, without what was added after the war: casement windows with bars like those of its neighbours in the place of broad panes; their number and division are guesses. Measured from the GUGiK surface model: front 15.1 m to 3 Maja, depth 10.1 m, eave about 8.3 m, top 11.1 m, roof hip (parallel ridge). Seen and estimated: a cream three-storey house with an office below, dark-railed balconies on the upper floors and a low hipped roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint. The front put beside the picture from ulica 3 Maja, 09/2024, and mended: shop windows on both sides of a middle door, on the first floor two windows and a balcony with brown boards between them; a set-back left part with its own balcony and shop.",
+  "evidence": "The old view keeps the house as today's picture shows it, without what was added after the war: casement windows with bars like those of its neighbours in the place of broad panes; their number and division are guesses. Measured from the GUGiK surface model: front 15.1 m to 3 Maja, depth 10.1 m, eave about 9.9 m, top 11.3 m, roof hip (parallel ridge). Seen and estimated: a cream three-storey house with an office below, dark-railed balconies on the upper floors and a low hipped roof. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint. The front put beside the picture from ulica 3 Maja, 09/2024, and mended: shop windows on both sides of a middle door, on the first floor two windows and a balcony with brown boards between them; a set-back left part with its own balcony and shop.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -1220817,8 +1220817,8 @@
   "name": "Koszary, ul. 1 Pułku Ułanów Krechowieckich 17",
   "anchors": {
    "front": [
-    23.0105812,
-    53.8572711
+    23.0106076,
+    53.8572665
    ]
   },
   "params": {
@@ -1224037,7 +1224037,7 @@
     "left"
    ]
   },
-  "evidence": "The old view shows the block as the aerial photograph of 30 October 1944 has it (block E1 of the survey of the barracks, and a second reading of the same roofs): 25 by 12 m, three to five metres high, one long roof. Eave, windows and the door are guesses after the other lost blocks; the three-storey wing and the wide windows of today are left out. Measured from the GUGiK surface model: front 25.6 m to I Pułku Ułanów Krechowieckich, depth 11.8 m, eave about 5.8 m, top 5.8 m, roof flat (parallel ridge). Seen and estimated: a long orange-pink plastered building with buttress-like piers and a row of small high windows, with a taller two-storey end. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint. The front put beside the picture from ulica 1 Pułku Ułanów Krechowieckich, 08/2024, and mended: the long low part has only a row of small windows high under its flat roof; from the fifteenth metre the building is three storeys high, with broad windows.",
+  "evidence": "The old view shows the block as the aerial photograph of 30 October 1944 has it (block E1 of the survey of the barracks, and a second reading of the same roofs): 25 by 12 m, three to five metres high, one long roof. Eave, windows and the door are guesses after the other lost blocks; the three-storey wing and the wide windows of today are left out. Measured from the GUGiK surface model: front 25.6 m to I Pułku Ułanów Krechowieckich, depth 11.8 m, eave about 5.5 m, top 5.5 m, roof flat (parallel ridge). Seen and estimated: a long orange-pink plastered building with buttress-like piers and a row of small high windows, with a taller two-storey end. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint. The front put beside the picture from ulica 1 Pułku Ułanów Krechowieckich, 08/2024, and mended: the long low part has only a row of small windows high under its flat roof; from the fifteenth metre the building is three storeys high, with broad windows.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
