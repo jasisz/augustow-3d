@@ -91,7 +91,7 @@ def stood(record, year):
 
 def main():
     store = load()
-    for path in sorted(glob.glob(str(HERE / "heritage/dates-*.json"))):
+    for path in sorted(glob.glob(str(HERE / "heritage/dates-*.json")), key=lambda p: (p.endswith("dates-gpr.json"), p)):      # the newest review of the same evidence speaks last
         for key, record in json.loads(Path(path).read_text()).items():
             if record["how"] not in RANK or len(record["built"]) != 2:
                 sys.exit(f"{path}: bad record {key}")
