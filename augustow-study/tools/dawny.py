@@ -619,7 +619,7 @@ def main():
     print(len(later), "buildings of after the war left out")
     later |= (set(drewniane.LOOK["later"]) - timber) | kasyno.built_later(ways, metres) - old
     reread = {way for way, r in json.loads((HERE / "heritage/dates-partyzantow.json").read_text()).items() if r["built"][1] == YEAR}
-    restyled = reread & set(drewniane.LOOK["later"])           # a roof of this plan stood in 1944, the house looks later: rebuilt or refaced, so white
+    restyled = reread & set(drewniane.LOOK["later"]) | dawne_fronty.RESTYLED           # a roof of this plan stood in 1944, the house looks later: rebuilt or refaced, so white
     later -= restyled
     later -= set(koszary.ADDED)
     old |= set(koszary.ADDED)

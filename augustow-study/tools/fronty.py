@@ -258,12 +258,6 @@ def wojska40d(p):
     return b + lit(E, [(s, .75, y, y + .75, 1) for s in (1.0, 2.2) for y in (4.2, 5.5, 6.8)] + [(2.2, .75, 8.1, 8.8, 1)], "#5a4034", out=.07)
 
 
-@patch("245867436", "ulica Wojska Polskiego", "2017-09", "the three-storey middle is white like the rest of the house, not taupe")
-def wojska29a(p):
-    repaint(p, "#a9a093", "#e6e1d6")
-    return []
-
-
 @patch("245870129", "ulica Wojska Polskiego", S24, "white plaster; one brown door at the left, three brown windows under the balcony and one at the right")
 def wojska7(p):
     tint(p, wall="#ebe9e3", side="#e4e1da", gable="#ebe9e3", trim="#f4f3ef", door="#7a4a34", frame="#6d4330")

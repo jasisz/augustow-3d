@@ -49,7 +49,7 @@ def lifting_bridge(node, name, ends, start, reach):
     beam((L1, 0, -.75), (long + .6, 0, -.75), 4.0, 2.1, stone)
     beam((L0 - .05, 0, top - .05), (L1 + .05, 0, top - .05), 3.0, .12, "#8f877a")
     for k in range(int(reach / .3)):
-        beam((L0 + .3 * k + .14, 0, top + .012), (L0 + .3 * k + .17, 0, top + .012), 3.0, .012, "#6f685d")
+        beam((L0 + .3 * k + .14, 0, top + .02), (L0 + .3 * k + .17, 0, top + .02), 3.0, .012, "#6f685d")
     for q in (-1.3, 0, 1.3):
         beam((L0, q, top - .24), (L1, q, top - .24), .16, .3, steel)
     for s0, s1 in ((-.6, L0), (L1, long + .6)):

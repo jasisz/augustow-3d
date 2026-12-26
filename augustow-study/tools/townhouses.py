@@ -4549,6 +4549,7 @@ import dachy  # noqa: E402
 print("roofs mended:", dachy.apply(E))
 import fronty  # noqa: E402
 import fronty2  # noqa: E402,F401  (adds its houses to the register of fronty.py)
+import fronty3  # noqa: E402,F401  (and the last of them)
 
 print("fronts mended:", fronty.apply(E))
 import karty  # noqa: E402
