@@ -730,7 +730,7 @@ Zrobione w „Dziś”: położenie z mapy uzbrojenia terenu (KIUT), rodzaj z mi
 - [x] Lukarna przy Młodości 38B (377719044) dorysowana ze zdjęcia z 2012 r. Jeziorna 1 (440039938) lukarny nie ma: na zdjęciu z sierpnia 2024 ma ją druga połowa bliźniaka, nr 3, i tam stoi.
 - [x] Bobrowa 5 (440236410): dach nad wykuszem jest z dachówki jak reszta, czarna jest tylko krawędź.
 - [x] Krzewy, których korony wisiały nad ziemią: jedna reguła w tools/krzaki.py, 92 rośliny przy 61 domach. Zostały małe kwiaty na balkonach i parapetach.
-- [ ] Ślepe ściany przy mniejszych ulicach, jeszcze nieobejrzane: około 500, w większości garaże, szopy i hale.
+- [x] (runda 45: domy, sklepy i budynki publiczne obejrzane) Ślepe ściany przy mniejszych ulicach: około 500, w większości garaże, szopy i hale.
 
 ## Runda 41: fronty głównych ulic i migotanie (2026-12-26)
 
@@ -772,5 +772,17 @@ Wynik każdego obejrzanego miejsca: heritage/sprawdzone-miejsca.json; pozycji �
 - [x] Rośliny i płoty na jezdni albo w ścianie sąsiada: jedna reguła dla wszystkich modeli (tools/na_miejscu.py), 206 posesji, najwięcej nad kanałem (Saperów, Śluzowa, Stawy, Retmańska).
 - [x] Świerki: najwyżej 0,62 wysokości, młode srebrne 0,8, sprawdzone na 50 zdjęciach (84 drzewa). Drzewa z pomiaru, które rysuje już model domu, nie rosną drugi raz w tym samym miejscu (trees.json).
 - [x] „Dawniej”: domy pokazane na biało nie mają roślin, płotów ani stosów drewna; koszary przy 1 Pułku Ułanów 17 są niskie, jak na zdjęciu lotniczym z 1944.
-- [ ] Mapa jest przesunięta względem pomiaru o 2–6 m przy Zarzeczu 21, Nadrzecznej 118, Żywicznej 8, Wojska Polskiego 60 i Widłakowej 5a. Domy stoją na obrysie z mapy; można je przesunąć w outlines.json.
+- [x] (runda 45) Mapa jest przesunięta względem pomiaru o 2–6 m przy Zarzeczu 21, Nadrzecznej 118, Żywicznej 8, Wojska Polskiego 60 i Widłakowej 5a. Domy stoją na obrysie z mapy; można je przesunąć w outlines.json.
 - [ ] Domki letniskowe w lesie: pomiar pokazuje tam korony drzew, więc nie wiadomo, czy wszystkie jeszcze stoją.
+
+## Runda 45: obrysy na pomiarze i ściany małych ulic (2026-12-26)
+
+- [x] Obrys każdego budynku położony na dachach z pomiaru 2025 r. i na rejestrze (BDOT10k); oba źródła zgadzają się co do pół metra. Obejrzane na ortofotomapie 519 miejsc (569 budynków), w których mapa stoi półtora metra i dalej od domu: 436 obrysów przesuniętych w outlines.json (tools/missing.py move), 71 zostaje, bo model sam leżał już na pomiarze, reszta nierozstrzygnięta albo bez miejsca przy sąsiedzie. Lista: heritage/sprawdzone-miejsca.json, „obrysy”. „Dawniej” ma dalej obrysy z mapy.
+- [x] Ślepe ściany domów, sklepów i budynków publicznych przy małych ulicach: 62 obejrzane w Street View. 17 ścian poprawionych według zdjęć (tools/fronty5.py), 18 zasłoniętych dostało zwykłe okna, zapisane jako zgadnięte, reszta naprawdę ślepa albo zasłonięta. Lista: heritage/sprawdzone-sciany.json.
+- [x] Mural na końcu długiej oficyny od ulicy Żabiej (440236339): narysowany dużymi plamami, w „Dawniej” go nie ma.
+- [x] Na jezdni: 40 największych miejsc obejrzanych. Ukośne płoty mierzyliśmy źle (po prostokącie zamiast po linii); teraz wycofuje je reguła w tools/na_miejscu.py. Reszta to domy stojące przy samej jezdni i schody.
+- [x] Płyty przed ścianą: pozostałe 172 modele widoczne z ulicy obejrzane, jeden błąd (Kilińskiego 11).
+- [x] „Dawniej”: żaden dom nie ma talerza ani anteny na maszcie (tools/dawne_fronty.py). Rajgrodzka 22 już nie migocze: kawałek płotu biegł wzdłuż ściany domu (tools/ploty.py).
+- [x] Market Borki: mapa miała tylko przednią połowę sklepu, model ma teraz całą długość według rejestru i pomiaru.
+- [ ] **Domy narysowane tylko w części.** U 189 budynków rejestr i pomiar pokazują ponad 20 m² dachu, którego mapa nie ma, tak jak w Market Borki. Najpierw widoczne z ulic: Dom Seniora przy Hożej 29 (245893993), Apteka przy 3 Maja 17 (244949316), Nadrzeczna 147 (1135268676), Śluzowa 4 (439594920), Nadrzeczna 125 (244856012), sklep przy Rynku (244870387), Aldona (439610020), Hotel przy 29 Listopada 9 (247400030), Tytoniowa (299640555). Część modeli mogła już wyjść poza obrys; trzeba sprawdzić każdy.
+- [ ] Domki letniskowe pod drzewami: przesunięcia nie da się stwierdzić, zostają na mapie.

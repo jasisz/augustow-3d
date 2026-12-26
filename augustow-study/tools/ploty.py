@@ -11,6 +11,7 @@ from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import linemerge, unary_union
 
+import na_miejscu
 from plan1944 import ROADS, lines, pieces, tags
 
 PAINTS = ["#857c6e", "#766d60", "#92897a", "#6a6156", "#9b9384", "#7d6a55"]
@@ -244,11 +245,24 @@ def _once(fences, index, plans):
     return out
 
 
+def _walls(entry, plan):
+    """The walls of a house drawn on rectangles of its own, which reach beyond the outline of the map where that has a notch."""
+    rects = entry["params"].get("outline_m")
+    if not rects or "front" not in (entry.get("anchors") or {}):
+        return plan
+    frame = na_miejscu.Frame(plan, entry)
+    return unary_union([plan, *(frame.rect(r) for r in rects)])
+
+
 def attach(fences, models, lonlat):
-    """Give every fence to the nearest modelled building; `models`: [(entry, plan in metres)]."""
+    """Give every fence to the nearest modelled building; `models`: [(entry, plan in metres)]. What would run along a wall of that house goes, as in _once."""
     index, lost = STRtree([p for _, p in models]), 0
     for number, (line, kind, height, colour, *wide) in enumerate(fences):
         i = index.nearest(line)
+        if kind in ("boards", "pickets") and line.intersection(near := _walls(*models[i]).buffer(.32)).length > .6:
+            line = max(pieces(line.difference(near), "LineString"), key=lambda part: part.length, default=None)
+            if line is None or line.length < .3:
+                continue
         if models[i][1].distance(line) > 70:
             lost += 1
             continue

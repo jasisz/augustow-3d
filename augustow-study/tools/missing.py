@@ -3,6 +3,7 @@
     python -I tools/missing.py find  SCENE.json GRIDS BDOT.xml WORK [LOD2.json]    candidates, with outlines, into WORK/candidates.json
     python -I tools/missing.py look  WORK [FROM]                        contact sheets on the orthophoto, 80 to a sheet
     python -I tools/missing.py write WORK SCENE.json GRIDS              outlines.json, and heights and walls in area.json
+    python -I tools/missing.py move                                     only the moved outlines of outlines.json, from outlines-seen.json
 
 SCENE.json is the built scene; GRIDS as for roofs.py; BDOT.xml the layer OT_BUBD_A of the county (address below). OpenStreetMap was asked
 first and had none of them (24 December 2026). The sources, all GUGiK, in this order:
@@ -481,16 +482,33 @@ def clear_of(polygon, others):
     return left if left.area >= LEAST_REGISTER_M2 and left.is_valid else None
 
 
+def displaced(seen):
+    """The records of the outlines that the map draws beside their walls."""
+    return {f"building-osm-way-{way}": {"from": source, "move_m": [east, north], "method": f"moved onto its walls {'as the land register has them' if source == 'register' else 'in the GUGiK surface model of 2025'}, looked at on the orthophoto of 2025"}
+            for way, (east, north, source) in seen["moved"].items()}
+
+
+def listed(rows):
+    """One record a line, by id."""
+    return "{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in sorted(rows.items())) + "\n}"
+
+
+def move():
+    """Writes the moved outlines anew and leaves the added buildings as they are."""
+    text, moved = (HERE / "outlines.json").read_text(), displaced(json.loads((HERE / "outlines-seen.json").read_text()))
+    (HERE / "outlines.json").write_text(text[:text.index(',\n"moved": ')] + ',\n"moved": ' + listed(moved) + "\n}\n")
+    print(len(moved), "outlines moved")
+
+
 def write(work, scene, grids):
     work, scene = Path(work), json.loads(Path(scene).read_text())
     seen = json.loads((HERE / "outlines-seen.json").read_text())
     verdict, tally, buildings = verdicts(), Counter(), {}
     ground = Ground(Path(grids))
     ground.raster, ours = our_town(scene, ground.meta, ground.surface.shape)
-    moved = {}
-    for way, (east, north, source) in seen["moved"].items():
-        key = f"building-osm-way-{way}"
-        moved[key] = {"from": source, "move_m": [east, north], "method": f"moved onto its walls {'as the land register has them' if source == 'register' else 'in the GUGiK surface model of 2025'}, looked at on the orthophoto of 2025"}
+    moved = displaced(seen)
+    for key, record in moved.items():
+        east, north = record["move_m"]
         there = [plane(translate(shapely.transform(p, lambda x, y: forward.transform(x, y, direction="INVERSE"), interleaved=False),
                                  east / (111320 * math.cos(math.radians(53.844))), north / 111132)) for p in ours[key]]
         ours[key] = there
@@ -539,10 +557,9 @@ def write(work, scene, grids):
         if c.get("drawn") not in (None, "EGiB"):
             record["method"] = SOURCES["register"]["method"].replace("outline of the land register in BDOT10k", "outline drawn in BDOT10k from an orthophoto or a base map")
         buildings[key] = record, polygon
-    line = lambda d: "{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in sorted(d.items())) + "\n}"  # noqa: E731
     head = dict(note="Written by tools/missing.py; do not edit. Verdicts: outlines-seen.json. Fields: Tyaicoon/docs/BUILD.md, building_outlines_file.", sources=SOURCES)
-    (HERE / "outlines.json").write_text(json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ',\n"buildings": ' + line({k: r for k, (r, _) in buildings.items()})
-                                        + ',\n"moved": ' + line(moved) + "\n}\n")
+    (HERE / "outlines.json").write_text(json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ',\n"buildings": ' + listed({k: r for k, (r, _) in buildings.items()})
+                                        + ',\n"moved": ' + listed(moved) + "\n}\n")
     finishes(buildings, seen, ground)
     print(len(buildings), "buildings added,", len(moved), "outlines moved,", len(seen["replaced"]), "replaced;", dict(sorted(tally.items())))
 
@@ -596,4 +613,4 @@ def finishes(buildings, seen, ground):
 
 
 if __name__ == "__main__":
-    dict(find=find, look=look, write=write)[sys.argv[1]](*sys.argv[2:])
+    dict(find=find, look=look, write=write, move=move)[sys.argv[1]](*sys.argv[2:])

@@ -30,6 +30,13 @@ FRAMES = {
     "439564821": (-6.8, [22.9854013, 53.8319129]),               # Ruciana 8: its long wing lay across Miętowa
 }
 
+# The outline moved onto its walls (outlines.json) and another side came nearer to the anchor: the anchor goes along with the house.
+CARRIED = {
+    "439594685": [22.9993323, 53.8391786],  # Kozi Rynek 21
+    "1223695373": [22.9293581, 53.8600881],  # the garages of the palace, Rajgrodzka 186
+    "440522082": [23.003973, 53.8373654],                          # the white cottage with grey beams, Wiklinowa
+}
+
 SLENDER = ((6.0, .62), (0.0, .8))                                # height of a conifer from, widest crown as a share of its height
 
 
@@ -229,7 +236,19 @@ def _fence(b):
     if b.get("shape", "box") == "box":
         thin = min(b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2])
         return thin <= .75 or thin <= 1.6 and _greenish(b["color"])
-    return _strip(b)
+    return _strip(b) or _slant(b)
+
+
+def _slant(b):
+    """A rail or a row of boards drawn as a loft, whose two ends lie at different depths: its true place is in `ends_m`, `rect_m` knows the first end only."""
+    ends = b.get("ends_m") or []
+    return b.get("shape") == "loft" and len(ends) == 2 and all(e[1] - e[0] <= .3 for e in ends) and max(e[3] for e in ends) <= 2.6
+
+
+def _slant_plan(b):
+    (a0, a1, *_), (e0, e1, *_) = b["ends_m"]
+    t0, t1, d0, d1 = b["rect_m"]
+    return [(t0, a0), (t1, e0), (t1, e1), (t0, a1)] if b.get("axis") != "d" else [(a0, d0), (e0, d1), (e1, d1), (a1, d0)]
 
 
 def _strip(b):
@@ -250,6 +269,8 @@ def _ground(b, frame, push):
     if _strip(b):
         s0, s1, plan = _along(b)
         place = Polygon([frame.world(*q) for q in plan(s0, s1)]).buffer(.02)
+    elif _slant(b):
+        place = Polygon([frame.world(*q) for q in _slant_plan(b)]).buffer(.02)
     else:
         place = frame.rect(b["rect_m"], .02)
     return translate(place, frame.n[0] * push, frame.n[1] * push) if push else place
@@ -274,7 +295,7 @@ def refence(entry, frame, plan, town):
         if not _fence(b):
             out.append(b)
             continue
-        t, d = _middle(b["rect_m"])
+        t, d = _spot(b)
         push = max(0.0, -d - frame.kerb(t, streets)) if engine and d < 0 else 0.0
         place = _ground(b, frame, push)
         if land.intersection(place).area < .12 * place.area or plan.distance(place) < .3:
@@ -284,7 +305,7 @@ def refence(entry, frame, plan, town):
         if any(p.contains(Point(t, d)) for p in porch):
             out.append(b)
             continue
-        if not engine and d < 0 and not _strip(b) and frame.kerb(t, streets) > .5 and -d - frame.kerb(t, streets) < 7:
+        if not engine and d < 0 and not _strip(b) and not _slant(b) and frame.kerb(t, streets) > .5 and -d - frame.kerb(t, streets) < 7:
             for piece in _lengths(b):
                 pt, pd = _middle(piece["rect_m"])
                 room = frame.kerb(pt, streets)
@@ -299,7 +320,25 @@ def refence(entry, frame, plan, town):
     return stepped, cut
 
 
+def _spot(b):
+    if not _slant(b):
+        return _middle(b["rect_m"])
+    q = _slant_plan(b)
+    return sum(p[0] for p in q) / 4, sum(p[1] for p in q) / 4
+
+
 def _lengths(b, step=2.5):
+    if _slant(b):
+        lo = 2 if b.get("axis") == "d" else 0
+        a, z = b["rect_m"][lo:lo + 2]
+        n, out = max(1, math.ceil((z - a) / step - 1e-6)), []
+        at = lambda u: [round(p + (q - p) * u, 4) for p, q in zip(*b["ends_m"])]  # noqa: E731
+        for k in range(n):
+            rect, ends = list(b["rect_m"]), [at(k / n), at((k + 1) / n)]
+            rect[lo:lo + 2] = round(a + (z - a) * k / n, 3), round(a + (z - a) * (k + 1) / n, 3)
+            rect[2 - lo:4 - lo] = round(ends[0][0], 3), round(ends[0][1], 3)
+            out.append(dict(b, rect_m=rect, ends_m=ends, from_m=round(ends[0][2], 3), to_m=round(ends[0][3], 3)))
+        return out
     if _strip(b):
         s0, s1, plan = _along(b)
         low, high = min(q[1] for q in b["outline_m"]), max(q[1] for q in b["outline_m"])
@@ -325,6 +364,14 @@ def _bounded(b):
 def _joined(pieces):
     """Lengths that follow each other become one block again."""
     out = []
+    if pieces and _slant(pieces[0]):
+        lo = 2 if pieces[0].get("axis") == "d" else 0
+        for p in pieces:
+            if out and abs(out[-1]["rect_m"][lo + 1] - p["rect_m"][lo]) < .002:
+                out[-1]["rect_m"][lo + 1], out[-1]["ends_m"] = p["rect_m"][lo + 1], [out[-1]["ends_m"][0], p["ends_m"][1]]
+            else:
+                out.append(p)
+        return out
     for p in pieces:
         if out and _strip(p):
             (a0, a1, _), (b0, b1, _) = _along(out[-1]), _along(p)
@@ -344,7 +391,11 @@ def reframe(entries):
     """Before anything else reads the frame."""
     done = 0
     for e in entries:
-        if found := FRAMES.get(e["target"].rsplit("-", 1)[-1]):
+        way = e["target"].rsplit("-", 1)[-1]
+        if way in CARRIED:
+            e["anchors"] = dict(e["anchors"], **{e["params"].get("front_at", "front"): CARRIED[way]})
+            done += 1
+        if found := FRAMES.get(way):
             turn, front = found
             e["anchors"] = dict(e["anchors"], **{e["params"].get("front_at", "front"): front})
             e["params"].pop("frame_turn_deg", None)
@@ -396,11 +447,24 @@ def twice_grown(entries, town, trees):
     return [t for k, t in enumerate(trees) if k not in drop]
 
 
+def under_roofs(trees, town):
+    """Where the map drew a house beside its walls, the survey of the trees took the uncovered half of its roof for a crown. Returns the trees that stand clear."""
+    moved = json.loads((HERE / "outlines.json").read_text())["moved"]
+    roofs = STRtree([town.plans[town.at[k]].buffer(.6) for k in sorted(moved) if k in town.at])
+    points = [Point((t[0] - LON) * KX, (t[1] - LAT) * KY) for t in trees]
+    under = set(roofs.query(points, "intersects")[0].tolist())
+    return [t for k, t in enumerate(trees) if k not in under]
+
+
 if __name__ == "__main__" and "trees" in sys.argv[1:]:           # writes trees.json, after architecture.json
     path = HERE / "trees.json"
     survey = json.loads(path.read_text())
-    stand = twice_grown(json.loads((HERE / "architecture.json").read_text()), Town(), survey["trees"])
+    town = Town()
+    stand = twice_grown(json.loads((HERE / "architecture.json").read_text()), town, survey["trees"])
     print(len(survey["trees"]) - len(stand), "surveyed trees that a model draws itself left out")
+    free = under_roofs(stand, town)
+    print(len(stand) - len(free), "tree tops read off the roofs of moved houses left out")
+    stand = free
     path.write_text(json.dumps(dict(survey, trees=stand), ensure_ascii=False, separators=(",", ":")))
 elif __name__ == "__main__":                                     # writes area.json
     path = HERE / "area.json"
