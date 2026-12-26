@@ -215,7 +215,8 @@ def _rynek20():
 
 def writers(out, dates, view, note="Street front read off panoramas of 2018 and 2024"):
     """The two ways to write a house: `town` keeps the measured house and gives it a front, `block` composes it."""
-    auto = {e["target"].rsplit("-", 1)[1]: e for e in json.load(open("heritage/street_auto.json"))}
+    # street_kept.json: measured records of outlines that have left the map, but that a model is still made from
+    auto = {e["target"].rsplit("-", 1)[1]: e for f in ("street_kept", "street_auto") for e in json.load(open(f"heritage/{f}.json"))}
 
     def keep(way, name, seen, params, recipe):
         old = auto.get(way)
