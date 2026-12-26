@@ -297,9 +297,14 @@ def _overlaps(first, second, meshes):
         for sign in (1, -1):
             if (sign * height).max() <= 0:
                 continue
-            band = _half_plane(_half_plane(piece, sign * a, sign * b, sign * c), -sign * a, -sign * b, REACH_M - sign * c)
-            result += [(g, sign * float(np.abs(a * p[:, 0] + b * p[:, 1] + c).max()))
-                       for g in _areal(band) if not _narrow(g, THIN_M) for p in [shapely.get_coordinates(g)]]
+            # Two planes that pass through each other at a slight angle are cut in steps of their distance: near the line where
+            # they meet almost nothing needs to run on under the other, or both would stay there side by side and flicker.
+            low = 0.0
+            for high, _ in MARGINS:
+                band = _half_plane(_half_plane(piece, sign * a, sign * b, sign * c - low), -sign * a, -sign * b, high - sign * c)
+                result += [(g, sign * min(high, float(np.abs(a * p[:, 0] + b * p[:, 1] + c).max())))
+                           for g in _areal(band) if not _narrow(g, THIN_M) for p in [shapely.get_coordinates(g)]]
+                low = high
     return result
 
 
@@ -318,6 +323,19 @@ def _spots(piece):
         nx, ny = (min(6, max(2, round(size / 0.7))) for size in (x1 - x0, y1 - y0))
         near = np.concatenate([near, [(x0 + (x1 - x0) * (i + 0.5) / nx, y0 + (y1 - y0) * (j + 0.5) / ny) for i in range(nx) for j in range(ny)]])
     return np.concatenate([[inner], near[shapely.intersects_xy(piece, near[:, 0], near[:, 1])]])
+
+
+def _rim(piece):
+    """More places on a shape that seemed to be out of sight: along its edge and in a close grid. A frame drawn as one plate
+    lies wide behind its pane and shows only a narrow rim beside it, which a few spots miss."""
+    x0, y0, x1, y1 = piece.bounds
+    step = max(0.09, ((x1 - x0) * (y1 - y0) / 400) ** 0.5)
+    near = [(x, y) for x in np.arange(x0 + step / 2, x1, step) for y in np.arange(y0 + step / 2, y1, step)]
+    for edge in _areal(piece.buffer(-0.015, join_style="mitre")):
+        for ring in (edge.exterior, *edge.interiors):
+            near += [ring.interpolate(k, normalized=True).coords[0] for k in np.linspace(0, 1, min(80, int(ring.length / 0.12) + 4), endpoint=False)]
+    near = np.array(near).reshape(-1, 2)
+    return near[shapely.intersects_xy(piece, near[:, 0], near[:, 1])]
 
 
 def _without(shape, cover, margin):
@@ -382,19 +400,28 @@ def _hide(pairs, facets, meshes, sight, round_parts):
         found += [(i, j, piece, height) for piece, height in _overlaps(facets[i], facets[j], meshes)]
     if not found:
         return set()
-    # Look at every overlap from both sides of its plane, from just above the upper face.
-    spots, normals, owner = [], [], []
-    for index, (i, _, piece, height) in enumerate(found):
-        facet = facets[i]
-        solid = facet.solid(_spots(piece))
-        for side in (1, -1):
-            spots.append(solid + side * facet.n * (max(0, side * height) + _CLEAR_M))
-            normals.append(np.repeat((side * facet.n)[None], len(solid), axis=0))
-            owner += [(index, side)] * len(solid)
-    level = np.array([not found[index][3] for index, _ in owner])
     seen = defaultdict(int)
-    for key, count in zip(owner, sight.open(np.concatenate(spots), np.concatenate(normals), level).tolist()):
-        seen[key] += count
+
+    def look(wanted, places):
+        """Look at overlaps from both sides of their planes, from just above the upper face."""
+        spots, normals, owner = [], [], []
+        for index in wanted:
+            i, _, piece, height = found[index]
+            facet = facets[i]
+            solid = facet.solid(places(piece))
+            for side in (1, -1):
+                spots.append(solid + side * facet.n * (max(0, side * height) + _CLEAR_M))
+                normals.append(np.repeat((side * facet.n)[None], len(solid), axis=0))
+                owner += [(index, side)] * len(solid)
+        if not owner:
+            return
+        level = np.array([not found[index][3] for index, _ in owner])
+        for key, count in zip(owner, sight.open(np.concatenate(spots), np.concatenate(normals), level).tolist()):
+            seen[key] += count
+
+    look(range(len(found)), _spots)
+    look([k for k, (i, j, piece, height) in enumerate(found) if piece.area >= RIM_M2 and not (seen[k, 1] or seen[k, -1])
+          and (height or facets[i].n @ facets[j].n < 0)], _rim)
     covers = defaultdict(set)                      # hidden facet -> {(covering facet, the side it covers, 0 in one plane)}
     for index, (i, j, piece, height) in enumerate(found):
         above, below = seen[index, 1], seen[index, -1]
@@ -423,7 +450,9 @@ def _hide(pairs, facets, meshes, sight, round_parts):
             for shape, height in _overlaps(facet, facets[upper], meshes):
                 if side * height > 0 or not (side or height):
                     shapes[next(margin for gap, margin in MARGINS if abs(height) <= gap + 1e-9)].append(shape)
-        for margin, hiding in sorted(shapes.items()):
+        hiding = []                                # with the wider run-back go the parts that need less, or the seams between them would stay
+        for margin, more in sorted(shapes.items()):
+            hiding += more
             left = _without(facet.shape, shapely.union_all(hiding, grid_size=1e-5), margin)
             if left.area < facet.shape.area - 1e-5:
                 facet.shape, facet.cut = left, True
