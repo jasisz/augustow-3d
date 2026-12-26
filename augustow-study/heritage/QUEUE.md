@@ -786,3 +786,17 @@ Wynik każdego obejrzanego miejsca: heritage/sprawdzone-miejsca.json; pozycji �
 - [x] Market Borki: mapa miała tylko przednią połowę sklepu, model ma teraz całą długość według rejestru i pomiaru.
 - [ ] **Domy narysowane tylko w części.** U 189 budynków rejestr i pomiar pokazują ponad 20 m² dachu, którego mapa nie ma, tak jak w Market Borki. Najpierw widoczne z ulic: Dom Seniora przy Hożej 29 (245893993), Apteka przy 3 Maja 17 (244949316), Nadrzeczna 147 (1135268676), Śluzowa 4 (439594920), Nadrzeczna 125 (244856012), sklep przy Rynku (244870387), Aldona (439610020), Hotel przy 29 Listopada 9 (247400030), Tytoniowa (299640555). Część modeli mogła już wyjść poza obrys; trzeba sprawdzić każdy.
 - [ ] Domki letniskowe pod drzewami: przesunięcia nie da się stwierdzić, zostają na mapie.
+
+## Runda 47: wiek domów z mapy rewitalizacji i ze zdjęć lotniczych (2026-12-26)
+
+Wszystkie decyzje z uzasadnieniem: heritage/dates-gpr.json; tych domów nie trzeba oglądać drugi raz.
+
+- [x] 117 spornych domów z Gminnego Programu Rewitalizacji (heritage/wiek-gpr.json) porównanych z dwoma klatkami zdjęć z października 1944, z dzisiejszym obrysem na wierzchu. Klatki 958, 959, 638–640, 150 i 151 dopasowane do ulic z dokładnością 1–3 m.
+- [x] „Dawniej” (tools/wiek_gpr.py): 51 domów wróciło w dawnej postaci, najwięcej na miejsce białych „dawnych domów”, które były odczytane z tych samych dachów. Rajgrodzka 20a, Kościelna 20 i Rybacka 4 zniknęły: w 1944 był tam pusty grunt.
+- [x] Osiem domów nad kanałem i w śródmieściu, przy których wcześniej zapisaliśmy „brak dachu”, stało (Waryńskiego 10, Śluzowa, Limanowskiego 1 i 3, Ludowa 10, Saperów 2, Kopernika 32, Armii Krajowej 2). Obrysy leżą tam 3–5 m od dachów ze zdjęć.
+- [x] Kilińskiego 15: dziś pusta działka, a na Street View z lipca 2012 stoi jeszcze biały domek szczytem do ulicy. Jest w „Dawniej”.
+- [x] Lata 1945–1970 na mapie to często rok odbudowy: Rynek 41 i 41A, Kościelna 4 i Zygmuntowska 8 stały w 1944 jako mury bez dachu.
+- [ ] Rozstrzygnęła tylko mapa, zdjęcia nic nie mówią: Kopernika 25, Wojska Polskiego 17, Wierzbna 1, Łazienna 2, Skorupki 15, Kilińskiego 5, Ludowa 13, Limanowskiego 3 (przednia część), Saperów 7 i dwa budynki w podwórzach (1106006117, 439610300). Pomogłyby zdjęcia właścicieli.
+- [ ] Nierozstrzygnięte: Wojska Polskiego 26 (równy, jasny grunt albo matowy dach; mapa podaje 2003–2011), 3 Maja 26 (nowy dom czy nadbudowany), Saperów 10, Retmańska 2, Armii Krajowej 14.
+- [ ] Polna 3 (rejestr: XIX/XX w.): na zdjęciach z 1944 nie widać tam dachu. Rejestr ma pierwszeństwo, ale może to dom przeniesiony.
+- [ ] Mapa zamieniła chyba dwa domy przy al. Wyszyńskiego: 198310970 (rejestr: ok. 1900) i 198310971 (blok po wojnie).

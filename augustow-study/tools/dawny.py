@@ -30,6 +30,7 @@ import garrison
 import hospicjum  # noqa: E402
 import robotnicza  # noqa: E402
 import wojska_domy  # noqa: E402
+import wiek_gpr  # noqa: E402
 import rozebrane
 import nadnetta
 import widok
@@ -101,7 +102,7 @@ NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kind
 
 
 # Standing houses with an older form known: way -> (form, name in the old view or None, evidence).
-OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE | dawne_fronty.BEFORE
+OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE | dawne_fronty.BEFORE | wiek_gpr.BEFORE
 
 
 def surely_later(way, t, plan, record, name):
@@ -610,7 +611,7 @@ def main():
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
     old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL | set(z_wiezy.BEFORE)
-    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE, *tartaczna_dawniej.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything
+    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE, *tartaczna_dawniej.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything - wiek_gpr.OPEN
     print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
     old -= {way for way, there in dated.items() if there is False} - listed_old
     old |= timber | set(z_wiezy.BEFORE)
@@ -699,9 +700,10 @@ def main():
     models = json.loads((HERE / "architecture.json").read_text())
     rows = models if isinstance(models, list) else next(v for v in models.values() if isinstance(v, list))
     rows += koszary.added_rows({m["target"] for m in rows})                                    # barracks built up into flats later
+    rows += wiek_gpr.added_rows({m["target"] for m in rows})
     rows[:] = [dict(m, params=dawne_fronty.older(m["params"], rozebrane_ulice.PANELS)) if m["target"][17:] not in OLD_FORMS and m["target"][17:] not in z_wiezy.BEFORE else m for m in rows]
     town = na_miejscu.Town()
-    rows[:] = [dawne_fronty.bare(m, town.plans[town.at[m["target"]]], na_miejscu.Frame) if m["target"][17:] not in old and m["target"] in town.at and m["recipe"] in ("town_house", "estate_block")
+    rows[:] = [dawne_fronty.bare(m, town.plans[town.at[m["target"]]], na_miejscu.Frame) if (m["target"][17:] not in old or m["target"][17:] in wiek_gpr.PLAIN) and m["target"] in town.at and m["recipe"] in ("town_house", "estate_block")
                and "front" in (m.get("anchors") or {}) else m for m in rows]                    # what is shown in white stands alone
     kept = [m if m["target"][17:] in old else dict(m, **{k: faded(v) for k, v in m.items() if k in ("params", "parts", "model")})
             for m in rows if m["target"].startswith("building-osm-way-") and m["target"][17:] in inside]
@@ -738,6 +740,7 @@ def main():
         if re.search(r"roof window|skylight", m["evidence"], re.I) and m["params"].get("blocks"):
             m["params"] = dict(m["params"], blocks=[b for b in m["params"]["blocks"] if not (b.get("shape") == "loft" and b.get("color") in ("#56646d", "#55616a", "#4f5d66", "#505c62") and b["from_m"] > 2.8)])
         m["params"] = dawne_fronty.older(m["params"], rozebrane_ulice.PANELS)
+        m["evidence"] = wiek_gpr.reread(m["target"][17:], m["evidence"])
         if m["params"].get("skylights"):                                                       # nor roof windows
             m["params"] = {k: v for k, v in m["params"].items() if k != "skylights"}
     rows[:] = [*kept, *(g["entry"] for g in ghosts)]

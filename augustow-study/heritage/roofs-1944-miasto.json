@@ -9126,6 +9126,33 @@
    "confidence": 0.85,
    "today_way": null,
    "note": "Wypusty and the canal. Distinct light face with a dark back."
+  },
+  {
+   "id": "X01",
+   "sector": "Przemysłowa 12",
+   "corners": [
+    [
+     1240.65,
+     -20.47
+    ],
+    [
+     1254.14,
+     -12.07
+    ],
+    [
+     1248.85,
+     -3.6
+    ],
+    [
+     1235.36,
+     -12.0
+    ]
+   ],
+   "kind": "house",
+   "height_m": 6,
+   "confidence": 0.6,
+   "today_way": "247391741",
+   "note": "Read in December 2026 on exposures 639 and 640: a big house with a pale roof and a long shadow; its depth is uncertain, today's long white house is another one."
   }
  ]
 }

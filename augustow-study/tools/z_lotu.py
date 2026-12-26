@@ -14,6 +14,7 @@ import drewniane
 from dluga import colors
 from kasyno import lonlat
 from rajgrodzka import Pen
+import wiek_gpr
 
 # key of the survey, corners in metres east and north of the basilica's origin, height from the shadow (None: not readable), district
 ROOFS = [
@@ -296,9 +297,10 @@ def houses(ghost, taken=(), kept=()):
     rows += [(n, r["id"], r["corners"], "baraki", r["where"], None) for n, r in enumerate(BARAKI, 2000)]
     rows += [(n, r["id"], r["corners"], "miasto", r["sector"], r) for n, r in enumerate(MIASTO, 2200)]
     for number, key, ring, high, where, more in rows:
-        if key in MISREAD:
+        if key in MISREAD or key in wiek_gpr.SAME_ROOF:
             continue
-        a, b, w, deep, inward = frame(ring)
+        east, north = wiek_gpr.MOVED.get(key, (0, 0))
+        a, b, w, deep, inward = frame([(x + east, y + north) for x, y in ring])
         for d in (max(deep, min(9, deep * 1.5)), deep):
             corners = [a, b, (b[0] + inward[0] * d, b[1] + inward[1] * d), (a[0] + inward[0] * d, a[1] + inward[1] * d)]
             plan = Polygon([lonlat(*p) for p in corners])
