@@ -1581,12 +1581,12 @@ building-osm-way-245895954 3ea6b91eaa30 Dom z szerokim balkonem, ul. Sienkiewicz
 building-osm-way-245895955 ff626bffb808 Dom z półszczytami, ul. Sienkiewicza 2 (róg Kilińskiego)
 building-osm-way-245895957 51d4f8f4581d Dom z frontonikami nad oknami, ul. Sienkiewicza 1
 building-osm-way-245895958 bdc8f2ded2d4 Dom drewniany w dwóch kolorach, ul. Sienkiewicza 12
-building-osm-way-245895959 3bbeacb245f6 Dom z piętrowym ryzalitem, ul. Sienkiewicza 10
+building-osm-way-245895959 2bcd1973cdf5 Dom z piętrowym ryzalitem, ul. Sienkiewicza 10
 building-osm-way-245895960 7937fa08cf6e Dom z zadaszonym balkonem, ul. Sienkiewicza 7A
 building-osm-way-245895961 64f14f93b888 Dom parterowy z garażem, ul. Sienkiewicza 16
 building-osm-way-245895962 6c33d98f4e29 Dom z tarasem, ul. Sienkiewicza 9
 building-osm-way-245895963 e5f6fbe93bb6 Dom w ogrodzie, ul. Sienkiewicza 6
-building-osm-way-245895964 0e77bf11f456 Dom z czerwonych bali, ul. Sienkiewicza 8
+building-osm-way-245895964 abd8ace24d1b Dom z czerwonych bali, ul. Sienkiewicza 8
 building-osm-way-245895965 b98b1a9210e9 Dom dwurodzinny (zachodnia połowa), ul. Sienkiewicza 13
 building-osm-way-245895966 b9c1d47e277d Dom drewniany z gankiem, ul. Sienkiewicza 7
 building-osm-way-245895967 5650b4583127 Dom, ul. Sienkiewicza 11

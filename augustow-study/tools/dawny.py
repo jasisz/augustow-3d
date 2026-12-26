@@ -31,6 +31,7 @@ import hospicjum  # noqa: E402
 import robotnicza  # noqa: E402
 import wojska_domy  # noqa: E402
 import wiek_gpr  # noqa: E402
+import powojenne  # noqa: E402
 import rozebrane
 import nadnetta
 import widok
@@ -102,7 +103,7 @@ NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kind
 
 
 # Standing houses with an older form known: way -> (form, name in the old view or None, evidence).
-OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE | dawne_fronty.BEFORE | wiek_gpr.BEFORE
+OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE | dawne_fronty.BEFORE | wiek_gpr.BEFORE | powojenne.BEFORE
 
 
 def surely_later(way, t, plan, record, name):
@@ -566,6 +567,7 @@ def main():
         if not found:
             missing.append(item["address"])
     listed_dates["198312071"] = dict(built=[1926, 1927], how="register", note="the teachers' seminary: 1927 (heritage list); bricks of the church on the market, pulled down in 1926")   # the list also gives its address to the yacht club
+    old -= powojenne.NOT_LISTED
     # Today's street furniture and car parks go; three streets get the old names that the sources state.
     modern = ({"highway": ("crossing", "traffic_signals", "bus_stop", "street_lamp", "give_way", "stop")}, {"amenity": (
         "parking", "parking_space", "bicycle_parking", "shelter", "charging_station", "parcel_locker", "vending_machine", "fountain")},
@@ -611,7 +613,7 @@ def main():
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
     old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL | set(z_wiezy.BEFORE)
-    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE, *tartaczna_dawniej.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything - wiek_gpr.OPEN
+    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE, *tartaczna_dawniej.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything - wiek_gpr.OPEN - powojenne.later()
     print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
     old -= {way for way, there in dated.items() if there is False} - listed_old
     old |= timber | set(z_wiezy.BEFORE)
@@ -740,7 +742,6 @@ def main():
         if re.search(r"roof window|skylight", m["evidence"], re.I) and m["params"].get("blocks"):
             m["params"] = dict(m["params"], blocks=[b for b in m["params"]["blocks"] if not (b.get("shape") == "loft" and b.get("color") in ("#56646d", "#55616a", "#4f5d66", "#505c62") and b["from_m"] > 2.8)])
         m["params"] = dawne_fronty.older(m["params"], rozebrane_ulice.PANELS)
-        m["evidence"] = wiek_gpr.reread(m["target"][17:], m["evidence"])
         if m["params"].get("skylights"):                                                       # nor roof windows
             m["params"] = {k: v for k, v in m["params"].items() if k != "skylights"}
     rows[:] = [*kept, *(g["entry"] for g in ghosts)]
@@ -750,6 +751,8 @@ def main():
         if target.startswith("building-osm-way-") and way in inside:
             if record.get("evidence", "").startswith("Not standing: no walls and no roof over the outline"):                  # gone by 2025 (roofs.py) says nothing of 1939
                 record = {k: v for k, v in record.items() if k not in ("absent", "evidence")}
+            if way in powojenne.ROOFS:
+                record = dict(record, finish=dict(record.get("finish") or {}, roof_color=powojenne.ROOFS[way]))
             overrides[target] = record if way in old else dict(record, finish=dict(PALE, **faded(record.get("finish") or {})))
             if way in old and way in drewniane.LOOK["stood"] and way not in modelled and record.get("height_m", 0) < 7.5:      # its roof is on the photographs of 1944; boards and roofing by type
                 pick = random.Random(int(way))

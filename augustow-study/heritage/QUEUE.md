@@ -800,3 +800,15 @@ Wszystkie decyzje z uzasadnieniem: heritage/dates-gpr.json; tych domów nie trze
 - [ ] Nierozstrzygnięte: Wojska Polskiego 26 (równy, jasny grunt albo matowy dach; mapa podaje 2003–2011), 3 Maja 26 (nowy dom czy nadbudowany), Saperów 10, Retmańska 2, Armii Krajowej 14.
 - [ ] Polna 3 (rejestr: XIX/XX w.): na zdjęciach z 1944 nie widać tam dachu. Rejestr ma pierwszeństwo, ale może to dom przeniesiony.
 - [ ] Mapa zamieniła chyba dwa domy przy al. Wyszyńskiego: 198310970 (rejestr: ok. 1900) i 198310971 (blok po wojnie).
+
+## Runda 48: powojenne domy w „Dawniej” (2026-12-27)
+
+Decyzje z uzasadnieniem: heritage/dates-powojenne.json. Dawne postacie: tools/powojenne.py.
+
+- [x] Przyczyna: „na zdjęciu z 1944 jest tu dach” wygrywało z naszą własną oceną „blok z lat 1998–2008”, choć dach należał do wcześniejszego domu. Teraz tools/dates.py nie pozwala na to bez osobnego sprawdzenia obu.
+- [x] Sprawdzenie: `../Tyaicoon/.venv/bin/python -I tools/nowe_w_dawnym.py` po tools/dawny.py wypisuje powojenne domy w dzisiejszej postaci i kończy się błędem, gdy jakiś jest. Szuka też po formie (płaskie dachy nad piętrem, szerokie szyby), bo Kilińskiego 13 miało zakres „1920–1960” i reguła po datach go nie widziała.
+- [x] 35 budynków zniknęło (między innymi Mostowa 12h i 19A, Kilińskiego 13, Kościelna 6, plebania przy Skorupki 4, 3 Maja 43, Partyzantów 2, Limanowskiego 7, Legionów 7, hostel przy Wyszyńskiego 2, komin ciepłowni). Gdzie w 1944 stał inny dom, stoi teraz „Dawny dom” na dachu ze zdjęcia.
+- [x] Domy stare, ale z nowym frontem, dostały dawny: 3 Maja 1, 3, 5, 11, 15 i 40, Rynek 29, 30 i 41, Wojska Polskiego 1, 9, 13, 14, 26 i 33, Młyńska 2 i 11, Kościelna 2 i 4, Mostowa 4, Złota 14 i 14A, Sienkiewicza 10 i 18 i inne. Okna, drzwi i tynk są zgadnięte według sąsiadów.
+- [x] Nasza późna data była zła: Partyzantów 30, Turystyczna 11 i 15 oraz długi magazyn przy Kościuszki stoją na zdjęciach z 1944.
+- [ ] Do decyzji: drewniane domy zostawione w „Dawniej” dla ich dawnej formy, choć w 1944 był tam pusty grunt: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61, Lelewela 3 oraz lista „timber houses dated as post-war, kept all the same”, którą wypisuje tools/dawny.py.
+- [ ] Pomogłyby dawne zdjęcia: 3 Maja 5, 15 i 40, Wojska Polskiego 13, Kościelna 2 i 4, Młyńska 11.
