@@ -55,7 +55,8 @@ def _yard(b):
 
 def _steel_fence(b):
     """A bar, a post or a rail of such a fence, straight or askew."""
-    return _yard(b) and len(b.get("color", "")) == 7 and _enamel(b["color"]) and _place(b)[1] <= .36
+    pane = b["from_m"] >= .8 and b["to_m"] - b["from_m"] > .8 and max(_wide(b)) > .35            # of a veranda
+    return _yard(b) and len(b.get("color", "")) == 7 and _enamel(b["color"]) and _place(b)[1] <= .36 and not pane
 
 
 def _wide(b):
