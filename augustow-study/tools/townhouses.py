@@ -4595,6 +4595,10 @@ import na_scianie  # noqa: E402
 
 print("plates laid on their wall, at houses:", na_scianie.apply(E, _town, na_miejscu.Frame))
 print("gardens put in place:", na_miejscu.apply(E, _town))
+import zielone  # noqa: E402
+
+_ever = [zielone.settle(_e, _plans.get(_e["target"].rsplit("-", 1)[-1], [])) for _e in E if len(_plans.get(_e["target"].rsplit("-", 1)[-1], [])) > 3 and "front" in (_e.get("anchors") or {})]
+print(sum(n for n, _ in _ever), "bushes that stay green at", sum(n > 0 for n, _ in _ever), "houses,", sum(n for _, n in _ever), "green boxes in leaf")
 
 for _e in E:                                       # the sides in one order, so every run writes the same file
     if isinstance(_f := _e["params"].get("facades"), dict):

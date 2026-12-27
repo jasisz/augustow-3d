@@ -852,3 +852,16 @@ Obejrzane z ogrodem i podwórzem: wszystkie 508 domów pokazanych w kolorze, kt�
 - [x] Rozstrzygnięte 2026-12-27: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61 i Lelewela 3 zniknęły z „Dawniej”, bo na zdjęciu z 1944 jest tam pusty grunt (`OPEN_1944` w tools/drewniane.py).
 - [ ] Zgadnięte drzwi, których dziś nie widać: Zygmuntowska 17 (za cisami), Myśliwska 13 (za winoroślą).
 - [ ] Pytania do starych zdjęć: Kwaśna 3 (pole desek w jodełkę), Rajgrodzka 34 i Zarzecze 20 (turkusowe ganki), Kolejowa 10 (zielone oprawy okien), Jaćwieska 12 (niebieskie deski): czy te farby są sprzed wojny.
+
+## Runda 51: krzewy, żywopłoty i świerki wyglądają jak rośliny (2026-12-27)
+
+Dotyczy obu widoków, ale „Dawniej” ma ich mało. Zbiór budynków, bryły, miejsca i rozmiary roślin bez zmian; wyjątkiem jest rąbek szerokich stożków, który jest teraz postrzępiony.
+
+- [x] Silnik: dwa nowe wzory powierzchni, `leaf` i `needle` (Tyaicoon/game/src/leafage.js). Liście i igły pochodzą z jednej małej tekstury liczonej przy starcie, wspólnej dla wszystkich domów: bez dodatkowych trójkątów i bez dodatkowego rysowania. Światło obchodzi krzew dookoła, bo ścianki patrzą teraz wszystkie na zewnątrz.
+- [x] Świerki z pięter mają postrzępiony rąbek z ośmiu gałęzi, smukłe tuje zostają gładko strzyżone.
+- [x] Pory roku jak u drzew przy ulicach: `leaf` żółknie, zimą jest bezlistny, wiosną jaśniejszy; `needle` zostaje zielony. Jeden żywopłot jest zawsze jednego rodzaju (`_foliage` w landmark_townhouse.py).
+- [x] Tuje, cisy, jałowce i bluszcz rozpoznane po opisach domów, a proste zielone bryły żywopłotów dostały liście (tools/zielone.py). Winobluszcz i winorośl gubią liście.
+- [x] Światełka na dachach: przy pięciu domach (Nad Nettą 18, Staszica 16, Wypusty 14, domek w szarym sidingu przy Stawy, Turystyczna 79) silnik brał piętra świerka za dach i wieszał sznur na drzewie albo gubił dach. Żywopłot i świerk nie są już dachem.
+- [x] Sprawdzone i odrzucone: liście liczone w całości wzorem (ładne, ale wolniejsze z bliska) i wycinany brzeg liści (prawie niewidoczny, zostawiał ciemne kropki i był najwolniejszy).
+- [ ] Rodzaj krzewu jest zgadnięty po barwie tam, gdzie opis domu milczy: ciemna zieleń to roślina zimozielona. Pomyłki poprawia `pattern` przy krzewie.
+- [ ] Pelargonie na balkonach jesienią i zimą więdną jak krzewy; naprawdę ktoś je wtedy zabiera do domu.

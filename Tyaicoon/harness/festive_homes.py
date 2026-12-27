@@ -22,6 +22,7 @@ from .city_roofs import roof_mesh
 from .festive_balconies import Balcony, Rail, model_balconies
 from .front_doors import BAY_M, LANDING_M, LOW_M, TREAD_M, door_wall, flight
 from .geo import LocalFrame
+from .landmark_model import LEAF_PATTERNS
 from .roof_parts import LEAST_WALL, measured as measured_roof
 from .scene_tiles import elevation
 
@@ -259,7 +260,7 @@ def _panels(part):
 
 def modelled_doors(model, panes, polygon, origin, base):
     """The front doors of a hand-modelled building: a leaf within a frame, on a wall and mostly not of glass."""
-    boards = [row for part in model["parts"] if part.get("illumination") != "window" for row in _panels(part)]
+    boards = [row for part in model["parts"] if part.get("illumination") != "window" and part.get("pattern") not in LEAF_PATTERNS for row in _panels(part)]
     doors = []
     for a, b, low, high in boards:
         wide = math.dist(a, b)
@@ -297,7 +298,7 @@ def modelled_home(feature, polygon, base, model, origin, flats):
     ox, oz = origin
     roofs, panes = defaultdict(list), []
     for part in model["parts"]:
-        if part.get("kind") != "mesh":
+        if part.get("kind") != "mesh" or part.get("pattern") in LEAF_PATTERNS:  # a hedge is no roof, however broad
             continue
         v = part["vertices"]
         if part.get("illumination") == "window":

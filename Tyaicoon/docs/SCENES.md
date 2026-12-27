@@ -59,9 +59,11 @@ The bounding box uses west, south, east, north. GeoJSON positions use longitude,
 
 Read the status together with the method and source. **Observed** means a source recorded the attribute. **Derived** means it was calculated from evidence. **Estimated** marks an inference or uncertain measurement. **Synthetic** marks an invented input or fallback. A synthetic example uses OSM-style identifiers to exercise the parser. Its IDs do not refer to real mapped objects.
 
-### Landmark wall patterns
+### Landmark surface patterns
 
 Any part in `architecture[].parts`, including a merged `mesh`, can set `"pattern": "brick"`, `"pattern": "timber"` (horizontal boards) `"pattern": "timber_upright"`, or boards set aslant with `"timber_rise"` and `"timber_fall"` (rising or falling to the right as one faces the wall; the two halves of a herringbone gable). Omit the field for a plain finish. The pattern shades the part's existing colour on near-vertical faces. Brick courses are 0.27 m high with staggered joints every 0.65 m. Timber boards are 0.20 m high. Both fade at a distance.
+
+Two more patterns draw foliage on faces of any slope: `"leaf"` follows the seasons with the street trees (it turns in autumn, is bare in winter and fresh in spring), `"needle"` stays green, for conifers, box and ivy. The viewer rounds the light over the facets of such a part and lets its greens run into each other where they meet, so give the facets one outward winding. The leaves come from one small texture that all landmarks share, laid by the place in the world. They take no vertex, triangle or draw of their own and settle to a mean tone far away. In the `town_house` recipe a `bush` or `cone` block takes them by itself; its `pattern` overrides the choice, and a `box` with either pattern is a clipped hedge.
 
 The `estate_block` recipe builds stepped blocks of flats: a ground-floor base on the whole footprint, bodies of different heights, mansards, and vertical stacks of windows, balconies and staircase windows that land on whichever wall stands there. Its parameters are listed in `harness/landmark_estate.py`.
 

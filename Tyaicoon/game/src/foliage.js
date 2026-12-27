@@ -18,11 +18,14 @@ const BLOSSOM = ['#e9d8da', '#f0e9e4', '#e3c9cf'], ORCHARD_M = 8, TWIGS = new TH
 // The grass tint shares a uniform between physical materials, just as snow does.
 const grass = {tint: 0};
 export let foliage = {season: 'summer', bare: 0};
+// The same degrees for shaders that paint leaves of their own (leafage.js), by reference.
+export const leafSeason = {turned: 1, tint: 0, bare: 0, fresh: 0};
 
 export function setFoliage({snow, ...next}) {
   if (Object.keys(next).every(key => next[key] === foliage[key])) return;
   foliage = next;
   grass.tint = next.tint ?? -(next.fresh ?? 0) * (1 - next.bare);
+  Object.assign(leafSeason, {turned: next.turned ?? 1, tint: next.tint ?? 0, bare: next.bare ?? 0, fresh: next.fresh ?? 0});
 }
 
 // Tree ids survive different tile origins, ordering, HLOD parents and worker round trips.

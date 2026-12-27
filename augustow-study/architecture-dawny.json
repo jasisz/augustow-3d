@@ -269734,7 +269734,8 @@
      "to_m": 0.728,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269747,7 +269748,8 @@
      "to_m": 1.116,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269760,7 +269762,8 @@
      "to_m": 1.527,
      "color": "#4d6a38",
      "top": "#546a39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269786,7 +269789,8 @@
      "to_m": 2.599,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269799,7 +269803,8 @@
      "to_m": 3.013,
      "color": "#4d6a38",
      "top": "#546a39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269825,7 +269830,8 @@
      "to_m": 0.762,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269838,7 +269844,8 @@
      "to_m": 1.085,
      "color": "#546a39",
      "top": "#647a41",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269851,7 +269858,8 @@
      "to_m": 1.617,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269877,7 +269885,8 @@
      "to_m": 2.191,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269890,7 +269899,8 @@
      "to_m": 2.495,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269903,7 +269913,8 @@
      "to_m": 0.501,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269916,7 +269927,8 @@
      "to_m": 0.815,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269929,7 +269941,8 @@
      "to_m": 1.125,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269955,7 +269968,8 @@
      "to_m": 1.818,
      "color": "#546a39",
      "top": "#647a41",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269968,7 +269982,8 @@
      "to_m": 2.263,
      "color": "#4d6a38",
      "top": "#546a39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269981,7 +269996,8 @@
      "to_m": 2.523,
      "color": "#546a39",
      "top": "#647a41",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -269994,7 +270010,8 @@
      "to_m": 0.375,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270007,7 +270024,8 @@
      "to_m": 0.715,
      "color": "#546a39",
      "top": "#647a41",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270033,7 +270051,8 @@
      "to_m": 1.535,
      "color": "#4d6a38",
      "top": "#546a39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270046,7 +270065,8 @@
      "to_m": 1.795,
      "color": "#546a39",
      "top": "#647a41",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270059,7 +270079,8 @@
      "to_m": 2.267,
      "color": "#4d6a38",
      "top": "#546a39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270072,7 +270093,8 @@
      "to_m": 2.511,
      "color": "#546a39",
      "top": "#647a41",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270085,7 +270107,8 @@
      "to_m": 3.027,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270098,7 +270121,8 @@
      "to_m": 0.509,
      "color": "#647a41",
      "top": "#6b5c39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270124,7 +270148,8 @@
      "to_m": 1.527,
      "color": "#546a39",
      "top": "#647a41",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270137,7 +270162,8 @@
      "to_m": 1.921,
      "color": "#4d6a38",
      "top": "#546a39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270150,7 +270176,8 @@
      "to_m": 2.134,
      "color": "#4d6a38",
      "top": "#546a39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270163,7 +270190,8 @@
      "to_m": 2.512,
      "color": "#4d6a38",
      "top": "#546a39",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -270176,7 +270204,8 @@
      "to_m": 3.008,
      "color": "#546a39",
      "top": "#647a41",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438346,7 +438375,8 @@
      "to_m": 3.711,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438359,7 +438389,8 @@
      "to_m": 4.228,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438372,7 +438403,8 @@
      "to_m": 4.807,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438385,7 +438417,8 @@
      "to_m": 6.109,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438398,7 +438431,8 @@
      "to_m": 6.655,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438411,7 +438445,8 @@
      "to_m": 7.681,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438424,7 +438459,8 @@
      "to_m": 8.474,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438437,7 +438473,8 @@
      "to_m": 4.294,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438450,7 +438487,8 @@
      "to_m": 4.876,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438463,7 +438501,8 @@
      "to_m": 5.431,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438476,7 +438515,8 @@
      "to_m": 6.034,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438489,7 +438529,8 @@
      "to_m": 6.76,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438502,7 +438543,8 @@
      "to_m": 7.211,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438515,7 +438557,8 @@
      "to_m": 7.796,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438528,7 +438571,8 @@
      "to_m": 8.359,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438541,7 +438585,8 @@
      "to_m": 3.734,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438554,7 +438599,8 @@
      "to_m": 4.355,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438567,7 +438613,8 @@
      "to_m": 4.97,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438580,7 +438627,8 @@
      "to_m": 5.435,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438593,7 +438641,8 @@
      "to_m": 6.191,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438606,7 +438655,8 @@
      "to_m": 6.619,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438619,7 +438669,8 @@
      "to_m": 7.282,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438632,7 +438683,8 @@
      "to_m": 7.937,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438645,7 +438697,8 @@
      "to_m": 8.288,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438658,7 +438711,8 @@
      "to_m": 3.686,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438671,7 +438725,8 @@
      "to_m": 4.282,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438684,7 +438739,8 @@
      "to_m": 4.907,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438697,7 +438753,8 @@
      "to_m": 5.534,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438710,7 +438767,8 @@
      "to_m": 5.984,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438723,7 +438781,8 @@
      "to_m": 6.608,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438736,7 +438795,8 @@
      "to_m": 7.318,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438749,7 +438809,8 @@
      "to_m": 7.75,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438762,7 +438823,8 @@
      "to_m": 8.253,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438775,7 +438837,8 @@
      "to_m": 3.545,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438788,7 +438851,8 @@
      "to_m": 4.233,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438801,7 +438865,8 @@
      "to_m": 4.781,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438814,7 +438879,8 @@
      "to_m": 5.328,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438827,7 +438893,8 @@
      "to_m": 6.092,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438840,7 +438907,8 @@
      "to_m": 6.585,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438853,7 +438921,8 @@
      "to_m": 7.154,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438866,7 +438935,8 @@
      "to_m": 7.73,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438879,7 +438949,8 @@
      "to_m": 3.598,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438892,7 +438963,8 @@
      "to_m": 4.3,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438905,7 +438977,8 @@
      "to_m": 4.963,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438918,7 +438991,8 @@
      "to_m": 5.36,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438931,7 +439005,8 @@
      "to_m": 5.984,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438944,7 +439019,8 @@
      "to_m": 6.716,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438957,7 +439033,8 @@
      "to_m": 7.112,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438970,7 +439047,8 @@
      "to_m": 7.699,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438983,7 +439061,8 @@
      "to_m": 4.428,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -438996,7 +439075,8 @@
      "to_m": 4.937,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439009,7 +439089,8 @@
      "to_m": 5.412,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439022,7 +439103,8 @@
      "to_m": 5.913,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439035,7 +439117,8 @@
      "to_m": 6.547,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439048,7 +439131,8 @@
      "to_m": 7.289,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439061,7 +439145,8 @@
      "to_m": 7.794,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439074,7 +439159,8 @@
      "to_m": 3.747,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439087,7 +439173,8 @@
      "to_m": 4.343,
      "color": "#51643b",
      "top": "#768650",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439100,7 +439187,8 @@
      "to_m": 5.305,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439113,7 +439201,8 @@
      "to_m": 6.534,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439126,7 +439215,8 @@
      "to_m": 7.115,
      "color": "#768650",
      "top": "#5e7042",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439139,7 +439229,8 @@
      "to_m": 7.808,
      "color": "#6c7d49",
      "top": "#51643b",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     },
     {
      "rect_m": [
@@ -439152,7 +439243,8 @@
      "to_m": 8.334,
      "color": "#5e7042",
      "top": "#6c7d49",
-     "shape": "bush"
+     "shape": "bush",
+     "pattern": "needle"
     }
    ],
    "storeys": [],
@@ -458470,7 +458562,8 @@
      "from_m": 0,
      "to_m": 2.6,
      "color": "#b6b6ae",
-     "top": "#b6b6ae"
+     "top": "#b6b6ae",
+     "pattern": "needle"
     },
     {
      "rect_m": [
