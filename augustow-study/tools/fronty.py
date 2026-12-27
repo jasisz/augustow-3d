@@ -848,7 +848,10 @@ def apply(entries):
             e["evidence"] += f" The front put beside the picture from {where}, {month}/{year}, and mended: {seen}."
         if name:
             e["name"] = name
-        e["sources"] = [*e["sources"], view(where, date)]
+        source = view(where, date)
+        if "Look Around" in seen:
+            source.update(name=f"Apple Maps, Look Around, {where}, undated (looked at in a browser; visual reference only, not copied)", url="https://maps.apple.com/look-around", license="(c) Apple; consulted as reference")
+        e["sources"] = [*e["sources"], source]
         done += 1
     missing = set(PATCHES) - {e["target"].removeprefix("building-").removeprefix("osm-way-") for e in entries}
     if missing:

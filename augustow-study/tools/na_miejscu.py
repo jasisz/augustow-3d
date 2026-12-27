@@ -17,6 +17,7 @@ from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.append(str(HERE.parent / "Tyaicoon"))
+import zywoploty  # noqa: E402
 from harness.street_space import CLASS_WIDTH, street_properties  # noqa: E402
 
 LON, LAT = 22.98, 53.845
@@ -174,7 +175,7 @@ def _low(group, stem):
     return [[t - w * .4, t + w * .4, d - h * .4, d + h * .4] for b in parts for (t, d), w, h in [(_middle(b["rect_m"]), b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2])]]
 
 
-def replant(entry, frame, plan, town):
+def replant(entry, frame, plan, town, hedges=()):
     """Plants on a carriageway or in the walls of a neighbour step aside to the nearest free ground; one that finds none goes. Returns (moved, gone)."""
     blocks = entry["params"].get("blocks") or []
     if not blocks:
@@ -184,7 +185,8 @@ def replant(entry, frame, plan, town):
     walls = [town.plans[k] for k in town.house_tree.query(around) if town.plans[k] is not plan]
     moved, gone = 0, set()
     pushed = entry["recipe"] == "town_house"
-    for group, stem in _plants(blocks):
+    held = {id(b) for b in hedges}                               # the rows of zywoploty.py have been put in place as one
+    for group, stem in _plants([b for b in blocks if id(b) not in held]):
         foot = _low(group, stem)
         if not foot:
             continue
@@ -411,15 +413,18 @@ def reframe(entries):
 
 def apply(entries, town=None):
     town = town or Town()
-    count = dict(slimmed=0, replanted=0, felled=0, fences_back=0, fences_cut=0)
+    count = dict(slimmed=0, replanted=0, felled=0, fences_back=0, fences_cut=0, hedges=0, hedges_moved=0)
     for e in entries:
         if e["recipe"] not in ("town_house", "estate_block") or e["target"] not in town.at or not e["params"].get("blocks") or e["params"].get("front_at", "front") not in (e.get("anchors") or {}):
             continue
         count["slimmed"] += slim(e)
         plan = town.plans[town.at[e["target"]]]
         frame = Frame(plan, e)
-        a, b = replant(e, frame, plan, town)
+        rows, cores, stepped = zywoploty.settle(e, frame, plan, town)
+        a, b = replant(e, frame, plan, town, rows)
         c, d = refence(e, frame, plan, town)
+        count["hedges"] += zywoploty.fill(e, cores)
+        count["hedges_moved"] += stepped
         for k, v in zip(("replanted", "felled", "fences_back", "fences_cut"), (a, b, c, d)):
             count[k] += v
     return count
