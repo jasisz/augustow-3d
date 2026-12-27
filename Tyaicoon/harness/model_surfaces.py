@@ -9,6 +9,8 @@ from shapely.errors import GEOSException
 from shapely.geometry import Polygon
 from shapely.geometry.polygon import orient
 
+from .landmark_model import LEAF_PATTERNS
+
 _STONE = "#c9c7bc"
 _DARK = "#383d3d"
 _GLASS = ("#4e6774", "#617b89", "#718995", "#8ba0a7")
@@ -26,7 +28,7 @@ class _Surfaces:
         vertices.extend(points)
         triangles.extend((first, first + i, first + i + 1) for i in range(1, len(points) - 1))
 
-    def roof(self, ring, level, color):
+    def roof(self, ring, level, color, *, pattern=None):
         polygon = Polygon(ring)
         try:
             triangles = constrained_delaunay_triangles(polygon)
@@ -40,12 +42,12 @@ class _Surfaces:
             )
         for triangle in triangles.geoms:
             points = list(orient(triangle, sign=-1).exterior.coords)[:-1]
-            self.face(color, [(x, level, z) for x, z in points])
+            self.face(color, [(x, level, z) for x, z in points], pattern=pattern)
 
     def prism(self, ring, low, high, walls, roof, *, pattern=None):
         for side in _sides(ring):
             self.wall(side, 0, 1, low, high, walls, pattern=pattern)
-        self.roof(ring, high, roof)
+        self.roof(ring, high, roof, pattern=pattern if pattern in LEAF_PATTERNS else None)  # a clipped hedge is leafy on top too
 
     def wall(self, side, start, end, low, high, color, offset=0, *, pattern=None):
         a = side.at(start, offset)

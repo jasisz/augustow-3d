@@ -7,6 +7,7 @@ import {entryIndexAt, entryTriangles} from './feature-ranges.js';
 import {LANDMARK_BASE_SHARE, LANDMARK_TIER_SIZES, tierOfSize, tieredEntryIndexAt, tieredEntryRange} from './landmark-tiers.js';
 import {meshElements, orientedSecondExtent, partElementSize} from './landmark-elements.js';
 import {meshArrays} from './mesh-arrays.js';
+import {LEAF_PATTERNS, isLeafage, leafageShader, roundLeafage} from './leafage.js';
 
 // Selection tint. Must stay equal to the emissive colour the viewer used before materials were shared.
 export const LANDMARK_HIGHLIGHT_EMISSIVE = 0x1a2924;
@@ -33,7 +34,7 @@ float wallLine(float cell, float pixel, float radius) {
   return (1. - smoothstep(width - aa, width + aa, dist)) * radius / width;
 }
 ` + shader.fragmentShader.replace('#include <emissivemap_fragment>', `
-if (vMasonry > .5 && abs(vWallNormal.y) < .25) {
+if (vMasonry > .5 && vMasonry < 5.5 && abs(vWallNormal.y) < .25) {
   bool brick = vMasonry < 1.5;
   bool upright = vMasonry > 2.5;
   vec2 along = normalize(vec2(vWallNormal.z, -vWallNormal.x));
@@ -57,6 +58,7 @@ if (vMasonry > .5 && abs(vWallNormal.y) < .25) {
   diffuseColor.rgb *= 1. + fade * shade;
 }
 #include <emissivemap_fragment>`);
+  leafageShader(shader);
 }
 
 function installLandmarkSurface(material, lift) {
@@ -65,7 +67,7 @@ function installLandmarkSurface(material, lift) {
     toneAtNight(shader, lift);
     wallPatterns(shader);
   };
-  material.customProgramCacheKey = () => lift ? 'landmark-tone-5' : 'landmark-finish-tone-5';
+  material.customProgramCacheKey = () => lift ? 'landmark-tone-6' : 'landmark-finish-tone-6';
 }
 
 // Every landmark uses the same parameters, so they share one material instance.
@@ -165,7 +167,7 @@ function geometryForPart(part, mesh) {
 }
 
 // Values of the `masonry` attribute (the joints are drawn by the material above).
-const PATTERNS = {brick: 1, timber: 2, timber_upright: 3, timber_rise: 4, timber_fall: 5};
+const PATTERNS = {brick: 1, timber: 2, timber_upright: 3, timber_rise: 4, timber_fall: 5, ...LEAF_PATTERNS};
 const cornerPoints = (points, faces) => {
   const out = new Float64Array(3 * faces.length);
   for (let i = 0; i < faces.length; i++) for (let k = 0; k < 3; k++) out[3 * i + k] = points[3 * faces[i] + k];
@@ -267,7 +269,7 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
     let source = points.array, index = faces, samples = lit && !part.center ? mesh?.samples ?? null : null;
     // An HLOD parent shows a faltering sign steadily lit.
     let light = part.light ? lightOf(part.light, points.count, dropBelow > 0) : null;
-    if (pattern && mesh && sharesCrease(points, piece.getIndex())) {
+    if (pattern && !isLeafage(pattern) && mesh && sharesCrease(points, piece.getIndex())) {
       [source, samples] = [cornerPoints(source, faces), samples && cornerPoints(samples, faces)];
       if (light?.length > 4) light = cornerLights(light, faces);
       index = null;
@@ -325,7 +327,9 @@ export function landmarkGeometry(spec, project, baseAt, uvOrigin = [0, 0], {drop
     finishes.push(name ?? null);
   }
   geometry.setIndex(new THREE.BufferAttribute(order, 1));
-  geometry.setAttribute('normal', new THREE.BufferAttribute(vertexNormals(positions, order), 3));
+  const normals = vertexNormals(positions, order);
+  roundLeafage(positions, normals, colors, pieces.filter(p => isLeafage(p.pattern)).map(p => [p.offset, p.offset + p.count]));
+  geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
   if (!tierSizes) return {geometry, finishes: textured ? finishes : null};
   // The normals are summed in the original triangle order above, so they do not depend on the tiers; only the index changes.
   // A model keeps its own largest elements whatever their absolute size: everything at least LANDMARK_BASE_SHARE of the
@@ -547,7 +551,7 @@ totalEmissiveRadiance += windowNight*glow;`);
     // Overlay shells also use architectural lighting, but have no landmark attributes.
     if (base.userData.landmarkSurface) wallPatterns(shader);
   };
-  mat.customProgramCacheKey = () => base.customProgramCacheKey() + '|authored-building-light-10';
+  mat.customProgramCacheKey = () => base.customProgramCacheKey() + '|authored-building-light-11';
   nightMaterials.set(base,mat);
   return mat;
 }

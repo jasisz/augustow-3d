@@ -103,7 +103,7 @@ export function orientedSecondExtent(xyz, count, at = null) {
 }
 
 // For each vertex, the first vertex at the same position within 1 mm.
-function weldMillimetres(xyz, count) {
+export function weldMillimetres(xyz, count) {
   const mm = new Float64Array(3 * count);
   for (let i = 0; i < mm.length; i++) mm[i] = Math.round(xyz[i] * 1000);
   let size = 16;

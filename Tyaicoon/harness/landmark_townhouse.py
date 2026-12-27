@@ -67,7 +67,9 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                                                            # (t, d, y in this order): a slice of a bowed wall or of an arch;
                                                            # box by default, top colour applies to
                                                            # boxes, gables and bushes; a block of the wall colour takes `walls`,
-                                                           # `pattern` sets its own;
+                                                           # `pattern` sets its own; a bush or cone takes "leaf" (turns and
+                                                           # falls with the seasons), "needle" (evergreen) or null (a plain
+                                                           # stone); left out, `_foliage` tells them apart by shape and colour;
                                                            # "level" keeps a block at the height of the house (below);
                                                            # "light" makes a block shine at night; "lit_by": ["glow", ...] catches
                                                            # the light of `glows`, fading over triangles of "cell_m" (0.5)
@@ -91,7 +93,9 @@ and stretches vertically to fill the given height. For example a 3 m column on a
 {"rect_m": [0, 0.4, 0, 0.4], "from_m": 0.6, "to_m": 3.6, "shape": "column"}. A gable is a little pitched roof over the rectangle, from its
 eaves at `from_m` to its ridge at `to_m`: the ridge runs back from the street, the slopes take `top`, the faces `color`.
 A bush is a faceted tuft of leaves filling its
-rectangle, lighter above if `top` is given; a cone stands on the rectangle's inscribed ellipse, good for tiers of a spruce.
+rectangle, lighter above if `top` is given; a cone stands on the rectangle's inscribed ellipse, good for tiers of a spruce:
+a broad one has a ragged hem, one much taller than wide is clipped smooth. A cone in the colour of tiles or metal is a plain
+roof. Bushes and conifers are drawn with leaves or needles (the surface patterns `leaf` and `needle`); see `_foliage`.
 Blocks standing in the garden, clear of the walls, follow the slope of the ground and are drawn back from a carriageway
 that they would otherwise stand in. A block with `"level": true` belongs to the house instead, however far out it reaches: it
 keeps to the level of the floor, as a deep porch, a lean-to or a gutter does.
@@ -111,7 +115,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.geometry.polygon import orient
 
 from .landmark_generic import SINK_M, _declare_body, _require
-from .landmark_model import SURFACE_PATTERNS
+from .landmark_model import LEAF_PATTERNS, SURFACE_PATTERNS
 from .landmark_next import _Side, _Surfaces
 from .model_lights import Glow, cast, check_light, curve, tube
 
@@ -157,6 +161,8 @@ class _Street:
         self.ways = [Polygon(ring).buffer(0) for ring in yard.get("ways", [])]
         self.houses = [Polygon(ring).buffer(0) for ring in yard.get("houses", [])]
         self.kerbs = {}
+        blocks = params.get("blocks") or []
+        self.foliage = {id(blocks[k]): pattern for k, pattern in _foliage(blocks).items()}
         self.pattern = params.get("walls")
         if "walls" in params and self.pattern not in SURFACE_PATTERNS:
             raise ValueError(f"{where}: unknown walls pattern {self.pattern!r}")
@@ -1097,7 +1103,62 @@ _TUFT_FACES = [(a, b, c) for a in range(12) for b in range(a + 1, 12) for c in r
                if all(abs(sum((p - q) ** 2 for p, q in zip(_TUFT[i], _TUFT[j])) - 4) < 1e-6 for i, j in ((a, b), (b, c), (a, c)))]
 
 
-def _plant(st, shape, rect, low, high, color, top):
+EVERGREEN_BELOW, ONE_HEDGE = 0x60, 0x20  # a green darker than the first is taken for a conifer, box or ivy; the greens of one hedge differ by less than the second
+
+
+def _grows(red, green, blue):
+    """Whether a cone of this colour is a conifer, green, silver-blue or golden, and not the roof of a turret or a heap of sand."""
+    return max(red, green, blue) - min(red, green, blue) > 8 and (max(green, blue) > red or green >= red > blue + 0x10
+                                                                  or green > 0.8 * red and blue < 0.68 * green)
+
+
+def _foliage(blocks):
+    """The surface pattern of every plant, by its number: its own `pattern`, else needles for a cone and leaves for a bush, or a
+    plain face for what is grey or sandy, a boulder or a heap, and for a cone in the colour of a roof. Bushes of much the same
+    green that grow into each other are one plant: it is evergreen when one of them is said to be `needle`, or when most are
+    dark or stand under a cone. A box in the green of such bushes is the core of their hedge and takes the same leaves."""
+    out, bushes, cones = {}, [], []
+    for k, block in enumerate(blocks):
+        shape = block.get("shape", "box")
+        if shape in ("bush", "cone", "box") and len(block.get("color") or "") == 7:
+            red, green, blue = (int(block["color"][c:c + 2], 16) for c in (1, 3, 5))
+            size = (*block["rect_m"], float(block["from_m"]), float(block["to_m"]))
+            if shape == "cone":
+                out[k] = "needle" if block.get("pattern") or _grows(red, green, blue) else None
+                if out[k]:
+                    cones.append(block["rect_m"])
+            elif shape == "bush":
+                tone = max(red, green, blue) - min(red, green, blue)
+                out[k] = None if tone <= 8 or 0xd0 > red >= green >= blue and tone < 0x28 else "leaf"
+            solid = min(b - a for a, b in zip(size[::2], size[1::2])) >= 0.2
+            leafy = green > red or green > max(0.86 * red, blue)  # greens, and the straw and olive among them
+            if leafy and (out.get(k) if shape == "bush" else shape == "box" and solid and "pattern" not in block):
+                bushes.append((k, green, size, green > red))
+        if shape in ("bush", "cone") and "pattern" in block:
+            out[k] = block["pattern"]
+    tones = {blocks[k][key].lower() for k, *_ in bushes if k in out for key in ("color", "top") if key in blocks[k]}
+    left = [plant for plant in bushes if plant[0] in out or blocks[plant[0]]["color"].lower() in tones]
+    while left:
+        group, new = [], [left.pop()]
+        while new:
+            plant = new.pop()
+            group.append(plant)
+            _, green, (a0, a1, b0, b1, c0, c1), _ = plant
+            near = [q for q in left if abs(q[1] - green) < ONE_HEDGE and q[2][0] < a1 and q[2][1] > a0 and q[2][2] < b1
+                    and q[2][3] > b0 and q[2][4] < c1 and q[2][5] > c0]
+            left = [q for q in left if q not in near]
+            new += near
+        plants = [q for q in group if q[0] in out]
+        said = any(blocks[k].get("pattern") == "needle" for k, *_ in plants)
+        votes = sum(pure and green < EVERGREEN_BELOW or any(a < (t0 + t1) / 2 < b and c < (d0 + d1) / 2 < e for a, b, c, e in cones)
+                    for _, green, (t0, t1, d0, d1, _, _), pure in plants)
+        for k, *_ in group if plants else ():
+            if "pattern" not in blocks[k]:
+                out[k] = "needle" if said or 2 * votes >= len(plants) else "leaf"
+    return out
+
+
+def _plant(st, shape, rect, low, high, color, top, pattern=None):
     """A leafy tuft of twenty facets or a low cone, each turned a little by its own place so that no two look alike."""
     t0, t1, d0, d1 = rect
     if t1 <= t0 or d1 <= d0 or high <= low:
@@ -1105,10 +1166,16 @@ def _plant(st, shape, rect, low, high, color, top):
     t, d, y, rt, rd, ry = (t0 + t1) / 2, (d0 + d1) / 2, (low + high) / 2, (t1 - t0) / 2, (d1 - d0) / 2, (high - low) / 2
     turn = (t * 7.3 + d * 3.1 + low * 11.7) % (2 * pi)
 
+    middle = st.p(t, d, (2 * low + high) / 3)
+
     def add(paint, triangles):
-        vertices, faces = st.surfaces.batches[paint, None]
+        vertices, faces = st.surfaces.batches[paint, pattern]
         first = {}
         for triangle in triangles:
+            # Every facet looks outward, so that the light goes round the plant.
+            u, v, w = ([q - p for p, q in zip(triangle[0], other)] for other in (*triangle[1:], middle))
+            if sum(p * q for p, q in zip(_cross(u, v), w)) > 0:
+                triangle = triangle[::-1]
             for point in triangle:
                 if point not in first:
                     first[point] = len(vertices)
@@ -1116,9 +1183,17 @@ def _plant(st, shape, rect, low, high, color, top):
             faces.append(tuple(first[point] for point in triangle))
 
     if shape == "cone":
-        ring = [st.p(t + rt * cos(turn + 2 * pi * k / 7), d + rd * sin(turn + 2 * pi * k / 7), low) for k in range(7)]
+        # A broad conifer is one tier of a spruce: its hem is a star of boughs, every other corner drawn in and up. A slim one is
+        # clipped. Any other cone, a turret roof for one, is smooth and closed below.
+        sides, boughs = 8 if pattern else 7, pattern and 2 * ry < 1.4 * min(2 * rt, 2 * rd)
+        ring = []
+        for k in range(sides):
+            a, reach, lift = turn + 2 * pi * k / sides, *((0.74, 0.14) if boughs and k % 2 else (1, 0))
+            ring.append(st.p(t + rt * reach * cos(a), d + rd * reach * sin(a), low + lift * (high - low)))
         tip = st.p(t, d, high)
-        add(color, [(ring[k], ring[(k + 1) % 7], tip) for k in range(7)] + [(ring[0], ring[k], ring[k + 1]) for k in range(1, 6)])
+        # A plant is open below: a floor would darken its hem.
+        floor = [] if pattern else [(ring[0], ring[k], ring[k + 1]) for k in range(1, sides - 1)]
+        add(color, [(ring[k], ring[(k + 1) % sides], tip) for k in range(sides)] + floor)
         return
     reach, points = hypot(1, _GOLD), []
     for k, (a, b, c) in enumerate(_TUFT):
@@ -1168,7 +1243,7 @@ def _draped(st, rect, low, high, color, top, pattern, share):
         quad(d, b, (low - sink,), high, color)
         for level, paint in ((high, top), (low - sink, color)):
             if level == high or low > 0.05:
-                face(paint, [(p[0], level + p[2], p[1]) for p in (a, c, d, b)], pattern=pattern if paint == color else None)
+                face(paint, [(p[0], level + p[2], p[1]) for p in (a, c, d, b)], pattern=pattern if paint == color or pattern in LEAF_PATTERNS else None)
     for a, b, _ in (cuts[0], cuts[-1]):
         quad(a, b, (low - sink,), high, color)
 
@@ -1381,13 +1456,13 @@ def _blocks(st, blocks):
             if block.get("shape", "box") == "box":
                 color = block.get("color", st.wall)
                 _draped(st, (t0, t1, d0, d1), low, high, color, block.get("top", st.roof),
-                        block.get("pattern", st.matching_pattern(color)), share)
+                        block.get("pattern", st.foliage.get(id(block), st.matching_pattern(color))), share)
                 continue
             back = max(0.0, -middle_d - room) if middle_d < 0 else 0.0
             lift = share * st.rise(*st.xz(middle_t, middle_d + back))
             d0, d1, low, high = d0 + back, d1 + back, low + lift, high + lift
         color, shape = block.get("color", st.wall), block.get("shape", "box")
-        pattern = block.get("pattern", st.matching_pattern(color))
+        pattern = block.get("pattern", st.foliage.get(id(block), None if shape in ("bush", "cone") else st.matching_pattern(color)))
         if pattern is not None and pattern not in SURFACE_PATTERNS:
             raise ValueError(f"{st.where}: unknown block pattern {pattern!r}")
         if shape == "box":
@@ -1423,7 +1498,7 @@ def _blocks(st, blocks):
         elif shape == "gable":
             _little_gable(st, (t0, t1, d0, d1), low, high, color, block.get("top", st.roof), pattern)
         elif shape in ("bush", "cone"):
-            _plant(st, shape, (t0, t1, d0, d1), low, high, color, block.get("top", color))
+            _plant(st, shape, (t0, t1, d0, d1), low, high, color, block.get("top", color), pattern)
         elif shape in ("column", "sphere"):
             width, depth, height = t1 - t0, d1 - d0, high - low
             if min(width, depth, height) <= 0 or (shape == "sphere" and abs(width - depth) > 1e-6):

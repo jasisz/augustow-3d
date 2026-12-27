@@ -171,6 +171,14 @@ class FestiveHomesTests(unittest.TestCase):
         self.assertEqual((round(window.sill, 2), round(window.height, 2), [round(v) for v in window.out]), (1, 1.4, [0, 1]))
         self.assertTrue(homes.compile_homes(dict(share=1, recipes=["manor"]), there, {"house-1": "manor"})[1])
 
+    def test_a_hedge_wider_than_the_roof_takes_no_lights(self):
+        roof = dict(kind="mesh", color="#aa3322", vertices=[[-5, 4, -4], [5, 4, -4], [5, 7, 0], [-5, 7, 0], [5, 4, 4], [-5, 4, 4]],
+                    faces=[[0, 2, 1], [0, 3, 2], [3, 5, 4], [3, 4, 2]])
+        hedge = dict(kind="mesh", color="#577840", vertices=[[-20, 2.5, 8], [20, 2.5, 8], [20, 2.5, 20], [-20, 2.5, 20]], faces=[[0, 2, 1], [0, 3, 2]])
+        edges = lambda *parts: homes.Town(with_model(list(parts)), {"house-1": "manor"}).home(0).edges  # noqa: E731
+        self.assertEqual(edges(roof, dict(hedge, pattern="leaf")), edges(roof))
+        self.assertNotEqual(edges(roof, hedge), edges(roof))
+
     def test_a_wreath_hangs_on_the_door_of_a_model_and_nowhere_else(self):
         def board(x0, x1, low, high, z, color, **more):
             return dict(kind="mesh", color=color, vertices=[[x0, low, z], [x1, low, z], [x1, high, z], [x0, high, z]], faces=[[0, 1, 2], [0, 2, 3]], **more)

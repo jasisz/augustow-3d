@@ -140,10 +140,10 @@ class TownHouseTest(unittest.TestCase):
             porch(to_m=3)
 
     def test_plants_fill_their_rectangle_and_need_a_size(self):
-        def garden(shape, high=4):
+        def garden(shape, high=4, color="#123456"):
             return build(town_house, dict(
                 front_at="street", eave_m=6, colors=dict(wall="#ba7351", roof="#553333"),
-                blocks=[dict(rect_m=[12, 14, -4, -2], from_m=2, to_m=high, shape=shape, color="#123456", top="#654321")],
+                blocks=[dict(rect_m=[12, 14, -4, -2], from_m=2, to_m=high, shape=shape, color=color, top="#654321")],
             ), {"street": [0, 10]})
 
         bush = {p["color"]: p for p in garden("bush") if p["kind"] == "mesh"}
@@ -151,9 +151,40 @@ class TownHouseTest(unittest.TestCase):
         heights = [v[1] for c in ("#123456", "#654321") for v in bush[c]["vertices"]]
         self.assertTrue(1.7 < min(heights) < 2.6 and 3.4 < max(heights) < 4.3)
         cone = next(p for p in garden("cone") if p["color"] == "#123456")
-        self.assertEqual((len(cone["vertices"]), len(cone["faces"])), (8, 12))
+        self.assertEqual((len(cone["vertices"]), len(cone["faces"])), (9, 8))
+        roof = next(p for p in garden("cone", color="#b66e56") if p["color"] == "#b66e56")  # the roof of a turret, closed below
+        self.assertEqual((roof.get("pattern"), len(roof["vertices"]), len(roof["faces"])), (None, 8, 12))
         with self.assertRaisesRegex(ValueError, "bush"):
             garden("bush", 2)
+
+    def test_plants_carry_leaves_that_face_outward(self):
+        def garden(*blocks):
+            parts = build(town_house, dict(front_at="street", eave_m=6, colors=dict(wall="#ba7351", roof="#553333"), blocks=[
+                dict(dict(rect_m=[12, 14, -4, -2], from_m=0, to_m=1.5), **block) for block in blocks]), {"street": [0, 10]})
+            return [p for p in parts if p["kind"] == "mesh" and p["color"] in ("#577840", "#30502c", "#d67a8c", "#808284", "#c5b8a0")]
+
+        pattern = lambda *blocks: {(p["color"], p.get("pattern")) for p in garden(*blocks)}  # noqa: E731
+        light, dark = dict(shape="bush", color="#577840"), dict(shape="bush", color="#30502c")
+        self.assertEqual(pattern(light), {("#577840", "leaf")})
+        self.assertEqual(pattern(dark), {("#30502c", "needle")})
+        self.assertEqual(pattern(dict(shape="cone", color="#577840")), {("#577840", "needle")})
+        self.assertEqual(pattern(dict(shape="bush", color="#d67a8c")), {("#d67a8c", "leaf")})
+        self.assertEqual(pattern(dict(shape="bush", color="#808284")), {("#808284", None)})  # a boulder
+        self.assertEqual(pattern(dict(shape="bush", color="#c5b8a0")), {("#c5b8a0", None)})  # a heap of sand
+        self.assertEqual(pattern(dict(light, pattern=None)), {("#577840", None)})
+        # One hedge is of one kind, and its solid core is as leafy as the bushes along it, on top as well.
+        beside = dict(light, rect_m=[13.5, 15.5, -4, -2])
+        core = dict(color="#577840", top="#577840", rect_m=[12, 16, -3.5, -2.5], to_m=1.4)
+        self.assertEqual(pattern(light, dict(beside, pattern="needle"), core), {("#577840", "needle")})
+        self.assertEqual(pattern(light, beside, core), {("#577840", "leaf")})
+        self.assertEqual(pattern(core), {("#577840", None)})  # a green box by itself may be anything
+        for shape, high in (("bush", 1.5), ("cone", 1.5), ("cone", 6)):
+            (part,) = garden(dict(shape=shape, color="#577840", to_m=high))
+            middle = [sum(v[k] for v in part["vertices"]) / len(part["vertices"]) for k in range(3)]
+            for face in part["faces"]:
+                a, b, c = (part["vertices"][i] for i in face)
+                u, v, out = ([q - p for p, q in zip(start, end)] for start, end in ((a, b), (a, c), (middle, a)))
+                self.assertGreater(sum(n * o for n, o in zip((u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]), out)), 0)
 
     def test_gardens_follow_the_ground_and_stay_off_the_carriageway(self):
         params = dict(front_at="street", eave_m=6, colors=dict(wall="#ba7351", roof="#553333"),

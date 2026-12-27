@@ -162,7 +162,7 @@ def clear(params, seed, wooded=False, outline=None):
     # plants ------------------------------------------------------------------------------------------------
     def clipped(b):
         t0, t1, d0, d1 = b["rect_m"]
-        return b.get("shape", "box") in ("box", "loft", "prism", "panel") and not b.get("pattern") and _leafy(b.get("color", "#000000")) and b["from_m"] < .4 and .6 < b["to_m"] < 2.7 and min(t1 - t0, d1 - d0) > .5 and away(b) > .3
+        return b.get("shape", "box") in ("box", "loft", "prism", "panel") and b.get("pattern") in (None, "leaf", "needle") and _leafy(b.get("color", "#000000")) and b["from_m"] < .4 and .6 < b["to_m"] < 2.7 and min(t1 - t0, d1 - d0) > .5 and away(b) > .3
     plants = [b for b in loose if b.get("shape") in PLANTS and len(b.get("color", "")) == 7 or clipped(b)]
     for group in groups(plants, .5):
         t0, t1, d0, d1 = _extent(group)

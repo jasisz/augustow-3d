@@ -10,7 +10,9 @@ import re
 
 from .model_lights import check_light
 
-SURFACE_PATTERNS = ("brick", "timber", "timber_upright", "timber_rise", "timber_fall")  # boards laid flat, upright, and aslant: rising or falling to the right
+LEAF_PATTERNS = ("leaf", "needle")
+SURFACE_PATTERNS = ("brick", "timber", "timber_upright", "timber_rise", "timber_fall",  # boards laid flat, upright, and aslant: rising or falling to the right
+                    *LEAF_PATTERNS)  # foliage that follows the seasons, and foliage that stays green
 
 
 def _number(value):
