@@ -26,6 +26,7 @@ import plywalnia
 import dates
 import dawna_stolarka
 import dawne_fronty
+import dawne_podworka
 import dawne_ulice
 import drewniane
 import garrison
@@ -746,7 +747,6 @@ def main():
         m["params"] = dawne_fronty.older(m["params"], rozebrane_ulice.PANELS)
         if m["params"].get("skylights"):                                                       # nor roof windows
             m["params"] = {k: v for k, v in m["params"].items() if k != "skylights"}
-    kept = [dawna_stolarka.before(dawne_ulice.mended(m)) if m["target"][17:] in old else m for m in kept]           # casements, wooden doors and calmer paint for what the pictures of today gave
     rows[:] = [*kept, *(dawna_stolarka.before(g["entry"], lost=True) for g in ghosts)]
     overrides = {}
     for target, record in area["building_overrides"].items():
@@ -803,6 +803,18 @@ def main():
     kept_free = unary_union([kept_free, *hallowed(root, nodes)])
     kept_free = unary_union([kept_free, *sight(plan1944.metres)])                              # nobody grows cabbages on a grave
     fences, orchard = ploty.lay(root, list(stands.values()), water, kept_free, plan1944.treeless(), [plan1944.metres(*t[:2]) for t in trees["trees"]])
+    # The standing houses: gardens without what is of our time, then casements, wooden doors and calmer paint for what the pictures of today gave.
+    outline = {w.get("id"): Polygon([((x - na_miejscu.LON) * na_miejscu.KX, (y - na_miejscu.LAT) * na_miejscu.KY) for x, y in (nodes[n.get("ref")] for n in w.findall("nd"))]).buffer(0) for w, _, _ in ways if w.get("id") in inside & old}
+    gardens = dawne_podworka.Yards(list(stands.values()), ploty.carriageways(root), unary_union([kept_free, water.buffer(2)]), [(*plan1944.metres(*t[:2]), t[4]) for t in trees["trees"]], fences, plan1944.metres, plan1944.lonlat)
+    for k, m in enumerate(rows):
+        if (way := m["target"][17:]) in outline and m["target"].startswith("building-osm-way-"):
+            rows[k] = dawna_stolarka.before(gardens.tidy(dawne_ulice.mended(m), outline[way]))
+    orchard += [t for t in gardens.trees if all(math.dist(t[:2], o[:2]) > 2.6 for o in orchard)]
+    pickets = gardens.fences()
+    for m in rows:
+        if more := pickets.get(m["target"][17:]):
+            m.setdefault("fences", []).extend(more)
+    print(len(gardens.changed), "gardens of today cleared,", len(gardens.trees), "fruit trees or lilacs,", sum(map(len, pickets.values())), "lengths of pickets")
     ploty.attach(fences, [(m, stands[m["target"][17:]]) for m in rows if m["recipe"] in ("estate_block", "town_house") and m["target"][17:] in stands], plan1944.lonlat)
     wood = Polygon([plan1944.metres(*p) for p in tartaczna_dawniej.corridor()])                 # no orchards in the pine wood of Tartaczna
     works = Polygon([plan1944.metres(*p) for p in tartak_dawniej.yard()])

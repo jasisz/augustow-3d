@@ -838,3 +838,16 @@ Każdy obejrzany dom z wynikiem: heritage/sprawdzone-dawniej.json (cztery pierze
 - [ ] Do decyzji właściciela, nietknięte: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61, Lelewela 3.
 - [ ] Pytanie do starych zdjęć: Partyzantów 6 (biała facjata z oknem balkonowym) i 21 (oszklony ganek), 3 Maja 27 (parter), Sienkiewicza 24 (front pod winobluszczem).
 - [ ] Poza głównymi ulicami, do przejrzenia przy okazji: domy zostawione świadomie w dzisiejszych barwach (lista `STILL` w tools/drewniane.py) mają nadal jaskrawe blachy, tuje i płotki, na przykład Limanowskiego, Prądzyńskiego i Kozi Rynek; okno dachowe przy Tartacznej 26, płotek śniegowy przy Waryńskiego.
+
+## Runda 50: ogrody i podwórza w „Dawniej” (2026-12-27)
+
+Obejrzane z ogrodem i podwórzem: wszystkie 508 domów pokazanych w kolorze, które stoją do dziś. Zmienione 143, lista: heritage/sprawdzone-ogrody.json. Zbiór budynków i dzisiejsze modele bez zmian.
+
+- [x] Jedna reguła (tools/dawne_podworka.py): znikają srebrne świerki, tuje, strzyżone żywopłoty i kępy krzewów ozdobnych, płoty ze stali, siatki i betonu. Zamiast nich, i to nie wszędzie, stoją proste sztachety w tej samej linii, drzewko owocowe albo bez, niska rabata pod oknami. Drewniane płoty zostają, bez czerwonej farby. Pnącza na ścianach, kwiaty przy domu, drzewa z mapy i ciemne świerki pod lasem zostają. Wszystkie ogrody są zgadnięte według widoków z wieży.
+- [x] Domy z listy `STILL` (tools/drewniane.py) mają teraz tę samą zasadę farb i dachów co reszta: rdzawa, cynkowa lub szara blacha zamiast czerwieni, zieleni i różu. Układ desek i podział okien bez zmian. Żaden z nich nie ma znanej dawnej fotografii.
+- [x] Ręcznie (tools/dawne_ulice.py) 25 domów, między innymi drzwi z desek przy Partyzantów 5 i 34a (tam też bez zieleni, która zasłania cały dom), Kopernika 35, Rajgrodzkiej 15 i Wierzbnej 3, szopy przy Wioślarskiej 2, Leśnej 8 i Robotniczej 5, cały dach przy Kopernika 7 (dziś nadpalony), dachy bez łat, bez płotków śniegowych (Waryńskiego 23, Nowomiejska 50, Wierzbna 3) i bez okien dachowych (Tartaczna 26).
+- [x] Dwa błędy poprzedniej rundy: weranda przy Bystrej 39 straciła szyby, bo reguła od stalowych płotów brała je za płot, a krzewy przed domem uchodziły za schody.
+- [x] 22 domy mają w „Dawniej” inną nazwę, bo dzisiejsza mówiła o płocie, żywopłocie, tujach albo farbie, których tam nie ma.
+- [ ] Do decyzji właściciela, nietknięte: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61, Lelewela 3 (jaskrawe dachy i stalowe płotki).
+- [ ] Zgadnięte drzwi, których dziś nie widać: Zygmuntowska 17 (za cisami), Myśliwska 13 (za winoroślą).
+- [ ] Pytania do starych zdjęć: Kwaśna 3 (pole desek w jodełkę), Rajgrodzka 34 i Zarzecze 20 (turkusowe ganki), Kolejowa 10 (zielone oprawy okien), Jaćwieska 12 (niebieskie deski): czy te farby są sprzed wojny.

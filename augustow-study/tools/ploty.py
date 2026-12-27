@@ -70,6 +70,12 @@ def fronts(line, side, half, near):
     return joined
 
 
+def carriageways(root):
+    """Every street and walk as the ground it covers."""
+    ways = [(tags(w), LineString(l)) for w, l in lines(root).values() if len(l) > 1 and tags(w).get("highway")]
+    return [l.buffer(width(t) / 2 + .7, cap_style="flat") if t["highway"] in ROADS[:8] else l.buffer(1.2) for t, l in ways]
+
+
 def beside(line, side, s0, s1, d0, d1):
     """A line along the street from one distance to another."""
     out, n = [], max(1, round(abs(s1 - s0) / 5))

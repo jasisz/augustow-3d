@@ -90,6 +90,8 @@ def roofing(color):
         return SLATE
     if blue > red + 0x10:
         return "#9aa19f"
+    if blue > green + 5 and red > green + 3 and chroma < 0x1c:                                    # sheet bleached to mauve
+        return _of_light("#8d8a84", light)
     if red > green + 0x14 and light > 0x84:                                 # sheet once red, bleached to pink
         return "#93705f"
     if red > green and (chroma > 0x46 or chroma > 0x20 and blue >= green - 2):
@@ -246,7 +248,7 @@ def panes(params):
             continue
         rims = [r for r in near if r.a <= q.a + .01 and r.b >= q.b - .01 and r.y0 <= q.y0 + .01 and r.y1 >= q.y1 - .01 and r.plane <= q.plane + .03 and r.wide < q.wide + .7 and r.high < q.high + .9]
         rim = min(rims, key=lambda r: r.wide * r.high).block["color"] if rims else frame
-        stepped = any("rect_m" in b and rims and abs(b["to_m"] - min(r.y0 for r in rims)) < .16 and .3 < b["to_m"] < 1.6 and _before(b, q) for b in blocks)
+        stepped = any("rect_m" in b and b.get("shape") not in PLANTS and rims and abs(b["to_m"] - min(r.y0 for r in rims)) < .16 and .3 < b["to_m"] < 1.6 and _before(b, q) for b in blocks)
         door = (q.y0 < .3 or q.y0 < .8 and q.wide < 1.6 or stepped and q.wide < 1.4) and q.high > 1.6 and q.y1 < 4.4
         door = door and not (uprights and level and q.y0 > .6 and not stepped)              # a tall window with its bars, as at Kilińskiego 27
         shop = q.y0 < 1.0 and q.wide > 1.75 and q.high > 1.5 and q.y1 < 4.2
@@ -408,6 +410,16 @@ def _roles(params):
     return [(k, c) for k, c in out if isinstance(c, str) and re.fullmatch("#[0-9a-fA-F]{6}", c)]
 
 
+def _boards(color):
+    """Oil paint on boards: loud blue and red become dull, pale cool shades turn to limewash."""
+    red, _, blue = _rgb(color)
+    if _light(color) > 0x90 and blue >= red:
+        return lime(color)
+    if blue > red + 0x20 and _chroma(color) > 0x44:
+        return _capped(color, 0x34)
+    return _capped(color, 0x4e) if _light(color) > 0x60 or _chroma(color) > 0x54 else color
+
+
 def _foot(color):
     return "#8c877c" if _light(color) < 0x50 else _capped(color, 0x34) if _rgb(color)[0] >= _rgb(color)[2] else _of_light("#8c877c", _light(color))
 
@@ -415,7 +427,7 @@ def _foot(color):
 def paint(params):
     """Every colour of the walls, the roof, the frames and the rails in its calmer form, wherever the drawing uses it."""
     new = {}
-    rules = dict(wall=lime, roof=roofing, sheet=roofing, frame=_frame, foot=_foot, rail=lambda c: IRON if _light(c) > 0x58 or _chroma(c) > 0x18 else c, boards=lambda c: lime(c) if _light(c) > 0x90 and _rgb(c)[2] >= _rgb(c)[0] else _capped(c, 0x4e) if _light(c) > 0x60 else c, bricks=lambda c: c, trim=_trim, stone=lambda c: "#a39c8f" if _chroma(c) > 0x2c else c)
+    rules = dict(wall=lime, roof=roofing, sheet=roofing, frame=_frame, foot=_foot, rail=lambda c: IRON if _light(c) > 0x58 or _chroma(c) > 0x18 else c, boards=_boards, bricks=lambda c: c, trim=_trim, stone=lambda c: "#a39c8f" if _chroma(c) > 0x2c else c)
     for role, color in _roles(params):
         new.setdefault(color.lower(), rules[role](color))
 
@@ -434,6 +446,8 @@ def paint(params):
         if thin and id(block) not in bars and _light(color) < 0xc0 and (max(green, blue) >= red + 9 or blue >= red or _chroma(color) > 0x40):
             return IRON
         if block.get("shape") in ("loft", "tent", "gable", "prism") and block["from_m"] > 2.4 and not block.get("pattern") and red > green and _chroma(color) > 0x46:
+            return roofing(color)
+        if block.get("shape") in ("loft", "tent", "gable", "prism") and block["from_m"] > 1.8 and not block.get("pattern") and (max(green, blue) >= red + 4 or blue >= green + 5) and _chroma(color) >= 0x14:      # the roof of a porch in green, blue or pink sheet
             return roofing(color)
         return _capped(color, 0x4e) if _chroma(color) > 0x5e else color
 
@@ -462,6 +476,9 @@ def later_things(params):
 
     if params.get("blocks"):
         params["blocks"] = [b for b in params["blocks"] if not late(b)]
+    roof = params.get("roof") or {}
+    if roof.get("parts"):                                                      # and none drawn as narrow strips of blue glass on the roof itself
+        roof["parts"] = [q for q in roof["parts"] if "rect_m" not in q or q.get("overhang_m") != 0 or _rgb(q.get("color", "#808080"))[2] < _rgb(q.get("color", "#808080"))[0] + 0x10 or min(q["rect_m"][1] - q["rect_m"][0], q["rect_m"][3] - q["rect_m"][2]) > .5]
 
 
 def numbers(params):
@@ -483,6 +500,6 @@ def before(entry, lost=False):
     openings(params)
     if lost and params == entry["params"]:
         return entry
-    if lost or entry["target"][17:] in drewniane.STILL | PAINTED or re.search(r"colou?rs (?:are|were) estimated|colou?rs estimated|Reconstruction by type", entry["evidence"]):          # drawn after an old photograph: its paint is chosen already
+    if lost or entry["target"][17:] in PAINTED or re.search(r"colou?rs (?:are|were) estimated|colou?rs estimated|Reconstruction by type", entry["evidence"]):          # drawn after an old photograph: its paint is chosen already
         return dict(entry, params=params, evidence=entry["evidence"].rstrip() + " " + JOINERY)
     return dict(entry, params=paint(params), evidence=entry["evidence"].rstrip() + " " + NOTE.rstrip())
