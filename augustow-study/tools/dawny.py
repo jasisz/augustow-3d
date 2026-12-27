@@ -616,7 +616,7 @@ def main():
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
     old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL | set(z_wiezy.BEFORE)
-    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE, *tartaczna_dawniej.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything - wiek_gpr.OPEN - powojenne.later()
+    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE, *tartaczna_dawniej.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything - wiek_gpr.OPEN - drewniane.OPEN_1944 - powojenne.later()
     print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
     old -= {way for way, there in dated.items() if there is False} - listed_old
     old |= timber | set(z_wiezy.BEFORE)
@@ -631,6 +631,8 @@ def main():
     later -= set(koszary.ADDED)
     old |= set(koszary.ADDED)
     old -= restyled
+    old -= drewniane.OPEN_1944
+    later |= drewniane.OPEN_1944
     gone |= later | nadnetta.ABSENT | nadnetta.PATHS
     for way in root.iter("way"):
         if way.get("id") in nadnetta.UNPAVED:

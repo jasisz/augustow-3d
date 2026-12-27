@@ -822,7 +822,8 @@ Decyzje z uzasadnieniem: heritage/dates-powojenne.json. Dawne postacie: tools/po
 - [x] 35 budynków zniknęło (między innymi Mostowa 12h i 19A, Kilińskiego 13, Kościelna 6, plebania przy Skorupki 4, 3 Maja 43, Partyzantów 2, Limanowskiego 7, Legionów 7, hostel przy Wyszyńskiego 2, komin ciepłowni). Gdzie w 1944 stał inny dom, stoi teraz „Dawny dom” na dachu ze zdjęcia.
 - [x] Domy stare, ale z nowym frontem, dostały dawny: 3 Maja 1, 3, 5, 11, 15 i 40, Rynek 29, 30 i 41, Wojska Polskiego 1, 9, 13, 14, 26 i 33, Młyńska 2 i 11, Kościelna 2 i 4, Mostowa 4, Złota 14 i 14A, Sienkiewicza 10 i 18 i inne. Okna, drzwi i tynk są zgadnięte według sąsiadów.
 - [x] Nasza późna data była zła: Partyzantów 30, Turystyczna 11 i 15 oraz długi magazyn przy Kościuszki stoją na zdjęciach z 1944.
-- [ ] Do decyzji: drewniane domy zostawione w „Dawniej” dla ich dawnej formy, choć w 1944 był tam pusty grunt: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61, Lelewela 3 oraz lista „timber houses dated as post-war, kept all the same”, którą wypisuje tools/dawny.py.
+- [x] Rozstrzygnięte 2026-12-27: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61 i Lelewela 3 zniknęły z „Dawniej”, bo na zdjęciu z 1944 jest tam pusty grunt (`OPEN_1944` w tools/drewniane.py).
+- [ ] Do przejrzenia: lista „timber houses dated as post-war, kept all the same”, którą wypisuje tools/dawny.py.
 - [ ] Pomogłyby dawne zdjęcia: 3 Maja 5, 15 i 40, Wojska Polskiego 13, Kościelna 2 i 4, Młyńska 11.
 
 ## Runda 49: „Dawniej” oglądane z ulicy (2026-12-27)
@@ -835,7 +836,7 @@ Każdy obejrzany dom z wynikiem: heritage/sprawdzone-dawniej.json (cztery pierze
 - [x] Drzwi balkonowe w facjatach (3 Maja 19 i dom na miejscu nr 23) stały na parterze przed oknami, bo przepis stawia każde drzwi na ziemi; w „Dawniej” są teraz na piętrze.
 - [x] tools/nowe_w_dawnym.py porównuje bryłę bez farb i stolarki, bo te ma teraz każdy dom inne niż dziś.
 - [x] Barwy i podział okien są zgadnięte wszędzie; bryła, piętra i otwory domów przy Rynku 2–16, 22 i 26 oraz na rogu Mostowej pochodzą z dawnych zdjęć i pocztówek i zostały. Tam, gdzie farba jest już dobrana do dawnego zdjęcia, znana albo pod opieką konserwatora (Halicki, dom Turka), jej nie ruszamy. Jacht-klub, Biały Domek, Dom Turysty i dworzec mają własne szerokie okna i zostały bez zmian.
-- [ ] Do decyzji właściciela, nietknięte: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61, Lelewela 3.
+- [x] Rozstrzygnięte 2026-12-27: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61 i Lelewela 3 zniknęły z „Dawniej”, bo na zdjęciu z 1944 jest tam pusty grunt (`OPEN_1944` w tools/drewniane.py).
 - [ ] Pytanie do starych zdjęć: Partyzantów 6 (biała facjata z oknem balkonowym) i 21 (oszklony ganek), 3 Maja 27 (parter), Sienkiewicza 24 (front pod winobluszczem).
 - [ ] Poza głównymi ulicami, do przejrzenia przy okazji: domy zostawione świadomie w dzisiejszych barwach (lista `STILL` w tools/drewniane.py) mają nadal jaskrawe blachy, tuje i płotki, na przykład Limanowskiego, Prądzyńskiego i Kozi Rynek; okno dachowe przy Tartacznej 26, płotek śniegowy przy Waryńskiego.
 
@@ -848,6 +849,6 @@ Obejrzane z ogrodem i podwórzem: wszystkie 508 domów pokazanych w kolorze, kt�
 - [x] Ręcznie (tools/dawne_ulice.py) 25 domów, między innymi drzwi z desek przy Partyzantów 5 i 34a (tam też bez zieleni, która zasłania cały dom), Kopernika 35, Rajgrodzkiej 15 i Wierzbnej 3, szopy przy Wioślarskiej 2, Leśnej 8 i Robotniczej 5, cały dach przy Kopernika 7 (dziś nadpalony), dachy bez łat, bez płotków śniegowych (Waryńskiego 23, Nowomiejska 50, Wierzbna 3) i bez okien dachowych (Tartaczna 26).
 - [x] Dwa błędy poprzedniej rundy: weranda przy Bystrej 39 straciła szyby, bo reguła od stalowych płotów brała je za płot, a krzewy przed domem uchodziły za schody.
 - [x] 22 domy mają w „Dawniej” inną nazwę, bo dzisiejsza mówiła o płocie, żywopłocie, tujach albo farbie, których tam nie ma.
-- [ ] Do decyzji właściciela, nietknięte: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61, Lelewela 3 (jaskrawe dachy i stalowe płotki).
+- [x] Rozstrzygnięte 2026-12-27: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61 i Lelewela 3 zniknęły z „Dawniej”, bo na zdjęciu z 1944 jest tam pusty grunt (`OPEN_1944` w tools/drewniane.py).
 - [ ] Zgadnięte drzwi, których dziś nie widać: Zygmuntowska 17 (za cisami), Myśliwska 13 (za winoroślą).
 - [ ] Pytania do starych zdjęć: Kwaśna 3 (pole desek w jodełkę), Rajgrodzka 34 i Zarzecze 20 (turkusowe ganki), Kolejowa 10 (zielone oprawy okien), Jaćwieska 12 (niebieskie deski): czy te farby są sprzed wojny.

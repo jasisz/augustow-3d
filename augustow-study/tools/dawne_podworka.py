@@ -279,7 +279,7 @@ class Yards:
     def tidy(self, entry, plan):
         """The entry without its garden of today; `plan`: its outline in the metres of na_miejscu."""
         way = entry["target"][17:]
-        if entry["recipe"] not in ("town_house", "estate_block") or way in dawna_stolarka.UNTOUCHED | dawna_stolarka.KNOWN | KEPT or not entry["params"].get("blocks") or not isinstance((entry.get("anchors") or {}).get(entry["params"].get("front_at", "front")), list):
+        if entry["recipe"] not in ("town_house", "estate_block") or way in dawna_stolarka.KNOWN | KEPT or not entry["params"].get("blocks") or not isinstance((entry.get("anchors") or {}).get(entry["params"].get("front_at", "front")), list):
             return entry
         frame = na_miejscu.Frame(plan, entry)
         at = lambda t, d: self.metres(na_miejscu.LON + frame.world(t, d)[0] / na_miejscu.KX, na_miejscu.LAT + frame.world(t, d)[1] / na_miejscu.KY)  # noqa: E731

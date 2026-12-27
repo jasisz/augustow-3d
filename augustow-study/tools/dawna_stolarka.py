@@ -13,8 +13,6 @@ import drewniane
 WOOD, SASH, IRON, SLATE, RUST = "#5b4334", "#ece6d6", "#34302e", "#6f6a63", "#6a6256"
 NOTE = "In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named. "
 JOINERY = "In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses."
-# The owner decides whether these stay at all (QUEUE.md, round forty-eight): as they are.
-UNTOUCHED = {"439594748", "439595267", "439594914", "440237183", "439594663"}
 SHUTTERS = set(drewniane.SHUTTERS)                               # blue ones could pass for panes
 # Drawn after photographs of the thirties, or modern when they were built, with broad panes of their own: the yacht club, Biały Domek, the tourist house, the railway station.
 KNOWN = {"303728338", "439594691", "245170407", "70993213"}
@@ -489,7 +487,7 @@ def numbers(params):
 
 def before(entry, lost=False):
     """The entry of a house in colour with the joinery and the paint of before the war."""
-    if entry["recipe"] not in ("town_house", "estate_block") or entry["target"][17:] in UNTOUCHED | KNOWN:
+    if entry["recipe"] not in ("town_house", "estate_block") or entry["target"][17:] in KNOWN:
         return entry
     params = copy.deepcopy(entry["params"])
     numbers(params)
