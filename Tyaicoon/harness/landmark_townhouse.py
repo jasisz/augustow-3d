@@ -22,10 +22,12 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
      "pilasters": {"at_t_m": [0.4, 12.0], "width_m": 0.7, "color"?, "from_m"?: 0}?,
      "storeys": [{"sill_m": 1.0, "height_m": 1.9, "width_m": 1.1, "arched"?: false, "surround"?: false,
                   "pediment"?: false, "apron"?: false, "bays_t_m"?: [...]}, ...],   # from the ground up
+                                  # "bars": true divides the glass into casements whatever its size, false leaves it whole; without
+                                  # it only windows from 0.8 by 1.2 m on get their bars
      "bay_m"?: 3.2,                                                       # spacing where no bays are listed
      "front": {"bays_t_m": [...] | "bays": 5,
-               "doors": [{"t_m", "width_m", "height_m", "steps"?: 0, "arched"?: false, "color"?}],
-               "gate": {"t_m", "width_m", "height_m"}?,
+               "doors": [{"t_m", "width_m", "height_m", "steps"?: 0, "arched"?: false, "color"?, "panels"?: false}],   # leaves with fields
+               "gate": {"t_m", "width_m", "height_m", "color"?, "panels"?: false}?,   # boarded leaves in the arch
                "balconies": [{"t_m", "width_m", "level_m", "depth_m"?: 1.0}],
                "gables": [{"t0_m", "t1_m", "eave_m", "peak_m", "projection_m"?: 0,
                            "kind"?: "gable" | "arched" | "stepped", "steps"?: 3, "balls"?: false,
@@ -40,7 +42,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
                          "ridge"?: "parallel" | "perpendicular", "eave_m"?, "ridge_m", "hip_from"?: 0.55,
                          "gable_windows": {"count", "width_m", "height_m", "sill_m", "arched"?}?}],
               "dormers": [{"t_m", "width_m", "height_m", "up"?: 0.12, "side"?: "front" | "back", "part"?: 0,
-                           "color"?, "kind"?: "gable" | "shed"}]},
+                           "color"?, "kind"?: "gable" | "shed", "bars"?: true}]},
      "facades": {"left" | "right" | "back": {"plain"?: true (no cornice or string courses on this side), "bays_m": [...] | "bays": 3, "storeys"?: [...], "doors"?: [...],
                  "balconies"?: [...], "parapets"?: [...], "color"?: "#...",   # another dressed side; metres from its left end, seen from outside
                  "openings"?: [{"at_m", "width_m", "sill_m", "height_m", "blind"?, "frame"?, "color"?, "steps"?, ...dressings}]}},
@@ -284,7 +286,11 @@ class _Street:
         self.surfaces.wall(side, f(along - width / 2), f(along + width / 2), sill, sill + body, color, offset + 0.09)
         if arched:
             self.arch(side, along, sill + body, width / 2, color, offset + 0.09)
-        if color == self.glass and spec.get("bars", True) and width >= 0.8 and body >= 1.2:
+        if spec.get("panels"):
+            self._leaves(side, along, width, sill, body, color, offset)
+        if color == self.glass and spec.get("bars") is True:
+            self._casements(side, along, width, sill, body, offset)
+        elif color == self.glass and spec.get("bars", True) and width >= 0.8 and body >= 1.2:
             bar = 0.035 / side.length
             if width < 1.9:
                 self.surfaces.wall(side, f(along) - bar, f(along) + bar, sill, sill + body, self.frame, offset + 0.11)
@@ -308,6 +314,40 @@ class _Street:
         if sill > 0.3 and not spec.get("no_sill"):
             self.surfaces.wall(side, f(along - width / 2 - border - 0.06), f(along + width / 2 + border + 0.06), sill - 0.16,
                                sill - 0.06, self.trim, offset + 0.14)
+
+    def _casements(self, side, along, width, sill, height, offset, frame=None):
+        """Bars over a pane: lights of some half a metre, and one level bar at two thirds where it is not too low for one."""
+        f = lambda m: (along + m) / side.length  # noqa: E731
+        lights = 1 if width < 0.6 else 2 if width < 1.5 else max(3, round(width / 0.65))
+        for k in range(1, lights):
+            m = (k / lights - 0.5) * width
+            self.surfaces.wall(side, f(m - 0.035), f(m + 0.035), sill, sill + height, frame or self.frame, offset + 0.11)
+        if height >= 0.7:
+            level = sill + height * 0.68
+            self.surfaces.wall(side, f(-width / 2), f(width / 2), level, level + 0.06, frame or self.frame, offset + 0.11)
+
+    def _leaves(self, side, along, width, low, height, color, offset):
+        """The leaves of a door with two fields each; those of a gate wider than 1.7 m are of upright boards."""
+        f = lambda m: (along + m) / side.length  # noqa: E731
+        wall, dark, light = self.surfaces.wall, _shade(color, 0.62), _shade(color, 1.22)
+        if width > 1.7:
+            boards = max(4, 2 * round(width / 0.5))
+            for k in range(1, boards):
+                m, half = (k / boards - 0.5) * width, 0.025 if 2 * k == boards else 0.012
+                wall(side, f(m - half), f(m + half), low, low + height, dark, offset + 0.112)
+            return
+        leaves = 2 if width >= 1.05 else 1
+        if leaves == 2:
+            wall(side, f(-0.018), f(0.018), low, low + height, dark, offset + 0.112)
+        for k in range(leaves):
+            m0, m1 = (k / leaves - 0.5) * width + 0.11, ((k + 1) / leaves - 0.5) * width - 0.11
+            for y0, y1 in ((0.08, 0.4), (0.47, 0.92)):
+                wall(side, f(m0), f(m1), low + height * y0, low + height * y1, light, offset + 0.112)
+
+
+def _shade(color, share):
+    """A colour darkened or lightened by a factor."""
+    return "#" + "".join(f"{min(255, round(int(color[k:k + 2], 16) * share)):02x}" for k in (1, 3, 5))
 
 
 def _fitted(length, along, width, margin):
@@ -472,8 +512,8 @@ def _walls(st):
                 if min(t_a, t_b) < door["t_m"] < max(t_a, t_b) and not (_in_gable(front, door["t_m"]) or {}).get("projection_m"):
                     _door(st, side, abs(door["t_m"] - t_a), door, 0.0, known=True)
             if gate and min(t_a, t_b) < gate["t_m"] < max(t_a, t_b):
-                st.opening(side, abs(gate["t_m"] - t_a), gate["width_m"], 0.0, gate["height_m"], dict(arched=True, no_sill=True),
-                           color="#1d1d1d", known=True)
+                st.opening(side, abs(gate["t_m"] - t_a), gate["width_m"], 0.0, gate["height_m"], dict(arched=True, no_sill=True, panels=gate.get("panels")),
+                           color=gate.get("color", "#1d1d1d"), known=True)
             pilasters = params.get("pilasters")
             for t in (pilasters or {}).get("at_t_m", []):
                 if min(t_a, t_b) - 0.01 <= t <= max(t_a, t_b) + 0.01:
@@ -519,7 +559,9 @@ def _plain_window(st, side, along, width, sill, height, spec, offset=0.0, seen=F
          spec.get("color", (st.params["colors"].get("panes") or [st.glass])[0]), offset + 0.1)
     if "color" in spec:
         return
-    if width > 1.15 and height > 0.8:
+    if spec.get("bars") is True:
+        st._casements(side, along, width, sill, height, offset + 0.01, spec["frame"])
+    elif width > 1.15 and height > 0.8:
         wall(side, f(width * 0.14 - 0.035), f(width * 0.14 + 0.035), sill, sill + height, spec["frame"], offset + 0.12)
     if sill > 0.5:
         x, z = side.at(f(0), offset + 0.1)
@@ -722,7 +764,7 @@ def _door(st, side, along, door, offset, known=False):
     if known and (place := _fitted(side.length, along, width, 0.16)):
         along, width = place
     rise = 0.17 * int(door.get("steps", 0))
-    st.opening(side, along, width, rise, height, dict(arched=door.get("arched"), no_sill=True), color=door.get("color", st.door),
+    st.opening(side, along, width, rise, height, dict(arched=door.get("arched"), no_sill=True, panels=door.get("panels")), color=door.get("color", st.door),
                offset=offset, known=known)
     for k in range(int(door.get("steps", 0))):
         x, z = side.at(along / side.length, offset + 0.15 + (k + 0.5) * 0.3)
@@ -876,7 +918,7 @@ def _dormers(st, parts):
         pattern = st.matching_pattern(color)
         st.box(t, d(run + reach / 2), base - 0.3, base + height, width, reach, color, pattern=pattern)
         front = st.facing(st.xz(t - width / 2, d(run)), st.xz(t + width / 2, d(run)), st.xz(t, d(run + 1)))  # symmetric
-        st.opening(front, width / 2, width * 0.56, base + 0.25, height - 0.4, dict(no_sill=True), frame=0.1)
+        st.opening(front, width / 2, width * 0.56, base + 0.25, height - 0.4, dict(no_sill=True, **{k: dormer[k] for k in ("bars",) if k in dormer}), frame=0.1)
         if dormer.get("kind", "gable") == "shed":
             far = (height + 0.25) / part["slope"] * 1.6
             st.surfaces.face(roof_color, [st.p(t - width / 2 - 0.15, d(run - 0.2), base + height + 0.05),

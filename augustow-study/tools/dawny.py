@@ -24,7 +24,9 @@ import sluza
 import spartak
 import plywalnia
 import dates
+import dawna_stolarka
 import dawne_fronty
+import dawne_ulice
 import drewniane
 import garrison
 import hospicjum  # noqa: E402
@@ -744,7 +746,8 @@ def main():
         m["params"] = dawne_fronty.older(m["params"], rozebrane_ulice.PANELS)
         if m["params"].get("skylights"):                                                       # nor roof windows
             m["params"] = {k: v for k, v in m["params"].items() if k != "skylights"}
-    rows[:] = [*kept, *(g["entry"] for g in ghosts)]
+    kept = [dawna_stolarka.before(dawne_ulice.mended(m)) if m["target"][17:] in old else m for m in kept]           # casements, wooden doors and calmer paint for what the pictures of today gave
+    rows[:] = [*kept, *(dawna_stolarka.before(g["entry"], lost=True) for g in ghosts)]
     overrides = {}
     for target, record in area["building_overrides"].items():
         way = target.rsplit("-", 1)[1]

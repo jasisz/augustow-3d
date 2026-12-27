@@ -21,6 +21,7 @@ ALLOWED = {
     "440236838": "the long store in Kościuszki stands on its very plan in 1944, boki.before draws it",
     "1106005748": "a log barn, kept for its form",
     "440236809": "a yard wing of old yellow brick, one slope against the wall of its neighbour, as such wings were built",
+    "303728338": "the officers' yacht club, its flat roofs shown by photographs of 1935-1938",
     "289951617": "the water tower of the railway",
 }
 
@@ -35,11 +36,23 @@ def judged(evidence):
     return None
 
 
-def body(entry, paint=True):
-    """What makes the look of a house, without the loose things about it."""
-    if not paint:                                                  # a house shown in white has only lost its colours
-        return entry["recipe"], re.sub(r"#[0-9a-fA-F]{6}", "", body(entry)[1])
-    return entry["recipe"], json.dumps({k: v for k, v in entry["params"].items() if k in ("bodies", "roofs", "roof", "colors", "storeys", "front", "eave_m", "shapes")}, sort_keys=True)
+def bare(value):
+    """A drawing without its colours, the bars of its windows and the fields of its doors: every house of the old view gets those from dawna_stolarka.py."""
+    if isinstance(value, dict):
+        return {k: bare(v) for k, v in value.items() if k not in ("colors", "color", "bars", "panels", "gable", "top")}
+    if isinstance(value, list):
+        return [bare(v) for v in value]
+    return "" if isinstance(value, str) and value.startswith("#") else value
+
+
+def body(entry):
+    """What makes the shape of a house, without the loose things about it."""
+    return entry["recipe"], json.dumps(bare({k: v for k, v in entry["params"].items() if k in ("bodies", "roofs", "roof", "storeys", "front", "eave_m", "shapes")}), sort_keys=True)
+
+
+def pale(entry):
+    """Shown in white: every colour is light and grey."""
+    return not any(min(int(c[k:k + 2], 16) for k in (0, 2, 4)) < 0x90 for c in re.findall(r"#([0-9a-fA-F]{6})", json.dumps(entry["params"])))
 
 
 def modern(entry):
@@ -76,11 +89,13 @@ def offenders():
     for way in sorted(drawn & (set(late) | set(today))):
         year = max(late.get(way, 0), judged(today[way]["evidence"]) or 0 if way in today else 0)
         r = reviewed.get(way)
-        if way in then and way in today and not year >= 1945 and way not in ALLOWED and known.get(way, {}).get("how") != "register" and body(then[way]) == body(today[way]) and (why := modern(then[way])):
+        if way in then and way in today and not pale(then[way]) and not year >= 1945 and way not in ALLOWED and known.get(way, {}).get("how") != "register" and body(then[way]) == body(today[way]) and (why := modern(then[way])):
             out.append((way, "no certain date", today[way]["name"] + ": " + ", ".join(why)))         # Kilińskiego 13 stood so: "1920 to 1960" by its looks, a cube with a low roof
             continue
+        if way in then and pale(then[way]) and not r:
+            continue
         if r and dates.stood(r, 1944) is False:
-            if way in then and way in today and body(then[way], False) != body(today[way], False):               # today's house is new, the old view draws the lost one
+            if way in then and way in today and body(then[way]) != body(today[way]):               # today's house is new, the old view draws the lost one
                 continue
             out.append((way, r["built"][0], "a review says that it is later"))
         elif year >= 1945 and not r and way not in ALLOWED and (way not in then or way not in today or body(then[way]) == body(today[way])):

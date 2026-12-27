@@ -30,6 +30,15 @@ class EstateBlockTest(unittest.TestCase):
         pane = next(p for p in model.parts if p.get("illumination"))
         self.assertEqual(len({tuple(s) for s in pane["samples"]}), 4)
 
+    def test_bars_and_panels_are_drawn_only_when_asked_for(self):
+        window, door = dict(side="front", at_m=8, sill_m=1, width_m=0.9), dict(side="front", at_m=8, kind="door", color="#553322")
+        faces = lambda **spec: sum(len(p["faces"]) for p in build(stacks=[spec]).parts)  # noqa: E731
+        self.assertEqual(faces(**window), faces(**window, bars=False))
+        self.assertGreater(faces(**window, bars=True), faces(**window))
+        self.assertEqual(faces(**door), faces(**door, panels=False))
+        paints = {p["color"] for p in build(stacks=[dict(door, panels=True)]).parts}
+        self.assertLessEqual({"#553322", "#683e29", "#352015"}, paints)                         # the leaf, its lighter fields and the dark seam between two of them
+
     def test_a_barrel_roof_keeps_its_crown_and_eaves(self):
         model = build(roofs=[dict(rect_m=[0, 15, 3, 12], kind="barrel", eave_m=14, ridge_m=17, overhang_m=0, color="#abcdef")])
         heights = [v[1] for p in model.parts if p.get("color") == "#abcdef" for v in p["vertices"]]
