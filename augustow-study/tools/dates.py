@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 STORE = HERE / "heritage/dates.json"
 RANK = ("looks", "told", "aerial", "photo", "register")
-REVIEWS = ("dates-gpr.json", "dates-powojenne.json")      # the houses of today compared one by one with the photographs of 1944: these speak last
+REVIEWS = ("dates-gpr.json", "dates-powojenne.json", "dates-dach1944.json")      # the houses of today compared one by one with the photographs of 1944: these speak last
 BULK = ("dates-later.json", "dates-dachy.json")             # guesses made for many buildings at once, by size and by a measure of contrast
 CENTURY = {"XVI": 1500, "XVII": 1600, "XVIII": 1700, "XIX": 1800, "XX": 1900, "XXI": 2000}
 

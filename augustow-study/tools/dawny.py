@@ -23,6 +23,7 @@ import ploty
 import sluza
 import spartak
 import plywalnia
+import dach1944
 import dates
 import dawna_stolarka
 import dawne_fronty
@@ -106,7 +107,7 @@ NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kind
 
 
 # Standing houses with an older form known: way -> (form, name in the old view or None, evidence).
-OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE | dawne_fronty.BEFORE | wiek_gpr.BEFORE | powojenne.BEFORE
+OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE | dawne_fronty.BEFORE | wiek_gpr.BEFORE | powojenne.BEFORE | dach1944.BEFORE
 
 
 def surely_later(way, t, plan, record, name):
@@ -616,7 +617,7 @@ def main():
     known = dates.load()
     dated = {way: dates.stood(record, YEAR) for way, record in known.items()}
     old |= {way for way, there in dated.items() if there and way in everything} | widok.STILL | set(z_wiezy.BEFORE)
-    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE, *tartaczna_dawniej.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything - wiek_gpr.OPEN - drewniane.OPEN_1944 - powojenne.later()
+    timber = (drewniane.REBUILT | drewniane.STILL | {drewniane.CHERRY, drewniane.PORCH} | set(wskazane.OLD_HOUSES) | {z_profilu.VILLA, z_profilu.COTTAGE, z_profilu.BURNT, lipowiec.LOGS, *chreptowicza.BEFORE, konopnickiej.SISTERS, *swierkowa.BEFORE, *tartaczna_dawniej.BEFORE} | set(rozebrane_ulice.BEFORE) | set(drewniane.LOOK["stood"]) | {"250091702", "1106005748"}) & everything - wiek_gpr.OPEN - drewniane.OPEN_1944 - powojenne.later() - dach1944.GONE
     print("timber houses dated as post-war, kept all the same:", sorted(w for w in timber if dated.get(w) is False))
     old -= {way for way, there in dated.items() if there is False} - listed_old
     old |= timber | set(z_wiezy.BEFORE)
@@ -627,12 +628,13 @@ def main():
     later |= (set(drewniane.LOOK["later"]) - timber) | kasyno.built_later(ways, metres) - old
     reread = {way for way, r in json.loads((HERE / "heritage/dates-partyzantow.json").read_text()).items() if r["built"][1] == YEAR}
     restyled = reread & set(drewniane.LOOK["later"]) | dawne_fronty.RESTYLED           # a roof of this plan stood in 1944, the house looks later: rebuilt or refaced, so white
-    later -= restyled
+    restyled |= dach1944.WHITE
+    later -= restyled | dach1944.BACK
     later -= set(koszary.ADDED)
     old |= set(koszary.ADDED)
     old -= restyled
     old -= drewniane.OPEN_1944
-    later |= drewniane.OPEN_1944
+    later |= drewniane.OPEN_1944 | dach1944.GONE
     gone |= later | nadnetta.ABSENT | nadnetta.PATHS
     for way in root.iter("way"):
         if way.get("id") in nadnetta.UNPAVED:

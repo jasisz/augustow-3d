@@ -46,6 +46,9 @@ test('the leaves of a landmark follow the day shown, needles do not', () => {
   material.onBeforeCompile(shader);
   assert.equal(shader.uniforms.cityLeaves.value, leafSeason);
   assert.match(shader.fragmentShader, /if \(!needles && cityLeaves/);
+  // The normals are round, so the leaves are laid by the true face; by the round one they were drawn out into streaks.
+  assert.match(shader.fragmentShader, /vec3 face = normalize\(cross\(dFdx\(vViewPosition\)/);
+  assert.doesNotMatch(shader.fragmentShader, /level = abs\(vWallNormal/);
   try {
     setFoliage(degreesOn('2026-01-20'));
     assert.deepEqual([leafSeason.bare, leafSeason.tint], [1, 0]);

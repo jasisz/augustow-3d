@@ -826,3 +826,16 @@ Przejrzane wszystkie 132 otwarte punkty i porównane z modelami i narzędziami: 
 - [ ] Borki 13 (247162202): drewniany domek wygląda na lata 1925–1955, a leży poza zdjęciami z 1944, więc w „Dawniej” go nie ma. Pytanie do mieszkańców.
 - [ ] Wojska Polskiego 53c (1192609980): na pomiarze z 2025 obrys jest prawie pusty (do 2 m wysokości), a z ulicy zasłania go płot. Sprawdzić, czy dom jeszcze stoi.
 - [ ] Look Around nie podaje daty; pomiar z 2025 zgadza się z bryłami, ale kolory mogą być o kilka lat starsze.
+
+## Runda 53: stare domy zgubione z „Dawniej” (2026-12-27)
+
+Wszystkie miejsca z oceną: heritage/sprawdzone-dach1944.json (1425), daty: heritage/dates-dach1944.json, zmiany: tools/dach1944.py. Tych miejsc nie trzeba oglądać drugi raz.
+
+- [x] 1306 dzisiejszych budynków, których nie ma w „Dawniej”, porównanych ze zdjęciami z października 1944: 175 z datą z pomiaru kontrastu, 60 starszych z wyglądu, 855 bez odczytanego dachu (drewnianych, niskich albo bez modelu), 141 „raczej nie było” i 75 bez daty. Najpierw przegląd na arkuszach, potem 366 podejrzanych z bliska. Na zachodzie i północy miasta jest tylko jedna klatka.
+- [x] Wróciło 39 budynków: 26 w kolorze i 13 na biało. Dwie przyczyny: „brak dachu” wpisany omyłkowo oraz „dawny dom” postawiony kilka metrów obok z odczytu tego samego dachu, który spychał prawdziwy. 18 takich dawnych domów znikło, trzy stoją teraz na swoich dachach, dwa wcześniej wyparte wróciły.
+- [x] Połówki domów, które stały bez drugiej połowy: Bystra 17A i Rajgrodzka 49.
+- [x] Próba odwrotna, 60 z 91 domów stojących tylko na podstawie zdjęcia: 5 bez dachu (8%), 5 niepewnych. Obejrzana też reszta: razem 8 z 91 zniknęło, wszystkie to budynki bez modelu, głównie w podwórzach. Zygmuntowska 64 też nie stoi: tam był pusty grunt.
+- [x] Liście na dużych ściankach krzewów i w rdzeniach żywopłotów nie rozciągają się już w smugi (Tyaicoon/game/src/leafage.js: wzór kładziony według prawdziwej ścianki, nie według zaokrąglonej). Kule i rdzeń jednego żywopłotu mają jedną zieleń (tools/zywoploty.py), a dół rośliny nie czernieje, bo żadna ścianka liści nie patrzy w dół.
+- [ ] Do decyzji: 10 drewnianych domów zostaje w „Dawniej” ze względu na wygląd, choć na zdjęciach nie widać tam dachu (grupa „timber house kept for its look”, NOT THERE), między innymi Kasztanowa 10, 26 i 37, Wilcza 25 i pięć domów przy Myśliwskiej.
+- [ ] Nierozstrzygnięte, bo zasłaniają drzewa albo widać tylko plamę: ocena CANNOT TELL. Pierwsze do sprawdzenia u mieszkańców: Saperów 3 i 10, Waryńskiego (440236325), Wybickiego 25, Nadrzeczna 97, Kopernika 59.
+- [ ] Sienkiewicza 26 ma dach na zdjęciach z 1944, a dwa zdjęcia z 1935 znad Netty go nie pokazują: zbudowany między tymi latami albo zasłonięty.
