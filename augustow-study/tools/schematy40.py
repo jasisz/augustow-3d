@@ -70,7 +70,7 @@ DATES = {
     "440236352": (1970, 1990, "workshop and sheds of blocks"),
     "440050128": (1975, 1995, "eight-sided pavilion"),
     "245866532": (1985, 2003, "long shop wing with a rounded entrance"),
-    "440039755": (1920, 1935, "terrace of the sawmill workers' estate, twin of number 1"),
+    "440039755": (1920, 1935, "terrace of the sawmill workers' estate, twin of number 1, which the register puts in the 1920s; the two look alike on the aerial photographs of October 1944"),
     "440042757": (1975, 1995, "long works hall, renewed"),
 }
 WHITE, DARK, GREY, IRON = "#f0f0ec", "#34302e", "#8c8a86", "#2f3234"
@@ -78,7 +78,7 @@ WHITE, DARK, GREY, IRON = "#f0f0ec", "#34302e", "#8c8a86", "#2f3234"
 
 def dates():
     built = {e["target"].removeprefix("building-").removeprefix("osm-way-") for e in entries({})}
-    built -= {"247162202", "440039755"}                                 # Borki 13 and the second workers' house on Robotnicza look older than the lists have them; the open list asks about both
+    built -= {"247162202"}                                              # Borki 13 looks older than the lists have it; the open list asks about it
     return _dates({k: v for k, v in DATES.items() if k in built})
 
 

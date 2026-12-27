@@ -4091,7 +4091,7 @@ building-osm-way-440039737 dd08911d7199 Siedziba straży granicznej z przeszklon
 building-osm-way-440039740 0933047ebb1c Dom z wieżyczką, ul. Turystyczna 33
 building-osm-way-440039749 022d6b3a1e43 Market Lipowiec, ul. Turystyczna 35
 building-osm-way-440039752 3718e487c72d Dom z dwiema wieżyczkami, ul. Jeziorna 31
-building-osm-way-440039755 6c47faa9b748 Drugi dom robotników tartaku, ul. Robotnicza
+building-osm-way-440039755 e219495294f3 Drugi dom robotników tartaku, ul. Robotnicza
 building-osm-way-440039757 a04718b2690b Dom pod wysokim szczytem, ul. Tartaczna 17A
 building-osm-way-440039777 98f14f02bbe5 Dom piętrowy z płaskim dachem, ul. Turystyczna 13A
 building-osm-way-440039779 dcefccb72f63 Pawilon handlowy, ul. Tartaczna 23

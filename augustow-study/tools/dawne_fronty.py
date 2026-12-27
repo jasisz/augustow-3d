@@ -217,7 +217,7 @@ def bare(entry, plan, frame):
     return dict(entry, params=dict(entry["params"], blocks=[b for b in blocks if id(b) in ids])) if len(kept) < len(blocks) else entry
 
 
-RESTYLED = set()                                               # houses with the look of after the war over a roof of 1944, shown in white; powojenne.py puts the earlier house there now
+RESTYLED = {"439564758"}                                               # houses with the look of after the war over a roof of 1944, shown in white; powojenne.py puts the earlier house there now
 
 
 _KNOWN = "The old view keeps the house as today's picture shows it, without what was added after the war: {} "
