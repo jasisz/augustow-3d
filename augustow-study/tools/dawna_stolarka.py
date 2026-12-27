@@ -56,6 +56,8 @@ def lime(color):
     light = _light(color)
     if _chroma(color) < 0x1c and light > 0xd2:
         return color if red - blue >= 0x0c and light < 0xe0 else "#ddd6c5"
+    if light < 0x48 and red >= blue + 0x0c:                                   # tarred boards
+        return color
     if light < 0x80 and (_chroma(color) < 0x14 or _chroma(color) < 0x20 and red < blue + 8):          # graphite and dark concrete: grey lime
         return "#b7ae9b"
     if red > 1.3 * green and blue >= green + 2 and light < 0x90:              # crimson sheet
