@@ -400,7 +400,7 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 ## Podrzucone 20 grudnia 2026 (odhaczać po kolei)
 
 - [x] 3 Maja od Rynku w „Dawniej”: na miejscu nr 4 i 6 stoją białe „dawne domy” z dachów z 1944.
-- [ ] Dziury przy głównych ulicach w „Dawniej”: pierzeje Rynku i jedenaście ulic obejrzane w rundzie 49, ale pustych miejsc nikt nie porównał po kolei ze zdjęciem z 1944.
+- [ ] Dziury przy głównych ulicach w „Dawniej”: Rynek i ulice przy nim porównane ze zdjęciami z 1944 w rundzie 54. Zostają dalsze odcinki Wojska Polskiego, Mostowej i Nowomiejskiej (NOT LOOKED AT w heritage/sprawdzone-dziury1944.json).
 - [x] Łazienna 8 i mykwa: jest (jak wyżej).
 - [x] Szkolna 3, 4A, 5, 6 i 8 zrobione; Szkolna 5 stoi też w „Dawniej”.
 - [x] Skośne płoty w „Dawniej”: reguła z rund 45 i 46, domy z ogrodami obejrzane w rundzie 50.
@@ -839,3 +839,17 @@ Wszystkie miejsca z oceną: heritage/sprawdzone-dach1944.json (1425), daty: heri
 - [x] 10 drewnianych domów, które stały w „Dawniej” tylko ze względu na wygląd (Kasztanowa 10, 26 i 37, Wilcza 25, Myśliwska 1, 7, 10, 12 i 13, domek przy Bystrej 38), zniknęło: na zdjęciach z 1944 jest tam otwarty grunt. Ta sama zasada co przy pięciu domach z OPEN_1944 (tools/drewniane.py).
 - [ ] Nierozstrzygnięte, bo zasłaniają drzewa albo widać tylko plamę: ocena CANNOT TELL. Pierwsze do sprawdzenia u mieszkańców: Saperów 3 i 10, Waryńskiego (440236325), Wybickiego 25, Nadrzeczna 97, Kopernika 59.
 - [ ] Sienkiewicza 26 ma dach na zdjęciach z 1944, a dwa zdjęcia z 1935 znad Netty go nie pokazują: zbudowany między tymi latami albo zasłonięty.
+
+## Runda 54: dziury w „Dawniej” (2026-12-27)
+
+Widok „Dawniej” położony na zdjęciach z października 1944, od Rynku na zewnątrz. Dziury i oceny: heritage/sprawdzone-dziury1944.json, nowe domy i przesunięcia: heritage/roofs-1944-dziury.json, kod: tools/dziury1944.py.
+
+- [x] Zmierzone 1143 dziury od 12 m w pierzejach (112 km, z czego większość to pola za miastem): 122 z dachem, 5 z ruiną, 357 bez zabudowy, 71 nierozstrzygniętych, 588 nieobejrzanych (dalekie ulice).
+- [x] Główna przyczyna dziur i „pustych” domów: odczyty dachów z dawnych rund leżały do kilkunastu metrów obok, bo zdjęcia były krzywo dopasowane do mapy. Dopasowanie poprawione na domach, które stoją do dziś (około 1,2 m różnicy w centrum i na zachodzie, 1,7 m na wschodzie). 457 z 615 dawnych domów z tych odczytów stoi teraz na swoich dachach, a kilkanaście domów znanych ze starych fotografii przesunięte tak samo.
+- [x] 164 nowe dawne domy, stodoły i szopy tam, gdzie zdjęcie pokazuje dach albo ruinę bez budynku. Ruiny stoją jako całe domy, bo to widok sprzed wojny. Ściany, okna i wysokości są zgadnięte według typu.
+- [x] Zniknęły podwójne odczyty jednego dachu i cztery chaty rozebrane po 2012, których na zdjęciu nie ma: Kościelna 18, Kościelna 36, Bystra 38 i dom na rogu Wiejskiej i Zygmuntowskiej (dach z 1944 stoi tam w drugą stronę).
+- [x] Dom przy Ludowej (439594668) wrócił: spychał go źle położony dawny dom. Jaćwieska 5 i 11 oraz Bystra 5 zostają poza widokiem: na zdjęciu nie ma tam wyraźnego dachu.
+- [ ] Ocena „OPEN” oparta jest na przejrzanych arkuszach i szukaniu jasnej połaci z cieniem, nie na oglądaniu każdej dziury osobno. Ciemny dach z papy mógł umknąć.
+- [ ] Nieobejrzane okiem ulice dalej od centrum, między innymi: Portowa, Zarzecze, Leśna, Tartaczna, Turystyczna, Robotnicza, Komunalna, 1 Pułku Ułanów, Mickiewicza, Garncarska, Cicha, Mazurska, Chreptowicza. Automat przeszedł także po nich, a jego kandydaci byli oglądani.
+- [ ] Co to było: duży budynek w ruinie za Młyńską (ok. 25 na 15 m, na osi dojazdu od Młyńskiej) i wielka jasna hala z długim cieniem przy Wojska Polskiego, koło skrzyżowania z Wilczą. Hali nie ma w modelu, bo nie wiadomo, czy to dach.
+- [ ] Dawny dom na Łaziennej przy Kwaśnej (2485) stoi na dzisiejszej osi ulicy: na zdjęciu jest tam dach, ulica musiała biec inaczej. Dom K12 (2483) leży w wodzie, poza zdjęciami; tak było już wcześniej.

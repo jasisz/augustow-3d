@@ -12,6 +12,7 @@ from pathlib import Path
 
 from shapely.geometry import Polygon
 
+import dziury1944
 from rajgrodzka import Pen
 from widok import GLASS, KX, KY, O, SHINGLE, TIN, WHITE, WOOD, colors, house
 
@@ -769,8 +770,9 @@ def houses(ghost, taken=(), kept=()):
     """`taken`: plans of the lost houses already built from other pictures; `kept`: (way, plan) of old houses that still stand. Those come first."""
     out = []
     for number, (key, b) in enumerate(json.loads(DATA.read_text()).items(), 200):
-        if key in STANDING or key in OPEN:
+        if key in STANDING or key in OPEN or key in dziury1944.GONE:
             continue
+        b = dziury1944.shifted(key, b)
         plan = Polygon([(O[0] + x / KX, O[1] + y / KY) for x, y in b["corners_m"]])
         metre = 1 / (KX * KY)
         clash = [n for n, p in (*taken, *kept) if p.intersection(plan).area > 4 * metre]
@@ -806,6 +808,8 @@ def houses(ghost, taken=(), kept=()):
             b = dict(b, notes=(b["notes"] or "").rstrip(".") + ". A roof stands here on the aerial photograph of 1944 too; the ritual bath with a bathhouse stood at Lazienna 6 between the wars and was pulled down in 1968 or 1969 (Virtual Shtetl), so this long house is most likely it")
         seen = f"Seen on {WHERE[b['view']]}: {(b['notes'] or '').rstrip('.')}. Place, size and heights worked out from the perspective ({b['confidence']} confidence)."
         g = house(ghost, number, name, corner, f, w, d, e, max(r, e + .8), seen, **k)
+        if key in dziury1944.TOWER:
+            seen += f" Moved {math.hypot(*dziury1944.TOWER[key]):.0f} m onto the roof or the walls that the aerial photographs of October 1944 show there (round 54)."
         g["entry"]["evidence"] = seen + " No measurements survive: the hidden sides and the colours are estimated."
         out.append(g)
     return out

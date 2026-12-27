@@ -15,6 +15,7 @@ from dluga import colors
 from kasyno import lonlat
 from rajgrodzka import Pen
 import dach1944
+import dziury1944
 import wiek_gpr
 
 # key of the survey, corners in metres east and north of the basilica's origin, height from the shadow (None: not readable), district
@@ -288,6 +289,21 @@ def frame(ring):
     return a, b, w, deep, inward
 
 
+def gap(ghost, number, plan, r):
+    """A house in a hole of the old view: a ruin on the Rynek or a main street as a white house of its height, the others by type, as their neighbours from the older surveys."""
+    a, b, w, d, face, mid = plan
+    known = (f"{'Roofless walls' if r['ruin'] else 'Roof'} {r['id']} on the aerial photographs of October 1944 ({r['street']}; exposure {r['photo']}): a hole in the old view until round 54. {r['note']} "
+             + ("The town was fought over in 1944 and this view shows it before the war, so the house stands here whole. " if r["ruin"] else "")
+             + "Place and size are read; walls, windows, porch and roofing are a guess by type.")
+    if r["high_m"] and r["high_m"] >= 6:
+        out = lost(ghost, number, r["id"], plan, r["high_m"], r["street"])
+        out["entry"]["evidence"] = known + " The height is guessed."
+        return out
+    house = r["kind"] == "house" and w >= 6.5
+    form = village(number, w, d, r["kind"]) if r["look"] == "white" else (timber if house else barn)(number, w, d)
+    return ghost(number, "Dawny dom drewniany (nie istnieje)" if house else "Dawna stodoła lub szopa (nie istnieje)", lonlat(*mid), face, w, d, form, known)
+
+
 def houses(ghost, taken=(), kept=()):
     """`taken`: plans of lost houses known better; `kept`: (way, plan) of old houses that still stand. Those come first."""
     known = [(n, p) for n, p in (*taken, *kept)]
@@ -297,10 +313,12 @@ def houses(ghost, taken=(), kept=()):
     rows += [(n, key, ring, high, where, None) for n, (key, ring, high, where) in enumerate(GAPS, 720)]
     rows += [(n, r["id"], r["corners"], "baraki", r["where"], None) for n, r in enumerate(BARAKI, 2000)]
     rows += [(n, r["id"], r["corners"], "miasto", r["sector"], r) for n, r in enumerate(MIASTO, 2200)]
+    rows += [(n, r["id"], r["corners"], "gap", r["street"], r) for n, r in enumerate(dziury1944.ROOFS, dziury1944.FIRST)]
     for number, key, ring, high, where, more in rows:
-        if key in MISREAD or key in wiek_gpr.SAME_ROOF | dach1944.SAME_ROOF:
+        if key in MISREAD or key in wiek_gpr.SAME_ROOF | dach1944.SAME_ROOF or number in dziury1944.GONE:
             continue
-        east, north = (wiek_gpr.MOVED | dach1944.MOVED).get(key, (0, 0))
+        east, north = (0, 0) if number in dziury1944.MOVED else (wiek_gpr.MOVED | dach1944.MOVED).get(key, (0, 0))
+        ring = dziury1944.MOVED.get(number, ring)
         a, b, w, deep, inward = frame([(x + east, y + north) for x, y in ring])
         for d in (max(deep, min(9, deep * 1.5)), deep):
             corners = [a, b, (b[0] + inward[0] * d, b[1] + inward[1] * d), (a[0] + inward[0] * d, a[1] + inward[1] * d)]
@@ -324,6 +342,8 @@ def houses(ghost, taken=(), kept=()):
             out.append(ghost(number, "Dawny dom drewniany (nie istnieje)" if house else "Dawna stodoła lub szopa (nie istnieje)", lonlat(*mid), face, w, d,
                              village(number, w, d, more["kind"]), f"Roof {key} read on the aerial photographs of October 1944 ({where}; confidence {more['confidence']}): "
                              "place and size are read; walls, windows, porch and roof are a guess at an ordinary timber house of the outskirts, white because its look is not known."))
+        elif high == "gap":
+            out.append(gap(ghost, number, (a, b, w, d, face, mid), more))
         else:
             out.append(lost(ghost, number, key, (a, b, w, d, face, mid), high, where, bool(more) and more["street_m"] > 30))
         known.append((key, plan))
