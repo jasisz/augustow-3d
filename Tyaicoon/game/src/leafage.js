@@ -40,9 +40,10 @@ export function roundLeafage(positions, normals, colors, ranges) {
   }
   for (let i = 0; i < count; i++) {
     const from = 6 * same[i], v = 3 * vertices[i], green = isGreen(v);
-    const size = Math.hypot(sums[from], sums[from + 1], sums[from + 2]);
+    // Light sifts down through leaves: nothing green looks down, or the lower half of a hedge would go black beside its bushes.
+    const up = Math.max(0, sums[from + 1]), size = Math.hypot(sums[from], up, sums[from + 2]);
     for (let k = 0; k < 3; k++) {
-      if (size > 1e-6) normals[v + k] = sums[from + k] / size;
+      if (size > 1e-6) normals[v + k] = (k === 1 ? up : sums[from + k]) / size;
       if (green) colors[v + k] = sums[from + 3 + k] / greens[same[i]];
     }
   }
@@ -105,9 +106,13 @@ vec3 leafDrift(vec3 p) {
 const body = `
 if (vMasonry > 5.5) {
   bool needles = vMasonry > 6.5;
-  // Upright faces are papered along the wall, level ones from above. The flat normal keeps one way across a triangle.
-  bool level = abs(vWallNormal.y) > .75;
-  vec2 along = level ? vec2(1., 0.) : normalize(vec2(vWallNormal.z, -vWallNormal.x));
+  // Upright faces are papered along the wall, level ones from above. The normals here are the round ones of the whole plant and
+  // would draw the leaves of a large facet out into streaks, so the face is measured on the screen. It goes one of eight ways:
+  // the place in the world is a large number, and with it the least tremble of the way would shake the leaves.
+  vec3 face = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))) * mat3(viewMatrix);
+  bool level = abs(face.y) > .7;
+  float way = level ? 0. : (floor(atan(-face.x, face.z) * ${(8 / Math.PI).toFixed(5)} + .47) * ${(Math.PI / 8).toFixed(5)});
+  vec2 along = vec2(cos(way), sin(way));
   vec3 right = vec3(along.x, 0., along.y), up = level ? vec3(0., 0., 1.) : vec3(0., 1., 0.);
   vec4 leaf = texture2D(leafMap, vec2(dot(vWallPosition, right), dot(vWallPosition, up))
     * (needles ? vec2(${(1.9 / METRES).toFixed(3)}, ${(0.75 / METRES).toFixed(3)}) : vec2(${(1 / METRES).toFixed(3)})));

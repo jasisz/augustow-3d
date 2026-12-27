@@ -22,6 +22,8 @@ ALLOWED = {
     "1106005748": "a log barn, kept for its form",
     "440236809": "a yard wing of old yellow brick, one slope against the wall of its neighbour, as such wings were built",
     "303728338": "the officers' yacht club, its flat roofs shown by photographs of 1935-1938",
+    "250105483": "half of a grey pair whose low gabled roof, measured today, lies on the photographs of 1944 with its tall shadow",
+    "250105484": "the other half of that pair",
     "289951617": "the water tower of the railway",
 }
 

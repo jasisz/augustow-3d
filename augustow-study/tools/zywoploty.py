@@ -112,6 +112,16 @@ def settle(entry, frame, plan, town):
     return keep, cores, stepped
 
 
+def _blend(color, mean, share):
+    return "#" + "".join(f"{round(int(color[k:k + 2], 16) * (1 - share) + m * share):02x}" for k, m in zip((1, 3, 5), mean))
+
+
+def _within(b, run):
+    """A thick box that the balls of the row stand on, not a door in the same red as a blossom."""
+    t0, t1, d0, d1 = b["rect_m"]
+    return min(t1 - t0, d1 - d0, b["to_m"] - b["from_m"]) >= zielone.THICK and sum(q["rect_m"][0] < t1 and q["rect_m"][1] > t0 and q["rect_m"][2] < d1 and q["rect_m"][3] > d0 for q in run) > .5 * len(run)
+
+
 def fill(entry, cores):
     """Puts the cores in; the balls that would lie inside one go."""
     conifer = zielone.CONIFER.search(f"{entry['name']} {entry.get('evidence', '')}".lower())
@@ -119,6 +129,18 @@ def fill(entry, cores):
         green = sorted(int(b["color"][3:5], 16) for b in run)[len(run) // 2]
         for b in (core, *run):                                   # one hedge is one kind of plant, the core and the balls alike
             b["pattern"] = "needle" if green < (zielone.DEEP if conifer else zielone.DARK) else "leaf"
+        greens = {b[key].lower() for b in run for key in ("color", "top") if key in b}
+        for key in ("color", "top"):                             # and of one green: the few balls that stick out of the core looked like paler ones stuck on it
+            tones = [b.get(key, b["color"]) for b in run]
+            leaves = [c for c in tones if int(c[3:5], 16) >= int(c[1:3], 16)] or tones
+            mean = [sum(int(c[k:k + 2], 16) for c in leaves) / len(leaves) for k in (1, 3, 5)]
+            core[key] = _blend(core[key], mean, .8)
+            for b, own in zip(run, tones):
+                if own in leaves:       # a blossom keeps its colour
+                    b[key] = _blend(own, mean, .75)
+        for b in entry["params"]["blocks"]:                      # a core that the drawing has already goes with its balls
+            if b.get("shape", "box") == "box" and "pattern" not in b and b.get("color", "").lower() in greens and _within(b, run):
+                b.update(color=core["color"], pattern=core["pattern"], **({"top": core["top"]} if "top" in b else {}))
         hidden = {id(b) for b in run if _inside(b, core)}
         entry["params"]["blocks"] = [b for b in entry["params"]["blocks"] if id(b) not in hidden] + [core]
     return len(cores)
