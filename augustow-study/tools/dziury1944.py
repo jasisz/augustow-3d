@@ -1,4 +1,4 @@
-"""Roofs and ruins of October 1944 that had no building in the old view, and lost houses moved onto the roofs they were read from (round 54).
+"""Roofs and ruins of October 1944 that had no building in the old view, and lost houses moved onto the roofs they were read from (rounds 54 and 55).
 
 The old view was laid over the photographs street by street, from the Rynek outwards. Each place looked at, also the open ones, is in heritage/sprawdzone-dziury1944.json;
 what became of it is in heritage/roofs-1944-dziury.json: `roofs` (new houses), `moved` (number of a lost house of the older surveys, whose keys repeat -> its corners read again) and `tower` (key of
@@ -16,8 +16,9 @@ MOVED = {int(key): [tuple(p) for p in corners] for key, corners in _FILE["moved"
 TOWER = {key: tuple(step) for key, step in _FILE["tower"].items()}
 STEPS = {int(key): tuple(step) for key, step in _FILE.get("steps", {}).items()}      # the same for lost houses known from photographs taken on the ground, by number
 GONE = set(_FILE["gone"])                                          # numbers of lost houses, keys of tower houses: second readings of a roof that has its house, and roofs read on open ground
-OPEN = set(_FILE.get("open", []))                                 # buildings of today where 1944 shows open ground, or no clear roof (Jaćwieska 5 and 11), hidden until now by a lost house put on them by mistake
+OPEN = set(_FILE.get("open", []))                                 # buildings of today where 1944 shows open ground, or no clear roof (Jaćwieska 5 and 11), hidden until now by a lost house put on them by mistake, or whose roof of 1944 lies across their plan and has its own lost house
 BESIDE = set(_FILE.get("beside", []))                             # old houses of today that merely touch a lost one: both stand
+LATE = set(_FILE.get("late", []))                                 # numbers of STEPS found in round 55
 FIRST = 2600                                                       # the number of the first new house
 
 
@@ -42,6 +43,6 @@ def settled(ghosts, kx, ky):
             step = lambda p: (p[0] + east / kx, p[1] + north / ky)  # noqa: E731, B023
             g["ring"] = [step(p) for p in g["ring"]]
             g["entry"]["anchors"] = {k: list(step(v)) for k, v in g["entry"]["anchors"].items()}
-            g["entry"]["evidence"] += f" Moved {math.hypot(east, north):.0f} m onto the roof or the walls that the aerial photographs of October 1944 show there (round 54)."
+            g["entry"]["evidence"] += f" Moved {math.hypot(east, north):.0f} m onto the roof or the walls that the aerial photographs of October 1944 show there (round {55 if number in LATE else 54})."
         out.append(g)
     return out

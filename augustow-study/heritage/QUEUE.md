@@ -849,7 +849,25 @@ Widok „Dawniej” położony na zdjęciach z października 1944, od Rynku na z
 - [x] 164 nowe dawne domy, stodoły i szopy tam, gdzie zdjęcie pokazuje dach albo ruinę bez budynku. Ruiny stoją jako całe domy, bo to widok sprzed wojny. Ściany, okna i wysokości są zgadnięte według typu.
 - [x] Zniknęły podwójne odczyty jednego dachu i cztery chaty rozebrane po 2012, których na zdjęciu nie ma: Kościelna 18, Kościelna 36, Bystra 38 i dom na rogu Wiejskiej i Zygmuntowskiej (dach z 1944 stoi tam w drugą stronę).
 - [x] Dom przy Ludowej (439594668) wrócił: spychał go źle położony dawny dom. Jaćwieska 5 i 11 oraz Bystra 5 zostają poza widokiem: na zdjęciu nie ma tam wyraźnego dachu.
-- [ ] Ocena „OPEN” oparta jest na przejrzanych arkuszach i szukaniu jasnej połaci z cieniem, nie na oglądaniu każdej dziury osobno. Ciemny dach z papy mógł umknąć.
-- [ ] Nieobejrzane okiem ulice dalej od centrum, między innymi: Portowa, Zarzecze, Leśna, Tartaczna, Turystyczna, Robotnicza, Komunalna, 1 Pułku Ułanów, Mickiewicza, Garncarska, Cicha, Mazurska, Chreptowicza. Automat przeszedł także po nich, a jego kandydaci byli oglądani.
-- [ ] Co to było: duży budynek w ruinie za Młyńską (ok. 25 na 15 m, na osi dojazdu od Młyńskiej) i wielka jasna hala z długim cieniem przy Wojska Polskiego, koło skrzyżowania z Wilczą. Hali nie ma w modelu, bo nie wiadomo, czy to dach.
-- [ ] Dawny dom na Łaziennej przy Kwaśnej (2485) stoi na dzisiejszej osi ulicy: na zdjęciu jest tam dach, ulica musiała biec inaczej. Dom K12 (2483) leży w wodzie, poza zdjęciami; tak było już wcześniej.
+- [x] Ocena „OPEN” opierała się na arkuszach i szukaniu jasnej połaci z cieniem, więc ciemny dach z papy mógł umknąć. Główne ulice obejrzane pod tym kątem w rundzie 55; przy bocznych ulicach środka miasta to zastrzeżenie zostaje.
+- [x] (runda 55) Nieobejrzane okiem ulice dalej od centrum, między innymi: Portowa, Zarzecze, Leśna, Tartaczna, Turystyczna, Robotnicza, Komunalna, 1 Pułku Ułanów, Mickiewicza, Garncarska, Cicha, Mazurska, Chreptowicza. Automat przeszedł także po nich, a jego kandydaci byli oglądani.
+- [x] Wielka jasna plama przy Wojska Polskiego koło Wilczej: plac z piasku lub gruzu, nie hala (runda 55).
+- [ ] Co to było: duży budynek w ruinie za Młyńską (ok. 25 na 15 m, na osi dojazdu od Młyńskiej).
+- [x] (runda 55) Dawny dom na Łaziennej przy Kwaśnej (2485) stoi na dzisiejszej osi ulicy, a dom K12 (2483) w wodzie: ulica jest późniejsza, a K12 to falochron.
+
+## Runda 55: dziury w „Dawniej”, część druga (2026-12-27)
+
+Dalsze ulice, główne ulice jeszcze raz i dalekie dawne domy porównane z tymi samymi zdjęciami. Wszystkie oceny: heritage/sprawdzone-dziury1944.json (pola `gaps`, `left`, `places`, `readings`, `far`), zmiany: heritage/roofs-1944-dziury.json (wpisy z `round` 55).
+
+- [x] 588 nieobejrzanych dziur (80,6 km, w większości drogi przez pola i las): 20 z dachem, 14 nierozstrzygniętych, 554 bez zabudowy. Do tego 126 dziur, które zostały między nowymi domami z rundy 54 (7 km).
+- [x] Ciemne dachy przy Rynku, 3 Maja, Wojska Polskiego, Mostowej, Młyńskiej, Kościelnej i Rajgrodzkiej: 93 dziury jeszcze raz okiem. Doszły trzy ruiny przy Wojska Polskiego (dwie obok siebie za Żabią, jedna po drugiej stronie ulicy), dwa długie budynki i duży budynek przy Młyńskiej, dom przy Rajgrodzkiej zlany z jasną drogą i kilka szop.
+- [x] 57 nowych dawnych domów, stodół i szop (2764–2820), 5 dawnych odczytów wróciło (335, 2374, 2424, 2467, 2502), 20 dawnych domów przesuniętych na swoje dachy, 5 zniknęło (528, 2286, 2287, 2300, 2483; 2286 i 2287 to jedna stodoła, teraz 2820).
+- [x] Pięć dzisiejszych domów zniknęło z „Dawniej”, bo dach z 1944 stoi w poprzek ich obrysu albo obok: 439610208 (Kościuszki), 1555086230 (Kościelna), 440049847 (Wypusty), Rajgrodzka 70, Wioślarska 20.
+- [x] 256 dawnych odczytów, które ustąpiły innym domom: 244 to drugi odczyt dachu, który ma już swój dom.
+- [x] Klonownica była „poza zdjęciami” tylko dlatego, że nikt nie dopasował klatki 641. Teraz jedenaście domów stoi na swoich dachach. „Dom w wodzie” (2483) to szerokie ramię basenu portowego na Necku: basen był w 1944 taki jak dziś.
+- [x] Łazienna na zachód od Kwaśnej: w 1944 pola, bez śladu ulicy. W „Dawniej” ulica kończy się teraz przy Kwaśnej, a dawny dom 2485 stoi na swoim miejscu.
+- [ ] Falochron i pomosty basenu na Necku znikają w „Dawniej” razem z dzisiejszymi pomostami, a zdjęcie z 1944 je pokazuje.
+- [ ] Dwa krótkie dachy na osi dzisiejszej Złotej (ok. 53.8524, 22.9730) nie zmieściły się obok ulicy; droga musiała tam biec inaczej.
+- [ ] Zdjęcia przy koszarach leżą do 9 m, a na skraju wschodnim (za Klubową w stronę Sejn) do 25 m obok mapy; poprawione tylko miejscami. Hale koszar stoją z dokładnością do ok. 5 m.
+- [ ] Szopy tartaku na Lipowcu 805–811 i domy 2279 i 2460 bez wyraźnego dachu na zdjęciu; zostają, bo znane są ze starych fotografii albo z dawnego odczytu.
+- [ ] Co to było: budynek pod ciemnym dachem 27 na 16 m na miejscu dzisiejszego urzędu przy Młyńskiej 52 (2819).

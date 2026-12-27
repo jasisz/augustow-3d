@@ -599,7 +599,7 @@ def main():
     built = dates.load()
     still = [
         (w.get("id"), Polygon([nodes[n.get("ref")] for n in w.iter("nd")])) for w, t, plan in ways
-        if w.get("id") not in z_wiezy.REPLACED and (w.get("id") in old or w.get("id") in built and dates.stood(built[w.get("id")], YEAR))]
+        if w.get("id") not in z_wiezy.REPLACED | dziury1944.OPEN and (w.get("id") in old or w.get("id") in built and dates.stood(built[w.get("id")], YEAR))]
     ghosts += [z_wiezy.market1(ghost), *z_wiezy.row6(ghost), *z_wiezy.stalls(ghost), *dluga.houses(ghost), plywalnia.pool(ghost), *kasyno.houses(ghost), *spartak.houses(ghost), *hospicjum.houses(ghost), *mlyn.houses(ghost), *sluza.houses(ghost)]
     ghosts = dziury1944.settled(ghosts, KX, KY)
     ghosts += z_wiezy.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
