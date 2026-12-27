@@ -292,7 +292,7 @@ def frame(ring):
 def gap(ghost, number, plan, r):
     """A house in a hole of the old view: a ruin on the Rynek or a main street as a white house of its height, the others by type, as their neighbours from the older surveys."""
     a, b, w, d, face, mid = plan
-    known = (f"{'Roofless walls' if r['ruin'] else 'Roof'} {r['id']} on the aerial photographs of October 1944 ({r['street']}; exposure {r['photo']}): a hole in the old view until round 54. {r['note']} "
+    known = (f"{'Roofless walls' if r['ruin'] else 'Roof'} {r['id']} on the aerial photographs of October 1944 ({r['street']}; exposure {r['photo']}): a hole in the old view until round {r.get('round', 54)}. {r['note']} "
              + ("The town was fought over in 1944 and this view shows it before the war, so the house stands here whole. " if r["ruin"] else "")
              + "Place and size are read; walls, windows, porch and roofing are a guess by type.")
     if r["high_m"] and r["high_m"] >= 6:
