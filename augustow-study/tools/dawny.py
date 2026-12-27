@@ -24,6 +24,7 @@ import sluza
 import spartak
 import plywalnia
 import dach1944
+import dziury1944
 import dates
 import dawna_stolarka
 import dawne_fronty
@@ -486,7 +487,7 @@ def clear_the_streets(root, ghosts, standing, old, metres):
     plans = {way: plan for way, plan in standing if way not in late} | {g["way"]: Polygon(metres(g["ring"])) for g in ghosts}
     for g in list(ghosts):
         number, plan = int(g["way"]) - 9_000_000_000, plans[g["way"]]
-        if not 200 <= number <= 800 or number in (287, 288, 289, 702) or covered(plan) < 2:
+        if not (200 <= number <= 800 or number >= 2000) or number in (287, 288, 289, 702) or covered(plan) < 2:
             continue
         near = [p for way, p in plans.items() if way != g["way"] and p.distance(plan) < 12]
         here = sum(p.intersection(plan).area for p in near)
@@ -502,7 +503,7 @@ def clear_the_streets(root, ghosts, standing, old, metres):
                 break
         else:
             print("no room beside the street:", number, round(covered(plan)), "m2")
-            if number >= 300:
+            if 300 <= number < 2000:                              # those read from the air later keep the place the photograph gives them
                 ghosts.remove(g)
                 del plans[g["way"]]
     return late
@@ -600,6 +601,7 @@ def main():
         (w.get("id"), Polygon([nodes[n.get("ref")] for n in w.iter("nd")])) for w, t, plan in ways
         if w.get("id") not in z_wiezy.REPLACED and (w.get("id") in old or w.get("id") in built and dates.stood(built[w.get("id")], YEAR))]
     ghosts += [z_wiezy.market1(ghost), *z_wiezy.row6(ghost), *z_wiezy.stalls(ghost), *dluga.houses(ghost), plywalnia.pool(ghost), *kasyno.houses(ghost), *spartak.houses(ghost), *hospicjum.houses(ghost), *mlyn.houses(ghost), *sluza.houses(ghost)]
+    ghosts = dziury1944.settled(ghosts, KX, KY)
     ghosts += z_wiezy.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
     ghosts += z_lotu.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
     gone = set()
@@ -609,6 +611,7 @@ def main():
         # A house that has stood since then is no hole: a lost one that merely touches it from the side leaves it alone.
         if int(g["way"]) >= 9_000_000_200:
             gone -= {way for way, shape in still if (m := Polygon(metres(list(shape.exterior.coords)))).intersects(plan) and m.intersection(plan).area < .2 * m.area}
+    gone -= dziury1944.BESIDE
     gone -= z_wiezy.BESIDE                                                                     # they share a wall with a lost house and still stand
     print("replaced by lost buildings:", sorted(gone))
     modelled = {m["target"][17:]: m["name"] for m in json.loads((HERE / "architecture.json").read_text())}
@@ -635,7 +638,7 @@ def main():
     old -= restyled
     old -= drewniane.OPEN_1944
     later |= drewniane.OPEN_1944 | dach1944.GONE
-    gone |= later | nadnetta.ABSENT | nadnetta.PATHS
+    gone |= later | dziury1944.OPEN | nadnetta.ABSENT | nadnetta.PATHS
     for way in root.iter("way"):
         if way.get("id") in nadnetta.UNPAVED:
             next(x for x in way.findall("tag") if x.get("k") == "surface").set("v", "ground")

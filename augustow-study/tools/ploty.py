@@ -57,7 +57,7 @@ def fronts(line, side, half, near):
             continue
         corners = [(line.project(Point(p)), line.distance(Point(p))) for p in plan.exterior.coords[:-1]]
         front = sorted(c for c in corners if c[1] < gap + 3.2)
-        if front[-1][0] - front[0][0] > 2:
+        if front and front[-1][0] - front[0][0] > 2:               # none: a long wall across the end of a street
             out.append([front[0][0], front[-1][0], front[0][1], front[-1][1]])
     out.sort()
     joined = []
