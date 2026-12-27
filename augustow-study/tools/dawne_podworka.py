@@ -237,6 +237,11 @@ def clear(params, seed, wooded=False, outline=None):
         gone |= {id(b) for b in yard if b["from_m"] < .6 and _plan(b).within(near) and away(b) > .6 and (b["color"] in {q["color"] for q in group} or max(b["rect_m"][1] - b["rect_m"][0], b["rect_m"][3] - b["rect_m"][2]) < 1.6)}   # a post or a gate left over
         runs.append(("fence", run))
         done.add("off")
+    for group in groups([b for b in yard if id(b) not in gone], 1.5):     # a gate whose fence is gone, or was never drawn: it would stand alone on the grass
+        t0, t1, d0, d1 = _extent(group)
+        if .8 < math.hypot(t1 - t0, d1 - d0) < 1.6 and 1.2 < max(b["to_m"] for b in group) < 2.3 and min(away(b) for b in group) > 4:
+            gone |= {id(b) for b in group}
+            done.add("off")
     for b in yard:                                                # what stays of timber goes without its enamel
         if id(b) not in gone and timber(b) and away(b) > 1.6 and max(_rgb(b["color"])) - min(_rgb(b["color"])) > 0x22:
             new_paint[id(b)] = plain

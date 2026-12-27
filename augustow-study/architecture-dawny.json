@@ -343449,18 +343449,6 @@
     },
     {
      "rect_m": [
-      1.6,
-      2.9,
-      -8.1,
-      -8.05
-     ],
-     "from_m": 0.1,
-     "to_m": 1.6,
-     "color": "#7d6a55",
-     "top": "#7d6a55"
-    },
-    {
-     "rect_m": [
       1.82,
       1.88,
       -0.154,
@@ -343632,7 +343620,7 @@
     "stairs": false
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a black timber house under a clipped roof of dark red sheet, a white window with fine bars, a glazed porch with a red roof; roses behind an iron gate and a brown lattice fence with arched tops. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, plain pickets on the line of today's fence, the boards of the fence left unpainted, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a black timber house under a clipped roof of dark red sheet, a white window with fine bars, a glazed porch with a red roof; roses behind an iron gate and a brown lattice fence with arched tops. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, plain pickets on the line of today's fence, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -347200,18 +347188,6 @@
     },
     {
      "rect_m": [
-      8.0,
-      9.2,
-      -10.1,
-      -10.0
-     ],
-     "from_m": 0,
-     "to_m": 1.9,
-     "color": "#5b4334",
-     "top": "#5b4334"
-    },
-    {
-     "rect_m": [
       -9.0,
       -8.85,
       -10.05,
@@ -347500,66 +347476,6 @@
     },
     {
      "rect_m": [
-      8.585,
-      8.615,
-      -10.12,
-      -10.101
-     ],
-     "from_m": 0.02,
-     "to_m": 1.88,
-     "color": "#382a20",
-     "top": "#382a20"
-    },
-    {
-     "rect_m": [
-      8.11,
-      8.49,
-      -10.12,
-      -10.101
-     ],
-     "from_m": 0.152,
-     "to_m": 0.76,
-     "color": "#6f523f",
-     "top": "#6f523f"
-    },
-    {
-     "rect_m": [
-      8.11,
-      8.49,
-      -10.12,
-      -10.101
-     ],
-     "from_m": 0.893,
-     "to_m": 1.748,
-     "color": "#6f523f",
-     "top": "#6f523f"
-    },
-    {
-     "rect_m": [
-      8.71,
-      9.09,
-      -10.12,
-      -10.101
-     ],
-     "from_m": 0.152,
-     "to_m": 0.76,
-     "color": "#6f523f",
-     "top": "#6f523f"
-    },
-    {
-     "rect_m": [
-      8.71,
-      9.09,
-      -10.12,
-      -10.101
-     ],
-     "from_m": 0.893,
-     "to_m": 1.748,
-     "color": "#6f523f",
-     "top": "#6f523f"
-    },
-    {
-     "rect_m": [
       7.82,
       7.88,
       2.746,
@@ -347729,7 +347645,7 @@
     "frame": "#ece6d6"
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a house between two great spruces: a broad dormer clad in red-brown shingles over a glazed porch with an orange door, a dark sheet roof; a thicket of shrubs, a green gate and red-brown boards along the road. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1939: house with a dormer. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, the boards of the fence left unpainted, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a house between two great spruces: a broad dormer clad in red-brown shingles over a glazed porch with an orange door, a dark sheet roof; a thicket of shrubs, a green gate and red-brown boards along the road. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1939: house with a dormer. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, no fence of steel, wire or concrete, the boards of the fence left unpainted, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
