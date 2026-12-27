@@ -2761,6 +2761,7 @@
 "building-osm-way-377721097": {"from":"survey","move_m":[-1.7,-0.6],"method":"moved onto its walls in the GUGiK surface model of 2025, looked at on the orthophoto of 2025"},
 "building-osm-way-377721101": {"from":"survey","move_m":[-2.2,-0.1],"method":"moved onto its walls in the GUGiK surface model of 2025, looked at on the orthophoto of 2025"},
 "building-osm-way-377722037": {"from":"register","move_m":[1.0,1.0],"method":"moved onto its walls as the land register has them, looked at on the orthophoto of 2025"},
+"building-osm-way-384184542": {"from":"survey","move_m":[0.5,2.7],"method":"moved onto its walls in the GUGiK surface model of 2025, looked at on the orthophoto of 2025"},
 "building-osm-way-430332401": {"from":"survey","move_m":[1.5,-0.1],"method":"moved onto its walls in the GUGiK surface model of 2025, looked at on the orthophoto of 2025"},
 "building-osm-way-430332407": {"from":"register","move_m":[0.8,-1.2],"method":"moved onto its walls as the land register has them, looked at on the orthophoto of 2025"},
 "building-osm-way-430332421": {"from":"register","move_m":[0.8,-1.2],"method":"moved onto its walls as the land register has them, looked at on the orthophoto of 2025"},

@@ -7141,8 +7141,8 @@
    "finish": {
     "family": "timber",
     "type": "drewniany",
-    "wall_color": "#66593f",
-    "roof_color": "#6a6256",
+    "wall_color": "#7d8f93",
+    "roof_color": "#9ea0a1",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
