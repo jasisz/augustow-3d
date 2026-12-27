@@ -26,7 +26,7 @@ def maja22(p):
     p.update(eave_m=7.7, storeys=[], front=dict(doors=[]), roof=dict(overhang_m=.4, parts=[dict(kind="gable", ridge="parallel", ridge_m=10.6)]),
              quiet_sides=dict(levels=[dict(sill_m=1.3, height_m=1.6, width_m=1.05), dict(sill_m=4.9, height_m=1.6, width_m=1.05)], seed=2692, frame="#ece6d6"))
     b = [c for t, y in ((1.7, 4.9), (5.4, 4.9), (5.4, 1.3)) for c in _sash(F, t, 1.05, y, y + 1.6)]
-    p["blocks"] = b + [on(F, 1.0, 2.3, .15, 2.75, "#f0e6d0", out=.03), on(F, 1.1, 2.2, .15, 2.6, "#5b4334", out=.05)]
+    p["blocks"] = b + [on(F, 1.0, 2.3, .15, 2.75, "#f0e6d0", out=.065), on(F, 1.1, 2.2, .15, 2.6, "#5b4334", out=.08)]
     p["colors"] = dict(p["colors"], frame="#ece6d6", door="#5b4334")
     return p
 

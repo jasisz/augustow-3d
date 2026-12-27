@@ -34,7 +34,7 @@ params = {
               "pilasters"?: [offset_m, ...], "bracket"?: true, "cover"?: true,          # accent strips, beam below, slab above
               "low_m"?, "high_m"?,                                                      # a fin: an upright accent strip
               "sills_m"?: [...], "steps"?: 4}],      # own sills (staircase landings), steps in front of a door
-  # a window also takes "arched"?, "surround"? and "lintel"? as in town_house; a roundel is a disc of width_m centred at sill_m
+  # a window also takes "arched"?, "surround"?, "lintel"? and "bars"? as in town_house, a door or a gate "color"? and "panels"?; a roundel is a disc of width_m centred at sill_m
   # ("half"?: true for a semicircle standing on it) in the glass colour or its own "color", with a trim ring of frame_m
   "caps"?: [{"t_m", "d_m", "base_m", "width_m", "height_m", "kind": "onion" | "spire" | "chimney", "color"?, "top_m"?: 0, "overhang_m"?: 0.2, "octagon"?: true,
              "drum_m"?: 2.0, "drum_color"?, "openings"?: {"width_m", "height_m", "color", "sill_m"?}, "finial"?}],                                    # a helm or onion on an optional drum
@@ -361,7 +361,9 @@ def _window(st, side, at, wall, width, sill, height, offset=0.03, spec=None):
 
 
 def _glazing(st, panel, width, sill, height, offset=0.03, spec=None):
-    st.opening(panel, panel.length / 2, width, sill, height, dict(spec or {}, bars=False), frame=0.09, offset=offset)
+    st.opening(panel, panel.length / 2, width, sill, height, dict(spec or {}, bars=bool((spec or {}).get("bars"))), frame=0.09, offset=offset)
+    if (spec or {}).get("bars"):
+        return
     panes = 3 if width >= 2.1 else 2 if width >= 1.1 else 1
     for k in range(1, panes):
         f = 0.5 + (k / panes - 0.5) * width / panel.length
@@ -399,8 +401,8 @@ def _stack(st, spec, sills):
         width, height = spec.get("width_m", 1.3), spec.get("height_m", 2.3)
         low = float(spec.get("sill_m", 0.15))
         panel = st.panel(side, at, wall_at(low + 1), width + 1.0)
-        st.opening(panel, panel.length / 2, width, low, height, dict(no_sill=True), frame=0.1, offset=0.06,
-                   color="#1b1c1e" if kind == "gate" else spec.get("color", st.door))
+        st.opening(panel, panel.length / 2, width, low, height, dict(no_sill=True, panels=spec.get("panels")), frame=0.1, offset=0.06,
+                   color=spec.get("color", "#1b1c1e" if kind == "gate" else st.door))
         count = int(spec.get("steps", 0))
         for k in range(count):
             st.block(side, at, wall_at(low + 1), k * 0.3, (k + 1) * 0.3, width + 0.8, -SINK_M, low * (count - k) / count, st.stone)
@@ -417,7 +419,7 @@ def _stack(st, spec, sills):
             st.surfaces.face(st.sheet, [f(at + s * (width / 2 + 0.14), out + 0.14, low + height - 0.1), f(at, out + 0.14, peak + 0.04),
                                         f(at, out - 2.5, peak + 0.04), f(at + s * (width / 2 + 0.14), out - 2.5, low + height - 0.1)])
         panel = st.panel(side, at, wall, width + 0.4)
-        st.opening(panel, panel.length / 2, width * 0.66, low + 0.25, height - 0.4, dict(no_sill=True, bars=False), frame=0.07,
+        st.opening(panel, panel.length / 2, width * 0.66, low + 0.25, height - 0.4, dict(no_sill=True, bars=bool(spec.get("bars"))), frame=0.07,
                    offset=out)
         return
     if kind == "roundel":
@@ -438,7 +440,7 @@ def _stack(st, spec, sills):
         wall = wall_at(sill + 0.6)
         if kind == "window":
             _window(st, side, at, wall, spec.get("width_m", 1.5), sill, spec.get("height_m", 1.4), spec.get("out_m", 0.03),
-                    {k: spec[k] for k in ("arched", "surround", "lintel") if k in spec})
+                    {k: spec[k] for k in ("arched", "surround", "lintel", "bars") if k in spec})
         elif kind == "stair":
             # A landing: two narrow windows with a painted field between them and a wider one beside, as the viewer reads it.
             unit, right = spec.get("width_m", 2.6) / 26, 1 if side in ("front", "right") else -1

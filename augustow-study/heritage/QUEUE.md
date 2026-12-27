@@ -824,3 +824,17 @@ Decyzje z uzasadnieniem: heritage/dates-powojenne.json. Dawne postacie: tools/po
 - [x] Nasza późna data była zła: Partyzantów 30, Turystyczna 11 i 15 oraz długi magazyn przy Kościuszki stoją na zdjęciach z 1944.
 - [ ] Do decyzji: drewniane domy zostawione w „Dawniej” dla ich dawnej formy, choć w 1944 był tam pusty grunt: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61, Lelewela 3 oraz lista „timber houses dated as post-war, kept all the same”, którą wypisuje tools/dawny.py.
 - [ ] Pomogłyby dawne zdjęcia: 3 Maja 5, 15 i 40, Wojska Polskiego 13, Kościelna 2 i 4, Młyńska 11.
+
+## Runda 49: „Dawniej” oglądane z ulicy (2026-12-27)
+
+Każdy obejrzany dom z wynikiem: heritage/sprawdzone-dawniej.json (cztery pierzeje Rynku i jedenaście ulic). Zbiór budynków i dzisiejsze modele bez zmian.
+
+- [x] Jedna reguła dla wszystkich domów pokazanych w kolorze (tools/dawna_stolarka.py): każde okno ma skrzydła i szczeblinę, szerokie szyby sklepów są podzielone na dwa zwykłe okna, białe, stalowe i szklane drzwi są z desek z płycinami, bramy mają drewniane wrota, balustrady są żelazne, a jaskrawe tynki i blachy spokojniejsze. Znikają okna dachowe, tabliczki z numerami i płoty z ciemnej blachy.
+- [x] Silnik: okno z `"bars": true` i drzwi z `"panels": true` w przepisach `town_house` i `estate_block`; bez tych słów nic się nie zmienia.
+- [x] Ręcznie (tools/dawne_ulice.py) 23 domy, między innymi Rynek 30 (wrota zamiast garażu), 3 Maja 27 (okna zamiast witryny z daszkiem) i 30 (bez nadbudówki), Wojska Polskiego 2 i 5, Rynek 11a i 11b, Młyńska 36, Kilińskiego 11, Sienkiewicza 24 (dom bez winobluszczu, front zgadnięty).
+- [x] Drzwi balkonowe w facjatach (3 Maja 19 i dom na miejscu nr 23) stały na parterze przed oknami, bo przepis stawia każde drzwi na ziemi; w „Dawniej” są teraz na piętrze.
+- [x] tools/nowe_w_dawnym.py porównuje bryłę bez farb i stolarki, bo te ma teraz każdy dom inne niż dziś.
+- [x] Barwy i podział okien są zgadnięte wszędzie; bryła, piętra i otwory domów przy Rynku 2–16, 22 i 26 oraz na rogu Mostowej pochodzą z dawnych zdjęć i pocztówek i zostały. Tam, gdzie farba jest już dobrana do dawnego zdjęcia, znana albo pod opieką konserwatora (Halicki, dom Turka), jej nie ruszamy. Jacht-klub, Biały Domek, Dom Turysty i dworzec mają własne szerokie okna i zostały bez zmian.
+- [ ] Do decyzji właściciela, nietknięte: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61, Lelewela 3.
+- [ ] Pytanie do starych zdjęć: Partyzantów 6 (biała facjata z oknem balkonowym) i 21 (oszklony ganek), 3 Maja 27 (parter), Sienkiewicza 24 (front pod winobluszczem).
+- [ ] Poza głównymi ulicami, do przejrzenia przy okazji: domy zostawione świadomie w dzisiejszych barwach (lista `STILL` w tools/drewniane.py) mają nadal jaskrawe blachy, tuje i płotki, na przykład Limanowskiego, Prądzyńskiego i Kozi Rynek; okno dachowe przy Tartacznej 26, płotek śniegowy przy Waryńskiego.
