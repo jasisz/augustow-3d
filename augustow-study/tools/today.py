@@ -21083,7 +21083,7 @@ def _rajgrodzka_west(h):
         "31": [("+boards", 0.0, 8.0, 1.4, "#7a5238", "#d3bd84", "#d3bd84", 0.35)],
         "32": [("bars", 0.2, 10.4, 1.3, "#8a5a44", "#7a5040", None, 0), ("hedge", 1.0, 4.4, 1.5, "#5f7f46", "#6a8a4e", None, 0, -0.1)],
         "33": [("bars", 4.2, 9.2, 1.4, "#8a4538", "#7a3a30", stone, 0.25), ("mesh", -6.0, -0.6, 1.2, "#4a7a5c", "#4a7a5c", None, 0), ("hedge", -6.0, -0.6, 1.6, clipped, light_top, None, 0, 0.3)],
-        "34": [("bars", 0.1, 7.0, 1.3, "#4f7f5f", "#4f7f5f", None, 0), ("hedge", -6.0, -0.5, 2.0, "#4f6b3a", "#66824a", None, 0, 0.2)],
+        "34": [("bars", 0.1, 11.6, 1.3, "#5a9a7c", "#5a9a7c", None, 0), ("bars", 11.75, 13.4, 1.4, "#5a9a7c", "#5a9a7c", None, 0), ("hedge", -6.0, -0.5, 2.0, "#4f6b3a", "#66824a", None, 0, 0.2)],
         "35": [("bars", 0.4, 8.6, 1.35, "#6a4a3c", "#6a4a3c", stone, 0.25)],
         "36": [("hedge", -3.0, 6.2, 3.5, "#4f6b3a", "#5f7a44", None, 0)],
         "38a": [("hedge", 0.0, 10.0, 2.2, "#4f6b3a", "#66824a", None, 0)],
@@ -21473,7 +21473,7 @@ def _rajgrodzka_west(h):
         "gable", plinth=1.2, verge_m=0.35, flat=[(0, 4.4, 9.8, 12.7, 7.5)], chim=[(4.4, 5.8, 11.2)], lows=[2.0, 5.0], side="b", more=thirtythree)
 
     def thirtyfour(o):
-        wall, tin, sea = "#ebeae5", "#b04a3e", "#4f9a92"
+        wall, tin, sea = "#ebeae5", "#a5564c", "#4f9a92"
         o.block(3.4, 6.8, -1.1, 0.1, -0.5, 2.75, sea)
         o.box("front", -1.1, 3.35, 6.85, 0, 0.04, -0.4, 0.25, "#a39c90")
         for a, b in ((3.5, 4.4), (5.8, 6.7)):
@@ -21487,15 +21487,15 @@ def _rajgrodzka_west(h):
             _sash(o, s, t, -0.95, -0.15, 1.3, 2.5, 2, 2, white, "#c9cfcd")
         _slab(o, 3.15, 7.05, -1.45, 0.3, 2.85, 3.35, tin, 0.12)
         for a, b in ((1.3, 2.8), (7.6, 9.1)):
-            o.box("front", 0, a - 0.14, b + 0.14, 0, 0.04, 1.0, 2.9, sea)
+            o.box("front", 0, a - 0.2, b + 0.2, 0, 0.03, 0.94, 2.96, "#4a9474")      # a thin green edge round broad white casings
+            o.box("front", 0, a - 0.14, b + 0.14, 0, 0.045, 1.0, 2.9, "#f0efeb")
             _sash(o, "front", 0, a, b, 1.12, 2.78, 3, 1, white, bar=0.1)
             o.box("front", 0, a, b, 0.05, 0.1, 2.2, 2.3, white)
-        o.box("front", 0, 0, 10.1, 0, 0.05, 0.3, 0.42, sea)
         o.body(0, 4.5, 7.2, 11.4, 3.5, plinth_m=0.4, color=wall, pattern="timber")
         _slab(o, -0.1, 4.6, 7.0, 11.6, 5.1, 3.7, tin, 0.14, floor=3.4, wall=wall)
         o.text("front", 0, 9.6, 1.9, 0.25, "34", "#3f3d3c", out=0.05)
-    dom("34", "Biały dom z turkusowym gankiem", "#ebeae5", "#b04a3e", "#a39c90", (0, 10.1, 0, 7.2, 3.6, 7.0),
-        "a low white boarded house under a red sheet roof with a yellow brick chimney in the middle; before it stands a glazed porch in turquoise boards with a white double door, and the windows have turquoise casings.", f"the front and the right gable ({sept}).", log,
+    dom("34", "Biały dom z turkusowym gankiem", "#ebeae5", "#a5564c", "#a39c90", (0, 10.1, 0, 7.2, 3.6, 7.0),
+        "a low white boarded house under a red sheet roof with a yellow brick chimney in the middle; before it stands a glazed porch in turquoise boards with a white double door, and a thin green line runs round the white casings of the windows; a mint-green steel fence with a gate at the right.", f"the front and the right gable ({sept}).", log,
         "gable", skin="timber", plinth=0.35, chim=[(4.9, 3.9, 7.9)], lows=[1.2], side="lb", flue="#c2a56a", more=thirtyfour)
 
     # --- 35: the yellow house with the giant triangular roof

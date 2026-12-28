@@ -6,6 +6,7 @@ and a roof some metres off its outline for a neighbour's."""
 import json
 from pathlib import Path
 
+import kwasna
 import powojenne
 
 _HERITAGE = Path(__file__).resolve().parents[1] / "heritage"
@@ -49,6 +50,8 @@ def zygmuntowska66(p):
 
 
 BEFORE = {
+    "247161232": (lambda p: dict(p, blocks=[dict(b, to_m=2.2) if b["to_m"] == 1.9 else b for b in p["blocks"]]), None, "In the old view the porch of boards stands 30 cm higher, so that its top does not fall in with the yard fence that runs up to it. Today: "),
+    "250081598": (kwasna.przed3, None, "The old view has it as a low timber house, without the fields of slanting boards and the storey over its garden wing, both of our time by their look; this is a guess. Today: "),
     "250115284": (zygmuntowska66, None, "The old view leaves out the low posts of today's garden. Today: "),
     "244854922": (nadrzeczna47, None, "The old view has pairs of narrow windows for the broad panes of today, a guess after the neighbours, and none in the roof. Today: "),
     "250105484": (zygmuntowska59, None, "The old view leaves out the lean-to under striped sheet and the lamps before the house. Today: "),

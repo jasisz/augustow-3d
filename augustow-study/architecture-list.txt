@@ -2561,7 +2561,7 @@ building-osm-way-248212767 f8f2a2320fd2 Dom bliźniaczy, ul. Raginisa 15
 building-osm-way-248213772 c9f4a93f482a Dom z gankiem i pracownią, ul. Raginisa 24
 building-osm-way-248213773 a136b547b52d Dom, ul. Raginisa 22
 building-osm-way-248213774 afdd5e71243b Dom bliźniaczy, ul. Raginisa 12
-building-osm-way-248213775 476babab9df5 Dom bliźniaczy, ul. Raginisa 16
+building-osm-way-248213775 e0378a97bab5 Dom bliźniaczy, ul. Raginisa 16
 building-osm-way-248213776 a9a139c1a220 Dom bliźniaczy, ul. Raginisa 14
 building-osm-way-248213778 4f96783b2779 Dom z bali, ul. Raginisa 8
 building-osm-way-248213780 074dcf8d9850 Dom, ul. Raginisa 20
@@ -2623,7 +2623,7 @@ building-osm-way-250081594 2c352f7b35f2 Żółty dom z ukośnym dachem i garaże
 building-osm-way-250081595 e27a60153d0c Jasnożółty dom z loggią, ul. Kościuszki 18
 building-osm-way-250081596 552acc1f274e Dom dwurodzinny, ul. Kwaśna 1A
 building-osm-way-250081597 f5b702383ea8 Dom bliźniaczy, ul. Łazienna 34
-building-osm-way-250081598 207c8a8325a6 Dom, ul. Kwaśna 3
+building-osm-way-250081598 492824572f0b Dom z polami desek w jodełkę, ul. Kwaśna 3
 building-osm-way-250081599 cfff878b7d65 Dom, ul. Łazienna 48
 building-osm-way-250081600 adf43e970ebd Dom bliźniaczy, ul. Łazienna 54
 building-osm-way-250081601 a5171c48a4be Dom bliźniaczy, ul. Łazienna 38
@@ -3916,7 +3916,7 @@ building-osm-way-439610179 eecb0a30cd4f Biała połowa bliźniaka z czerwonym pa
 building-osm-way-439610183 0982aa8b0e42 Warsztat pod białym dachem, ul. Kopernika
 building-osm-way-439610190 e3c44ec1a01f Dom z białych bloczków pod faliście blaszanym dachem, ul. Porzeczkowa 24
 building-osm-way-439610192 ca037cd2adf6 Szałwiowa połowa bliźniaka, ul. Rajgrodzka
-building-osm-way-439610193 f0cd8c92056f Biały dom z turkusowym gankiem, ul. Rajgrodzka 34
+building-osm-way-439610193 b49a45aa8044 Biały dom z turkusowym gankiem, ul. Rajgrodzka 34
 building-osm-way-439610195 28abb34094b5 Dom z kolumnowym gankiem i tympanonem, ul. Rajgrodzka 121, prawa część
 building-osm-way-439610196 a17c1e175696 Kremowy dom z białą boniowaną ramą i drewnianymi gankami, ul. Jabłoniowa 3
 building-osm-way-439610198 8605cf8605ce Różowy dom z garażem pod długim dachem, ul. Jagodowa 27
@@ -4659,10 +4659,10 @@ building-osm-way-440236243 fb7ce479173a Biały domek z oszkloną werandą, ul. O
 building-osm-way-440236244 dea14a61d4c9 Domek z szarym sidingiem za szpalerem tui, ul. Wiklinowa 18
 building-osm-way-440236245 f7e28843ed44 Szary dom na rogu za żywopłotem, ul. Waryńskiego 79 na rogu Perstuńskiej
 building-osm-way-440236246 3ab9bfa01b73 Pistacjowy dom z balkonem wokół narożnika, ul. Perstuńska 6
-building-osm-way-440236251 4e562d0c8c7e Czerwony drewniany dom pod brązową blachą, ul. Jaćwieska 5
+building-osm-way-440236251 968d193d8791 Czerwony drewniany dom pod brązową blachą, ul. Jaćwieska 5
 building-osm-way-440236253 9d3bef8e65c0 Biały dom na pistacjowym parterze, ul. Wrzosowa 40
 building-osm-way-440236255 2569b48d0bff Oficyna za Rynkiem Zygmunta Augusta 2
-building-osm-way-440236258 b9a995ca4a1a Niebieski drewniany dom, ul. Jaćwieska 12
+building-osm-way-440236258 40b418cd470a Niebieski drewniany dom, ul. Jaćwieska 12
 building-osm-way-440236260 7d7b398ebf33 Dom z rdzawych desek z loggią w szczycie, ul. Malinowa, róg Nowomiejskiej
 building-osm-way-440236263 8c1657abd7ca Narożna połowa bliźniaka, aleja Jana Pawła II 12
 building-osm-way-440236265 08185777459b Brązowy dom z dobudowanym piętrem, ul. Nadbrzeżna
@@ -4696,7 +4696,7 @@ building-osm-way-440236302 a91b14e5b048 Beżowy dom za żywopłotem z tui, ul. R
 building-osm-way-440236303 ee698495aabf Garaże i warsztat za domami, ul. Żywiczna
 building-osm-way-440236304 fe6a51942ecb Zielony dom z bali z ciemnym gankiem, ul. Grzybowa 4
 building-osm-way-440236306 b32e376f2192 Dom za garażem z tarasem na dachu, ul. Perstuńska 1
-building-osm-way-440236307 0a703fbe6783 Seledynowy drewniany dom z długim gankiem, ul. Jaćwieska 7
+building-osm-way-440236307 1c5905fedb74 Seledynowy drewniany dom z długim gankiem, ul. Jaćwieska 7
 building-osm-way-440236310 febb73e54354 Brązowy dom z desek z lukarną nad wejściem, ul. Bobrowa 1a
 building-osm-way-440236311 81b018612247 Ochrowy drewniany dom w dwóch skrzydłach pod czerwoną blachą, ul. Jasna
 building-osm-way-440236313 b13ed91dcb75 Kremowy dom ze stromym szczytem i gankiem, ul. Wiejska
@@ -4739,7 +4739,7 @@ building-osm-way-440236381 388a3f9c655d Dom pod czarną dachówką za szpalerem 
 building-osm-way-440236382 f04a08df4de2 Piętrowa oficyna za Rynkiem Zygmunta Augusta 33
 building-osm-way-440236383 1ad20b067fe2 Biały dom pod czerwoną dachówką, w głębi przy ul. Nowomiejskiej 52
 building-osm-way-440236385 4a19fedc2b53 Miętowy dom z drewnianym balkonem i studnią, ul. Arnikowa 42
-building-osm-way-440236386 d4b93d11b932 Rudobrązowy drewniany dom z oszklonym gankiem, ul. Jaćwieska 6
+building-osm-way-440236386 5027805769c7 Rudobrązowy drewniany dom z oszklonym gankiem, ul. Jaćwieska 6
 building-osm-way-440236388 dba54a287648 Drewniany dom z gankiem na słupach, ul. Bobrowa 12
 building-osm-way-440236390 112259c563aa Garaże pod murem z pustaków, ul. Straży Leśnej 8
 building-osm-way-440236391 32dd700931ab Dom z ceglanych pustaków pod trzema szczytami, ul. Włościańska 7
@@ -5076,7 +5076,7 @@ building-osm-way-440237482 850607d867d7 Ceglastoczerwony dom ze ściętym szczyt
 building-osm-way-440237488 a126910624de Biały domek pod niebieskim dachem za świerkami, ul. Waryńskiego
 building-osm-way-440237492 c8e1b49bcb3e Musztardowy dom z trójkątnymi oknami na poddaszu, ul. Bobrowa 14
 building-osm-way-440237494 71ef6869754c Szarobeżowy dom z ceglastym pasem pod dachem, ul. Wrzosowa 87
-building-osm-way-440237496 bd4968cdd5fb Czarna drewniana chata z oszkloną werandą, ul. Jaćwieska 4
+building-osm-way-440237496 a22838716ec0 Czarna drewniana chata z oszkloną werandą, ul. Jaćwieska 4
 building-osm-way-440237498 d3dd2f9d2230 Dom z bielonych pustaków z tarasem na przybudówce, ul. Bystra 3
 building-osm-way-440237501 aade4b500e1f Biały dom z naczółkowym dachem i wysokim kominem, ul. Rajgrodzka 86
 building-osm-way-440237503 2ce3998a5975 Czerwony drewniany domek w głębi podwórza, ul. Emilii Plater

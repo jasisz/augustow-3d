@@ -11785,6 +11785,10 @@
  "surveyed_cover_file": "city/cover-dawny.json",
  "gone_ways": [
   {
+   "way": "1192609980",
+   "evidence": "Wojska Polskiego 53c: no such house. The outline is almost empty on the laser scan of May 2025 (up to 2 m), and Street View of October 2023 shows only low sheds and stacked firewood behind a board fence there."
+  },
+  {
    "way": "217424476",
    "evidence": "The rear strip of the block at 3 Maja 39, drawn twice too deep on the map; the whole block is modelled on way 440237139 (tools/flota.py)."
   },

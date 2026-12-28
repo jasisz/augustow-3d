@@ -24,6 +24,18 @@ def entries(h):
     def posts(t0, t1, n, d, wall, bars, top=None, wide=.5, high=1.6, picket=.18):
         return [*(dict(rect_m=[t0 + (t1 - t0) * k / n - wide / 2, t0 + (t1 - t0) * k / n + wide / 2, d - wide / 2, d + wide / 2], from_m=-.1, to_m=high, color=wall, top=top or wall) for k in range(n + 1)), dict(rect_m=[t0, t1, d - .12, d + .12], from_m=-.1, to_m=.3, color=wall, top=top or wall), *rail(t0, t1, d, .3, high - .5, bars, picket)]
 
+    def porch16():
+        """Number 16: the stair along the left wall and the entrance at its top; the little roof is measured (from 2.3 to 6 m behind the front, 1.6 m wide, 5.4 to 6 m up)."""
+        wall, clad, door, tile, step, bars = "#dfdfc0", "#6b4c3e", "#3f2c26", "#45484b", "#a8a59f", "#2f3033"
+        b = [dict(rect_m=[-1.35, 0, -.75 + .29 * k, -.44 + .29 * k], from_m=-.3, to_m=.2 * (k + 1), color=step, top="#b8b5af") for k in range(13)]
+        b += [dict(rect_m=[-1.45, 0, 3.0, 6.0], from_m=-.3, to_m=2.65, color=wall, top=step), dict(rect_m=[-1.4, 0, 3.75, 5.9], from_m=2.65, to_m=5.25, color=wall, top=wall), dict(rect_m=[-1.45, -1.2, 3.7, 5.95], from_m=2.65, to_m=5.25, color=clad, top=clad, pattern="brick")]
+        b += [dict(rect_m=[-1.1, -.15, 3.68, 3.75], from_m=2.65, to_m=4.8, color="#2f211d", top=door), dict(rect_m=[-1.02, -.23, 3.64, 3.68], from_m=2.7, to_m=4.72, color=door, top=door)]
+        b += [dict(rect_m=[-1.72, 0, 2.3, 6.15], from_m=5.2, to_m=5.34, color="#5a4438", top=tile)] + [dict(rect_m=[-1.72 + .2 * k, 0, 2.3 + .2 * k, 6.15], from_m=5.34 + .1 * k, to_m=5.45 + .1 * k, color=tile, top=tile) for k in range(7)]
+        for k in range(13):
+            b.append(dict(rect_m=[-1.42, -1.39, -.62 + .29 * k, -.59 + .29 * k], from_m=.2 * (k + 1), to_m=.2 * (k + 1) + .95, color=bars, top=bars))
+        b.append(dict(shape="loft", axis="d", rect_m=[-1.43, -1.38, -.65, 2.95], from_m=1.05, to_m=3.7, ends_m=[[-1.43, -1.38, 1.05, 1.13], [-1.43, -1.38, 3.53, 3.61]], caps=[True, True], color=bars, top=bars))
+        return b
+
     # ---- odd side
     wh = "#e9e8e4"
     vine = ("#4f7a2f", "#5f8a35", "#6f9a42", "#456b2a")
@@ -60,7 +72,7 @@ def entries(h):
              blocks=[dict(rect_m=[hi[0], hi[1], -.25, .6], from_m=1.6, to_m=7.6, color=wall, top=wall), dict(rect_m=[hi[0], hi[1], -.25, .6], from_m=-.1, to_m=1.6, color=base, top=base), *({**x, "rect_m": [x["rect_m"][0], x["rect_m"][1], x["rect_m"][2] - .25, -.2]} for y in (2.6, 5.6) for x in flat_opening(sum(hi) / 2, 1.6, y, y + 1.4, G, W)), *flat_opening(lo[0] + (lo[1] - lo[0]) * .3, 1.8, 3.4, 4.8, G, W), *flat_opening(lo[0] + (lo[1] - lo[0]) * .75, 2.0, 3.4, 4.8, "#8d6a50", "#6b4034"), *flat_opening(lo[0] + (lo[1] - lo[0]) * .3, 2.6, .1, 2.2, "#3a302c", "#5a3a30"), *foliage([(lo[0] + (lo[1] - lo[0]) * .5 - .5, lo[0] + (lo[1] - lo[0]) * .5 + .5, 0, 5.2)], d=-2.0, size=.5, colors=("#4f7a35", "#5f8a40", "#456b2f")), *posts(-1, w, 3, -11.5, "#a5584a", "#2f2c2b", wide=.6)])
     te = "#c98a63"
     half("248213788", "18", 10.7, 14.0, "a terracotta house on a base of red clinker, white windows; timber posts and braces carry two corner balconies at the left under a far-flung dark roof, a small gabled dormer on top.", te, "#a5553f", wins=(3.2, 7.6), width=1.8, balconies=((-1.0, 4.6, (3.0, 5.75)),), metal="#3a2a26", posts="#4d302a", canopy=True, side=te, roofing="#4d3a36", name="Dom", attic=False, over=1.0, ground_wins=(7.6,), blocks=[*posts(-1, 10.5, 4, -11.0, "#b5573f", "#2f2c2b", wide=.6)])
-    half("248213775", "16", 8.2, 10.0, "the left half of a pair: pale lime-cream, two iron balconies with bowed bars, a long outside stair on the left side, silicate posts with scrolled gates.", "#dfdfc0", "#c9c6a9", wins=(2.4, 5.8), width=1.8, balconies=((1.2, 8.0, (5.75,)), (4.6, 8.6, (3.0,))), metal="#2f3033", frame=W, roofing="#5a4a45", attic=False, over=.3, blocks=posts(-4, 8, 4, -10.5, "#d5d2c9", "#2f3033", wide=.55))
+    half("248213775", "16", 8.2, 10.0, "the left half of a pair: pale lime-cream, two iron balconies with bowed bars, a long stair of granite along the left side up to a brown door under a small hipped roof of graphite tiles, silicate posts with scrolled gates.", "#dfdfc0", "#c9c6a9", wins=(2.4, 5.8), width=1.8, balconies=((1.2, 8.0, (5.75,)), (4.6, 8.6, (3.0,))), metal="#2f3033", frame=W, roofing="#5a4a45", attic=False, over=.3, blocks=[*posts(-4, 8, 4, -10.5, "#d5d2c9", "#2f3033", wide=.55), *porch16()], facades=dict(left=dict(openings=[dict(at_m=8.2, width_m=1.2, sill_m=y, height_m=1.3, frame=W) for y in (3.7, 6.4)])))
     half("248213776", "14", 8.4, 10.0, "the right half of a pair: raw grey plaster, white windows, a bowed iron balcony, rhododendrons along the base.", "#c5c3bd", "#b0ada5", wins=(2.2, 6.2), width=1.7, balconies=((.4, 7.0, (5.75,)),), metal="#2f3033", frame=W, roofing="#5a4a45", over=.3, blocks=[*foliage([(1.0, 8.0, 0, 1.6)], d=-1.4, size=.5, colors=vine), *posts(0, 8, 2, -10.5, "#b5aa98", "#2f3033", wide=.55)])
     half("248213774", "12", 9.5, 11.9, "the left half of a pair, left in grey plaster behind a self-sown tree, its fence of buff brick and timber sunk in creeper.", "#b5b0a5", "#a5a095", wins=(2.6, 6.8), width=1.7, roofing="#5a4a45", over=.3, blocks=[*posts(-1, 9, 3, -10.5, "#c5915f", "#8d5a3a", wide=.5), *foliage([(-1, 9, 0, 1.4)], d=-11.0, size=.5, colors=vine)])
     ly = "#dfd183"
