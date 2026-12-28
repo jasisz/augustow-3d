@@ -1,4 +1,4 @@
-"""Roofs and ruins of October 1944 that had no building in the old view, and lost houses moved onto the roofs they were read from (rounds 54 and 55).
+"""Roofs and ruins of October 1944 that had no building in the old view, and lost houses moved onto the roofs they were read from (rounds 54, 55 and 56).
 
 The old view was laid over the photographs street by street, from the Rynek outwards. Each place looked at, also the open ones, is in heritage/sprawdzone-dziury1944.json;
 what became of it is in heritage/roofs-1944-dziury.json: `roofs` (new houses), `moved` (number of a lost house of the older surveys, whose keys repeat -> its corners read again) and `tower` (key of

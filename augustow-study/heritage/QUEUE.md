@@ -742,7 +742,8 @@ Wynik każdego miejsca: heritage/sprawdzone-miejsca.json, „czesci” i „otwa
 - [x] Odwrotnie: obrysy i modele na pustym terenie. 15 obrysów usuniętych (tools/roofs.py, `GONE`), modele przycięte do tego, co stoi.
 - [x] Długa oficyna za Rynkiem 13 (440236339): ściana od parkingu jest na zdjęciu naprawdę ślepa, od podwórza ma równy rząd okien i drzwi pod daszkami.
 - [x] „Dawniej”: ukośne stalowe płoty rozpoznawane po linii, a nie po prostokącie (tools/dawne_fronty.py). Dziesięć domów, które wyglądają na zbudowane długo po wojnie, a w 1944 stał tam tylko dach podobnego kształtu, są pokazane na biało.
-- [ ] Oficerski Yacht Club: narożników nie widać z żadnej ulicy ani z Look Around, pomogłyby zdjęcia z przystani. Raginisa 16: daszek nad bocznymi schodami znany tylko z pomiaru, w modelu go nie ma.
+- [ ] Oficerski Yacht Club: narożniki widać tylko z jeziora, na jednej panoramie z łodzi (wrzesień 2022), między drzewami i niewyraźnie; pomogłyby zdjęcia z przystani.
+- [x] (runda 56) Raginisa 16: schody i ganek z daszkiem z lewej strony widać z ulicy (wrzesień 2024), są w modelu.
 - [ ] Większość okien skrzydeł w podwórkach jest zgadnięta według reszty domu i tak opisana.
 
 ## Runda 47: wiek domów z mapy rewitalizacji i ze zdjęć lotniczych (2026-12-26)
@@ -757,7 +758,7 @@ Wszystkie decyzje z uzasadnieniem: heritage/dates-gpr.json; tych domów nie trze
 - [ ] Rozstrzygnęła tylko mapa, zdjęcia nic nie mówią: Kopernika 25, Wojska Polskiego 17, Wierzbna 1, Łazienna 2, Skorupki 15, Kilińskiego 5, Ludowa 13, Limanowskiego 3 (przednia część), Saperów 7 i dwa budynki w podwórzach (1106006117, 439610300). Pomogłyby zdjęcia właścicieli.
 - [ ] Nierozstrzygnięte: Wojska Polskiego 26 (równy, jasny grunt albo matowy dach; mapa podaje 2003–2011), 3 Maja 26 (nowy dom czy nadbudowany), Saperów 10, Retmańska 2, Armii Krajowej 14.
 - [ ] Polna 3 (rejestr: XIX/XX w.): na zdjęciach z 1944 nie widać tam dachu. Rejestr ma pierwszeństwo, ale może to dom przeniesiony.
-- [ ] Mapa zamieniła chyba dwa domy przy al. Wyszyńskiego: 198310970 (rejestr: ok. 1900) i 198310971 (blok po wojnie).
+- [x] (runda 56) Mapa nie zamieniła dwóch domów przy al. Wyszyńskiego: 198310970 to nr 4 z żółtej cegły, 198310971 to nr 6, piętrowy blok po wojnie. Tak stoją na zdjęciu z ulicy z września 2024.
 
 ## Runda 48: powojenne domy w „Dawniej” (2026-12-27)
 
@@ -797,7 +798,8 @@ Obejrzane z ogrodem i podwórzem: wszystkie 508 domów pokazanych w kolorze, kt�
 - [x] 22 domy mają w „Dawniej” inną nazwę, bo dzisiejsza mówiła o płocie, żywopłocie, tujach albo farbie, których tam nie ma.
 - [x] Rozstrzygnięte 2026-12-27: Limanowskiego 6 i 36, Proletariacka 10, Waryńskiego 61 i Lelewela 3 zniknęły z „Dawniej”, bo na zdjęciu z 1944 jest tam pusty grunt (`OPEN_1944` w tools/drewniane.py).
 - [ ] Zgadnięte drzwi, których dziś nie widać: Zygmuntowska 17 (za cisami), Myśliwska 13 (za winoroślą).
-- [ ] Pytania do starych zdjęć: Kwaśna 3 (pole desek w jodełkę), Rajgrodzka 34 i Zarzecze 20 (turkusowe ganki), Kolejowa 10 (zielone oprawy okien), Jaćwieska 12 (niebieskie deski): czy te farby są sprzed wojny.
+- [x] (runda 56) Kwaśna 3: jodełka to okładzina z naszych czasów, w „Dawniej” dom stoi bez niej.
+- [ ] Pytania do starych zdjęć: Rajgrodzka 34 i Zarzecze 20 (turkusowe ganki), Kolejowa 10 (zielone oprawy okien), Jaćwieska 12 (niebieskie deski): czy te farby są sprzed wojny.
 
 ## Runda 51: krzewy, żywopłoty i świerki wyglądają jak rośliny (2026-12-27)
 
@@ -821,10 +823,10 @@ Przejrzane wszystkie 132 otwarte punkty i porównane z modelami i narzędziami: 
 - [x] Poprawione stojące modele (tools/fronty7.py): Świerkowa 17 (okno jak powieka jednym łukiem, zwarty żywopłot, wiata z panelami jako osobny model), Kolejowa 10 (świerk), Leśna 12 (szary płot z łupanych desek na rogu), Wojska Polskiego 30A (dziś kremowy, z balkonem), wiata przy Łaziennej 74, niska część za Słodową 7. Plebania w Studzienicznej stoi 2,7 m dalej na północ, tam gdzie ma ją pomiar.
 - [x] Żywopłoty z luźnych kul wiszących rzędami: jedna reguła (tools/zywoploty.py), 609 rzędów przy 459 domach. Każdą kulę odsuwaliśmy od jezdni osobno, na inną głębokość; teraz rząd odsuwa się razem i ma w środku zwarty rdzeń z liści. Pnącza na ścianach zostają bez zmian.
 - [x] Ściany, których żadne zdjęcie nie pokazuje, są zgadnięte i tak opisane w modelu; najwięcej zgadnięto przy domu za ekranem (268867042, widać sam dach), Bagiennej 24, plebanii (szyby za folią z budowy) i w domku przy Konopnickiej.
-- [ ] Budynki niewidoczne z żadnej ulicy: heritage/niewidziane.json, 716 budynków z powodem (445 zasłoniętych, 127 bez zdjęć, 74 nowszych niż zdjęcia, 38 rozmazanych, 15 niezgodnych z pomiarem, 17 poza granicą modelu). 127 z nich obejrzano jeszcze raz w Look Around, bez skutku. Pomogą zdjęcia z chodnika, najpierw z ulic: Przewięź, Pogodna, Derak, Zakole, Gołębia, Prosta, Mirabelki, Bagienna, Krzywa.
+- [ ] Budynki niewidoczne z żadnej ulicy: heritage/niewidziane.json, 715 budynków z powodem (444 zasłoniętych, 127 bez zdjęć, 74 nowszych niż zdjęcia, 38 rozmazanych, 15 niezgodnych z pomiarem, 17 poza granicą modelu). 126 z nich obejrzano jeszcze raz w Look Around, bez skutku. Pomogą zdjęcia z chodnika, najpierw z ulic: Przewięź, Pogodna, Derak, Zakole, Gołębia, Prosta, Mirabelki, Bagienna, Krzywa.
 - [x] Robotnicza, drugi dom robotników (440039755): na zdjęciach z 1944 wygląda tak samo jak bliźniaczy numer 1 (rejestr: lata 20. XX w.), więc stoi teraz w „Dawniej”. Pomiar kontrastu się pomylił, bo ciemny dach ma tam barwę ziemi; inne „puste” miejsca przy ciemnych papach mogą mieć ten sam błąd.
 - [ ] Borki 13 (247162202): drewniany domek wygląda na lata 1925–1955, a leży poza zdjęciami z 1944, więc w „Dawniej” go nie ma. Pytanie do mieszkańców.
-- [ ] Wojska Polskiego 53c (1192609980): na pomiarze z 2025 obrys jest prawie pusty (do 2 m wysokości), a z ulicy zasłania go płot. Sprawdzić, czy dom jeszcze stoi.
+- [x] (runda 56) Wojska Polskiego 53c (1192609980): domu nie ma. Pomiar z 2025 pokazuje pusty obrys, a zdjęcie z października 2023 niskie wiaty i drewno za płotem. Bryła zniknęła z „Dziś”.
 - [ ] Look Around nie podaje daty; pomiar z 2025 zgadza się z bryłami, ale kolory mogą być o kilka lat starsze.
 
 ## Runda 53: stare domy zgubione z „Dawniej” (2026-12-27)
@@ -837,8 +839,8 @@ Wszystkie miejsca z oceną: heritage/sprawdzone-dach1944.json (1425), daty: heri
 - [x] Próba odwrotna, 60 z 91 domów stojących tylko na podstawie zdjęcia: 5 bez dachu (8%), 5 niepewnych. Obejrzana też reszta: razem 8 z 91 zniknęło, wszystkie to budynki bez modelu, głównie w podwórzach. Zygmuntowska 64 też nie stoi: tam był pusty grunt.
 - [x] Liście na dużych ściankach krzewów i w rdzeniach żywopłotów nie rozciągają się już w smugi (Tyaicoon/game/src/leafage.js: wzór kładziony według prawdziwej ścianki, nie według zaokrąglonej). Kule i rdzeń jednego żywopłotu mają jedną zieleń (tools/zywoploty.py), a dół rośliny nie czernieje, bo żadna ścianka liści nie patrzy w dół.
 - [x] 10 drewnianych domów, które stały w „Dawniej” tylko ze względu na wygląd (Kasztanowa 10, 26 i 37, Wilcza 25, Myśliwska 1, 7, 10, 12 i 13, domek przy Bystrej 38), zniknęło: na zdjęciach z 1944 jest tam otwarty grunt. Ta sama zasada co przy pięciu domach z OPEN_1944 (tools/drewniane.py).
-- [ ] Nierozstrzygnięte, bo zasłaniają drzewa albo widać tylko plamę: ocena CANNOT TELL. Pierwsze do sprawdzenia u mieszkańców: Saperów 3 i 10, Waryńskiego (440236325), Wybickiego 25, Nadrzeczna 97, Kopernika 59.
-- [ ] Sienkiewicza 26 ma dach na zdjęciach z 1944, a dwa zdjęcia z 1935 znad Netty go nie pokazują: zbudowany między tymi latami albo zasłonięty.
+- [ ] Nierozstrzygnięte, bo zasłaniają drzewa albo widać tylko plamę: ocena CANNOT TELL. Pierwsze do sprawdzenia u mieszkańców: Saperów 3, Waryńskiego (440236325), Nadrzeczna 97 (Saperów 10, Wybickiego 25 i Kopernika 59 rozstrzygnięte w rundzie 56: dzisiejszych domów w 1944 nie było).
+- [x] (runda 56) Sienkiewicza 26 ma dach z cieniem na obu zdjęciach z 1944 i zostaje w „Dawniej”. Dwa zdjęcia z 1935 znad Netty go nie pokazują: zbudowany między tymi latami albo zasłonięty.
 
 ## Runda 54: dziury w „Dawniej” (2026-12-27)
 
@@ -849,7 +851,7 @@ Widok „Dawniej” położony na zdjęciach z października 1944, od Rynku na z
 - [x] 164 nowe dawne domy, stodoły i szopy tam, gdzie zdjęcie pokazuje dach albo ruinę bez budynku. Ruiny stoją jako całe domy, bo to widok sprzed wojny. Ściany, okna i wysokości są zgadnięte według typu.
 - [x] Zniknęły podwójne odczyty jednego dachu i cztery chaty rozebrane po 2012, których na zdjęciu nie ma: Kościelna 18, Kościelna 36, Bystra 38 i dom na rogu Wiejskiej i Zygmuntowskiej (dach z 1944 stoi tam w drugą stronę).
 - [x] Dom przy Ludowej (439594668) wrócił: spychał go źle położony dawny dom. Jaćwieska 5 i 11 oraz Bystra 5 zostają poza widokiem: na zdjęciu nie ma tam wyraźnego dachu.
-- [x] Ocena „OPEN” opierała się na arkuszach i szukaniu jasnej połaci z cieniem, więc ciemny dach z papy mógł umknąć. Główne ulice obejrzane pod tym kątem w rundzie 55; przy bocznych ulicach środka miasta to zastrzeżenie zostaje.
+- [x] Ocena „OPEN” opierała się na arkuszach i szukaniu jasnej połaci z cieniem, więc ciemny dach z papy mógł umknąć. Główne ulice obejrzane pod tym kątem w rundzie 55, boczne w rundzie 56.
 - [x] (runda 55) Nieobejrzane okiem ulice dalej od centrum, między innymi: Portowa, Zarzecze, Leśna, Tartaczna, Turystyczna, Robotnicza, Komunalna, 1 Pułku Ułanów, Mickiewicza, Garncarska, Cicha, Mazurska, Chreptowicza. Automat przeszedł także po nich, a jego kandydaci byli oglądani.
 - [x] Wielka jasna plama przy Wojska Polskiego koło Wilczej: plac z piasku lub gruzu, nie hala (runda 55).
 - [ ] Co to było: duży budynek w ruinie za Młyńską (ok. 25 na 15 m, na osi dojazdu od Młyńskiej).
@@ -866,8 +868,26 @@ Dalsze ulice, główne ulice jeszcze raz i dalekie dawne domy porównane z tymi 
 - [x] 256 dawnych odczytów, które ustąpiły innym domom: 244 to drugi odczyt dachu, który ma już swój dom.
 - [x] Klonownica była „poza zdjęciami” tylko dlatego, że nikt nie dopasował klatki 641. Teraz jedenaście domów stoi na swoich dachach. „Dom w wodzie” (2483) to szerokie ramię basenu portowego na Necku: basen był w 1944 taki jak dziś.
 - [x] Łazienna na zachód od Kwaśnej: w 1944 pola, bez śladu ulicy. W „Dawniej” ulica kończy się teraz przy Kwaśnej, a dawny dom 2485 stoi na swoim miejscu.
-- [ ] Falochron i pomosty basenu na Necku znikają w „Dawniej” razem z dzisiejszymi pomostami, a zdjęcie z 1944 je pokazuje.
-- [ ] Dwa krótkie dachy na osi dzisiejszej Złotej (ok. 53.8524, 22.9730) nie zmieściły się obok ulicy; droga musiała tam biec inaczej.
+- [x] (runda 56) Falochron basenu na Necku stał w „Dawniej” cały czas, tylko porośnięty łąką; teraz ma jasne nabrzeże jak na zdjęciu. Pomostów nie ma ani na zdjęciu z 1944, ani na mapie.
+- [x] (runda 56) Dwa krótkie dachy na osi dzisiejszej Złotej (2826 i 2827) stoją, bo Złotej w 1944 nie było.
 - [ ] Zdjęcia przy koszarach leżą do 9 m, a na skraju wschodnim (za Klubową w stronę Sejn) do 25 m obok mapy; poprawione tylko miejscami. Hale koszar stoją z dokładnością do ok. 5 m.
-- [ ] Szopy tartaku na Lipowcu 805–811 i domy 2279 i 2460 bez wyraźnego dachu na zdjęciu; zostają, bo znane są ze starych fotografii albo z dawnego odczytu.
+- [x] (runda 56) Szopy tartaku na Lipowcu 805–811 i domy 2279 i 2460 rozstrzygnięte, patrz niżej.
 - [ ] Co to było: budynek pod ciemnym dachem 27 na 16 m na miejscu dzisiejszego urzędu przy Młyńskiej 52 (2819).
+
+## Runda 56: resztki (2026-12-28)
+
+„Dawniej” według zdjęć z października 1944, „Dziś” według zdjęć z ulicy. Oceny: heritage/sprawdzone-dziury1944.json i sprawdzone-dach1944.json (wpisy z `round` 56 albo z dopiskiem), zmiany: heritage/roofs-1944-dziury.json i plan-1944.json.
+
+- [x] Ciemne dachy przy bocznych ulicach środka miasta: 335 dziur (17,9 km pierzei, 62 nazwy ulic) obejrzanych okiem jeszcze raz. 312 bez zabudowy, 16 nierozstrzygniętych, 6 z dachem, 1 z ruiną. Większość ciemnych prostokątów to przekopane zagony i doły: czarną krawędź mają od południa, gdzie dach byłby jasny.
+- [x] 8 nowych dawnych budynków (2821–2828): dom przy Miłej, ruina w podwórzu przy Kościuszki, dom przy Wierzbnej, szopy przy Partyzantów i Rybackiej, dom i szopa na osi dzisiejszej Złotej, dom z ciemnym dachem na miejscu dzisiejszego Kopernika 59.
+- [x] Złota, Ukośna i Orzeszkowej na zachód od Marii Dąbrowskiej: w 1944 ogrody bez śladu ulicy, znikają z „Dawniej”.
+- [x] Łazienna na zachód od Kwaśnej: zniknął też rząd drzew, który stał w polu wzdłuż dawnej osi ulicy.
+- [x] Basen portowy na Necku: jasne nabrzeże i oba ramiona falochronu.
+- [x] Tartak na Lipowcu: 806 ma na zdjęciu swój dach, 805, 807, 808 i 809 nierozstrzygnięte i zostają, 810 i 811 znikają (stosy drewna bez cienia; 811 stał w poprzek Tartacznej).
+- [x] 2279 i 2460 przesunięte na swoje dachy, 2347 i 2348 stoją dobrze (zdjęcie leży tam 28 m obok mapy).
+- [x] „Dziś”: Kwaśna 3 od nowa według pomiaru i zdjęć z trzech stron (trzy okna od ulicy, jodełka na trzech ścianach, szczyt, piętrowe skrzydło z gankiem), Raginisa 16 ze schodami i gankiem, Rajgrodzka 34 (spłowiała czerwień dachu, białe okna z cienką zieloną krawędzią, płot z furtką), Jaćwieska 12 (jaśniejszy błękit, okna bez podziału, listwa pod oknami, niebieskie drzwi ganku), bez Wojska Polskiego 53c. Zarzecze 20 i Borki 13 bez zmian.
+- [ ] Inne późniejsze ulice bez śladu w 1944, które nadal są w „Dawniej”: Malinowa, Łąkowa, Wiśniowa, Agrestowa, Wrzosowa, Marii Dąbrowskiej i zachodni koniec Łaziennej.
+- [ ] Co to było: kwadratowa hala 23 na 21 m pod ciemnym dachem tuż na wschód od warsztatu tartaku (805). Może to właśnie ten warsztat.
+- [ ] Skrzyżowania drogi gruntowej z brukowaną mają poszarpaną krawędź (49 w „Dawniej”, 457 w „Dziś”). Przyczyna jest w silniku: obie jezdnie leżą na tej samej wysokości, a boczna kończy się prosto na osi głównej.
+- [ ] Borki 13: na zdjęciach z października 2023 większość domu jest zamazana.
+- [x] Kręta 1 w „Dawniej”: ganek z desek o 30 cm wyższy, bo jego wierzch migotał z deskami płotu.

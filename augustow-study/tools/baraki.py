@@ -824,7 +824,7 @@ def _old(pane):
             for d in (d0, d1):
                 o.block(t - .09, t + .09, d - .09, d + .09, y0, y1, color)
 
-    def veranda(o, a, b, d0, d1, sill, high, wall, frame, sheet, fall=.55, panes=4, door=None, rows=2, base=.2):
+    def veranda(o, a, b, d0, d1, sill, high, wall, frame, sheet, fall=.55, panes=4, door=None, rows=2, base=.2, cols=None):
         """A glazed porch under a single slope: boards to the sill, small panes above, an optional door (middle, width, colour)."""
         o.body(a, b, d0, d1, high, plinth_m=base, color=wall, pattern="timber_upright")
         o.block(a - .25, b + .25, d0 - .3, d1 + .05, high, high + fall + .1, sheet, sheet)
@@ -837,10 +837,10 @@ def _old(pane):
             for side in ("front",):
                 for k in range(n):
                     u, v = p + (q - p) * k / n, p + (q - p) * (k + 1) / n
-                    pane(o, "front", d0, u + .04, v - .04, sill, high - .18, frame, panes=2 if v - u > .8 else 1)
+                    pane(o, "front", d0, u + .04, v - .04, sill, high - .18, frame, panes=cols or (2 if v - u > .8 else 1))
                     for r in range(1, rows + 1):
                         y = sill + (high - .18 - sill) * r / (rows + 1)
-                        o.box("front", d0, u + .04, v - .04, .03, .07, y - .02, y + .02, frame)
+                        o.box("front", d0, u + .04, v - .04, .03, .16 if cols else .07, y - .025, y + .025, frame)
         for side, line in (("left", a), ("right", b)):
             if d1 - d0 > .9:
                 pane(o, side, line, d0 + .15, d1 - .15, sill, high - .18, frame, panes=2)
@@ -912,8 +912,20 @@ def jacwieska(h, today):
     home("7", "Seledynowy drewniany dom z długim gankiem", "a low timber house in pale sea-green boards under brown sheet, a long porch with brown windows and a glazed door before it; a piece of its roof was being mended in 2012.", "the front, " + then, "#b5cdb8", "#6a4f48", "#b0a89c", age=OLD, kind="gable", b=.4, floors=0, peak=(3.0, 6.2), box=(0, 10.5, 2.7, 9.4), parts=[(0, 9.7, 9.4, 12.1, 2.8)], skin="timber", over=.4, chim=[(4.8, 6.0, 7.1)], flue="#5a4a42",
          more=lambda o: (two_tone(o, "#bcd3bf", "#6a4038", 2.6, 10.3, (6.6, 1.0, "#6a3f30"), "#6a4f48", .7, 2.75), casing(o, "front", 2.7, 1.2, .9, 1.0, 2.4, "#6a4038"), [casing(o, s, q, d, .95, 1.0, 2.4, "#6a4038") for s, q in (("left", 0), ("right", 10.5)) for d in (4.4, 7.6)], casing(o, "right", 10.5, 6.0, .8, 3.7, 4.6, "#6a4038")),
          edge=[dict(kind="boards", color="#3f8a78", high=1.3, a=-2.4, b=1.2), dict(kind="mesh", color="#3f8a78", high=1.2, a=1.4, b=13.0)])
-    home("12", "Niebieski drewniany dom", "a low timber house in bright blue boards under a dark roof with clipped ends, with white casings and a glazed porch; one of the liveliest old houses of the district.", "the front and the right end, " + then, "#2f6fa8", "#3f4348", "#8a857c", age=OLD, kind="half_hip", b=.45, floors=0, peak=(3.2, 6.1), parts=[(0, 2.7, 6.85, 9.2, 3.0)], skin="timber", over=.45, chim=[(4.6, 4.3, 6.9)], flue="#a59a88",
-         more=lambda o: (two_tone(o, "#2f6fa8", "#e9e6dd", 2.6, 6.3, (3.3, .9, "#e9e6dd"), "#3f4348", 0, 1.75), casing(o, "front", 1.7, 1.4, 1.0, 1.0, 2.5, "#e9e6dd"), casing(o, "front", 1.7, 7.6, 1.0, 1.0, 2.5, "#e9e6dd"), [casing(o, s, q, d, .95, 1.0, 2.4, "#e9e6dd") for s, q in (("left", 0), ("right", 9.1)) for d in (3.1, 5.5)], casing(o, "right", 9.1, 4.3, .6, 3.9, 4.6, "#e9e6dd"), corners(o, 0, 9.1, 1.7, 6.9, .45, 3.1, "#255a8a")),
+    def blue(o):
+        """Level boards above a white ledge, upright ones below it; single panes in broad white casings, the porch with stacked panes and a blue door."""
+        wall, pale = "#5a97cc", "#efeee9"
+        veranda(o, 2.6, 6.3, 0, 1.75, 1.05, 2.45, wall, pale, "#3f4348", door=(4.87, .72, wall), panes=4, rows=3, cols=1)
+        for side, line, a, b in (("front", 1.7, 0, 2.55), ("front", 1.7, 6.35, 9.1), ("left", 0, 1.7, 6.9), ("right", 9.1, 1.7, 6.9)):
+            o.box(side, line, a, b, 0, .03, .5, .95, wall, pattern="timber_upright")
+            o.box(side, line, a, b, 0, .06, .95, 1.01, pale)
+        for side, line, at in (("front", 1.7, 1.55), ("front", 1.7, 7.4), ("left", 0, 3.1), ("left", 0, 5.5), ("right", 9.1, 3.1), ("right", 9.1, 5.5)):
+            o.box(side, line, at - .62, at + .62, 0, .05, 1.0, 2.68, pale)
+            pane(o, side, line, at - .42, at + .42, 1.16, 2.5, pale, panes=1)
+        casing(o, "right", 9.1, 4.3, .6, 3.9, 4.6, pale)
+        corners(o, 0, 9.1, 1.7, 6.9, .45, 3.1, "#4c88bc")
+    home("12", "Niebieski drewniany dom", "a low timber house in bright blue boards, level above a white ledge and upright below it, under a dark roof with clipped ends, with single panes in broad white casings and a glazed porch; one of the liveliest old houses of the district.", "the front and the right end, " + then, "#5a97cc", "#3f4348", "#8a857c", age=OLD, kind="half_hip", b=.45, floors=0, peak=(3.2, 6.1), parts=[(0, 2.7, 6.85, 9.2, 3.0)], skin="timber", over=.45, chim=[(4.6, 4.3, 6.9)], flue="#a59a88",
+         more=blue,
          edge=dict(kind="mesh", color="#4f8a62", high=1.2, gate=(.6, 2.2)))
 
     def oak(o):

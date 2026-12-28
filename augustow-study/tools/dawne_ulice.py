@@ -221,7 +221,7 @@ def kosciuszki5(p):
 
 def rajgrodzka34(p):
     """No steel rails on either side of the porch."""
-    return _change(p, lambda b: b["color"] == "#4f7f5f")
+    return _change(p, lambda b: b["color"] == "#5a9a7c")
 
 
 def rajgrodzka58(p):

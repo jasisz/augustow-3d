@@ -27,6 +27,7 @@ from schematy37 import panels, windows
 for _k, _v in (("2012-07", "July 2012"), ("2013-05", "May 2013"), ("2017-09", "September 2017"), ("2019-06", "June 2019"), ("2023-10", "October 2023"), ("2026-05", "May 2026")):
     MONTHS.setdefault(_k, _v)
 DATES = {
+    "250081598": (1925, 1965, "long low house, a cross wing raised to two storeys, clad later"),
     "1106005810": (1945, 1975, "barn in the fields"),
     "1106005804": (1955, 1980, "small barn"),
     "1106005614": (1995, 2010, "garden hut"),
@@ -813,4 +814,51 @@ def lakes(street):
         [23.0727167, 53.8645109], 10.2, 4.1, colors(old, "#8fa5a0", "#6d5d54", "#4a3e38", door="#6a6a6c"), b, cap=[.6, 9.6, .5, 3.6], seen="the front and both ends")
 
 
-PARTS = (fields, yards, sheds, gardens, corners, wisniowa, larger, halls, lakes,)
+def herringbone(line, a, z, y0, tops, skin, shade, step=.3):
+    """A field of slanting boards in two halves that rise to its middle, from y0 up to the heights `tops` at its two edges and its middle."""
+    m, (ya, yz, ym) = (a + z) / 2, tops
+    b = [face(line, [(a, y0), (z, y0), (z, yz), (m, ym), (a, ya)], skin, out=.045), on(line, m - .02, m + .02, y0, ym, shade, out=.06)]
+    for p, q, top in ((a, m, min(ya, ym)), (z, m, min(yz, ym))):
+        for k in range(int((top - y0 - abs(q - p)) / step) + 1):
+            y = y0 + step * k
+            pts = [(p, y), (p, y + .03), (q, y + abs(q - p) + .03), (q, y + abs(q - p))]
+            b.append(face(line, pts[::-1] if p < q else pts, shade, out=.055))
+    return b
+
+
+def kwasna3(street):
+    """The house at the crossing of Kwaśna, seen from three sides."""
+    put = writer(street, "ulica Kwaśna", "2024-08")
+    skin, joint, brown, white, mint, groove, tile, rib, pick, post = "#dedbd2", "#b9b5aa", "#43312c", "#eeece6", "#c3d1cb", "#9db0a8", "#5a4740", "#4a3a34", "#5a3a32", "#7a4438"
+    F, R, L, B, K = wall(9.7), side(9.7, 7.2), left(11.0), back(5.5, 11.0), back(9.7, 7.2, 5.5)
+    b = [across(0, 9.7, [(0, LOW), (7.2, LOW), (7.2, 4.4), (0, 4.4)], skin), face(R, [(0, 4.4), (7.2, 4.4), (3.6, 6.95)], skin, out=0, near=-7.0), body([(0, LOW), (5.5, LOW), (5.5, 5.5), (2.6, 6.95), (0, 5.6)], 3.6, 11.0, skin), slab(0, 5.5, 1.7, 3.6, LOW, 5.55, skin)]
+    b += slope(2.6, 10.0, -.4, 3.6, 4.2, 7.05, tile, rib, over=(0, 0), step=.32) + slope(4.9, 10.0, 3.6, 7.6, 7.05, 4.2, tile, rib, over=(0, 0), step=.32)
+    b += [q for k in range(9) for t in [-.3 + 2.9 * k / 9] for y in [5.62 + 1.43 * (k + .5) / 9] for q in slope(t, t + 2.9 / 9, -.4, (y - 4.485) / .7125, 4.2, y, tile, over=(0, 0))]       # the front slope dies away against the wing
+    b += [q for k in range(9) for t in [-.3 + 2.9 * k / 9] for y in [5.62 + 1.43 * k / 9] for q in slope(t, t + 2.9 / 9, (y - 4.485) / .7125, 3.7, y, y + 1.43 / 9, tile, axis="t", over=(0, 0))]
+    b += slope(-.35, 2.6, 3.6, 11.35, 5.52, 7.05, tile, rib, axis="t", over=(0, 0), step=.32) + slope(2.6, 5.85, 3.5, 11.35, 7.05, 5.42, tile, rib, axis="t", over=(0, 0), step=.32)
+    b += [on(F, -.3, 10.0, 4.02, 4.2, brown, out=.42, near=.3), slab(-.3, 10.0, -.52, -.4, 4.08, 4.2, brown)] + [face(R, [(-.4, 4.0), (3.6, 6.85), (3.6, 7.08), (-.4, 4.23)], brown, out=.34, near=.28), face(R, [(3.6, 6.85), (7.6, 4.0), (7.6, 4.23), (3.6, 7.08)], brown, out=.34, near=.28)]
+    b += grid(((-.2, .15), (9.9, .15)), 0, 10.1, 4.55, .34, "iron", "#2f2b2a") + stack(5.1, 3.9, 6.0, 8.0, "#8f8a82", .9, .55)
+    b += pipes([(.05, -.1), (9.65, -.1)], 4.05, brown, .09)
+    b += joints(F, 0, 9.7, [.35 + .25 * k for k in range(16)], joint) + [face(L, [(9.25, 4.38), (11.0, 4.38), (9.25, 5.6)], skin, out=0, near=-.3)] + joints(B, 0, 5.5, [.35 + .3 * k for k in range(17)], joint)
+    for k in range(26):                                                       # the siding of the two sides goes up under the roof
+        y = .35 + .25 * k
+        if y < 5.4:
+            b.append(on(L, 0, 11.0 if y < 4.3 else 9.2, y, y + .03, joint, out=.02))
+        e = max(0, (y - 4.3) / .708)
+        if e < 3.3:
+            b.append(on(R, e, 7.2 - e, y, y + .03, joint, out=.02))
+    b += herringbone(F, 3.1, 4.15, .1, (4.0, 4.0, 4.0), mint, groove) + herringbone(R, 3.0, 3.95, .1, (6.4, 6.6, 6.8), mint, groove) + herringbone(L, 6.8, 7.85, .1, (5.4, 5.4, 5.4), mint, groove)
+    b += lit(F, [(1.85, .95, 1.3, 2.55, 1), (5.2, .95, 1.3, 2.55, 2), (7.45, .95, 1.3, 2.55, 1)], white, brown, .08, sill=brown)
+    b += lit(R, [(2.0, .9, 1.3, 2.55, 2), (2.3, .85, 3.75, 5.0, 1), (5.45, .5, 1.3, 2.4, 1)], white, brown, .08, sill=brown)
+    b += lit(L, [(1.2, 1.1, 3.75, 5.0, 1), (4.0, .85, 1.2, 2.5, 1), (.9, .5, 1.2, 2.4, 1)], white, brown, .08, sill=brown) + lit(L, [(5.3, 1.3, 3.0, 5.1, 2)], white, brown, .08) + leaf(L, 1.8, .85, .15, 2.25, "#4a2f28", brown, glass=((.3, .7, .6, .85),))
+    b += grid(((-.2, 6.45), (-.2, 4.95)), 0, 1.5, 3.0, .95, "boards", "#5a352b")
+    b += lit(B, [(1.6, 1.0, 1.3, 2.55, 2), (3.9, 1.0, 1.3, 2.55, 2), (1.6, 1.0, 3.75, 5.0, 2), (3.9, 1.0, 3.75, 5.0, 2)], white, brown, .08) + lit(K, [(2.1, 1.0, 1.3, 2.55, 2)], white, brown, .08)
+    b += [slab(-2.0, 0, 8.2, 11.1, -.3, .12, "#8f8a82")] + [slab(-1.95, -1.8, d, d + .14, .1, 2.4, brown) for d in (8.3, 9.6, 10.9)] + slope(-2.2, 0, 8.0, 11.3, 2.42, 3.05, tile, rib, axis="t", over=(0, 0), step=.3) + [slab(-1.95, -1.88, 8.4, 9.7, .3 + .2 * k, .42 + .2 * k, brown) for k in range(4)]
+    b += lane((-1.2, -1.3), (10.9, -1.3), "pales", pick, post, ("#8f8b84", .3), 1.35, 2.7, post, wide=.2) + lane((10.9, -1.3), (10.9, 9.0), "pales", "#7d4f42", post, ("#8f8b84", .3), 1.35, 2.7, post, wide=.2)
+    b += [slab(t, t + .3 + .05 * (k * 7 % 4), d - .34, d, -.5, .34 - .2 * j + .05 * (k * 5 % 4), c) for j in range(4) for k in range(29) for t, d in [(-1.2 + .4 * k + .2 * (j % 2), -1.42 - .3 * j - .03 * (k * 3 % 4))] for c in [("#8d867c", "#a5988d", "#9a7f72", "#b5aa9d", "#7f7a72")[(k * 3 + j) % 5]]]
+    b += clump(-1.9, 1.6, 2.4, 3.9, "#6f8f45", "#83a052") + clump(-2.6, -.1, 2.0, 1.3, "#5d7f3c")
+    put("250081598", "Dom z polami desek w jodełkę, ul. Kwaśna 3", "a house on a bank of field stones at a crossing, clad in pale level siding with a field of mint boards laid in a herringbone on each side that is seen; three single windows deep in brown reveals towards Kwaśna, a snow rail along the brown eave, a gable with one window above another and a narrow one beside them; the wing towards the garden has two storeys, a French window with a brown rail and a porch on timber posts. Brown pickets between dusty-red posts. The back is guessed.",
+        [22.9761278, 53.8473129], 9.7, 11.0, colors(skin, tile, white, "#a5a097", door="#4a2f28", chimney="#8f8a82"), b, cap=[1, 5, 2.2, 6.5], seen="the front, the gable at the crossing and the side to the garden")
+
+
+PARTS = (kwasna3, fields, yards, sheds, gardens, corners, wisniowa, larger, halls, lakes,)

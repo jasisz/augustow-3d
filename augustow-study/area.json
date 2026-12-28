@@ -17706,17 +17706,6 @@
    },
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
-  "building-osm-way-1192609980": {
-   "height_m": 2.4,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "finish": {
-    "roof_color": "#8e9390",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
-  },
   "building-osm-way-1192609981": {
    "height_m": 8.1,
    "height_status": "Derived",
@@ -159196,6 +159185,10 @@
  "surveyed_trees_file": "trees.json",
  "surveyed_cover_file": "lawns.json",
  "gone_ways": [
+  {
+   "way": "1192609980",
+   "evidence": "Wojska Polskiego 53c: no such house. The outline is almost empty on the laser scan of May 2025 (up to 2 m), and Street View of October 2023 shows only low sheds and stacked firewood behind a board fence there."
+  },
   {
    "way": "217424476",
    "evidence": "The rear strip of the block at 3 Maja 39, drawn twice too deep on the map; the whole block is modelled on way 440237139 (tools/flota.py)."
