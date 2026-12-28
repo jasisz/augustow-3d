@@ -143,6 +143,31 @@ class TownHouseTest(unittest.TestCase):
         self.assertAlmostEqual(min(map(min, raised)), 6.0, delta=0.01)
         self.assertAlmostEqual(max(map(max, raised)), 10.0, delta=0.05)
 
+    def test_a_clipped_gable_on_walls_closes_its_ends_up_to_the_clip(self):
+        ring = [[-10, -5], [10, -5], [10, 5], [-10, 5]]
+        boxes = []
+        for on_walls in (False, True):
+            model = self.roofed(ring, roof=dict(parts=[dict(kind="half_hip", ridge="parallel", ridge_m=10, on_walls=on_walls)]))
+            points = self.corners(model, "#553333") + self.corners(model, "#ba7351")
+            boxes.append([round(f(v[k] for v in points), 3) for k in range(3) for f in (min, max)])
+            ends = [v[1] for v in self.corners(model, "#ba7351") if abs(abs(v[0]) - 10) < 0.05]
+            self.assertAlmostEqual(max(ends), 6 + 0.55 * 4, delta=0.05)
+        self.assertEqual(*boxes)
+
+    def test_a_part_on_a_plan_of_its_own_stands_set_back_on_a_lower_roof(self):
+        ring = [[-10, -5], [10, -5], [10, 5], [-10, 5]]
+        plan = [[-4, -2], [4, -2], [4, 2], [-4, 2]]
+        low = dict(kind="flat", ridge_m=6.1)
+        high = dict(kind="hip", ridge_m=10, eave_m=8, rect_m=[6, 14, 3, 7], overhang_m=0, on_walls=True, from_m=5.5, plan_m=[[x + 10, z + 5] for x, z in plan])
+        model = self.roofed(ring, roof=dict(parts=[low, high]))
+        roof = [v for v in self.corners(model, "#553333") if v[1] > 7.5]
+        self.assertAlmostEqual(max(v[1] for v in roof), 10, delta=0.05)
+        self.assertLessEqual(max(abs(v[0]) for v in roof), 4.3)
+        self.assertLessEqual(max(abs(v[2]) for v in roof), 2.3)
+        walls = [v[1] for v in self.corners(model, "#ba7351") if abs(v[0]) < 4.05 and abs(v[2]) < 2.05]
+        self.assertAlmostEqual(min(walls), 5.5, delta=0.01)
+        self.assertAlmostEqual(max(walls), 8, delta=0.05)
+
     def test_a_roof_on_the_walls_of_a_plain_rectangle_has_the_same_extent(self):
         ring = [[-10, -5], [10, -5], [10, 5], [-10, 5]]
         for kind in ("gable", "hip"):

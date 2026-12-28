@@ -40,8 +40,10 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
      "roof": {"color"?, "overhang_m"?: 0.35,
               "parts": [{"rect_m"?: [t0, t1, d0, d1], "kind": "gable" | "hip" | "half_hip" | "barrel" | "flat", "verge_m"?: 0.25 | [first end, second end] (how far the roof runs past its gables),
                          "ridge"?: "parallel" | "perpendicular", "eave_m"?, "ridge_m", "hip_from"?: 0.55,
-                         "on_walls"?: true | [[t0, t1, d0, d1], ...],   # gable and hip: the roof ends at the traced outline, not at the
+                         "on_walls"?: true | [[t0, t1, d0, d1], ...],   # gable, hip and half_hip: the roof ends at the traced outline, not at the
                                                                        # rectangle, and the walls rise to it; the rectangles listed stay covered
+                         "plan_m"?: [[t, d], ...], "from_m"?,          # with on_walls: this part ends at its own plan and its walls rise from
+                                                                       # `from_m`: an upper storey set back on a lower roof
                          "gable_windows": {"count", "width_m", "height_m", "sill_m", "arched"?}?}],
               "dormers": [{"t_m", "width_m", "height_m", "up"?: 0.12, "side"?: "front" | "back", "part"?: 0,
                            "color"?, "kind"?: "gable" | "shed", "bars"?: true}]},
@@ -109,6 +111,7 @@ window; nothing faces a wall of a neighbour closer than a metre and a half. `col
 The model declares its body for the far city.
 """
 
+from copy import copy
 from math import atan2, cos, hypot, pi, sin
 
 from shapely import constrained_delaunay_triangles, unary_union
@@ -803,6 +806,10 @@ def _roof_part(st, part, index):
         return st.p(along, centre + across, y) if parallel else st.p(centre + across, along, y)
 
     draw = st.surfaces.face
+    if part.get("plan_m"):   # the part stands on a plan of its own, inside the outline
+        st = copy(st)
+        st.body = Polygon([st.xz(float(t), float(d)) for t, d in part["plan_m"]]).buffer(0)
+        st.eave = float(part.get("from_m", st.eave))
     if on_walls := part.get("on_walls"):
         draw = _outline_clipped(st, draw, over, on_walls if isinstance(on_walls, list) else [])
     face = _corner_clipped(st, draw, slope, low, over, color)
@@ -832,8 +839,9 @@ def _roof_part(st, part, index):
                          at(l1 - inset, 0, ridge), at(l0 + inset, 0, ridge), at(l0 - near, sign * narrow, level)])
         for along, tip, out in ((l0, l0 + inset, l0 - near), (l1, l1 - inset, l1 + far)):
             face(color, [at(out, -narrow, level), at(out, narrow, level), at(tip, 0, ridge)])
-            face(wall, [at(along, -half, eave), at(along, half, eave), at(along, narrow, level),
-                            at(along, -narrow, level)], pattern=pattern)
+            if not on_walls:
+                face(wall, [at(along, -half, eave), at(along, half, eave), at(along, narrow, level),
+                                at(along, -narrow, level)], pattern=pattern)
     elif kind == "barrel":
         # An arc through both eaves and the crown, in flat strips; the sheet ends at the eaves' overhang on the arc's tangent.
         rise, count = ridge - eave, 14
@@ -852,7 +860,8 @@ def _roof_part(st, part, index):
         raise ValueError(f"{st.where}: unknown roof kind '{kind}'")
     face.close()
     if on_walls:
-        _walls_to_roof(st, kind, (l0, l1, a0, a1), parallel, eave, ridge, wall, pattern)
+        share = float(part.get("hip_from", 0.55)) if kind == "half_hip" else 1.0
+        _walls_to_roof(st, kind, (l0, l1, a0, a1), parallel, eave, ridge, wall, pattern, share)
     if (windows := part.get("gable_windows")) and kind in ("gable", "half_hip"):
         count, width = int(windows.get("count", 2)), windows["width_m"]
         gap = float(windows.get("spacing_m", width * 2.2))
@@ -898,7 +907,7 @@ def _outline_clipped(st, face, over, kept):
     return clipped
 
 
-def _walls_to_roof(st, kind, spread, parallel, eave, ridge, gable, pattern):
+def _walls_to_roof(st, kind, spread, parallel, eave, ridge, gable, pattern, share=1.0):
     """Carry the walls of the outline up to a roof that is cut at it (`on_walls`): gables stand on the walls they belong
     to, and a wall set back from the edge of the rectangle meets the slope higher than the eave."""
     l0, l1, a0, a1 = spread
@@ -911,10 +920,12 @@ def _walls_to_roof(st, kind, spread, parallel, eave, ridge, gable, pattern):
         room = half - abs(across - centre)
         if kind == "hip":
             room = min(room, along - l0, l1 - along)
+        if kind == "half_hip":   # the clipped end rises from `share` of the height to the ridge over `inset`
+            room = min(room, half * share + max(0.0, min(along - l0, l1 - along)) / 0.9)
         return eave + slope * room
 
     facades = st.params.get("facades") or {}
-    if kind == "gable":   # an end over the house itself, above a lower part of it
+    if kind in ("gable", "half_hip"):   # an end over the house itself, above a lower part of it
         for along in (l0, l1):
             line = LineString([st.xz(along, a0), st.xz(along, a1)] if parallel else [st.xz(a0, along), st.xz(a1, along)])
             for piece in getattr(line.intersection(st.body.buffer(-0.35)), "geoms", [line.intersection(st.body.buffer(-0.35))]):
@@ -922,8 +933,9 @@ def _walls_to_roof(st, kind, spread, parallel, eave, ridge, gable, pattern):
                     continue
                 a, b = piece.coords[0], piece.coords[-1]
                 u, v = (st.td(point)[1 if parallel else 0] - centre for point in (a, b))
-                tops = [a, *([line.interpolate(half)] if u * v < 0 else []), b]
-                tops = [(p.x, p.y) if hasattr(p, "x") else p for p in tops]
+                bends = [0.0] if kind == "gable" else [-half * (1 - share), half * (1 - share)]
+                bends = [w for w in (bends if u < v else bends[::-1]) if min(u, v) < w < max(u, v)]
+                tops = [a, *((p.x, p.y) for p in (line.interpolate(half + w) for w in bends)), b]
                 st.surfaces.face(gable, [(a[0], base, a[1]), (b[0], base, b[1]), *((x, height((x, z)), z) for x, z in tops[::-1])], pattern=pattern)
     for part in _pieces(st.body):
         for a, b in _wall_lines(list(part.exterior.coords)):

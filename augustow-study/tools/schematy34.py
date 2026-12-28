@@ -270,8 +270,13 @@ def homes_two(street):
     A, B = (3.8, .1), (10.8, 8.0)
     S, up, F = (A, B), ((4.13, -.19), (11.13, 7.71)), wall(2.1)                                  # the slanting street wall; its upper storeys stand out half a metre
     y = lambda d: 8.35 + .31 * d  # noqa: E731
-    parts = ((2.1, 4.6, 1.0), (4.6, 6.4, 3.05), (6.4, 8.2, 5.05), (8.2, 9.8, 6.9))
-    b = [across(p, q, [(d, LOW), (8.7, LOW), (8.7, y(8.7)), (d, y(d))], white) for p, q, d in parts] + [s for p, q, d in parts for s in slope(p, q, d - .1, 8.8, y(d - .1), y(8.8), cap, "#3b3534", over=(0, 0), thick=.1, step=.45)]
+    run = lambda t: max(.9, .1 + 1.129 * (t - 3.8))  # noqa: E731                                # one sheet whose lower edge follows the slanting wall
+
+    def sheet(d0, d1, t0, t1, low, high, color):
+        """A body from d0 to d1 whose right side runs from t0 to t1, under one even slope."""
+        return dict(shape="loft", axis="d", rect_m=[2.1, max(t0, t1), d0, d1], from_m=min(low(d0), low(d1)), to_m=high(d1), ends_m=[[2.1, t0, round(low(d0), 3), round(high(d0), 3)], [2.1, t1, round(low(d1), 3), round(high(d1), 3)]], color=color, top=color)
+    b = [sheet(*q, lambda d: LOW, y, white) for q in ((1.0, 6.87, 4.6, 9.8), (6.87, 8.7, 9.8, 9.8))] + [sheet(*q, y, lambda d: y(d) + .1, cap) for q in ((.9, 6.87, 4.5, 9.8), (6.87, 8.8, 9.8, 9.8))]
+    b += [s for k in range(17) for t in [2.1 + .475 * k] for s in slope(t, t + .05, run(t), 8.8, y(run(t)) + .1, y(8.8) + .1, "#3b3534", over=(0, 0), thick=.03)]
     b += [on(S, 0, 10.55, LOW, 3.0, white, out=0, near=-1.45), on(up, 0, 10.55, 2.95, 6.8, white, out=0, near=-1.6), on(up, 2.5, 8.4, 6.7, 9.5, white, out=0, near=-1.6), on(up, 2.42, 8.48, 9.45, 9.62, dark, out=.06, near=-1.65)]
     b += [face(up, [(0, 6.75), (2.5, 6.75), (2.5, 8.35), (0, 7.85)], cap, out=-.12, near=-1.5), face(up, [(8.4, 6.75), (10.55, 6.75), (10.55, 7.75), (8.4, 8.35)], cap, out=-.12, near=-1.5)] + [on(up, s, s + .05, 6.8, 7.85, dark, out=-.08, near=-.12) for s in (.5, 1.0, 1.5, 2.0, 8.9, 9.4, 9.9)] + [on(up, *q, 6.68, 6.85, dark, out=.08) for q in ((-.05, 2.5), (8.4, 10.6))]
     b += lit(up, [(5.45, 2.55, 7.05, 9.15, 2), (5.42, 2.6, 3.65, 5.95, 2), (1.5, .75, 3.7, 5.75, 1), (9.4, .8, 3.75, 6.0, 1)], dark, out=.05, glass="#7f8d97") + [on(up, *q, dark, out=.1) for q in ((4.17, 6.72, 7.75, 7.82), (4.12, 6.72, 4.4, 4.47), (1.13, 1.87, 4.35, 4.41))]

@@ -232,7 +232,7 @@ DEEP = {
     "250091711": (0, 9.6, [('high', [0.0, 5.13, 9.6, 14.0], 8.6)]),   # Kościuszki 42: ridge measured at 4.5 m from the front line, the middle of the rectangle 7
     "250091718": (0, 6.4, [('high', [2.02, 5.6, 6.4, 8.65], 4.8)]),   # Kościuszki 32: ridge measured at 3 m from the front line, the middle of the rectangle 4.3
     "247409700": (0, 10.2, [('low', [6.17, 10.71, 10.2, 12.8], 3.8)]),   # Zarzecze 13: ridge measured at 4.7 m from the front line, the middle of the rectangle 6.4
-    "244854922": (2, 9.34, [('high', [3.89, 7.24, 0.0, 2.0], 4.1)]),   # Nadrzeczna 47: ridge measured at 5.8 m from the front line, the middle of the rectangle 4.7
+    "244854922": (2, 9.34, [('low', [3.89, 7.24, 0.0, 2.0], 0)]),   # (round 59: Street View shows a straight front, the step of the outline is open ground) Nadrzeczna 47: ridge measured at 5.8 m from the front line, the middle of the rectangle 4.7
     "245948028": (0, 12.4, [('high', [4.47, 11.73, 12.4, 15.85], 8.6)]),   # Rybacka 18A: ridge measured at 5.5 m from the front line, the middle of the rectangle 7.9
     "250087447": (2.18, 9.38, [('high', [0.0, 4.15, 9.38, 12.57], 5.7)]),   # Łazienna 94: ridge measured at 5 m from the front line, the middle of the rectangle 7.4
     "250091690": (0, 9.6, [('low', [3.5, 8.5, 9.6, 14.2], 5.2)]),   # Kościuszki 44: ridge measured at 4.6 m from the front line, the middle of the rectangle 7
@@ -303,7 +303,7 @@ def apply(models, table=TODAY, deep=DEEP):
         way = model["target"].rsplit("-", 1)[-1]
         part, how = table.get(way, (0, None))
         parts = (model["params"].get("roof") or {}).get("parts") or [] if model["recipe"] == "town_house" else []
-        if not how or part >= len(parts) or parts[part].get("kind", "gable") not in ("gable", "hip") or "ridge_m" not in parts[part] or "on_walls" in parts[part]:
+        if not how or part >= len(parts) or parts[part].get("kind", "gable") not in ("gable", "hip", "half_hip") or "ridge_m" not in parts[part] or "on_walls" in parts[part]:
             continue
         if way in deep:
             _span(model["params"], parts[part], way, deep)

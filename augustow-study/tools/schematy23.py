@@ -410,8 +410,10 @@ def slowackiego_north(street):
     A, B = ((15.2, 12.3), (37.0, 0)), ((37.0, 0), (40.2, 5.2))
     b = [q for s, w in ((8.0, 1.2), (12.4, 1.2), (17.4, 1.2)) for q in window_on(A, s, w, 2.3, 3.7, "#5a4034")] + [on(A, 20.4, 21.5, .1, 2.6, "#6d4a3a", out=.05), on(A, 0, 25.0, 5.0, 5.35, cap, out=.25), on(B, 0, 6.1, 5.0, 5.35, cap, out=.25), on(B, .4, 1.6, .1, 2.4, "#6d4a3a", out=.05), *window_on(B, 3.6, 1.6, 2.0, 3.2, "#5a4034"), on(A, 0, 25, 0, .5, "#b5a995", out=.03), on(B, 0, 6.1, 0, .5, "#b5a995", out=.03)]
     b += [q for t, d, c in ((30.0, -3.6, "#6f8a82"), (32.6, -5.0, "#6f8a82"), (35.0, -6.2, "#6f8a82"), (27.4, -2.4, "#4d6a4a")) for q in spruce(t, d, 2.0, 3.4, c)]
+    b += [dict(shape="tent", rect_m=[0, 15.4, 0, 17.6], from_m=3.2, to_m=6.4, plan_m=[[15.4, 12.8], [7.7, 17.6], [0, 4.6], [7.8, 0]], ridge_m=[[3.95, 2.3], [11.5, 15.2]], color=snow, top=cap),       # by the measured heights: a low barn under a gable along the plot
+          dict(shape="tent", rect_m=[15.2, 40.2, 0, 17.6], from_m=5.35, to_m=6.4, plan_m=[[15.2, 12.3], [37.0, 0], [40.2, 5.2], [18.2, 17.6]], ridge_m=[[18.2, 17.6], [40.2, 5.2]], color=cap, top=cap)]   # and one slope rising away from the street
     june("440050236", "Biały budynek gospodarczy w głębi podwórza, ul. Juliusza Słowackiego 26", "a low white building far back between two houses, its walls at a slant to the street, under a flat roof with a deep brown edge: small brown windows, a plank door, young silver spruces before it. Only its corner towards the street was seen.",
-         [22.9731366, 53.8332276], 40.2, 17.6, colors(snow, cap, "#5a4034", "#b5a995"), 5.3, [], b, party=False, outer=(), seen="the corner towards the street from no. 26", over=.05)
+         [22.9731366, 53.8332276], 40.2, 17.6, colors(snow, cap, "#5a4034", "#b5a995"), 5.3, [], b, party=False, low=[(-1, 15.3, -1, 18.6, 3.2)], outer=(), seen="the corner towards the street from no. 26", over=.05)
     # 27
     drab, clay, deepc, brickc = "#b5a997", "#8a5444", "#6d4a3a", "#b5534a"
     b = [body([(0, 7.0), (10.4, 7.0), (10.4, 8.4), (5.2, 9.8), (0, 8.2)], .05, 10.2, drab), pitch(-.35, 8.12, 5.2, 9.85, -.2, 10.5, "#6d4438", .12), pitch(5.2, 9.85, 10.4, 8.36, -.2, 10.5, "#6d4438", .12), pitch(-.35, 8.0, 5.2, 9.73, -.26, -.2, "#4a3a34", .24), pitch(5.2, 9.73, 10.4, 8.24, -.26, -.2, "#4a3a34", .24)]
