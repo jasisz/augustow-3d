@@ -2488,10 +2488,10 @@ E.append(entry(245162689, "Dom, ul. 3 Maja 24", [22.9841240, 53.8425882], dict(
                gables=[dict(t0_m=2.1, t1_m=7.3, eave_m=6.2, peak_m=7.6, roundel_m=0.22,
                             window=dict(width_m=0.85, height_m=1.5, sill_m=4.4, count=3, spacing_m=1.55))]),
     annexes=[dict(rect_m=[-1, 12.5, 13.5, 26.5], height_m=4.4, color="#79b88f", top="#7d8588")],
-    roof=dict(overhang_m=0.35, parts=[dict(rect_m=[0, 11.1, 0, 13.5], kind="gable", ridge_m=7.3,
+    roof=dict(overhang_m=0.35, parts=[dict(rect_m=[0, 11.1, 0, 13.5], kind="gable", ridge_m=7.8,
                                            gable_windows=dict(count=2, width_m=0.8, height_m=1.3, sill_m=5.2, spacing_m=2.6))]),
     chimneys=[dict(t_m=2.2, d_m=6.6, top_m=8.4), dict(t_m=7.6, d_m=6.2, top_m=8.2)]),
-    "11.1 m front, front block 13.5 m deep with eaves about 4.8 m and ridge 7.3 m, a middle front gable about 7.5 m high, lower rear parts 4-6 m.",
+    "11.1 m front, front block 13.5 m deep with eaves about 4.8 m and ridge 7.8 m, a middle front gable about 7.5 m high, lower rear parts 4-6 m.",
     "green plaster on a dark plinth, white bands, the two-storey risalit with a pediment and roundel, the door with steps, two attic windows in the end wall; bay positions.",
     [photo("24, 3 Maja Street in Augustow.jpg", "Witia", WITIA, "2011-04-28")]))
 
@@ -4600,6 +4600,13 @@ import zielone  # noqa: E402
 
 _ever = [zielone.settle(_e, _plans.get(_e["target"].rsplit("-", 1)[-1], [])) for _e in E if len(_plans.get(_e["target"].rsplit("-", 1)[-1], [])) > 3 and "front" in (_e.get("anchors") or {})]
 print(sum(n for n, _ in _ever), "bushes that stay green at", sum(n > 0 for n, _ in _ever), "houses,", sum(n for _, n in _ever), "green boxes in leaf")
+
+import po_obrysie  # noqa: E402
+import stopnie  # noqa: E402
+
+print("slabs of stepped roofs turned into slopes:", stopnie.apply(E))
+
+print("roofs ended at the outline of the walls:", po_obrysie.apply(E))
 
 for _e in E:                                       # the sides in one order, so every run writes the same file
     if isinstance(_f := _e["params"].get("facades"), dict):

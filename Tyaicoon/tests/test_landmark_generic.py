@@ -91,6 +91,70 @@ class TownHouseTest(unittest.TestCase):
             self.assertEqual(any(abs(v[2] - 8) < 0.05 for v in low), square)
             self.assertEqual(any(abs(v[2] - 7.6) < 0.05 for v in low), not square)
 
+    def roofed(self, ring, **params):
+        model = Model()
+        town_house(model, dict(ring=[*ring, ring[0]], id="building-test", height=10, anchors={"street": [0, -10]},
+                               params=dict(front_at="street", eave_m=6, colors=dict(wall="#ba7351", roof="#553333"), lit=False, **params)))
+        return model
+
+    def corners(self, model, color):
+        return [v for p in model.parts if p.get("kind") == "mesh" and p["color"] == color for v in p["vertices"]]
+
+    def test_a_cross_gable_taller_than_the_ridge_ends_at_the_ridge(self):
+        ring = [[-10, -5], [10, -5], [10, 5], [-10, 5]]
+        for kind in ("gable", "arched"):
+            for peak in (9.0, 11.5):
+                with self.subTest(kind=kind, peak=peak):
+                    model = self.roofed(ring, front=dict(gables=[dict(t0_m=7, t1_m=13, eave_m=8, peak_m=peak, kind=kind)]),
+                                        roof=dict(parts=[dict(kind="gable", ridge_m=10)]))
+                    high = [v for v in self.corners(model, "#553333") if 8.2 < v[1] and abs(v[0]) < 2.9]
+                    self.assertLessEqual(max(v[2] for v in high), 0.01)       # the ridge lies half-way, at 0
+                    closed = [v for v in self.corners(model, "#ba7351") if abs(v[2]) < 0.01 and v[1] > 10.2]
+                    self.assertEqual(bool(closed), peak > 10)                 # what stands above it has a back
+
+    def test_a_roof_on_walls_leaves_the_hollow_of_the_outline_open(self):
+        hollow = [[-10, -5], [10, -5], [10, 1], [4, 1], [4, 5], [-10, 5]]
+        def over(model):
+            return [v for v in self.corners(model, "#553333") if v[0] > 4.4 and v[2] > 1.4 and v[1] > 5.5]
+        for kind in ("gable", "hip"):
+            with self.subTest(kind=kind):
+                part = dict(kind=kind, ridge_m=10)
+                self.assertTrue(over(self.roofed(hollow, roof=dict(parts=[part]))))
+                model = self.roofed(hollow, roof=dict(parts=[dict(part, on_walls=True)]))
+                self.assertEqual(over(model), [])
+                # The wall in the hollow rises to the slope: at z = 1 it is 4 m inside the back eave.
+                wall = [v[1] for v in self.corners(model, "#ba7351") if abs(v[2] - 1) < 0.01 and abs(v[0] - 4) < 0.01]
+                self.assertAlmostEqual(max(wall), 9.2, places=2)
+                kept = self.roofed(hollow, roof=dict(parts=[dict(part, on_walls=[[0, 6, 6, 10]])]))
+                self.assertTrue(over(kept))
+
+    def test_a_hipped_roof_on_walls_deeper_than_wide_stays_under_its_ridge(self):
+        ring = [[-5.3, -6.3], [5.3, -6.3], [5.3, 2.1], [2.6, 2.1], [2.6, 6.3], [-5.3, 6.3]]
+        for ridge in ("parallel", "perpendicular"):
+            with self.subTest(ridge=ridge):
+                model = self.roofed(ring, roof=dict(parts=[dict(kind="hip", ridge=ridge, ridge_m=8.1, rect_m=[1.45, 10.6, 0, 12.6], overhang_m=0.7, on_walls=True)]))
+                self.assertAlmostEqual(max(v[1] for v in self.corners(model, "#553333")), 8.1, delta=0.05)
+
+    def test_a_roof_starting_above_the_walls_is_closed_from_the_top_of_the_walls(self):
+        ring = [[-10, -5], [10, -5], [10, 5], [-10, 5]]
+        model = self.roofed(ring, roof=dict(parts=[dict(kind="gable", ridge="parallel", ridge_m=10, eave_m=7.0, on_walls=True)]))
+        raised = [[p["vertices"][k][1] for k in face] for p in model.parts if p.get("kind") == "mesh" and p["color"] == "#ba7351" for face in p["faces"]]
+        raised = [heights for heights in raised if max(heights) > 6.5]
+        self.assertAlmostEqual(min(map(min, raised)), 6.0, delta=0.01)
+        self.assertAlmostEqual(max(map(max, raised)), 10.0, delta=0.05)
+
+    def test_a_roof_on_the_walls_of_a_plain_rectangle_has_the_same_extent(self):
+        ring = [[-10, -5], [10, -5], [10, 5], [-10, 5]]
+        for kind in ("gable", "hip"):
+            for ridge in ("parallel", "perpendicular"):
+                with self.subTest(kind=kind, ridge=ridge):
+                    boxes = []
+                    for on_walls in (False, True):
+                        model = self.roofed(ring, roof=dict(parts=[dict(kind=kind, ridge=ridge, ridge_m=10, on_walls=on_walls)]))
+                        points = self.corners(model, "#553333") + self.corners(model, "#ba7351")
+                        boxes.append([round(f(v[k] for v in points), 3) for k in range(3) for f in (min, max)])
+                    self.assertEqual(*boxes)
+
     def test_an_annex_without_height_leaves_open_ground(self):
         def corners(height):
             model = Model()

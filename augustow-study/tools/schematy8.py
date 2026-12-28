@@ -52,15 +52,20 @@ def arch(t0, t1, y0, y1, color, d=0.0, out=.03):
                 outline_m=[[round(t0, 3), y0], [round(t1, 3), y0], *head], reach_m=[0, out], color=color, top=color)
 
 
-def terrace(town, way, name, seen, wall, *, anchor, width, depth, porch, recess=2.7, eave=8.6, ridge=11.8, frame=WHITE, roof=ROOF, trim=None,
+def terrace(town, way, name, seen, wall, *, anchor, width, depth, porch, recess=2.7, eave=8.2, ridge=11.7, frame=WHITE, roof=ROOF, trim=None,
             garage="#6a4430", cover="roof", cover_color=None, walls=None, arch_color=None, porch_wall=None, ends=(), end_openings=(),
-            gable_window=False, stair_window=True, chimney=True, extra=()):
+            gable_window=False, stair_window=True, chimney=True, extra=(), own=None, back=None):
     """One house of the Malinowa terrace. Frame: t from the left as seen from the street, the front of the main bay at d = 0.
     Each house is a main bay standing forward with the garage below and its own steep front gable, and a narrower porch bay
     set back by `recess` with an arched entrance up outside steps. The porch bays of two neighbours stand together under one
     shared gable, each house carrying its half of it (a lean-to rising to the party wall), so that a pair shows three gables;
-    behind the gables a roof with its ridge along the street runs over the whole terrace. `porch` is the side of the porch
-    bay; `ends` names the sides that are not party walls."""
+    behind the gables a roof with its ridge along the street runs over the whole terrace. The heights come from the GUGiK
+    surface model of 2025: the main bay ends under a low gable at 9.2 m, the porch bay goes a floor higher and its half
+    gable climbs from 9.65 to 11 m, the ridge runs 4.9 m before the back wall. `own` = (eave, top) gives the porch bay of a
+    run's end a whole gable; `porch` is the side of the porch bay; `ends` names the sides that are not party walls; `back`
+    is the depth of the back wall where the map draws something behind it."""
+    from schematy15 import body
+    from schematy33 import slope
     pw = 2.4
     p0, p1 = (0.0, pw) if porch == "left" else (width - pw, width)
     m0, m1 = (pw, width) if porch == "left" else (0.0, width - pw)
@@ -69,19 +74,27 @@ def terrace(town, way, name, seen, wall, *, anchor, width, depth, porch, recess=
     far = p1 if porch == "left" else p0
     trim = trim or wall
     porch_wall = porch_wall or wall
-    half = eave + 2.0
-    blocks = []
-    # the porch bay: its half of the shared gable, a lean-to from the eave up to the party wall, and the gable face in front
-    if porch in ends:
-        half = eave + 1.4                                       # an end house closes its porch bay with a gable of its own
-        blocks.append(slab(p0, p1, r, 7.0, eave, half, porch_wall, shape="gable", top=roof))
+    blocks, up, back = [], 2.66, back or depth                   # `up`: where the porch bay stands above its arch
+    if own:
+        low, top = own
+        rise = (top - low) / (pw / 2)
+        blocks.append(body([(p0, eave - .3), (p1, eave - .3), (p1, low), (pc, top - .04), (p0, low)], up, 7.9, porch_wall))
+        turn = back - 10.4                                      # from here the end wall runs up to the main roof: no eave out of it
+        for near, far_d, out in ((up - .4, turn, .12), (turn, 7.9, -.03)):
+            lo, hi = (out, .3) if porch == "left" else (.3, out)
+            blocks += slope(p0 - lo, pc, near, far_d, low - lo * rise, top, roof, axis="t", over=(0, 0), thick=.1)
+            blocks += slope(pc, p1 + hi, near, far_d, top, low - hi * rise, roof, axis="t", over=(0, 0), thick=.1)
     else:
-        blocks.append(dict(shape="tent", rect_m=[p0, p1, r, 7.0], from_m=eave, to_m=half, plan_m=[[p0, r], [p1, r], [p1, 7.0], [p0, 7.0]],
-                           ridge_m=[[party, r], [party, 7.0]], color=roof, top=roof))
-        blocks.append(dict(shape="panel", rect_m=[p0, p1, r - .04, r], from_m=eave, to_m=half, line_m=[[0, r], [30, r]],
-                           outline_m=[[party, eave], [far, eave], [party, half]], reach_m=[0, .04], color=porch_wall, top=porch_wall))
-        blocks.append(dict(shape="panel", rect_m=[p0, p1, r - .45, r - .04], from_m=eave - .2, to_m=half + .15, line_m=[[0, r], [30, r]],
-                           outline_m=[[party, half + .14], [far, eave - .02], [far, eave - .16], [party, half - .02]], reach_m=[.04, .45], color=trim, top=roof))
+        low, top = 9.65, 11.0
+        out = .3 * (top - low) / pw
+        section = [(p0, eave - .3), (p1, eave - .3)] + ([(p1, low), (p0, top - .04)] if party == p0 else [(p1, top - .04), (p0, low)])
+        blocks.append(body(section, up, 7.9, porch_wall))
+        blocks += (slope(p0, p1 + .3, up - .4, 7.9, top, low - out, roof, axis="t", over=(0, 0), thick=.1) if party == p0
+                   else slope(p0 - .3, p1, up - .4, 7.9, low - out, top, roof, axis="t", over=(0, 0), thick=.1))
+    annexes = [dict(rect_m=[p0 - .3, p1, r - .3, up] if porch == "left" else [p0, p1 + .3, r - .3, up], height_m=4.7)] if r < up else []
+    if back < depth:
+        annexes.append(dict(rect_m=[-.3, width + .3, back + .05, depth + .3], height_m=5.5))
+    blocks.append(slab(m0, m1, 2.9, 3.0, eave - .3, ridge - 3.05, wall))          # behind the shoulders of the front gable, under the edge of the main roof
     # the arched porch: a recess in a darker shade in its surround, the door up the steps and a little canopy over it
     blocks.append(arch(p0 + .2, p1 - .2, 1.3, 4.0, arch_color or "#c9b8a2", d=r, out=.06))
     blocks.append(arch(p0 + .35, p1 - .35, 1.3, 3.85, "#8a7a6c", d=r - .06, out=.02))
@@ -102,16 +115,16 @@ def terrace(town, way, name, seen, wall, *, anchor, width, depth, porch, recess=
     for y0, y1, w in ((3.4, 4.8, 1.5), (6.0, 7.3, 1.4)):
         blocks += pane(mc, w, y0, y1, frame)
     if stair_window:
-        blocks += pane(pc, .55, 4.6, 5.4, frame, 1, d=r)
-    blocks += pane(pc + (.15 if porch == "left" else -.15), .9, 6.1, 7.4, frame, 1, d=r)
+        blocks += pane(pc, .55, 5.0, 5.8, frame, 1, d=up)
+    blocks += pane(pc + (.15 if porch == "left" else -.15), .9, 7.0, 8.4, frame, 1, d=up)
     if gable_window:
         blocks += pane(mc, .7, 8.9, 9.7, frame, 1)
     blocks += list(extra)
     facades = {side: dict(openings=list(end_openings)) for side in ends}
     p = dict(eave_m=eave, plinth_m=.25, anchors=dict(front=anchor), storeys=[], front=dict(doors=[], balconies=[]),
-             roof=dict(overhang_m=.45, parts=[dict(kind="gable", ridge="parallel", ridge_m=ridge, rect_m=[0, width, 0, depth], color=roof),
-                                              dict(kind="gable", ridge="perpendicular", ridge_m=eave + 2.4, rect_m=[m0, m1, 0, 6.0], color=roof)], dormers=[]),
-             blank=[s for s in ("left", "right") if s not in ends], blocks=blocks, chimneys=[dict(t_m=mc, d_m=depth * .65, top_m=ridge + .3)] if chimney else [])
+             roof=dict(overhang_m=.45, parts=[dict(kind="gable", ridge="parallel", ridge_m=ridge, eave_m=ridge - 2.9, rect_m=[0, width, back - 10.7, back + .9], color=roof, on_walls=True),
+                                              dict(kind="gable", ridge="perpendicular", ridge_m=eave + 1.1, rect_m=[m0, m1, 0, 4.6], color=roof)], dormers=[]),
+             blank=[s for s in ("left", "right") if s not in ends], blocks=blocks, chimneys=[dict(t_m=mc, d_m=back - 4.9, top_m=ridge + .7)] if chimney else [], annexes=annexes)
     if facades:
         p["facades"] = facades
     if walls:
@@ -210,7 +223,7 @@ def entries(h):
     T("252118560", "Brzoskwiniowy dom na końcu szeregu, ul. Malinowa 6",
       "the south-western end of the terrace in peach render with white windows, the porch bay at the end closed by a gable of its "
       "own, a dark brown garage door under a lean-to of red-brown sheet shared with 8; the end wall plain peach with small windows.",
-      "#e4ad86", anchor=[22.9659505, 53.8484717], width=6.7, depth=13.9, porch="right", ends=("right",), cover_color="#7a3a34",
+      "#e4ad86", anchor=[22.9659505, 53.8484717], width=6.7, depth=13.9, porch="right", own=(9.6, 10.8), ends=("right",), cover_color="#7a3a34",
       end_openings=[dict(at_m=4.0, width_m=.6, sill_m=4.6, height_m=.8, frame=WHITE), dict(at_m=8.0, width_m=.6, sill_m=7.0, height_m=.7, frame=WHITE)])
     T("252118566", "Bladożółty dom szeregowy, ul. Malinowa 8",
       "a house of the terrace in pale yellow render with white windows, the white garage door with a row of little panes under a "
@@ -229,10 +242,10 @@ def entries(h):
       porch="right", frame=BROWN, garage="#6a4a3a", roof="#7c7f82", recess=1.1)
     T("252118577", "Żółtozielony dom szeregowy, ul. Malinowa 16",
       "a house of the terrace in yellow-green render with white windows, a dark brown garage door under a small lean-to of grey "
-      "sheet, its porch beside that of 18.", "#d9dc85", anchor=[22.9661615, 53.8487149], width=6.2, depth=15.5, porch="left", cover_color="#7c7f82")
+      "sheet, its porch at the end by the drive under a gable of its own.", "#d9dc85", anchor=[22.9661615, 53.8487149], width=6.2, depth=15.5, back=14.0, porch="left", own=(9.6, 10.75), cover_color="#7c7f82")
     T("252118568", "Łososiowy dom szeregowy, ul. Malinowa 18",
-      "a house of the terrace in salmon-pink render with white windows, its porch beside that of 16, the garage below.",
-      "#e7b49c", anchor=[22.9662489, 53.8488081], width=6.3, depth=13.8, porch="right")
+      "a house of the terrace in salmon-pink render with white windows, its porch at the end by the drive under a gable of its own, the garage below.",
+      "#e7b49c", anchor=[22.9662489, 53.8488081], width=6.3, depth=13.8, porch="right", own=(9.0, 10.3))
     T("252118564", "Ceglastoczerwony dom szeregowy, ul. Malinowa 20",
       "a house of the terrace in brick-red render with white windows, its porch beside that of 22 under a cream band over the two "
       "arches.", "#cf745c", anchor=[22.9662924, 53.8488563], width=6.0, depth=13.8, porch="left", arch_color="#e8dcc0")
@@ -267,7 +280,7 @@ def entries(h):
     T("252118929", "Szałwiowy dom szeregowy, ul. Malinowa 36",
       "the south-western end of the second run of the terrace in sage green render with white windows, its porch at the end by "
       "the drive up white tiled steps, the garage under a lean-to of brown tiles shared with 38.", "#b9c0a2",
-      anchor=[22.9666692, 53.8492853], width=6.3, depth=13.8, porch="right", ends=("right",), cover_color="#7a3a30")
+      anchor=[22.9666692, 53.8492853], width=6.3, depth=13.8, porch="right", own=(9.6, 10.55), ends=("right",), cover_color="#7a3a30")
     T("252118927", "Ochrowy dom szeregowy, ul. Malinowa 38",
       "a house of the terrace in yellow ochre render with white windows, the garage under a lean-to of brown tiles shared with 36, "
       "its porch beside that of 40.", "#e2c682", anchor=[22.9667122, 53.8493343], width=6.0, depth=13.8, porch="left", cover_color="#7a3a30")

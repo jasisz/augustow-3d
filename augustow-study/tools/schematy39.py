@@ -833,8 +833,21 @@ def kwasna3(street):
     F, R, L, B, K = wall(9.7), side(9.7, 7.2), left(11.0), back(5.5, 11.0), back(9.7, 7.2, 5.5)
     b = [across(0, 9.7, [(0, LOW), (7.2, LOW), (7.2, 4.4), (0, 4.4)], skin), face(R, [(0, 4.4), (7.2, 4.4), (3.6, 6.95)], skin, out=0, near=-7.0), body([(0, LOW), (5.5, LOW), (5.5, 5.5), (2.6, 6.95), (0, 5.6)], 3.6, 11.0, skin), slab(0, 5.5, 1.7, 3.6, LOW, 5.55, skin)]
     b += slope(2.6, 10.0, -.4, 3.6, 4.2, 7.05, tile, rib, over=(0, 0), step=.32) + slope(4.9, 10.0, 3.6, 7.6, 7.05, 4.2, tile, rib, over=(0, 0), step=.32)
-    b += [q for k in range(9) for t in [-.3 + 2.9 * k / 9] for y in [5.62 + 1.43 * (k + .5) / 9] for q in slope(t, t + 2.9 / 9, -.4, (y - 4.485) / .7125, 4.2, y, tile, over=(0, 0))]       # the front slope dies away against the wing
-    b += [q for k in range(9) for t in [-.3 + 2.9 * k / 9] for y in [5.62 + 1.43 * k / 9] for q in slope(t, t + 2.9 / 9, (y - 4.485) / .7125, 3.7, y, y + 1.43 / 9, tile, axis="t", over=(0, 0))]
+    hip = lambda t: (5.52 + (t + .35) * 1.53 / 2.95 - 4.485) / .7125                                             # the edge where the front slope meets the roof of the wing, by its place along the street
+    face_y = lambda d: 4.2 + (d + .4) * .7125
+
+    def sheet(axis, a, z, ends, lift=.01, thick=.08, color=tile):
+        """A piece of roof between two level lines: (its two sides, its height) at a and at z along the axis."""
+        q = [r for e in ends for r in e[:2]]
+        rect = [a, z, min(q), max(q)] if axis == "t" else [min(q), max(q), a, z]
+        ys = [e[2] + lift for e in ends]
+        return dict(shape="loft", axis=axis, rect_m=[round(v, 3) for v in rect], from_m=round(min(ys), 3), to_m=round(max(ys) + thick, 3),
+                    ends_m=[[round(e[0], 3), round(e[1], 3), round(y, 3), round(y + thick, 3)] for e, y in zip(ends, ys)], color=color, top=color)
+    h0 = hip(-.35)
+    b += [sheet("d", -.4, h0, ((-.35, 2.6, 4.2), (-.35, 2.6, face_y(h0)))), sheet("d", h0, 3.6, ((-.35, 2.6, face_y(h0)), (2.59, 2.6, 7.05)))]
+    b += [sheet("d", -.4, hip(t), ((t - .025, t + .025, 4.2), (t - .025, t + .025, face_y(hip(t)))), .09, .025, rib) for t in [2.6 - .3364 * k for k in range(9)]]
+    b += [sheet("t", -.35, 2.6, ((h0, 3.61, 5.52), (3.6, 3.61, 7.05)))] + [sheet("t", -.35, (d * .7125 + 4.485 - 5.52) / 1.53 * 2.95 - .35, ((d - .025, d + .025, 5.52), (d - .025, d + .025, face_y(d))), .09, .025, rib) for d in (1.75, 2.07, 2.39, 2.71, 3.03, 3.35)]
+    b += [sheet("t", -.35, 2.6, ((h0 - .06, h0 + .06, 5.52), (3.54, 3.66, 7.05)), .085, .05, rib)]                  # the cap over that edge
     b += slope(-.35, 2.6, 3.6, 11.35, 5.52, 7.05, tile, rib, axis="t", over=(0, 0), step=.32) + slope(2.6, 5.85, 3.5, 11.35, 7.05, 5.42, tile, rib, axis="t", over=(0, 0), step=.32)
     b += [on(F, -.3, 10.0, 4.02, 4.2, brown, out=.42, near=.3), slab(-.3, 10.0, -.52, -.4, 4.08, 4.2, brown)] + [face(R, [(-.4, 4.0), (3.6, 6.85), (3.6, 7.08), (-.4, 4.23)], brown, out=.34, near=.28), face(R, [(3.6, 6.85), (7.6, 4.0), (7.6, 4.23), (3.6, 7.08)], brown, out=.34, near=.28)]
     b += grid(((-.2, .15), (9.9, .15)), 0, 10.1, 4.55, .34, "iron", "#2f2b2a") + stack(5.1, 3.9, 6.0, 8.0, "#8f8a82", .9, .55)

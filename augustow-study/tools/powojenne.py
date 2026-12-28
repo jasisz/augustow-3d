@@ -168,6 +168,7 @@ def wojska9(p):
     p["storeys"] = [dict(p["storeys"][0], width_m=1.1, bays_t_m=[3.4, 5.2, 7.2, 9.0])]
     gable = dict(p["front"]["gables"][0], openings=[dict(width_m=1.0, height_m=1.5, sill_m=4.6, offset_m=k) for k in (-.9, .9)])
     p["front"] = dict(p["front"], balconies=[], gables=[gable])
+    p["blocks"] = [dict(b, top=SLATE) if b.get("shape") == "gable" and b.get("top") == p["colors"]["roof"] else b for b in p.get("blocks") or []]
     p["colors"] = dict(p["colors"], roof=SLATE)
     return p
 

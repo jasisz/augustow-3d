@@ -40,6 +40,8 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
      "roof": {"color"?, "overhang_m"?: 0.35,
               "parts": [{"rect_m"?: [t0, t1, d0, d1], "kind": "gable" | "hip" | "half_hip" | "barrel" | "flat", "verge_m"?: 0.25 | [first end, second end] (how far the roof runs past its gables),
                          "ridge"?: "parallel" | "perpendicular", "eave_m"?, "ridge_m", "hip_from"?: 0.55,
+                         "on_walls"?: true | [[t0, t1, d0, d1], ...],   # gable and hip: the roof ends at the traced outline, not at the
+                                                                       # rectangle, and the walls rise to it; the rectangles listed stay covered
                          "gable_windows": {"count", "width_m", "height_m", "sill_m", "arched"?}?}],
               "dormers": [{"t_m", "width_m", "height_m", "up"?: 0.12, "side"?: "front" | "back", "part"?: 0,
                            "color"?, "kind"?: "gable" | "shed", "bars"?: true}]},
@@ -800,7 +802,10 @@ def _roof_part(st, part, index):
     def at(along, across, y):
         return st.p(along, centre + across, y) if parallel else st.p(centre + across, along, y)
 
-    face = _corner_clipped(st, st.surfaces.face, slope, low, over, color)
+    draw = st.surfaces.face
+    if on_walls := part.get("on_walls"):
+        draw = _outline_clipped(st, draw, over, on_walls if isinstance(on_walls, list) else [])
+    face = _corner_clipped(st, draw, slope, low, over, color)
     wall, pattern = part.get("gable", st.gable), part["pattern"] if "pattern" in part else None if "gable" in part else st.pattern
     blank = set(st.params.get("blank") or [])
     ends = (("left", "right") if parallel else ("front", "back"))
@@ -809,7 +814,8 @@ def _roof_part(st, part, index):
             face(color, [at(l0 - near, sign * edge, low), at(l1 + far, sign * edge, low), at(l1 + far, 0, ridge),
                          at(l0 - near, 0, ridge)])
         for along in (l0, l1):
-            face(wall, [at(along, -half, eave), at(along, half, eave), at(along, 0, ridge)], pattern=pattern)
+            if not on_walls:
+                face(wall, [at(along, -half, eave), at(along, half, eave), at(along, 0, ridge)], pattern=pattern)
     elif kind == "hip":
         inset = min(half, (l1 - l0) / 2)
         for sign in (-1, 1):
@@ -845,6 +851,8 @@ def _roof_part(st, part, index):
     else:
         raise ValueError(f"{st.where}: unknown roof kind '{kind}'")
     face.close()
+    if on_walls:
+        _walls_to_roof(st, kind, (l0, l1, a0, a1), parallel, eave, ridge, wall, pattern)
     if (windows := part.get("gable_windows")) and kind in ("gable", "half_hip"):
         count, width = int(windows.get("count", 2)), windows["width_m"]
         gap = float(windows.get("spacing_m", width * 2.2))
@@ -858,6 +866,98 @@ def _roof_part(st, part, index):
                 st.opening(side, half + (k - (count - 1) / 2) * gap, width, windows["sill_m"], windows["height_m"], windows)
     return dict(kind=kind, eave=eave, ridge=ridge, half=half, slope=slope, rect=(t0, t1, d0, d1), parallel=parallel,
                 color=color)
+
+
+def _outline_clipped(st, face, over, kept):
+    """Wrap `face` so roof surfaces end `over` beyond the mapped outline instead of filling the whole rectangle. The
+    rectangles in `kept` stay under the roof: a deep porch, a balcony between two wings."""
+    room = unary_union([st.body.buffer(over, join_style="mitre"), *(
+        Polygon([st.xz(t0, d0), st.xz(t1, d0), st.xz(t1, d1), st.xz(t0, d1)]).buffer(over + 0.05, join_style="mitre")
+        for t0, t1, d0, d1 in kept)])
+
+    def clipped(tint, points, *, pattern=None):
+        # A ridge shrunk to a point leaves two corners a rounding error apart, which would tie the plan into a knot.
+        points = [q for q, before in zip(points, [points[-1], *points]) if hypot(q[0] - before[0], q[2] - before[2]) > 1e-6]
+        plan = Polygon([(x, z) for x, _, z in points])
+        if room.covers(plan):
+            face(tint, points, pattern=pattern)
+            return
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = max(
+            ((points[0], points[k], points[k + 1]) for k in range(1, len(points) - 1)),
+            key=lambda c: abs((c[1][0] - c[0][0]) * (c[2][2] - c[0][2]) - (c[2][0] - c[0][0]) * (c[1][2] - c[0][2])))
+        area = (bx - ax) * (cz - az) - (cx - ax) * (bz - az)
+
+        def lifted(x, z):
+            u, v = ((x - ax) * (cz - az) - (cx - ax) * (z - az)) / area, ((bx - ax) * (z - az) - (x - ax) * (bz - az)) / area
+            return (x, ay + u * (by - ay) + v * (cy - ay), z)
+
+        for piece in _pieces(plan.intersection(room)):
+            for triangle in constrained_delaunay_triangles(piece).geoms:
+                face(tint, [lifted(x, z) for x, z in triangle.exterior.coords[:-1]], pattern=pattern)
+
+    return clipped
+
+
+def _walls_to_roof(st, kind, spread, parallel, eave, ridge, gable, pattern):
+    """Carry the walls of the outline up to a roof that is cut at it (`on_walls`): gables stand on the walls they belong
+    to, and a wall set back from the edge of the rectangle meets the slope higher than the eave."""
+    l0, l1, a0, a1 = spread
+    half, centre, slope = (a1 - a0) / 2, (a0 + a1) / 2, (ridge - eave) / ((a1 - a0) / 2)
+    base = min(eave, st.eave)   # the top of the walls below: this part of the roof may start higher than they end
+
+    def height(point):
+        t, d = st.td(point)
+        along, across = (t, d) if parallel else (d, t)
+        room = half - abs(across - centre)
+        if kind == "hip":
+            room = min(room, along - l0, l1 - along)
+        return eave + slope * room
+
+    facades = st.params.get("facades") or {}
+    if kind == "gable":   # an end over the house itself, above a lower part of it
+        for along in (l0, l1):
+            line = LineString([st.xz(along, a0), st.xz(along, a1)] if parallel else [st.xz(a0, along), st.xz(a1, along)])
+            for piece in getattr(line.intersection(st.body.buffer(-0.35)), "geoms", [line.intersection(st.body.buffer(-0.35))]):
+                if piece.length < 0.1:
+                    continue
+                a, b = piece.coords[0], piece.coords[-1]
+                u, v = (st.td(point)[1 if parallel else 0] - centre for point in (a, b))
+                tops = [a, *([line.interpolate(half)] if u * v < 0 else []), b]
+                tops = [(p.x, p.y) if hasattr(p, "x") else p for p in tops]
+                st.surfaces.face(gable, [(a[0], base, a[1]), (b[0], base, b[1]), *((x, height((x, z)), z) for x, z in tops[::-1])], pattern=pattern)
+    for part in _pieces(st.body):
+        for a, b in _wall_lines(list(part.exterior.coords)):
+            length = hypot(b[0] - a[0], b[1] - a[1])
+            inner = [st.td(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))]
+            along, across = (inner[0] if parallel else inner[0][::-1])
+            if length < 0.05 or not (l0 - 0.6 < along < l1 + 0.6 and a0 - 0.6 < across < a1 + 0.6):
+                continue
+            side = _Side(a, b)
+            if part.contains(Point(side.at(0.5, 0.02))):
+                side = _Side(b, a)
+            across_ridge = _edge_class(st, side) in (("left", "right") if parallel else ("front", "back"))
+            facing = _edge_class(st, side)
+            tint = gable if across_ridge else facades.get(facing, {}).get("color") or (st.side if st.side and facing != "front" and facing not in facades else st.wall)
+            # Flush with the wall below, whose side faces stand a little proud: no slit along the eave.
+            proud = 0.02 if (st.side and facing != "front" and facing not in facades) or facades.get(facing, {}).get("color") else 0.0
+            (x, z), (ox, oz) = side.at(0.5), side.at(0.5, proud)
+            # The height along the wall is made of straight pieces: they meet where the wall passes under a ridge or a hip.
+            count = max(1, int(length / 0.05))
+            line = [height((a[0] + (b[0] - a[0]) * k / count, a[1] + (b[1] - a[1]) * k / count)) for k in range(count + 1)]
+            bends = [0] + [k for k in range(1, count) if abs(line[k + 1] - 2 * line[k] + line[k - 1]) > 1e-4] + [count]
+            for k, n in zip(bends, bends[1:]):
+                tops = [(k / count, line[k]), (n / count, line[n])]
+                if max(tops[0][1], tops[1][1]) < base + 0.03:
+                    continue
+                if (tops[0][1] < base) != (tops[1][1] < base):   # the wall leaves the roof: only what stands above the walls
+                    f = (base - tops[0][1]) / (tops[1][1] - tops[0][1])
+                    cut = (tops[0][0] + f * (tops[1][0] - tops[0][0]), base)
+                    tops = [cut, tops[1]] if tops[0][1] < base else [tops[0], cut]
+                at = [(a[0] + (b[0] - a[0]) * f + ox - x, a[1] + (b[1] - a[1]) * f + oz - z, y) for f, y in tops]
+                points = [(at[0][0], base, at[0][1]), (at[1][0], base, at[1][1]), (at[1][0], at[1][2], at[1][1]), (at[0][0], at[0][2], at[0][1])]
+                points = [p for i, p in enumerate(points) if i < 2 or p[1] - base > 1e-6]
+                if len(points) >= 3:
+                    st.surfaces.face(tint, points, pattern=pattern if across_ridge else st.pattern)
 
 
 def _corner_clipped(st, face, slope, low, over, color):
@@ -955,7 +1055,11 @@ def _gable(st, part, gable, back):
     P = lambda t, d, y: st.p(t, D(d), y)  # noqa: E731
     slope = part["slope"] if part["parallel"] and part["slope"] > 0 else 1.0
     base = part["eave"]
-    meet = lambda y: max(0.3, (y - base) / slope)  # noqa: E731  depth where a level meets the main roof
+    # The main roof falls away again behind its ridge, so nothing of a gable that rises above it can meet it there: the
+    # gable's own roof ends over the ridge and is closed by a little wall.
+    crest = part["half"] if part["parallel"] and part["slope"] > 0 else float("inf")
+    above = part["ridge"] if crest < float("inf") else float("inf")
+    meet = lambda y: min(crest, max(0.3, (y - base) / slope))  # noqa: E731  depth where a level meets the main roof
     reach = min(meet(eave) + 0.3, part["half"])
     ring = [st.xz(t0, D(-out)), st.xz(t1, D(-out)), st.xz(t1, D(reach)), st.xz(t0, D(reach))]
     st.surfaces.prism(ring, -SINK_M if out else base - 0.4, eave, st.wall, st.wall, pattern=st.pattern)
@@ -994,6 +1098,8 @@ def _gable(st, part, gable, back):
         for (ta, ya), (tb, yb) in zip(crown, crown[1:]):
             st.surfaces.face(color, [P(ta, -out - 0.2, ya + 0.05), P(tb, -out - 0.2, yb + 0.05),
                                      P(tb, meet(yb), yb + 0.05), P(ta, meet(ya), ya + 0.05)])
+        if peak > above + 1e-6:
+            st.surfaces.face(st.wall, [P(t, crest, y + 0.05) for t, y in crown], pattern=st.pattern)
     elif kind == "stepped":
         # Crow steps: nested slabs in front of a lower plain gable roof, with optional ball finials on the shoulders.
         steps = int(gable.get("steps", 3))
@@ -1011,10 +1117,15 @@ def _gable(st, part, gable, back):
                                      P(mid, meet(low), low), P(mid, -out + 0.4, low)])
     else:
         st.surfaces.face(st.wall, [P(t0, -out, eave), P(t1, -out, eave), P(mid, -out, peak)], pattern=st.pattern)
+        wide, low = half + 0.25, eave - 0.1
+        level = max(low, above)  # where the slopes reach the depth of the main ridge
+        reaches = wide * (peak - level) / (peak - low) if peak > above + 1e-6 else 0.0
         for side in (-1, 1):
-            st.surfaces.face(color, [P(mid + side * (half + 0.25), -out - 0.25, eave - 0.1),
-                                     P(mid + side * (half + 0.25), meet(eave), eave - 0.1),
+            st.surfaces.face(color, [P(mid + side * wide, -out - 0.25, low), P(mid + side * wide, meet(eave), low),
+                                     *([P(mid + side * reaches, crest, level)] if reaches and level > low else []),
                                      P(mid, meet(peak), peak), P(mid, -out - 0.25, peak)])
+        if reaches:
+            st.surfaces.face(st.wall, [P(mid - reaches, crest, level), P(mid + reaches, crest, level), P(mid, crest, peak)], pattern=st.pattern)
     if finial := gable.get("finial"):
         x, z = st.xz(mid, D(-out + 0.2))
         if finial == "ball":

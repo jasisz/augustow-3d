@@ -486,10 +486,11 @@ def kasztanowa24c(p):
 
 @patch("247402136", KAS, A24, "a white cube under a low hipped roof with a deep brown eave, two windows on the first floor; a row of tall thujas before it, two of them withered", "Biały dom za tujami, ul. Kasztanowa 27a")
 def kasztanowa27a(p):
-    anew(p, eave=6.9)
+    anew(p, eave=7.8)
     paint(p, "#eeece7", trim="#dedbd4", roof="#5a4740")
     without(p, lambda b: b.get("shape") == "bush")
-    p["roof"]["parts"] = [gabled("parallel", 8.1, (1.45, 10.6, 0, 12.6), "hip", overhang_m=.7)]
+    p["roof"]["parts"] = [gabled("parallel", 9.15, (1.45, 10.6, 0, 9.0), "hip", overhang_m=.6)]
+    p["annexes"] = [dict(rect_m=[-.3, 1.4, 7.9, 12.9], height_m=6.8), dict(rect_m=[1.4, 8.2, 9.0, 12.9], height_m=6.8)]        # the lower back: GUGiK surface model of 2025
     b = lit(F, [(4.9, 1.6, 4.75, 6.1, 2), (8.5, 1.6, 4.75, 6.1, 2), (4.9, 1.6, 1.6, 3.0, 2), (8.5, 1.6, 1.6, 3.0, 2)], WHITE)
     for t, high, green in ((1.9, 5.2, "#4e7440"), (3.7, 4.9, "#a0694a"), (5.3, 5.3, "#4e7440"), (7.0, 5.0, "#a0694a"), (8.4, 5.4, "#4e7440"), (10.4, 5.6, "#446a3a")):
         b.append(slab(t - .55, t + .55, -4.5, -3.4, -1.2, high - .4, green, shape="sphere"))

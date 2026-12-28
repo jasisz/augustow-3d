@@ -901,3 +901,23 @@ Zmiana w silniku (Tyaicoon/game/src/road-junctions.js), bez zmian w danych miast
 - [x] Droga polna (track), która leżała 9 cm nad jezdnią aż do jej osi, kończy się teraz tak samo na krawędzi.
 - [ ] Droga polna na styku z chodnikiem albo ścieżką rowerową nadal ma poszarpaną krawędź, bo wszystkie trzy leżą na wysokości ścieżek.
 - [ ] Ulice o tej samej nawierzchni, które kończą się kilka metrów od siebie, nadal mają proste końce i małe szpary na ostrych zakrętach.
+
+## Runda 58: dachy (2026-12-28)
+
+Zmierzone wszystkie domy z własnym modelem: 5384 w „Dziś” i 1602 w „Dawniej”. Dachy porównane z obrysem ścian i z pomiarem wysokości GUGiK z 2025 roku. Zmiany: tools/po_obrysie.py, tools/stopnie.py i silnik (Tyaicoon/harness/landmark_townhouse.py).
+
+- [x] Dach w kształcie prostokąta nad domem w kształcie litery L albo T: narożnik wisiał nad podwórzem. Dach kończy się teraz na ścianach obrysu, a ściany sięgają do połaci. Dotyczy wnęk głębszych niż 1,2 m, nad którymi pomiar pokazuje podwórze, taras albo niską przybudówkę. Przy 50 z tych domów także kalenica przesunięta według pomiaru, a występ dostał własny szczyt albo niski płaski dach.
+- [x] Szczyt poprzeczny wyższy od kalenicy wychodził daleko za nią. W silniku kończy się teraz na kalenicy (Raginisa 3 i 10, Kwaśna 29 i 31–39, Wojska Polskiego 26, Rynek 40, Łazienna 4, Jonkajtysa 1, 3 Maja 24).
+- [x] Ta sama poprawka silnika przycięła szczyty także przy: 3 Maja 18, 19 (tylko w „Dawniej”), 27 i 29, Mostowej 8, Wojska Polskiego 15 i 38A, Zygmuntowskiej 2A, Kwaśnej 34a, Zarzeczu 13a.
+- [x] Dachy rysowane schodkami z płyt: 28 budynków ma teraz gładkie połacie. Osobno poprawione: Mostowa 17, Zygmuntowska 29, Nadrzeczna 114.
+- [x] Kwaśna 3: równa krawędź na styku z bocznym skrzydłem i prążki poprowadzone do samego końca. W „Dawniej” dach skrzydła też już nie wisi nad ogrodem.
+- [x] Malinowa 6–42, cały szereg 19 domów: niski szczyt od ulicy, wyższy wspólny szczyt nad gankami dwóch sąsiadów, osobne szczyty na końcach (16, 18, 6, 36) i półszczyt przy 42, według pomiaru i zdjęć z września 2024.
+- [x] Osobno: 3 Maja 50 (szczyt za tarasem, drugi dach w poprzek), Kasztanowa 27a (niższy tył), Nad Nettą 14 (balkon i daszek tylko przy wysuniętej części).
+- [ ] Budynki o szczególnych kształtach, pominięte w tej rundzie, choć mają wnęki pod dachem: Albatros (244266865), kościół przy Storczykowej (245960751), kościół przy Waryńskiego (229427625), 3 Maja 57 (245877215), 3 Maja 12 (245162697), dawne koszary nr 9 (245272586), Portowa 60 (247401266), budynek w podwórzu Słowackiego 26 (440050236), kaplica w Studzienicznej (243385803).
+- [ ] Kalenice nieprzesunięte, choć pomiar wskazuje inne miejsce: domek przy Agrestowej (440236912), Kwaśna 33 i 35 (250100616, 250100615), Portowa 1 (229426003).
+- [ ] Domy bliźniacze przy Łaziennej i Kościuszki: kalenice zmierzone około 1 m wyżej niż w modelu.
+- [ ] Mostowa 10 (245471697): szczyt zmierzony na 12,5–12,7 m, w modelu 14,3 m.
+- [ ] Kwaśna 6: lukarna z sześciu płyt. Biały dom przy Nad Nettą (bdot-78ab7298): dach z trzema stopniami.
+- [ ] Około 390 domów ma pod dachem wnękę płytszą niż 1,2 m albo taką, nad którą dach widać także w pomiarze. Zostały bez zmian jako okap.
+- [ ] Okna na tylnych ścianach niskich przybudówek przy Łaziennej, Kościuszki, Portowej, Żywicznej, Zarzeczu i Łąkowej są domysłem.
+- [ ] Większość domów ze wspólnej grupy poprawiona tylko według obrysu i pomiaru wysokości, bez zdjęcia z ulicy: tyłów i podwórzy z ulicy nie widać.
