@@ -755,74 +755,100 @@ E.append(entry(245272553, "Kościół pw. Matki Bożej Częstochowskiej (dawna c
      photo("Augustów, kościół pw. Matki Boskiej Częstochowskiej 3.JPG", "Platanacero", "Public domain", "2009-10-04"),
      photo("Our Lady of Czestochowa church in Augustow 01.JPG", "Witia", "CC BY-SA 3.0", "2012-08-05")]))
 
-# Divine Mercy church (late 20th century): white, a steep brown roof on a plan turned 45 degrees in its plot, a front
-# tower with a tall cross. The side walls that rise under the roof are drawn as steps.
+# Divine Mercy church (late 20th century): white, a steep brown roof on an eight-sided plan turned 45 degrees in its plot, a
+# front tower with a tall cross. One roof ends at the outline, so its verge falls along the angled walls as in the street view.
+def _divine_mercy():
+    white, brown, glass, dark, bar = "#f1efe8", "#4f3a33", "#59626c", "#3b2c27", "#8c9198"
+    blocks = []
+
+    def box(t0, t1, d0, d1, low, high, color=white, top=None, **more):
+        blocks.append(dict(rect_m=[t0, t1, d0, d1], from_m=low, to_m=high, color=color, top=top or color, **more))
+
+    def pane(line, points, color=glass, reach=(.05, .05)):
+        ts, ds, ys = [q[0] for q in line], [q[1] for q in line], [y for _, y in points]
+        blocks.append(dict(rect_m=[min(ts) - .1, max(ts) + .1, min(ds) - .1, max(ds) + .1], from_m=round(min(ys), 3), to_m=round(max(ys), 3),
+                           color=color, shape="panel", line_m=line, outline_m=[[round(s, 3), round(y, 3)] for s, y in points], reach_m=list(reach)))
+
+    def window(line, s, width, low, left, right):
+        """A tall window whose head follows the verge, with its light glazing bars."""
+        pane(line, [(s - width / 2, low), (s + width / 2, low), (s + width / 2, right), (s - width / 2, left)])
+        pane(line, [(s - .03, low), (s + .03, low), (s + .03, (left + right) / 2), (s - .03, (left + right) / 2)], bar, (.05, .08))
+        for k in range(1, int((min(left, right) - low) / 1.1) + 1):
+            pane(line, [(s - width / 2, low + k * 1.1 - .03), (s + width / 2, low + k * 1.1 - .03), (s + width / 2, low + k * 1.1 + .03), (s - width / 2, low + k * 1.1 + .03)], bar, (.05, .08))
+
+    # five windows in each of the two angled walls beside the front, lower towards the wings
+    right, left = [[17.4, 3.6], [23.8, 10.1]], [[3.6, 10.1], [10.2, 3.6]]
+    for k in range(5):
+        s = 2.1 + 1.45 * k
+        near, far = (10.7 - .7 * (s - .48), 10.7 - .7 * (s + .48))
+        window(right, s, .96, 2.5, near, far)
+        window(left, 9.22 - s, .96, 2.5, far, near)
+    # frontispiece: a slab as wide as the front, its shoulders above, the middle bay carried up to a point
+    box(10.1, 17.4, .5, 1.3, 0, 13.9)
+    box(9.7, 17.8, .3, 1.3, 11.0, 13.9)
+    box(11.5, 16.0, 0, 1.3, 0, 15.2)
+    box(11.5, 16.0, 0, 1.3, 15.2, 16.6, white, brown, shape="gable")
+    for t in (10.9, 16.6):
+        box(t - .35, t + .35, .43, .5, 1.6, 10.6, glass)
+        for y in (4.2, 7.4):
+            box(t - .35, t + .35, .4, .5, y, y + .5)
+    box(12.7, 14.8, -.07, 0, .9, 4.3, "#4a2f25")
+    box(12.2, 15.3, -.9, 0, 4.4, 4.65)
+    box(12.75, 14.75, -.07, 0, 5.4, 10.4, glass)
+    box(13.72, 13.78, -.1, -.07, 5.4, 11.3, bar)
+    front = [[11.5, 0], [16.0, 0]]
+    pane(front, [(1.25, 10.4), (3.25, 10.4), (2.95, 11.1), (2.25, 11.45), (1.55, 11.1)])
+    from math import cos, pi, sin
+    pane(front, [(2.25 + 1.15 * cos(k * pi / 8), 13.3 + 1.15 * sin(k * pi / 8)) for k in range(16)], "#9aa3ad")
+    pane(front, [(2.25 + .75 * cos(k * pi / 8), 13.3 + .75 * sin(k * pi / 8)) for k in range(16)], "#56707f", (.05, .08))
+    for k in range(5):
+        box(11.6 - .2 * k, 15.9 + .2 * k, round(-1.2 - .35 * k, 3), 0, 0, round(.9 - .18 * k, 3), "#b5b0a6")
+    # the stepped tower behind it, dark chevrons and a six-sided light on its faces, and the tall cross
+    for half, low, high in ((2.2, 11, 17.4), (1.75, 17.4, 23.0), (1.3, 23.0, 27.4), (.85, 27.4, 31.0), (.45, 31.0, 33.5)):
+        box(round(13.8 - half, 3), round(13.8 + half, 3), round(3.5 - half, 3), round(3.5 + half, 3), low, high)
+    for half, line in ((1.75, [[12.05, 1.75], [15.55, 1.75]]), (1.75, [[15.55, 1.75], [15.55, 5.25]]), (1.75, [[12.05, 5.25], [12.05, 1.75]]), (1.75, [[15.55, 5.25], [12.05, 5.25]])):
+        pane(line, [(1.2, 20.2), (1.75, 19.8), (2.3, 20.2), (2.3, 21.6), (1.75, 22.0), (1.2, 21.6)], dark)
+        for side in (-1, 1):
+            leg = [(1.75, 18.7), (1.75, 19.0), (1.75 + side * 1.1, 19.8), (1.75 + side * 1.1, 19.5)]
+            pane(line, leg if side < 0 else leg[::-1], "#a9a49a", (.02, .12))
+    box(13.72, 13.88, 3.42, 3.58, 33.5, 39.2, "#5a4a3a")
+    box(12.7, 14.9, 3.42, 3.58, 37.0, 37.2, "#5a4a3a")
+    # the ends of the wings: a tall gable under a brown coping and a lower one before it, on corner piers
+    for t, out in ((.5, -1), (26.9, 1)):
+        for at, a, b, low, high in ((t, 10.0, 17.4, 5.0, 9.1), (t + out * .5, 11.4, 16.0, 5.0, 7.7)):
+            edge = sorted((round(at - out * .45, 3), at))
+            blocks.append(dict(rect_m=[*edge, a, b], from_m=low, to_m=high, color=brown, shape="tent",
+                               plan_m=[[edge[0], a], [edge[1], a], [edge[1], b], [edge[0], b]], ridge_m=[[edge[0], 13.7], [edge[1], 13.7]]))
+            line = [[at, a], [at, b]] if out > 0 else [[at, b], [at, a]]
+            pane(line, [(.25, low), (b - a - .25, low), (b - 13.7 if out < 0 else 13.7 - a, high - .28)], white, (.02, .06))
+        box(*sorted((t - out * 2.2, t - out * 1.2)), 10.03, 10.1, 1.9, 4.4, glass)
+        box(*sorted((t + out * .5, t + out * .57)), 12.9, 14.5, 1.6, 4.3, glass)
+    # the attached house stands at 45 degrees to the nave under two crossing roofs; its windows are a guess
+    for line, spots in (([[21.7, 19.5], [28.3, 25.9]], (2.6, 4.9, 7.2)), ([[28.3, 25.9], [21.1, 33.2]], (2.0, 5.1, 8.2))):
+        for s in spots:
+            for low in (1.2, 4.0):
+                if low > 3 and s < 3:
+                    continue
+                pane(line, [(s - .6, low), (s + .6, low), (s + .6, low + 1.4), (s - .6, low + 1.4)])
+    return blocks
+
+
 E.append(entry(229427625, "Kościół pw. Miłosierdzia Bożego, ul. Waryńskiego", [22.9951735, 53.8425089], dict(
-    frame_turn_deg=45, eave_m=5.0, plinth_m=0.5, blank=["front", "left", "right", "back"],
+    frame_turn_deg=45, eave_m=5.0, plinth_m=1.1, blank=["front", "left", "right", "back"],
     colors=dict(wall="#f1efe8", side="#f1efe8", trim="#f1efe8", plinth="#c9b071", roof="#4f3a33", gable="#f1efe8", glass="#59626c",
                 door="#4a2f25", frame="#f1efe8", stone="#b5b0a6"),
     cornice=dict(height_m=0.2),
     storeys=[dict(sill_m=1.2, height_m=2.0, width_m=0.8, surround=False)],
     front=dict(bays_t_m=[]),
-    blocks=[dict(rect_m=[10.20, 17.40, 0.50, 3.60], from_m=0.0, to_m=11.60, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[8.88, 18.72, 3.60, 4.90], from_m=0.0, to_m=10.28, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[9.26, 9.82, 3.53, 3.60], from_m=2.4, to_m=9.38, color="#59626c", top="#59626c"),
-            dict(rect_m=[17.78, 18.34, 3.53, 3.60], from_m=2.4, to_m=9.38, color="#59626c", top="#59626c"),
-            dict(rect_m=[7.56, 20.04, 4.90, 6.20], from_m=0.0, to_m=8.96, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[7.94, 8.50, 4.83, 4.90], from_m=2.4, to_m=8.06, color="#59626c", top="#59626c"),
-            dict(rect_m=[19.10, 19.66, 4.83, 4.90], from_m=2.4, to_m=8.06, color="#59626c", top="#59626c"),
-            dict(rect_m=[6.24, 21.36, 6.20, 7.50], from_m=0.0, to_m=7.64, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[6.62, 7.18, 6.13, 6.20], from_m=2.4, to_m=6.74, color="#59626c", top="#59626c"),
-            dict(rect_m=[20.42, 20.98, 6.13, 6.20], from_m=2.4, to_m=6.74, color="#59626c", top="#59626c"),
-            dict(rect_m=[4.92, 22.68, 7.50, 8.80], from_m=0.0, to_m=6.32, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[5.30, 5.86, 7.43, 7.50], from_m=2.4, to_m=5.42, color="#59626c", top="#59626c"),
-            dict(rect_m=[21.74, 22.30, 7.43, 7.50], from_m=2.4, to_m=5.42, color="#59626c", top="#59626c"),
-            dict(rect_m=[3.60, 24.00, 8.80, 10.10], from_m=0.0, to_m=5.00, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[3.98, 4.54, 8.73, 8.80], from_m=2.4, to_m=4.10, color="#59626c", top="#59626c"),
-            dict(rect_m=[23.06, 23.62, 8.73, 8.80], from_m=2.4, to_m=4.10, color="#59626c", top="#59626c"),
-            dict(rect_m=[3.60, 24.00, 10.10, 17.30], from_m=0.0, to_m=5.00, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[4.92, 22.68, 17.30, 18.60], from_m=0.0, to_m=6.32, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[6.24, 21.36, 18.60, 19.90], from_m=0.0, to_m=7.64, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[7.56, 20.04, 19.90, 21.20], from_m=0.0, to_m=8.96, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[8.88, 18.72, 21.20, 22.50], from_m=0.0, to_m=10.28, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[10.20, 17.40, 22.50, 23.80], from_m=0.0, to_m=11.60, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[10.20, 17.40, 23.80, 27.00], from_m=0.0, to_m=11.60, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[8.6, 19.0, 0.3, 1.3], from_m=0.0, to_m=17.0, color="#f1efe8", top="#f1efe8"),
-            dict(rect_m=[11.3, 16.3, 0.3, 3.6], from_m=17.0, to_m=19.5, color="#f1efe8", top="#f1efe8"),
-            dict(rect_m=[12.0, 15.6, 0.5, 4.1], from_m=19.5, to_m=26.0, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[12.5, 15.1, 1.0, 3.6], from_m=26.0, to_m=31.0, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[13.1, 14.5, 1.6, 3.0], from_m=31.0, to_m=33.5, color="#f1efe8", top="#4f3a33"),
-            dict(rect_m=[13.72, 13.88, 2.22, 2.38], from_m=33.5, to_m=39.2, color="#5a4a3a", top="#5a4a3a"),
-            dict(rect_m=[12.7, 14.9, 2.22, 2.38], from_m=37.0, to_m=37.2, color="#5a4a3a", top="#5a4a3a"),
-            dict(rect_m=[12.7, 14.9, 0.23, 0.3], from_m=0.4, to_m=4.4, color="#4a2f25", top="#4a2f25"),
-            dict(rect_m=[12.2, 15.4, 0.0, 0.3], from_m=4.4, to_m=4.7, color="#f1efe8", top="#f1efe8"),
-            dict(rect_m=[12.8, 14.8, 0.23, 0.3], from_m=5.4, to_m=11.4, color="#59626c", top="#59626c"),
-            dict(rect_m=[12.7, 14.9, 0.23, 0.3], from_m=13.0, to_m=15.2, color="#9aa3ad", top="#9aa3ad"),
-            dict(rect_m=[9.7, 10.5, 0.23, 0.3], from_m=5.4, to_m=11.4, color="#59626c", top="#59626c"),
-            dict(rect_m=[17.1, 17.9, 0.23, 0.3], from_m=5.4, to_m=11.4, color="#59626c", top="#59626c"),
-            dict(rect_m=[9.7, 10.5, 0.23, 0.3], from_m=1.6, to_m=4.2, color="#59626c", top="#59626c"),
-            dict(rect_m=[17.1, 17.9, 0.23, 0.3], from_m=1.6, to_m=4.2, color="#59626c", top="#59626c"),
-            dict(rect_m=[13.3, 14.3, 0.43, 0.5], from_m=21.5, to_m=23.5, color="#3b2c27", top="#3b2c27"),
-            dict(rect_m=[18.0, 27.4, 25.2, 31.6], from_m=0.0, to_m=6.6, color="#f1efe8", top="#4f3a33")],
-    roof=dict(overhang_m=0.3, color="#4f3a33", parts=[
-        dict(rect_m=[10.20, 17.40, 0.50, 3.60], kind="gable", ridge="perpendicular", eave_m=11.60, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[8.88, 18.72, 3.60, 4.90], kind="gable", ridge="perpendicular", eave_m=10.28, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[7.56, 20.04, 4.90, 6.20], kind="gable", ridge="perpendicular", eave_m=8.96, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[6.24, 21.36, 6.20, 7.50], kind="gable", ridge="perpendicular", eave_m=7.64, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[4.92, 22.68, 7.50, 8.80], kind="gable", ridge="perpendicular", eave_m=6.32, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[3.60, 24.00, 8.80, 10.10], kind="gable", ridge="perpendicular", eave_m=5.00, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[3.60, 24.00, 10.10, 17.30], kind="gable", ridge="perpendicular", eave_m=5.00, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[4.92, 22.68, 17.30, 18.60], kind="gable", ridge="perpendicular", eave_m=6.32, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[6.24, 21.36, 18.60, 19.90], kind="gable", ridge="perpendicular", eave_m=7.64, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[7.56, 20.04, 19.90, 21.20], kind="gable", ridge="perpendicular", eave_m=8.96, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[8.88, 18.72, 21.20, 22.50], kind="gable", ridge="perpendicular", eave_m=10.28, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[10.20, 17.40, 22.50, 23.80], kind="gable", ridge="perpendicular", eave_m=11.60, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[10.20, 17.40, 23.80, 27.00], kind="gable", ridge="perpendicular", eave_m=11.60, ridge_m=15.2, overhang_m=0.15),
-            dict(rect_m=[0.0, 3.8, 10.1, 17.3], kind="gable", eave_m=5.0, ridge_m=7.6),
-            dict(rect_m=[23.8, 27.5, 10.1, 17.3], kind="gable", eave_m=5.0, ridge_m=7.6),
-            dict(rect_m=[18.0, 27.4, 25.2, 31.6], kind="gable", eave_m=6.6, ridge_m=9.5)])),
-    "nave about 20 m wide and 26.5 m long on an eight-sided plan, side eaves about 5 m, ridge about 15.2 m; side wings 3.6 x 7.2 m; tower body measured to about 23 m and the cross to 39.2 m; attached house about 9.4 x 6.4 m, ridge about 9.5 m.",
-    "white render, a steep dark brown roof, the tall white frontispiece with the door, an arched window and a round window, a stepped white tower with a tall cross, slit windows of rising height in the angled walls (drawn as steps), low gabled side wings and the attached house; the tower's dark chevrons and the brick fence are not modelled, and the back was not photographed.",
+    blocks=_divine_mercy(),
+    roof=dict(overhang_m=0.35, color="#4f3a33", parts=[
+        dict(rect_m=[3.6, 24.0, 0.9, 27.0], kind="gable", ridge="perpendicular", eave_m=5.1, ridge_m=15.3, on_walls=True),
+        dict(rect_m=[0.0, 7.2, 10.1, 17.3], kind="gable", eave_m=5.1, ridge_m=8.7, on_walls=True),
+        dict(rect_m=[20.4, 27.4, 10.1, 17.3], kind="gable", eave_m=5.1, ridge_m=8.7, on_walls=True),
+        dict(rect_m=[17.8, 28.4, 20.4, 31.0], kind="gable", eave_m=5.0, ridge_m=10.3, on_walls=True),
+        dict(rect_m=[17.7, 26.3, 25.7, 33.3], kind="gable", ridge="perpendicular", eave_m=5.0, ridge_m=9.3, on_walls=True)])),
+    "nave about 20 m wide and 26 m long on an eight-sided plan, side eaves about 5 m, ridge 15.3 m; side wings with a ridge at 8.7 m; frontispiece about 14 m with a point near 16.6 m, tower 33.5 m and the cross to 39.2 m; attached house at 45 degrees to the nave under two crossing roofs, ridges 10.3 and 9.3 m (GUGiK height model).",
+    "street view of September 2024: white render on a base of pale brick, one steep dark brown roof whose verge falls along the angled walls, five tall windows in each, lower towards the wings, the white frontispiece with the door, an arched and a round window, the stepped white tower with chevrons, wings with two gables under brown coping. The back walls and the windows of the attached house were not seen and are a guess.",
     [photo("Augustów, kościół pw. Miłosierdzia Bożego 1.JPG", "Platanacero", "Public domain", "2009-10-01"),
      photo("Augustów, kościół pw. Miłosierdzia Bożego 2.JPG", "Platanacero", "Public domain", "2009-10-04"),
      photo("Augustów, kościół pw. Miłosierdzia Bożego 3.JPG", "Platanacero", "Public domain", "2009-10-04")]))
@@ -2486,7 +2512,8 @@ E.append(entry(245162689, "Dom, ul. 3 Maja 24", [22.9841240, 53.8425882], dict(
     storeys=[dict(sill_m=1.7, height_m=1.8, width_m=1.1, bays_t_m=[1.4, 2.9, 6.2, 8.9])],
     front=dict(doors=[dict(t_m=4.5, width_m=1.2, height_m=2.4, steps=6)],
                gables=[dict(t0_m=2.1, t1_m=7.3, eave_m=6.2, peak_m=7.6, roundel_m=0.22,
-                            window=dict(width_m=0.85, height_m=1.5, sill_m=4.4, count=3, spacing_m=1.55))]),
+                            openings=[dict(offset_m=-1.55, width_m=0.95, sill_m=5.0, height_m=1.05), dict(offset_m=0, width_m=1.05, sill_m=4.35, height_m=1.7),
+                                      dict(offset_m=1.55, width_m=0.95, sill_m=5.0, height_m=1.05)])]),
     annexes=[dict(rect_m=[-1, 12.5, 13.5, 26.5], height_m=4.4, color="#79b88f", top="#7d8588")],
     roof=dict(overhang_m=0.35, parts=[dict(rect_m=[0, 11.1, 0, 13.5], kind="gable", ridge_m=7.8,
                                            gable_windows=dict(count=2, width_m=0.8, height_m=1.3, sill_m=5.2, spacing_m=2.6))]),
@@ -3159,30 +3186,17 @@ def _holy_family():
         parts.append(dict(kind="gable", ridge="perpendicular", rect_m=[t0, t1, d0, d1],
                           eave_m=eave, ridge_m=ridge, overhang_m=0.27))
 
-    # One continuous pitch. The high wall fans out under it, then returns to the north hip.
-    nave(10.85, 21.75, 5.85, 18.1, 12.83, 16.3)
-    for k in range(9):
-        r, d = round(5.94+0.45*k, 2), round(18.1+0.64*k, 2)
-        eave = round(16.3-0.635*r, 2)
-        nave(16.3-r, 16.3+r, d, d+0.64, eave, 16.3)
-        _church_sheets(parts, 16.3-r, 16.3+r, d, d+0.64, 1, eave, 16.3, "#405952")
-        # A broad light follows the splayed west wall above the three aisle windows.
-        if 1 <= k <= 4:
-            head = 9.41 if k in (1, 4) else 9.56
-            face("left", 16.3-r, d+0.32, 0.64, 8.29, head, glass, 0.08, 0.1)
-            face("front", d, 16.52-r, 0.46, 8.29, head, glass, 0.06, 0.09)
-    nave(6.23, 26.37, 23.85, 29.55, 9.91, 16.3)
-    # Return the two shoulders into the narrower, hipped end over the ambulatory.
-    block(9.95, 22.65, 29.55, 36.87, 4.6, 12.23, buff, sheet)
-    for k, ridge in enumerate((14.78, 14.28, 13.62, 12.62)):
-        r, d = 9.88-0.93*k, 29.55+1.04*k
-        eave = min(11.62, round(16.3-0.635*r, 2))
-        for t0, t1 in ((16.3-r, 9.96), (22.64, 16.3+r)):
-            block(t0, t1, d, d+1.04, 4.6, eave, buff, sheet)
-        parts.append(dict(kind="gable", ridge="perpendicular", rect_m=[16.3-r, 16.3+r, d, d+1.04],
-                          eave_m=eave, ridge_m=ridge, overhang_m=0.18))
+    # One continuous pitch over one plan: the high wall fans out under it, runs straight and returns at 45 degrees to the
+    # hipped north end, all at the heights measured there.
+    parts.append(dict(kind="hip", ridge="perpendicular", rect_m=[6.23, 26.37, -4.5, 39.2], eave_m=9.91, ridge_m=16.3, overhang_m=0.27,
+                      on_walls=True, from_m=4.6, plan_m=[[10.85, 5.85], [21.75, 5.85], [21.75, 18.1], [26.37, 23.85], [26.37, 29.75],
+                                                         [19.35, 36.87], [13.25, 36.87], [6.23, 29.75]] + [[6.23, 23.85], [10.85, 18.1]]))
+    # A broad light follows the splayed west wall above the three aisle windows.
+    for color, a, b, low, out in ((ochre, 0.9, 5.1, 8.2, 0.07), (glass, 1.0, 5.0, 8.29, 0.12)):
+        block(6.2, 10.9, 18.0, 23.9, low, 9.56, color)
+        j.blocks[-1].update(shape="panel", line_m=[[10.85, 18.1], [6.23, 23.85]][::-1], reach_m=[-0.05, out],
+                            outline_m=[[a, low], [b, low], [b, 9.36], [b - 1, 9.56], [a + 1, 9.56], [a, 9.36]])
     parts.extend([
-        dict(kind="hip", ridge="perpendicular", rect_m=[9.95, 22.65, 23.24, 36.87], eave_m=12.23, ridge_m=16.31),
         # Low roof wrapping the aisles and the two oblique porches. The back corner planes cut the hip.
         dict(kind="hip", rect_m=[3.78, 29.72, 19.6, 41], eave_m=4.62, ridge_m=11.15),
         dict(kind="gable", ridge="perpendicular", rect_m=[6.36, 25.82, 6, 25], ridge_m=10.58),
@@ -4606,6 +4620,9 @@ import stopnie  # noqa: E402
 
 print("slabs of stepped roofs turned into slopes:", stopnie.apply(E))
 
+import przymiar  # noqa: E402
+
+print("eaves and ridges set at their measured heights:", przymiar.apply(E))
 print("roofs ended at the outline of the walls:", po_obrysie.apply(E))
 
 for _e in E:                                       # the sides in one order, so every run writes the same file

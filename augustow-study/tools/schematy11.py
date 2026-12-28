@@ -390,7 +390,7 @@ def entries(h):
           "August 2024; the back is a guess.",
           dict(wall=red8, side=red8, gable=red8, trim="#7a3020", plinth="#a6aaac", roof=sheet8, frame=WHITE, door="#6a3a2a", glass="#4d5a62", chimney="#9a8a80"),
           eave_m=2.6, anchors=dict(front=[22.9920870, 53.8491207]),
-          roof=dict(overhang_m=0, parts=[dict(kind="flat", rect_m=[0, 7.1, 2.2, 10.3], ridge_m=2.7, color=sheet8)], dormers=[]),
+          roof=dict(overhang_m=.4, parts=[dict(kind="gable", ridge="parallel", ridge_m=6.1, rect_m=[0, 7.1, 2.2, 10.35], color=sheet8)], dormers=[]),
           blank=["left"], facades=dict(right=side_windows(3.0, 7.0)), blocks=b, chimneys=[dict(t_m=4.0, d_m=5.0, top_m=7.0)], **town_pair)
 
     white10, trim10 = "#f0eee8", "#2e2c2c"

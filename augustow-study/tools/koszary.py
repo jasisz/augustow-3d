@@ -157,7 +157,8 @@ def _bays(long, door):
 # looked at, not copied) shows such a block from the side: one storey of pale yellow brick, arched heads, a brick frieze, a hipped sheet roof, the lake behind.
 # Plan from today's outline; everything else as on nos 11 and 15 (estimate).
 ADDED = {"245272562": ("7", [23.0064028, 53.8581075], lambda old=True: brick_block(35.4, 11.8, _bays(35.4, 17.7), 17.7, ((.4, 3.2), (8.6, 11.4)), "#b5ab95", 9.6, True)),
-         "245272586": ("9", [23.00666, 53.8584528], lambda old=True: brick_block(22.6, 15.3, _bays(22.6, 11.3), 11.3, ((.4, 3.6), (11.7, 14.9)), "#b5ab95", 9.6, True))}
+         "245272586": ("9", [23.00666, 53.8584528], lambda old=True: dict(brick_block(20.9, 15.3, _bays(20.9, 10.45), 10.45, ((.4, 3.6),), "#b5ab95", 9.6, True),
+                                                                             annexes=[dict(rect_m=[20.9, 22.9, 8.7, 15.6], height_m=3.9)]))}   # the step of the outline is one more low corner annexe
 FORMS.update({way: form for way, (_, _, form) in ADDED.items()})
 BRICKS.update({way: number for way, (number, _, _) in ADDED.items()})
 

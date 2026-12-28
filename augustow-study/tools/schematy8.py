@@ -646,7 +646,8 @@ def entries(h):
           "between timber posts. Seen from the street over the fence, July 2012; the back is a guess.",
           dict(wall=wood8, side=wood8, gable=wood8, trim=wood8, plinth="#8f8a84", roof="#8a3e30", frame=wood8, door=wood8, glass="#4d5a62"),
           eave_m=2.5, plinth_m=.1, walls="timber_upright", anchors=dict(front=[22.9666137, 53.8505924]), storeys=[], front=dict(doors=[], balconies=[]),
-          roof=dict(overhang_m=.4, parts=[dict(kind="gable", ridge="parallel", ridge_m=3.6, rect_m=[0, 8.8, 0, 6.6], color="#8a3e30")], dormers=[]),
+          roof=dict(overhang_m=.4, # nearly one slope: the ridge lies a metre behind the front
+                    parts=[dict(kind="gable", ridge="parallel", ridge_m=3.45, eave_m=2.67, rect_m=[0, 8.8, -4.6, 6.6], on_walls=True, color="#8a3e30")], dormers=[]),
           blank=["left", "right", "back"], blocks=b, chimneys=[])
     pink10 = "#eacdbd"
     b = [slab(-.02, 7.52, -.04, 0, 0, 2.6, "#cfc6b0", pattern="brick"), slab(1.0, 3.4, -.06, 0, 0, 2.2, BROWN)]
