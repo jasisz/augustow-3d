@@ -19,6 +19,8 @@ import kasyno
 import mlyn
 import na_miejscu
 import plan1944
+import po_obrysie
+import stopnie
 import ploty
 import sluza
 import spartak
@@ -862,6 +864,8 @@ def main():
                    "sources": ["https://pl.wikipedia.org/wiki/Nowy_cmentarz_%C5%BCydowski_w_Augustowie"]})
     for model in models:
         model["params"].pop("floodlights", None)                                                 # the lamps around the basilica are of our time
+    print("slabs of stepped roofs turned into slopes:", stopnie.apply(models))
+    print("roofs ended at the outline of the walls:", po_obrysie.apply(models))
     (HERE / "architecture-dawny.json").write_text(json.dumps(models, ensure_ascii=False, indent=1))
     (HERE / "city/trees-dawny.json").write_text(json.dumps(trees))
     for node in list(root.iter("node")):

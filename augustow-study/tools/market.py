@@ -451,14 +451,14 @@ def entries(h):
          storeys=[dict(sill_m=1.3, height_m=1.9, width_m=1.6, bays_t_m=[1.4]), dict(sill_m=5.1, height_m=1.6, width_m=1.2, bays_t_m=[1.5, 3.8, 6.6, 9.4, 12.8])],
          front=dict(doors=[dict(t_m=3.8, width_m=1.2, height_m=2.5, steps=5), dict(t_m=7.6, width_m=3.4, height_m=2.7, steps=3, color="#4a5255")], gate=dict(t_m=12.9, width_m=2.6, height_m=3.0),
                     balconies=[dict(t_m=3.8, width_m=2.0, level_m=4.75, depth_m=.9)]))
-    tower = lambda a, b: dict(t0_m=a, t1_m=b, eave_m=10.45, peak_m=11.7, projection_m=.3, kind="arched", openings=[  # noqa: E731
-        dict(width_m=1.1, height_m=2.5, sill_m=7.75, arched=True), dict(width_m=.75, height_m=1.75, sill_m=7.85, offset_m=-1.2), dict(width_m=.75, height_m=1.75, sill_m=7.85, offset_m=1.2)])
+    tower = lambda a, b: dict(t0_m=a, t1_m=b, eave_m=9.6, peak_m=10.75, projection_m=.3, kind="arched", openings=[  # noqa: E731
+        dict(width_m=1.1, height_m=2.1, sill_m=7.35, arched=True), dict(width_m=.75, height_m=1.5, sill_m=7.4, offset_m=-1.2), dict(width_m=.75, height_m=1.5, sill_m=7.4, offset_m=1.2)])
     town("244830642", "Kamienica z wieżyczkami, Rynek Zygmunta Augusta 40", "a new front in old forms: an apricot grooved ground floor with wide shop windows, yellow plaster above, two projecting bays under arched attics and a round window between them.",
          dict(wall="#ead596", ground="#dfa578", trim="#f3ead0", plinth="#a08c78", roof="#5d4d45", frame="#a8702c", door="#7a4b22", stone="#8d5443", glass="#4c575c", rail="#4f3a30"),
          plinth_m=.5, ground_m=4.0, string_courses_m=[4.15], rustication=dict(to_m=4.0, step_m=.6, color="#c98f66"), cornice=dict(height_m=.35), eave_m=8.2,
          storeys=[dict(sill_m=.8, height_m=2.5, width_m=3.3, bays_t_m=[2.9, 11.1]), dict(sill_m=5.0, height_m=1.9, width_m=1.1, bays_t_m=[2.0, 3.9, 6.2, 8.1, 10.4, 12.3])],
-         front=dict(doors=[dict(t_m=6.6, width_m=1.3, height_m=2.8, steps=1)], balconies=[dict(t_m=t, width_m=1.5, level_m=7.75, depth_m=.35) for t in (2.95, 11.35)],
-                    gables=[tower(.95, 4.95), tower(9.35, 13.35), dict(t0_m=5.5, t1_m=8.8, eave_m=8.75, peak_m=10.0, kind="arched", plain=True, oculus=dict(level_m=9.0, radius_m=.42))]))
+         front=dict(doors=[dict(t_m=6.6, width_m=1.3, height_m=2.8, steps=1)], balconies=[dict(t_m=t, width_m=1.5, level_m=7.35, depth_m=.35) for t in (2.95, 11.35)],
+                    gables=[tower(.95, 4.95), tower(9.35, 13.35), dict(t0_m=5.5, t1_m=8.8, eave_m=8.75, peak_m=9.65, kind="arched", plain=True, oculus=dict(level_m=8.95, radius_m=.42))]))
     half = dict(wall="#eee6d6", trim="#dfd5c2", roof="#7d4a3e", frame="#5b3d2c", glass="#4a5356", rail="#2f3133", stone="#c7b8a6")
     town("244872035", "Dom, Rynek Zygmunta Augusta 41", "cream plaster on a terracotta plinth, brown windows, a wide flight of pale steps with iron rails.",
          dict(half, plinth="#9a5740", door="#4a3a30"), plinth_m=1.1,

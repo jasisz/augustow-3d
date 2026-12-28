@@ -4,6 +4,9 @@ Eaves marked in the calls were measured again on the panoramas (known front widt
 import spolem
 from market import balcony, door, rail, stairs, win, writers
 from market import dates as _dates
+from schematy8 import slab
+from schematy15 import body
+from schematy33 import slope
 
 VIEW = {"name": "Google Street View, ulica 3 Maja, September 2024 (looked at in a browser; visual reference only, not copied)",
         "url": "https://www.google.com/maps", "license": "(c) Google; consulted as reference", "date": "2024-09", "status": "Observed"}
@@ -296,10 +299,15 @@ def entries(h):
          dict(wall="#d6c1a6", trim="#c5b195", plinth="#8d5646", roof="#544c48", frame="#f6f5f0", door="#6b4a3a", glass="#57636a", rail="#4a3a34"), eave_m=7.6, plinth_m=.7, roof=dict(parts=[dict(kind="flat", ridge="parallel", ridge_m=7.6)]),
          storeys=[dict(sill_m=1.6, height_m=1.4, width_m=1.6, bays_t_m=[1.7, 5.0, 8.3]), dict(sill_m=4.9, height_m=1.4, width_m=1.4, bays_t_m=[1.7, 5.0, 8.3])], front=dict(doors=[]),
          facades=dict(left=dict(bays_m=[2.2, 7.6], doors=[dict(t_m=5.0, width_m=1.1, height_m=2.4, steps=3)], color="#d6c1a6"), right=dict(bays_m=[2.2, 5.0, 7.6], color="#d6c1a6")))
+    # The narrow wing at the street is a floor higher than the house looks from the side: its gable stands behind a terrace, and a second roof crosses it
+    # further back (GUGiK surface model of 2025; Street View, September 2024).
+    wing = [body([(3.1, 7.6), (9.1, 7.6), (9.1, 9.95), (6.1, 11.95), (3.1, 9.95)], .9, 17.4, "#8f8780"), slab(3.1, 9.1, .0, .9, 7.6, 8.6, "#8f8780"),
+            *slope(2.7, 6.1, .5, 17.7, 9.7, 12.0, "#4a4744", axis="t", over=(0, 0), thick=.1), *slope(6.1, 9.5, .5, 17.7, 12.0, 9.7, "#4a4744", axis="t", over=(0, 0), thick=.1)]
+    glazed = [dict(b, rect_m=[*b["rect_m"][:2], round(b["rect_m"][2] + .9, 3), .9]) for t in (4.9, 7.3) for b in flat_opening(t, 1.9, 8.9, 10.2)]
     town("917404126", "Dom ze sklepem, ul. 3 Maja 50", "a narrow tall house of grey-brown plaster, gable to the street: a terrace before a glazed attic, a wide blind wall below, shop windows and dark stone at street level.",
-         dict(wall="#8f8780", ground="#57534f", trim="#4a4643", plinth="#45423f", roof="#4a4744", frame="#3a3735", door="#57666e", glass="#57666e", rail="#3a3735"), plinth_m=.25, ground_m=3.1, drop=("chimneys",), roof=dict(parts=[dict(kind="gable", ridge="perpendicular", ridge_m=12.3)]),
+         dict(wall="#8f8780", ground="#57534f", trim="#4a4643", plinth="#45423f", roof="#4a4744", frame="#3a3735", door="#57666e", glass="#57666e", rail="#3a3735"), eave_m=7.9, plinth_m=.25, ground_m=3.1, drop=("chimneys",), roof=dict(parts=[dict(kind="gable", ridge="parallel", ridge_m=11.9, rect_m=[0, 6.1, 6.2, 17.8], on_walls=True)]),
          storeys=[dict(sill_m=.4, height_m=2.4, width_m=2.4, bays_t_m=[5.9])], front=dict(doors=[dict(t_m=2.6, width_m=1.8, height_m=2.5)]),
-         blocks=[*flat_opening(3.0, 2.2, 9.0, 10.5), *flat_opening(6.1, 2.2, 9.0, 10.5), *rail(.1, 9.0, -.1, 8.5, .9), dict(rect_m=[2.6, 6.6, -.03, 0], from_m=5.0, to_m=6.7, color="#9d958d", top="#9d958d")],
+         blocks=[*wing, *glazed, *rail(3.2, 9.0, .06, 8.6, .8), dict(rect_m=[4.0, 8.0, -.03, 0], from_m=5.0, to_m=6.7, color="#9d958d", top="#9d958d")],
          facades=dict(left=dict(bays_m=[3, 7, 11, 15], color="#8f8780"), right=dict(bays_m=[3, 7, 11, 15], color="#8f8780")))
     town("245163301", "Biura, ul. 3 Maja 54A", "a new office house set back from the street: grey panels with ochre strips between the windows of the two lower floors, a wide gable in the sheet roof filled with one big window of many panes.",
          dict(wall="#a9a7a4", trim="#8b8a88", plinth="#7a7977", roof="#6b6e70", frame="#f6f5f0", door="#57636a", glass="#57636a"), plinth_m=.3, drop=("chimneys",),

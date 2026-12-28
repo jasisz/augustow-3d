@@ -73,7 +73,7 @@ def entries(h):
     brick = "#92493a"
     town("245471697", "Dom ze sklepem, ul. Mostowa 10", "grey-cream plaster with fields of brick, a gable and a gabled dormer, a long timber balcony on white columns over a terrace with shops, a small triangular balcony above it, a side wing with a gateway.",
          dict(wall="#cdc8bb", trim="#b5b0a3", plinth=brick, roof="#8f3f34", frame="#f3f2ec", door="#e3e1da", glass="#55636a", stone="#b0a89a", rail="#2f2d2c"), eave_m=9.3, plinth_m=1.0,
-         roof=dict(parts=[dict(kind="gable", ridge="parallel", ridge_m=14.0, rect_m=[0, 11.8, 1.71, 13.08]), dict(kind="gable", ridge="parallel", ridge_m=10.5, eave_m=7.4, rect_m=[11.8, 15.21, 1.71, 13.08])], dormers=[]),
+         roof=dict(parts=[dict(kind="gable", ridge="parallel", ridge_m=14.5, rect_m=[0, 11.8, 1.71, 13.08]), dict(kind="gable", ridge="parallel", ridge_m=10.5, eave_m=7.4, rect_m=[11.8, 15.21, 1.71, 13.08])], dormers=[]),
          storeys=[dict(sill_m=1.3, height_m=2.2, width_m=1.2, bays_t_m=[1.9, 8.4, 10.4]), dict(sill_m=5.0, height_m=1.6, width_m=1.7, bays_t_m=[1.9, 10.3])],
          front=dict(doors=[dict(t_m=4.2, width_m=1.2, height_m=2.4, steps=0), dict(t_m=6.3, width_m=1.2, height_m=2.4, steps=0)], gate=dict(t_m=13.4, width_m=2.4, height_m=3.0),
                     gables=[dict(t0_m=0, t1_m=7.8, eave_m=11.6, peak_m=14.3, openings=[dict(width_m=1.7, height_m=1.25, sill_m=8.4, offset_m=-2.0), dict(width_m=.8, height_m=1.2, sill_m=8.4, offset_m=-.2), dict(width_m=.7, height_m=.8, sill_m=11.9), dict(width_m=1.2, height_m=2.1, sill_m=7.95, offset_m=1.9)]),
@@ -180,7 +180,7 @@ def entries(h):
          storeys=[dict(sill_m=1.0, height_m=2.4, width_m=1.9, arched=True, bays_t_m=[2.0, 4.8, 12.0, 14.2]), dict(sill_m=4.8, height_m=1.5, width_m=1.7, bays_t_m=[1.6, 4.8, 13.2])],
          front=dict(doors=[dict(t_m=8.6, width_m=1.6, height_m=2.8, steps=0)], balconies=[dict(t_m=4.2, width_m=3.2, level_m=4.5, depth_m=1.0)],
                     gables=[dict(t0_m=.2, t1_m=6.4, eave_m=9.6, peak_m=12.0, openings=[dict(width_m=1.3, height_m=1.5, sill_m=7.5, offset_m=o) for o in (-1.8, -.3, 1.6)]), dict(t0_m=11.4, t1_m=15.0, eave_m=9.6, peak_m=11.6, projection_m=-.0, openings=[dict(width_m=1.9, height_m=1.5, sill_m=7.6)])]),
-         blocks=[dict(rect_m=[6.7, 10.7, -.9, .4], from_m=3.9, to_m=11.4, color=raw, top=raw, pattern="brick"), *(dict(rect_m=[6.55 + .3 * k, 10.85 - .3 * k, -1.1 + .02 * k, 4.0], from_m=11.4 + .34 * k, to_m=11.75 + .34 * k, color=raw if k < 7 else "#3f4449", top="#3f4449") for k in range(8)),
+         blocks=[dict(rect_m=[6.7, 10.7, -.9, .4], from_m=3.9, to_m=11.4, color=raw, top=raw, pattern="brick"), dict(rect_m=[6.5, 10.9, -1.1, 6.2], from_m=11.4, to_m=13.0, shape="gable", color=raw, top="#3f4449"),
                  *(b for y in (4.8, 7.6) for t in (7.75, 9.65) for b in flat_opening(t, 1.35, y, y + 1.6, "#52616a", "#f3f2ec", .96)), *(dict(rect_m=[8.7 - w, 8.7 + w, -1.2, 0], from_m=10.0 + .22 * k, to_m=10.22 + .22 * k, color="#4a3a32", top="#4a3a32") for k, w in enumerate((.95, .85, .65, .35))),
                  *(dict(rect_m=[t, t + .4, -.9, -.5], from_m=.6, to_m=3.9, color="#7a5140", top="#7a5140") for t in (0, 3.3, 6.5, 10.5, 15.0)), dict(rect_m=[0, 15.4, -1.1, 0], from_m=-.4, to_m=.7, color="#8d7262", top="#a59a8d"), *stairs(6.3, 11.0, .7, 4, "#a59a8d", d=-1.1),
                  *(dict(rect_m=[2.8 + .4 * k, 3.1 + .4 * k, -1.15, -.95], from_m=5.2, to_m=5.6, color=c, top=c) for k, c in enumerate(("#b8324a", "#5d7d42", "#c9405a", "#b8324a", "#5d7d42", "#b8324a", "#c9405a")))])
