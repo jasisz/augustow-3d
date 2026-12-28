@@ -94,6 +94,8 @@ Cemetery polygons have `kind: "memorial"` and `structure: "cemetery"`. The [grav
 
 Road features carry the OSM `surface` tag. A crossing's optional `roadSurface` comes from the same road as its width and bearing. The viewer omits lane paint and zebra stripes on loose surfaces. Stone patterns and colours are estimates. Generic `paved` uses the asphalt finish. Missing or unknown tags retain the original asphalt mesh and class-based map colour.
 
+Where carriageways of different finishes overlap on one level, the stronger road is drawn whole and the other is cut along its edge ([road-junctions.js](../game/src/road-junctions.js)). The road that runs through wins over one that ends on it. Otherwise it is the higher `highway` class, then the better paved finish, the wider road and the earlier one in the scene. Roads of one finish, bridges and roads on another `layer` are not cut. Paths lie above the carriageway and keep their own surface. A loose `track` lies there too, but comes down to the edge of the road it meets.
+
 In the optional municipal base, `road_surfaces[class][i]` is the tag for `roads[class][i]` after clipping and quantisation. A null value, a missing class or a missing `road_surfaces` field uses the class colour. Widths and casings still follow road class.
 
 ## Load a tile

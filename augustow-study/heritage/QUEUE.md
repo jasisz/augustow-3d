@@ -888,6 +888,16 @@ Dalsze ulice, główne ulice jeszcze raz i dalekie dawne domy porównane z tymi 
 - [x] „Dziś”: Kwaśna 3 od nowa według pomiaru i zdjęć z trzech stron (trzy okna od ulicy, jodełka na trzech ścianach, szczyt, piętrowe skrzydło z gankiem), Raginisa 16 ze schodami i gankiem, Rajgrodzka 34 (spłowiała czerwień dachu, białe okna z cienką zieloną krawędzią, płot z furtką), Jaćwieska 12 (jaśniejszy błękit, okna bez podziału, listwa pod oknami, niebieskie drzwi ganku), bez Wojska Polskiego 53c. Zarzecze 20 i Borki 13 bez zmian.
 - [ ] Inne późniejsze ulice bez śladu w 1944, które nadal są w „Dawniej”: Malinowa, Łąkowa, Wiśniowa, Agrestowa, Wrzosowa, Marii Dąbrowskiej i zachodni koniec Łaziennej.
 - [ ] Co to było: kwadratowa hala 23 na 21 m pod ciemnym dachem tuż na wschód od warsztatu tartaku (805). Może to właśnie ten warsztat.
-- [ ] Skrzyżowania drogi gruntowej z brukowaną mają poszarpaną krawędź (49 w „Dawniej”, 457 w „Dziś”). Przyczyna jest w silniku: obie jezdnie leżą na tej samej wysokości, a boczna kończy się prosto na osi głównej.
+- [x] (runda 57) Skrzyżowania drogi gruntowej z brukowaną miały poszarpaną krawędź. Poprawione w silniku, patrz niżej.
 - [ ] Borki 13: na zdjęciach z października 2023 większość domu jest zamazana.
 - [x] Kręta 1 w „Dawniej”: ganek z desek o 30 cm wyższy, bo jego wierzch migotał z deskami płotu.
+
+## Runda 57: skrzyżowania (2026-12-28)
+
+Zmiana w silniku (Tyaicoon/game/src/road-junctions.js), bez zmian w danych miasta.
+
+- [x] Dwie jezdnie o różnej nawierzchni leżały na tej samej wysokości, ale każda szła po terenie przez własne punkty. Na styku różniły się zwykle o 1 cm, miejscami o kilkanaście, raz jedna była wyżej, raz druga. Do tego krążek wypełniający skrzyżowanie bywał z ziemi, a główna droga z bruku.
+- [x] Teraz jedna droga biegnie w całości, a druga jest ucięta wzdłuż jej krawędzi i schodzi do jej wysokości. Pierwszeństwo ma ta, która biegnie dalej, gdy druga się na niej kończy; potem wyższa klasa, lepsza nawierzchnia, szersza.
+- [x] Droga polna (track), która leżała 9 cm nad jezdnią aż do jej osi, kończy się teraz tak samo na krawędzi.
+- [ ] Droga polna na styku z chodnikiem albo ścieżką rowerową nadal ma poszarpaną krawędź, bo wszystkie trzy leżą na wysokości ścieżek.
+- [ ] Ulice o tej samej nawierzchni, które kończą się kilka metrów od siebie, nadal mają proste końce i małe szpary na ostrych zakrętach.
