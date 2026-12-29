@@ -340,6 +340,20 @@ class TownHouseTest(unittest.TestCase):
         wall = [[10.3, -8], [16, -8], [16, 8], [10.3, 8]]
         self.assertFalse([v for v in glass(dict(houses=[wall])) if v[0] > 10])
 
+    def test_a_painted_layer_of_a_side_ends_under_the_tiles(self):
+        def tops(under, **params):
+            model = build(town_house, dict(
+                dict(front_at="street", eave_m=6, cornice=dict(under_m=under), colors=dict(wall="#ba7351", roof="#553333", side="#123456", ground="#654321"),
+                     roof=dict(parts=[dict(kind="gable", ridge="parallel", ridge_m=14)])), **params), {"street": [0, 10]})
+            return {c: round(max(v[1] for p in model if p["color"] == c and p["kind"] == "mesh" for v in p["vertices"]), 3)
+                    for c in {p["color"] for p in model} & {"#123456", "#654321", "#abcdef"}}
+
+        self.assertEqual(tops(0)["#123456"], 6)
+        self.assertEqual(tops(0.26)["#123456"], 5.96)
+        self.assertEqual(tops(0.26, facades=dict(left=dict(color="#abcdef")))["#abcdef"], 5.96)
+        self.assertEqual(tops(0.26, ground_m=6)["#654321"], 5.94)     # painted up to the eave
+        self.assertEqual(tops(0.26, ground_m=3)["#654321"], 3)
+
     def test_openings_seen_on_a_side_stand_where_they_were_read(self):
         item = dict(at_m=3, width_m=1, sill_m=2, height_m=1, frame="#ffffff", color="#445567")
         model = build(town_house, dict(

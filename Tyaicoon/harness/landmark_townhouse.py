@@ -18,7 +18,7 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
      "back": {"gables": [...]}?,                                         # cross gables on the back wall, as front.gables
      "plinth_m"?: 0.7, "ground_m"?: 0,                                    # a ground floor painted colors.ground; "ground_walls"?: its own
                                                                          # pattern, null for plain plaster under patterned walls
-     "cornice": {"height_m"?: 0.4, "dentils"?: false, "under_m"?: 0},   # under_m: how far its top lies below the eave, under a steep roof
+     "cornice": {"height_m"?: 0.4, "dentils"?: false, "under_m"?: 0},   # under_m: how far its top lies below the eave, under a steep roof (painted wall layers end lower in proportion)
      "string_courses_m"?: [3.6],
      "pilasters": {"at_t_m": [0.4, 12.0], "width_m": 0.7, "color"?, "from_m"?: 0}?,
      "storeys": [{"sill_m": 1.0, "height_m": 1.9, "width_m": 1.1, "arched"?: false, "surround"?: false,
@@ -429,6 +429,8 @@ def _walls(st):
         for part in _pieces(piece):
             surfaces.prism(list(part.exterior.coords)[:-1], -SINK_M, float(annex["height_m"]), annex.get("color", st.wall),
                            annex.get("top", st.roof), pattern=st.pattern)
+    # A layer that stands out of the wall ends below the eave: the tiles fall there as much as `under_m` says for the cornice, 13 cm out.
+    fall = float(cornice.get("under_m", 0)) / 0.13
     edges = []
     for part in _pieces(st.body):
         ring = list(part.exterior.coords)
@@ -447,13 +449,13 @@ def _walls(st):
             _corner_face(st, side, corner, storeys, plinth, ground, cornice)
             continue
         if st.side and kind != "front" and kind not in facades:
-            surfaces.wall(side, 0, 1, -SINK_M, eave, st.side, 0.02, pattern=st.pattern)
+            surfaces.wall(side, 0, 1, -SINK_M, eave - 0.02 * fall, st.side, 0.02, pattern=st.pattern)
         elif kind in facades and facades[kind].get("color"):
-            surfaces.wall(side, 0, 1, -SINK_M, eave, facades[kind]["color"], 0.02, pattern=st.pattern)
+            surfaces.wall(side, 0, 1, -SINK_M, eave - 0.02 * fall, facades[kind]["color"], 0.02, pattern=st.pattern)
         if kind == "front" or kind in facades:
             _rustication(st, side)
         if ground and st.ground and (kind == "front" or kind in facades or not st.side):
-            surfaces.wall(side, 0, 1, 0, ground, st.ground, 0.03, pattern=st.ground_pattern)
+            surfaces.wall(side, 0, 1, 0, min(ground, eave - 0.03 * fall), st.ground, 0.03, pattern=st.ground_pattern)
         surfaces.wall(side, 0, 1, -SINK_M, plinth, st.plinth, 0.06)
         plain = (facades.get(kind) or {}).get("plain")
         band = float(cornice.get("height_m", 0.4))

@@ -115,6 +115,8 @@ GONE = {                                                         # no entry; are
     "252115463": "Not standing: a house of bare blocks was seen here in June 2019; a cleared plot in the GUGiK survey of 2025-05-13 and on the orthophoto of 2025.",
     "247161236": "Not standing: a lawn in Street View of August 2024 and in the GUGiK survey of 2025-05-13; the building meant stands on another outline, farther from the street.",
     "1104997262": "Not standing: no walls and no roof over the outline in the GUGiK survey of 2025-05-13, only a light slab on the orthophoto of 2025.",
+    "building-bdot-e00d3c9b-742d-4780-ac25-9e30d6b0eb6c": "The same house as way 439594665, Śluzowa 8: the register draws the old timber house, the way its annexe; the model of the way draws both.",
+    "1106006166": "Not standing: parked cars on open ground on the GUGiK orthophoto of 2025, and nothing above the ground in the GUGiK survey of 2025-05-13.",
 }
 
 

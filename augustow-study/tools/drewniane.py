@@ -8,6 +8,8 @@ import json
 import random
 from pathlib import Path
 
+import rysunki63
+
 WAYS = {  # rebuilt, by looks: the low broad body, the roof form or the rhythm of windows of an old timber house still shows
     "Rajgrodzka": "439609631 439610472 439609757 439610469 439610335 439609662 439609799 440236223 440237156 440237080 440237023 440236990 440237145 440236535",
     "Kopernika": "250098914 250098894 250101916 250101913 250101334 250101333 250101907 250101911",
@@ -56,7 +58,7 @@ def _main(p):
 def old(way, p):
     pick = random.Random(int(way))
     cherry = way == CHERRY
-    (t0, t1, d0, d1), kind, along, eave, ridge = _main(p)
+    (t0, t1, d0, d1), kind, along, eave, ridge = rysunki63.MAIN.get(way) or _main(p)
     eave = min(eave, 3.9)
     span = (d1 - d0) if along else (t1 - t0)
     ridge = min(ridge, eave + .56 * span)
