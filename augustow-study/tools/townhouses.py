@@ -4629,6 +4629,11 @@ import wysokosci  # noqa: E402
 
 print("heights set by the surface model all over the town:", wysokosci.apply(E))
 
+import bryly  # noqa: E402
+
+print("blocks, hand-drawn roofs and single faults set right:", bryly.apply(E))
+print("cornices put under their roof:", len(bryly.cornices(E)))
+
 for _e in E:                                       # the sides in one order, so every run writes the same file
     if isinstance(_f := _e["params"].get("facades"), dict):
         _e["params"]["facades"] = {_s: _f[_s] for _s in sorted(_f, key=lambda s: (("front", "right", "back", "left").index(s) if s in ("front", "right", "back", "left") else 9, s))}

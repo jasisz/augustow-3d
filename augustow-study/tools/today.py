@@ -7130,7 +7130,7 @@ def _mlynska(h):
     o.field("left", 0.1, 13.1, 4.6, 8.15, upper)
     frame = "#e9e8e4"
     for t in (1.8, 3.65, 5.35, 7.1, 9.0, 10.95):
-        _arched(o, "front", 0, t - 0.48, t + 0.48, 5.45, 6.9, frame, rise=0.22)
+        pane(o, "front", 0, t - 0.48, t + 0.48, 5.45, 6.9, frame)
     for t in (3.7, 5.6, 7.5, 9.3):
         pane(o, "front", 0, t - 0.45, t + 0.45, 2.0, 3.55, frame, transom=0.45)
     for t in (1.75, 11.5):
