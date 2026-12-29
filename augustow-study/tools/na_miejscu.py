@@ -486,5 +486,5 @@ elif __name__ == "__main__":                                     # writes area.j
     from fronty4 import GONE
 
     for way, why in GONE.items():
-        study["building_overrides"].setdefault(f"building-osm-way-{way}", {}).update(absent=True, evidence=why)
+        study["building_overrides"].setdefault(way if way.startswith("building-") else f"building-osm-way-{way}", {}).update(absent=True, evidence=why)
     path.write_text(json.dumps(study, ensure_ascii=False, indent=1))

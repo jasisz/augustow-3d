@@ -36,6 +36,7 @@ import drewniane
 import garrison
 import hospicjum  # noqa: E402
 import robotnicza  # noqa: E402
+import rysunki63  # noqa: E402
 import wojska_domy  # noqa: E402
 import wiek_gpr  # noqa: E402
 import powojenne  # noqa: E402
@@ -745,6 +746,9 @@ def main():
             boki.before(m)
         elif way in z_wiezy.BEFORE:
             z_wiezy.BEFORE[way](m)
+        elif way in rysunki63.BEFORE:
+            form, known = rysunki63.BEFORE[way]
+            m.update(params=form(m["params"]), evidence=known + m["evidence"])
         elif way in widok.BEFORE:
             form, known = widok.BEFORE[way]
             m.update(params=form(m["params"]), evidence=known + m["evidence"])

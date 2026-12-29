@@ -9113,15 +9113,8 @@
    "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
   },
   "building-osm-way-1106006166": {
-   "height_m": 5.7,
-   "height_status": "Derived",
-   "height_method": "90th percentile of GUGiK NMPT 0.5 m surface minus NMT 1 m ground inside the footprint",
-   "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
-   "finish": {
-    "roof_color": "#6d6f70",
-    "roof_color_status": "Derived",
-    "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
-   }
+   "absent": true,
+   "evidence": "Not standing: parked cars on open ground on the GUGiK orthophoto of 2025, and nothing above the ground in the GUGiK survey of 2025-05-13."
   },
   "building-osm-way-1106006167": {
    "height_m": 4.6,
@@ -134266,7 +134259,9 @@
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"
    },
-   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated"
+   "type_method": "Building type from the measured roof form (spread of GUGiK NMPT heights in the footprint), size and height; family and colours are typical local finishes, estimated",
+   "absent": true,
+   "evidence": "The same house as way 439594665, Śluzowa 8: the register draws the old timber house, the way its annexe; the model of the way draws both."
   },
   "building-bdot-e012fe25-bb77-4036-8bf1-3ce59c5808a7": {
    "height_m": 3.1,
