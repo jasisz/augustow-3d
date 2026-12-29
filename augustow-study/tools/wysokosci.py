@@ -380,15 +380,16 @@ def reshape(model, eave=None, ridge=None, parts=(), annexes=None, front=None, st
 def tuck(params):
     """Put the cornice under the roof: it stands 13 cm out of the wall, where a steep roof already lies lower than the eave, and its top showed above the tiles as a white line."""
     parts = [p for p in (params.get("roof") or {}).get("parts") or [] if p.get("ridge_m") and p.get("kind", "gable") != "flat" and p.get("eave_m", params["eave_m"]) <= params["eave_m"] + .3]
-    drop = 0
+    drop = clear = 0
     for p in parts:
         r = p.get("rect_m")
         if not r:
             continue
         across = r[3] - r[2] if p.get("ridge", "parallel") == "parallel" else r[1] - r[0]
-        drop = max(drop, .13 * (p["ridge_m"] - p.get("eave_m", params["eave_m"])) / (across / 2))
+        slope = (p["ridge_m"] - p.get("eave_m", params["eave_m"])) / (across / 2)
+        drop, clear = max(drop, .13 * slope), max(clear, .04 * (1 + slope * slope) ** .5)   # 4 cm across the tiles: 2 cm straight down still drew a dashed line from afar
     if drop > .02:
-        params["cornice"] = {**(params.get("cornice") or {}), "under_m": round(drop + .02, 3)}
+        params["cornice"] = {**(params.get("cornice") or {}), "under_m": round(drop + clear, 3)}
 
 
 def part_gables(params):
