@@ -156940,7 +156940,8 @@
     "gable": "#cebeac"
    },
    "cornice": {
-    "height_m": 0.4
+    "height_m": 0.4,
+    "under_m": 0.072
    },
    "string_courses_m": [
     3.575
@@ -157008,10 +157009,10 @@
      "rect_m": [
       -1,
       12.5,
-      13.5,
+      13.45,
       26.5
      ],
-     "height_m": 4.033,
+     "height_m": 3.6,
      "color": "#c4b5a4",
      "top": "#7d8588"
     }
@@ -157051,7 +157052,62 @@
      "top_m": 7.5
     }
    ],
-   "blocks": [],
+   "blocks": [
+    {
+     "shape": "tent",
+     "rect_m": [
+      0.3,
+      8.3,
+      16.4,
+      25.7
+     ],
+     "plan_m": [
+      [
+       0.3,
+       16.4
+      ],
+      [
+       8.3,
+       16.4
+      ],
+      [
+       8.3,
+       25.7
+      ],
+      [
+       0.3,
+       25.7
+      ]
+     ],
+     "ridge_m": [
+      [
+       0.6,
+       16.4
+      ],
+      [
+       0.6,
+       25.7
+      ]
+     ],
+     "from_m": 3.5,
+     "to_m": 6.6,
+     "color": "#7d8588",
+     "top": "#7d8588"
+    },
+    {
+     "shape": "gable",
+     "rect_m": [
+      2.4,
+      6.0,
+      12.6,
+      17.0
+     ],
+     "from_m": 4.4,
+     "to_m": 6.4,
+     "color": "#c4b5a4",
+     "top": "#7d8588"
+    }
+   ],
    "quiet_sides": {
     "levels": [
      {
@@ -157064,7 +157120,7 @@
     "seed": 2689
    }
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 11.1 m front, front block 13.5 m deep with eaves about 4.8 m and ridge 7.8 m, a middle front gable about 7.5 m high, lower rear parts 4-6 m. Read off the photograph(s) and estimated: green plaster on a dark plinth, white bands, the two-storey risalit with a pediment and roundel, the door with steps, two attic windows in the end wall; bay positions. The outline is the OpenStreetMap footprint. The front put beside the picture from ulica 3 Maja, 09/2024, and mended: the whole house in old pink plaster with paler mouldings, no longer green; brown window frames and a red-brown door. The eave at 4.4 m and the ridge at 7.1 m were fitted to the surface model over the whole outline. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 11.1 m front, front block 13.5 m deep with eaves about 4.8 m and ridge 7.8 m, a middle front gable about 7.5 m high, lower rear parts 4-6 m. Read off the photograph(s) and estimated: green plaster on a dark plinth, white bands, the two-storey risalit with a pediment and roundel, the door with steps, two attic windows in the end wall; bay positions. The outline is the OpenStreetMap footprint. The front put beside the picture from ulica 3 Maja, 09/2024, and mended: the whole house in old pink plaster with paler mouldings, no longer green; brown window frames and a red-brown door. The eave at 4.4 m and the ridge at 7.1 m were fitted to the surface model over the whole outline. The parts of the roof were drawn after the surface model and Street View. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -225925,7 +225981,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.123
    },
    "storeys": [
     {
@@ -236397,7 +236454,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 7.4,
+      "ridge_m": 6.0,
       "rect_m": [
        0,
        8,
@@ -236408,11 +236465,11 @@
     ]
    },
    "walls": "timber",
-   "eave_m": 3.7,
-   "plinth_m": 0.7,
+   "eave_m": 3.0,
+   "plinth_m": 0.491,
    "storeys": [
     {
-     "sill_m": 1.3,
+     "sill_m": 0.912,
      "height_m": 1.5,
      "width_m": 1.4,
      "bays_t_m": [
@@ -236427,7 +236484,7 @@
      {
       "t_m": 4.3,
       "width_m": 1.0,
-      "height_m": 2.1,
+      "height_m": 1.712,
       "steps": 2,
       "color": "#5b382f",
       "panels": true
@@ -236438,13 +236495,13 @@
     {
      "t_m": 4.2,
      "d_m": 3.2,
-     "top_m": 8.4
+     "top_m": 7.0
     }
    ],
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.3,
+      "sill_m": 0.912,
       "height_m": 1.5,
       "width_m": 1.4,
       "bars": true
@@ -236452,9 +236509,12 @@
     ],
     "seed": 2699
    },
+   "cornice": {
+    "under_m": 0.148
+   },
    "blocks": []
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2017 and 2024: a low old timber house of dark red-brown boards with white windows either side of the door, upright boards in the gables, under a steep roof of grey corrugated asbestos, one brick chimney. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1880 and 1935: low timber house, asbestos roof later. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2017 and 2024: a low old timber house of dark red-brown boards with white windows either side of the door, upright boards in the gables, under a steep roof of grey corrugated asbestos, one brick chimney. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1880 and 1935: low timber house, asbestos roof later. The eave at 3.0 m and the ridge at 6.0 m were fitted to the surface model over the whole outline. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -240068,8 +240128,8 @@
   },
   "params": {
    "front_at": "front",
-   "eave_m": 2.95,
-   "plinth_m": 0.45,
+   "eave_m": 3.2,
+   "plinth_m": 0.488,
    "colors": {
     "glass": "#55626a",
     "rail": "#34302e",
@@ -240091,7 +240151,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.131
    },
    "storeys": [],
    "front": {
@@ -240105,7 +240166,14 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 7.94
+      "ridge_m": 7.8,
+      "rect_m": [
+       0,
+       4.86,
+       0,
+       10.74
+      ],
+      "on_walls": true
      }
     ],
     "dormers": []
@@ -240118,8 +240186,8 @@
       -0.05,
       0
      ],
-     "from_m": 0.3,
-     "to_m": 1.0,
+     "from_m": 0.325,
+     "to_m": 1.085,
      "color": "#976e49",
      "top": "#976e49",
      "pattern": "timber_upright"
@@ -240132,8 +240200,8 @@
       -0.04,
       0.0
      ],
-     "from_m": 1.02,
-     "to_m": 2.63,
+     "from_m": 1.106,
+     "to_m": 2.853,
      "line_m": [
       [
        0,
@@ -240147,19 +240215,19 @@
      "outline_m": [
       [
        0.895,
-       1.02
+       1.106
       ],
       [
        2.105,
-       1.02
+       1.106
       ],
       [
        2.105,
-       2.63
+       2.853
       ],
       [
        0.895,
-       2.63
+       2.853
       ]
      ],
      "reach_m": [
@@ -240177,8 +240245,8 @@
       -0.07,
       -0.03
      ],
-     "from_m": 1.1,
-     "to_m": 2.55,
+     "from_m": 1.193,
+     "to_m": 2.766,
      "line_m": [
       [
        0,
@@ -240192,19 +240260,19 @@
      "outline_m": [
       [
        0.975,
-       1.1
+       1.193
       ],
       [
        2.025,
-       1.1
+       1.193
       ],
       [
        2.025,
-       2.55
+       2.766
       ],
       [
        0.975,
-       2.55
+       2.766
       ]
      ],
      "reach_m": [
@@ -240222,8 +240290,8 @@
       -0.09,
       -0.05
      ],
-     "from_m": 1.15,
-     "to_m": 2.5,
+     "from_m": 1.247,
+     "to_m": 2.712,
      "line_m": [
       [
        0,
@@ -240237,19 +240305,19 @@
      "outline_m": [
       [
        1.025,
-       1.15
+       1.247
       ],
       [
        1.975,
-       1.15
+       1.247
       ],
       [
        1.975,
-       2.5
+       2.712
       ],
       [
        1.025,
-       2.5
+       2.712
       ]
      ],
      "reach_m": [
@@ -240267,8 +240335,8 @@
       -0.11,
       -0.07
      ],
-     "from_m": 1.15,
-     "to_m": 2.5,
+     "from_m": 1.247,
+     "to_m": 2.712,
      "line_m": [
       [
        0,
@@ -240282,19 +240350,19 @@
      "outline_m": [
       [
        1.47,
-       1.15
+       1.247
       ],
       [
        1.53,
-       1.15
+       1.247
       ],
       [
        1.53,
-       2.5
+       2.712
       ],
       [
        1.47,
-       2.5
+       2.712
       ]
      ],
      "reach_m": [
@@ -240312,8 +240380,8 @@
       -0.04,
       0.0
      ],
-     "from_m": 1.02,
-     "to_m": 2.63,
+     "from_m": 1.106,
+     "to_m": 2.853,
      "line_m": [
       [
        0,
@@ -240327,19 +240395,19 @@
      "outline_m": [
       [
        2.945,
-       1.02
+       1.106
       ],
       [
        4.155,
-       1.02
+       1.106
       ],
       [
        4.155,
-       2.63
+       2.853
       ],
       [
        2.945,
-       2.63
+       2.853
       ]
      ],
      "reach_m": [
@@ -240357,8 +240425,8 @@
       -0.07,
       -0.03
      ],
-     "from_m": 1.1,
-     "to_m": 2.55,
+     "from_m": 1.193,
+     "to_m": 2.766,
      "line_m": [
       [
        0,
@@ -240372,19 +240440,19 @@
      "outline_m": [
       [
        3.025,
-       1.1
+       1.193
       ],
       [
        4.075,
-       1.1
+       1.193
       ],
       [
        4.075,
-       2.55
+       2.766
       ],
       [
        3.025,
-       2.55
+       2.766
       ]
      ],
      "reach_m": [
@@ -240402,8 +240470,8 @@
       -0.09,
       -0.05
      ],
-     "from_m": 1.15,
-     "to_m": 2.5,
+     "from_m": 1.247,
+     "to_m": 2.712,
      "line_m": [
       [
        0,
@@ -240417,19 +240485,19 @@
      "outline_m": [
       [
        3.075,
-       1.15
+       1.247
       ],
       [
        4.025,
-       1.15
+       1.247
       ],
       [
        4.025,
-       2.5
+       2.712
       ],
       [
        3.075,
-       2.5
+       2.712
       ]
      ],
      "reach_m": [
@@ -240447,8 +240515,8 @@
       -0.11,
       -0.07
      ],
-     "from_m": 1.15,
-     "to_m": 2.5,
+     "from_m": 1.247,
+     "to_m": 2.712,
      "line_m": [
       [
        0,
@@ -240462,19 +240530,19 @@
      "outline_m": [
       [
        3.52,
-       1.15
+       1.247
       ],
       [
        3.58,
-       1.15
+       1.247
       ],
       [
        3.58,
-       2.5
+       2.712
       ],
       [
        3.52,
-       2.5
+       2.712
       ]
      ],
      "reach_m": [
@@ -240485,6 +240553,20 @@
      "top": "#efeeea"
     },
     {
+     "rect_m": [
+      3.75,
+      4.65,
+      10.39,
+      17.5
+     ],
+     "from_m": 3.2,
+     "to_m": 3.5,
+     "shape": "gable",
+     "color": "#a37c56",
+     "top": "#8b8a84",
+     "level": true
+    },
+    {
      "shape": "panel",
      "rect_m": [
       1.025,
@@ -240492,8 +240574,8 @@
       -0.12,
       -0.085
      ],
-     "from_m": 2.038,
-     "to_m": 2.098,
+     "from_m": 2.213,
+     "to_m": 2.273,
      "line_m": [
       [
        0,
@@ -240507,19 +240589,19 @@
      "outline_m": [
       [
        1.025,
-       2.038
+       2.213
       ],
       [
        1.975,
-       2.038
+       2.213
       ],
       [
        1.975,
-       2.098
+       2.273
       ],
       [
        1.025,
-       2.098
+       2.273
       ]
      ],
      "reach_m": [
@@ -240537,8 +240619,8 @@
       -0.12,
       -0.085
      ],
-     "from_m": 2.038,
-     "to_m": 2.098,
+     "from_m": 2.213,
+     "to_m": 2.273,
      "line_m": [
       [
        0,
@@ -240552,19 +240634,19 @@
      "outline_m": [
       [
        3.075,
-       2.038
+       2.213
       ],
       [
        4.025,
-       2.038
+       2.213
       ],
       [
        4.025,
-       2.098
+       2.273
       ],
       [
        3.075,
-       2.098
+       2.273
       ]
      ],
      "reach_m": [
@@ -240579,8 +240661,8 @@
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.1,
-      "height_m": 1.5,
+      "sill_m": 1.193,
+      "height_m": 1.627,
       "width_m": 1.2,
       "bars": true
      }
@@ -240590,7 +240672,7 @@
     "stairs": false
    }
   },
-  "evidence": "Measured from the GUGiK surface model: front 4.9 m to Zygmuntowska, depth 17.2 m, eave about 3.0 m, top 7.9 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: the left half of a low pair as it used to be: orange-brown boards with upright laths, a wide white window, grey asbestos tiles. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1880 and 1930: boarded half of a low pair. The front put beside the picture from ulica Zygmuntowska, 08/2024, and mended: two white windows in broad white frames in the wall of honey-brown boards. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Measured from the GUGiK surface model: front 4.9 m to Zygmuntowska, depth 17.2 m, eave about 3.0 m, top 7.9 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: the left half of a low pair as it used to be: orange-brown boards with upright laths, a wide white window, grey asbestos tiles. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1880 and 1930: boarded half of a low pair. The front put beside the picture from ulica Zygmuntowska, 08/2024, and mended: two white windows in broad white frames in the wall of honey-brown boards. The eave at 3.2 m and the ridge at 7.8 m were fitted to the surface model over the whole outline. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -244392,7 +244474,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.138
    },
    "storeys": [
     {
@@ -250467,8 +250550,8 @@
   },
   "params": {
    "front_at": "front",
-   "eave_m": 3.1,
-   "plinth_m": 0.25,
+   "eave_m": 2.6,
+   "plinth_m": 0.21,
    "colors": {
     "glass": "#55626a",
     "rail": "#34302e",
@@ -250504,7 +250587,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 6.78
+      "ridge_m": 5.9
      }
     ],
     "dormers": []
@@ -250513,7 +250596,7 @@
     {
      "t_m": 4.0,
      "d_m": 4.2,
-     "top_m": 7.6,
+     "top_m": 6.72,
      "size_m": [
       1.2,
       0.6
@@ -250528,8 +250611,8 @@
       -0.05,
       0
      ],
-     "from_m": 0.3,
-     "to_m": 1.0,
+     "from_m": 0.252,
+     "to_m": 0.839,
      "color": "#6c3d35",
      "top": "#6c3d35",
      "pattern": "timber"
@@ -250542,8 +250625,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 0.25,
-     "to_m": 3.0,
+     "from_m": 0.21,
+     "to_m": 2.516,
      "line_m": [
       [
        0,
@@ -250557,19 +250640,19 @@
      "outline_m": [
       [
        3.75,
-       0.25
+       0.21
       ],
       [
        4.95,
-       0.25
+       0.21
       ],
       [
        4.95,
-       3.0
+       2.516
       ],
       [
        3.75,
-       3.0
+       2.516
       ]
      ],
      "reach_m": [
@@ -250587,8 +250670,8 @@
       -0.06,
       0.0
      ],
-     "from_m": 0.25,
-     "to_m": 2.4,
+     "from_m": 0.21,
+     "to_m": 2.013,
      "line_m": [
       [
        0,
@@ -250602,19 +250685,19 @@
      "outline_m": [
       [
        3.875,
-       0.25
+       0.21
       ],
       [
        4.825,
-       0.25
+       0.21
       ],
       [
        4.825,
-       2.4
+       2.013
       ],
       [
        3.875,
-       2.4
+       2.013
       ]
      ],
      "reach_m": [
@@ -250632,8 +250715,8 @@
       -0.11,
       0.0
      ],
-     "from_m": 2.48,
-     "to_m": 2.85,
+     "from_m": 2.08,
+     "to_m": 2.39,
      "line_m": [
       [
        0,
@@ -250647,19 +250730,19 @@
      "outline_m": [
       [
        3.95,
-       2.48
+       2.08
       ],
       [
        4.75,
-       2.48
+       2.08
       ],
       [
        4.75,
-       2.85
+       2.39
       ],
       [
        3.95,
-       2.85
+       2.39
       ]
      ],
      "reach_m": [
@@ -250677,8 +250760,8 @@
       -0.075,
       -0.05
      ],
-     "from_m": 0.4,
-     "to_m": 1.15,
+     "from_m": 0.335,
+     "to_m": 0.965,
      "line_m": [
       [
        0,
@@ -250692,19 +250775,19 @@
      "outline_m": [
       [
        4.0,
-       0.4
+       0.335
       ],
       [
        4.3,
-       0.4
+       0.335
       ],
       [
        4.3,
-       1.15
+       0.965
       ],
       [
        4.0,
-       1.15
+       0.965
       ]
      ],
      "reach_m": [
@@ -250722,8 +250805,8 @@
       -0.075,
       -0.05
      ],
-     "from_m": 1.45,
-     "to_m": 2.2,
+     "from_m": 1.216,
+     "to_m": 1.845,
      "line_m": [
       [
        0,
@@ -250737,19 +250820,19 @@
      "outline_m": [
       [
        4.0,
-       1.45
+       1.216
       ],
       [
        4.3,
-       1.45
+       1.216
       ],
       [
        4.3,
-       2.2
+       1.845
       ],
       [
        4.0,
-       2.2
+       1.845
       ]
      ],
      "reach_m": [
@@ -250767,8 +250850,8 @@
       -0.075,
       -0.05
      ],
-     "from_m": 0.4,
-     "to_m": 1.15,
+     "from_m": 0.335,
+     "to_m": 0.965,
      "line_m": [
       [
        0,
@@ -250782,19 +250865,19 @@
      "outline_m": [
       [
        4.38,
-       0.4
+       0.335
       ],
       [
        4.68,
-       0.4
+       0.335
       ],
       [
        4.68,
-       1.15
+       0.965
       ],
       [
        4.38,
-       1.15
+       0.965
       ]
      ],
      "reach_m": [
@@ -250812,8 +250895,8 @@
       -0.075,
       -0.05
      ],
-     "from_m": 1.45,
-     "to_m": 2.2,
+     "from_m": 1.216,
+     "to_m": 1.845,
      "line_m": [
       [
        0,
@@ -250827,19 +250910,19 @@
      "outline_m": [
       [
        4.38,
-       1.45
+       1.216
       ],
       [
        4.68,
-       1.45
+       1.216
       ],
       [
        4.68,
-       2.2
+       1.845
       ],
       [
        4.38,
-       2.2
+       1.845
       ]
      ],
      "reach_m": [
@@ -250857,8 +250940,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 0.86,
-     "to_m": 2.74,
+     "from_m": 0.721,
+     "to_m": 2.298,
      "line_m": [
       [
        0,
@@ -250872,19 +250955,19 @@
      "outline_m": [
       [
        0.46,
-       0.86
+       0.721
       ],
       [
        1.74,
-       0.86
+       0.721
       ],
       [
        1.74,
-       2.74
+       2.298
       ],
       [
        0.46,
-       2.74
+       2.298
       ]
      ],
      "reach_m": [
@@ -250902,8 +250985,8 @@
       -0.12,
       -0.08
      ],
-     "from_m": 0.95,
-     "to_m": 2.65,
+     "from_m": 0.797,
+     "to_m": 2.223,
      "line_m": [
       [
        0,
@@ -250917,19 +251000,19 @@
      "outline_m": [
       [
        0.55,
-       0.95
+       0.797
       ],
       [
        1.65,
-       0.95
+       0.797
       ],
       [
        1.65,
-       2.65
+       2.223
       ],
       [
        0.55,
-       2.65
+       2.223
       ]
      ],
      "reach_m": [
@@ -250947,8 +251030,8 @@
       -0.14,
       -0.1
      ],
-     "from_m": 1.0,
-     "to_m": 2.6,
+     "from_m": 0.839,
+     "to_m": 2.181,
      "line_m": [
       [
        0,
@@ -250962,19 +251045,19 @@
      "outline_m": [
       [
        0.6,
-       1.0
+       0.839
       ],
       [
        1.6,
-       1.0
+       0.839
       ],
       [
        1.6,
-       2.6
+       2.181
       ],
       [
        0.6,
-       2.6
+       2.181
       ]
      ],
      "reach_m": [
@@ -250992,8 +251075,8 @@
       -0.16,
       -0.12
      ],
-     "from_m": 1.0,
-     "to_m": 2.6,
+     "from_m": 0.839,
+     "to_m": 2.181,
      "line_m": [
       [
        0,
@@ -251007,19 +251090,19 @@
      "outline_m": [
       [
        1.07,
-       1.0
+       0.839
       ],
       [
        1.13,
-       1.0
+       0.839
       ],
       [
        1.13,
-       2.6
+       2.181
       ],
       [
        1.07,
-       2.6
+       2.181
       ]
      ],
      "reach_m": [
@@ -251037,8 +251120,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 0.86,
-     "to_m": 2.74,
+     "from_m": 0.721,
+     "to_m": 2.298,
      "line_m": [
       [
        0,
@@ -251052,19 +251135,19 @@
      "outline_m": [
       [
        2.11,
-       0.86
+       0.721
       ],
       [
        3.39,
-       0.86
+       0.721
       ],
       [
        3.39,
-       2.74
+       2.298
       ],
       [
        2.11,
-       2.74
+       2.298
       ]
      ],
      "reach_m": [
@@ -251082,8 +251165,8 @@
       -0.12,
       -0.08
      ],
-     "from_m": 0.95,
-     "to_m": 2.65,
+     "from_m": 0.797,
+     "to_m": 2.223,
      "line_m": [
       [
        0,
@@ -251097,19 +251180,19 @@
      "outline_m": [
       [
        2.2,
-       0.95
+       0.797
       ],
       [
        3.3,
-       0.95
+       0.797
       ],
       [
        3.3,
-       2.65
+       2.223
       ],
       [
        2.2,
-       2.65
+       2.223
       ]
      ],
      "reach_m": [
@@ -251127,8 +251210,8 @@
       -0.14,
       -0.1
      ],
-     "from_m": 1.0,
-     "to_m": 2.6,
+     "from_m": 0.839,
+     "to_m": 2.181,
      "line_m": [
       [
        0,
@@ -251142,19 +251225,19 @@
      "outline_m": [
       [
        2.25,
-       1.0
+       0.839
       ],
       [
        3.25,
-       1.0
+       0.839
       ],
       [
        3.25,
-       2.6
+       2.181
       ],
       [
        2.25,
-       2.6
+       2.181
       ]
      ],
      "reach_m": [
@@ -251172,8 +251255,8 @@
       -0.16,
       -0.12
      ],
-     "from_m": 1.0,
-     "to_m": 2.6,
+     "from_m": 0.839,
+     "to_m": 2.181,
      "line_m": [
       [
        0,
@@ -251187,19 +251270,19 @@
      "outline_m": [
       [
        2.72,
-       1.0
+       0.839
       ],
       [
        2.78,
-       1.0
+       0.839
       ],
       [
        2.78,
-       2.6
+       2.181
       ],
       [
        2.72,
-       2.6
+       2.181
       ]
      ],
      "reach_m": [
@@ -251217,8 +251300,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 0.86,
-     "to_m": 2.74,
+     "from_m": 0.721,
+     "to_m": 2.298,
      "line_m": [
       [
        0,
@@ -251232,19 +251315,19 @@
      "outline_m": [
       [
        5.56,
-       0.86
+       0.721
       ],
       [
        6.84,
-       0.86
+       0.721
       ],
       [
        6.84,
-       2.74
+       2.298
       ],
       [
        5.56,
-       2.74
+       2.298
       ]
      ],
      "reach_m": [
@@ -251262,8 +251345,8 @@
       -0.12,
       -0.08
      ],
-     "from_m": 0.95,
-     "to_m": 2.65,
+     "from_m": 0.797,
+     "to_m": 2.223,
      "line_m": [
       [
        0,
@@ -251277,19 +251360,19 @@
      "outline_m": [
       [
        5.65,
-       0.95
+       0.797
       ],
       [
        6.75,
-       0.95
+       0.797
       ],
       [
        6.75,
-       2.65
+       2.223
       ],
       [
        5.65,
-       2.65
+       2.223
       ]
      ],
      "reach_m": [
@@ -251307,8 +251390,8 @@
       -0.14,
       -0.1
      ],
-     "from_m": 1.0,
-     "to_m": 2.6,
+     "from_m": 0.839,
+     "to_m": 2.181,
      "line_m": [
       [
        0,
@@ -251322,19 +251405,19 @@
      "outline_m": [
       [
        5.7,
-       1.0
+       0.839
       ],
       [
        6.7,
-       1.0
+       0.839
       ],
       [
        6.7,
-       2.6
+       2.181
       ],
       [
        5.7,
-       2.6
+       2.181
       ]
      ],
      "reach_m": [
@@ -251352,8 +251435,8 @@
       -0.16,
       -0.12
      ],
-     "from_m": 1.0,
-     "to_m": 2.6,
+     "from_m": 0.839,
+     "to_m": 2.181,
      "line_m": [
       [
        0,
@@ -251367,19 +251450,19 @@
      "outline_m": [
       [
        6.17,
-       1.0
+       0.839
       ],
       [
        6.23,
-       1.0
+       0.839
       ],
       [
        6.23,
-       2.6
+       2.181
       ],
       [
        6.17,
-       2.6
+       2.181
       ]
      ],
      "reach_m": [
@@ -251397,8 +251480,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 0.86,
-     "to_m": 2.74,
+     "from_m": 0.721,
+     "to_m": 2.298,
      "line_m": [
       [
        0,
@@ -251412,19 +251495,19 @@
      "outline_m": [
       [
        7.56,
-       0.86
+       0.721
       ],
       [
        8.84,
-       0.86
+       0.721
       ],
       [
        8.84,
-       2.74
+       2.298
       ],
       [
        7.56,
-       2.74
+       2.298
       ]
      ],
      "reach_m": [
@@ -251442,8 +251525,8 @@
       -0.12,
       -0.08
      ],
-     "from_m": 0.95,
-     "to_m": 2.65,
+     "from_m": 0.797,
+     "to_m": 2.223,
      "line_m": [
       [
        0,
@@ -251457,19 +251540,19 @@
      "outline_m": [
       [
        7.65,
-       0.95
+       0.797
       ],
       [
        8.75,
-       0.95
+       0.797
       ],
       [
        8.75,
-       2.65
+       2.223
       ],
       [
        7.65,
-       2.65
+       2.223
       ]
      ],
      "reach_m": [
@@ -251487,8 +251570,8 @@
       -0.14,
       -0.1
      ],
-     "from_m": 1.0,
-     "to_m": 2.6,
+     "from_m": 0.839,
+     "to_m": 2.181,
      "line_m": [
       [
        0,
@@ -251502,19 +251585,19 @@
      "outline_m": [
       [
        7.7,
-       1.0
+       0.839
       ],
       [
        8.7,
-       1.0
+       0.839
       ],
       [
        8.7,
-       2.6
+       2.181
       ],
       [
        7.7,
-       2.6
+       2.181
       ]
      ],
      "reach_m": [
@@ -251532,8 +251615,8 @@
       -0.16,
       -0.12
      ],
-     "from_m": 1.0,
-     "to_m": 2.6,
+     "from_m": 0.839,
+     "to_m": 2.181,
      "line_m": [
       [
        0,
@@ -251547,19 +251630,19 @@
      "outline_m": [
       [
        8.17,
-       1.0
+       0.839
       ],
       [
        8.23,
-       1.0
+       0.839
       ],
       [
        8.23,
-       2.6
+       2.181
       ],
       [
        8.17,
-       2.6
+       2.181
       ]
      ],
      "reach_m": [
@@ -251600,8 +251683,8 @@
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.0,
-      "height_m": 1.6,
+      "sill_m": 0.839,
+      "height_m": 1.342,
       "width_m": 1.15,
       "bars": true
      }
@@ -251616,8 +251699,8 @@
       {
        "at_m": 4.1,
        "width_m": 0.5,
-       "sill_m": 4.4,
-       "height_m": 0.55,
+       "sill_m": 3.766,
+       "height_m": 0.493,
        "bars": true
       }
      ]
@@ -251627,8 +251710,8 @@
       {
        "at_m": 4.0,
        "width_m": 1.0,
-       "sill_m": 4.0,
-       "height_m": 1.1,
+       "sill_m": 3.407,
+       "height_m": 0.986,
        "bars": true
       }
      ]
@@ -251636,7 +251719,7 @@
    },
    "blank": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 9.6 m to Zygmuntowska, depth 8.4 m, eave about 3.2 m, top 6.8 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: an old house of ox-blood boards with worn corners, tall double casements in white frames, a boarded gable, a roof of brown slabs patched with white mortar, a big brick chimney. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1880 and 1930: old boarded house. The left and right side: openings measured off Street View. The front put beside the picture from ulica Zygmuntowska, 08/2024, and mended: four white windows in broad frames, two on either side of a panelled door of ochre-brown boards in the middle. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a low bed of flowers under the windows. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Measured from the GUGiK surface model: front 9.6 m to Zygmuntowska, depth 8.4 m, eave about 3.2 m, top 6.8 m, roof gable (parallel ridge). Street front read off Street View of 2012 and 2024: an old house of ox-blood boards with worn corners, tall double casements in white frames, a boarded gable, a roof of brown slabs patched with white mortar, a big brick chimney. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1880 and 1930: old boarded house. The left and right side: openings measured off Street View. The front put beside the picture from ulica Zygmuntowska, 08/2024, and mended: four white windows in broad frames, two on either side of a panelled door of ochre-brown boards in the middle. The eave at 2.6 m and the ridge at 5.9 m were fitted to the surface model over the whole outline. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a low bed of flowers under the windows. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -255586,7 +255669,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.146
    },
    "storeys": [],
    "front": {
@@ -257150,8 +257234,8 @@
   },
   "params": {
    "front_at": "front",
-   "eave_m": 3.4,
-   "plinth_m": 0.2,
+   "eave_m": 4.4,
+   "plinth_m": 0.293,
    "colors": {
     "glass": "#55626a",
     "rail": "#34302e",
@@ -257175,7 +257259,7 @@
    },
    "storeys": [
     {
-     "sill_m": 1.2,
+     "sill_m": 1.759,
      "height_m": 1.4,
      "width_m": 1.5,
      "bays_t_m": [
@@ -257184,7 +257268,7 @@
      "bars": true
     },
     {
-     "sill_m": 1.2,
+     "sill_m": 1.759,
      "height_m": 1.4,
      "width_m": 1.4,
      "bays_t_m": [
@@ -257204,7 +257288,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 6.4
+      "ridge_m": 8.3
      }
     ],
     "dormers": []
@@ -257213,7 +257297,7 @@
     {
      "t_m": 3.67,
      "d_m": 3.25,
-     "top_m": 7.3,
+     "top_m": 9.2,
      "size_m": [
       0.7,
       0.6
@@ -257224,7 +257308,7 @@
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.2,
+      "sill_m": 1.759,
       "height_m": 1.4,
       "width_m": 1.4,
       "bars": true
@@ -257235,7 +257319,7 @@
     "stairs": false
    }
   },
-  "evidence": "Measured from the GUGiK surface model: front 10.5 m to Łazienna, depth 6.5 m, eave about 7.5 m, top 8.3 m, roof gable (perpendicular ridge). Street front read off Street View of 2024: a low pale yellow house right on the pavement, long and plain under dark brown tiles, two white windows with blinds. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1960: low house on the building line. The front put beside the picture from ulica Łazienna, 08/2024, and mended: the roof is of nearly black tiles, not brown. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Measured from the GUGiK surface model: front 10.5 m to Łazienna, depth 6.5 m, eave about 7.5 m, top 8.3 m, roof gable (perpendicular ridge). Street front read off Street View of 2024: a low pale yellow house right on the pavement, long and plain under dark brown tiles, two white windows with blinds. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1960: low house on the building line. The front put beside the picture from ulica Łazienna, 08/2024, and mended: the roof is of nearly black tiles, not brown. The eave at 4.4 m and the ridge at 8.3 m were fitted to the surface model over the whole outline. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -258556,7 +258640,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.142
    },
    "storeys": [
     {
@@ -260353,7 +260438,7 @@
       0,
       8.21
      ],
-     "height_m": 3.8,
+     "height_m": 3.9,
      "plinth_m": 0.45,
      "color": "#7d4a35",
      "pattern": "timber"
@@ -260369,8 +260454,8 @@
      ],
      "kind": "gable",
      "ridge": "parallel",
-     "eave_m": 3.8,
-     "ridge_m": 7.2,
+     "eave_m": 3.9,
+     "ridge_m": 7.6,
      "overhang_m": 0.45,
      "color": "#8f5240",
      "gable": "#7d4a35",
@@ -260508,7 +260593,7 @@
      "levels": [
       0
      ],
-     "sill_m": 4.1499999999999995,
+     "sill_m": 4.25,
      "height_m": 0.95,
      "width_m": 0.7,
      "wall_m": 1.5,
@@ -260522,7 +260607,7 @@
      "levels": [
       0
      ],
-     "sill_m": 4.1499999999999995,
+     "sill_m": 4.25,
      "height_m": 0.95,
      "width_m": 0.7,
      "wall_m": 1.5,
@@ -260934,7 +261019,7 @@
       0.16
      ],
      "from_m": 0.45,
-     "to_m": 3.75,
+     "to_m": 3.85,
      "color": "#7d4a35",
      "top": "#7d4a35"
     },
@@ -260946,7 +261031,7 @@
       0.16
      ],
      "from_m": 0.45,
-     "to_m": 3.75,
+     "to_m": 3.85,
      "color": "#7d4a35",
      "top": "#7d4a35"
     },
@@ -260958,7 +261043,7 @@
       8.25
      ],
      "from_m": 0.45,
-     "to_m": 3.75,
+     "to_m": 3.85,
      "color": "#7d4a35",
      "top": "#7d4a35"
     },
@@ -260970,7 +261055,7 @@
       8.25
      ],
      "from_m": 0.45,
-     "to_m": 3.75,
+     "to_m": 3.85,
      "color": "#7d4a35",
      "top": "#7d4a35"
     },
@@ -260981,8 +261066,8 @@
       3.7550000000000003,
       4.455
      ],
-     "from_m": 3.8,
-     "to_m": 8.05,
+     "from_m": 3.9,
+     "to_m": 8.45,
      "color": "#9c5f4a",
      "top": "#5f463b",
      "pattern": "brick"
@@ -261004,7 +261089,7 @@
     "gable": "#7d4a35"
    }
   },
-  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 12.0 m to Kwaśna, depth 13.3 m, eave about 4.4 m, top 7.4 m, roof gable (parallel ridge). Street front read off Street View of 2024: a low house of wine-brown boards under dark brown tiles, big white three-part windows in brown frames, a wide white-plastered dormer with its own flat roof, a glazed veranda at the right end, a hedge and a fence of spear-topped bars. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: low timber house, dormer added later. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
+  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 12.0 m to Kwaśna, depth 13.3 m, eave about 4.4 m, top 7.4 m, roof gable (parallel ridge). Street front read off Street View of 2024: a low house of wine-brown boards under dark brown tiles, big white three-part windows in brown frames, a wide white-plastered dormer with its own flat roof, a glazed veranda at the right end, a hedge and a fence of spear-topped bars. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: low timber house, dormer added later. The eave at 4.5 m and the ridge at 7.6 m were fitted to the surface model over the whole outline. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -264952,7 +265037,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.147
    },
    "storeys": [
     {
@@ -265744,7 +265830,7 @@
      0,
      9.3,
      0,
-     11.4
+     7.5
     ]
    ],
    "bodies": [
@@ -265753,9 +265839,9 @@
       0,
       9.3,
       0,
-      11.4
+      7.5
      ],
-     "height_m": 3.1,
+     "height_m": 3.2,
      "plinth_m": 0.45,
      "color": "#6c5b48",
      "pattern": "timber"
@@ -265767,11 +265853,11 @@
       0,
       9.3,
       0,
-      11.4
+      7.5
      ],
      "kind": "gable",
      "ridge": "parallel",
-     "eave_m": 3.1,
+     "eave_m": 3.2,
      "ridge_m": 6.6,
      "overhang_m": 0.45,
      "color": "#8f5240",
@@ -265827,7 +265913,7 @@
      "width_m": 0.9,
      "surround": true,
      "side": "left",
-     "at_m": 3.8000000000000003
+     "at_m": 2.5
     },
     {
      "kind": "window",
@@ -265839,7 +265925,7 @@
      "width_m": 0.9,
      "surround": true,
      "side": "left",
-     "at_m": 7.6000000000000005
+     "at_m": 5.0
     },
     {
      "kind": "window",
@@ -265851,7 +265937,7 @@
      "width_m": 0.9,
      "surround": true,
      "side": "right",
-     "at_m": 3.8000000000000003
+     "at_m": 2.5
     },
     {
      "kind": "window",
@@ -265863,7 +265949,7 @@
      "width_m": 0.9,
      "surround": true,
      "side": "right",
-     "at_m": 7.6000000000000005
+     "at_m": 5.0
     },
     {
      "kind": "window",
@@ -265894,11 +265980,11 @@
     {
      "side": "left",
      "kind": "window",
-     "at_m": 5.7,
+     "at_m": 3.75,
      "levels": [
       0
      ],
-     "sill_m": 3.45,
+     "sill_m": 3.5500000000000003,
      "height_m": 0.95,
      "width_m": 0.7,
      "wall_m": 1.5,
@@ -265908,11 +265994,11 @@
     {
      "side": "right",
      "kind": "window",
-     "at_m": 5.7,
+     "at_m": 3.75,
      "levels": [
       0
      ],
-     "sill_m": 3.45,
+     "sill_m": 3.5500000000000003,
      "height_m": 0.95,
      "width_m": 0.7,
      "wall_m": 1.5,
@@ -266116,8 +266202,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      3.7750000000000004,
-      3.825
+      2.475,
+      2.525
      ],
      "from_m": 1.0,
      "to_m": 2.3,
@@ -266128,8 +266214,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      3.35,
-      4.25
+      2.05,
+      2.95
      ],
      "from_m": 1.4133333333333333,
      "to_m": 1.4533333333333334,
@@ -266140,8 +266226,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      3.35,
-      4.25
+      2.05,
+      2.95
      ],
      "from_m": 1.8466666666666667,
      "to_m": 1.8866666666666667,
@@ -266152,8 +266238,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      7.575,
-      7.625000000000001
+      4.975,
+      5.025
      ],
      "from_m": 1.0,
      "to_m": 2.3,
@@ -266164,8 +266250,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      7.15,
-      8.05
+      4.55,
+      5.45
      ],
      "from_m": 1.4133333333333333,
      "to_m": 1.4533333333333334,
@@ -266176,8 +266262,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      7.15,
-      8.05
+      4.55,
+      5.45
      ],
      "from_m": 1.8466666666666667,
      "to_m": 1.8866666666666667,
@@ -266188,8 +266274,8 @@
      "rect_m": [
       9.4,
       9.47,
-      3.7750000000000004,
-      3.825
+      2.475,
+      2.525
      ],
      "from_m": 1.0,
      "to_m": 2.3,
@@ -266200,8 +266286,8 @@
      "rect_m": [
       9.4,
       9.47,
-      3.35,
-      4.25
+      2.05,
+      2.95
      ],
      "from_m": 1.4133333333333333,
      "to_m": 1.4533333333333334,
@@ -266212,8 +266298,8 @@
      "rect_m": [
       9.4,
       9.47,
-      3.35,
-      4.25
+      2.05,
+      2.95
      ],
      "from_m": 1.8466666666666667,
      "to_m": 1.8866666666666667,
@@ -266224,8 +266310,8 @@
      "rect_m": [
       9.4,
       9.47,
-      7.575,
-      7.625000000000001
+      4.975,
+      5.025
      ],
      "from_m": 1.0,
      "to_m": 2.3,
@@ -266236,8 +266322,8 @@
      "rect_m": [
       9.4,
       9.47,
-      7.15,
-      8.05
+      4.55,
+      5.45
      ],
      "from_m": 1.4133333333333333,
      "to_m": 1.4533333333333334,
@@ -266248,8 +266334,8 @@
      "rect_m": [
       9.4,
       9.47,
-      7.15,
-      8.05
+      4.55,
+      5.45
      ],
      "from_m": 1.8466666666666667,
      "to_m": 1.8866666666666667,
@@ -266264,7 +266350,7 @@
       0.16
      ],
      "from_m": 0.45,
-     "to_m": 3.0500000000000003,
+     "to_m": 3.1500000000000004,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -266276,7 +266362,7 @@
       0.16
      ],
      "from_m": 0.45,
-     "to_m": 3.0500000000000003,
+     "to_m": 3.1500000000000004,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -266284,11 +266370,11 @@
      "rect_m": [
       -0.04,
       0.16,
-      11.24,
-      11.44
+      7.34,
+      7.54
      ],
      "from_m": 0.45,
-     "to_m": 3.0500000000000003,
+     "to_m": 3.1500000000000004,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -266296,11 +266382,11 @@
      "rect_m": [
       9.14,
       9.34,
-      11.24,
-      11.44
+      7.34,
+      7.54
      ],
      "from_m": 0.45,
-     "to_m": 3.0500000000000003,
+     "to_m": 3.1500000000000004,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -266308,10 +266394,10 @@
      "rect_m": [
       5.0440000000000005,
       5.744,
-      5.3500000000000005,
-      6.05
+      3.4,
+      4.1
      ],
-     "from_m": 3.1,
+     "from_m": 3.2,
      "to_m": 7.449999999999999,
      "color": "#9c5f4a",
      "top": "#5f463b",
@@ -266334,7 +266420,7 @@
     "gable": "#6c5b48"
    }
   },
-  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 9.3 m to Nadrzeczna, depth 11.4 m, eave about 3.6 m, top 6.6 m, roof gable (parallel ridge). Street front read off Street View of 2024: a white-plastered house under a dull red sheet roof that kicks out over the wall: two dark boarded dormers, the left one behind a small balcony, brown windows with pointed glazing bars, a red brick chimney. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1965: low house with boarded dormers. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
+  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 9.3 m to Nadrzeczna, depth 11.4 m, eave about 3.6 m, top 6.6 m, roof gable (parallel ridge). Street front read off Street View of 2024: a white-plastered house under a dull red sheet roof that kicks out over the wall: two dark boarded dormers, the left one behind a small balcony, brown windows with pointed glazing bars, a red brick chimney. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1965: low house with boarded dormers. The parts of the roof were drawn after the surface model and Street View. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -266745,7 +266831,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.14
    },
    "storeys": [
     {
@@ -269893,7 +269980,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.142
    },
    "storeys": [],
    "front": {
@@ -273644,7 +273732,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.154
    },
    "storeys": [
     {
@@ -274710,8 +274799,8 @@
   },
   "params": {
    "front_at": "front",
-   "eave_m": 3.1,
-   "plinth_m": 0.45,
+   "eave_m": 3.2,
+   "plinth_m": 0.482,
    "colors": {
     "glass": "#55626a",
     "rail": "#34302e",
@@ -274731,7 +274820,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.14
    },
    "storeys": [],
    "front": {
@@ -274743,16 +274833,17 @@
     "overhang_m": 0.4,
     "parts": [
      {
-      "kind": "hip",
+      "kind": "half_hip",
       "ridge": "parallel",
-      "ridge_m": 6.4,
+      "ridge_m": 7.4,
       "rect_m": [
        0,
        15.3,
        0,
        9.1
       ],
-      "overhang_m": 0.45
+      "overhang_m": 0.45,
+      "hip_from": 0.75
      }
     ],
     "dormers": []
@@ -274765,8 +274856,8 @@
       -0.04,
       0
      ],
-     "from_m": 0.45,
-     "to_m": 1.0,
+     "from_m": 0.482,
+     "to_m": 1.057,
      "color": "#93734a",
      "top": "#93734a",
      "pattern": "timber_upright"
@@ -275860,7 +275951,7 @@
    },
    "blank": []
   },
-  "evidence": "The old view shows an older front than today's: casements for the boarded openings, no painting on the wall. Windows, doors, plaster and roofing follow the neighbours and are guesses. Today: Measured from the GUGiK surface model: front 15.3 m to Józefa Wybickiego, depth 9.1 m, eave about 3.6 m, top 12.8 m, roof gable (perpendicular ridge). Street front read off Street View: an abandoned old timber house right on the pavement: ochre paint flaking off the boards, upright boarding below the sills, two windows nailed up with grey planks, a brown double door, a wall painted by street artists with a goose and bright lettering; a roof of rusty and grey metal sheets. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1945: old timber house. The right side: openings measured off Street View. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "The old view shows an older front than today's: casements for the boarded openings, no painting on the wall. Windows, doors, plaster and roofing follow the neighbours and are guesses. Today: Measured from the GUGiK surface model: front 15.3 m to Józefa Wybickiego, depth 9.1 m, eave about 3.6 m, top 12.8 m, roof gable (perpendicular ridge). Street front read off Street View: an abandoned old timber house right on the pavement: ochre paint flaking off the boards, upright boarding below the sills, two windows nailed up with grey planks, a brown double door, a wall painted by street artists with a goose and bright lettering; a roof of rusty and grey metal sheets. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1945: old timber house. The right side: openings measured off Street View. The eave at 3.2 m and the ridge at 7.4 m were fitted to the surface model over the whole outline. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -276052,8 +276143,8 @@
   },
   "params": {
    "front_at": "front",
-   "eave_m": 3.2,
-   "plinth_m": 0.45,
+   "eave_m": 3.9,
+   "plinth_m": 0.622,
    "colors": {
     "glass": "#55626a",
     "rail": "#34302e",
@@ -276073,7 +276164,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.146
    },
    "storeys": [],
    "front": {
@@ -276087,7 +276179,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 6.6,
+      "ridge_m": 7.1,
       "rect_m": [
        0,
        8.06,
@@ -276103,7 +276195,7 @@
     {
      "t_m": 2.82,
      "d_m": 6.43,
-     "top_m": 7.5,
+     "top_m": 8.0,
      "size_m": [
       0.7,
       0.6
@@ -276119,7 +276211,7 @@
       1.9
      ],
      "from_m": -0.1,
-     "to_m": 2.7,
+     "to_m": 3.157,
      "color": "#dfdbd0",
      "top": "#6b8a6a"
     },
@@ -276130,8 +276222,8 @@
       -0.3,
       1.95
      ],
-     "from_m": 2.7,
-     "to_m": 2.85,
+     "from_m": 3.157,
+     "to_m": 3.38,
      "color": "#6b8a6a",
      "top": "#6b8a6a"
     },
@@ -276142,8 +276234,8 @@
       -0.06,
       0
      ],
-     "from_m": 1.03,
-     "to_m": 2.4699999999999998,
+     "from_m": 1.424,
+     "to_m": 2.864,
      "color": "#6a423b",
      "top": "#6a423b"
     },
@@ -276154,8 +276246,8 @@
       -0.09,
       0
      ],
-     "from_m": 1.1,
-     "to_m": 2.4,
+     "from_m": 1.494,
+     "to_m": 2.794,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -276166,8 +276258,8 @@
       -0.06,
       0
      ],
-     "from_m": 1.03,
-     "to_m": 2.4699999999999998,
+     "from_m": 1.424,
+     "to_m": 2.864,
      "color": "#6a423b",
      "top": "#6a423b"
     },
@@ -276178,8 +276270,8 @@
       -0.09,
       0
      ],
-     "from_m": 1.1,
-     "to_m": 2.4,
+     "from_m": 1.494,
+     "to_m": 2.794,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -276190,8 +276282,8 @@
       -0.06,
       0
      ],
-     "from_m": 0.13,
-     "to_m": 2.4699999999999998,
+     "from_m": 0.18,
+     "to_m": 2.864,
      "color": "#6a423b",
      "top": "#6a423b"
     },
@@ -276202,8 +276294,8 @@
       -0.09,
       0
      ],
-     "from_m": 0.2,
-     "to_m": 2.4,
+     "from_m": 0.276,
+     "to_m": 2.794,
      "color": "#895e49",
      "top": "#895e49"
     },
@@ -276214,8 +276306,8 @@
       1.8199999999999998,
       1.88
      ],
-     "from_m": 1.03,
-     "to_m": 2.57,
+     "from_m": 1.424,
+     "to_m": 2.964,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -276226,8 +276318,8 @@
       1.7899999999999998,
       1.88
      ],
-     "from_m": 1.1,
-     "to_m": 2.5,
+     "from_m": 1.494,
+     "to_m": 2.894,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -276238,8 +276330,8 @@
       -0.11,
       -0.091
      ],
-     "from_m": 0.376,
-     "to_m": 1.08,
+     "from_m": 0.477,
+     "to_m": 1.283,
      "color": "#a77359",
      "top": "#a77359"
     },
@@ -276250,8 +276342,8 @@
       -0.11,
       -0.091
      ],
-     "from_m": 1.234,
-     "to_m": 2.224,
+     "from_m": 1.459,
+     "to_m": 2.593,
      "color": "#a77359",
      "top": "#a77359"
     },
@@ -276262,8 +276354,8 @@
       -0.124,
       -0.091
      ],
-     "from_m": 1.1,
-     "to_m": 2.4,
+     "from_m": 1.494,
+     "to_m": 2.794,
      "color": "#6a423b",
      "top": "#6a423b"
     },
@@ -276274,8 +276366,8 @@
       -0.12,
       -0.091
      ],
-     "from_m": 1.954,
-     "to_m": 2.014,
+     "from_m": 2.348,
+     "to_m": 2.408,
      "color": "#6a423b",
      "top": "#6a423b"
     },
@@ -276286,8 +276378,8 @@
       -0.124,
       -0.091
      ],
-     "from_m": 1.1,
-     "to_m": 2.4,
+     "from_m": 1.494,
+     "to_m": 2.794,
      "color": "#6a423b",
      "top": "#6a423b"
     },
@@ -276298,8 +276390,8 @@
       -0.12,
       -0.091
      ],
-     "from_m": 1.954,
-     "to_m": 2.014,
+     "from_m": 2.348,
+     "to_m": 2.408,
      "color": "#6a423b",
      "top": "#6a423b"
     },
@@ -276310,8 +276402,8 @@
       1.756,
       1.789
      ],
-     "from_m": 1.1,
-     "to_m": 2.5,
+     "from_m": 1.494,
+     "to_m": 2.894,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -276322,8 +276414,8 @@
       1.76,
       1.789
      ],
-     "from_m": 2.022,
-     "to_m": 2.082,
+     "from_m": 2.416,
+     "to_m": 2.476,
      "color": "#ece6d6",
      "top": "#ece6d6"
     }
@@ -276331,7 +276423,7 @@
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.1,
+      "sill_m": 1.494,
       "height_m": 1.4,
       "width_m": 1.1,
       "frame": "#ece6d6",
@@ -276343,7 +276435,7 @@
    },
    "walls": "timber"
   },
-  "evidence": "Measured from the GUGiK surface model: front 8.1 m to Józefa Wybickiego, depth 12.9 m, eave about 5.6 m, top 6.9 m, roof gable (parallel ridge). Street front read off Street View: a small house with a plastered front and brown boarded gables under an old grey fibre-cement roof, a little porch with a green roof; a clipped column of thuja by the green gate. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: low timber house, partly plastered. The front put beside the picture from ulica Wybickiego, 09/2024, and mended: the walls beside the porch are of honey-coloured boards, the roof of old grey fibre-cement. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Measured from the GUGiK surface model: front 8.1 m to Józefa Wybickiego, depth 12.9 m, eave about 5.6 m, top 6.9 m, roof gable (parallel ridge). Street front read off Street View: a small house with a plastered front and brown boarded gables under an old grey fibre-cement roof, a little porch with a green roof; a clipped column of thuja by the green gate. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: low timber house, partly plastered. The front put beside the picture from ulica Wybickiego, 09/2024, and mended: the walls beside the porch are of honey-coloured boards, the roof of old grey fibre-cement. The eave at 3.9 m and the ridge at 7.1 m were fitted to the surface model over the whole outline. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -277642,7 +277734,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.145
    },
    "storeys": [
     {
@@ -278574,7 +278667,7 @@
       0,
       12.5
      ],
-     "height_m": 3.3,
+     "height_m": 2.9,
      "plinth_m": 0.45,
      "color": "#9c773f",
      "pattern": "timber"
@@ -278588,14 +278681,15 @@
       0,
       12.5
      ],
-     "kind": "hip",
+     "kind": "half_hip",
      "ridge": "parallel",
-     "eave_m": 3.3,
-     "ridge_m": 7.0,
+     "eave_m": 2.9,
+     "ridge_m": 7.6,
      "overhang_m": 0.45,
      "color": "#6a6256",
      "gable": "#9c773f",
-     "pattern": "timber_upright"
+     "pattern": "timber_upright",
+     "hip_from": 0.58
     }
    ],
    "stacks": [
@@ -278719,6 +278813,34 @@
      "surround": true,
      "side": "back",
      "at_m": 9.45,
+     "bars": true
+    },
+    {
+     "side": "left",
+     "kind": "window",
+     "at_m": 6.25,
+     "levels": [
+      0
+     ],
+     "sill_m": 3.25,
+     "height_m": 0.95,
+     "width_m": 0.7,
+     "wall_m": 1.5,
+     "surround": true,
+     "bars": true
+    },
+    {
+     "side": "right",
+     "kind": "window",
+     "at_m": 6.25,
+     "levels": [
+      0
+     ],
+     "sill_m": 3.25,
+     "height_m": 0.95,
+     "width_m": 0.7,
+     "wall_m": 1.5,
+     "surround": true,
      "bars": true
     },
     {
@@ -279126,7 +279248,7 @@
       0.16
      ],
      "from_m": 0.45,
-     "to_m": 3.25,
+     "to_m": 2.85,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -279138,7 +279260,7 @@
       0.16
      ],
      "from_m": 0.45,
-     "to_m": 3.25,
+     "to_m": 2.85,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -279150,7 +279272,7 @@
       12.54
      ],
      "from_m": 0.45,
-     "to_m": 3.25,
+     "to_m": 2.85,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -279162,7 +279284,7 @@
       12.54
      ],
      "from_m": 0.45,
-     "to_m": 3.25,
+     "to_m": 2.85,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -279173,8 +279295,8 @@
       5.9,
       6.6
      ],
-     "from_m": 3.3,
-     "to_m": 7.85,
+     "from_m": 2.9,
+     "to_m": 8.45,
      "color": "#9c5f4a",
      "top": "#5f463b",
      "pattern": "brick"
@@ -279196,7 +279318,7 @@
     "gable": "#9c773f"
    }
   },
-  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 12.6 m to Józefa Wybickiego, depth 12.5 m, eave about 5.6 m, top 7.7 m, roof gable (parallel ridge). Street front read off Street View: a long timber house of red-brown boards standing on a bank, its brown sheet roof hipped at the ends: five low white-framed windows, a porch in the middle up a steep wooden stair, a fence of honey-coloured pales over a concrete wall. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1910 and 1950: long timber house, reclad. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
+  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 12.6 m to Józefa Wybickiego, depth 12.5 m, eave about 5.6 m, top 7.7 m, roof gable (parallel ridge). Street front read off Street View: a long timber house of red-brown boards standing on a bank, its brown sheet roof hipped at the ends: five low white-framed windows, a porch in the middle up a steep wooden stair, a fence of honey-coloured pales over a concrete wall. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1910 and 1950: long timber house, reclad. The eave at 2.9 m and the ridge at 7.6 m were fitted to the surface model over the whole outline. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -279312,7 +279434,7 @@
       0,
       7.7
      ],
-     "height_m": 3.4,
+     "height_m": 2.7,
      "plinth_m": 0.45,
      "color": "#9c773f",
      "pattern": "timber"
@@ -279326,14 +279448,15 @@
       0,
       7.7
      ],
-     "kind": "hip",
+     "kind": "half_hip",
      "ridge": "parallel",
-     "eave_m": 3.4,
-     "ridge_m": 7.0,
+     "eave_m": 2.7,
+     "ridge_m": 6.3,
      "overhang_m": 0.45,
      "color": "#8d9694",
      "gable": "#9c773f",
-     "pattern": "timber_upright"
+     "pattern": "timber_upright",
+     "hip_from": 0.58
     }
    ],
    "stacks": [
@@ -279457,6 +279580,34 @@
      "surround": true,
      "side": "back",
      "at_m": 8.925,
+     "bars": true
+    },
+    {
+     "side": "left",
+     "kind": "window",
+     "at_m": 3.85,
+     "levels": [
+      0
+     ],
+     "sill_m": 3.0500000000000003,
+     "height_m": 0.95,
+     "width_m": 0.7,
+     "wall_m": 1.5,
+     "surround": true,
+     "bars": true
+    },
+    {
+     "side": "right",
+     "kind": "window",
+     "at_m": 3.85,
+     "levels": [
+      0
+     ],
+     "sill_m": 3.0500000000000003,
+     "height_m": 0.95,
+     "width_m": 0.7,
+     "wall_m": 1.5,
+     "surround": true,
      "bars": true
     },
     {
@@ -279864,7 +280015,7 @@
       0.16
      ],
      "from_m": 0.45,
-     "to_m": 3.35,
+     "to_m": 2.6500000000000004,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -279876,7 +280027,7 @@
       0.16
      ],
      "from_m": 0.45,
-     "to_m": 3.35,
+     "to_m": 2.6500000000000004,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -279888,7 +280039,7 @@
       7.74
      ],
      "from_m": 0.45,
-     "to_m": 3.35,
+     "to_m": 2.6500000000000004,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -279900,7 +280051,7 @@
       7.74
      ],
      "from_m": 0.45,
-     "to_m": 3.35,
+     "to_m": 2.6500000000000004,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -279911,8 +280062,8 @@
       3.5,
       4.2
      ],
-     "from_m": 3.4,
-     "to_m": 7.85,
+     "from_m": 2.7,
+     "to_m": 7.1499999999999995,
      "color": "#9c5f4a",
      "top": "#5f463b",
      "pattern": "brick"
@@ -279934,7 +280085,7 @@
     "gable": "#9c773f"
    }
   },
-  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 11.9 m to Józefa Wybickiego, depth 7.7 m, eave about 5.6 m, top 6.4 m, roof gable (parallel ridge). Street front read off Street View: a low house in white siding under a dark brown broken roof clipped at the gables, a red brick chimney; two round-clipped thujas, a bank behind a concrete wall. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low house under a half-hipped roof, clad later. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
+  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 11.9 m to Józefa Wybickiego, depth 7.7 m, eave about 5.6 m, top 6.4 m, roof gable (parallel ridge). Street front read off Street View: a low house in white siding under a dark brown broken roof clipped at the gables, a red brick chimney; two round-clipped thujas, a bank behind a concrete wall. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low house under a half-hipped roof, clad later. The eave at 2.7 m and the ridge at 6.3 m were fitted to the surface model over the whole outline. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -293534,7 +293685,7 @@
       2.0,
       10.6
      ],
-     "height_m": 3.6,
+     "height_m": 3.9,
      "plinth_m": 0.45,
      "color": "#7d4a35",
      "pattern": "timber"
@@ -293550,8 +293701,8 @@
      ],
      "kind": "gable",
      "ridge": "parallel",
-     "eave_m": 3.6,
-     "ridge_m": 8.1,
+     "eave_m": 3.9,
+     "ridge_m": 8.6,
      "overhang_m": 0.45,
      "color": "#5b554c",
      "gable": "#7d4a35",
@@ -293713,7 +293864,7 @@
      "levels": [
       0
      ],
-     "sill_m": 3.95,
+     "sill_m": 4.25,
      "height_m": 0.95,
      "width_m": 0.7,
      "wall_m": 1.5,
@@ -293727,7 +293878,7 @@
      "levels": [
       0
      ],
-     "sill_m": 3.95,
+     "sill_m": 4.25,
      "height_m": 0.95,
      "width_m": 0.7,
      "wall_m": 1.5,
@@ -294259,7 +294410,7 @@
       2.16
      ],
      "from_m": 0.45,
-     "to_m": 3.5500000000000003,
+     "to_m": 3.85,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -294271,7 +294422,7 @@
       2.16
      ],
      "from_m": 0.45,
-     "to_m": 3.5500000000000003,
+     "to_m": 3.85,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -294283,7 +294434,7 @@
       10.639999999999999
      ],
      "from_m": 0.45,
-     "to_m": 3.5500000000000003,
+     "to_m": 3.85,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -294295,7 +294446,7 @@
       10.639999999999999
      ],
      "from_m": 0.45,
-     "to_m": 3.5500000000000003,
+     "to_m": 3.85,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -294319,8 +294470,8 @@
       5.95,
       6.6499999999999995
      ],
-     "from_m": 3.6,
-     "to_m": 8.95,
+     "from_m": 3.9,
+     "to_m": 9.45,
      "color": "#9c5f4a",
      "top": "#5f463b",
      "pattern": "brick"
@@ -294342,7 +294493,7 @@
     "gable": "#7d4a35"
    }
   },
-  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 15.8 m to Partyzantów, depth 10.6 m, eave about 5.6 m, top 8.4 m, roof gable (parallel ridge). Street front read off Street View of 2024: a long low house of old timber, nearly black-brown boards with broad white window frames, a great green-grey sheet roof with clipped ends, two yellow chimneys and a red-brown gabled loft with three small windows; slender thujas either side of the gate. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1950: long timber house. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
+  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 15.8 m to Partyzantów, depth 10.6 m, eave about 5.6 m, top 8.4 m, roof gable (parallel ridge). Street front read off Street View of 2024: a long low house of old timber, nearly black-brown boards with broad white window frames, a great green-grey sheet roof with clipped ends, two yellow chimneys and a red-brown gabled loft with three small windows; slender thujas either side of the gate. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1950: long timber house. The eave at 4.4 m and the ridge at 8.6 m were fitted to the surface model over the whole outline. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -332782,7 +332933,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 6.9,
+      "ridge_m": 7.5,
       "rect_m": [
        0,
        25.4,
@@ -332793,8 +332944,8 @@
      }
     ]
    },
-   "eave_m": 3.9,
-   "plinth_m": 0.35,
+   "eave_m": 3.7,
+   "plinth_m": 0.317,
    "storeys": [],
    "front": {
     "doors": [],
@@ -332805,7 +332956,7 @@
     {
      "t_m": 11.6,
      "d_m": 4.45,
-     "top_m": 7.9,
+     "top_m": 8.5,
      "size_m": [
       1.2,
       0.6
@@ -332814,7 +332965,7 @@
     {
      "t_m": 19.0,
      "d_m": 4.45,
-     "top_m": 7.9,
+     "top_m": 8.5,
      "size_m": [
       1.2,
       0.6
@@ -332829,8 +332980,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.984,
+     "to_m": 2.624,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -332841,8 +332992,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.054,
+     "to_m": 2.554,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -332853,8 +333004,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.984,
+     "to_m": 2.624,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -332865,8 +333016,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.054,
+     "to_m": 2.554,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -332877,8 +333028,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.134,
+     "to_m": 2.474,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -332889,8 +333040,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.134,
+     "to_m": 2.474,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -332901,8 +333052,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.134,
+     "to_m": 2.474,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -332913,8 +333064,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.134,
+     "to_m": 2.474,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -332925,8 +333076,8 @@
       -0.13,
       -0.07
      ],
-     "from_m": 1.23,
-     "to_m": 2.4699999999999998,
+     "from_m": 1.134,
+     "to_m": 2.374,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -332937,8 +333088,8 @@
       -0.16,
       -0.07
      ],
-     "from_m": 1.3,
-     "to_m": 2.4,
+     "from_m": 1.204,
+     "to_m": 2.304,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -332949,8 +333100,8 @@
       -0.13,
       -0.07
      ],
-     "from_m": 1.23,
-     "to_m": 2.4699999999999998,
+     "from_m": 1.134,
+     "to_m": 2.374,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -332961,8 +333112,8 @@
       -0.16,
       -0.07
      ],
-     "from_m": 1.3,
-     "to_m": 2.4,
+     "from_m": 1.204,
+     "to_m": 2.304,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -332973,8 +333124,8 @@
       -0.13,
       -0.07
      ],
-     "from_m": 1.13,
-     "to_m": 2.67,
+     "from_m": 1.034,
+     "to_m": 2.574,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -332985,8 +333136,8 @@
       -0.16,
       -0.07
      ],
-     "from_m": 1.2,
-     "to_m": 2.6,
+     "from_m": 1.104,
+     "to_m": 2.504,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -332997,8 +333148,8 @@
       1.3199999999999998,
       1.38
      ],
-     "from_m": 1.03,
-     "to_m": 2.67,
+     "from_m": 0.934,
+     "to_m": 2.574,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333009,8 +333160,8 @@
       1.2899999999999998,
       1.38
      ],
-     "from_m": 1.1,
-     "to_m": 2.6,
+     "from_m": 1.004,
+     "to_m": 2.504,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -333803,7 +333954,7 @@
       8.35
      ],
      "from_m": 0,
-     "to_m": 7.35,
+     "to_m": 7.95,
      "line_m": [
       [
        0,
@@ -333825,15 +333976,15 @@
       ],
       [
        8.6,
-       4.2
+       4.08
       ],
       [
        4.3,
-       7.35
+       7.95
       ],
       [
        0,
-       4.2
+       4.08
       ]
      ],
      "reach_m": [
@@ -333851,8 +334002,8 @@
       1.5725,
       3.1225
      ],
-     "from_m": 5.2,
-     "to_m": 5.75,
+     "from_m": 5.347,
+     "to_m": 6.043,
      "color": "#584a40",
      "top": "#5a5552"
     },
@@ -333864,8 +334015,8 @@
       1.5725,
       3.1225
      ],
-     "from_m": 5.2,
-     "to_m": 5.75,
+     "from_m": 5.347,
+     "to_m": 6.043,
      "color": "#584a40",
      "top": "#5a5552"
     },
@@ -333876,8 +334027,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.054,
+     "to_m": 2.554,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333888,8 +334039,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.054,
+     "to_m": 2.554,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333900,8 +334051,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.044,
+     "to_m": 2.104,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333912,8 +334063,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.054,
+     "to_m": 2.554,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333924,8 +334075,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.054,
+     "to_m": 2.554,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333936,8 +334087,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.044,
+     "to_m": 2.104,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333948,8 +334099,8 @@
       -0.194,
       -0.161
      ],
-     "from_m": 1.3,
-     "to_m": 2.4,
+     "from_m": 1.204,
+     "to_m": 2.304,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333960,8 +334111,8 @@
       -0.19,
       -0.161
      ],
-     "from_m": 2.018,
-     "to_m": 2.078,
+     "from_m": 1.922,
+     "to_m": 1.982,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333972,8 +334123,8 @@
       -0.194,
       -0.161
      ],
-     "from_m": 1.3,
-     "to_m": 2.4,
+     "from_m": 1.204,
+     "to_m": 2.304,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333984,8 +334135,8 @@
       -0.194,
       -0.161
      ],
-     "from_m": 1.3,
-     "to_m": 2.4,
+     "from_m": 1.204,
+     "to_m": 2.304,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -333996,8 +334147,8 @@
       -0.19,
       -0.161
      ],
-     "from_m": 2.018,
-     "to_m": 2.078,
+     "from_m": 1.922,
+     "to_m": 1.982,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -334008,8 +334159,8 @@
       -0.194,
       -0.161
      ],
-     "from_m": 1.2,
-     "to_m": 2.6,
+     "from_m": 1.104,
+     "to_m": 2.504,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -334020,8 +334171,8 @@
       -0.194,
       -0.161
      ],
-     "from_m": 1.2,
-     "to_m": 2.6,
+     "from_m": 1.104,
+     "to_m": 2.504,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -334032,8 +334183,8 @@
       -0.19,
       -0.161
      ],
-     "from_m": 2.122,
-     "to_m": 2.182,
+     "from_m": 2.026,
+     "to_m": 2.086,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -334044,8 +334195,8 @@
       1.256,
       1.289
      ],
-     "from_m": 1.1,
-     "to_m": 2.6,
+     "from_m": 1.004,
+     "to_m": 2.504,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -334056,8 +334207,8 @@
       1.26,
       1.289
      ],
-     "from_m": 2.09,
-     "to_m": 2.15,
+     "from_m": 1.994,
+     "to_m": 2.054,
      "color": "#ece6d6",
      "top": "#ece6d6"
     }
@@ -334071,13 +334222,13 @@
       1.4,
       6.3
      ],
-     "height_m": 3.0
+     "height_m": 2.879
     }
    ],
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.1,
+      "sill_m": 1.004,
       "height_m": 1.5,
       "width_m": 1.3,
       "frame": "#ece6d6",
@@ -334088,9 +334239,12 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.142
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: the next house of the row under red sheet, its left part plastered white and sided, the right still in black boards; hatches in the roof, a brick wall between the two houses, a white-boarded shed and pickets before it. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, the boards of the fence left unpainted, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: the next house of the row under red sheet, its left part plastered white and sided, the right still in black boards; hatches in the roof, a brick wall between the two houses, a white-boarded shed and pickets before it. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The eave at 3.7 m and the ridge at 7.5 m were fitted to the surface model over the whole outline. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, the boards of the fence left unpainted, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -334308,7 +334462,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 6.9,
+      "ridge_m": 7.5,
       "rect_m": [
        0,
        28.8,
@@ -334319,8 +334473,8 @@
      }
     ]
    },
-   "eave_m": 3.9,
-   "plinth_m": 0.35,
+   "eave_m": 3.7,
+   "plinth_m": 0.318,
    "storeys": [],
    "front": {
     "doors": [],
@@ -334331,7 +334485,7 @@
     {
      "t_m": 8.6,
      "d_m": 4.45,
-     "top_m": 7.9,
+     "top_m": 8.5,
      "size_m": [
       1.2,
       0.6
@@ -334340,7 +334494,7 @@
     {
      "t_m": 17.4,
      "d_m": 4.45,
-     "top_m": 7.9,
+     "top_m": 8.5,
      "size_m": [
       1.2,
       0.6
@@ -334349,7 +334503,7 @@
     {
      "t_m": 25.6,
      "d_m": 4.45,
-     "top_m": 7.9,
+     "top_m": 8.5,
      "size_m": [
       1.2,
       0.6
@@ -334364,8 +334518,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.983,
+     "to_m": 2.623,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334376,8 +334530,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -334388,8 +334542,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.983,
+     "to_m": 2.623,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334400,8 +334554,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -334412,8 +334566,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.983,
+     "to_m": 2.623,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334424,8 +334578,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -334436,8 +334590,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.983,
+     "to_m": 2.623,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334448,8 +334602,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -334460,8 +334614,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.983,
+     "to_m": 2.623,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334472,8 +334626,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -334484,8 +334638,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.983,
+     "to_m": 2.623,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334496,8 +334650,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -334508,8 +334662,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334520,8 +334674,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334532,8 +334686,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334544,8 +334698,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334556,8 +334710,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334568,8 +334722,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334580,8 +334734,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334592,8 +334746,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334604,8 +334758,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334616,8 +334770,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334628,8 +334782,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334640,8 +334794,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.133,
+     "to_m": 2.473,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334652,8 +334806,8 @@
       -0.04,
       0
      ],
-     "from_m": 0.95,
-     "to_m": 1.03,
+     "from_m": 0.864,
+     "to_m": 0.937,
      "color": "#40352e",
      "top": "#40352e"
     },
@@ -334664,8 +334818,8 @@
       -0.05,
       0
      ],
-     "from_m": 0.3,
-     "to_m": 0.36,
+     "from_m": 0.273,
+     "to_m": 0.328,
      "color": "#40352e",
      "top": "#40352e"
     },
@@ -334676,8 +334830,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334688,8 +334842,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334700,8 +334854,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.043,
+     "to_m": 2.103,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334712,8 +334866,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334724,8 +334878,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334736,8 +334890,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.043,
+     "to_m": 2.103,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334748,8 +334902,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334760,8 +334914,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334772,8 +334926,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.043,
+     "to_m": 2.103,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334784,8 +334938,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334796,8 +334950,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334808,8 +334962,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.043,
+     "to_m": 2.103,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334820,8 +334974,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334832,8 +334986,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334844,8 +334998,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.043,
+     "to_m": 2.103,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334856,8 +335010,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334868,8 +335022,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.053,
+     "to_m": 2.553,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     },
@@ -334880,8 +335034,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.043,
+     "to_m": 2.103,
      "color": "#cfe0cf",
      "top": "#cfe0cf"
     }
@@ -334890,7 +335044,7 @@
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.15,
+      "sill_m": 1.053,
       "height_m": 1.5,
       "width_m": 1.5,
       "frame": "#cfe0cf",
@@ -334901,9 +335055,12 @@
     "frame": "#cfe0cf",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.142
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: the twin of its neighbour behind the brick wall, all in black boards under the same red sheet, windows in white and pale green frames. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: the twin of its neighbour behind the brick wall, all in black boards under the same red sheet, windows in white and pale green frames. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The eave at 3.7 m and the ridge at 7.5 m were fitted to the surface model over the whole outline. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -335117,7 +335274,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 6.8,
+      "ridge_m": 7.6,
       "rect_m": [
        0,
        25.3,
@@ -335128,8 +335285,8 @@
      }
     ]
    },
-   "eave_m": 4.0,
-   "plinth_m": 0.35,
+   "eave_m": 3.8,
+   "plinth_m": 0.319,
    "storeys": [],
    "front": {
     "doors": [],
@@ -335140,7 +335297,7 @@
     {
      "t_m": 8.0,
      "d_m": 4.45,
-     "top_m": 7.8,
+     "top_m": 8.6,
      "size_m": [
       1.2,
       0.6
@@ -335149,7 +335306,7 @@
     {
      "t_m": 15.5,
      "d_m": 4.45,
-     "top_m": 7.8,
+     "top_m": 8.6,
      "size_m": [
       1.2,
       0.6
@@ -335158,7 +335315,7 @@
     {
      "t_m": 23.6,
      "d_m": 4.45,
-     "top_m": 7.8,
+     "top_m": 8.6,
      "size_m": [
       1.2,
       0.6
@@ -335173,8 +335330,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.985,
+     "to_m": 2.625,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335185,8 +335342,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -335197,8 +335354,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.985,
+     "to_m": 2.625,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335209,8 +335366,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -335221,8 +335378,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.985,
+     "to_m": 2.625,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335233,8 +335390,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -335245,8 +335402,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.985,
+     "to_m": 2.625,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335257,8 +335414,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -335269,8 +335426,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.985,
+     "to_m": 2.625,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335281,8 +335438,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -335293,8 +335450,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.135,
+     "to_m": 2.475,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335305,8 +335462,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.135,
+     "to_m": 2.475,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335317,8 +335474,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.135,
+     "to_m": 2.475,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335329,8 +335486,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.135,
+     "to_m": 2.475,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335341,8 +335498,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.135,
+     "to_m": 2.475,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335353,8 +335510,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.135,
+     "to_m": 2.475,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335365,8 +335522,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.135,
+     "to_m": 2.475,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335377,8 +335534,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 2.15,
-     "to_m": 2.2,
+     "from_m": 2.055,
+     "to_m": 2.105,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335389,8 +335546,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 2.15,
-     "to_m": 2.2,
+     "from_m": 2.055,
+     "to_m": 2.105,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335401,8 +335558,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 2.15,
-     "to_m": 2.2,
+     "from_m": 2.055,
+     "to_m": 2.105,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335413,8 +335570,8 @@
       -0.04,
       0
      ],
-     "from_m": 0.95,
-     "to_m": 1.03,
+     "from_m": 0.866,
+     "to_m": 0.939,
      "color": "#40352e",
      "top": "#40352e"
     },
@@ -335425,8 +335582,8 @@
       -0.05,
       0
      ],
-     "from_m": 0.3,
-     "to_m": 0.36,
+     "from_m": 0.274,
+     "to_m": 0.328,
      "color": "#40352e",
      "top": "#40352e"
     },
@@ -335859,7 +336016,7 @@
       8.35
      ],
      "from_m": 0,
-     "to_m": 7.25,
+     "to_m": 8.05,
      "line_m": [
       [
        25.3,
@@ -335881,15 +336038,15 @@
       ],
       [
        8.6,
-       4.3
+       4.207
       ],
       [
        4.3,
-       7.25
+       8.05
       ],
       [
        0,
-       4.3
+       4.207
       ]
      ],
      "reach_m": [
@@ -335907,7 +336064,7 @@
       -2.147
      ],
      "from_m": -0.15,
-     "to_m": 2.845,
+     "to_m": 2.74,
      "color": "#678948",
      "top": "#6f904d",
      "pattern": "leaf"
@@ -335919,8 +336076,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335931,8 +336088,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335943,8 +336100,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.045,
+     "to_m": 2.105,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335955,8 +336112,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335967,8 +336124,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.045,
+     "to_m": 2.105,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335979,8 +336136,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -335991,8 +336148,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.045,
+     "to_m": 2.105,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336003,8 +336160,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336015,8 +336172,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.045,
+     "to_m": 2.105,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336027,8 +336184,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336039,8 +336196,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.055,
+     "to_m": 2.555,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336051,8 +336208,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.045,
+     "to_m": 2.105,
      "color": "#ece6d6",
      "top": "#ece6d6"
     }
@@ -336061,7 +336218,7 @@
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.15,
+      "sill_m": 1.055,
       "height_m": 1.5,
       "width_m": 1.4,
       "frame": "#ece6d6",
@@ -336072,9 +336229,12 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.142
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a long black house under grey corrugated sheets, five windows in white frames, at its right a stepped brick fire wall with a chimney; hazels, young spruces and pickets in front. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, the boards of the fence left unpainted, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a long black house under grey corrugated sheets, five windows in white frames, at its right a stepped brick fire wall with a chimney; hazels, young spruces and pickets in front. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The eave at 3.8 m and the ridge at 7.6 m were fitted to the surface model over the whole outline. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, the boards of the fence left unpainted, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -336192,7 +336352,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 6.8,
+      "ridge_m": 7.6,
       "rect_m": [
        0,
        28.2,
@@ -336203,8 +336363,8 @@
      }
     ]
    },
-   "eave_m": 4.1,
-   "plinth_m": 0.35,
+   "eave_m": 3.8,
+   "plinth_m": 0.305,
    "storeys": [],
    "front": {
     "doors": [],
@@ -336215,7 +336375,7 @@
     {
      "t_m": 5.6,
      "d_m": 4.45,
-     "top_m": 7.8,
+     "top_m": 8.6,
      "size_m": [
       1.2,
       0.6
@@ -336224,7 +336384,7 @@
     {
      "t_m": 13.4,
      "d_m": 4.45,
-     "top_m": 7.8,
+     "top_m": 8.6,
      "size_m": [
       1.2,
       0.6
@@ -336233,7 +336393,7 @@
     {
      "t_m": 21.4,
      "d_m": 4.45,
-     "top_m": 7.8,
+     "top_m": 8.6,
      "size_m": [
       1.2,
       0.6
@@ -336248,8 +336408,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.941,
+     "to_m": 2.581,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336260,8 +336420,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -336272,8 +336432,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.941,
+     "to_m": 2.581,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336284,8 +336444,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -336296,8 +336456,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.941,
+     "to_m": 2.581,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336308,8 +336468,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -336320,8 +336480,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.941,
+     "to_m": 2.581,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336332,8 +336492,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -336344,8 +336504,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.941,
+     "to_m": 2.581,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336356,8 +336516,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -336368,8 +336528,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.0799999999999998,
-     "to_m": 2.7199999999999998,
+     "from_m": 0.941,
+     "to_m": 2.581,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336380,8 +336540,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -336392,8 +336552,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336404,8 +336564,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336416,8 +336576,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336428,8 +336588,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336440,8 +336600,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336452,8 +336612,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336464,8 +336624,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336476,8 +336636,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336488,8 +336648,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336500,8 +336660,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336512,8 +336672,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 1.23,
-     "to_m": 2.57,
+     "from_m": 1.091,
+     "to_m": 2.431,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336524,8 +336684,8 @@
       -0.09,
       -0.02
      ],
-     "from_m": 2.15,
-     "to_m": 2.2,
+     "from_m": 2.011,
+     "to_m": 2.061,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336536,8 +336696,8 @@
       -0.04,
       0
      ],
-     "from_m": 0.95,
-     "to_m": 1.03,
+     "from_m": 0.828,
+     "to_m": 0.897,
      "color": "#40352e",
      "top": "#40352e"
     },
@@ -336548,8 +336708,8 @@
       -0.05,
       0
      ],
-     "from_m": 0.3,
-     "to_m": 0.36,
+     "from_m": 0.261,
+     "to_m": 0.314,
      "color": "#40352e",
      "top": "#40352e"
     },
@@ -336560,8 +336720,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336572,8 +336732,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336584,8 +336744,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.001,
+     "to_m": 2.061,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336596,8 +336756,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336608,8 +336768,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336620,8 +336780,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.001,
+     "to_m": 2.061,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336632,8 +336792,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336644,8 +336804,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336656,8 +336816,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.001,
+     "to_m": 2.061,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336668,8 +336828,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336680,8 +336840,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336692,8 +336852,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.001,
+     "to_m": 2.061,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336704,8 +336864,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336716,8 +336876,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336728,8 +336888,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.001,
+     "to_m": 2.061,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336740,8 +336900,8 @@
       -0.154,
       -0.121
      ],
-     "from_m": 1.15,
-     "to_m": 2.65,
+     "from_m": 1.011,
+     "to_m": 2.511,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -336752,8 +336912,8 @@
       -0.15,
       -0.121
      ],
-     "from_m": 2.14,
-     "to_m": 2.2,
+     "from_m": 2.001,
+     "to_m": 2.061,
      "color": "#ece6d6",
      "top": "#ece6d6"
     }
@@ -336762,7 +336922,7 @@
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.15,
+      "sill_m": 1.011,
       "height_m": 1.5,
       "width_m": 1.5,
       "frame": "#ece6d6",
@@ -336773,9 +336933,12 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.142
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: the other half of the pair behind the brick wall, the same black boards and grey sheets, four windows in white frames. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: the other half of the pair behind the brick wall, the same black boards and grey sheets, four windows in white frames. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The eave at 3.8 m and the ridge at 7.6 m were fitted to the surface model over the whole outline. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -348238,7 +348401,7 @@
      {
       "kind": "half_hip",
       "ridge": "perpendicular",
-      "ridge_m": 7.5,
+      "ridge_m": 9.6,
       "rect_m": [
        3.5,
        12.7,
@@ -348250,8 +348413,8 @@
      {
       "kind": "flat",
       "ridge": "parallel",
-      "ridge_m": 3.7,
-      "eave_m": 3.6,
+      "ridge_m": 4.409,
+      "eave_m": 4.263,
       "rect_m": [
        0,
        3.5,
@@ -348261,8 +348424,8 @@
      }
     ]
    },
-   "eave_m": 3.9,
-   "plinth_m": 0.35,
+   "eave_m": 4.7,
+   "plinth_m": 0.538,
    "storeys": [],
    "front": {
     "doors": [],
@@ -348277,8 +348440,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 1.23,
-     "to_m": 2.9699999999999998,
+     "from_m": 1.606,
+     "to_m": 3.346,
      "color": "#3f3a36",
      "top": "#3f3a36"
     },
@@ -348289,8 +348452,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 1.3,
-     "to_m": 2.9,
+     "from_m": 1.676,
+     "to_m": 3.276,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -348301,8 +348464,8 @@
       -0.09,
       -0.03
      ],
-     "from_m": 4.43,
-     "to_m": 5.7700000000000005,
+     "from_m": 5.421,
+     "to_m": 7.245,
      "color": "#3f3a36",
      "top": "#3f3a36"
     },
@@ -348313,8 +348476,8 @@
       -0.12,
       -0.03
      ],
-     "from_m": 4.5,
-     "to_m": 5.7,
+     "from_m": 5.517,
+     "to_m": 7.15,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -348325,8 +348488,8 @@
       -0.12,
       -0.06
      ],
-     "from_m": 1.3299999999999998,
-     "to_m": 2.8699999999999997,
+     "from_m": 1.706,
+     "to_m": 3.246,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -348337,8 +348500,8 @@
       -0.15,
       -0.06
      ],
-     "from_m": 1.4,
-     "to_m": 2.8,
+     "from_m": 1.776,
+     "to_m": 3.176,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -348349,8 +348512,8 @@
       -0.12,
       -0.06
      ],
-     "from_m": 4.529999999999999,
-     "to_m": 5.67,
+     "from_m": 5.557,
+     "to_m": 7.109,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -348361,8 +348524,8 @@
       -0.15,
       -0.06
      ],
-     "from_m": 4.6,
-     "to_m": 5.6,
+     "from_m": 5.653,
+     "to_m": 7.014,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -348373,8 +348536,8 @@
       2.3,
       2.45
      ],
-     "from_m": 0.7,
-     "to_m": 2.6,
+     "from_m": 1.076,
+     "to_m": 2.976,
      "color": "#4a3429",
      "top": "#4a3429"
     },
@@ -348386,7 +348549,7 @@
       2.4
      ],
      "from_m": 0,
-     "to_m": 0.7,
+     "to_m": 1.076,
      "color": "#8d8a84",
      "top": "#8d8a84"
     },
@@ -348398,7 +348561,7 @@
       0.0
      ],
      "from_m": -0.1,
-     "to_m": 0.7,
+     "to_m": 1.076,
      "color": "#9a968e",
      "top": "#9a968e"
     },
@@ -348410,7 +348573,7 @@
       0.0
      ],
      "from_m": -0.1,
-     "to_m": 0.52,
+     "to_m": 0.8,
      "color": "#9a968e",
      "top": "#9a968e"
     },
@@ -348422,7 +348585,7 @@
       0.0
      ],
      "from_m": -0.1,
-     "to_m": 0.35,
+     "to_m": 0.538,
      "color": "#9a968e",
      "top": "#9a968e"
     },
@@ -348434,7 +348597,7 @@
       0.0
      ],
      "from_m": -0.1,
-     "to_m": 0.17,
+     "to_m": 0.261,
      "color": "#9a968e",
      "top": "#9a968e"
     },
@@ -348445,8 +348608,8 @@
       -0.2,
       -0.06
      ],
-     "from_m": 0.6,
-     "to_m": 2.6,
+     "from_m": 0.923,
+     "to_m": 2.976,
      "color": "#4a3429",
      "top": "#4a3429"
     },
@@ -348457,8 +348620,8 @@
       2.2,
       2.3400000000000003
      ],
-     "from_m": 0.6,
-     "to_m": 2.6,
+     "from_m": 0.923,
+     "to_m": 2.976,
      "color": "#4a3429",
      "top": "#4a3429"
     },
@@ -348493,8 +348656,8 @@
       2.28,
       2.299
      ],
-     "from_m": 0.72,
-     "to_m": 2.58,
+     "from_m": 1.096,
+     "to_m": 2.956,
      "color": "#2e2019",
      "top": "#2e2019"
     },
@@ -348505,8 +348668,8 @@
       2.28,
       2.299
      ],
-     "from_m": 0.852,
-     "to_m": 1.46,
+     "from_m": 1.228,
+     "to_m": 1.836,
      "color": "#5a3f32",
      "top": "#5a3f32"
     },
@@ -348517,8 +348680,8 @@
       2.28,
       2.299
      ],
-     "from_m": 1.593,
-     "to_m": 2.448,
+     "from_m": 1.969,
+     "to_m": 2.824,
      "color": "#5a3f32",
      "top": "#5a3f32"
     },
@@ -348529,8 +348692,8 @@
       2.28,
       2.299
      ],
-     "from_m": 0.852,
-     "to_m": 1.46,
+     "from_m": 1.228,
+     "to_m": 1.836,
      "color": "#5a3f32",
      "top": "#5a3f32"
     },
@@ -348541,8 +348704,8 @@
       2.28,
       2.299
      ],
-     "from_m": 1.593,
-     "to_m": 2.448,
+     "from_m": 1.969,
+     "to_m": 2.824,
      "color": "#5a3f32",
      "top": "#5a3f32"
     },
@@ -348553,8 +348716,8 @@
       -0.184,
       -0.151
      ],
-     "from_m": 1.4,
-     "to_m": 2.8,
+     "from_m": 1.776,
+     "to_m": 3.176,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -348565,8 +348728,8 @@
       -0.184,
       -0.151
      ],
-     "from_m": 1.4,
-     "to_m": 2.8,
+     "from_m": 1.776,
+     "to_m": 3.176,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -348577,8 +348740,8 @@
       -0.18,
       -0.151
      ],
-     "from_m": 2.322,
-     "to_m": 2.382,
+     "from_m": 2.698,
+     "to_m": 2.758,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -348589,8 +348752,8 @@
       -0.184,
       -0.151
      ],
-     "from_m": 4.6,
-     "to_m": 5.6,
+     "from_m": 5.653,
+     "to_m": 7.014,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -348601,8 +348764,8 @@
       -0.18,
       -0.151
      ],
-     "from_m": 5.25,
-     "to_m": 5.31,
+     "from_m": 6.548,
+     "to_m": 6.608,
      "color": "#ece6d6",
      "top": "#ece6d6"
     }
@@ -348616,13 +348779,13 @@
       -0.3,
       4.2
      ],
-     "height_m": 2.6
+     "height_m": 2.976
     }
    ],
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.4,
+      "sill_m": 1.776,
       "height_m": 1.4,
       "width_m": 1.5,
       "frame": "#ece6d6",
@@ -348631,9 +348794,12 @@
     ],
     "seed": 9900,
     "frame": "#3f3a36"
+   },
+   "cornice": {
+    "under_m": 0.158
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a house of warm brown boards under green sheet with a clipped gable to the street, one window in the gable and a broad one below, the roof swept low at the left, a porch on posts over the steps at the right; an iron fence on a stone foot. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1939: timber house with clipped gables. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, plain pickets on the line of today's fence. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a house of warm brown boards under green sheet with a clipped gable to the street, one window in the gable and a broad one below, the roof swept low at the left, a porch on posts over the steps at the right; an iron fence on a stone foot. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1939: timber house with clipped gables. The eave at 4.7 m and the ridge at 9.6 m were fitted to the surface model over the whole outline. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, plain pickets on the line of today's fence. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -419300,7 +419466,10 @@
      "top": "#ece6d6"
     }
    ],
-   "walls": "timber"
+   "walls": "timber",
+   "cornice": {
+    "under_m": 0.127
+   }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a long house with its short end to Robotnicza under a hipped roof of brown standing-seam sheet with two little hatches and a tall chimney; the street end faced with brown brick-pattern tiles under a mint band, a brown door with a narrow light over two steps of the same tiles, two low white windows, a sheet awning on posts; the long sides in dark boards. Seen only in July 2012; the long sides and the back are guessed from the corner that shows. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1912 and 1922: house of the sawmill, refaced later. The eave at 3.6 m and the ridge at 8.6 m were fitted to the surface model over the whole outline. The garden of the old view is a guess: plain pickets on the line of today's fence. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
@@ -427526,7 +427695,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 6.4,
+      "ridge_m": 8.5,
       "rect_m": [
        0,
        6.3,
@@ -427538,11 +427707,11 @@
     ],
     "dormers": []
    },
-   "eave_m": 3.5,
-   "plinth_m": 0.4,
+   "eave_m": 4.0,
+   "plinth_m": 0.505,
    "storeys": [
     {
-     "sill_m": 0.9,
+     "sill_m": 1.136,
      "height_m": 1.5,
      "width_m": 1.4,
      "bays_t_m": [
@@ -427555,7 +427724,7 @@
      {
       "t_m": 4.6,
       "width_m": 1.3,
-      "height_m": 2.2,
+      "height_m": 2.436,
       "steps": 1
      }
     ],
@@ -427565,21 +427734,24 @@
     {
      "t_m": 4.0,
      "d_m": 5.0,
-     "top_m": 7.3
+     "top_m": 9.4
     }
    ],
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 0.9,
+      "sill_m": 1.136,
       "height_m": 1.5,
       "width_m": 1.4
      }
     ],
     "seed": 1246
+   },
+   "cornice": {
+    "under_m": 0.124
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: the western half of an old twin house of one storey in grey-beige pebbledash under a roof of silver sheet, its eaves to the street; a window of three lights with a transom and a white door of two leaves with a glazed top. Seen: the front from the street, 2024; the long side and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: half of an old twin house.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: the western half of an old twin house of one storey in grey-beige pebbledash under a roof of silver sheet, its eaves to the street; a window of three lights with a transom and a white door of two leaves with a glazed top. Seen: the front from the street, 2024; the long side and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: half of an old twin house. The eave at 4.0 m and the ridge at 8.5 m were fitted to the surface model over the whole outline.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -427663,7 +427835,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 6.4,
+      "ridge_m": 8.5,
       "rect_m": [
        0,
        7.1,
@@ -427675,11 +427847,11 @@
     ],
     "dormers": []
    },
-   "eave_m": 3.5,
-   "plinth_m": 0.4,
+   "eave_m": 4.0,
+   "plinth_m": 0.505,
    "storeys": [
     {
-     "sill_m": 0.9,
+     "sill_m": 1.136,
      "height_m": 1.5,
      "width_m": 1.8,
      "bays_t_m": [
@@ -427694,7 +427866,7 @@
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 0.9,
+      "sill_m": 1.136,
       "height_m": 1.5,
       "width_m": 1.8
      }
@@ -427702,9 +427874,12 @@
     "seed": 1235,
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.121
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: the eastern half of the old twin house in grey-beige pebbledash under a roof of darker grey sheet, its eaves to the street; a wide window of three lights with a transom in a white frame, a small window low in the base. Seen: the front from the street, 2024; the long side and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: half of an old twin house.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: the eastern half of the old twin house in grey-beige pebbledash under a roof of darker grey sheet, its eaves to the street; a wide window of three lights with a transom in a white frame, a small window low in the base. Seen: the front from the street, 2024; the long side and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: half of an old twin house. The eave at 4.0 m and the ridge at 8.5 m were fitted to the surface model over the whole outline.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -427821,7 +427996,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 5.8,
+      "ridge_m": 6.8,
       "rect_m": [
        0,
        8.4,
@@ -427832,18 +428007,18 @@
       "gable_windows": {
        "count": 1,
        "width_m": 0.8,
-       "height_m": 0.9,
-       "sill_m": 4.0
+       "height_m": 1.088,
+       "sill_m": 4.625
       }
      }
     ],
     "dormers": []
    },
-   "eave_m": 3.4,
-   "plinth_m": 0.4,
+   "eave_m": 3.9,
+   "plinth_m": 0.508,
    "storeys": [
     {
-     "sill_m": 0.9,
+     "sill_m": 1.143,
      "height_m": 1.5,
      "width_m": 1.3,
      "bays_t_m": [
@@ -427862,7 +428037,7 @@
       {
        "at_m": 3.0,
        "width_m": 1.0,
-       "sill_m": 0.9,
+       "sill_m": 1.143,
        "height_m": 1.3,
        "frame": "#b7b2ab"
       }
@@ -427873,7 +428048,7 @@
     {
      "t_m": 4.6,
      "d_m": 3.0,
-     "top_m": 6.6
+     "top_m": 7.6
     }
    ],
    "blocks": [
@@ -427884,8 +428059,8 @@
       -0.12,
       0
      ],
-     "from_m": 3.15,
-     "to_m": 3.4,
+     "from_m": 3.586,
+     "to_m": 3.9,
      "color": "#c3c9c4",
      "top": "#c3c9c4"
     }
@@ -427893,7 +428068,7 @@
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 0.9,
+      "sill_m": 1.143,
       "height_m": 1.5,
       "width_m": 1.3
      }
@@ -427901,9 +428076,12 @@
     "seed": 1237,
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.119
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old cottage of one storey in white render, now greying, under a gable roof of grey corrugated sheet with an attic window in its eastern end, a band of teal paint under the eaves, two windows of two lights and a transom in white frames, a brick chimney; by the fence on the right a little wayside shrine, a glazed box on four teal posts under its own roof. Seen: the front from the street and the eastern gable from further down, 2024; the western end and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: old cottage under a gable roof.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old cottage of one storey in white render, now greying, under a gable roof of grey corrugated sheet with an attic window in its eastern end, a band of teal paint under the eaves, two windows of two lights and a transom in white frames, a brick chimney; by the fence on the right a little wayside shrine, a glazed box on four teal posts under its own roof. Seen: the front from the street and the eastern gable from further down, 2024; the western end and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: old cottage under a gable roof. The eave at 3.9 m and the ridge at 6.8 m were fitted to the surface model over the whole outline.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -429728,11 +429906,11 @@
   "params": {
    "front_at": "front",
    "colors": {
-    "side": "#e2dfd8",
-    "gable": "#e2dfd8",
+    "side": "#dad6cb",
+    "gable": "#dad6cb",
     "trim": "#c1b8b2",
     "frame": "#b7b2ab",
-    "wall": "#e2dfd8",
+    "wall": "#dad6cb",
     "plinth": "#c9c5be",
     "roof": "#c1b8b2",
     "door": "#b7b2ab",
@@ -429746,40 +429924,48 @@
     "overhang_m": 0.4,
     "parts": [
      {
+      "color": "#c1b8b2",
+      "on_walls": true,
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 5.6,
       "rect_m": [
        0,
        8.4,
-       0,
-       12.0
+       2.55,
+       9.65
       ],
-      "color": "#c1b8b2",
+      "eave_m": 3.3,
+      "ridge_m": 5.8,
       "gable_windows": {
        "count": 1,
        "width_m": 0.7,
        "height_m": 0.8,
        "sill_m": 3.8
-      },
-      "on_walls": [
-       [
-        6.4,
-        8.4,
-        0.0,
-        2.2
-       ]
-      ]
+      }
+     },
+     {
+      "color": "#c1b8b2",
+      "on_walls": true,
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       4.2,
+       8.4,
+       6.0,
+       12.0
+      ],
+      "eave_m": 3.4,
+      "ridge_m": 4.9
      }
     ],
     "dormers": []
    },
-   "eave_m": 3.4,
-   "plinth_m": 0.5,
+   "eave_m": 3.3,
+   "plinth_m": 0.476,
    "walls": "timber",
    "storeys": [
     {
-     "sill_m": 1.0,
+     "sill_m": 0.951,
      "height_m": 1.3,
      "width_m": 1.2,
      "bays_t_m": [
@@ -429798,7 +429984,7 @@
       {
        "at_m": 5.0,
        "width_m": 1.2,
-       "sill_m": 1.0,
+       "sill_m": 0.951,
        "height_m": 1.3,
        "frame": "#b7b2ab"
       }
@@ -429809,27 +429995,14 @@
     {
      "t_m": 5.0,
      "d_m": 5.5,
-     "top_m": 6.6
+     "top_m": 6.8
     }
    ],
-   "blocks": [
-    {
-     "rect_m": [
-      -0.05,
-      8.45,
-      -0.06,
-      0
-     ],
-     "from_m": 2.95,
-     "to_m": 3.1,
-     "color": "#c1b8b2",
-     "top": "#c1b8b2"
-    }
-   ],
+   "blocks": [],
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.0,
+      "sill_m": 0.951,
       "height_m": 1.3,
       "width_m": 1.2
      }
@@ -429837,9 +430010,25 @@
     "seed": 2216,
     "door": true,
     "stairs": false
+   },
+   "annexes": [
+    {
+     "rect_m": [
+      3.8,
+      6.2,
+      -0.3,
+      2.5
+     ],
+     "height_m": 2.95,
+     "color": "#dad6cb",
+     "top": "#c1b8b2"
+    }
+   ],
+   "cornice": {
+    "under_m": 0.113
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a low house clad in cream horizontal boards under a gable roof of red sheet, a red-brown board running round it under the eaves, windows in brown frames, an attic window in the southern gable. Seen: the southern gable and the front from down the street, 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low boarded house.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a low house clad in cream horizontal boards under a gable roof of red sheet, a red-brown board running round it under the eaves, windows in brown frames, an attic window in the southern gable. Seen: the southern gable and the front from down the street, 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: low boarded house. The parts of the roof were drawn after the surface model and Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -432202,6 +432391,9 @@
     "frame": "#e5e2dd",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.102
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey boarded horizontally and painted ochre, of two wings: a narrow one with its gable to the lane and a longer one behind it across the plot, under gable roofs of red sheet, white windows. Seen: the long side of the street wing over the neighbour's garden, July 2012; the plan from the map, the rest guessed. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: old timber house boarded in ochre, of two wings. The eave at 2.2 m and the ridge at 3.4 m were fitted to the surface model over the whole outline.",
@@ -433359,6 +433551,9 @@
     "frame": "#e5e2dd",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.148
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey boarded horizontally and painted red under a gable roof of red-brown sheet, a small white window. Seen: a corner of it from the lane, July 2012, the rest behind the neighbouring houses; the roof shape and the details are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: old timber house boarded in red. The eave at 3.0 m and the ridge at 6.0 m were fitted to the surface model over the whole outline.",
@@ -435979,6 +436174,9 @@
     "frame": "#b6b5b1",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.141
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: the western half of an old pair of timber houses of one storey, boarded in horizontal boards painted red on a plinth of grey corrugated sheet, under one long roof of grey sheet with two chimneys; before the front a glazed veranda with a row of white windows over red boards. Seen: from Zacisze, August 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: old timber house boarded in red, the western half of a pair, with a glazed veranda. The eave at 3.8 m and the ridge at 7.6 m were fitted to the surface model over the whole outline.",
@@ -436359,6 +436557,9 @@
     ],
     "seed": 6573,
     "frame": "#b6b5b1"
+   },
+   "cornice": {
+    "under_m": 0.141
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: the eastern half of an old pair of timber houses of one storey boarded in red, the end of the glazed veranda, a door in a dark porch and a white window; the roof of grey sheet runs on from the other half. Seen: from Zacisze, August 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: old timber house boarded in red, the eastern half of a pair, with a side porch. The eave at 3.8 m and the ridge at 7.6 m were fitted to the surface model over the whole outline.",
@@ -437395,6 +437596,9 @@
     ],
     "seed": 9772,
     "frame": "#e5e2dd"
+   },
+   "cornice": {
+    "under_m": 0.14
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey boarded in horizontal boards painted pale blue, under a roof of green sheet with a roof window and a white chimney; before the door an open porch on white posts under its own green roof, white windows. Seen: from Rajgrodzka through a gap in the trees, June 2019; the sides and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1950: old timber house boarded in pale blue under green sheet with an open porch, Rajgrodzka 87. The eave at 3.6 m and the ridge at 7.4 m were fitted to the surface model over the whole outline.",
@@ -437562,7 +437766,7 @@
      {
       "kind": "gable",
       "ridge": "perpendicular",
-      "ridge_m": 8.0,
+      "ridge_m": 9.8,
       "rect_m": [
        1.1,
        12.0,
@@ -437579,14 +437783,14 @@
        4.3,
        6.9
       ],
-      "ridge_m": 2.8,
+      "ridge_m": 4.006,
       "color": "#b3b0ab"
      }
     ],
     "dormers": []
    },
-   "eave_m": 3.1,
-   "plinth_m": 0.4,
+   "eave_m": 4.7,
+   "plinth_m": 0.813,
    "storeys": [],
    "front": {
     "doors": [],
@@ -437598,14 +437802,14 @@
       {
        "at_m": 3.0,
        "width_m": 1.0,
-       "sill_m": 1.0,
+       "sill_m": 1.877,
        "height_m": 1.3,
        "frame": "#e5e2dd"
       },
       {
        "at_m": 7.5,
        "width_m": 1.0,
-       "sill_m": 1.0,
+       "sill_m": 1.877,
        "height_m": 1.3,
        "frame": "#e5e2dd"
       }
@@ -437616,14 +437820,14 @@
       {
        "at_m": 3.0,
        "width_m": 1.0,
-       "sill_m": 1.0,
+       "sill_m": 1.877,
        "height_m": 1.3,
        "frame": "#e5e2dd"
       },
       {
        "at_m": 7.5,
        "width_m": 1.0,
-       "sill_m": 1.0,
+       "sill_m": 1.877,
        "height_m": 1.3,
        "frame": "#e5e2dd"
       }
@@ -437638,8 +437842,8 @@
       -0.03,
       0
      ],
-     "from_m": 0.4,
-     "to_m": 2.9,
+     "from_m": 0.813,
+     "to_m": 4.237,
      "color": "#bdbab4",
      "top": "#bdbab4"
     },
@@ -437650,8 +437854,8 @@
       -0.3,
       -0.05
      ],
-     "from_m": 0.4,
-     "to_m": 2.95,
+     "from_m": 0.813,
+     "to_m": 4.353,
      "color": "#bab4ad",
      "top": "#bab4ad"
     },
@@ -437662,8 +437866,8 @@
       -0.3,
       -0.05
      ],
-     "from_m": 0.4,
-     "to_m": 2.95,
+     "from_m": 0.813,
+     "to_m": 4.353,
      "color": "#bab4ad",
      "top": "#bab4ad"
     },
@@ -437674,8 +437878,8 @@
       -0.08,
       0
      ],
-     "from_m": 2.95,
-     "to_m": 3.15,
+     "from_m": 4.353,
+     "to_m": 4.752,
      "color": "#bab4ad",
      "top": "#bab4ad"
     },
@@ -437686,8 +437890,8 @@
       -0.05,
       0.0
      ],
-     "from_m": 0.85,
-     "to_m": 2.55,
+     "from_m": 1.727,
+     "to_m": 3.427,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -437698,8 +437902,8 @@
       -0.07,
       0.0
      ],
-     "from_m": 0.9,
-     "to_m": 2.5,
+     "from_m": 1.777,
+     "to_m": 3.377,
      "color": "#b6b5b1",
      "top": "#b6b5b1"
     },
@@ -437710,8 +437914,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 0.9,
-     "to_m": 2.5,
+     "from_m": 1.777,
+     "to_m": 3.377,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -437722,8 +437926,8 @@
       -0.05,
       0.0
      ],
-     "from_m": 4.55,
-     "to_m": 5.85,
+     "from_m": 6.209,
+     "to_m": 7.562,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -437734,8 +437938,8 @@
       -0.07,
       0.0
      ],
-     "from_m": 4.6,
-     "to_m": 5.8,
+     "from_m": 6.261,
+     "to_m": 7.51,
      "color": "#b6b5b1",
      "top": "#b6b5b1"
     },
@@ -437746,8 +437950,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 4.6,
-     "to_m": 5.8,
+     "from_m": 6.261,
+     "to_m": 7.51,
      "color": "#e5e2dd",
      "top": "#e5e2dd"
     },
@@ -437758,8 +437962,8 @@
       -0.06,
       0
      ],
-     "from_m": 0.4,
-     "to_m": 2.95,
+     "from_m": 0.813,
+     "to_m": 4.353,
      "color": "#bab4ad",
      "top": "#bab4ad"
     },
@@ -437770,8 +437974,8 @@
       -0.06,
       0
      ],
-     "from_m": 0.4,
-     "to_m": 2.95,
+     "from_m": 0.813,
+     "to_m": 4.353,
      "color": "#bab4ad",
      "top": "#bab4ad"
     },
@@ -437782,8 +437986,8 @@
       -0.05,
       0
      ],
-     "from_m": 2.2,
-     "to_m": 2.5,
+     "from_m": 3.077,
+     "to_m": 3.377,
      "color": "#b6b6b7",
      "top": "#b6b6b7"
     },
@@ -437795,7 +437999,7 @@
       2.4
      ],
      "from_m": 0,
-     "to_m": 0.4,
+     "to_m": 0.813,
      "color": "#cac7c1",
      "top": "#cac7c1"
     },
@@ -437806,8 +438010,8 @@
       -0.04,
       0
      ],
-     "from_m": 6.6,
-     "to_m": 7.1,
+     "from_m": 8.343,
+     "to_m": 8.863,
      "color": "#bab4ad",
      "top": "#bab4ad",
      "pattern": "timber_upright"
@@ -437819,8 +438023,8 @@
       -0.04,
       0
      ],
-     "from_m": 7.1,
-     "to_m": 7.6,
+     "from_m": 8.863,
+     "to_m": 9.384,
      "color": "#bab4ad",
      "top": "#bab4ad",
      "pattern": "timber_upright"
@@ -437832,8 +438036,8 @@
       -0.04,
       0
      ],
-     "from_m": 7.6,
-     "to_m": 7.9,
+     "from_m": 9.384,
+     "to_m": 9.696,
      "color": "#bab4ad",
      "top": "#bab4ad",
      "pattern": "timber_upright"
@@ -437843,13 +438047,13 @@
     {
      "t_m": 6.5,
      "d_m": 6.0,
-     "top_m": 8.8
+     "top_m": 10.6
     }
    ],
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 0.9,
+      "sill_m": 1.777,
       "height_m": 1.6,
       "width_m": 1.1,
       "frame": "#e5e2dd"
@@ -437859,9 +438063,12 @@
     "frame": "#e5e2dd",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.142
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a house of one storey and a high attic with its gable to the street, in grey roughcast with corners and a band across the gable picked out in brown, the peak of the gable boarded in brown, a sunk porch under the floor of the attic on two brown posts, white windows and a blue house number. Seen: from Szpitalna over a wire fence, August 2024; the left wing is in the trees; the sides and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1935 and 1960: grey roughcast house with its gable to the street, brown boards in the peak and a sunk porch, Szpitalna 8.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a house of one storey and a high attic with its gable to the street, in grey roughcast with corners and a band across the gable picked out in brown, the peak of the gable boarded in brown, a sunk porch under the floor of the attic on two brown posts, white windows and a blue house number. Seen: from Szpitalna over a wire fence, August 2024; the left wing is in the trees; the sides and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1935 and 1960: grey roughcast house with its gable to the street, brown boards in the peak and a sunk porch, Szpitalna 8. The eave at 4.7 m and the ridge at 9.8 m were fitted to the surface model over the whole outline.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -1116814,8 +1117021,8 @@
   },
   "params": {
    "front_at": "front",
-   "eave_m": 5.12,
-   "plinth_m": 0.5,
+   "eave_m": 3.4,
+   "plinth_m": 0.268,
    "colors": {
     "wall": "#dcdad3",
     "side": "#dcdad3",
@@ -1116832,24 +1117039,19 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.13
    },
    "storeys": [
     {
-     "sill_m": 1.45,
-     "height_m": 1.1,
+     "sill_m": 1.3,
+     "height_m": 1.2,
      "width_m": 1.15,
      "bays_t_m": [
       1.35,
       4.05,
       9.44
      ]
-    },
-    {
-     "sill_m": 3.63,
-     "height_m": 1.1,
-     "width_m": 1.15,
-     "surround": false
     }
    ],
    "front": {
@@ -1116863,7 +1117065,7 @@
      {
       "t_m": 6.75,
       "width_m": 1.05,
-      "height_m": 2.3,
+      "height_m": 1.628,
       "steps": 1
      }
     ]
@@ -1116872,9 +1117074,30 @@
     "overhang_m": 0.4,
     "parts": [
      {
+      "on_walls": true,
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 5.92
+      "rect_m": [
+       0,
+       10.8,
+       0,
+       6.4
+      ],
+      "eave_m": 3.4,
+      "ridge_m": 6.1
+     },
+     {
+      "on_walls": true,
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       0,
+       10.8,
+       -2.6,
+       10.8
+      ],
+      "eave_m": 2.7,
+      "ridge_m": 4.7
      }
     ]
    },
@@ -1116882,7 +1117105,7 @@
     {
      "t_m": 3.78,
      "d_m": 5.43,
-     "top_m": 6.82,
+     "top_m": 7.0,
      "size_m": [
       0.7,
       0.6
@@ -1116892,21 +1117115,16 @@
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.45,
+      "sill_m": 0.778,
       "height_m": 1.1,
       "width_m": 1.15
-     },
-     {
-      "sill_m": 3.63,
-      "height_m": 1.1,
-      "width_m": 1.15,
-      "surround": false
      }
     ],
     "seed": 9627
-   }
+   },
+   "blocks": []
   },
-  "evidence": "Measured from the GUGiK surface model: front 10.8 m to Józefa Wybickiego, depth 10.9 m, eave about 5.1 m, top 5.9 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 10.8 m to Józefa Wybickiego, depth 10.9 m, eave about 5.1 m, top 5.9 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint. The parts of the roof were drawn after the surface model and Street View.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",

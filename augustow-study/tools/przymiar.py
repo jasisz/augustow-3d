@@ -288,8 +288,8 @@ def openings(params, rest):
                 box(t - .03, t + .03, sill + .08, sill + height - .08, -.1, colors["frame"])
 
 
-def apply(models, houses=None):
-    """Give the listed houses their measured heights; returns how many."""
+def apply(models, houses=None, levels=None):
+    """Give the listed houses their measured heights; returns how many. levels(params, e0, r0, e1, r1) may give another way of moving the heights than scale()."""
     done = 0
     for model in models:
         row = (HOUSES if houses is None else houses).get(model["target"].rsplit("-", 1)[-1])
@@ -305,7 +305,7 @@ def apply(models, houses=None):
         wide, back = max((r[1] for r in rects), default=12), max((r[3] for r in rects), default=12)
         near = lambda r: -1.2 <= (r[0] + r[1]) / 2 <= wide + 1.2 and -2.6 <= (r[2] + r[3]) / 2 <= back + 2.6 and r[1] - r[0] < wide + 3  # noqa: E731
         before = deepcopy(params.get("blocks") or [])
-        params = model["params"] = move(deepcopy(params), scale(e0, r0, eave, ridge), near)
+        params = model["params"] = move(deepcopy(params), levels(params, e0, r0, eave, ridge) if levels else scale(e0, r0, eave, ridge), near)
         part = params["roof"]["parts"][n]
         part["ridge_m"] = ridge
         if "eave_m" in part or abs(params["eave_m"] - eave) > .01:

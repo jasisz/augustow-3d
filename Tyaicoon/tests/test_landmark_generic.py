@@ -100,6 +100,17 @@ class TownHouseTest(unittest.TestCase):
     def corners(self, model, color):
         return [v for p in model.parts if p.get("kind") == "mesh" and p["color"] == color for v in p["vertices"]]
 
+    def test_a_cornice_goes_under_a_steep_roof(self):
+        ring = [[-10, -5], [10, -5], [10, 5], [-10, 5]]
+        for under in (0, .2):
+            colors = dict(wall="#ba7351", roof="#553333", trim="#ffffff")
+            params = dict(front_at="street", eave_m=6, colors=colors, lit=False, cornice=dict(height_m=.25, under_m=under), roof=dict(parts=[dict(kind="gable", ridge_m=11)]))
+            model = Model()
+            town_house(model, dict(ring=[*ring, ring[0]], id="building-test", height=10, anchors={"street": [0, -10]}, params=params))
+            band = [v[1] for v in self.corners(model, "#ffffff")]
+            self.assertAlmostEqual(max(band), 6 - under)
+            self.assertAlmostEqual(min(band), 5.75 - under)
+
     def test_a_cross_gable_taller_than_the_ridge_ends_at_the_ridge(self):
         ring = [[-10, -5], [10, -5], [10, 5], [-10, 5]]
         for kind in ("gable", "arched"):
@@ -142,6 +153,14 @@ class TownHouseTest(unittest.TestCase):
         raised = [heights for heights in raised if max(heights) > 6.5]
         self.assertAlmostEqual(min(map(min, raised)), 6.0, delta=0.01)
         self.assertAlmostEqual(max(map(max, raised)), 10.0, delta=0.05)
+
+    def test_a_long_wall_reaches_a_raised_roof_over_one_end_of_it(self):
+        ring = [[-10, -5], [10, -5], [10, 5], [-10, 5]]
+        model = self.roofed(ring, roof=dict(parts=[dict(kind="flat", ridge_m=6.1), dict(kind="gable", ridge="parallel", ridge_m=10, eave_m=8.0, rect_m=[13, 20, 0, 10], on_walls=True)]))
+        raised = [v for p in model.parts if p.get("kind") == "mesh" and p["color"] != "#553333" for v in p["vertices"] if abs(v[1] - 8) < .02]
+        for z in (-5, 5):   # the middle of both long walls lies outside the raised part
+            along = [v[0] for v in raised if abs(v[2] - z) < .05]
+            self.assertAlmostEqual(max(along) - min(along), 7, delta=.15)
 
     def test_a_clipped_gable_on_walls_closes_its_ends_up_to_the_clip(self):
         ring = [[-10, -5], [10, -5], [10, 5], [-10, 5]]
