@@ -18,7 +18,8 @@ side of the rectangle nearest the `front_at` anchor. Every value comes from `par
      "back": {"gables": [...]}?,                                         # cross gables on the back wall, as front.gables
      "plinth_m"?: 0.7, "ground_m"?: 0,                                    # a ground floor painted colors.ground; "ground_walls"?: its own
                                                                          # pattern, null for plain plaster under patterned walls
-     "cornice": {"height_m"?: 0.4, "dentils"?: false}, "string_courses_m"?: [3.6],
+     "cornice": {"height_m"?: 0.4, "dentils"?: false, "under_m"?: 0},   # under_m: how far its top lies below the eave, under a steep roof
+     "string_courses_m"?: [3.6],
      "pilasters": {"at_t_m": [0.4, 12.0], "width_m": 0.7, "color"?, "from_m"?: 0}?,
      "storeys": [{"sill_m": 1.0, "height_m": 1.9, "width_m": 1.1, "arched"?: false, "surround"?: false,
                   "pediment"?: false, "apron"?: false, "bays_t_m"?: [...]}, ...],   # from the ground up
@@ -456,12 +457,13 @@ def _walls(st):
         surfaces.wall(side, 0, 1, -SINK_M, plinth, st.plinth, 0.06)
         plain = (facades.get(kind) or {}).get("plain")
         band = float(cornice.get("height_m", 0.4))
+        under = float(cornice.get("under_m", 0))
         if not plain:
-            surfaces.wall(side, 0, 1, eave - band, eave, st.trim, 0.13)
+            surfaces.wall(side, 0, 1, eave - band - under, eave - under, st.trim, 0.13)
         if cornice.get("dentils") and kind not in blank and not plain:
             for k in range(int(side.length / 0.7)):
                 f0 = (0.2 + k * 0.7) / side.length
-                surfaces.wall(side, f0, f0 + 0.32 / side.length, eave - band - 0.24, eave - band, st.trim, 0.1)
+                surfaces.wall(side, f0, f0 + 0.32 / side.length, eave - band - under - 0.24, eave - band - under, st.trim, 0.1)
         for level in [] if plain else params.get("string_courses_m") or []:
             surfaces.wall(side, 0, 1, level - 0.12, level + 0.12, st.trim, 0.1)
         if kind in blank:
@@ -924,6 +926,7 @@ def _walls_to_roof(st, kind, spread, parallel, eave, ridge, gable, pattern, shar
             room = min(room, half * share + max(0.0, min(along - l0, l1 - along)) / 0.9)
         return eave + slope * room
 
+    ground = Polygon([st.xz(*(point if parallel else point[::-1])) for point in ((l0, a0), (l1, a0), (l1, a1), (l0, a1))]).buffer(0.05, join_style=2)
     facades = st.params.get("facades") or {}
     if kind in ("gable", "half_hip"):   # an end over the house itself, above a lower part of it
         for along in (l0, l1):
@@ -942,8 +945,14 @@ def _walls_to_roof(st, kind, spread, parallel, eave, ridge, gable, pattern, shar
             length = hypot(b[0] - a[0], b[1] - a[1])
             inner = [st.td(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))]
             along, across = (inner[0] if parallel else inner[0][::-1])
-            if length < 0.05 or not (l0 - 0.6 < along < l1 + 0.6 and a0 - 0.6 < across < a1 + 0.6):
+            if length < 0.05:
                 continue
+            if not (l0 - 0.6 < along < l1 + 0.6 and a0 - 0.6 < across < a1 + 0.6):
+                # A long wall whose middle lies outside this part still carries it where it runs under it.
+                under = LineString([a, b]).intersection(ground)
+                if under.geom_type != "LineString" or under.length < 0.5:
+                    continue
+                (a, b), length = under.coords, under.length
             side = _Side(a, b)
             if part.contains(Point(side.at(0.5, 0.02))):
                 side = _Side(b, a)
