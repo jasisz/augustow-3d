@@ -639,7 +639,8 @@
    },
    "cornice": {
     "height_m": 0.45,
-    "dentils": true
+    "dentils": true,
+    "under_m": 0.08
    },
    "string_courses_m": [
     4.1,
@@ -3518,7 +3519,8 @@
    },
    "cornice": {
     "height_m": 0.45,
-    "dentils": true
+    "dentils": true,
+    "under_m": 0.07
    },
    "string_courses_m": [
     4.3
@@ -3997,7 +3999,8 @@
    },
    "cornice": {
     "height_m": 0.4,
-    "dentils": true
+    "dentils": true,
+    "under_m": 0.085
    },
    "string_courses_m": [
     4.2
@@ -4183,7 +4186,8 @@
    },
    "cornice": {
     "height_m": 0.38,
-    "dentils": true
+    "dentils": true,
+    "under_m": 0.109
    },
    "rustication": {
     "to_m": 4.65,
@@ -15918,7 +15922,8 @@
    },
    "cornice": {
     "height_m": 0.45,
-    "dentils": true
+    "dentils": true,
+    "under_m": 0.089
    },
    "string_courses_m": [
     4.6
@@ -19152,7 +19157,8 @@
     ]
    },
    "cornice": {
-    "height_m": 0.3
+    "height_m": 0.3,
+    "under_m": 0.133
    },
    "pilasters": {
     "at_t_m": [
@@ -19816,7 +19822,8 @@
     "stone": "#c9c4b8"
    },
    "cornice": {
-    "height_m": 0.25
+    "height_m": 0.25,
+    "under_m": 0.156
    },
    "storeys": [
     {
@@ -20136,7 +20143,8 @@
     "stone": "#c9c4b8"
    },
    "cornice": {
-    "height_m": 0.25
+    "height_m": 0.25,
+    "under_m": 0.146
    },
    "pilasters": {
     "at_t_m": [
@@ -21164,7 +21172,8 @@
     "stone": "#a9a9a4"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.148
    },
    "storeys": [
     {
@@ -21616,7 +21625,8 @@
     "stone": "#c9c6bd"
    },
    "cornice": {
-    "height_m": 0.15
+    "height_m": 0.15,
+    "under_m": 0.119
    },
    "storeys": [
     {
@@ -60220,7 +60230,8 @@
    "eave_m": 3.83,
    "plinth_m": 0.45,
    "cornice": {
-    "height_m": 0.24
+    "height_m": 0.24,
+    "under_m": 0.13
    },
    "blank": [
     "back",
@@ -62279,7 +62290,8 @@
     "chimney": "#c9b27a"
    },
    "cornice": {
-    "height_m": 0.2
+    "height_m": 0.2,
+    "under_m": 0.226
    },
    "storeys": [
     {
@@ -62546,7 +62558,8 @@
    },
    "cornice": {
     "height_m": 0.4,
-    "dentils": true
+    "dentils": true,
+    "under_m": 0.079
    },
    "string_courses_m": [
     3.9
@@ -64617,7 +64630,8 @@
    ],
    "cornice": {
     "height_m": 0.47,
-    "dentils": true
+    "dentils": true,
+    "under_m": 0.111
    },
    "rustication": {
     "to_m": 5.56,
@@ -75261,7 +75275,8 @@
     "door": "#5b4334"
    },
    "cornice": {
-    "height_m": 0.13
+    "height_m": 0.13,
+    "under_m": 0.115
    },
    "annexes": [
     {
@@ -81795,7 +81810,8 @@
     "plinth": "#88817a"
    },
    "cornice": {
-    "height_m": 0.045
+    "height_m": 0.045,
+    "under_m": 0.15
    },
    "blank": [
     "back"
@@ -91831,7 +91847,8 @@
     "chimney": "#af8e6d"
    },
    "cornice": {
-    "height_m": 0.08
+    "height_m": 0.08,
+    "under_m": 0.208
    },
    "front": {
     "bays_t_m": [
@@ -156526,7 +156543,8 @@
     "stone": "#a9a39b"
    },
    "cornice": {
-    "height_m": 0.45
+    "height_m": 0.45,
+    "under_m": 0.139
    },
    "string_courses_m": [
     3.9,
@@ -157196,7 +157214,8 @@
     "chimney": "#8a6a55"
    },
    "cornice": {
-    "height_m": 0.5
+    "height_m": 0.5,
+    "under_m": 0.073
    },
    "string_courses_m": [
     4.3
@@ -157503,7 +157522,8 @@
     "frame": "#efece2"
    },
    "cornice": {
-    "height_m": 0.35
+    "height_m": 0.35,
+    "under_m": 0.101
    },
    "string_courses_m": [
     4.2
@@ -157566,8 +157586,67 @@
     "overhang_m": 0.3,
     "parts": [
      {
+      "on_walls": true,
       "kind": "gable",
-      "ridge_m": 11.8
+      "ridge": "parallel",
+      "rect_m": [
+       0,
+       14.1,
+       0,
+       15.2
+      ],
+      "eave_m": 7.0,
+      "ridge_m": 11.75,
+      "plan_m": [
+       [
+        0.0,
+        0
+       ],
+       [
+        14.1,
+        0
+       ],
+       [
+        14.1,
+        7.6
+       ],
+       [
+        0.0,
+        7.6
+       ]
+      ]
+     },
+     {
+      "on_walls": true,
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       0,
+       14.1,
+       2.299999999999999,
+       12.9
+      ],
+      "eave_m": 9.8,
+      "ridge_m": 11.75,
+      "plan_m": [
+       [
+        0.0,
+        7.6
+       ],
+       [
+        14.1,
+        7.6
+       ],
+       [
+        14.1,
+        12.9
+       ],
+       [
+        0.0,
+        12.9
+       ]
+      ],
+      "from_m": 7.2
      }
     ]
    },
@@ -157595,17 +157674,7 @@
    ],
    "facades": {
     "right": {
-     "plain": true,
-     "openings": [
-      {
-       "at_m": 6.45,
-       "width_m": 0.5,
-       "sill_m": 8.7,
-       "height_m": 0.6,
-       "frame": "#f1efe8",
-       "bars": true
-      }
-     ]
+     "openings": []
     },
     "back": {
      "plain": true,
@@ -157734,26 +157803,7 @@
      ]
     },
     "left": {
-     "plain": true,
-     "openings": [
-      {
-       "at_m": 6.45,
-       "width_m": 1.0,
-       "sill_m": 0,
-       "height_m": 2.2,
-       "steps": 2,
-       "color": "#5a4438",
-       "panels": true
-      },
-      {
-       "at_m": 6.45,
-       "width_m": 0.7,
-       "sill_m": 8.3,
-       "height_m": 1.0,
-       "frame": "#f1efe8",
-       "bars": true
-      }
-     ]
+     "openings": []
     }
    },
    "quiet_sides": {
@@ -157773,9 +157823,10 @@
      }
     ],
     "seed": 8319
-   }
+   },
+   "blocks": []
   },
-  "evidence": "Seen, not copied, on a postcard of 1914-1918 along the south-west side of the market, with the tower of the town hall at its end, and a photograph of about 1915 from the other end: pale plaster, two balconies, windows as today. The colours are estimated. Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 14.2 x 13.0 m plan, front eave about 7.2 m, ridge 11.8 m. Read off the photograph(s) and estimated: grey-olive plaster, six upper bays with a balcony at each end, five ground-floor windows and the door on the right, a tall sheet roof with four brick chimneys; bay positions. The outline is the OpenStreetMap footprint. After the municipal monument card of 2025: the east gable with a door below and one window in the gable, the west gable with one small window in the gable; the back of three storeys and five axes with a door in the middle; their exact places are estimates. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
+  "evidence": "Seen, not copied, on a postcard of 1914-1918 along the south-west side of the market, with the tower of the town hall at its end, and a photograph of about 1915 from the other end: pale plaster, two balconies, windows as today. The colours are estimated. Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 14.2 x 13.0 m plan, front eave about 7.2 m, ridge 11.8 m. Read off the photograph(s) and estimated: grey-olive plaster, six upper bays with a balcony at each end, five ground-floor windows and the door on the right, a tall sheet roof with four brick chimneys; bay positions. The outline is the OpenStreetMap footprint. After the municipal monument card of 2025: the east gable with a door below and one window in the gable, the west gable with one small window in the gable; the back of three storeys and five axes with a door in the middle; their exact places are estimates. The roof was drawn anew after the surface model of 2025 and Street View (round 61). In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -157835,7 +157886,8 @@
     "gable": "#ddd6c5"
    },
    "cornice": {
-    "height_m": 0.4
+    "height_m": 0.4,
+    "under_m": 0.087
    },
    "string_courses_m": [
     4.0
@@ -158014,7 +158066,8 @@
     "chimney": "#cfc6ae"
    },
    "cornice": {
-    "height_m": 0.35
+    "height_m": 0.35,
+    "under_m": 0.106
    },
    "string_courses_m": [
     3.95
@@ -160495,7 +160548,8 @@
     "stone": "#8f8c86"
    },
    "cornice": {
-    "height_m": 0.2
+    "height_m": 0.2,
+    "under_m": 0.117
    },
    "storeys": [],
    "front": {
@@ -163158,7 +163212,8 @@
     "stone": "#88837a"
    },
    "cornice": {
-    "height_m": 0.15
+    "height_m": 0.15,
+    "under_m": 0.171
    },
    "annexes": [
     {
@@ -165852,7 +165907,8 @@
     "gable": "#ddd6c5"
    },
    "cornice": {
-    "height_m": 0.39
+    "height_m": 0.39,
+    "under_m": 0.083
    },
    "string_courses_m": [
     9.58
@@ -182697,7 +182753,8 @@
     "ground": "#e8e1cf"
    },
    "cornice": {
-    "height_m": 0.4
+    "height_m": 0.4,
+    "under_m": 0.076
    },
    "storeys": [
     {
@@ -192269,7 +192326,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.093
    },
    "storeys": [
     {
@@ -192292,48 +192350,75 @@
     "overhang_m": 0.4,
     "parts": [
      {
+      "on_walls": true,
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 9.25,
       "rect_m": [
-       0.0,
+       0,
        11.9,
-       0.0,
+       0,
        12.35
-      ]
-     },
-     {
-      "kind": "gable",
-      "ridge": "perpendicular",
-      "rect_m": [
-       2.95,
-       10.55,
-       20.72,
-       29.61
       ],
-      "ridge_m": 7.93
+      "eave_m": 4.8,
+      "ridge_m": 8.25
      },
      {
+      "on_walls": true,
       "kind": "gable",
       "ridge": "parallel",
       "rect_m": [
        6.26,
        11.9,
-       14.61,
-       20.72
+       11.9,
+       20.9
       ],
-      "ridge_m": 7.33
+      "eave_m": 7.1,
+      "ridge_m": 7.4,
+      "plan_m": [
+       [
+        6.3,
+        12.3
+       ],
+       [
+        11.82,
+        12.3
+       ],
+       [
+        11.32,
+        20.72
+       ],
+       [
+        6.3,
+        20.72
+       ]
+      ],
+      "from_m": 4.9
      },
      {
+      "on_walls": true,
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       2.95,
+       18.6,
+       20.72,
+       29.61
+      ],
+      "eave_m": 4.3,
+      "ridge_m": 7.5
+     },
+     {
+      "on_walls": true,
       "kind": "gable",
       "ridge": "perpendicular",
       "rect_m": [
        8.41,
-       10.55,
+       12.6,
        29.61,
        33.9
       ],
-      "ridge_m": 6.25
+      "eave_m": 4.4,
+      "ridge_m": 5.4
      }
     ]
    },
@@ -192349,6 +192434,9 @@
     }
    ],
    "facades": {
+    "back": {
+     "openings": []
+    },
     "left": {
      "plain": true,
      "color": "#a3947f",
@@ -193338,7 +193426,7 @@
     }
    ]
   },
-  "evidence": "Its right half is seen on the photograph of Market 22 of before the war: white, with three small windows and a balcony under a pediment. The left half and the colours are estimated. Measured from the GUGiK surface model: front 11.9 m to Rynek Zygmunta Augusta, depth 33.9 m, eave about 5.6 m, top 9.2 m, roof gable (perpendicular ridge). Street front read off panoramas of 2018 and 2024: a low corner house of weathered grey-brown plaster with a dark foot, four windows with white frames, a grey corrugated roof with two chimneys. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1860 and 1920: low plastered corner house. After the municipal monument card of 2025: the south gable with a door below and two windows in the gable; the north gable against the neighbour; their exact places are estimates. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
+  "evidence": "Its right half is seen on the photograph of Market 22 of before the war: white, with three small windows and a balcony under a pediment. The left half and the colours are estimated. Measured from the GUGiK surface model: front 11.9 m to Rynek Zygmunta Augusta, depth 33.9 m, eave about 5.6 m, top 9.2 m, roof gable (perpendicular ridge). Street front read off panoramas of 2018 and 2024: a low corner house of weathered grey-brown plaster with a dark foot, four windows with white frames, a grey corrugated roof with two chimneys. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1860 and 1920: low plastered corner house. After the municipal monument card of 2025: the south gable with a door below and two windows in the gable; the north gable against the neighbour; their exact places are estimates. The roof was drawn anew after the surface model of 2025 and Street View (round 61). In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -199516,7 +199604,8 @@
     ]
    },
    "cornice": {
-    "height_m": 0.35
+    "height_m": 0.35,
+    "under_m": 0.15
    },
    "storeys": [
     {
@@ -199571,26 +199660,30 @@
     "overhang_m": 0.4,
     "parts": [
      {
-      "kind": "gable",
-      "ridge": "perpendicular",
-      "ridge_m": 11.78,
-      "rect_m": [
-       7.0,
-       14.24,
-       0.0,
-       32.8
-      ]
-     },
-     {
+      "on_walls": true,
       "kind": "gable",
       "ridge": "parallel",
       "rect_m": [
-       0.0,
-       7.0,
-       0.0,
-       13.14
+       0,
+       14.24,
+       0,
+       13.2
       ],
-      "ridge_m": 10.94
+      "eave_m": 7.4,
+      "ridge_m": 11.7
+     },
+     {
+      "on_walls": true,
+      "kind": "gable",
+      "ridge": "perpendicular",
+      "rect_m": [
+       7.0,
+       21.5,
+       6.6,
+       28.6
+      ],
+      "eave_m": 7.4,
+      "ridge_m": 11.7
      },
      {
       "kind": "gable",
@@ -199617,6 +199710,9 @@
     }
    ],
    "facades": {
+    "back": {
+     "openings": []
+    },
     "left": {
      "color": "#ddd6c5",
      "openings": [
@@ -199690,9 +199786,20 @@
     "seed": 2038,
     "frame": "#ece6d6"
    },
-   "blank": []
+   "blank": [],
+   "annexes": [
+    {
+     "rect_m": [
+      6,
+      15,
+      28.6,
+      34
+     ],
+     "height_m": 4.6
+    }
+   ]
   },
-  "evidence": "The old view shows an older front than today's: no dormers with French windows, tiles for the dark sheet. Windows, doors, plaster and roofing follow the neighbours and are guesses. Today: Measured from the GUGiK surface model: front 14.2 m to Rynek Zygmunta Augusta, depth 32.8 m, eave about 7.4 m, top 11.8 m, roof gable (perpendicular ridge). Street front read off panoramas of 2018 and 2024: smooth white plaster, dark window sills, two large dormers with French windows and railings, a balcony over the entrance at the right, a dark sheet roof. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1939: two-storey corner house, later dormers. The left side: openings measured off Street View. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "The old view shows an older front than today's: no dormers with French windows, tiles for the dark sheet. Windows, doors, plaster and roofing follow the neighbours and are guesses. Today: Measured from the GUGiK surface model: front 14.2 m to Rynek Zygmunta Augusta, depth 32.8 m, eave about 7.4 m, top 11.8 m, roof gable (perpendicular ridge). Street front read off panoramas of 2018 and 2024: smooth white plaster, dark window sills, two large dormers with French windows and railings, a balcony over the entrance at the right, a dark sheet roof. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1939: two-storey corner house, later dormers. The left side: openings measured off Street View. The roof was drawn anew after the surface model of 2025 and Street View (round 61). In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -210838,7 +210945,7 @@
    },
    "blocks": []
   },
-  "evidence": "The house as it stood until about 2020, read off Street View of 2012-2019 (looked at, not copied): lower than today's new building, two gabled attics with iron balconies, five doors, small dormers. The eaves and ridge are estimated from the doors. Measured from the GUGiK surface model: front 26.0 m to 3 Maja, depth 13.6 m, eave about 5.8 m, top 13.1 m, roof gable (perpendicular ridge). Street front read off Street View of 2024: a new white house in old scale: a dark sheet roof, two gabled attics, each with a balcony and three openings, dark frames. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 2012 and 2023: new house in old scale. Looked at again from ulica 3 Maja, 09/2024: the south-eastern gable towards the bistro: two square windows on the upper floor, one below and a wide dark glazed front beside it, a white dish; the rear end is hidden behind the bistro. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "The house as it stood until about 2020, read off Street View of 2012-2019 (looked at, not copied): lower than today's new building, two gabled attics with iron balconies, five doors, small dormers. The eaves and ridge are estimated from the doors. Measured from the GUGiK surface model: front 26.0 m to 3 Maja, depth 13.6 m, eave about 5.8 m, top 13.1 m, roof gable (perpendicular ridge). Street front read off Street View of 2024: a new white house in old scale: a dark sheet roof, two gabled attics, each with a balcony and three openings, dark frames. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 2012 and 2023: new house in old scale. Looked at again from ulica 3 Maja, 09/2024: the south-eastern gable towards the bistro: two square windows on the upper floor, one below and a wide dark glazed front beside it, a white dish; the rear end is hidden behind the bistro. The roof was drawn anew after the surface model of 2025 and Street View (round 61). In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -211544,7 +211651,8 @@
     ]
    },
    "cornice": {
-    "height_m": 0.5
+    "height_m": 0.5,
+    "under_m": 0.124
    },
    "storeys": [
     {
@@ -211767,7 +211875,7 @@
     ]
    }
   },
-  "evidence": "A postcard from the basilica tower (1931-1939) shows the same walls two storeys high on a cellar, under a hipped roof of bright sheet with many chimneys; the third floor and the arched attic came later. The old height is worked out from the perspective. Measured from the GUGiK surface model: front 19.9 m to 3 Maja, depth 15.1 m, eave about 12.3 m, top 19.0 m, roof hip (perpendicular ridge). Street front read off Street View of 2024: a tall white building with cream fields between the windows, a brown foot, a sandstone portal and an arched attic with four windows. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: public building with an arched attic. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "A postcard from the basilica tower (1931-1939) shows the same walls two storeys high on a cellar, under a hipped roof of bright sheet with many chimneys; the third floor and the arched attic came later. The old height is worked out from the perspective. Measured from the GUGiK surface model: front 19.9 m to 3 Maja, depth 15.1 m, eave about 12.3 m, top 19.0 m, roof hip (perpendicular ridge). Street front read off Street View of 2024: a tall white building with cream fields between the windows, a brown foot, a sandstone portal and an arched attic with four windows. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: public building with an arched attic. The roof was drawn anew after the surface model of 2025 and Street View (round 61). In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -218505,7 +218613,8 @@
     ]
    },
    "cornice": {
-    "height_m": 0.4
+    "height_m": 0.4,
+    "under_m": 0.103
    },
    "storeys": [],
    "front": {
@@ -219175,7 +219284,7 @@
     "frame": "#ece6d6"
    }
   },
-  "evidence": "The old view shows the house as it may have looked before the war; that it stood is read on the aerial photographs of October 1944. Plan and height are those of today; the sunlit half of the roof shows a ridge along the street; windows and door follow the neighbours and are guesses. Today: Measured from the GUGiK surface model: front 7.1 m to 3 Maja, depth 13.5 m, eave about 10.1 m, top 10.1 m, roof flat (parallel ridge). Street front read off Street View of 2024: a narrow cream house with two dark windows and a blind panel between them, a ledge over the ground floor, a glazed door at the left over a low brick foot. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1975: narrow two-storey house. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "The old view shows the house as it may have looked before the war; that it stood is read on the aerial photographs of October 1944. Plan and height are those of today; the sunlit half of the roof shows a ridge along the street; windows and door follow the neighbours and are guesses. Today: Measured from the GUGiK surface model: front 7.1 m to 3 Maja, depth 13.5 m, eave about 10.1 m, top 10.1 m, roof flat (parallel ridge). Street front read off Street View of 2024: a narrow cream house with two dark windows and a blind panel between them, a ledge over the ground floor, a glazed door at the left over a low brick foot. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1975: narrow two-storey house. The roof was drawn anew after the surface model of 2025 and Street View (round 61). In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -226376,7 +226485,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.092
    },
    "storeys": [],
    "front": {
@@ -228358,7 +228468,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.133
    },
    "storeys": [
     {
@@ -228865,6 +228976,9 @@
     ],
     "seed": 6335,
     "frame": "#447955"
+   },
+   "cornice": {
+    "under_m": 0.106
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2024: a long low cream house of shops under a dark red sheet roof: a glazed shop at the left, a small window, then doors and tall windows in dark red frames, two chimneys and a roof window. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1930: low house with shops, roof later. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -229823,7 +229937,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.11
    },
    "storeys": [
     {
@@ -230994,7 +231109,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.084
    },
    "storeys": [
     {
@@ -231577,19 +231693,19 @@
    ],
    "outline_m": [
     [
-     0.0,
+     0,
      11.25,
-     0.0,
-     9.08
+     0,
+     9.4
     ]
    ],
    "bodies": [
     {
      "rect_m": [
-      0.0,
+      0,
       11.25,
-      0.0,
-      9.08
+      0,
+      9.4
      ],
      "height_m": 3.9,
      "plinth_m": 0.45,
@@ -231600,15 +231716,15 @@
    "roofs": [
     {
      "rect_m": [
-      0.0,
+      0,
       11.25,
-      0.0,
-      9.08
+      0,
+      9.4
      ],
      "kind": "gable",
      "ridge": "parallel",
      "eave_m": 3.9,
-     "ridge_m": 8.29,
+     "ridge_m": 8.3,
      "overhang_m": 0.45,
      "color": "#8f5240",
      "gable": "#9c773f",
@@ -231675,7 +231791,7 @@
      "width_m": 0.9,
      "surround": true,
      "side": "left",
-     "at_m": 3.026666666666667
+     "at_m": 3.1333333333333333
     },
     {
      "kind": "window",
@@ -231687,7 +231803,7 @@
      "width_m": 0.9,
      "surround": true,
      "side": "left",
-     "at_m": 6.053333333333334
+     "at_m": 6.266666666666667
     },
     {
      "kind": "window",
@@ -231699,7 +231815,7 @@
      "width_m": 0.9,
      "surround": true,
      "side": "right",
-     "at_m": 3.026666666666667
+     "at_m": 3.1333333333333333
     },
     {
      "kind": "window",
@@ -231711,7 +231827,7 @@
      "width_m": 0.9,
      "surround": true,
      "side": "right",
-     "at_m": 6.053333333333334
+     "at_m": 6.266666666666667
     },
     {
      "kind": "window",
@@ -231742,7 +231858,7 @@
     {
      "side": "left",
      "kind": "window",
-     "at_m": 4.54,
+     "at_m": 4.7,
      "levels": [
       0
      ],
@@ -231756,7 +231872,7 @@
     {
      "side": "right",
      "kind": "window",
-     "at_m": 4.54,
+     "at_m": 4.7,
      "levels": [
       0
      ],
@@ -232024,8 +232140,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      3.001666666666667,
-      3.0516666666666667
+      3.1083333333333334,
+      3.158333333333333
      ],
      "from_m": 1.0,
      "to_m": 2.3,
@@ -232036,8 +232152,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      2.5766666666666667,
-      3.476666666666667
+      2.683333333333333,
+      3.5833333333333335
      ],
      "from_m": 1.4133333333333333,
      "to_m": 1.4533333333333334,
@@ -232048,8 +232164,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      2.5766666666666667,
-      3.476666666666667
+      2.683333333333333,
+      3.5833333333333335
      ],
      "from_m": 1.8466666666666667,
      "to_m": 1.8866666666666667,
@@ -232060,8 +232176,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      6.028333333333333,
-      6.078333333333334
+      6.241666666666666,
+      6.291666666666667
      ],
      "from_m": 1.0,
      "to_m": 2.3,
@@ -232072,8 +232188,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      5.6033333333333335,
-      6.503333333333334
+      5.816666666666666,
+      6.716666666666667
      ],
      "from_m": 1.4133333333333333,
      "to_m": 1.4533333333333334,
@@ -232084,8 +232200,8 @@
      "rect_m": [
       -0.17,
       -0.1,
-      5.6033333333333335,
-      6.503333333333334
+      5.816666666666666,
+      6.716666666666667
      ],
      "from_m": 1.8466666666666667,
      "to_m": 1.8866666666666667,
@@ -232096,8 +232212,8 @@
      "rect_m": [
       11.35,
       11.42,
-      3.001666666666667,
-      3.0516666666666667
+      3.1083333333333334,
+      3.158333333333333
      ],
      "from_m": 1.0,
      "to_m": 2.3,
@@ -232108,8 +232224,8 @@
      "rect_m": [
       11.35,
       11.42,
-      2.5766666666666667,
-      3.476666666666667
+      2.683333333333333,
+      3.5833333333333335
      ],
      "from_m": 1.4133333333333333,
      "to_m": 1.4533333333333334,
@@ -232120,8 +232236,8 @@
      "rect_m": [
       11.35,
       11.42,
-      2.5766666666666667,
-      3.476666666666667
+      2.683333333333333,
+      3.5833333333333335
      ],
      "from_m": 1.8466666666666667,
      "to_m": 1.8866666666666667,
@@ -232132,8 +232248,8 @@
      "rect_m": [
       11.35,
       11.42,
-      6.028333333333333,
-      6.078333333333334
+      6.241666666666666,
+      6.291666666666667
      ],
      "from_m": 1.0,
      "to_m": 2.3,
@@ -232144,8 +232260,8 @@
      "rect_m": [
       11.35,
       11.42,
-      5.6033333333333335,
-      6.503333333333334
+      5.816666666666666,
+      6.716666666666667
      ],
      "from_m": 1.4133333333333333,
      "to_m": 1.4533333333333334,
@@ -232156,8 +232272,8 @@
      "rect_m": [
       11.35,
       11.42,
-      5.6033333333333335,
-      6.503333333333334
+      5.816666666666666,
+      6.716666666666667
      ],
      "from_m": 1.8466666666666667,
      "to_m": 1.8866666666666667,
@@ -232192,8 +232308,8 @@
      "rect_m": [
       -0.04,
       0.16,
-      8.92,
-      9.12
+      9.24,
+      9.44
      ],
      "from_m": 0.45,
      "to_m": 3.85,
@@ -232204,8 +232320,8 @@
      "rect_m": [
       11.09,
       11.29,
-      8.92,
-      9.12
+      9.24,
+      9.44
      ],
      "from_m": 0.45,
      "to_m": 3.85,
@@ -232229,11 +232345,11 @@
      "rect_m": [
       6.175,
       6.874999999999999,
-      4.19,
-      4.89
+      4.3500000000000005,
+      5.05
      ],
      "from_m": 3.9,
-     "to_m": 9.139999999999999,
+     "to_m": 9.15,
      "color": "#9c5f4a",
      "top": "#5f463b",
      "pattern": "brick"
@@ -232255,7 +232371,7 @@
     "gable": "#9c773f"
    }
   },
-  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 11.3 m to Wojska Polskiego, depth 13.1 m, eave about 3.4 m, top 8.3 m, roof gable (parallel ridge). Street front read off Street View of 2017 and 2024: a low grey house with a dark tiled roof, a wide flat attic with three French windows and a balcony, a white door up red steps, a red foot. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1960: low house, attic later. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
+  "evidence": "Reconstruction by type, not from a picture of this house: today's house keeps the body of an old timber house under a newer skin. Plan, eaves, ridge and roof form are measured today; boards, small windows, shutters, porch and roofing follow the old timber houses that still stand in the town. Today: Measured from the GUGiK surface model: front 11.3 m to Wojska Polskiego, depth 13.1 m, eave about 3.4 m, top 8.3 m, roof gable (parallel ridge). Street front read off Street View of 2017 and 2024: a low grey house with a dark tiled roof, a wide flat attic with three French windows and a balcony, a white door up red steps, a red foot. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1960: low house, attic later. The roof was drawn anew after the surface model of 2025 and Street View (round 61). In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -236712,7 +236828,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.121
    },
    "storeys": [
     {
@@ -237188,7 +237305,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.144
    },
    "storeys": [
     {
@@ -238790,7 +238908,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.171
    },
    "storeys": [
     {
@@ -239085,7 +239204,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.147
    },
    "storeys": [
     {
@@ -239508,7 +239628,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.134
    },
    "storeys": [
     {
@@ -239855,7 +239976,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.154
    },
    "storeys": [
     {
@@ -240748,7 +240870,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.139
    },
    "storeys": [
     {
@@ -242012,7 +242135,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.114
    },
    "storeys": [
     {
@@ -242430,7 +242554,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.2
    },
    "storeys": [
     {
@@ -242838,7 +242963,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.133
    },
    "storeys": [
     {
@@ -243426,7 +243552,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.143
    },
    "storeys": [
     {
@@ -245128,7 +245255,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.166
    },
    "storeys": [
     {
@@ -245949,7 +246077,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.12
    },
    "storeys": [
     {
@@ -246292,7 +246421,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.135
    },
    "storeys": [
     {
@@ -249688,7 +249818,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.138
    },
    "storeys": [
     {
@@ -253658,7 +253789,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.122
    },
    "storeys": [
     {
@@ -259747,7 +259879,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.131
    },
    "storeys": [
     {
@@ -261448,7 +261581,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.155
    },
    "storeys": [
     {
@@ -262072,7 +262206,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.164
    },
    "storeys": [],
    "front": {
@@ -263414,7 +263549,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.238
    },
    "storeys": [
     {
@@ -266553,7 +266689,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.112
    },
    "storeys": [
     {
@@ -267169,14 +267306,14 @@
     "left": {
      "openings": [
       {
-       "at_m": 3.8,
+       "at_m": 2.72,
        "width_m": 0.95,
        "sill_m": 4.577,
        "height_m": 1.117,
        "bars": true
       },
       {
-       "at_m": 5.7,
+       "at_m": 4.62,
        "width_m": 0.95,
        "sill_m": 4.577,
        "height_m": 1.117,
@@ -267930,7 +268067,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.148
    },
    "storeys": [
     {
@@ -268354,7 +268492,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.168
    },
    "storeys": [
     {
@@ -268574,7 +268713,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.087
    },
    "storeys": [
     {
@@ -268935,7 +269075,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.135
    },
    "storeys": [],
    "front": {
@@ -269363,7 +269504,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.093
    },
    "storeys": [
     {
@@ -271575,7 +271717,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.107
    },
    "storeys": [],
    "front": {
@@ -271903,7 +272046,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.132
    },
    "storeys": [
     {
@@ -272153,7 +272297,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.154
    },
    "storeys": [],
    "front": {
@@ -273345,7 +273490,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.149
    },
    "storeys": [],
    "front": {
@@ -277488,7 +277634,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.155
    },
    "storeys": [
     {
@@ -280194,7 +280341,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.133
    },
    "storeys": [],
    "front": {
@@ -283300,6 +283448,9 @@
     ],
     "seed": 4717,
     "frame": "#4d5a62"
+   },
+   "cornice": {
+    "under_m": 0.147
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2017 and 2024: a large forest villa of pale blue-grey plaster under a steep brown sheet roof with clipped gables: a glazed veranda in peeling green and turquoise with steps before it, a balcony with a brown rail on top, the gable above boarded with fresh ochre panels after the fire; at the right a flat wing with a railed terrace and an outside stair. Pines all round, a green mesh fence. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1944: forest villa under a steep half-hipped roof, its form that of the years before the war. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a low bed of flowers under the windows. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -283499,7 +283650,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.173
    },
    "storeys": [
     {
@@ -284024,7 +284176,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.149
    },
    "storeys": [],
    "front": {
@@ -288115,7 +288268,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.188
    },
    "storeys": [
     {
@@ -290394,7 +290548,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.12
    },
    "storeys": [],
    "front": {
@@ -294626,7 +294781,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.244
    },
    "storeys": [],
    "front": {
@@ -295769,7 +295925,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.103
    },
    "storeys": [
     {
@@ -297995,7 +298152,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.118
    },
    "storeys": [
     {
@@ -298288,7 +298446,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.111
    },
    "storeys": [],
    "front": {
@@ -300879,7 +301038,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.166
    },
    "storeys": [],
    "front": {
@@ -306989,7 +307149,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.128
    },
    "storeys": [],
    "front": {
@@ -329282,7 +329443,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.089
    },
    "storeys": [],
    "front": {
@@ -329995,7 +330157,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.134
    },
    "storeys": [
     {
@@ -330398,7 +330561,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.217
    },
    "storeys": [
     {
@@ -332813,6 +332977,9 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.136
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a long black timber house under grey corrugated sheets, five broad windows in white frames and one in brown, two triangular hatches like eyes in the roof, three squat brick chimneys; weeds and a wire fence before it. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a low bed of flowers under the windows, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -337614,7 +337781,10 @@
      ]
     }
    },
-   "blank": []
+   "blank": [],
+   "cornice": {
+    "under_m": 0.1
+   }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a short house under a hipped red roof, its left third sided white with a little porch over the door, the rest in red-brown boards with a door of its own; a great blue spruce right before it. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. After the municipal monument card of 2025: the south side of four axes, the north of three, the back of five, all windows; their exact places are estimates. The old view differs by hand here (guessed after the neighbours): the store at the right end boarded, under a sloping roof. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
@@ -339231,6 +339401,9 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.133
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a long timber house deep behind lime trees and maples, built like its neighbour at number 6: black boards, an upper storey standing out of the long roof in the middle, tall brick chimneys. From the street only glimpses show; the look is taken from its twin. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -340130,6 +340303,9 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.133
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: half of a long timber house: black boards, in the middle of the long grey roof an upper storey with three white windows under a green-grown slope, tall brick chimneys of unequal height; a hedge of climbing vine along the street. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -340938,6 +341114,9 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.133
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: the other half of the long timber house of the estate, black boards and a grey roof, the upper storey of the middle ending here; white windows, tall brick chimneys, lilacs before it. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -341314,6 +341493,9 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.126
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a low black timber house under grey corrugated sheets, a tall boarded gable at its left end, a deep recess with posts before the door, small white windows; green screens on the fence under old limes. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -341736,6 +341918,9 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.146
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: the other half of the low black house, white windows in black boards under grey sheets; a pale wooden shed with a hipped roof stands before it behind green screens. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The old view differs by hand here (guessed after the neighbours): no shed of today before the house. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -342130,6 +342315,9 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.113
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a black timber house under a clipped roof of dark red sheet, a white window with fine bars, a glazed porch with a red roof; roses behind an iron gate and a brown lattice fence with arched tops. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, plain pickets on the line of today's fence, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -347426,6 +347614,9 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.093
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a low cottage in black boards under a broad dark roof with one brick chimney, its short end to the street; a rusty iron gate, grey pickets grown over with wild vine. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: terrace of the sawmill workers' estate. The front put beside the picture from ulica Robotnicza, 08/2024, and mended: round the corner of the big garden runs a close fence of rough split boards weathered grey, shoulder high and uneven at the top. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, the boards of the fence left unpainted, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -348340,7 +348531,10 @@
      ]
     }
    },
-   "blank": []
+   "blank": [],
+   "cornice": {
+    "under_m": 0.121
+   }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: the green villa among spruces and limes: boards painted dark green, a long band of small-paned white windows across a glazed porch, over it a tall grey roof with a room in the gable; a mesh fence, pines and an old barn beside it. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: timber villa. After the municipal monument card of 2025: the east side of four windows, the west side towards ulica Lipowa of three axes with a door on steps in the middle, the south side of three axes with a porch in the middle; their exact places are estimates. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
@@ -349516,7 +349710,10 @@
      ]
     }
    },
-   "blank": []
+   "blank": [],
+   "cornice": {
+    "under_m": 0.115
+   }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a long timber house in honey-coloured boards under a grey roof with clipped ends and a little dormer, white windows; an apple orchard, mesh fences in blue and brown frames and a red hand pump on a stone ring. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1885 and 1915: timber house of the railway. After the municipal monument card of 2025: the back of four axes with a door under a little roof in the second; both gable ends blind below, a small window in the eastern gable, a little door in the western; their exact places are estimates. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
@@ -350474,6 +350671,9 @@
     ],
     "seed": 3904,
     "frame": "#ece6d6"
+   },
+   "cornice": {
+    "under_m": 0.13
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a house between two great spruces: a broad dormer clad in red-brown shingles over a glazed porch with an orange door, a dark sheet roof; a thicket of shrubs, a green gate and red-brown boards along the road. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1939: house with a dormer. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, no fence of steel, wire or concrete, the boards of the fence left unpainted, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -351679,6 +351879,9 @@
     ],
     "seed": 9821,
     "frame": "#ece6d6"
+   },
+   "cornice": {
+    "under_m": 0.155
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a big timber house of the estate in black boards under a tall grey shingle roof with a row of small windows standing in it, brick chimneys, a brown door; behind a clipped hedge and a young pine. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: timber house of several flats. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, plain pickets on the line of today's hedge. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -357522,7 +357725,10 @@
      ]
     }
    },
-   "blank": []
+   "blank": [],
+   "cornice": {
+    "under_m": 0.068
+   }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a two-storey house of yellow brick hidden behind a hedge and oaks: a shallow middle bay under a stepped parapet, five windows on either side with notched brickwork under the sills, toothed cornices, blind gable walls with a pair of small windows in the attic. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1910: house of yellow brick by the barracks. After the municipal monument card of 2025: both gables blind on both storeys with two windows in each gable; the back of eleven axes, symmetrical, the door in a shallow middle bay; their exact places are estimates. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
@@ -357943,6 +358149,9 @@
     "frame": "#f1efe8",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.167
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2024 and 2026: an old house of red brick under grey tiles, half lost behind maples and wild shrubs, with a leaning wire gate. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1944: brick house, its roof on the photographs of October 1944. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, plain pickets on the line of today's fence, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -358837,6 +359046,9 @@
     "frame": "#f1efe8",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.19
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2024 and 2026: a small old house set far back among conifers, ochre plaster under a dark sheet roof, its gable boarded in green. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1948 and 1965: small house of after the war, renewed. The front put beside the picture from ulica Przemysłowa, 09/2024, and mended: white plaster, not brown; the gable is clad in upright boards painted turquoise and has one small window. No opening shows in the upper part of the long side; what stands behind the sumacs is guessed. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -359844,6 +360056,9 @@
     "frame": "#f1efe8",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.084
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View of 2024 and 2026: a low brown house under one slope of dark sheet, hidden behind a hedge of apple trees and thuja. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1944: low house, its roof on the photographs of October 1944. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, a fruit tree or a lilac in their place. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -418337,6 +418552,9 @@
      5.65,
      0.35
     ]
+   },
+   "cornice": {
+    "under_m": 0.143
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: the long timber house of the sawmill along Klubowa: weathered brown level boards over a dado of dark upright boards, white windows of many sizes, some in brown-red casings, three brown doors with small-paned fanlights, a little porch on posts at the western door, rafter feet under a long roof of grey corrugated sheets hipped at both ends; near the eastern end a tall dormer clad in grey felt and a little gabled hatch; square brick chimneys. Pickets, green mesh, flowers and a blue spruce before it. The positions of the openings along its 46 m are read off three panoramas and good to about half a metre; the yard side was not seen and is drawn plainly. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1916 and 1929: long timber living-house of the sawmill. The garden of the old view is a guess: no thujas, spruces and ornamental shrubs of today, no fence of steel, wire or concrete, the boards of the fence left unpainted. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -420627,6 +420845,9 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.135
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a long house with its gable to Jeziorna: green plaster on a red-brown plinth, a white window with a transom, the top of the gable in weathered boards with a door reached by an outside stair of timber, standing on the left under its own little roof; a roof of dark grey shingle with two felted dormers and brick chimneys; along the west side a gallery under a lean-to, dark boards behind it with doors and windows; a high fence of grey screen along the street. The east side and the back were not seen. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1929: house of the sawmill, plastered later. The garden of the old view is a guess: plain pickets on the line of today's fence. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -426042,6 +426263,9 @@
     ],
     "seed": 8092,
     "frame": "#f1efe8"
+   },
+   "cornice": {
+    "under_m": 0.103
    }
   },
   "evidence": "The door of the first axis, bricked up today, drawn open as it once was (its leaves are estimates), and the dormer without its later steel balcony. Today: Heights from the GUGiK surface model. Street front read off a photograph: one storey and an attic in bare brick: the ground floor faced in pale yellow brick, its openings framed by narrow reveals of red brick under segmental arches of yellow brick, over a low plinth of dark grey-brown brick; above the arches a red brick frieze with dotted courses of single yellow and red bricks in turn, a projecting yellow course and a corbelled cornice of yellow on red; from the south a bricked-up door (red brick under its arch), three brown windows of two leaves under transoms, a dark brown panelled double door and one more window; a wall dormer banded red and yellow in broader courses, yellow dentils along its verges, three small white windows and a thin balcony with a railing of black bars; the gable ends plain red brick with yellow quoins, a saw-tooth course along the verges and yellow lintels; a chimney on the ridge south of the dormer; the roof rusty brown sheet south of the dormer and dark grey sheet north of it. The front seen on a photograph and on the card's; the north gable on the card's photograph; the south gable, the plastered back with its middle door and the dormer in the back slope after the card's text, their exact places estimated. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1895 and 1914: brick house with segmental arches and a corbelled cornice. The old view differs by hand here (guessed after the neighbours): one roof of old tiles over both halves. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -426173,10 +426397,69 @@
     "overhang_m": 0.3,
     "parts": [
      {
+      "color": "#6d6b69",
+      "on_walls": true,
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 12.0,
-      "color": "#6d6b69"
+      "rect_m": [
+       0,
+       16.4,
+       0,
+       20
+      ],
+      "eave_m": 8.2,
+      "ridge_m": 12.1,
+      "plan_m": [
+       [
+        0.0,
+        0
+       ],
+       [
+        16.4,
+        0
+       ],
+       [
+        16.206,
+        10
+       ],
+       [
+        0.581,
+        10
+       ]
+      ]
+     },
+     {
+      "color": "#6d6b69",
+      "on_walls": true,
+      "kind": "gable",
+      "ridge": "parallel",
+      "rect_m": [
+       0,
+       16.4,
+       4.5,
+       15.5
+      ],
+      "eave_m": 11.25,
+      "ridge_m": 12.1,
+      "plan_m": [
+       [
+        0.581,
+        10
+       ],
+       [
+        16.206,
+        10
+       ],
+       [
+        16.1,
+        15.5
+       ],
+       [
+        0.9,
+        15.5
+       ]
+      ],
+      "from_m": 8.5
      }
     ]
    },
@@ -426367,6 +426650,9 @@
     }
    ],
    "facades": {
+    "right": {
+     "openings": []
+    },
     "back": {
      "plain": true,
      "openings": [
@@ -426441,19 +426727,12 @@
        "bars": true
       }
      ]
+    },
+    "left": {
+     "openings": []
     }
    },
-   "annexes": [
-    {
-     "rect_m": [
-      9.5,
-      16.4,
-      12.5,
-      15.5
-     ],
-     "height_m": 4.0
-    }
-   ],
+   "annexes": [],
    "chimneys": [
     {
      "t_m": 4.0,
@@ -426518,7 +426797,7 @@
     "frame": "#f5f3ec"
    }
   },
-  "evidence": "Seen, not copied, on a postcard of about 1910 along the south-east side of the market and a photograph of the same row from between the wars: pale plaster, six windows above, a long iron balcony, shop doors behind shutters. The colours are estimated. Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a long two-storey house in light grey plaster (peach before about 2020): a dense row of white two-leaf windows under transoms in white surrounds upstairs, a string course, a sill course and a crowning cornice; below, a door on steps, shop windows, the stair down to a cellar restaurant, a door on red clinker steps with black rails, a glazed gateway, a white door; a grey standing-seam roof with brick chimneys. Its front runs on into the next mapped outline. Seen from the square; the back after the card's text (three storeys, the gateway, a flat-roofed annex), its openings estimated. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1910: two-storey house of the turn of the century, as its monument card dates it. In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
+  "evidence": "Seen, not copied, on a postcard of about 1910 along the south-east side of the market and a photograph of the same row from between the wars: pale plaster, six windows above, a long iron balcony, shop doors behind shutters. The colours are estimated. Heights from the GUGiK surface model. Street front read off Street View of 2012 to 2024: a long two-storey house in light grey plaster (peach before about 2020): a dense row of white two-leaf windows under transoms in white surrounds upstairs, a string course, a sill course and a crowning cornice; below, a door on steps, shop windows, the stair down to a cellar restaurant, a door on red clinker steps with black rails, a glazed gateway, a white door; a grey standing-seam roof with brick chimneys. Its front runs on into the next mapped outline. Seen from the square; the back after the card's text (three storeys, the gateway, a flat-roofed annex), its openings estimated. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1890 and 1910: two-storey house of the turn of the century, as its monument card dates it. The roof was drawn anew after the surface model of 2025 and Street View (round 61). In the old view the bars of the windows and the fields of the doors follow the neighbours and are guesses.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -427268,6 +427547,9 @@
     "seed": 9402,
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.111
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a little timber cottage of one storey, its horizontal boards painted green, under a gable roof of raspberry-red sheet with its eaves to the lane; a white window of two lights. Seen: the western side across a vegetable garden from Zakątek, 2013; the other sides are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: little timber cottage.",
@@ -427533,6 +427815,9 @@
     "seed": 1232,
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.136
    }
   },
   "evidence": "In the old view the porch of boards stands 30 cm higher, so that its top does not fall in with the yard fence that runs up to it. Today: Heights from the GUGiK surface model. Street front read off Street View: a timber house of one storey and an attic, its horizontal boards painted mint green, its gable to the bend of the street under a roof of red-brown sheet; two windows below and one in the gable in grey-white frames, a brick chimney, a lower wing behind on the right, a fence and porch of brown boards at the left. Seen: the gable end and the southern side, 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: timber house with its gable to the street.",
@@ -428270,6 +428555,9 @@
     "seed": 1241,
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.136
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a small timber house of one storey and an attic, its horizontal boards in a honey-coloured varnish, under a gable roof of red-brown sheet with its eaves to the street; white windows; a brown plank fence and a red mesh fence before it. Seen: the western gable and the street side from up the street, 2024; the eastern end and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: small timber house.",
@@ -428517,6 +428805,9 @@
     "frame": "#e5e2dd",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.147
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a low house clad in white horizontal boards under a gable roof of red-brown sheet with its eaves to the street, a brick chimney, white windows of three lights and a glazed veranda in white frames at its southern end, an attic window in the northern gable; a wing runs back from it. Seen: the front and the northern gable from up the street, 2024; the back wing is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: low boarded house with a glazed veranda.",
@@ -428860,6 +429151,9 @@
     "frame": "#e5e2dd",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.116
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a low house clad in grey-beige horizontal boards under a gable roof of raspberry-red sheet with its eaves to the street and a brick chimney; before it a closed veranda with three windows under its own red roof, corner boards and gutters painted red, a white window on the right; a red picket fence. Seen: the front from the street, 2024; the ends and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: low boarded house with a veranda.",
@@ -429074,6 +429368,9 @@
     "seed": 2219,
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.117
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old cottage of one storey with its gable to the street, its walls in faded salmon render, the top of the gable boarded in weathered grey planks, some of them loose; two windows in white frames, a dark roof. Seen: the gable front from the street, 2024; the long sides and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: old cottage with its gable to the street.",
@@ -429622,6 +429919,9 @@
     "frame": "#e5e2dd",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.08
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a house of one storey clad in brown varnished boards under a hipped roof of dark grey sheet with a brick chimney, white windows, a little porch with a rail and steps at its right end. Seen: the front from the street over a plank fence, 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: boarded house under a hipped roof.",
@@ -430280,6 +430580,9 @@
     "seed": 2199,
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.121
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old house of one storey in bare red brick, its long side to the street, under a gable roof of grey corrugated sheet streaked with rust, a brick chimney, white windows of four lights; the southern end rendered in yellow. Seen: the street side and the southern end at a slant from the street, October 2023, half behind a pine; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1960: old brick house under corrugated sheet.",
@@ -430423,6 +430726,9 @@
      }
     ],
     "seed": 2225
+   },
+   "cornice": {
+    "under_m": 0.086
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a low house of one storey in white render under a gable roof of grey corrugated sheet with a chimney, its gable end with a door towards the street, a dark timber barn beside it; its north-eastern long side plain white with a brown plank door and a green door near its north-western end. Seen: from the street over the garden, October 2023; the north-eastern side checked again from Borki, October 2023 (round nine); the south-western side and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1940 and 1975: low rendered house under corrugated sheet.",
@@ -430568,6 +430874,9 @@
     "seed": 1243,
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.102
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey boarded horizontally and painted dark red, on a grey plinth, under a gable roof of grey corrugated asbestos sheet with a brick chimney, its gable to the east; white windows of three lights with a high transom, a garden lattice before it. Seen: the street side and the eastern gable from the street, July 2012; the rear wing is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1950: old timber house boarded horizontally.",
@@ -430696,6 +431005,9 @@
     "seed": 1247,
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.097
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey with an attic, its walls of grey-beige horizontal boards, its gable to Masztowa in paler cream boards with a brown attic window, under a gable roof of red-brown sheet with a brick chimney; white windows of three lights on its south-eastern side towards Nowomiejska. Seen: the gable from the corner with Kręta, August 2024, and the south-eastern side from Nowomiejska, June 2019, both partly behind lilac and fruit trees; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: old timber house boarded horizontally, its gable to the street.",
@@ -431089,6 +431401,9 @@
     "frame": "#e5e2dd",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.131
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old house of one storey and a high attic in white render under a steep gable roof of grey corrugated asbestos sheet with a brick chimney, a cross gable over the left part of the front with a window under its peak, white windows, a grey plinth with small cellar windows. Seen: the front across a bare garden, August 2024, its right end behind a tree; the sides and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1935 and 1965: old white house under asbestos sheet with a cross gable.",
@@ -431406,7 +431721,10 @@
      "d_m": 4.5,
      "top_m": 6.6
     }
-   ]
+   ],
+   "cornice": {
+    "under_m": 0.186
+   }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey boarded horizontally and stained brown, on a whitewashed plinth, its gable to the street under a steep roof of grey corrugated asbestos sheet; corner boards, the eaves board and window casings painted green, one white window with a red blind in the gable wall and a little window under the peak; a low wing at the back. Seen: the street gable and the southern side from the corner, August 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: old timber house boarded in brown with green trim.",
   "sources": [
@@ -431789,6 +432107,9 @@
     ],
     "seed": 6666,
     "frame": "#e5e2dd"
+   },
+   "cornice": {
+    "under_m": 0.098
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old low house of one storey in rough grey-beige render under a gable roof of rusty red sheet with its ridge along the lane and a brick chimney, a brown panelled door on a concrete step at the right and white windows with lace curtains. Seen: the front from the lane over the wire fence, August 2024, the left part behind a shrub; the sides and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: old low house in rough grey render under red sheet.",
@@ -432216,6 +432537,9 @@
     ],
     "seed": 7657,
     "frame": "#b8b1ab"
+   },
+   "cornice": {
+    "under_m": 0.132
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey and an attic boarded in wide horizontal boards stained red-brown, under a gable roof of rusty red sheet with its ridge along the lane and a brick chimney; before the front a boarded porch with a window of three lights and a glazed double door up a timber step, and over it a wide wall dormer boarded like the walls with a window of two lights under its own gable; windows in brown wooden frames, a small window in the eastern gable. The house number 4 on the letter box. Seen: the front and the eastern gable from the lane, August 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1960: old timber house boarded in red-brown with a wall dormer and a porch.",
@@ -432709,6 +433033,9 @@
     ],
     "seed": 6211,
     "frame": "#e5e2dd"
+   },
+   "cornice": {
+    "under_m": 0.109
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old low house of one storey under a gable roof of red sheet with its ridge along the lane and a brick chimney, its walls overgrown with a vine, the eastern gable boarded in brown upright boards with a small window, a little porch before the door. Seen: from the lane, July 2012, the walls mostly hidden by the vine; the render colour, the porch and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: old low house with a boarded gable under red sheet.",
@@ -433184,6 +433511,9 @@
     ],
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.154
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey boarded in upright boards painted teal green, its gable to the lane under a gable roof of red-brown sheet with a brick chimney: two white windows of two lights in broad darker teal casings, darker corner boards and a board along the foot of the gable, which is boarded upright like the walls with a little dark vent window under the peak; a long body running back into the plot and a lean-to by the entrance on the eastern side. Seen: the gable and the eastern side from the lane, July 2012; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1925 and 1955: old timber house boarded upright in teal, its gable to the street.",
@@ -433879,6 +434209,9 @@
     "frame": "#e5e2dd",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.103
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey boarded horizontally in red-brown under a gable roof of grey corrugated sheet with a chimney, white windows. Seen: the street gable and its long side from the lane, July 2012, partly behind fruit trees; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: old timber house boarded in red-brown under corrugated sheet.",
@@ -434104,6 +434437,9 @@
     "frame": "#e5e2dd",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.143
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: a small old timber house of one storey boarded in brown-stained horizontal boards, its gable to the street under a steep roof of red-brown sheet with dark red barge boards, a small window in the gable. Seen: from the corner with Spacerowa, August 2024, behind a hedge and a vine; the windows and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: small old timber house under a steep red roof, its gable to the street.",
@@ -434542,6 +434878,9 @@
     "frame": "#e5e2dd",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.092
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey with its ridge along Staszica, its walls of weathered grey-brown boards, the western gable boarded in brown upright boards, an old roof of grey sheet; before it in the garden a well under a little gabled roof on two posts. Seen: the roof and the western gable from Staszica over the fence, August 2024, the walls behind a fruit tree; the windows and the back are guesses. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1920 and 1955: old timber house with a boarded gable and a well before it.",
@@ -435026,7 +435365,10 @@
      "top": "#a9a7a2"
     }
    ],
-   "chimneys": []
+   "chimneys": [],
+   "cornice": {
+    "under_m": 0.154
+   }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old barn under a steep roof of rusty standing-seam sheet with its ridge along Borki, hipped at the southern end: its northern part of dark brown upright boards with a big double door on iron strap hinges, its southern part of bare brick laid in broad even bands of red brick and white silicate brick. Seen: the front from Borki over the low fence, August 2024; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1970: barn of dark upright boards and of brick in red and white bands.",
   "sources": [
@@ -435351,6 +435693,9 @@
     ],
     "seed": 6440,
     "frame": "#e5e2dd"
+   },
+   "cornice": {
+    "under_m": 0.121
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old low house of one storey in white render under a gable roof of red sheet with a brick chimney, its eastern gable boarded in white upright boards with a small window, white windows towards the street; a yellow timber shed under a red roof beside it. Seen: from the corner with Staszica, September 2017, the front half behind a hedge; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1930 and 1965: old low house under red sheet with a boarded gable.",
@@ -435523,7 +435868,7 @@
      {
       "kind": "gable",
       "ridge": "perpendicular",
-      "ridge_m": 6.3,
+      "ridge_m": 4.65,
       "rect_m": [
        0,
        8.0,
@@ -435535,8 +435880,8 @@
     ],
     "dormers": []
    },
-   "eave_m": 3.6,
-   "plinth_m": 0.45,
+   "eave_m": 3.1,
+   "plinth_m": 0.338,
    "storeys": [],
    "front": {
     "doors": [],
@@ -435551,7 +435896,7 @@
       {
        "t_m": 9.0,
        "width_m": 0.9,
-       "height_m": 2.0,
+       "height_m": 1.764,
        "color": "#684837",
        "panels": true
       }
@@ -435560,7 +435905,7 @@
       {
        "at_m": 2.5,
        "width_m": 0.9,
-       "sill_m": 1.0,
+       "sill_m": 0.764,
        "height_m": 1.3,
        "frame": "#ece6d6",
        "bars": true
@@ -435568,7 +435913,7 @@
       {
        "at_m": 6.0,
        "width_m": 0.9,
-       "sill_m": 1.0,
+       "sill_m": 0.764,
        "height_m": 1.3,
        "frame": "#ece6d6",
        "bars": true
@@ -435576,7 +435921,7 @@
       {
        "at_m": 12.5,
        "width_m": 0.9,
-       "sill_m": 1.0,
+       "sill_m": 0.764,
        "height_m": 1.3,
        "frame": "#ece6d6",
        "bars": true
@@ -435592,8 +435937,8 @@
       -0.03,
       0
      ],
-     "from_m": 0.05,
-     "to_m": 0.45,
+     "from_m": 0.038,
+     "to_m": 0.338,
      "color": "#905446",
      "top": "#905446",
      "pattern": "brick"
@@ -435605,8 +435950,8 @@
       -0.05,
       0.0
      ],
-     "from_m": 0.95,
-     "to_m": 2.45,
+     "from_m": 0.714,
+     "to_m": 2.214,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -435617,8 +435962,8 @@
       -0.07,
       0.0
      ],
-     "from_m": 1.0,
-     "to_m": 2.4,
+     "from_m": 0.764,
+     "to_m": 2.164,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -435629,8 +435974,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 1.0,
-     "to_m": 2.4,
+     "from_m": 0.764,
+     "to_m": 2.164,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -435641,8 +435986,8 @@
       -0.05,
       0.0
      ],
-     "from_m": 0.95,
-     "to_m": 2.45,
+     "from_m": 0.714,
+     "to_m": 2.214,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -435653,8 +435998,8 @@
       -0.07,
       0.0
      ],
-     "from_m": 1.0,
-     "to_m": 2.4,
+     "from_m": 0.764,
+     "to_m": 2.164,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -435665,8 +436010,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 1.0,
-     "to_m": 2.4,
+     "from_m": 0.764,
+     "to_m": 2.164,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -435677,8 +436022,8 @@
       -0.05,
       0.0
      ],
-     "from_m": 3.85,
-     "to_m": 4.4,
+     "from_m": 3.244,
+     "to_m": 3.559,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -435689,8 +436034,8 @@
       -0.07,
       0.0
      ],
-     "from_m": 3.9,
-     "to_m": 4.35,
+     "from_m": 3.272,
+     "to_m": 3.531,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -435701,8 +436046,8 @@
       -0.05,
       0.0
      ],
-     "from_m": 3.55,
-     "to_m": 4.65,
+     "from_m": 3.061,
+     "to_m": 3.703,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -435713,8 +436058,8 @@
       -0.07,
       0.0
      ],
-     "from_m": 3.6,
-     "to_m": 4.6,
+     "from_m": 3.1,
+     "to_m": 3.674,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -435725,8 +436070,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 3.6,
-     "to_m": 4.6,
+     "from_m": 3.1,
+     "to_m": 3.674,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -435737,8 +436082,8 @@
       -0.05,
       0.0
      ],
-     "from_m": 3.55,
-     "to_m": 4.55,
+     "from_m": 3.061,
+     "to_m": 3.645,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -435749,8 +436094,8 @@
       -0.07,
       0.0
      ],
-     "from_m": 3.6,
-     "to_m": 4.5,
+     "from_m": 3.1,
+     "to_m": 3.617,
      "color": "#4d5a62",
      "top": "#4d5a62"
     },
@@ -435761,8 +436106,8 @@
       -0.09,
       0.0
      ],
-     "from_m": 3.6,
-     "to_m": 4.5,
+     "from_m": 3.1,
+     "to_m": 3.617,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -435773,8 +436118,8 @@
       -0.1,
       -0.071
      ],
-     "from_m": 1.922,
-     "to_m": 1.982,
+     "from_m": 1.686,
+     "to_m": 1.746,
      "color": "#ece6d6",
      "top": "#ece6d6"
     },
@@ -435785,32 +436130,8 @@
       -0.1,
       -0.071
      ],
-     "from_m": 1.922,
-     "to_m": 1.982,
-     "color": "#ece6d6",
-     "top": "#ece6d6"
-    },
-    {
-     "rect_m": [
-      4.25,
-      4.95,
-      -0.1,
-      -0.071
-     ],
-     "from_m": 4.25,
-     "to_m": 4.31,
-     "color": "#ece6d6",
-     "top": "#ece6d6"
-    },
-    {
-     "rect_m": [
-      5.9,
-      6.5,
-      -0.1,
-      -0.071
-     ],
-     "from_m": 4.182,
-     "to_m": 4.242,
+     "from_m": 1.686,
+     "to_m": 1.746,
      "color": "#ece6d6",
      "top": "#ece6d6"
     }
@@ -435819,13 +436140,13 @@
     {
      "t_m": 4.0,
      "d_m": 6.0,
-     "top_m": 7.0
+     "top_m": 5.4
     }
    ],
    "quiet_sides": {
     "levels": [
      {
-      "sill_m": 1.0,
+      "sill_m": 0.764,
       "height_m": 1.4,
       "width_m": 0.9,
       "frame": "#ece6d6",
@@ -435840,9 +436161,12 @@
     ],
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.07
    }
   },
-  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old house of one storey and an attic in rough grey-white render peeling off the brick at its foot, its wide gable to the street under a gable roof of raspberry red sheet that runs on from the roof of its brick neighbour no. 24, against which it is built: two white windows below, two smaller ones and a little square one in the gable. A long low body runs back into the yard behind a grey wire gate. Seen: the gable from the street, September 2017, at dusk; a billboard on a post before it is left out. The GUGiK model puts the ridge at only 4.5 m, but on the photograph the gable rises above the eave of no. 24 (4.5 m), so the photograph is followed; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1935: old house in rough render with its gable to the street, built against its brick neighbour. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old house of one storey and an attic in rough grey-white render peeling off the brick at its foot, its wide gable to the street under a gable roof of raspberry red sheet that runs on from the roof of its brick neighbour no. 24, against which it is built: two white windows below, two smaller ones and a little square one in the gable. A long low body runs back into the yard behind a grey wire gate. Seen: the gable from the street, September 2017, at dusk; a billboard on a post before it is left out. The GUGiK model puts the ridge at only 4.5 m, but on the photograph the gable rises above the eave of no. 24 (4.5 m), so the photograph is followed; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1935: old house in rough render with its gable to the street, built against its brick neighbour. The roof was drawn anew after the surface model of 2025 and Street View (round 61). In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -437125,6 +437449,9 @@
     "frame": "#ece6d6",
     "door": true,
     "stairs": false
+   },
+   "cornice": {
+    "under_m": 0.095
    }
   },
   "evidence": "Heights from the GUGiK surface model. Street front read off Street View: an old timber house of one storey, long and low under a roof of rusty brown sheet with a chimney of red brick: on the left horizontal boards painted red-brown with a white window, in the middle a cream porch with a red door and little red-framed windows under its own roof, and on the right pale grey boards with two windows in blue frames. Seen: from Skorupki, September 2017 (no later drive past); the shop board on the roof is left out; the back is a guess. Opening sizes, the sides and the back are estimates. Built, judged by eye only, between 1900 and 1935: old long timber house under rusty sheet with a cream porch, Skorupki. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
@@ -439304,7 +439631,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.128
    },
    "chimneys": [],
    "quiet_sides": {
@@ -439573,7 +439901,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.136
    },
    "chimneys": [],
    "facades": {
@@ -439960,7 +440289,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.09
    },
    "chimneys": [
     {
@@ -442612,7 +442942,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.161
    },
    "chimneys": [
     {
@@ -444396,7 +444727,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.112
    },
    "chimneys": [],
    "facades": {
@@ -444828,7 +445160,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.132
    },
    "chimneys": [
     {
@@ -445472,7 +445805,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.078
    },
    "chimneys": [],
    "facades": {
@@ -446498,7 +446832,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.135
    },
    "chimneys": [
     {
@@ -448651,7 +448986,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.109
    },
    "chimneys": [
     {
@@ -449341,7 +449677,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.138
    },
    "chimneys": [
     {
@@ -455554,7 +455891,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.154
    },
    "chimneys": [
     {
@@ -461372,7 +461710,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.15
    },
    "chimneys": [
     {
@@ -462263,7 +462602,8 @@
     "balconies": []
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.103
    },
    "chimneys": [
     {
@@ -752795,7 +753135,8 @@
     ]
    },
    "cornice": {
-    "height_m": 0.02
+    "height_m": 0.02,
+    "under_m": 0.115
    },
    "storeys": [],
    "front": {
@@ -768260,7 +768601,8 @@
     "gable": "#4a3129"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.182
    },
    "storeys": [],
    "front": {
@@ -769885,7 +770227,8 @@
     "gable": "#6d3a2c"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.184
    },
    "storeys": [],
    "front": {
@@ -770818,7 +771161,8 @@
     "gable": "#6d3a2c"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.179
    },
    "storeys": [],
    "front": {
@@ -771738,7 +772082,8 @@
     "gable": "#a7a7a5"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.142
    },
    "storeys": [],
    "front": {
@@ -773007,7 +773352,8 @@
     "gable": "#bbaa9c"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.142
    },
    "storeys": [],
    "front": {
@@ -774682,7 +775028,8 @@
     "gable": "#e7d7a4"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.134
    },
    "storeys": [],
    "front": {
@@ -776483,7 +776830,8 @@
     "gable": "#b5b2ad"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.137
    },
    "storeys": [],
    "front": {
@@ -778403,7 +778751,8 @@
     "gable": "#8a583c"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.148
    },
    "storeys": [],
    "front": {
@@ -786772,7 +787121,8 @@
     "gable": "#8b4c3d"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.152
    },
    "storeys": [],
    "front": {
@@ -787510,7 +787860,8 @@
     "gable": "#935745"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.154
    },
    "storeys": [],
    "front": {
@@ -791648,7 +791999,8 @@
     "gable": "#8e5940"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.143
    },
    "storeys": [],
    "front": {
@@ -793609,7 +793961,8 @@
     "gable": "#77706a"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.132
    },
    "storeys": [],
    "front": {
@@ -794113,7 +794466,8 @@
     "gable": "#9c7f4e"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.147
    },
    "storeys": [],
    "front": {
@@ -795890,7 +796244,8 @@
     "gable": "#4a3029"
    },
    "cornice": {
-    "height_m": 0.1
+    "height_m": 0.1,
+    "under_m": 0.144
    },
    "storeys": [],
    "front": {
@@ -1116711,7 +1117066,8 @@
     "rail": "#3a3633"
    },
    "cornice": {
-    "height_m": 0.2
+    "height_m": 0.2,
+    "under_m": 0.132
    },
    "storeys": [
     {
@@ -1117265,7 +1117621,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.164
    },
    "storeys": [
     {
@@ -1117898,7 +1118255,8 @@
    },
    "cornice": {
     "height_m": 0.25,
-    "dentils": false
+    "dentils": false,
+    "under_m": 0.079
    },
    "storeys": [
     {
