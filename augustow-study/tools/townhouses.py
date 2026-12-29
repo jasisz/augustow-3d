@@ -4632,7 +4632,12 @@ print("heights set by the surface model all over the town:", wysokosci.apply(E))
 import bryly  # noqa: E402
 
 print("blocks, hand-drawn roofs and single faults set right:", bryly.apply(E))
+import pomiar62  # noqa: E402
+
+print("roofs set again by the surface model, round 62:", pomiar62.apply(E))
 print("cornices put under their roof:", len(bryly.cornices(E)))
+print("cornices of walls that run outside their roof:", pomiar62.cornices(E))
+print("side walls without a second skin:", pomiar62.flush(E))
 
 for _e in E:                                       # the sides in one order, so every run writes the same file
     if isinstance(_f := _e["params"].get("facades"), dict):

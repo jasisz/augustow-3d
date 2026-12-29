@@ -468,7 +468,7 @@ def cornices(models):
         was = (p.get("cornice") or {}).get("under_m", 0)
         old = deepcopy(p.get("cornice"))
         wysokosci.tuck(p)
-        if (p.get("cornice") or {}).get("under_m", 0) - was > .06:
+        if (p.get("cornice") or {}).get("under_m", 0) - was > .08:
             done.append(model["target"].rsplit("-", 1)[-1])
         else:
             p["cornice"] = old

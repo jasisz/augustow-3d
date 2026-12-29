@@ -69,8 +69,12 @@ def walls(params):
     rects = [b["rect_m"] for b in params.get("bodies") or []] + [a["rect_m"] for a in params.get("annexes") or [] if "rect_m" in a]
     rects += [r for r in params.get("outline_m") or [] if len(r) == 4 and not isinstance(r[0], list)]
     if not params.get("bodies"):
-        rects += [q["rect_m"] for q in (params.get("roof") or {}).get("parts") or params.get("roofs") or [] if "rect_m" in q]
-    return unary_union([box(r[0], r[2], r[1], r[3]) for r in rects if r[1] > r[0] and r[3] > r[2]]) if rects else None
+        parts = [q for q in (params.get("roof") or {}).get("parts") or params.get("roofs") or [] if "rect_m" in q]
+        cut = [Polygon(q["plan_m"]).buffer(0) for q in parts if q.get("plan_m")]             # a roof part cut to a piece of the house: its rectangle runs on past the wall
+        rects += [q["rect_m"] for q in parts if not q.get("plan_m")]
+    else:
+        cut = []
+    return unary_union([box(r[0], r[2], r[1], r[3]) for r in rects if r[1] > r[0] and r[3] > r[2]] + cut) if rects or cut else None
 
 
 def groups(blocks, gap):
