@@ -977,6 +977,8 @@ def _walls_to_roof(st, kind, spread, parallel, eave, ridge, gable, pattern, shar
                     cut = (tops[0][0] + f * (tops[1][0] - tops[0][0]), base)
                     tops = [cut, tops[1]] if tops[0][1] < base else [tops[0], cut]
                 at = [(a[0] + (b[0] - a[0]) * f + ox - x, a[1] + (b[1] - a[1]) * f + oz - z, y) for f, y in tops]
+                if proud:   # the roof falls outwards: the top of a face before the wall goes down with it, or it would come through the tiles
+                    at = [(px, pz, max(base, min(y, height((px, pz))))) for px, pz, y in at]
                 points = [(at[0][0], base, at[0][1]), (at[1][0], base, at[1][1]), (at[1][0], at[1][2], at[1][1]), (at[0][0], at[0][2], at[0][1])]
                 points = [p for i, p in enumerate(points) if i < 2 or p[1] - base > 1e-6]
                 if len(points) >= 3:

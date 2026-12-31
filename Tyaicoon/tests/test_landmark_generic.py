@@ -139,6 +139,17 @@ class TownHouseTest(unittest.TestCase):
                 kept = self.roofed(hollow, roof=dict(parts=[dict(part, on_walls=[[0, 6, 6, 10]])]))
                 self.assertTrue(over(kept))
 
+    def test_a_side_wall_before_the_outline_stays_under_the_slope(self):
+        ring = [[-10, -5], [10, -5], [10, 1], [-10, 1]]                          # the back wall stands 4 m inside the eave of the back slope
+        model = Model()
+        town_house(model, dict(ring=[*ring, ring[0]], id="building-test", height=10, anchors={"street": [0, -10]},
+                               params=dict(front_at="street", eave_m=6, colors=dict(wall="#ba7351", side="#c0c0b0", gable="#d0d0c0", roof="#553333"), lit=False,
+                                           roof=dict(parts=[dict(kind="gable", ridge="parallel", ridge_m=10, rect_m=[0, 20, 0, 10], on_walls=True)]))))
+        side = [v for v in self.corners(model, "#c0c0b0") if v[2] > 0.99 and v[1] > 8]
+        self.assertTrue(side)
+        for _, y, z in side:
+            self.assertLessEqual(y, 6 + 0.8 * (5 - z) + 1e-6)
+
     def test_a_hipped_roof_on_walls_deeper_than_wide_stays_under_its_ridge(self):
         ring = [[-5.3, -6.3], [5.3, -6.3], [5.3, 2.1], [2.6, 2.1], [2.6, 6.3], [-5.3, 6.3]]
         for ridge in ("parallel", "perpendicular"):
