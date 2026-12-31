@@ -165,6 +165,19 @@ export const PROFILES = Object.freeze({
   }),
 });
 
+// A base layer with `stand_in` draws the ground and a box for every building of the scene at any distance (base-layer.js).
+// Detailed tiles are then needed only where their detail can be seen: without this rule a desktop zoomed out merged every
+// leaf of the town in its workers, and a phone, whose small parents are never drawn that far, showed no town at all.
+const STAND_IN = Object.freeze({
+  high: Object.freeze({loadRadius: Object.freeze({min: 1500, perDistance: 4, max: 4000}), maxParentLevel: 3, beyondMetres: 3500}),
+  low: Object.freeze({beyondMetres: 2500}),
+  minimal: Object.freeze({beyondMetres: 2000}),
+});
+export function withStandIn(profile) {
+  const {beyondMetres, ...rule} = STAND_IN[profile.name] ?? STAND_IN.low;
+  return Object.assign(profile, rule, {farDetail: {beyondMetres, loadRadius: {min: 0, perDistance: 0, max: 0}, maxParentLevel: 0}});
+}
+
 // Height in pixels of the drawing buffer the game view renders at: the CSS height times the device pixel ratio,
 // capped by the profile (renderer.setPixelRatio in main.js). HLOD selection scales with it, so the opening tiles
 // must be chosen at this height too: at innerHeight × devicePixelRatio a 3× phone chose twice the detail of

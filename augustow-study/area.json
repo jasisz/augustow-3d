@@ -40,6 +40,7 @@
   "block": 4
  },
  "binary_tiles": true,
+ "stand_in_base": true,
  "architecture_file": "architecture.json",
  "stories_file": "stories.json",
  "intro_file": "intro.json",

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {PROFILES, chooseProfile, classify, crashGuard, onPageDiscard, hazeFor, loadRadiusFor, parentLevelFor} from '../src/device-profile.js';
+import {PROFILES, chooseProfile, classify, crashGuard, onPageDiscard, hazeFor, loadRadiusFor, parentLevelFor, withStandIn} from '../src/device-profile.js';
 import {hintText} from '../src/hud/entry-hint.js';
 
 const desktop = {coarsePointer: false, hover: true, screenShortSide: 1117, deviceMemoryGb: 8, maxTextureSize: 16384};
@@ -174,4 +174,14 @@ test('the desktop profile bounds its detail when the camera is far from its targ
   assert.equal(loadRadiusFor(plain, 24000), 768000);
   assert.equal(parentLevelFor(plain, 24000), Infinity);
   for (const name of ['low', 'minimal']) assert.equal(PROFILES[name].farDetail, undefined, name);
+});
+
+test('with a base that stands in for the tiles, detail ends where only its boxes can be told apart', () => {
+  for (const name of ['high', 'low', 'minimal']) {
+    const profile = withStandIn({...PROFILES[name]});
+    assert.ok(loadRadiusFor(profile, 300) >= 600, `${name}: detail near the camera`);
+    assert.ok(loadRadiusFor(profile, 2000) <= 4000, `${name}: a bounded horizon`);
+    assert.equal(loadRadiusFor(profile, 6000), 0, `${name}: no tiles from high above`);
+  }
+  assert.equal(PROFILES.high.loadRadius.max, Infinity);
 });

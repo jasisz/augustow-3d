@@ -1,5 +1,7 @@
-import {ShapeUtils, Vector2} from 'three';
+import {Color, ShapeUtils, Vector2} from 'three';
 import {sampleBaseHeight} from './base-paint.js';
+
+export const WALL = '#b5a497';
 
 function decodeRing(flat) {
   let x = 0, z = 0;
@@ -15,9 +17,13 @@ function decodeRing(flat) {
 // Positions are relative to the base rectangle. Keep wall bottoms in the ground, including on slopes.
 // `lit` (optional, ?night=2): [[x, z, r, g, b], ...] in the same base-rectangle metres, from the night lighting
 // inventory; walls of a building whose outline contains one get that wash colour (0-255) in `wash`.
+// A record may name the colour of its roof (`#rrggbb`); walls keep the material's own colour. `colors` holds both, as
+// shares of the material's colour space (0-255, linear), and is left out when no record names one.
 export function buildBackdrop(records, terrain, heights, lit = null) {
   const positions = [], normals = [], indices = [], wash = lit?.length ? [] : null;
-  for (const [height, packed] of records) {
+  const colors = records.some(record => record[2]) ? [] : null, wall = new Color(WALL).toArray(), tint = new Color();
+  const paint = ([r, g, b]) => colors?.push(Math.round(r * 255), Math.round(g * 255), Math.round(b * 255));
+  for (const [height, packed, roofColour] of records) {
     const rings = packed.map(decodeRing);
     const [exterior, ...holes] = rings;
     const colour = wash ? litColour(exterior, lit) : null;
@@ -28,8 +34,9 @@ export function buildBackdrop(records, terrain, heights, lit = null) {
     const points = rings.flat();
     const floors = points.map(({x, y}) => sampleBaseHeight(terrain, heights, x, y) ?? 0);
     const top = floors.reduce((sum, level) => sum + level, 0) / floors.length + height;
-    const roof = positions.length / 3;
+    const roof = positions.length / 3, cover = roofColour ? tint.set(roofColour).toArray() : wall;
     for (const point of points) {
+      paint(cover);
       positions.push(point.x, top, point.y);
       normals.push(0, 127, 0);
       wash?.push(0, 0, 0);
@@ -41,7 +48,7 @@ export function buildBackdrop(records, terrain, heights, lit = null) {
         const a = ring[i], b = ring[(i + 1) % ring.length];
         const ya = Math.min(top - 1, floors[index + i] - 1);
         const yb = Math.min(top - 1, floors[index + (i + 1) % ring.length] - 1);
-        const wall = positions.length / 3;
+        const first = positions.length / 3;
         const dx = b.x - a.x, dz = b.y - a.y;
         const length = Math.hypot(dx, dz);
         if (!length) continue;
@@ -49,13 +56,15 @@ export function buildBackdrop(records, terrain, heights, lit = null) {
         positions.push(a.x, top, a.y, b.x, yb, b.y, a.x, ya, a.y, b.x, top, b.y);
         normals.push(nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz);
         if (wash) for (let k = 0; k < 4; k++) wash.push(...(colour ?? [0, 0, 0]));
-        indices.push(wall, wall + 1, wall + 2, wall, wall + 3, wall + 1);
+        for (let k = 0; k < 4; k++) paint(wall);
+        indices.push(first, first + 1, first + 2, first, first + 3, first + 1);
       }
       index += ring.length;
     }
   }
   const out = {positions: new Float32Array(positions), normals: new Int8Array(normals), indices: new Uint32Array(indices)};
   if (wash) out.wash = new Uint8Array(wash);
+  if (colors) out.colors = new Uint8Array(colors);
   return out;
 }
 

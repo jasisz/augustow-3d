@@ -103,6 +103,10 @@ The viewer downloads and holds a whole pack even when it needs one of its leaves
 
 Packing is the last step of a `--tiles` build, after the round trip has been verified. The build then checks every packed file against its name again. The next build unpacks first, so the tile receipts above still apply. Bundles built without packs load as before, with no rebuild. The viewer must be at least as new as the option. Format and readers: [harness/tile_packs.py](../harness/tile_packs.py) and [game/src/tile-pack.js](../game/src/tile-pack.js).
 
+### A stand-in for tiles that are far away
+
+`"stand_in_base": true` in the area file adds one light base layer to a `--tiles` build ([harness/stand_in_base.py](../harness/stand_in_base.py)): ground, water, woods, roads and a plain box for every building, in the colour of its roof, all from the scene the tiles are cut from. It needs no municipal inventory and no download. The viewer draws it under the tiles, hides it where a tile is drawn, and stops asking for detailed tiles above 3.5 km on a desktop and 2.5 km on a phone. Without it a desktop merges every leaf of the town when it zooms out, and a phone shows only water and long roads there. On a town of 10,800 buildings the file is 0.84 MB compressed.
+
 ## 3. Add detail when you have evidence
 
 ### Terrain

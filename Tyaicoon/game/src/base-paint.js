@@ -46,7 +46,7 @@ export function paintBase(ctx, base, size, palette = basePalette, view = base.re
   const [x0, z0, x1, z1] = view;
   const sx = size / (x1 - x0), sz = size / (z1 - z0);
   const dx = base.rect[0] - x0, dz = base.rect[1] - z0;
-  ctx.fillStyle = palette.ground;
+  ctx.fillStyle = base.ground ?? palette.ground;
   ctx.fillRect(0, 0, size, size);
   const polygons = (list, colour) => {
     for (const [cls, rings] of list ?? []) {

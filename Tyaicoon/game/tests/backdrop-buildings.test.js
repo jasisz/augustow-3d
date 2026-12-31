@@ -24,3 +24,15 @@ test('background mesh keeps a courtyard open, inclines wall bottoms and faces ro
   assert.equal(roofArea, 84);
   assert.equal(bottom, -1);
 });
+
+test('a record may name its roof colour; walls and other roofs keep the common one', () => {
+  const square = [[0, 0, 10, 0, 0, 10, -10, 0]];
+  const terrain = {columns: 2, rows: 2, step_m: 10}, flat = new Float32Array(4);
+  assert.equal(buildBackdrop([[9, square]], terrain, flat).colors, undefined);
+  const {colors, positions} = buildBackdrop([[9, square, '#ff0000'], [9, square]], terrain, flat);
+  assert.equal(colors.length, positions.length);
+  const wall = [...colors.slice(4 * 3, 4 * 3 + 3)], other = 4 + 4 * 4;
+  assert.deepEqual([...colors.slice(0, 3)], [255, 0, 0]);
+  assert.deepEqual([...colors.slice(other * 3, other * 3 + 3)], wall);
+  assert.notDeepEqual(wall, [255, 0, 0]);
+});

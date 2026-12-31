@@ -265,6 +265,10 @@ def _build_locked(args, config, directory):
             print(f"Tile packs of the previous build not reused: {error}")
         with build_cache.TileWriter(bundle, receipts and receipts.receipts, shared) as writer:
             manifest = scene_tiles.export_path(path, bundle, args.config, primary=primary, writer=writer)
+            if config.get("stand_in_base"):
+                from .stand_in_base import build as build_base
+
+                manifest = build_base(primary, bundle)
             if config.get("facts") or config.get("stories_file"):
                 from .district_facts import compile_facts
 

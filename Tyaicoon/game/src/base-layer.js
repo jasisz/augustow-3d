@@ -20,6 +20,7 @@ import {footprintShape} from './footprint-shape.js';
 import {ordinaryBuilding} from './building-fabric.js';
 import {baseFabricMaterials} from './fabric-materials.js';
 import {basePalette, localPalette, sampleBaseHeight} from './base-paint.js';
+import {WALL} from './backdrop-buildings.js';
 import {releaseAfterUpload, textureUploader, uploadSliced} from './gpu-upload.js';
 import {trimTerrainRows} from './city-ranges.js';
 import {darkness, toneAtNight} from './building-light.js';
@@ -290,6 +291,7 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
         uniform sampler2D groundOverview;
         uniform float groundOverviewReady;
         vec3 groundBaseColor(vec2 worldXZ, vec3 fallbackColor, bool mapped) {
+          ${entry.stand_in ? 'return fallbackColor;   // the tiles know every surface the base was painted from' : ''}
           vec2 uv = (worldXZ - detailRect.xy) / detailRect.zw;
           if (groundOverviewReady < 0.5 || any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return fallbackColor;
           float confidence = mapped ? texture2D(detailCoverage, uv).g : 0.0;
@@ -484,9 +486,10 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
     map.minFilter = THREE.LinearMipmapLinearFilter;
     map.magFilter = THREE.LinearFilter;
     map.needsUpdate = true;
-    // Red hides base ground in the core. Green hides backdrop buildings inside the survey.
+    // Red hides base ground in the core. Green hides backdrop buildings inside the survey; with `stand_in` the base has
+    // a box for every building of the detailed tiles, so green hides them wherever a tile is drawn.
     drawnMask = createDrawnMask(renderer, tileGround, baseRect, ...maskSize, coreData,
-      backdrop?.positions.length ? coverageData : null);
+      !backdrop?.positions.length ? null : entry.stand_in ? new Uint8Array(coverageData.length).fill(255) : coverageData);
     const mask = drawnMask.texture;
     beyondMask.value = mask;
     beyondRect.value.set(rect[0] - cx, rect[1] - cz, rect[2] - rect[0], rect[3] - rect[1]);
@@ -540,7 +543,8 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
       geometry.setAttribute('normal', new THREE.BufferAttribute(backdrop.normals, 3, true));
       geometry.setIndex(new THREE.BufferAttribute(backdrop.indices, 1));
       if (backdrop.wash) geometry.setAttribute('nightWash', new THREE.BufferAttribute(backdrop.wash, 3, true));
-      const material = new THREE.MeshLambertMaterial({color: 0xb5a497});
+      if (backdrop.colors) geometry.setAttribute('color', new THREE.BufferAttribute(backdrop.colors, 3, true));
+      const material = new THREE.MeshLambertMaterial(backdrop.colors ? {vertexColors: true} : {color: WALL});
       material.onBeforeCompile = shader => {
         if (backdrop.wash) {
           shader.uniforms.windowNight = darkness;

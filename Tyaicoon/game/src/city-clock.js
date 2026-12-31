@@ -98,6 +98,7 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
   get('clock-panel').hidden = false;
   select.value = String(speed);
   let midnight, shownDate, eventsLabel, serviceOrigin, localOffset;
+  let daylight;
   let live = start.live && !saved;
   const illuminate=scene?makeLighting():null;
   function makeLighting(){

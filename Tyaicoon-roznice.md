@@ -98,6 +98,7 @@ z nimi, nie z `8c507ac`.
 |---|---|
 | `game/src/street-space.js` | ulica 0,34 m nad terenem zamiast 0,62, zamknięte boki, nawierzchnie z mapy, chodniki na mostach |
 | `game/src/road-surface.js` | nasz: jedna lista nawierzchni |
+| `harness/stand_in_base.py`, `tests/test_stand_in_base.py`, `game/src/backdrop-buildings.js`, `game/src/device-profile.js` | nasze: lekki obraz całego miasta pod kaflami (ziemia, woda, lasy, drogi, bryły domów z kolorem dachu), z daleka zamiast kafli |
 | `game/src/terrain-palette.js`, `game/src/base-layer.js`, `game/src/base-paint.js`, `game/src/base-window.js`, `game/src/base-worker.js`, `harness/base_layer.py`, `harness/street_atlas.py` | te same nawierzchnie na mapie z daleka i w atlasie |
 | `game/src/road-traffic.js`, `game/src/transit-street.js`, `game/src/transport-stops.js`, `game/src/street-lighting.js`, `game/src/fountains.js`, `harness/terrain_crossings.py` | wysokość ulicy 0,34 m |
 | `game/src/geometry.js` | pomosty, mosty, powtarzane modele, węższy margines gruntu |

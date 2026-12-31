@@ -71,7 +71,7 @@ import { startWalk } from './walk-autopilot.js';
 import { installWarmup, registerWarmup, warmObjects } from './warmup.js';
 import { installShaderCompile } from './shader-compile.js';
 import { ensurePickBVH as queuePickBVH, releasePickBVH } from './pick-bvh.js';
-import { GUARD_KEY, PROFILES, crashGuard, onPageDiscard, drawingHeight, hazeFor, loadRadiusFor, parentLevelFor, readSignals, trafficMode } from './device-profile.js';
+import { GUARD_KEY, PROFILES, crashGuard, onPageDiscard, drawingHeight, hazeFor, loadRadiusFor, parentLevelFor, readSignals, trafficMode, withStandIn } from './device-profile.js';
 import { graphicsSettings, motionMeter, readGraphics, withoutMassing } from './graphics.js';
 import { BUILD, buildLabel } from './build-id.js';
 import { carryOver, decide, fetchLatest, reloadUrl, restoreHop } from './version-check.js';
@@ -730,7 +730,9 @@ function updateInspection(feature, sources, modeledRoof, architecture, partial =
 }
 
 async function loadViewer(data, baseUrl) {
-  if (!data.base?.file || data.base.version !== 1 || params.get('base') === '0') withoutMassing(graphics);
+  const drawsBase = data.base?.file && data.base.version === 1 && params.get('base') !== '0';
+  if (!drawsBase || data.base.stand_in) withoutMassing(graphics);
+  if (drawsBase && data.base.stand_in && !surveyMode) withStandIn(profile);
   const incomingTicket=sharedCamera ? null : ticket;
   const travel = travelEnabled && !surveyMode && params.get('hud')!=='0' && data.airfield_network
     ? import('./journey-view.js').then(({prepareJourney})=>prepareJourney(incomingTicket,data))
@@ -791,7 +793,7 @@ async function loadViewer(data, baseUrl) {
   // City massing (massing.js): ?massing=1. Without the intro it starts with the early base frame, so the index and the
   // nearest chunks load beside the opening tiles and the massing houses stand where the base's pale boxes would; the
   // viewer then moves its group into the scene. The intro keeps its own start in the viewer (introGate).
-  const massingWanted = streaming => massingOn && !streaming.v1Scene;
+  const massingWanted = streaming => massingOn && !streaming.v1Scene && !(data.base?.stand_in && !data.massing);
   let massingRender = () => { if (early) early.dirty = true; };
   // Longest wait of the opening leaves for the opening view's massing (?massingFirst=<ms>; 0 turns the wait off).
   const MASSING_FIRST_MS = params.has('massingFirst') ? Number(params.get('massingFirst')) || 0 : 6000;
@@ -856,7 +858,7 @@ async function loadViewer(data, baseUrl) {
     provisional.add(sky.mesh);
     const base = createBaseLayer({manifest: data, baseUrl, frame: streaming.sceneFrame, manager: streaming.manager, renderer,
       scene: provisional, labels: globalThis.__bisect.has('noLabels') ? null : element('district-labels'), render: () => { if (early) early.dirty = true; }, textureSize: profile.baseTextureSize,
-      releaseTextureData: profile.leanTiles && params.get('releaseTextures') !== '0', pause: perfFlags.shots ? null : pauseFrame});
+      releaseTextureData: (profile.leanTiles || data.base?.stand_in) && params.get('releaseTextures') !== '0', pause: perfFlags.shots ? null : pauseFrame});
     if (!base) { releaseBaseWorker(); return; }
     // Far HLOD parents download after the base file (R8): the playable frame needs it.
     streaming.builder.holdPrefetch?.(base.downloaded);
@@ -1041,7 +1043,7 @@ async function loadViewer(data, baseUrl) {
   // ?base=0 leaves the base layer out (for comparisons and budgets).
   const base = early?.base ?? (surveyMode || params.get('base') === '0' ? null : createBaseLayer({manifest: data, baseUrl, frame: streaming.sceneFrame,
     manager: streaming.manager, renderer, scene, labels: globalThis.__bisect.has('noLabels') ? null : element('district-labels'), render: () => render(),
-    textureSize: profile.baseTextureSize, releaseTextureData: profile.leanTiles && params.get('releaseTextures') !== '0',
+    textureSize: profile.baseTextureSize, releaseTextureData: (profile.leanTiles || data.base?.stand_in) && params.get('releaseTextures') !== '0',
     pause: perfFlags.shots ? null : pauseFrame}));
   const sky = skyLight.sky({surveyMode, early});
   if (base && !early) model.setBaseElevation(base.elevation, base.blendElevation);
@@ -1057,6 +1059,7 @@ async function loadViewer(data, baseUrl) {
         if (loaded) scene.add(loaded.group);
         else {
           withoutMassing(graphics);
+          if (data.base.stand_in) withStandIn(profile);
           streaming.manager.setMaxParentLevel(profile.maxParentLevel);
         }
         massing = loaded;
