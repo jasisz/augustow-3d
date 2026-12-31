@@ -33,6 +33,11 @@ def runtime_files(manifest):
             if not re.fullmatch(r"(search|street-lamps|traffic-network|transit|transit-lanes|transit-setbacks)-[0-9a-f]{16}\.json", name):
                 raise ValueError(f"Unexpected companion filename: {name}")
             names.add(name)
+    if (ref := manifest.get("base")) and ref.get("stand_in"):
+        # The light layer under the tiles (harness/stand_in_base.py), made by the build like the tiles.
+        if not re.fullmatch(r"base-[0-9a-f]{16}\.json", ref["file"]):
+            raise ValueError(f"Unexpected companion filename: {ref['file']}")
+        names.add(ref["file"])
     names |= {picture["file"] for picture in opening_pictures(manifest)}
     names |= {ref["file"] for ref in decoration_references(manifest)}
     if ref := flight_day_reference(manifest):

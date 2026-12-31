@@ -9,6 +9,7 @@ from io import StringIO
 from pathlib import Path
 
 from harness.context import write_json
+from harness.package import runtime_files
 from harness.stand_in_base import BARE, build
 
 W, S, E, N = 10.0, 50.0, 10.006, 50.004
@@ -50,6 +51,7 @@ class StandInBase(unittest.TestCase):
             self.assertTrue(entry["stand_in"])
             self.assertEqual([p.name for p in bundle.glob("base-*.json")], [entry["file"]])
             value = json.loads((bundle / entry["file"]).read_text())
+            self.assertIn(entry["file"], runtime_files(dict(manifest, tiles=[])))
         (height, _, colour), church = value["backdrop_buildings"]
         self.assertEqual((height, colour), (5.1, "#aa3322"))
         self.assertEqual(church[0], 16)
