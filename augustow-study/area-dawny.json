@@ -29,6 +29,7 @@
   "block": 4
  },
  "binary_tiles": true,
+ "stand_in_base": true,
  "architecture_file": "architecture-dawny.json",
  "intro_file": "intro-dawny.json",
  "building_overrides": {
