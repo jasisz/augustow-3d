@@ -4638,8 +4638,15 @@ print("roofs set again by the surface model, round 62:", pomiar62.apply(E))
 import rysunki63  # noqa: E402
 
 print("houses drawn anew or set right, round 63:", rysunki63.apply(E, globals()))
+import okapy64  # noqa: E402
+import rysunki64  # noqa: E402
+
+# the street frame counts metres from the middle of the town, the outlines above count them from the meridian: without this shift it may take the wrong side for the front
+_near = {k: [(x - na_miejscu.LON * wiszace.KX, y - na_miejscu.LAT * wiszace.KY) for x, y in ring] for k, ring in _plans.items()}
+print("eaves of the street and of the yard set each on its own, round 64:", okapy64.apply(E, lambda _m: okapy64.size(_m, _near, na_miejscu.Frame)))
+print("houses drawn anew or set right, round 64:", rysunki64.apply(E, globals()))
 print("cornices put under their roof:", len(bryly.cornices(E)))
-print("cornices put under a roof without a rectangle of its own:", len(rysunki63.cornices(E, _plans, na_miejscu.Frame)))
+print("cornices put under a roof without a rectangle of its own:", len(rysunki63.cornices(E, _near, na_miejscu.Frame)))
 print("cornices of walls that run outside their roof:", pomiar62.cornices(E))
 print("side walls without a second skin:", pomiar62.flush(E))
 

@@ -19,6 +19,7 @@ params = {
   # "octagon": true cuts the corners of a body to equal sides (its rect should be square); its eight walls are numbered from the
   # front, 0, towards the viewer's right, and take windows as {"kind": "facet", "body": 0, "face": 1, "width_m", "sill_m", "height_m"};
   # "bands": [[low_m, high_m, color, out_m], ...] runs a cornice or string course round all walls of a body
+  # "coping": false leaves out the strip of sheet along the top of a body, for one that ends under a pitched roof
   # a body also takes "color"?, "gable"? (its colour under a pitched roof) and "pattern"? as town_house `walls`
   "roofs"?: [...], "blocks"?: [...],              # pitched roofs over rectangles and loose boxes, as town_house `roof.parts`, `blocks`;
   "signs"?: [...], "glows"?: {...},               # smooth lettering, neon tubes and the light they throw, as town_house;
@@ -188,7 +189,7 @@ def _massing(st):
                 for low, high, tint, out in body.get("bands") or []:
                     st.surfaces.wall(side, 0, 1, low, high, tint, out)
                 x, z = side.at(0.5, -0.2)
-                if not st.solid(height + 0.1).covers(Point(x, z)):
+                if body.get("coping", True) and not st.solid(height + 0.1).covers(Point(x, z)):
                     st.surfaces.wall(side, 0, 1, height - 0.22, height + 0.04, st.sheet, 0.05)  # sheet coping
                 if height <= st.base_m or zone.intersects(st.polygon.boundary):
                     st.surfaces.wall(side, 0, 1, -SINK_M, min(body.get("plinth_m", 0.7), height), st.plinth, 0.05)

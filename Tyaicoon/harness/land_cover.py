@@ -145,10 +145,27 @@ def _cover_polygons(context):
                 yield element, tags, classified, Polygon(coords)
 
 
-def _occupied(buildings, geography, window, metres):
+def _measured_walls(context):
+    """{target: metric area} of the models whose measured walls (`outline_m`) replace the mapped outline."""
+    from .architecture import architecture_catalogs
+
+    walls = {}
+    for _, entries in architecture_catalogs(context.config, context.reference):
+        for entry in entries:
+            if rects := entry.get("params", {}).get("outline_m"):
+                walls[entry["target"]] = unary_union([box(t0, d0, t1, d1) for t0, t1, d0, d1 in rects]).area
+    return walls
+
+
+def _occupied(buildings, geography, window, metres, walls=None):
+    """Where no ground cover is laid. A house measured clearly smaller than its mapped outline leaves the cover whole:
+    it ends under the walls instead of leaving a bare patch beside them."""
     masks = []
     for f in buildings["features"]:
         geom = transform(shape(f["geometry"]), metres, interleaved=False)
+        measured = (walls or {}).get(f.get("id"))
+        if measured is not None and measured < 0.93 * geom.area:
+            continue
         masks.append(geom.intersection(window))
     for feature in geography["features"]:
         p = feature["properties"]
@@ -321,7 +338,7 @@ def build_land_cover(context, buildings, geography):
                 provider_names[feature_id] = "Surveyed cover"
                 candidates.append((3, projected.area, feature_id, properties, clipped))
     candidates.sort(key=lambda c: c[:3])
-    masks = _occupied(buildings, geography, window, metres)
+    masks = _occupied(buildings, geography, window, metres, _measured_walls(context))
     features, areas, source_areas = [], Counter(), Counter()
     for (_, _, feature_id, properties, _), visible in disjoint_cover(candidates, masks):
         pieces = [(feature_id, properties, visible)]

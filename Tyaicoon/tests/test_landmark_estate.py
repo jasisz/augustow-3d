@@ -45,6 +45,12 @@ class EstateBlockTest(unittest.TestCase):
         self.assertAlmostEqual(max(heights), 17, places=3)
         self.assertAlmostEqual(min(heights), 14, places=3)
 
+    def test_a_body_under_a_pitched_roof_can_go_without_its_coping(self):
+        sheets = lambda **more: sum(len(p["faces"]) for p in build(  # noqa: E731
+            colors=dict(wall="#cccccc", roof="#777777", glass="#334455", accent="#ff8800", sheet="#fedcba"), bodies=[dict(rect_m=[0, 15, 3, 12], height_m=14, **more)]).parts if p.get("color") == "#fedcba")
+        self.assertGreater(sheets(), sheets(coping=False))
+        self.assertEqual(sheets(), sheets(coping=True))
+
     def test_a_chimney_tapers_to_its_head(self):
         model = build(caps=[dict(kind="chimney", t_m=5, d_m=6, base_m=0, width_m=4, top_m=2, height_m=40, rings_m=[10, 20], gallery_m=18,
                                  color="#aa5533")])

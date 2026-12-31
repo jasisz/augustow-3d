@@ -1742,10 +1742,10 @@
    "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMPT/82177/82177_1696252_N-34-82-B-d-4-4.asc",
    "roof_shape": "gabled",
    "finish": {
-    "family": "timber",
+    "family": "plaster",
     "type": "dom",
-    "wall_color": "#6c5b48",
-    "roof_color": "#8d9694",
+    "wall_color": "#f1e6c8",
+    "roof_color": "#76423d",
     "roof_material": "metal",
     "roof_color_status": "Derived",
     "roof_color_method": "median of the sunlit roof pixels on the GUGiK orthophoto (WMS StandardResolution, 0.5 m)"

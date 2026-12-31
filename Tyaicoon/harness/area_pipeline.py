@@ -127,7 +127,7 @@ def water_stage(context, slots, args):
         slots["hydrography"] = water
 
 
-@stage("land-cover", version=3, reads=("geography", "buildings"), writes=("land_cover", "_cover_metrics"))
+@stage("land-cover", version=4, reads=("geography", "buildings"), writes=("land_cover", "_cover_metrics"))
 def land_cover(context, slots, args):
     from .geography_layers import add_parcels
     from .land_cover import build_land_cover
