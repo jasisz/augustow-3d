@@ -81,6 +81,25 @@ class LandCoverTests(unittest.TestCase):
         self.assertEqual([round(v, 6) for v in polygon.bounds], [5.271, 53.681, 5.273, 53.683])
         self.assertIn("Surveyed cover", metrics["areaBySourceM2"])
 
+    def test_cover_runs_on_under_a_house_measured_smaller_than_its_outline(self):
+        bbox = (5.27, 53.68, 5.275, 53.685)
+        ring = [5.2705, 53.6805, 5.2745, 53.6805, 5.2745, 53.6845, 5.2705, 53.6845]
+        document = {"source_url": "https://example.org/aerial", "method": "Greenness", "areas": [["lawn", ring]]}
+        footprint = box(5.272, 53.682, 5.2723, 53.6822)                      # about 20 x 22 m
+        for size, bare in ((22, True), (12, False)):
+            entry = dict(target="building-1", recipe="estate_block", params=dict(outline_m=[[0, 20, 0, size]]))
+            with (
+                tempfile.TemporaryDirectory() as folder,
+                patch("harness.land_cover.area_document", return_value=({}, {}, {})),
+            ):
+                (Path(folder) / "lawns.json").write_text(json.dumps(document))
+                (Path(folder) / "architecture.json").write_text(json.dumps([entry]))
+                config = {"bbox": bbox, "surveyed_cover_file": "lawns.json", "architecture_file": "architecture.json", "_directory": folder}
+                buildings = {"features": [{"id": "building-1", "properties": {}, "geometry": mapping(footprint)}]}
+                cover, _ = build_land_cover(BuildContext(config, Path(folder)), buildings, {"features": []})
+            lawn = shape(cover["features"][0]["geometry"])
+            self.assertEqual(lawn.covers(footprint.centroid), not bare)
+
     def test_overlap_holes_reservations_and_area_budget(self):
         bbox = (5.27, 53.68, 5.275, 53.685)
         nodes, ways = {}, {}

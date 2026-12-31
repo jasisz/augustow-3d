@@ -127795,8 +127795,8 @@
   "name": "Dom, ul. Żeglarska",
   "anchors": {
    "front": [
-    22.9717329,
-    53.8536074
+    22.9717331,
+    53.8536073
    ]
   },
   "params": {
@@ -127861,7 +127861,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 7.73,
+      "ridge_m": 7.91,
       "rect_m": [
        0.0,
        12.98,
@@ -127878,7 +127878,7 @@
        7.32,
        11.15
       ],
-      "ridge_m": 6.72
+      "ridge_m": 6.81
      }
     ]
    },
@@ -127886,7 +127886,7 @@
     {
      "t_m": 4.54,
      "d_m": 5.58,
-     "top_m": 8.63,
+     "top_m": 8.81,
      "size_m": [
       0.7,
       0.6
@@ -127894,7 +127894,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 13.0 m to Żeglarska, depth 11.2 m, eave about 5.6 m, top 7.7 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 13.0 m to Żeglarska, depth 11.2 m, eave about 5.6 m, top 7.9 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",

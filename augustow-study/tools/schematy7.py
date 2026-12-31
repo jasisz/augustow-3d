@@ -52,7 +52,7 @@ DATES = {"1106005660": (1960, 1985, "small house of one storey under a low hippe
 "252115475": (1970, 1990, "cube of two storeys with red corners"), "252115473": (1975, 1995, "cube with a timber balcony on posts"),
          "252113643": (1960, 1990, "house in siding with a wall dormer and a porch terrace"), "252113627": (1975, 1995, "house of two storeys under red tiles"),
          "252113645": (1975, 1995, "narrow house with a balcony on a front bay"), "252113646": (1975, 1995, "house of three storeys with a balcony"),
-         "252113647": (1920, 1955, "old house with a tall boarded gable"), "252113641": (1975, 1990, "half of a twin house with a long balcony"),
+         "252113647": (2020, 2024, "new house in place of a cottage last seen in June 2019"), "252113641": (1975, 1990, "half of a twin house with a long balcony"),
          "252113637": (1975, 1990, "half of a twin house with a long balcony"), "247162197": (1975, 1995, "house with a timber balcony under the eaves"),
          "247162213": (1975, 1995, "house of two storeys with an ochre band"), "247162216": (1930, 1965, "low boarded house"),
          "247162227": (1955, 1980, "house with a steep gable to the street"), "247162236": (1975, 1995, "house with a timber veranda over a balustraded terrace"),

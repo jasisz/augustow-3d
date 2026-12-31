@@ -211,14 +211,14 @@ building-osm-way-1085122154 c91c088e6eaf Biały dom o dwóch przesuniętych dach
 building-osm-way-1085122157 607bd0293fd1 Dom pod grafitowym dachem, ul. Tartaczna 38
 building-osm-way-1085122161 a4af769cd6fa Parterowy dom pod ciemną dachówką, ul. Turystyczna 69
 building-osm-way-1085122162 91742a4ef98f Nowoczesny dom z przeszklonym szczytem, ul. Turystyczna 65
-building-osm-way-1085122163 f29675b1f290 Dom, ul. Świerkowa 8
+building-osm-way-1085122163 90b7f9996c79 Dom, ul. Świerkowa 8
 building-osm-way-1085122164 fdd11e50c64d Dom, ul. Świerkowa 3
 building-osm-way-1085122201 679ab4758bdc Domek przystani kajakowej, ul. Sportowa 4
 building-osm-way-1085122207 e40445a20650 Sanatorium uzdrowiskowe, nowy pawilon
 building-osm-way-1085122208 0fd089ac5919 Hotel Warszawa, hol wejściowy
 building-osm-way-1085122220 ff754fe8eb85 Budynek gospodarczy, ul. Tartaczna 8A
 building-osm-way-1085122222 4a41b1358c94 Dom piętrowy z płaskim dachem, ul. Turystyczna 17
-building-osm-way-1085184675 ef7d7132ec73 Kamienica, ul. Wojska Polskiego 5
+building-osm-way-1085184675 4111afe12ab4 Kamienica, ul. Wojska Polskiego 5
 building-osm-way-1085184676 91c79d7d7f2a Nowy trzypiętrowy budynek, ul. Kościelna 10
 building-osm-way-1085184682 6d2bd08a7878 Szary dom pod blachą na rąbek, ul. Bartosza Głowackiego róg Młodości
 building-osm-way-1085184685 b63d935b09d8 Nowy blok z długimi balkonami, Śródmieście 18A
@@ -231,7 +231,7 @@ building-osm-way-1085184698 15eb71f99ab8 Dom gościnny z łukowymi balkonami, ul
 building-osm-way-1085184699 3510709634ca Dom, ul. Wypusty 43
 building-osm-way-1085184701 ee4eac03a560 Biały parterowy dom z dachem na rąbek, ul. Wspólna 1
 building-osm-way-1085184704 b453faee1703 Pensjonat z trzema szczytami, ul. Konwaliowa 11
-building-osm-way-1085184707 5658e349ac63 Dom Pamięci Obławy Augustowskiej – nowy pawilon
+building-osm-way-1085184707 0eb906b84bdb Dom Pamięci Obławy Augustowskiej – nowy pawilon
 building-osm-way-1085184708 84475de4b039 Plebania w remoncie, ul. Skorupki 4
 building-osm-way-1085184713 c00d099c5b0e Szary blok na garażach z klatką schodową z boku, ul. Kilińskiego 8
 building-osm-way-1085184716 2489776fa4b2 Kremowy blok z ciemnymi balkonami, ul. Miętowa 6
@@ -250,10 +250,10 @@ building-osm-way-1085184757 e23636639c1b Nowy dom pod długim grafitowym dachem,
 building-osm-way-1085184759 80db40dee713 Biały dom z dwoma grafitowymi szczytami, ul. Obrońców Westerplatte 37
 building-osm-way-1085184760 df3d440e4b34 Dom z białych bloczków pod grafitowym dachem, ul. Arnikowa 53
 building-osm-way-1085184762 f97e9f596073 Stary długi drewniany dom z kremowym gankiem, ul. Skorupki
-building-osm-way-1085184763 0bea64e3d8a4 Szarobrązowy dom z wystawką, ul. ks. Skorupki 11
+building-osm-way-1085184763 1fb5db21ca4a Szarobrązowy dom z wystawką, ul. ks. Skorupki 11
 building-osm-way-1085184768 93442ca23653 Dom z białym balkonem w ogrodzie, ul. Młodości 4C
 building-osm-way-1085184771 aba668ff1619 Biały parterowy dom za polaną, ul. Młodości
-building-osm-way-1085184774 2278cc6124ec Dom z przejazdem, ul. Mostowa
+building-osm-way-1085184774 aca2cecf65b2 Dom z przejazdem, ul. Mostowa
 building-osm-way-1085184775 dbd67539c9af Biały namiot portu, ul. Kilińskiego
 building-osm-way-1085382099 d12ce4d52091 Oliwkowy blok z pawilonem sklepowym, ul. Mickiewicza 21
 building-osm-way-1085382102 d6938f804b28 Ceglany dom z wykuszem pod własnym daszkiem, ul. Groszkowa 6
@@ -340,7 +340,7 @@ building-osm-way-1106005641 40e1842df7dd Długi biały budynek pod grafitowym da
 building-osm-way-1106005642 a2c58b1d197f Dom pod bordową dachówką w głębi, ul. Wilcza 82A
 building-osm-way-1106005644 3b718d83103c Nowy parterowy bliźniak z podcieniem w paski, ul. Jabłoniowa 1a i 1b
 building-osm-way-1106005645 21b06040327e Drewniany dom z długą przybudówką, ul. Jabłoniowa
-building-osm-way-1106005646 b8345f940c5b Biały dom pod blachą na rąbek z drewnianymi podbitkami, ul. Wilcza 91
+building-osm-way-1106005646 7acbd3b4ff54 Biały dom pod blachą na rąbek z drewnianymi podbitkami, ul. Wilcza 91
 building-osm-way-1106005650 81d9eae13cf0 Dom z łukowym oknem balkonowym nad ceglanym wejściem, ul. Wilcza
 building-osm-way-1106005652 d4905e4f04af Beżowy dom ze stromym szczytem i czereśniowymi balustradami, ul. Słoneczna 16
 building-osm-way-1106005656 e4fb285db60b Podwójny garaż z oczkami w dachu, ul. Orla 1
@@ -834,7 +834,7 @@ building-osm-way-217424460 a98e1efb721b Zielony punktowiec, Śródmieście 11
 building-osm-way-217424461 6c6be0107721 Seledynowy blok z parami balkonów, ul. Osiedlowa 3a
 building-osm-way-217424462 e4a31dc54dc2 Blok w uskokach, ul. 29 Listopada 14
 building-osm-way-217424463 846c8df1c727 Beżowo-zielony punktowiec, ul. Mickiewicza 23
-building-osm-way-217424465 6bc8f14f26fd Gmach, ul. 3 Maja 37
+building-osm-way-217424465 364c6249b121 Gmach, ul. 3 Maja 37
 building-osm-way-217424466 191389177c84 Blok, ul. 29 Listopada 11
 building-osm-way-217424467 f0832b834047 Kremowy blok z czerwonymi akcentami, ul. Mickiewicza 5
 building-osm-way-217424468 326015fad5c1 Blok, ul. Obrońców Westerplatte 1a
@@ -937,12 +937,12 @@ building-osm-way-237779512 c33eb79e5077 Biały dom z bloczków z szarymi narożn
 building-osm-way-237779513 fb929f962d00 Dom, ul. Grzybieniowa 3
 building-osm-way-237779514 e77c52d8f742 Biała połowa bliźniaka z balkonami, ul. Ramotowskiego 31
 building-osm-way-237779515 3f845c86b150 Prawa połowa białego bliźniaka, ul. Prądzyńskiego 16
-building-osm-way-237779518 8205ea7ab52b Beżowy dom w pasy z tarasem, ul. Prądzyńskiego 19a
+building-osm-way-237779518 51427619b174 Beżowy dom w pasy z tarasem, ul. Prądzyńskiego 19a
 building-osm-way-237779521 55f968af6c2b Długi dom drewniany, ul. Wybickiego 42
 building-osm-way-237779524 2011405c2df1 Zielony dom z długim balkonem, ul. Zawilcowa 4
 building-osm-way-237779527 398d7985d264 Stara chata z bali pod eternitem, ul. Prądzyńskiego 4
 building-osm-way-237779528 5d009087165c Zielona szopa z blachy falistej, ul. Generała Prądzyńskiego
-building-osm-way-237779532 cd2cb35967df Biały dom od ulicy Radzyńskiej, ul. Prądzyńskiego 7a
+building-osm-way-237779532 d6918cfccedd Biały dom od ulicy Radzyńskiej, ul. Prądzyńskiego 7a
 building-osm-way-237779534 1c48fb0ebdd7 Dom, ul. Grzybieniowa 10
 building-osm-way-237779535 3455e0c43300 Kremowy dom z gankiem na łukach, ul. Korczakowskiego 2
 building-osm-way-237779536 d529969b70fe Dom w ceglastych i beżowych pasach, ul. Ramotowskiego 35
@@ -984,7 +984,7 @@ building-osm-way-237779639 a28bbf7ea048 Dom z tarasem w dachu, ul. Wybickiego 46
 building-osm-way-237779642 298085c2eff7 Żółty blok ze szczytami i drewnianymi barierkami, ul. Jarzębinowa 2A
 building-osm-way-237779644 191ecac0859c Biały dom z czerwonym dachem, ul. Licealna 8
 building-osm-way-237779650 279a3dfd546d Willa pod czerwoną dachówką z łukowym gankiem, ul. Ramotowskiego 40
-building-osm-way-237779654 ea2f905a6b0c Dom z czarną facjatą, ul. Wybickiego 34
+building-osm-way-237779654 be979a0f8397 Dom z czarną facjatą, ul. Wybickiego 34
 building-osm-way-237779655 aed7b66a9ddc Dom z jasnej cegły z szeroką lukarną, ul. Grzybieniowa 8
 building-osm-way-237779657 066e383c422f Ślepy garaż w podwórzu, ul. Jarzębinowa 14
 building-osm-way-237779661 14be2fb3c7f8 Kremowy dom z ceglanym gankiem, ul. Korczakowskiego 6
@@ -1012,7 +1012,7 @@ building-osm-way-237779741 998864a19d45 Biały dom na kamiennym cokole, ul. Prą
 building-osm-way-237779745 c78220a8860a Ceglany dom z trójkątnymi oczami w dachu, ul. Korczakowskiego 7
 building-osm-way-237779747 396f62f73175 Dom, ul. Grzybieniowa 13
 building-osm-way-237779748 6724579e0462 Szopa za parkanem z krat, ul. Zawilcowa
-building-osm-way-237779749 2c26b5aa3c89 Szary dom pod czterospadowym dachem, ul. Ramotowskiego 15
+building-osm-way-237779749 2ad7e6796856 Szary dom pod czterospadowym dachem, ul. Ramotowskiego 15
 building-osm-way-237779750 42ea4abb2f5e Dom w deskach pod czerwoną blachą, ul. Prądzyńskiego 1
 building-osm-way-237779754 64def9d885fd Różowy dom z petuniami na schodach, ul. Zawilcowa 1
 building-osm-way-237779755 5cdbc4086e93 Biały sześcian z gankiem i tarasem, ul. Prądzyńskiego 7
@@ -1021,9 +1021,9 @@ building-osm-way-237779759 f4afd07de530 Dom, ul. Grzybieniowa 15
 building-osm-way-237779760 41568a37f689 Biały dom pod czerwoną dachówką za srebrnymi świerkami, ul. Zawilcowa 2
 building-osm-way-237779762 c595c829b0b8 Szary dom z czerwonym pasem, ul. Korczakowskiego 8
 building-osm-way-237779763 d7c0bf5e1057 Dom, ul. Grzybieniowa 12
-building-osm-way-237779765 99e596160029 Kremowy dom z zadaszonym tarasem, ul. Prądzyńskiego 20
+building-osm-way-237779765 4dbeff4e0d5a Kremowy dom z zadaszonym tarasem, ul. Prądzyńskiego 20
 building-osm-way-237779766 5a184f0bb944 Zielony drewniany domek z oszkloną werandą, ul. Prądzyńskiego 11
-building-osm-way-237779767 c3ee53c9f99b Dom, ul. Wybickiego
+building-osm-way-237779767 71fa81a63336 Dom, ul. Wybickiego
 building-osm-way-237779768 23ae170e049d Nieotynkowany dom z czerwonej cegły, ul. Prądzyńskiego 13
 building-osm-way-237779771 a6aafdcae759 Dom drewniany za bzami, ul. Wybickiego 26
 building-osm-way-237779773 ed35a05ed721 Dom, ul. Grzybieniowa 14
@@ -1041,9 +1041,9 @@ building-osm-way-241440040 0b30297f841a Dom w romby, ul. Kopernika 2B
 building-osm-way-241440041 5c42aade9044 Kremowy dom z falistym szczytem, ul. Kopernika 2C
 building-osm-way-241440042 b2a45655ad1f Kamienica, Rynek Zygmunta Augusta 25
 building-osm-way-241440043 9e6dc6d3ef7b Dom parterowy, Rynek Zygmunta Augusta 21 (róg Polnej)
-building-osm-way-241440045 d9169612c058 Dom z cegły, Rynek Zygmunta Augusta 24 (róg Kopernika)
+building-osm-way-241440045 c8e8984adcf6 Dom z cegły, Rynek Zygmunta Augusta 24 (róg Kopernika)
 building-osm-way-241440046 4bac433ccf8d Kamienica, Rynek Zygmunta Augusta 26
-building-osm-way-241440047 f875acad46cf Długie skrzydło hotelu, ul. Kopernika
+building-osm-way-241440047 919c3883ce12 Długie skrzydło hotelu, ul. Kopernika
 building-osm-way-241440049 1edb9cf16ea9 Dom z dwoma wystawkami, ul. Kopernika 2
 building-osm-way-243157983 b5fd56703846 Blok z malowanymi górami, ul. Marii Konopnickiej 14
 building-osm-way-243157986 47ad7bf06851 Blok z malowanymi górami, ul. Marii Konopnickiej 12
@@ -1053,7 +1053,7 @@ building-osm-way-243385804 be21ccbad3bf Kościół pw. Matki Bożej Szkaplerznej
 building-osm-way-243386690 4a4a01442eb3 Dom z brązowych desek z okienkiem jak oko, ul. Studzieniczna 26
 building-osm-way-243386691 776ae2876405 Bordowy drewniany dom pod zielonym dachem, ul. Studzieniczna 20
 building-osm-way-243386692 84cc04988e18 Beżowy dom z dwoma skrzydłami w literę V, ul. Studzieniczna 18
-building-osm-way-243388924 386b4ebac1d9 Szary piętrowy dom z wiatą, ul. Studzieniczna 4
+building-osm-way-243388924 e70b39a1380e Szary piętrowy dom z wiatą, ul. Studzieniczna 4
 building-osm-way-243388926 ecb82a1599a3 Brązowy dom z ganeczkiem, ul. Studzieniczna 4D
 building-osm-way-243388928 f146489bec00 Biały dom z werandą i tarasem na dachu, ul. Studzieniczna 12a
 building-osm-way-243388930 a20ef46d7594 Drewniany dom za świerkami, ul. Studzieniczna 4C
@@ -1063,7 +1063,7 @@ building-osm-way-243388936 5664b1c09042 Kremowy parterowy dom pod brązową dach
 building-osm-way-243388938 2f504c72914d Drewniana willa pod gontem, ul. Studzieniczna 16
 building-osm-way-244139886 74337a1523e3 Wąski dom w jasnym sidingu, ul. Dąbrowskiego 11
 building-osm-way-244139888 85f97d194b9b Niski dom w szarym sidingu, ul. Dąbrowskiego 4
-building-osm-way-244139889 caa2d1ac9b7c Dom z kolumnowym gankiem, ul. Dąbrowskiego 4a
+building-osm-way-244139889 cfaf7f1f1a60 Dom z kolumnowym gankiem, ul. Dąbrowskiego 4a
 building-osm-way-244139890 939ce1130bc5 Dom, ul. Dąbrowskiego 5
 building-osm-way-244139891 e916696d34d4 Dom, ul. Dąbrowskiego 7
 building-osm-way-244139893 5e6791067906 Biały dom szczytem do ulicy, ul. Dąbrowskiego 9
@@ -1097,7 +1097,7 @@ building-osm-way-244225469 402ea5a4de4c Blok z malowanymi górami, ul. Marii Kon
 building-osm-way-244225470 e729f7bf38ec Blok z kajakarzami na szczycie, ul. Marii Konopnickiej 6
 building-osm-way-244227075 e10a5709216f Nadleśnictwo Augustów, ul. Turystyczna 19
 building-osm-way-244227221 d412c42dbd13 Plebania i lewa nawa kościoła św. Jana Chrzciciela
-building-osm-way-244266864 5c5eadccd15d Lewa połowa drewnianego bliźniaka, ul. Nowomiejska 62A
+building-osm-way-244266864 921a5e8b25cb Lewa połowa drewnianego bliźniaka, ul. Nowomiejska 62A
 building-osm-way-244266865 83bb2b3c0b1f Restauracja Albatros, ul. Mostowa 3
 building-osm-way-244389004 e171ae02300f Dom bliźniaczy, ul. Garncarska 6
 building-osm-way-244389005 263844a95ff2 Dom bliźniaczy, ul. Garncarska 8
@@ -1125,7 +1125,7 @@ building-osm-way-244854873 3441c036dcaa Dom drewniany, ul. Nadrzeczna 38
 building-osm-way-244854874 accda99d40aa Dom z deskowanymi facjatkami, ul. Nadrzeczna 32
 building-osm-way-244854875 df0b48867cfb Dom z kwiecistym gankiem, ul. Nadrzeczna 18
 building-osm-way-244854876 ccfb98585973 Wysoki dom ze szczytem, ul. Nadrzeczna 70
-building-osm-way-244854877 e7910ec350f0 Dom, ul. Nadrzeczna 13
+building-osm-way-244854877 bcc22cb77b8b Dom, ul. Nadrzeczna 13
 building-osm-way-244854878 2ea94208c368 Dom, ul. Nadrzeczna 36
 building-osm-way-244854879 9cb3f515eafa Mały pomarańczowy dom, ul. Nadrzeczna 75
 building-osm-way-244854880 25457b6de8ae Dom z balkonem w dachu, ul. Nadrzeczna 84
@@ -1160,7 +1160,7 @@ building-osm-way-244854914 ae74c0045000 Nowy biały dom z grafitowym szczytem, u
 building-osm-way-244854915 79e0b96a79d4 Dom, ul. Nadrzeczna 56a
 building-osm-way-244854916 75c9669eb8ba Dom pod łamanym dachem, ul. Nadrzeczna 31
 building-osm-way-244854917 9901bc500304 Dom, ul. Nadrzeczna 48
-building-osm-way-244854918 65f692db2821 Niski dom na rogu, ul. Nadrzeczna 97
+building-osm-way-244854918 673346a69846 Niski dom na rogu, ul. Nadrzeczna 97
 building-osm-way-244854919 ee4f709956cb Długi dom drewniany z gankiem, ul. Nadrzeczna 29
 building-osm-way-244854920 befd54bfad29 Dom w budowie, ul. Nadrzeczna 52
 building-osm-way-244854921 aebdf932f80b Dom, ul. Nadrzeczna 24
@@ -1182,15 +1182,15 @@ building-osm-way-244856013 2039ca3aafca Dom w rudych deskach, ul. Nadrzeczna 123
 building-osm-way-244856014 2578449fde75 Biały dom z pustaków w głębi, ul. Nadrzeczna
 building-osm-way-244856015 06567ebdb36d Czerwony domek drewniany, ul. Nadrzeczna 127
 building-osm-way-244856016 97b377ec9324 Dom, ul. Nadrzeczna 122
-building-osm-way-244856017 64f5bdb1bdfd Dom, ul. Nadrzeczna 116
+building-osm-way-244856017 33719b154584 Dom, ul. Nadrzeczna 116
 building-osm-way-244856018 da6a6f85d5bd Dom, ul. Nadrzeczna 117
 building-osm-way-244856019 175df99659d1 Beżowy dom z nadbudową, ul. Nadrzeczna 129
 building-osm-way-244856020 8df95885b511 Dom pod zielonym dachem, ul. Nadrzeczna 100
-building-osm-way-244856021 31b79404ed6d Dom, ul. Nadrzeczna 128
-building-osm-way-244856022 698d7fa0fc79 Dom, ul. Nadrzeczna 124
-building-osm-way-244856023 ee5a21e0a208 Dom, ul. Nadrzeczna 126
+building-osm-way-244856021 75b9a3763310 Dom, ul. Nadrzeczna 128
+building-osm-way-244856022 bf7931947b6a Dom, ul. Nadrzeczna 124
+building-osm-way-244856023 28f0565430d4 Dom, ul. Nadrzeczna 126
 building-osm-way-244856024 66653ebdcd59 Biały dom z wiatą, ul. Nadrzeczna 104
-building-osm-way-244856025 004435989345 Dom, ul. Nadrzeczna 120
+building-osm-way-244856025 ebf2a165095b Dom, ul. Nadrzeczna 120
 building-osm-way-244856026 14d26dbbcf8e Dom, ul. Nadrzeczna
 building-osm-way-244856027 614a6dff3a7c Miętowy dom z ostrym szczytem, ul. Nadrzeczna 110
 building-osm-way-244856029 9ab14adda426 Dom z drewnianym balkonem, ul. Nadrzeczna 118
@@ -1199,7 +1199,7 @@ building-osm-way-244856031 0874bd5dc0c0 Biały dom z balkonem nad wykuszem, ul. 
 building-osm-way-244856032 ccd4553cd063 Dom, ul. Nadrzeczna 110a
 building-osm-way-244856033 49f67a28800e Szopa z falistej blachy, ul. Nadrzeczna
 building-osm-way-244856034 70c0a1cb553d Dom, ul. Nadrzeczna 102
-building-osm-way-244856035 f7a2e7dd5436 Niedokończony dom z cegły, ul. Nadrzeczna 112
+building-osm-way-244856035 4f0b02cc689b Niedokończony dom z cegły, ul. Nadrzeczna 112
 building-osm-way-244856036 d445e0296442 Dom, ul. Nadrzeczna 132
 building-osm-way-244856037 633b0f541fac Musztardowy dom, ul. Nadrzeczna 115
 building-osm-way-244865335 dc8f110e3cc2 Hotel Warszawa, ul. Zdrojowa 1
@@ -1211,16 +1211,16 @@ building-osm-way-244868319 de44fc4ae97c Kamienica, Rynek Zygmunta Augusta 16
 building-osm-way-244868320 8b807f581f46 Kamienica, Rynek Zygmunta Augusta 14
 building-osm-way-244868321 1111b9251b07 Pałac na Wodzie (sanatorium), ul. Zarzecze 17B
 building-osm-way-244868322 6edb46bb21de Dwie kamienice, Rynek Zygmunta Augusta 15
-building-osm-way-244869341 06802f54efd6 Kamienica, Rynek Zygmunta Augusta 2
+building-osm-way-244869341 e2cc8dc248ce Kamienica, Rynek Zygmunta Augusta 2
 building-osm-way-244869342 209b26eae3b2 Dwa pawilony, Rynek Zygmunta Augusta 6
 building-osm-way-244869343 aa7148866400 Kamienica, Rynek Zygmunta Augusta 4
 building-osm-way-244869344 04f2687ce8f6 Kamienica (poczta), Rynek Zygmunta Augusta 3
 building-osm-way-244869345 e809e6c8a83c Kamienica, Rynek Zygmunta Augusta 5
 building-osm-way-244869487 ef7e6c33bb6b Kamienica sklepowa, Rynek Zygmunta Augusta 7
-building-osm-way-244870152 c473384ab47a Dom kultury i kamienica Rynek Zygmunta Augusta 10
+building-osm-way-244870152 d73b3a1a7008 Dom kultury i kamienica Rynek Zygmunta Augusta 10
 building-osm-way-244870153 560210d6a22a Dom kultury, dawny dom Rynek Zygmunta Augusta 9
 building-osm-way-244870154 2011f9415a8d Kamienica, Rynek Zygmunta Augusta 11 (róg Wojska Polskiego)
-building-osm-way-244870155 4851bfd8017a Kamienica, Rynek Zygmunta Augusta 10
+building-osm-way-244870155 3f1b927e22f6 Kamienica, Rynek Zygmunta Augusta 10
 building-osm-way-244870156 a9a9d34aa1e0 Kamienica, Rynek Zygmunta Augusta 8
 building-osm-way-244870387 2aff01dced6b Niski kremowy dom ze sklepem, Rynek Zygmunta Augusta 11b
 building-osm-way-244870388 176850e6badc Niski pomarańczowy dom ze sklepami, Rynek Zygmunta Augusta 11a
@@ -1234,7 +1234,7 @@ building-osm-way-244872039 40252dac8cf6 Kamienica, Rynek Zygmunta Augusta 33
 building-osm-way-244872933 2f62a38e2b04 Kamienica z cegły, Rynek Zygmunta Augusta 20 (róg Polnej)
 building-osm-way-244872934 5bc8e0c34d44 Dom parterowy, Rynek Zygmunta Augusta 19
 building-osm-way-244873559 dd9a8c0379fb Biurowiec i hotel, Rynek Zygmunta Augusta 27
-building-osm-way-244873563 aea73ab19c9e Kamienica, Rynek Zygmunta Augusta 28
+building-osm-way-244873563 b97d032db760 Kamienica, Rynek Zygmunta Augusta 28
 building-osm-way-244874001 e5a4401c635a Długi dom z białym szczytem, ul. Polna 2
 building-osm-way-244877264 32215015439e Biały dom z balkonem, ul. Kościelna 24
 building-osm-way-244877265 6cec8a619dce Budyneczek z łukowymi oknami przy bazylice, ul. Kościelna
@@ -1248,16 +1248,17 @@ building-osm-way-244877274 3b5b3b55d640 Pomarańczowobrązowy dom z balkonem, ul
 building-osm-way-244877275 ef535c568722 Ceglany dom z dwoma szczytami, ul. Kościelna 4A
 building-osm-way-244877277 2d3773d9df31 Biały dom z niebieskimi ramami, ul. Kościelna 2
 building-osm-way-244877278 f16fd7ac9ef6 Nowy biały budynek o ściętym narożniku, ul. Kościelna 18
-building-osm-way-244877279 bb95623d0832 Dom, ul. Kościelna 4
-building-osm-way-244877280 c112e0a3139e Dom, ul. Kościelna 32
+building-osm-way-244877279 07f851b12784 Dom, ul. Kościelna 4
+building-osm-way-244877280 e07961b103e5 Dom, ul. Kościelna 32
 building-osm-way-244877281 72cebac58722 Ruina domu w zaroślach, ul. Kościelna 16
 building-osm-way-244878095 5607e8e74468 Dom parafialny, ul. ks. Skorupki 8
 building-osm-way-244878096 d3934b2c1d62 Blok z ciemnym dachem w głębi, ul. ks. Skorupki 6
 building-osm-way-244878097 8a69aa1e28fe Czerwonobrązowa kamienica, ul. ks. Skorupki 10
 building-osm-way-244878098 dd9e6cb0fcb5 Plebania, ul. ks. Skorupki 4
-building-osm-way-244878099 7745f8262488 Drewniany dom na rogu, ul. ks. Skorupki 9
+building-osm-way-244878099 8e6aed506ae6 Drewniany dom na rogu, ul. ks. Skorupki 9
 building-osm-way-244878100 b562594b375e Ceglany dom parterowy z kolumnami, ul. Kościelna 5
 building-osm-way-244878101 a776493830e5 Ceglany dom parafialny, ul. ks. Skorupki 7
+building-osm-way-244878102 f43c6eac4b1a Dawny drewniany budynek plebanii, ul. ks. Skorupki
 building-osm-way-244878103 ee9c3d622654 Blok na osiedlu, ul. Kościelna 7
 building-osm-way-244878314 5fd34ef7c7e6 Dom z zielonym dachem, ul. ks. Skorupki 16
 building-osm-way-244878315 4579117f545e Jasnoszary domek, ul. ks. Skorupki 15
@@ -1297,7 +1298,7 @@ building-osm-way-244949308 f63d3aa6a015 Bank, ul. 3 Maja 13
 building-osm-way-244949309 1d841c5d92ff Bistro Ptyś, ul. 3 Maja 21
 building-osm-way-244949310 f9915dbeb1cc Kamienica, ul. 3 Maja 25
 building-osm-way-244949311 fcf620245fd4 Urząd, ul. 3 Maja 29
-building-osm-way-244949313 931b1aa36e1e Dom parterowy, ul. 3 Maja 35 (róg)
+building-osm-way-244949313 c0e60cd82edd Dom parterowy, ul. 3 Maja 35 (róg)
 building-osm-way-244949314 4ac8738355d6 Dom z wykuszami, ul. 3 Maja 23
 building-osm-way-244949315 74abb9a2e1d0 Dom parterowy, ul. 3 Maja 33
 building-osm-way-244949316 b519cfd957c7 Apteka, ul. 3 Maja 17
@@ -1347,8 +1348,8 @@ building-osm-way-245166335 d7ebd04b1c58 Dom ze sklepami, ul. Mostowa 1A
 building-osm-way-245166336 9da2b07a4246 Apteka, ul. Mostowa 1
 building-osm-way-245166337 69fc568e1828 Dom, ul. Mostowa 4
 building-osm-way-245166446 30c8ea141784 Dom drewniany ze sklepem, ul. Mostowa 6
-building-osm-way-245166447 0ee6a5a68359 Dom ze sklepami, ul. Mostowa 8
-building-osm-way-245166448 f5fbb169a914 Dom, ul. Mostowa 11
+building-osm-way-245166447 f8739263e259 Dom ze sklepami, ul. Mostowa 8
+building-osm-way-245166448 ce3d337867d1 Dom, ul. Mostowa 11
 building-osm-way-245166450 c1e72cc5a9e9 Dom z trzema wieżyczkami, ul. Nowomiejska 1
 building-osm-way-245170407 686999e5e591 Dom Turysty (Zajazd Hetman), ul. Sportowa 1
 building-osm-way-245171293 dd3ddcde7824 Duży sklep pod czerwoną dachówką, ul. Wojska Polskiego 28
@@ -1366,7 +1367,7 @@ building-osm-way-245272582 28533d634aae Szary nietynkowany dom z szerokim szczyt
 building-osm-way-245272583 1933d1889a98 Kremowy budynek z zielonym kominem na placu, ul. Tytoniowa 7
 building-osm-way-245272590 bbc18f6eca4b Szary blok szczytem do ulicy, ul. Norwida 1a
 building-osm-way-245272595 d7df1d463350 Kostka w dwóch połówkach z długim balkonem i szklaną nadbudówką, ul. Zacisze 3
-building-osm-way-245272596 fb633ea4182b Dawne koszary z dwiema ceglanymi wieżami, ul. 1 Pułku Ułanów Krechowieckich 13
+building-osm-way-245272596 79e0f9c99720 Dawne koszary z dwiema ceglanymi wieżami, ul. 1 Pułku Ułanów Krechowieckich 13
 building-osm-way-245272598 30a110ddde53 Szopy z pustaków, front od ulicy, ul. I Pułku Ułanów Krechowieckich
 building-osm-way-245272601 f5ca998a8877 Mały biały biurowiec między blokami, ul. Mickiewicza
 building-osm-way-245272605 fc4dc0db610a Dom z gankiem, ul. Kilińskiego 11
@@ -1388,7 +1389,7 @@ building-osm-way-245272653 ec0fb054ca26 Zielonkawy dom szczytem do ulicy, ul. Ko
 building-osm-way-245272654 6d73dcab3529 Budyneczek z malowidłem na ścianie, ul. Norwida
 building-osm-way-245272655 2897bd3d0cb3 Dawne koszary z żółtej cegły, ul. 1 Pułku Ułanów Krechowieckich 15
 building-osm-way-245272660 e4b81a0de5ba Dom z lukarnami, ul. Wojska Polskiego 39
-building-osm-way-245272661 baedb8f5ce36 Dawne koszary z dwiema ceglanymi wieżami, ul. 1 Pułku Ułanów Krechowieckich 3
+building-osm-way-245272661 44d7cf7c877f Dawne koszary z dwiema ceglanymi wieżami, ul. 1 Pułku Ułanów Krechowieckich 3
 building-osm-way-245272662 a403c8b1544f Willa, ul. Wojska Polskiego 37
 building-osm-way-245272663 ae618a33a591 Hala salonu maszyn rolniczych pod łukowym dachem, ul. Tytoniowa
 building-osm-way-245272664 da3bd1a9d396 Blok, ul. Wojska Polskiego 49a
@@ -1396,8 +1397,8 @@ building-osm-way-245272670 4802eca46d2b Koniec warsztatu z oknami z luksferów, 
 building-osm-way-245272671 3e2a791ed0df Yacht Klub Polski (Willa Prezydenta), Dąbek 6
 building-osm-way-245272672 aaff5e21b88e Blok, ul. Wojska Polskiego 43
 building-osm-way-245272675 e248e1a8e32a Zielonoszary dom handlowy, ul. Mickiewicza 33
-building-osm-way-245272681 59fca2936328 Wąska kamienica szczytem do ulicy przy Wojska Polskiego 37
-building-osm-way-245272682 a3e60a34defa Dawne koszary z ceglaną wieżą, ul. 1 Pułku Ułanów Krechowieckich 1
+building-osm-way-245272681 f3eb372cf9ee Wąska kamienica szczytem do ulicy przy Wojska Polskiego 37
+building-osm-way-245272682 0cf69679efec Dawne koszary z ceglaną wieżą, ul. 1 Pułku Ułanów Krechowieckich 1
 building-osm-way-245272687 26e1ffe0b1bd Salon z przeszkloną ścianą, ul. Tytoniowa 4
 building-osm-way-245272693 b7b140bfa148 Szopy z pustaków, dalsza część rzędu, ul. I Pułku Ułanów Krechowieckich
 building-osm-way-245272694 07d0a8d33047 Długi biały blok w brązowe pasy, ul. Norwida 15
@@ -1429,12 +1430,12 @@ building-osm-way-245275336 7c2b79d23b81 Szary blok z czerwonymi polami, ul. Osie
 building-osm-way-245470004 7fd840b6c8f1 Dom, ul. Mostowa 5
 building-osm-way-245470007 60538fd3b29c Dom, ul. Mostowa 9
 building-osm-way-245470010 b171ef3faadc Dom, ul. Mostowa 7
-building-osm-way-245471693 4d263e15d271 Dom z restauracją, ul. Mostowa 12
+building-osm-way-245471693 1b1a0a61b8cf Dom z restauracją, ul. Mostowa 12
 building-osm-way-245471694 566dbba02d03 Biało-śliwkowy dom ze sklepami i gontowym mansardem, ul. Mostowa 12h
 building-osm-way-245471696 af7c1f10d9cb Dom ze schodkowym szczytem, ul. Mostowa 12A
 building-osm-way-245471697 4564e17d7d60 Dom ze sklepem, ul. Mostowa 10
-building-osm-way-245474235 c61dbbd8fa4e Apteka, ul. Mostowa 12C
-building-osm-way-245474237 b08400bc09ae Niebieski dom (Cafe Słodziak), ul. Mostowa 12B
+building-osm-way-245474235 842a2f89fc87 Apteka, ul. Mostowa 12C
+building-osm-way-245474237 0129e9f000d6 Niebieski dom (Cafe Słodziak), ul. Mostowa 12B
 building-osm-way-245474242 0dba45976f5f Dom z trzema szczycikami i drewnianymi balkonami, ul. Mostowa 12i
 building-osm-way-245474388 90d87c593171 Dom ze sklepem, ul. Mostowa 18
 building-osm-way-245475056 59323d4705a9 Kamienica, ul. Mostowa 15 (róg)
@@ -1458,10 +1459,10 @@ building-osm-way-245481818 d379090881fa Dom z dwoma szczytami, ul. Nadrzeczna 19
 building-osm-way-245481819 d2b4f317e318 Dom z wykuszem i tarasem, ul. Nadrzeczna 6
 building-osm-way-245481820 4a3e5bbac1f8 Dom drewniany z gankiem, ul. Nadrzeczna 9
 building-osm-way-245481821 bcf284faf7d9 Dom drewniany z balkonem, ul. Nadrzeczna 8
-building-osm-way-245484520 d939285a5678 Dom bliźniaczy, ul. Nadrzeczna 28
+building-osm-way-245484520 d77619b3a54d Dom bliźniaczy, ul. Nadrzeczna 28
 building-osm-way-245484521 9753a72d0b70 Stary dom pod eternitem, ul. Nadrzeczna 42
 building-osm-way-245484522 49541f74d200 Dom z ciemnych bali, ul. Nadrzeczna 40
-building-osm-way-245484523 0c4130569228 Dom bliźniaczy, ul. Nadrzeczna 26
+building-osm-way-245484523 fd169e815c94 Dom bliźniaczy, ul. Nadrzeczna 26
 building-osm-way-245484546 9ca17298b2f7 Dom z ceglanymi narożami, ul. Nadrzeczna 42a
 building-osm-way-245768644 db32a1b018fc Pawilon osiedlowy, ul. Hoża 2A
 building-osm-way-245768645 a1e0d5d9e1ac Osiedlowy Dom Kultury, ul. Hoża 2B
@@ -1477,7 +1478,7 @@ building-osm-way-245772615 4294336df5f6 Dom z dwiema białymi wieżyczkami, ul. 
 building-osm-way-245772715 054c55365719 Stary parterowy dom, ul. Hoża 13
 building-osm-way-245772716 8adee6a03ec2 Żółty drewniany dom z podcieniem, ul. Hoża 17
 building-osm-way-245772717 6ee73787971e Dom z żółtej cegły, ul. Hoża 15
-building-osm-way-245774408 3090298ecc68 Dom w szeregu, ul. Jarzębinowa 10
+building-osm-way-245774408 95c8ab5007f7 Dom w szeregu, ul. Jarzębinowa 10
 building-osm-way-245774409 3f9319aaaa18 Dom w szeregu, ul. Jarzębinowa 8
 building-osm-way-245774410 515469d647e4 Dom w szeregu, ul. Jarzębinowa 6
 building-osm-way-245774411 e1aab58bd66c Dom w szeregu, ul. Jarzębinowa 2
@@ -1532,8 +1533,8 @@ building-osm-way-245848015 6237b3a0e2d4 Narożny dom z wieżyczką, ul. Wojska P
 building-osm-way-245848016 c884df20b11e Długi blok z lokalami na parterze, ul. Wilcza 2
 building-osm-way-245851907 1117a83f71dc Oliwkowy budynek ze sklepem pod grafitowym dachem, ul. Wojska Polskiego 40
 building-osm-way-245851909 43ddf299a77f Dom ze sklepami, ul. Wojska Polskiego 40A
-building-osm-way-245852381 a201ea467694 Dom z cegły, ul. Wojska Polskiego 38A
-building-osm-way-245852382 6774246aae36 Dom z cegły, ul. Wojska Polskiego 38B
+building-osm-way-245852381 69ceb55ffc5b Dom z cegły, ul. Wojska Polskiego 38A
+building-osm-way-245852382 8c015f2c924e Dom z cegły, ul. Wojska Polskiego 38B
 building-osm-way-245852698 fd551a1721fa Dom, ul. Wojska Polskiego 36
 building-osm-way-245852699 1731041f1a2b Drewniany dom, ul. Wojska Polskiego 38
 building-osm-way-245864589 6178f833b1b7 Willa, ul. Wojska Polskiego 34
@@ -1541,30 +1542,30 @@ building-osm-way-245865352 161becd84c52 Dom handlowy, ul. Wojska Polskiego 32
 building-osm-way-245865943 18db4f14dc8a Dom ze sklepem, ul. Wojska Polskiego 30A
 building-osm-way-245865945 19145dcd50cb Dom, ul. Wojska Polskiego 30
 building-osm-way-245866532 db9d363cc6d3 Długie skrzydło sklepu z zaokrąglonym wejściem, ul. Wojska Polskiego 30A
-building-osm-way-245867436 5a689f2c6bce Dom z wieżyczką, ul. Wojska Polskiego 29A
-building-osm-way-245867438 ce7dc202e88d Dom, ul. Wojska Polskiego 33
+building-osm-way-245867436 e02c657bc275 Dom z wieżyczką, ul. Wojska Polskiego 29A
+building-osm-way-245867438 43424c9da03e Dom, ul. Wojska Polskiego 33
 building-osm-way-245867439 cca737d17286 Dom, ul. Wojska Polskiego 33A
-building-osm-way-245867440 fe690c72cf16 Dom, ul. Wojska Polskiego 29
-building-osm-way-245867641 8e462b4ba6a6 Dom z cegły, ul. Wojska Polskiego 24
+building-osm-way-245867440 be7ac90f75d2 Dom, ul. Wojska Polskiego 29
+building-osm-way-245867641 0b3d0cba17a9 Dom z cegły, ul. Wojska Polskiego 24
 building-osm-way-245867642 6e385a53eaa2 Dom z cegły, ul. Wojska Polskiego 26
 building-osm-way-245868092 2ee1b7a428e2 Dom, ul. Wojska Polskiego 18
 building-osm-way-245868093 d8d7a4283404 Dom, ul. Wojska Polskiego 16
-building-osm-way-245868353 d48f636087b8 Dom ze sklepami, ul. Wojska Polskiego 23
-building-osm-way-245868354 a3038cb33ccb Dom ze sklepami, ul. Wojska Polskiego 21
+building-osm-way-245868353 636ee7fa846b Dom ze sklepami, ul. Wojska Polskiego 23
+building-osm-way-245868354 8447a77feace Dom ze sklepami, ul. Wojska Polskiego 21
 building-osm-way-245868497 692ac1563c5b Dom, ul. Wojska Polskiego 17
 building-osm-way-245868498 22db1350579a Dom ze sklepami, ul. Wojska Polskiego 19
-building-osm-way-245868880 0fd033d37a7a Dom w pnączach, ul. Wojska Polskiego 12 (róg)
-building-osm-way-245868881 1f1ce453e525 Dom, ul. Wojska Polskiego 14
-building-osm-way-245869186 bcee26fc71d3 Dom, ul. Wojska Polskiego 15
+building-osm-way-245868880 51e346063961 Dom w pnączach, ul. Wojska Polskiego 12 (róg)
+building-osm-way-245868881 b5067ee76805 Dom, ul. Wojska Polskiego 14
+building-osm-way-245869186 41c5380f88f0 Dom, ul. Wojska Polskiego 15
 building-osm-way-245869187 8d844d064119 Dom z noclegami i sklepami, ul. Wojska Polskiego 13
-building-osm-way-245869278 0d63fec48fcb Dom, ul. Wojska Polskiego 11
-building-osm-way-245869497 1f05e32954d0 Dom ze sklepami, ul. Wojska Polskiego 6
+building-osm-way-245869278 6767f8ca56fa Dom, ul. Wojska Polskiego 11
+building-osm-way-245869497 78367d4affdf Dom ze sklepami, ul. Wojska Polskiego 6
 building-osm-way-245869498 d4eeff31ffc3 Narożna kamienica z łukowymi szczytami i podcieniami, ul. Wojska Polskiego 8
 building-osm-way-245869499 00b4aed70b51 Dom na rogu z balkonem, ul. Wojska Polskiego 4
 building-osm-way-245870128 05bfc088171d Dom ze sklepem, ul. Wojska Polskiego 9
 building-osm-way-245870129 50999f3f9ae0 Dom, ul. Wojska Polskiego 7
 building-osm-way-245870195 00b6011a0066 Dom narożny z apteką, ul. Wojska Polskiego 2A
-building-osm-way-245870353 625113642ddf Kamienica, ul. Wojska Polskiego 1
+building-osm-way-245870353 b9f66ecac2d5 Kamienica, ul. Wojska Polskiego 1
 building-osm-way-245877212 7eabe03645eb Dom, ul. 3 Maja 55
 building-osm-way-245877213 c207485e725a Dom, ul. 3 Maja 63
 building-osm-way-245877214 094298c7f758 Dom, ul. 3 Maja 61
@@ -1574,7 +1575,7 @@ building-osm-way-245877217 6da5dc427da6 Kamienica, ul. 3 Maja 51
 building-osm-way-245877218 29ce14a68076 Dom z cegły, ul. 3 Maja 49
 building-osm-way-245877674 721f505e9eb9 Dom, ul. 3 Maja 45
 building-osm-way-245877675 25f1b0dac760 Gmach, ul. 3 Maja 43
-building-osm-way-245877676 cd600d39974f Dom, ul. 3 Maja 47
+building-osm-way-245877676 b765de09af67 Dom, ul. 3 Maja 47
 building-osm-way-245880074 2eccf7a441e7 Zakład Ubezpieczeń Społecznych, ul. Hoża 8
 building-osm-way-245882882 a7b22a80e87b Stary biały dom, ul. Młyńska 10
 building-osm-way-245882884 7390f582bf09 Dom z żółtej cegły, ul. Młyńska 4
@@ -1586,7 +1587,7 @@ building-osm-way-245882900 ee4926bde45e Narożna kamienica z wykuszem, ul. Mły�
 building-osm-way-245882903 dba7406ef06f Niski dom z ceglanym kominem, ul. Młyńska 2
 building-osm-way-245882909 1f0162bb464f Dom obsługi śluzy Augustów, ul. 29 Listopada 3
 building-osm-way-245882912 20533618709d Żółty dom z gankiem, ul. Młyńska 5A
-building-osm-way-245882915 c59affadd188 Kremowy dom ze schodami, ul. Młyńska 6
+building-osm-way-245882915 bf6ea13cfef6 Kremowy dom ze schodami, ul. Młyńska 6
 building-osm-way-245882917 dc3cc750fe5f Drewniany dom w dwóch barwach, ul. Młyńska 17
 building-osm-way-245882920 442613fd8a5c Szary dom z tarasem, ul. Młyńska 7A
 building-osm-way-245882922 e290a238136d Szarobrązowy dom, ul. Młyńska 12
@@ -1644,7 +1645,7 @@ building-osm-way-245895266 efc9982d51ac Dom obrośnięty winobluszczem, ul. Sien
 building-osm-way-245895267 e572750e6d6d Dom w surowym tynku, ul. Sienkiewicza 25
 building-osm-way-245895269 6ef3cd74f32b Dom dwurodzinny z gankiem i tarasem, ul. Sienkiewicza 18
 building-osm-way-245895271 1892ab195763 Dom, ul. Sienkiewicza 28 (przy rondzie)
-building-osm-way-245895275 b21dd391ae0c Dom dwurodzinny (wschodnia połowa), ul. Sienkiewicza 21
+building-osm-way-245895275 082970bd83ae Dom dwurodzinny (wschodnia połowa), ul. Sienkiewicza 21
 building-osm-way-245895954 3ea6b91eaa30 Dom z szerokim balkonem, ul. Sienkiewicza 15A
 building-osm-way-245895955 ff626bffb808 Dom z półszczytami, ul. Sienkiewicza 2 (róg Kilińskiego)
 building-osm-way-245895957 51d4f8f4581d Dom z frontonikami nad oknami, ul. Sienkiewicza 1
@@ -1666,7 +1667,7 @@ building-osm-way-245936022 fb6fb511bc6e Dom wielorodzinny z loggią, ul. Kilińs
 building-osm-way-245946319 ece543ef9626 Pusta działka, ul. Kilińskiego 15 (dom rozebrany)
 building-osm-way-245946320 10a1dbdc26b7 Niski szary dom ze skośnym dachem, za ul. Kilińskiego 21
 building-osm-way-245946321 5037ed1a3254 Dom drewniany, ul. Kilińskiego 19A
-building-osm-way-245946322 b9a6ce1dbbb3 Dom drewniany, ul. Kilińskiego 18
+building-osm-way-245946322 3f19deebb23a Dom drewniany, ul. Kilińskiego 18
 building-osm-way-245946323 eb8c54bcfe15 Przedszkole nr 4, ul. Kilińskiego 10A
 building-osm-way-245946324 378e2388d1df Dom drewniany, ul. Kilińskiego 20
 building-osm-way-245946325 1349985398f3 Dom, ul. Kilińskiego 19
@@ -1690,7 +1691,7 @@ building-osm-way-245946821 584af676c99b Dom, ul. Rybacka 12
 building-osm-way-245948018 23929d51fc76 Bladożółty dom z jednym oknem od ulicy, ul. Rybacka 28
 building-osm-way-245948023 c91353128d06 Dom, ul. Rybacka 14
 building-osm-way-245948025 9a5e08f0de3a Nowy dom, ul. Rybacka 18
-building-osm-way-245948026 f296fa8647f1 Dom, ul. Rybacka 16
+building-osm-way-245948026 4cea18b8da07 Dom, ul. Rybacka 16
 building-osm-way-245948028 7aa69dc06fe7 Dom, ul. Rybacka 18A
 building-osm-way-245948030 81ce498aa401 Dom, ul. Rybacka 26
 building-osm-way-245948032 14b8e3ad40b7 Dom, ul. Rybacka 24
@@ -1706,7 +1707,7 @@ building-osm-way-246134064 259d1efb326a Dom z usługami, ul. Sucharskiego 9
 building-osm-way-246137680 5f9a153f391a Blok pod czerwonym dachem, ul. Obrońców Westerplatte 15
 building-osm-way-246137953 9873659352ce Blok z czerwonym dachem, ul. Obrońców Westerplatte 11
 building-osm-way-246137954 c390d7203a77 Blok z czerwonym dachem, ul. Obrońców Westerplatte 13
-building-osm-way-246273158 8504ba9e6799 Dom, ul. Wybickiego 27
+building-osm-way-246273158 bca27b79a820 Dom, ul. Wybickiego 27
 building-osm-way-246273159 9c42b9fc270d Dom, ul. Wybickiego
 building-osm-way-246273160 90d3e686ae54 Dom, ul. Wybickiego 11
 building-osm-way-246273161 7f2d3b81ff35 Brązowy dom w kremowych ramkach nad rzeką, ul. Legionów 1
@@ -1754,7 +1755,7 @@ building-osm-way-246275664 95004628c3bc Szara połowa bliźniaka z łukowym szcz
 building-osm-way-246276658 a5b6ce21fd95 Beżowa połowa bliźniaka z czerwonym szczytem, ul. Ramotowskiego 14
 building-osm-way-246276659 724ea2b1b719 Różowa połowa bliźniaka ze spiczastym szczytem, ul. Ramotowskiego 16
 building-osm-way-246278257 d4fc3dc5d765 Biały dom ze szczytem i ciemnym balkonem, ul. Ramotowskiego 20b
-building-osm-way-246278258 f7e8dd3156ae Połowa młodszego bliźniaka pod brązową dachówką, ul. Ramotowskiego 20d
+building-osm-way-246278258 0dd5f63bbaf5 Połowa młodszego bliźniaka pod brązową dachówką, ul. Ramotowskiego 20d
 building-osm-way-246278259 da4410915479 Szara połowa bliźniaka z balkonem, ul. Ramotowskiego 22
 building-osm-way-246278261 918587c4c7cf Kremowa połowa bliźniaka z dwoma balkonami, ul. Ramotowskiego 11
 building-osm-way-246278262 158a2871efef Musztardowa połowa bliźniaka, ul. Ramotowskiego 18
@@ -1782,7 +1783,7 @@ building-osm-way-246282069 80830d05bf40 Dom w drugim rzędzie pod stromym dachem
 building-osm-way-246282070 597cd03b9b6c Szary dom pod płaskim dachem, ul. Ustronie 4
 building-osm-way-246282071 17d1cbeb6398 Szary dom z balkonem na filarach, ul. Ustronie 10
 building-osm-way-246282072 5e253bca9b84 Żółty dom z różowymi pasami i ostrym szczytem, ul. Ustronie 8
-building-osm-way-246282073 556a1c4afcd4 Kremowy dom na ceglanym cokole, ul. Ustronie 2
+building-osm-way-246282073 284b208976ee Kremowy dom na ceglanym cokole, ul. Ustronie 2
 building-osm-way-246282074 b1d939b27c64 Szarobeżowy dom pod czerwonym dachem, ul. Ustronie 1
 building-osm-way-246282075 5d74138114a6 Dom z czterema balkonowymi drzwiami, ul. Ustronie 3
 building-osm-way-246282132 2f16c29d5eb2 Szary dom z wnęką balkonową, ul. Ustronie 18
@@ -1831,14 +1832,14 @@ building-osm-way-246795843 32c55fd37d41 Dom, ul. Nad Nettą 3
 building-osm-way-246795844 264d54db82d1 Dom, ul. Nad Nettą 4
 building-osm-way-246795845 aac2b83201d3 Dom, ul. Nad Nettą 20
 building-osm-way-246795846 44e26cb4055b Dom, ul. Nad Nettą 21
-building-osm-way-246795848 92d290440bde Dom, ul. Nad Nettą 15
+building-osm-way-246795848 c570f91b50f8 Dom, ul. Nad Nettą 15
 building-osm-way-246795849 8c5f1d346177 Dom, ul. Nad Nettą 14
 building-osm-way-246795850 7ef9987660e8 Dom, ul. Nad Nettą 8
 building-osm-way-246795851 c23d78a8bff5 Dom z czerwonymi wiatrownicami, ul. Nad Nettą 2
-building-osm-way-246795852 9d18325638d1 Dom, ul. Nad Nettą 13
+building-osm-way-246795852 2e7ce03114ad Dom, ul. Nad Nettą 13
 building-osm-way-246795853 adc54ccd5c53 Dom, ul. Nad Nettą 22
-building-osm-way-246795854 7cdc0ef801ae Dom, ul. Nad Nettą 11
-building-osm-way-246795855 584d7d74c52d Dom, ul. Nad Nettą 18
+building-osm-way-246795854 81cb047f00dd Dom, ul. Nad Nettą 11
+building-osm-way-246795855 66f1f3bc0479 Dom, ul. Nad Nettą 18
 building-osm-way-246795856 d438662b29b2 Dom, ul. Nad Nettą 5
 building-osm-way-246795857 6eb5ea8683b3 Dom, ul. Nad Nettą 17
 building-osm-way-246795858 a91bc1c9c45f Dom, ul. Nad Nettą 19
@@ -1851,8 +1852,8 @@ building-osm-way-246796190 ae136593ffbb Pomarańczowy dom z dwiema loggiami i cz
 building-osm-way-246796191 8f27f0cfc8c8 Niski kremowy dom pod jasnoniebieską blachą, ul. Nadbrzeżna 23
 building-osm-way-246796192 f92c0502cdb5 Prawa połowa kremowego bliźniaka z oranżerią, ul. Nadbrzeżna 15
 building-osm-way-246796193 39587388e6c1 Lewa połowa kremowego bliźniaka z czerwonymi szczytami, ul. Nadbrzeżna 13
-building-osm-way-246799382 2aa3fa41a7b4 Biało-żółty dom z długim balkonem, ul. Sadowa 2
-building-osm-way-246799383 4da727a98d6d Beżowy dom pod brązową blachą, ul. Zakątek 5
+building-osm-way-246799382 d96f6075d0a7 Biało-żółty dom z długim balkonem, ul. Sadowa 2
+building-osm-way-246799383 63f8258798a8 Beżowy dom pod brązową blachą, ul. Zakątek 5
 building-osm-way-246799384 e8fecf4619bd Biały dom za skrzyżowaniem, ul. Nowomiejska 84
 building-osm-way-246799385 ef9e6ab428a8 Brzoskwiniowy dom z wykuszem i balkonem, ul. Zakątek 7
 building-osm-way-246799386 4043db61bd1d Biały dom pod wiśniową dachówką, ul. Cicha 11
@@ -1880,7 +1881,7 @@ building-osm-way-247010344 344c3fc5d97d Narożny dom handlowy z łukową ścian�
 building-osm-way-247010345 72f801635d56 Pawilon targowy z białej blachy na niebieskich słupach, ul. Targowa
 building-osm-way-247011212 5b5613fb0a85 Pawilon z zygzakowatym dachem, ul. Nowomiejska 3
 building-osm-way-247011725 f36da5619ce4 Biały dom z płaskim dachem, ul. Nowomiejska 4
-building-osm-way-247011728 656c68ba63fa Szary dom z kwiatami na tarasie, ul. Nowomiejska 2
+building-osm-way-247011728 cf721c533e48 Szary dom z kwiatami na tarasie, ul. Nowomiejska 2
 building-osm-way-247011730 bee979466a9d Biały dom w głębi podwórza, ul. Nowomiejska 10
 building-osm-way-247011733 11c1702b99f3 Żółty dom z brązowymi oknami, ul. Nowomiejska 14
 building-osm-way-247011735 36c9d83c17c4 Biały dom z czerwonym balkonem, ul. Nowomiejska 20
@@ -1910,11 +1911,11 @@ building-osm-way-247012532 7b741f423c9a Dom z balkonem i trzema szczytami, ul. W
 building-osm-way-247013777 81de0bed425c Biały dom w ciemnych deskach, ul. Nowomiejska 36
 building-osm-way-247013780 5f273b432e22 Rudy drewniany dom na rogu Kwaśnej, ul. Nowomiejska 33
 building-osm-way-247013782 d9d71240503e Biały długi dom z dwoma kominami, ul. Nowomiejska 23
-building-osm-way-247013784 91f86d4307f3 Szary dom z zadaszonym tarasem, ul. Nowomiejska 24
+building-osm-way-247013784 49437dc53a2e Szary dom z zadaszonym tarasem, ul. Nowomiejska 24
 building-osm-way-247013787 801de118ca98 Różowy dom z kwietnym tarasem, ul. Nowomiejska 42
 building-osm-way-247013790 725d27ab0715 Dom zakonny Sióstr Loretanek, ul. Nowomiejska 22
 building-osm-way-247013792 e45b04f45296 Złocisty drewniany dom z rzeźbionym wejściem, ul. Nowomiejska 26
-building-osm-way-247013795 055573ecd905 Brzoskwiniowy dom z bluszczem, ul. Nowomiejska 21
+building-osm-way-247013795 28c869776043 Brzoskwiniowy dom z bluszczem, ul. Nowomiejska 21
 building-osm-way-247013798 5df6897da169 Biały dom z garażem w piwnicy, ul. Nowomiejska 37
 building-osm-way-247013801 e35c73305927 Brunatny dom z pomarańczowymi oknami, ul. Nowomiejska 32
 building-osm-way-247013804 4271b7d85787 Kremowy dom z płaskim gankiem, ul. Nowomiejska 35
@@ -1947,28 +1948,28 @@ building-osm-way-247013879 92b303254123 Połowa bliźniaka z bordowym cokołem, 
 building-osm-way-247013882 956da1b005ac Nietynkowana połowa bliźniaka, ul. Chwalczewskiego 8
 building-osm-way-247013884 0ebdd19c1f2a Dom z białymi kolumnami, ul. Nowomiejska 25
 building-osm-way-247013887 6c16550becae Ochrowa połowa bliźniaka, ul. Chwalczewskiego 3
-building-osm-way-247014220 d52b23086154 Szary dom z naczółkowym dachem, ul. Nowomiejska 52
+building-osm-way-247014220 37d514607755 Szary dom z naczółkowym dachem, ul. Nowomiejska 52
 building-osm-way-247014221 e58c10bc6f66 Dom zarośnięty winobluszczem, ul. Nowomiejska 54
 building-osm-way-247014222 ce26195aa0d5 Kremowy dom za sosnami, ul. Nowomiejska 48
 building-osm-way-247014223 621a5a52d008 Żółty dom z długim balkonem, ul. Nowomiejska 52A
 building-osm-way-247014226 c437c5dc1796 Brunatny dom z drewnianą werandą, ul. Nowomiejska 50
 building-osm-way-247014942 7a53af969d76 Biały dom z brązowym balkonem, ul. Nowomiejska 56
 building-osm-way-247016038 2daf03a1a7f8 Stary dom na rogu Dąbrowskiego, ul. Nowomiejska 64
-building-osm-way-247016043 7e504decae78 Szarobrązowy dom z kratą w romby, ul. Nowomiejska 51
+building-osm-way-247016043 7781f36e0edf Szarobrązowy dom z kratą w romby, ul. Nowomiejska 51
 building-osm-way-247016046 ef3c6ff2ea24 Drewniany dom pod falistym dachem, ul. Nowomiejska 47
 building-osm-way-247016049 20bcf29ec0ae Szary dom z drewnianą lukarną, ul. Nowomiejska 58
 building-osm-way-247016051 e950338880c9 Niski biały dom z brązowymi polami między oknami, ul. Dąbrowskiego
-building-osm-way-247016054 1429603c1ea7 Prawa połowa drewnianego bliźniaka, ul. Nowomiejska 62
+building-osm-way-247016054 9717f3b0557c Prawa połowa drewnianego bliźniaka, ul. Nowomiejska 62
 building-osm-way-247016056 b9c5e31acebb Beżowy dom z tarasem nad werandą, ul. Nowomiejska 43
 building-osm-way-247016059 1706afdf1d0d Dom z drewnianą lukarną i wielkim kominem, ul. Nowomiejska 60
 building-osm-way-247016061 f653a17a5bea Dom z dwoma ukwieconymi balkonami, ul. Nowomiejska 45
 building-osm-way-247016063 862d3a374a5a Biały dom z szarym pasem okien, ul. Nowomiejska 49
 building-osm-way-247017170 8a24f27712e1 Biały dom z balkonem pod szczytem, ul. Nowomiejska 76
-building-osm-way-247017171 2544d338cd52 Biało-szara połowa bliźniaka z tarasem, ul. Nowomiejska 68
+building-osm-way-247017171 43da5fab3524 Biało-szara połowa bliźniaka z tarasem, ul. Nowomiejska 68
 building-osm-way-247017172 665f3d9b4a39 Biała połowa bliźniaka z tarasem, ul. Nowomiejska 70
 building-osm-way-247017174 84ce164871d0 Niski dom w głębi działki, ul. Nowomiejska 61
-building-osm-way-247017178 d2f5b4adbcc6 Wysoki żółty dom z dwoma balkonami, ul. Nowomiejska 65
-building-osm-way-247017179 69876b0d1fee Ceglasty dom z trójkątnym szczytem, ul. Nowomiejska 63
+building-osm-way-247017178 cb687c064b3b Wysoki żółty dom z dwoma balkonami, ul. Nowomiejska 65
+building-osm-way-247017179 d230eeec3820 Ceglasty dom z trójkątnym szczytem, ul. Nowomiejska 63
 building-osm-way-247017181 ad2fa8f9545a Biały dom w szare pasy, ul. Nowomiejska 80
 building-osm-way-247017182 783c08805668 Czerwonobrunatny dom z przeszkloną werandą, ul. Nowomiejska 66
 building-osm-way-247017186 482359b0bb40 Błękitny dom pod zielonym dachem, ul. Nowomiejska 74
@@ -1977,14 +1978,14 @@ building-osm-way-247017189 70f2dbc58717 Dom z kwiatami na balkonie i szczytem do
 building-osm-way-247017190 0e6f0adee3d9 Prawa połowa kremowego bliźniaka, ul. Nowomiejska 57
 building-osm-way-247017194 b3460448d140 Biały dom z dwoma balkonami, ul. Nowomiejska 82
 building-osm-way-247017958 897bc5a22414 Żółty domek z trzema oknami w dachu, ul. Nowomiejska 81
-building-osm-way-247017959 e347c3737fc1 Szary dom z żeliwnym balkonem, ul. Nowomiejska 73
+building-osm-way-247017959 04f42de1fc1d Szary dom z żeliwnym balkonem, ul. Nowomiejska 73
 building-osm-way-247017960 5b96f692525d Kremowy dom w rdzawe pasy, ul. Nowomiejska 77
 building-osm-way-247017961 30fda0152837 Filia Miejskiej Biblioteki Publicznej, ul. Nowomiejska 100A
 building-osm-way-247017963 e1fa7cab55c0 Dom z białej cegły z długimi balkonami, ul. Nowomiejska 94
 building-osm-way-247017965 1a0a13b0c5ed Kremowy dom na rogu Dąbrowskiego, ul. Nowomiejska 92
 building-osm-way-247017967 83ca662ea2b8 Dom w jasnych poziomych panelach, ul. Nowomiejska 69
 building-osm-way-247017968 301b1fc9666e Długi dom z balkonem na środku, ul. Nowomiejska 79
-building-osm-way-247017969 4c6455947d28 Drewniany dom na kamiennym cokole, ul. Nowomiejska 90
+building-osm-way-247017969 b128aa0c26b8 Drewniany dom na kamiennym cokole, ul. Nowomiejska 90
 building-osm-way-247017970 a378f3b3bdc0 Złocisty drewniany dom, ul. Nowomiejska 98
 building-osm-way-247017971 66cd490fedb6 Biały dom za tujami, ul. Nowomiejska 88
 building-osm-way-247017972 8e53ec38b2a7 Biały dom za strzelistym świerkiem, ul. Nowomiejska 71
@@ -2008,11 +2009,11 @@ building-osm-way-247029918 4d5f714869c8 Biały dom z kamiennymi narożami, ul. N
 building-osm-way-247029919 ae545eaa0c8e Biały dom z krytym balkonem, ul. Nowomiejska 122
 building-osm-way-247029921 1f37d22d4ed1 Kremowy dom z dwoma szczytami, ul. Nowomiejska 83
 building-osm-way-247029922 a6b984805507 Drewniany dom w bluszczu, ul. Nowomiejska 91
-building-osm-way-247029923 7c667badd20d Stary dom w trakcie remontu, ul. Nowomiejska 85
+building-osm-way-247029923 cc3e5828fbf0 Stary dom w trakcie remontu, ul. Nowomiejska 85
 building-osm-way-247029924 93a083a524fd Kremowy dom pod zielonym dachem, ul. Nowomiejska 95
 building-osm-way-247029925 e053521b8cb8 Jasny dom z oliwkowym dachem, ul. Nowomiejska 124
 building-osm-way-247029926 7ff46911b473 Dom pod niebieskim dachem, ul. Nowomiejska 89
-building-osm-way-247029927 82b5f7519d41 Kremowy dom z garażem pod tarasem, ul. Nowomiejska 103
+building-osm-way-247029927 d83425657c55 Kremowy dom z garażem pod tarasem, ul. Nowomiejska 103
 building-osm-way-247029928 599899ef2c56 Kremowy bliźniak z wielkim zadaszonym balkonem, ul. Nowomiejska 101
 building-osm-way-247029929 c9b176e85f50 Oliwkowy drewniany dom z gankiem, ul. Nowomiejska 126
 building-osm-way-247029930 f248e20b1b37 Szary dom w pionowych deskach, ul. Nowomiejska 104
@@ -2028,12 +2029,12 @@ building-osm-way-247030784 1560aee6c36f Lewa połowa wysokiego żółtego domu, 
 building-osm-way-247030786 3a82e3ccece9 Biały dom za wysokim żywopłotem, ul. Nowomiejska 119
 building-osm-way-247030788 ac64b1bdde9f Beżowy dom z długim balkonem i schodami, ul. Nowomiejska 115
 building-osm-way-247030790 dda5e106803e Budynek na podwórzu, ul. Nowomiejska 117A
-building-osm-way-247030793 6e93b9a3a4a6 Biały dom z wystawką pod lasem, ul. Nowomiejska 134
-building-osm-way-247030795 600fbeafb842 Pensjonat pod czerwonym dachem, ul. Nowomiejska 107
-building-osm-way-247030799 5fdd19fe766c Kremowy dom w brązowe pasy, ul. Nowomiejska 113
+building-osm-way-247030793 0ffc002ff55e Biały dom z wystawką pod lasem, ul. Nowomiejska 134
+building-osm-way-247030795 d9e868c45673 Pensjonat pod czerwonym dachem, ul. Nowomiejska 107
+building-osm-way-247030799 b891881fe9eb Kremowy dom w brązowe pasy, ul. Nowomiejska 113
 building-osm-way-247030802 86c68e493680 Różowo-biały dom z drewnianym balkonem, ul. Nowomiejska 132
 building-osm-way-247156415 2cecfd86a67d Dom, ul. Żeglarska 15
-building-osm-way-247156416 851729d7c443 Dom, ul. Żeglarska 12
+building-osm-way-247156416 3c8cf0b124fe Dom, ul. Żeglarska 12
 building-osm-way-247156417 6be7b4a9b2a6 Dom, ul. Żeglarska 2
 building-osm-way-247156418 ee41962fd23e Jasnoszary dom z krytym balkonem, ul. Żeglarska 25
 building-osm-way-247156419 b43efaa72387 Stary biały dom pod eternitem, ul. Żeglarska 16
@@ -2092,7 +2093,7 @@ building-osm-way-247159132 08ee2678c923 Jasnoszara kostka z balkonem i schodami,
 building-osm-way-247159133 577ee02f7e50 Dom z białej cegły z długimi balkonami, ul. Złota 5
 building-osm-way-247159134 333b69b4ce0e Dom w jasnych listwach na ceglanym cokole, ul. Złota 13
 building-osm-way-247159135 39aac44dba3f Szary dom z szerokim czarnym szczytem, ul. Złota 11
-building-osm-way-247159924 2a61ee6ccb25 Biały dom pod brązową dachówką z dużym szczytem, przy ul. Ukośnej (bez numeru)
+building-osm-way-247159924 189651c6c4a0 Biały dom pod brązową dachówką z dużym szczytem, przy ul. Ukośnej (bez numeru)
 building-osm-way-247159925 80bb0c1dbddb Bliźniak, część z jasną ścianą, ul. Złota 14
 building-osm-way-247159927 1965f0d9bd85 Domek z białą sienią, ul. Ukośna 6
 building-osm-way-247159929 e470ed763062 Biały dom z rzeźbionym balkonem, ul. Orzeszkowej 1
@@ -2292,14 +2293,14 @@ building-osm-way-247397613 a007346c2e0a Dom, ul. Armii Krajowej 20
 building-osm-way-247397614 f15c41ae2d86 Dom, ul. Armii Krajowej 7
 building-osm-way-247397615 c83037d05428 Dom, ul. Armii Krajowej 16a
 building-osm-way-247397616 76bde1f079d1 Dom, ul. Armii Krajowej 26
-building-osm-way-247397617 e3d59f5a1684 Dom, ul. Armii Krajowej 22
+building-osm-way-247397617 f8cd70f7d16d Dom, ul. Armii Krajowej 22
 building-osm-way-247397618 cb3def7b47bf Dom, ul. Armii Krajowej 15
 building-osm-way-247397619 6fde899e48b7 Dom, ul. Armii Krajowej 4
 building-osm-way-247397620 582e3fc04b4a Karczma Kaktusik, ul. 29 Listopada 2
 building-osm-way-247397621 c31d55f399ef Dom, ul. Armii Krajowej 6
 building-osm-way-247397622 95f12254d2d2 Dom, ul. Armii Krajowej 28
 building-osm-way-247397623 34ad15776b2b Dom, ul. Armii Krajowej 9
-building-osm-way-247397624 f5be2edc9a4a Dom, ul. Armii Krajowej 2
+building-osm-way-247397624 b4c3cfee7c90 Dom, ul. Armii Krajowej 2
 building-osm-way-247397625 2c528b5ddfab Dom, ul. Armii Krajowej 11
 building-osm-way-247397626 0915f447f191 Blok w czerwone i grafitowe pola, ul. 29 Listopada 20
 building-osm-way-247397627 507be1f7aa80 Dom, ul. Armii Krajowej 13
@@ -2318,7 +2319,7 @@ building-osm-way-247397640 befa320356fa Blok, ul. 29 Listopada 18
 building-osm-way-247399578 52dfcd67017f Dom, ul. Marii Konopnickiej 4a
 building-osm-way-247399579 868f9a0e62d9 Dom, ul. Marii Konopnickiej 2
 building-osm-way-247399580 c627e5a85ab6 Dom w szarych deskach pod wysokim dachem, ul. Marii Konopnickiej 2a
-building-osm-way-247399581 6d264e743000 Jasny dom z panelami na dachu, ul. Marii Konopnickiej 4
+building-osm-way-247399581 e8b78699a1a1 Jasny dom z panelami na dachu, ul. Marii Konopnickiej 4
 building-osm-way-247399582 27f67d705ba7 Dom, ul. Marii Konopnickiej 1a
 building-osm-way-247399583 60e3b5df68b5 Dom, ul. Marii Konopnickiej 3a
 building-osm-way-247399584 f6a5cf201fac Niski budynek szczytem do ulicy, ul. Marii Konopnickiej 7
@@ -2355,7 +2356,7 @@ building-osm-way-247401265 089f3c34c90b Dom biało-grafitowy, ul. Portowa 46
 building-osm-way-247401266 538b2215cefa Dom, ul. Portowa 60
 building-osm-way-247401267 820d0942302b Dom w budowie, ul. Portowa 48
 building-osm-way-247401268 d9ddc8844730 Dom, ul. Portowa 58
-building-osm-way-247401269 042752c4dca2 Dom z loggiami, ul. Portowa 62
+building-osm-way-247401269 ec346e3715ec Dom z loggiami, ul. Portowa 62
 building-osm-way-247401270 2049e80e2194 Dom, ul. Portowa 42
 building-osm-way-247401271 8fc5902886ed Dom, ul. Portowa
 building-osm-way-247401272 39fd6533cfb6 Dom, ul. Portowa 52
@@ -2387,7 +2388,7 @@ building-osm-way-247402158 25ee16417319 Dom, ul. Kasztanowa
 building-osm-way-247402162 2476f58c82ff Dom, ul. Kasztanowa 20
 building-osm-way-247402165 b5b308468181 Dom drewniany za sztachetami, ul. Kasztanowa 14
 building-osm-way-247402168 ed8dce59a976 Dom, ul. Kasztanowa
-building-osm-way-247402171 02ef93845950 Dom, ul. Kasztanowa 18
+building-osm-way-247402171 4abe54d9bbcf Dom, ul. Kasztanowa 18
 building-osm-way-247403323 80d16e585c1e Biały dom za czerwoną bramą, ul. Kasztanowa 36
 building-osm-way-247403324 b10283212e08 Dom, ul. Kasztanowa
 building-osm-way-247403325 aa4eabe25132 Dom w kremowych deskach, ul. Kasztanowa 38
@@ -2422,12 +2423,12 @@ building-osm-way-247403354 ca6eb33ff551 Dom w białych deskach z wykuszem, ul. K
 building-osm-way-247403355 91fe7c451331 Dom, ul. Kasztanowa
 building-osm-way-247403356 e569ccab5515 Dom, ul. 29 Listopada 17
 building-osm-way-247403628 0a2df1b64ee0 Dom bliźniaczy, ul. Partyzantów 8B
-building-osm-way-247403629 442aa6398db9 Połowa niskiego bliźniaka, ul. Partyzantów 22
+building-osm-way-247403629 9eea4d53b275 Połowa niskiego bliźniaka, ul. Partyzantów 22
 building-osm-way-247403630 c6e382017b49 Dom w miodowych deskach, ul. Partyzantów 18
 building-osm-way-247403631 3cecfb3118c3 Szary dom drewniany ze szczytem, ul. Partyzantów 10
 building-osm-way-247403632 2db18bacda6c Połowa niskiego bliźniaka, ul. Partyzantów 22a
 building-osm-way-247403634 01d7fb1a1aaa Willa z gankiem na kolumnach, ul. Partyzantów 12
-building-osm-way-247403636 7b8f4d9db8e7 Dom, ul. Partyzantów 10a
+building-osm-way-247403636 3c7a38196f2c Dom, ul. Partyzantów 10a
 building-osm-way-247403639 829a637fdf99 Brązowy dom drewniany z facjatą, ul. Partyzantów 24
 building-osm-way-247403641 eb907fd56fe2 Dom, ul. Partyzantów 8a
 building-osm-way-247403643 9f08f79c2d2f Dom, ul. Partyzantów 4
@@ -2438,7 +2439,7 @@ building-osm-way-247403653 b5f11278163e Żółty dom drewniany z werandą, ul. P
 building-osm-way-247403656 2475612e3f54 Ciemnoczerwony dom drewniany, ul. Partyzantów 20
 building-osm-way-247403660 9c292b6a1832 Dom, ul. Partyzantów 16
 building-osm-way-247404170 7af0f4a6a741 Długi dom drewniany, ul. Partyzantów 36
-building-osm-way-247404171 8679e21e2905 Dom w bursztynowych deskach, ul. Partyzantów 32
+building-osm-way-247404171 8c088c00d503 Dom w bursztynowych deskach, ul. Partyzantów 32
 building-osm-way-247404172 174adc78742c Dom, ul. Partyzantów
 building-osm-way-247404173 43654e72236d Dom z oszkloną werandą, ul. Partyzantów 26
 building-osm-way-247404174 0bb473f087ea Dom, ul. Partyzantów 34
@@ -2456,7 +2457,7 @@ building-osm-way-247405243 53110a2b6b11 Dom, ul. Partyzantów 15
 building-osm-way-247405244 5bd41f285c2a Beżowy dom szczytem do ulicy, ul. Szpitalna 4
 building-osm-way-247405245 0e2966442d5c Dom, ul. Partyzantów
 building-osm-way-247405247 5fed4b4c26d3 Piętrowy dom w dwóch jasnych kolorach, ul. Szpitalna 6
-building-osm-way-247405248 268bea973d22 Dom z szeroką facjatą, ul. Partyzantów 17
+building-osm-way-247405248 31a5ad0a24c9 Dom z szeroką facjatą, ul. Partyzantów 17
 building-osm-way-247405249 1fc6ad98e6ca Dom ze sklepem, ul. Partyzantów 1
 building-osm-way-247405250 cd3330f49829 Dom, ul. Partyzantów 7
 building-osm-way-247405251 baf8982b9838 Łososiowy dom z szerokim szczytem i balkonem na schodach, ul. Szpitalna 6a
@@ -2464,7 +2465,7 @@ building-osm-way-247405253 becf4046bb57 Stary dom drewniany, ul. Partyzantów 5
 building-osm-way-247405254 c6cbd04ccade Czerwony dom pod grafitowym dachem, ul. Partyzantów 3
 building-osm-way-247405255 8639fd5f16cd Biały dom z grafitowymi pasami i przeszklonymi balkonami, ul. Szpitalna 2
 building-osm-way-247405256 31e5916f1f03 Dom pod zieloną blachą, ul. Partyzantów 19
-building-osm-way-247405258 a304f16854af Brązowy dom pod czerwoną blachą, ul. Partyzantów 13
+building-osm-way-247405258 394ad0c761e3 Brązowy dom pod czerwoną blachą, ul. Partyzantów 13
 building-osm-way-247405523 64417c563a27 Szara drewniana willa z oszkloną wieżyczką, ul. Sosnowa 6
 building-osm-way-247405524 304caf749aa8 Brzoskwiniowy dom z naczółkowym dachem, ul. Sosnowa 16
 building-osm-way-247405525 97ac4056cf32 Dom z przeszklonym szczytem, ul. Sosnowa 8A
@@ -2514,9 +2515,9 @@ building-osm-way-247407883 52fd8f50ac62 Beżowy dom bliźniaczy z białą loggi�
 building-osm-way-247409679 08c1f304fc05 Dom, ul. Zarzecze 19
 building-osm-way-247409680 9d86217d3238 Dom w miodowych deskach, ul. Zarzecze 9
 building-osm-way-247409681 60880945d445 Pawilon nad Nettą z pomnikiem morsa, ul. Zarzecze 5
-building-osm-way-247409682 309f47957d87 Dom w szarych deskach, ul. Zarzecze 5
+building-osm-way-247409682 f424735c7a94 Dom w szarych deskach, ul. Zarzecze 5
 building-osm-way-247409683 f2724c6371ea Dom z balkonem na drewnianych słupach, ul. Zarzecze 21
-building-osm-way-247409684 2f2ea1e2c87c Dom z piętrową facjatą, ul. Zarzecze 3
+building-osm-way-247409684 7b0fc415359a Dom z piętrową facjatą, ul. Zarzecze 3
 building-osm-way-247409685 708ade7ec75e Dom, ul. Zarzecze 11
 building-osm-way-247409687 91fe8f64aea8 Dom w morelowych pasach z ganeczkiem i garażem, ul. Zarzecze 27a
 building-osm-way-247409688 567c17502193 Dom z kołami od wozu, ul. Zarzecze 23
@@ -2536,7 +2537,7 @@ building-osm-way-247410235 1d2bac4fa9b6 Szary dom z przeszkloną werandą, al. O
 building-osm-way-247410236 9f9589ce22c5 Dom, ul. Zarzecze 12
 building-osm-way-247410237 0818063f6b83 Dom, ul. Zarzecze 6
 building-osm-way-247410238 876156703c2a Dom mecenasa Dymitra Kuźmicza, ul. Zarzecze 14
-building-osm-way-247410239 b6bc101684d9 Dom pod czerwoną dachówką czterospadową, ul. Zarzecze 22
+building-osm-way-247410239 8c246cf37413 Dom pod czerwoną dachówką czterospadową, ul. Zarzecze 22
 building-osm-way-247410240 c51284df7c1a Dom, ul. Zarzecze 18
 building-osm-way-247410241 855038b94a8c Zielona willa, ul. Zarzecze 2
 building-osm-way-247410242 486d8fc2d7a5 Dom, ul. Zarzecze 6a
@@ -2550,13 +2551,13 @@ building-osm-way-247416807 3396a68d4646 Ciemnoczerwona willa pod łamanym dachem
 building-osm-way-248212758 aa5900c4b806 Dom bliźniaczy, ul. Raginisa 1
 building-osm-way-248212759 54151e6d980e Dom bliźniaczy, ul. Raginisa 5
 building-osm-way-248212760 dfc8f6972639 Dom bliźniaczy, ul. Raginisa 7
-building-osm-way-248212761 58dde27f81d6 Dom bliźniaczy, ul. Raginisa 11
+building-osm-way-248212761 8ff887aa6c30 Dom bliźniaczy, ul. Raginisa 11
 building-osm-way-248212762 a097c82f609e Dom bliźniaczy, ul. Raginisa 19
 building-osm-way-248212763 68aff72f7a43 Dom bliźniaczy, ul. Raginisa 13
 building-osm-way-248212764 b94d45b84c5d Dom bliźniaczy, ul. Raginisa 9
 building-osm-way-248212765 4edda1f22db9 Dom bliźniaczy, ul. Raginisa 21
 building-osm-way-248212766 21af6cf8238c Dom, ul. Raginisa 3
-building-osm-way-248212767 03275ce7c2bf Dom bliźniaczy, ul. Raginisa 15
+building-osm-way-248212767 b53c64ca5b50 Dom bliźniaczy, ul. Raginisa 15
 building-osm-way-248213772 71078246a070 Dom z gankiem i pracownią, ul. Raginisa 24
 building-osm-way-248213773 d1910f01862d Dom, ul. Raginisa 22
 building-osm-way-248213774 1c7bd88f475e Dom bliźniaczy, ul. Raginisa 12
@@ -2573,7 +2574,7 @@ building-osm-way-250080251 063cb89e9bc8 Dom bliźniaczy, ul. Łazienna 28
 building-osm-way-250080254 0e63c8276c30 Dom handlowy z trzema facjatami, ul. Łazienna 3
 building-osm-way-250080256 8fd405cc3af6 Dom bliźniaczy, ul. Łazienna 18
 building-osm-way-250080260 2a432c6fad03 Dom bliźniaczy, ul. Łazienna 12
-building-osm-way-250080262 c8078b7b2f83 Dom bliźniaczy, ul. Łazienna 16
+building-osm-way-250080262 1641945c2079 Dom bliźniaczy, ul. Łazienna 16
 building-osm-way-250080264 329bb0e14085 Biały dom pod słomkowym dachem, ul. Łazienna 2
 building-osm-way-250080267 3e7bb70acf83 Dom, ul. Łazienna 30
 building-osm-way-250080269 549b9616a766 Dawna łaźnia miejska, ul. Łazienna 8
@@ -2612,23 +2613,23 @@ building-osm-way-250081584 70796bf64843 Dom bliźniaczy, ul. Łazienna 56
 building-osm-way-250081585 d59cc4b48beb Dom bliźniaczy, ul. Kwaśna 18
 building-osm-way-250081586 5e296d6ad965 Dom bliźniaczy, ul. Łazienna 29
 building-osm-way-250081587 ef61718bd022 Dom bliźniaczy, ul. Kwaśna 16
-building-osm-way-250081588 48b151e9596e Dom bliźniaczy, ul. Łazienna 52
+building-osm-way-250081588 7a4ce5d24a5f Dom bliźniaczy, ul. Łazienna 52
 building-osm-way-250081589 0f74c73abc93 Dom z oszklonym gankiem, ul. Kwaśna 8
 building-osm-way-250081590 c2b2dd857107 Dom, ul. Kwaśna 4
 building-osm-way-250081591 9cbbd7054521 Dom, ul. Łazienna 27
 building-osm-way-250081592 2803da6a3daf Dom, ul. Kwaśna 2
-building-osm-way-250081593 4dca1fde6533 Dom bliźniaczy, ul. Łazienna 50
+building-osm-way-250081593 70fde450f791 Dom bliźniaczy, ul. Łazienna 50
 building-osm-way-250081594 c5ea96651798 Żółty dom z ukośnym dachem i garażem, ul. Kwaśna 5a
 building-osm-way-250081595 e27a60153d0c Jasnożółty dom z loggią, ul. Kościuszki 18
 building-osm-way-250081596 7ca3bff1edd6 Dom dwurodzinny, ul. Kwaśna 1A
 building-osm-way-250081597 99395669d898 Dom bliźniaczy, ul. Łazienna 34
 building-osm-way-250081598 f76bf61c0d7f Dom z polami desek w jodełkę, ul. Kwaśna 3
-building-osm-way-250081599 c978414ed15c Dom, ul. Łazienna 48
+building-osm-way-250081599 43004583499d Dom, ul. Łazienna 48
 building-osm-way-250081600 8b7abb51cf60 Dom bliźniaczy, ul. Łazienna 54
 building-osm-way-250081601 d2d1c54ae750 Dom bliźniaczy, ul. Łazienna 38
 building-osm-way-250081602 e64ef8db8406 Dom bliźniaczy, ul. Łazienna 44
 building-osm-way-250081603 125f5fcf899c Dom bliźniaczy, ul. Łazienna 41
-building-osm-way-250081604 e00473306852 Dom z ceglaną facjatą, ul. Kwaśna 6
+building-osm-way-250081604 66c7424b708d Dom z ceglaną facjatą, ul. Kwaśna 6
 building-osm-way-250081605 42c59cd995c9 Dom bliźniaczy, ul. Łazienna 31
 building-osm-way-250085191 f438d2b79543 Dom bliźniaczy, ul. Łazienna 57
 building-osm-way-250085192 5ffe116c7bd5 Dom, ul. Łazienna
@@ -2647,7 +2648,7 @@ building-osm-way-250085204 b912aede115a Dom, ul. Łazienna 67
 building-osm-way-250086538 c8c371dae010 Dom bliźniaczy, ul. Łazienna 82
 building-osm-way-250086539 ba6754d832db Dom bliźniaczy, ul. Łazienna 78
 building-osm-way-250086541 88d9296cb0f4 Dom bliźniaczy, ul. Łazienna 84
-building-osm-way-250086542 2832157d2b42 Dom z długim zadaszonym tarasem, ul. Łazienna 68
+building-osm-way-250086542 5710628e2746 Dom z długim zadaszonym tarasem, ul. Łazienna 68
 building-osm-way-250086543 02ecdc990d03 Dom bliźniaczy, ul. Łazienna 62
 building-osm-way-250086545 841681e7b17c Dom, ul. Łazienna
 building-osm-way-250086546 7e0a62a38b7b Biały bliźniak z niższą częścią od ulicy, ul. Łazienna 76
@@ -2695,7 +2696,7 @@ building-osm-way-250091708 18ba4212f542 Dom, ul. Kościuszki 24
 building-osm-way-250091709 1177b469325a Zielony dom drewniany, ul. Kościuszki 13
 building-osm-way-250091710 1503758e9547 Dom bliźniaczy, ul. Kościuszki 48
 building-osm-way-250091711 9142df0ca178 Dom bliźniaczy, ul. Kościuszki 42
-building-osm-way-250091712 ae20e0e41718 Dom z wielobocznym gankiem, ul. Kościuszki 28a
+building-osm-way-250091712 26742bbe4862 Dom z wielobocznym gankiem, ul. Kościuszki 28a
 building-osm-way-250091713 74787c9bfb13 Dom, ul. Kościuszki 31a
 building-osm-way-250091714 e2fd52e7a029 Dom, ul. Kościuszki 43
 building-osm-way-250091715 de6ccbd96a17 Dom, ul. Kościuszki 38
@@ -2712,7 +2713,7 @@ building-osm-way-250091725 5bb1ec0c25ca Dom drewniany, ul. Kościuszki 17
 building-osm-way-250091726 ed0151904073 Dom, ul. Kościuszki 25
 building-osm-way-250091727 58c1d2848dee Dom bliźniaczy, ul. Kościuszki 21
 building-osm-way-250098888 83e135844960 Dom z garażem, ul. Kwaśna 28
-building-osm-way-250098889 755525ebed6b Dom, ul. Kwaśna 32
+building-osm-way-250098889 f5419f9511e0 Dom, ul. Kwaśna 32
 building-osm-way-250098890 9eea86993e9a Żółty dom z wykuszem, ul. Szkolna 3
 building-osm-way-250098891 958a4d954c0a Dom z dwoma półokrągłymi szczytami, ul. Kopernika 5
 building-osm-way-250098892 be712fc15db6 Dom, ul. Rajgrodzka 19 (róg Kwaśnej)
@@ -2721,15 +2722,15 @@ building-osm-way-250098894 d57b9d9640af Pomarańczowy drewniany dom narożny, ul
 building-osm-way-250098896 da9c44b1125a Biały pawilon z długą halą, ul. Kopernika 4
 building-osm-way-250098897 8b1eb19bd954 Stary drewniany dom z nadpalonym dachem, ul. Kopernika 7
 building-osm-way-250098898 00f3184da5bd Beżowa połowa bliźniaka z balkonami, ul. Kwaśna 43
-building-osm-way-250098899 8cf286dec0ea Dom drewniany, ul. Kwaśna 34
+building-osm-way-250098899 ad3ed1aad078 Dom drewniany, ul. Kwaśna 34
 building-osm-way-250098901 03d2c1dccfeb Mały dom w głębi ogrodu, ul. Kopernika 11
-building-osm-way-250098903 4f7081263358 Dom, ul. Kwaśna 36
+building-osm-way-250098903 16f7d6143441 Dom, ul. Kwaśna 36
 building-osm-way-250098904 f94f22831043 Dom z wieżyczką, ul. Kwaśna 29
-building-osm-way-250098906 2953c555e779 Dom drewniany z werandą, ul. Kwaśna 44
-building-osm-way-250098907 9386787be155 Biały piętrowy dom, ul. Kopernika 12B
-building-osm-way-250098908 e4819f759d2a Dom z balkonem pod szczytem, ul. Kwaśna 34a
-building-osm-way-250098909 25888c8690b2 Dom w białych deskach, ul. Kwaśna 38
-building-osm-way-250098910 0f345100a1ba Biały dom z czerwonymi poręczami, ul. Kopernika 10B
+building-osm-way-250098906 042a802cd506 Dom drewniany z werandą, ul. Kwaśna 44
+building-osm-way-250098907 fa841c37e3db Biały piętrowy dom, ul. Kopernika 12B
+building-osm-way-250098908 227bc75a4380 Dom z balkonem pod szczytem, ul. Kwaśna 34a
+building-osm-way-250098909 deb3b2521e00 Dom w białych deskach, ul. Kwaśna 38
+building-osm-way-250098910 0934092e681e Biały dom z czerwonymi poręczami, ul. Kopernika 10B
 building-osm-way-250098911 6acb07caf76a Niski dom z zielonym dachem, ul. Kopernika 3
 building-osm-way-250098912 f68a1ac12288 Jasny piętrowy dom, ul. Kopernika 9
 building-osm-way-250098913 976851ad86cd Resztki zawalonego drewnianego domu za płotem w winorośli, ul. Kwaśna 22
@@ -2743,7 +2744,7 @@ building-osm-way-250098920 74d61d4a02ed Niski szary domek przy oficynie, ul. Kwa
 building-osm-way-250099900 f69797732505 Dom bliźniaczy z garażem, ul. Kwaśna 48
 building-osm-way-250099901 baa8b57034e1 Dom bliźniaczy z garażem, ul. Kwaśna 50
 building-osm-way-250100612 35db9811f023 Kremowy dom z dwoma szczytami i balkonem, ul. Kwaśna 49
-building-osm-way-250100614 cd6b4b7484f1 Dom w szeregu, ul. Kwaśna 39
+building-osm-way-250100614 77d1fe7074ed Dom w szeregu, ul. Kwaśna 39
 building-osm-way-250100615 133abede9b62 Dom w szeregu, ul. Kwaśna 35
 building-osm-way-250100616 c32b23ba97e6 Dom w szeregu, ul. Kwaśna 33
 building-osm-way-250100617 171e9d2521f5 Dom w szeregu, ul. Kwaśna 31
@@ -2759,7 +2760,7 @@ building-osm-way-250100789 aec327aedc02 Biały dom w szeregu, ul. Kopernika 18B
 building-osm-way-250100790 e4343a86b295 Niski biały dom, ul. Kopernika 18
 building-osm-way-250101332 f6ef63611d32 Oliwkowy dom z balkonami, ul. Kopernika 36
 building-osm-way-250101333 b4dd5a4c0d41 Czerwony drewniany dom, ul. Kopernika 28
-building-osm-way-250101334 16dc3e800729 Brązowy dom z bali pod czerwonym dachem, ul. Kopernika 26
+building-osm-way-250101334 2331064e52b9 Brązowy dom z bali pod czerwonym dachem, ul. Kopernika 26
 building-osm-way-250101335 c3da4acf92c8 Dom w głębi działki, ul. Kopernika 60
 building-osm-way-250101336 7623987fbf6e Stara chata z bali z okiennicami, ul. Kopernika 32
 building-osm-way-250101337 fb6b58074abb Prawa połowa bliźniaka, ul. Kopernika 40
@@ -2769,7 +2770,7 @@ building-osm-way-250101340 6d405c424a37 Nowy kremowy dom z loggiami, ul. Koperni
 building-osm-way-250101341 b5dbb8c35f7f Dom za wysokim żywopłotem, ul. Kopernika 34
 building-osm-way-250101342 00fdfcd16a35 Biała willa z kolumnowym gankiem, ul. Kopernika 50
 building-osm-way-250101343 97624dcb2a48 Beżowa połowa bliźniaka, ul. Kopernika 44
-building-osm-way-250101344 596baacf1c76 Jasnozielony dom z drewnianą loggią, ul. Kopernika 58
+building-osm-way-250101344 9ba5cc7be232 Jasnozielony dom z drewnianą loggią, ul. Kopernika 58
 building-osm-way-250101345 6f7d52a56df6 Beżowy dom z loggiami w kamiennych ramach, ul. Kopernika 54
 building-osm-way-250101346 b21b45f5a91f Niski różowawy dom, ul. Kopernika 52
 building-osm-way-250101347 58c88c1b4c37 Lewa połowa bliźniaka, ul. Kopernika 42
@@ -2796,7 +2797,7 @@ building-osm-way-250101917 d99cf711b7a3 Zielony dom z dwoma wejściami, ul. Kope
 building-osm-way-250101918 9169b13858b4 Biało-grafitowy dom po przebudowie, ul. Kopernika 59
 building-osm-way-250101919 af0c1e836c91 Żółty dom z gankiem, ul. Kopernika 19A
 building-osm-way-250101920 513e125e76a1 Dom z tarasem nad wykuszem, ul. Kopernika 33
-building-osm-way-250101921 b5bb1e6da550 Brązowy trzypiętrowy dom z balkonami, ul. Kopernika 45
+building-osm-way-250101921 3500ccf90ee0 Brązowy trzypiętrowy dom z balkonami, ul. Kopernika 45
 building-osm-way-250101922 b424aec9ebb2 Szary dom za świerkiem, ul. Kopernika 25A
 building-osm-way-250101923 8df2980440e8 Szary dom w pasy, ul. Kopernika 37
 building-osm-way-250102550 2e2087c0b45c Biały dom w ogrodzie, ul. Polna 9
@@ -2819,10 +2820,10 @@ building-osm-way-250102655 1fd13510f4df Dom z podcieniem, ul. Mariana Jonkajtysa
 building-osm-way-250102658 e7054cfb5941 Dom narożny z łukowymi balkonami, ul. Mariana Jonkajtysa 8
 building-osm-way-250105356 2326df68f112 Garaż, ul. Zygmuntowska 51
 building-osm-way-250105357 25ce4dec6427 Dom, ul. Zygmuntowska 57
-building-osm-way-250105358 53342e0a19f0 Dom, ul. Zygmuntowska 41
+building-osm-way-250105358 6ab1d919f380 Dom, ul. Zygmuntowska 41
 building-osm-way-250105359 4d34d09ae9cb Dom, ul. Zygmuntowska 2A
 building-osm-way-250105360 40e50078a4f6 Dom z cegły, ul. Zygmuntowska 12A
-building-osm-way-250105361 159c0851b0f0 Dom, ul. Zygmuntowska 14
+building-osm-way-250105361 46d298065f60 Dom, ul. Zygmuntowska 14
 building-osm-way-250105362 b60094eb088a Dom z cegły, ul. Zygmuntowska 8
 building-osm-way-250105363 ffb7a1846a98 Dom, ul. Zygmuntowska 25
 building-osm-way-250105364 5ee6bd45cbaa Dom, ul. Zygmuntowska 37
@@ -2831,7 +2832,7 @@ building-osm-way-250105366 c36fd5987f0d Dom drewniany, ul. Zygmuntowska 23
 building-osm-way-250105367 9db2324dfbd3 Dom drewniany, ul. Zygmuntowska 3
 building-osm-way-250105368 d37828665063 Dom, ul. Zygmuntowska 45A
 building-osm-way-250105370 f42ebcbbe793 Dom, ul. Zygmuntowska 15
-building-osm-way-250105371 0b49e241df42 Dom, ul. Zygmuntowska 49A
+building-osm-way-250105371 e27bbf92b982 Dom, ul. Zygmuntowska 49A
 building-osm-way-250105372 e699379d2ac5 Dom, ul. Zygmuntowska 19
 building-osm-way-250105373 0237f2da9619 Dom, ul. Zygmuntowska 9
 building-osm-way-250105374 56a302872909 Dom, ul. Zygmuntowska 27
@@ -2883,7 +2884,7 @@ building-osm-way-250115303 74abb436c220 Dom drewniany, ul. Zygmuntowska 44
 building-osm-way-250115304 c1d1321da528 Dom, ul. Zygmuntowska 52
 building-osm-way-250115306 dc5738de99bc Dom, ul. Zygmuntowska 54
 building-osm-way-250115307 4aac513a790f Dom, ul. Zygmuntowska 36
-building-osm-way-250115308 33643494eb06 Dom, ul. Zygmuntowska 58
+building-osm-way-250115308 307838e5f6da Dom, ul. Zygmuntowska 58
 building-osm-way-250115309 3971e9b374aa Dom, ul. Zygmuntowska 30
 building-osm-way-252113623 2aedad6e14d8 Kremowy dom z naczółkowym dachem z łupków, ul. Rajgrodzka 70
 building-osm-way-252113624 e227987aab90 Dom, ul. Wiejska 21
@@ -2896,7 +2897,7 @@ building-osm-way-252113630 7a2eb146f0a8 Nowy dom pod grafitową dachówką, ul. 
 building-osm-way-252113631 23df2ea1c628 Dom w jasnobłękitnych deskach, ul. Wiejska 25
 building-osm-way-252113632 52d0800885e0 Dom w budowie z czerwonych pustaków, ul. Wiejska 17
 building-osm-way-252113634 7e2cbba49d88 Niski dom za zaroślami, ul. Wiejska 14
-building-osm-way-252113635 1e381b43aa67 Dom z falistym szczytem, ul. Wiejska 35
+building-osm-way-252113635 727d67f3c05b Dom z falistym szczytem, ul. Wiejska 35
 building-osm-way-252113636 2661978b80fd Dom, ul. Wiejska 9
 building-osm-way-252113637 c73ac213f640 Prawa połowa szarego bliźniaka z długim balkonem, ul. Bociania 10
 building-osm-way-252113638 69602b79e475 Musztardowy dom za niebieskim płotem, ul. Wiejska 31
@@ -2906,9 +2907,9 @@ building-osm-way-252113641 2b3a5ac8ec72 Lewa połowa szarego bliźniaka z długi
 building-osm-way-252113642 799382223f3d Dom, ul. Wiejska 19
 building-osm-way-252113643 b69cd70d8373 Kremowy dom w sidingu z lukarną ścienną i tarasem na przybudówce, ul. Bociania 2
 building-osm-way-252113644 f3ac725c096d Dom z bali z przyciętym szczytem, ul. Wiejska 6
-building-osm-way-252113645 a6fdb61acb2c Szary dom z balkonem na parterowej przybudówce, ul. Bociania 8
+building-osm-way-252113645 8f09e57127bc Szary dom z balkonem na parterowej przybudówce, ul. Bociania 8
 building-osm-way-252113646 58672a0a2f5c Szary dom z balkonem i wiatą przy boku, ul. Bociania 6
-building-osm-way-252113647 636ced460ca5 Stary dom z wysokim szczytem z ciemnych desek, ul. Bociania 5
+building-osm-way-252113647 21bf6d3681be Nowy biały dom pod grafitową blachą, ul. Bociania 5
 building-osm-way-252113648 3336b2fbb11d Miodowy dom drewniany pod lipą, ul. Wiejska 20
 building-osm-way-252113649 1969cccfa479 Dom, ul. Wiejska 23
 building-osm-way-252113650 1b595c843750 Biały dom pod ciemną dachówką, ul. Wiejska 13
@@ -2934,7 +2935,7 @@ building-osm-way-252115467 926451311e5e Miętowa kostka z balkonami jeden nad dr
 building-osm-way-252115468 64200205241a Pistacjowy dom z drewnianym balkonem, ul. Łąkowa 25
 building-osm-way-252115469 c18fe3d1a970 Biały dom z tarasem nad wejściem, ul. Rajgrodzka 72
 building-osm-way-252115470 f0bd41eb36b8 Dom z ogromnym szczytem jak namiot, ul. Rajgrodzka 74
-building-osm-way-252115471 4f48ffe35e5b Beżowy narożny dom pod zieloną blachą, ul. Łąkowa 27
+building-osm-way-252115471 6a2ff363a346 Beżowy narożny dom pod zieloną blachą, ul. Łąkowa 27
 building-osm-way-252115472 5aef4cd0882f Kremowy dom z pasem drewnianych paneli, ul. Łąkowa 21
 building-osm-way-252115473 dcff4f23054b Terakotowy dom z drewnianym balkonem na słupach, ul. Łąkowa 11
 building-osm-way-252115474 f6282093d35d Morelowa kostka z garażem i schodami, ul. Łąkowa 13
@@ -2987,10 +2988,10 @@ building-osm-way-252119870 5e5e60749b8d Biały dom z garażem i schodami na pię
 building-osm-way-256564962 38211a713a6c Augustowskie Centrum Edukacyjne, al. Wyszyńskiego 3
 building-osm-way-264420982 aa2b029c7f2d Dom z drewnianym balkonem w szczycie, ul. Polna 25
 building-osm-way-268867019 5f96cf1ce55c Biała hala stoczni ze szklanym narożnikiem, ul. Białostocka 3
-building-osm-way-268867026 075372398757 Dom za drzewami przy węźle, ul. Wojska Polskiego 62a
+building-osm-way-268867026 9ddab6fd4865 Dom za drzewami przy węźle, ul. Wojska Polskiego 62a
 building-osm-way-268867028 ca23b3037c11 Klinowy budynek stacji paliw, ul. Wojska Polskiego
 building-osm-way-268867031 b113818b88bc Biuro pod dachem jak namiot, ul. Wojska Polskiego 70
-building-osm-way-268867040 322e0ad8bd6b Długi budynek gospodarczy przy Wojska Polskiego 62a
+building-osm-way-268867040 c85c6f8f3625 Długi budynek gospodarczy przy Wojska Polskiego 62a
 building-osm-way-268867042 f7d2bffd2be2 Dom za ekranem pod brązową blachą, ul. Wojska Polskiego
 building-osm-way-268867046 c2179cfceb88 Zadaszenie dystrybutorów, ul. Wojska Polskiego
 building-osm-way-289951317 7b3b5a93abd8 Budynek z łupanych pustaków przy dworcu, ul. Kolejowa
@@ -3043,7 +3044,7 @@ building-osm-way-377719023 90fed2210275 Biały dom z grafitowym kamieniem, ul. M
 building-osm-way-377719025 1f18bc9d9bd6 Biały dom z czerwonym dachem i facjatą, ul. Młodości 40B
 building-osm-way-377719028 423997f6995b Różowy dom z podcieniem i drewnianą balustradą, ul. Młodości 20
 building-osm-way-377719029 72c555f166b9 Jasny dom z blaszanym daszkiem nad balkonem, ul. Młodości 30
-building-osm-way-377719034 fbb97d4fccb7 Piaskowy dom z rombami pod okapem, ul. Młodości 28
+building-osm-way-377719034 e2c6d23044af Piaskowy dom z rombami pod okapem, ul. Młodości 28
 building-osm-way-377719036 d8b06420f929 Budynek gospodarczy z surową ścianą, ul. Bartosza Głowackiego
 building-osm-way-377719037 eb0dff1327a4 Bliźniak, jedna połowa biała, druga beżowa, ul. Młodości (między 40B a 42B)
 building-osm-way-377719038 b7cd1dbbda7b Kremowy dom z wiatą i czerwoną dachówką, ul. Bartosza Głowackiego 6
@@ -3206,7 +3207,7 @@ building-osm-way-439564757 c8c1d0f99a05 Długi budynek pod jasną blachą, czę�
 building-osm-way-439564758 486369fe9dad Dom z białej cegły w winorośli, ul. Ramotowskiego
 building-osm-way-439564760 1f31a00f9148 Dom z jasnej cegły z łukowym oknem pod daszkiem, ul. Liliowa 1
 building-osm-way-439564761 e782c62030c6 Biały dom z loggią nad garażem na zakręcie, ul. Bluszczowa 45
-building-osm-way-439564762 1d3b42f089cd Niski dom w podwórzu za Wojska Polskiego 40A
+building-osm-way-439564762 e1b21ff89ae2 Niski dom w podwórzu za Wojska Polskiego 40A
 building-osm-way-439564764 ce1f746ee731 Ślepy magazyn przy płocie bazy, ul. Obrońców Westerplatte
 building-osm-way-439564765 984bcd754ac7 Miętowa kostka z balkonami, ul. Obrońców Westerplatte 22
 building-osm-way-439564768 df680e8dae49 Biurowiec, ul. Wojska Polskiego 54
@@ -3387,7 +3388,7 @@ building-osm-way-439567051 a6cc634d7d39 Willa z wieżą i werandą, ul. Arnikowa
 building-osm-way-439567053 bf04671c2f77 Dom biurowy z dwoma szczytami na rogu, ul. Mazurska 7
 building-osm-way-439567057 85f2e521dedc Rozłożysta kremowa willa z garażami, ul. Wilcza 13
 building-osm-way-439567058 c2be1d206fe9 Kremowa willa z zaokrąglonym wykuszem, ul. Wilcza 8
-building-osm-way-439567060 fc6e0f263311 Dom, ul. Polna 14
+building-osm-way-439567060 289bb2ff976b Dom, ul. Polna 14
 building-osm-way-439567062 341b72fe6331 Oliwkowa połowa bliźniaka, ul. Młodości 11a
 building-osm-way-439567063 6763904dd67a Dom z zewnętrznymi schodami, ul. Polna 27
 building-osm-way-439567064 0ad85c2ea34c Wysoki dom szczytem do ulicy, ul. Młodości 11C
@@ -3398,7 +3399,7 @@ building-osm-way-439567069 c4180ae9b6e2 Bliźniak w białym tynku, część od n
 building-osm-way-439567074 49a6a4da3730 Beżowa połowa bliźniaka z balkonem, ul. Młodości 11
 building-osm-way-439567078 f13034f17216 Dom, ul. Mariana Jonkajtysa 27
 building-osm-way-439567079 ed2bcb5168fa Biały dom z brązowymi okiennicami, ul. Wilcza 16
-building-osm-way-439567080 4a4a0804e700 Willa z łukowymi lukarnami, ul. Wojska Polskiego 60
+building-osm-way-439567080 70348043eae0 Willa z łukowymi lukarnami, ul. Wojska Polskiego 60
 building-osm-way-439567081 bf629d6b070a Dom za lipami, ul. Polna 12A
 building-osm-way-439567082 77f037d4808b Różowy dom z tarasem wzdłuż frontu, ul. Młodości 6
 building-osm-way-439567084 0773ca0109da Dom, ul. Polna 13
@@ -3408,7 +3409,7 @@ building-osm-way-439567087 be42c6c69173 Dom o jednospadowym dachu, ul. Polna 21
 building-osm-way-439567092 810fbf76da78 Dom z okiennicami i stromym szczytem, ul. Polna 10
 building-osm-way-439567094 362fb353ffc6 Dawny zakład z kominem i wieżą, ul. Mazurska 6
 building-osm-way-439567095 bb126fc176ec Stara stodoła ze szczytem z desek, ul. Wilcza
-building-osm-way-439567096 985e506d5480 Szary dom na wysokim parterze, ul. Wojska Polskiego 55C
+building-osm-way-439567096 09e27e1fcbde Szary dom na wysokim parterze, ul. Wojska Polskiego 55C
 building-osm-way-439567104 8d6576e80470 Zielony dom za krzewami, ul. Młodości 13
 building-osm-way-439567106 c0cda0032e10 Bliźniak w białym tynku, część od nr 6, ul. Młodości 4B
 building-osm-way-439567108 48df6d644e91 Warsztat w szorstkim beżowym tynku, ul. Żytnia
@@ -3454,11 +3455,11 @@ building-osm-way-439567157 5a209c17f95e Szary dom z balkonem w romby, ul. Wojska
 building-osm-way-439567158 7cedc760fff9 Żółty dom pod brązową blachą, ul. Wojska Polskiego 65b
 building-osm-way-439567160 282274b110d9 Żółty parterowy dom nad garażem, ul. Wilcza 22
 building-osm-way-439567163 4fe07a5e6182 Zielony segment pod zielonym dachem, ul. Wilcza 22C
-building-osm-way-439567164 baf4ea4207be Oliwkowy dom z tarasem, ul. Wojska Polskiego 62
-building-osm-way-439567165 77c5028e27db Dom z kwietnym balkonem, ul. Polna 19
+building-osm-way-439567164 8258f7de9c1a Oliwkowy dom z tarasem, ul. Wojska Polskiego 62
+building-osm-way-439567165 365faed2460b Dom z kwietnym balkonem, ul. Polna 19
 building-osm-way-439567166 8ba455616be4 Surowa prawa połowa bliźniaka z garażem, ul. Wilcza 18A
 building-osm-way-439567167 c4f6c22ece0c Różowy dom z balkonem, ul. Łanowa 6
-building-osm-way-439567168 32e50182c0dd Surowa lewa połowa bliźniaka z garażem, ul. Wilcza 18
+building-osm-way-439567168 cbec8e281222 Surowa lewa połowa bliźniaka z garażem, ul. Wilcza 18
 building-osm-way-439567169 8e93a34e2710 Pomarańczowy segment pod czerwonym dachem, ul. Wilcza 22D
 building-osm-way-439575962 c9a892509f11 Dom nad garażami w głębi podwórza, ul. Partyzantów
 building-osm-way-439575964 6aef6cd117bd Sklep z balkonem z desek, ul. Partyzantów 40B
@@ -3651,7 +3652,7 @@ building-osm-way-439594918 d8e2ad9a2110 Biały dom pod pomarańczową dachówką
 building-osm-way-439594920 b9186fe1cc4f Biały dom za bramą z tui, ul. Śluzowa 4
 building-osm-way-439594921 38e61e9248a3 Biały dom z tarasem nad wejściem, ul. Śluzowa 15
 building-osm-way-439594922 afc56ce17051 Zielonkawy domek szczytem do ulicy, ul. Saperów 1a
-building-osm-way-439595226 6a3e575b1239 Kremowy dom pod srebrną blachą z rabatami, ul. Kozi Rynek 2
+building-osm-way-439595226 c9c12b7aea95 Kremowy dom pod srebrną blachą z rabatami, ul. Kozi Rynek 2
 building-osm-way-439595229 2c7de9ad8638 Surowy szary dom z rusztowaniem balkonów, ul. Proletariacka 11
 building-osm-way-439595230 6c65fd59c59e Duży dom w białym sidingu na ceglanym parterze, ul. Saperów 18
 building-osm-way-439595231 24953cf39472 Kremowy dom szczytem do ulicy, ul. Waryńskiego 18a
@@ -3867,7 +3868,7 @@ building-osm-way-439610050 32e37957a2e8 Garaże z białych bloczków, ul. Jabło
 building-osm-way-439610055 d99e57c48b52 Połowa bliźniaka z gołych bloczków z białymi oknami, ul. Jabłoniowa 5
 building-osm-way-439610062 c92eac6db15c Biała połowa bliźniaka pod niebieskim dachem, ul. Rajgrodzka
 building-osm-way-439610065 77e47a4b6a76 Rząd starych komórek, ul. Zygmuntowska
-building-osm-way-439610066 ab3269f8df1d Stara stodoła pod łataną rdzawą blachą, za ul. Kilińskiego 21
+building-osm-way-439610066 3af560fe70f8 Stara stodoła pod łataną rdzawą blachą, za ul. Kilińskiego 21
 building-osm-way-439610069 57185c6cba18 Ślepa ściana w brzoskwiniowym tynku, ul. Kościuszki
 building-osm-way-439610072 5ba2cbc00c80 Dom z czerwonej cegły, ul. Rajgrodzka 69
 building-osm-way-439610075 f2625c224133 Kremowa połowa bliźniaka pod szarym dachem, ul. Rajgrodzka 85
@@ -4025,7 +4026,7 @@ building-osm-way-439610478 ba30acb6bc1b Dom z winoroślą, ul. Rajgrodzka 16 (r�
 building-osm-way-439610479 5f33737ff79e Tylna część połowy bliźniaka, ul. Jagodowa 19
 building-osm-way-439610480 d2131fb892e9 Biała połowa bliźniaka za srebrnymi świerkami, ul. Rajgrodzka
 building-osm-way-439610482 551a228879a2 Dom, ul. Rajgrodzka 12A
-building-osm-way-439610483 62a9900a478b Dom pod czerwoną dachówką z wysuniętym wejściem, ul. Rajgrodzka 62
+building-osm-way-439610483 7b9c5f59295c Dom pod czerwoną dachówką z wysuniętym wejściem, ul. Rajgrodzka 62
 building-osm-way-439610485 c55676158408 Szara kostka z balkonami, ul. Glinki 3
 building-osm-way-439610486 5b94c21e4204 Jasny dom z zewnętrznymi schodami i wąskim szczytem, ul. Rajgrodzka 93a
 building-osm-way-439610488 e45bd9b28442 Beżowa kostka z brązowym pasem pod dachem, ul. Rajgrodzka 73a
@@ -4151,7 +4152,7 @@ building-osm-way-440039902 034a0181f25f Srebrnoszara kostka z tarasem na wykuszu
 building-osm-way-440039903 3064cb1fbb0f Różowawa połowa bliźniaka z szeroką lukarną, ul. Jeziorna 9
 building-osm-way-440039904 f186d2ed0db9 Słomkowa kostka z miodowymi obwódkami okien, ul. Jeziorna 22
 building-osm-way-440039906 ecea0528d3b9 Dom, ul. Klubowa 8
-building-osm-way-440039907 ffeecea7da0f Dom, ul. Tartaczna 11
+building-osm-way-440039907 ff75dfe0a2f9 Dom, ul. Tartaczna 11
 building-osm-way-440039911 27fa730cd613 Dom, ul. Klubowa 12
 building-osm-way-440039913 20501703a07e Pomarańczowy dom z krytym czerwonym balkonem, ul. Leśna 13
 building-osm-way-440039914 df1219d54273 Kostka w trakcie ocieplania, ul. Jeziorna 16
@@ -4180,7 +4181,7 @@ building-osm-way-440039946 3d5637d8d055 Dom, ul. Klubowa 6
 building-osm-way-440039948 8974bef5805b Zielony dom z tarasem nad garażem, ul. Turystyczna 3a
 building-osm-way-440042649 75042f534e2a Dom z łukowym oknem nad balkonem, ul. Bukowa 2
 building-osm-way-440042652 0c3d7583635d Kamienny dom na rogu, ul. Turystyczna 57
-building-osm-way-440042653 4f09e2344c2b Piaskowy dom z wykuszem nad gankiem, ul. Świerkowa 14
+building-osm-way-440042653 65ee71fd3e49 Piaskowy dom z wykuszem nad gankiem, ul. Świerkowa 14
 building-osm-way-440042654 71ce7dd1713d Dom pod czerwoną krawędzią dachu, ul. Turystyczna 51
 building-osm-way-440042655 40bcdced31b0 Dom, ul. Tartaczna 12
 building-osm-way-440042658 378c0c482ad4 Kremowy dom pod ceglastą dachówką z tarasem, ul. Jesionowa 9
@@ -4222,7 +4223,7 @@ building-osm-way-440042752 c9c1777e00a5 Szary dom z oknem na całą facjatę, ul
 building-osm-way-440042753 ab4f1a573645 Willa z oknem jak powieka, ul. Świerkowa 17
 building-osm-way-440042757 f9edd547ff63 Długa szara hala pod jasną blachą, ul. Turystyczna
 building-osm-way-440042760 e174ba63ba17 Dom z gankiem na kolumnach, jeszcze bez tynku, ul. Klonowa 2
-building-osm-way-440042762 ed6e4810c271 Stara szopa w podwórzu, ul. Tartaczna 22A
+building-osm-way-440042762 ebe77a88d77c Stara szopa w podwórzu, ul. Tartaczna 22A
 building-osm-way-440042768 e2329c44e8b9 Dom z drewnianym szczytem nad wejściem, ul. Świerkowa, róg Dębowej
 building-osm-way-440042771 40a7c961c5c4 Żółty dom z loggią w szczycie wykusza, ul. Klonowa 5
 building-osm-way-440042775 c5bb7dd3fc7c Dom z żółtą loggią, ul. Turystyczna 45
@@ -4304,7 +4305,7 @@ building-osm-way-440049638 48c4c4d92fa1 Dom, ul. Juliusza Słowackiego 17
 building-osm-way-440049645 2f2d0d7baced Beżowy dom z tarasikiem nad wykuszem, ul. Żurawia 6
 building-osm-way-440049653 d48d8e29817f Szarozielony dom z garażem pod balkonem, ul. Groszkowa 3
 building-osm-way-440049655 b97f5dbd8e48 Domek w sidingu z oszkloną werandą i słoneczną bramą, ul. Żurawia 5
-building-osm-way-440049661 137941babeeb Dom z wielkimi białymi oknami, ul. Słowackiego 34
+building-osm-way-440049661 393b6e0f4d7e Dom z wielkimi białymi oknami, ul. Słowackiego 34
 building-osm-way-440049664 c10e819ffa63 Hala warsztatu z niebiesko-zielonym pasem, ul. Wypusty 70
 building-osm-way-440049668 91a8a37a37c7 Kremowy dom ze szklanym balkonem, ul. Groszkowa 5
 building-osm-way-440049673 e7e42df06a06 Bliźniak z jednym długim balkonem i zielonymi słupami tui, ul. Młodości 61
@@ -4347,7 +4348,7 @@ building-osm-way-440049800 1bc3383b95b6 Lewa część długiego białego domu pr
 building-osm-way-440049802 9185348ea0fb Dom, ul. Juliusza Słowackiego 18
 building-osm-way-440049808 2dafbabc943d Dom z białych bloczków z drewnianym gankiem, ul. Piaskowa 6
 building-osm-way-440049817 6e69a9d4d45a Waniliowy dom z kutym balkonem i loggią na rogu, ul. Rosiczkowa 13
-building-osm-way-440049818 48e5e451eebd Dom, ul. Juliusza Słowackiego
+building-osm-way-440049818 655b5ea70c8d Dom, ul. Juliusza Słowackiego
 building-osm-way-440049822 befc0e37bcd6 Biały dom z loggią na narożniku ul. Kwarcowej, ul. Kwarcowa 1
 building-osm-way-440049824 e9ef87e28aba Płowa kostka z czerwoną drewnianą przybudówką, ul. Widłakowa 3
 building-osm-way-440049825 3c2d874449b1 Dom za strzyżoną ścianą tui, ul. Rajgrodzka 105
@@ -4529,7 +4530,7 @@ building-osm-way-440050110 f21a507e22e6 Różowy dom z pokoikiem nad garażem, u
 building-osm-way-440050111 8d1cc26cd996 Szary dom z deskowymi tarasami, ul. Rosiczkowa 6
 building-osm-way-440050112 931b894bf30a Budynek gospodarczy z niebieskimi drzwiami i szklarnia, ul. Żurawia 23
 building-osm-way-440050113 3d849a3e96fe Garaż z zielonej blachy, ul. Żurawia
-building-osm-way-440050114 8a85fde7051c Dom, ul. Juliusza Słowackiego 28
+building-osm-way-440050114 491adc8fd01c Dom, ul. Juliusza Słowackiego 28
 building-osm-way-440050115 96d96f742627 Beżowy dom z dwoma tarasami i schodami, ul. Liliowa 4
 building-osm-way-440050116 56598b2e7146 Dom z białych bloczków za garażami, ul. Orla
 building-osm-way-440050120 9d4659381be7 Dom, ul. Wypusty 56
@@ -4614,7 +4615,7 @@ building-osm-way-440050217 10549917cce2 Niebieskoszary dom z łupkowym parterem,
 building-osm-way-440050218 95cffca51131 Drewniany dom z przeszkloną facjatą, ul. Zielona 4
 building-osm-way-440050219 43f99fa94831 Szarobeżowy dom na piaskowym parterze, ul. Konwaliowa 37
 building-osm-way-440050220 d068f49fae3b Wrzosowoszary dom z rabatą kwiatów, ul. Konwaliowa 35
-building-osm-way-440050221 a40816adff08 Dom, ul. Juliusza Słowackiego
+building-osm-way-440050221 7b7b2afeaea7 Dom, ul. Juliusza Słowackiego
 building-osm-way-440050222 445735e01497 Szara kostka z wnęką wejściową, ul. Młodości 63
 building-osm-way-440050223 941aeffbbc3c Dom z cegły z odzysku nad garażem, ul. Zielona 6
 building-osm-way-440050224 ca4a88117a58 Biurowiec zaplecza przy Torfowej, ul. Wypusty 70
@@ -4632,7 +4633,7 @@ building-osm-way-440236202 baa1d95c5ac4 Bordowy drewniany domek z oszalowanym ga
 building-osm-way-440236205 33afe59e3d21 Miodowy drewniany domek z oszkloną werandą, ul. Bystra 39
 building-osm-way-440236210 f5c279bff050 Szara kostka z balkonem z ciemnych desek, ul. Straży Leśnej 14
 building-osm-way-440236211 a0393a9369c6 Niski dom z deskowanym szczytem pod czerwoną blachą, ul. Jasna
-building-osm-way-440236212 fe8f2cd49fc0 Miodowy dom z czerwonym daszkiem, ul. Bystra 20
+building-osm-way-440236212 a0875ac705f2 Miodowy dom z czerwonym daszkiem, ul. Bystra 20
 building-osm-way-440236213 e129030ca066 Garaż z niebieską bramą i ceglany warsztat, ul. Myśliwska 14
 building-osm-way-440236215 147debdfdc5c Biały dom w deskach z wielkim frontonem, ul. Myśliwska 8
 building-osm-way-440236216 ec90c5d9285f Biały dom z kratownicowym płotem, ul. Bobrowa 8
@@ -4642,7 +4643,7 @@ building-osm-way-440236222 4b461baec996 Stary ciemny drewniany dom za drzewami, 
 building-osm-way-440236223 56e7537d1a09 Dwubarwny dom z szeroką lukarną, ul. Rajgrodzka 37
 building-osm-way-440236224 084f03178458 Miętowy domek z przeszkloną werandą, ul. Wiklinowa 5
 building-osm-way-440236225 408790f3e2cc Drewniany dom z oszkloną werandą, ul. Straży Leśnej
-building-osm-way-440236227 8c87a7a1a0a2 Kremowy dom z loggią pod drewnianym daszkiem, ul. Rajgrodzka 46
+building-osm-way-440236227 f5d94a98dee7 Kremowy dom z loggią pod drewnianym daszkiem, ul. Rajgrodzka 46
 building-osm-way-440236228 48997a64c547 Oliwkowobeżowy dom z białą figurą w ogrodzie, ul. Wrzosowa
 building-osm-way-440236229 0f2ea810249a Dom z czterema oknami w dachu, ul. Krecia 7
 building-osm-way-440236230 e5e9df9db487 Biały dom ze szczytem między świerkami, ul. Myśliwska 1
@@ -4763,7 +4764,7 @@ building-osm-way-440236420 b60c1904d713 Długi niski dom za starymi drzewami, ul
 building-osm-way-440236424 aca32b92acf3 Szary niski budynek z załamaną ścianą, ul. Waryńskiego
 building-osm-way-440236426 703d0a7b3757 Jasnozielony dom pod czerwoną dachówką za murkiem z kamienia, ul. Bobrowa 3
 building-osm-way-440236428 b02fe7dcf3a2 Garaże i przybudówki, podwórko przy ul. Młyńskiej 1-3
-building-osm-way-440236432 5bc7bbbd1cbb Dom w drugim rzędzie, ul. Bystra 30B
+building-osm-way-440236432 d68d80e70a53 Dom w drugim rzędzie, ul. Bystra 30B
 building-osm-way-440236435 03181c201f46 Beżowy dom na dwa mieszkania z musztardowymi polami, ul. Wrzosowa 27
 building-osm-way-440236436 516a8d6ef00e Beżowy dom z białą balustradą schodów, ul. Wrzosowa 69
 building-osm-way-440236438 361f3c106bdb Przednia część oficyny, ul. Szkolna
@@ -4869,7 +4870,7 @@ building-osm-way-440236666 3659cba723f6 Stary niski dom w szarym tynku pod rdzaw
 building-osm-way-440236669 af331ab6352a Nieotynkowany dom z białych bloczków, ul. Wrzosowa 30
 building-osm-way-440236676 6c7271c29c59 Jasnoszary dom z polami w paski, ul. Rajgrodzka 51
 building-osm-way-440236678 ae3a02cde846 Przedszkole w ogrodzie, ul. Waryńskiego 57
-building-osm-way-440236687 098b244ae437 Dawny drewniany budynek plebanii, ul. ks. Skorupki
+building-osm-way-440236687 94e512cc2fb3 Dom parafialny pod ciemnym dachem, ul. ks. Skorupki
 building-osm-way-440236711 8ee514cb9dc1 Żółto-pomarańczowa połowa bliźniaka, ul. Prądzyńskiego 44
 building-osm-way-440236713 890b57e349fa Niski dom w ogrodzie, ul. Bystra 26
 building-osm-way-440236716 152d97641e20 Dom w ogrodzie, ul. Polna 29
@@ -4903,7 +4904,7 @@ building-osm-way-440236898 6dbd723f71b8 Dom z podwójnym tarasem w wiszących kw
 building-osm-way-440236902 d6e86cd67f6f Biały niski dom w sidingu, ul. Wrzosowa
 building-osm-way-440236907 b29c7ca14f13 Cytrynowy dom wysunięty na chodnik, ul. Emilii Plater
 building-osm-way-440236909 c9448cc937e1 Seledynowy dom szczytem do ulicy, ul. Bystra 37
-building-osm-way-440236911 11c19c1863a4 Stara drewniana chata za apteką, ul. Waryńskiego 53
+building-osm-way-440236911 98f83cf05d63 Stara drewniana chata za apteką, ul. Waryńskiego 53
 building-osm-way-440236912 0f124c841e85 Drewutnia pod czerwoną blachą, ul. Agrestowa 8
 building-osm-way-440236914 5c5da69e8583 Tylna część oficyny, ul. Szkolna
 building-osm-way-440236918 6d8d5847a45a Biały dom pod ciemnym dachem z oknem połaciowym, ul. Jasna
@@ -4922,7 +4923,7 @@ building-osm-way-440236954 138c31e57fd3 Pawilon w podwórku za Rynkiem Zygmunta 
 building-osm-way-440236957 3896bb8c9006 Turkusowy drewniany domek z gankiem, ul. Bystra 22
 building-osm-way-440236959 51a04e8f776c Kremowy dom z balkonem nad ceglanym wejściem, ul. Wrzosowa 14
 building-osm-way-440236963 c2a9eb059d93 Zielona chatka pod zieloną dachówką, ul. Bystra 4
-building-osm-way-440236964 1257a9181aed Szarobrązowy sześcian ze ściętym narożnikiem, ul. Myśliwska 11
+building-osm-way-440236964 f468a0c62e64 Niski szary dom pod ciemną blachodachówką, ul. Myśliwska 11
 building-osm-way-440236966 0dacbc22a104 Oliwkowy dom z balkonami na całą szerokość i kamiennym parterem, ul. Wrzosowa 13
 building-osm-way-440236970 d0580feb15cd Garaże w podwórku przy ul. Młyńskiej 5
 building-osm-way-440236972 f9b2ddfad481 Biały domek przy samym chodniku, ul. Emilii Plater
@@ -4939,13 +4940,13 @@ building-osm-way-440237011 5f90a198e463 Kremowy domek pod bordową blachą, ul. 
 building-osm-way-440237018 2acbb3cc3da4 Długa hala ze składem budowlanym, ul. Rajgrodzka 90
 building-osm-way-440237023 8642ee98d3bf Mały drewniany dom pod czerwonym dachem, ul. Rajgrodzka 45
 building-osm-way-440237026 af4e9a197bdc Słomkowy dom z drewnianą loggią pełną kwiatów, ul. Wiklinowa 28
-building-osm-way-440237031 0cddccc67c33 Domek w głębi podwórza, ul. Bystra 30
-building-osm-way-440237034 de464e67cb24 Beżowy dom z dwoma długimi balkonami, ul. Rajgrodzka 42
+building-osm-way-440237031 4f60edcea69a Domek w głębi podwórza, ul. Bystra 30
+building-osm-way-440237034 065cf1f91fd9 Beżowy dom z dwoma długimi balkonami, ul. Rajgrodzka 42
 building-osm-way-440237039 d0d41c1dc06a Kremowa połowa bliźniaka pod czerwoną blachą, ul. Bystra 23a
 building-osm-way-440237044 965474950786 Kostka z różowymi pasami przez okna, ul. Emilii Plater 9
 building-osm-way-440237054 0cbc1bbb10e3 Żółty dom z żelaznymi schodami na piętro, ul. Wrzosowa 99
 building-osm-way-440237057 a5f4dba8027d Garaże i składy, podwórko za Rynkiem Zygmunta Augusta 5
-building-osm-way-440237060 6c09fc24a98a Czerwonobrązowy drewniany dom pod falistą blachą, ul. Jasna
+building-osm-way-440237060 e8058b0559e7 Czerwonobrązowy drewniany dom pod falistą blachą, ul. Jasna
 building-osm-way-440237067 ff4f42cb7968 Bielony domek z czerwonymi drzwiami na rogu Waryńskiego, ul. Wiklinowa
 building-osm-way-440237069 d8db51af4f92 Mały szary dom pod jasną blachą, ul. Wrzosowa 35
 building-osm-way-440237077 30c114516b1c Niski dom pod dębem, ul. Jaćwieska 11
@@ -5070,7 +5071,7 @@ building-osm-way-440237472 5b0acb1f4050 Biały dom z tarasami za gąszczem tui, 
 building-osm-way-440237474 cf6b6d30a07e Niebieski drewniany dom pod grafitową blachą, ul. Waryńskiego 60
 building-osm-way-440237476 0449b3357951 Szary dom z gazobetonu, ul. Waryńskiego
 building-osm-way-440237478 f1a076c2180b Beżowy dom ze skrzynkową lukarną, ul. Myśliwska 6
-building-osm-way-440237480 e5d94be954c5 Jasnoszary dom w ciemne pasy, ul. Rajgrodzka 43b
+building-osm-way-440237480 0f096c9d981c Jasnoszary dom w ciemne pasy, ul. Rajgrodzka 43b
 building-osm-way-440237482 850607d867d7 Ceglastoczerwony dom ze ściętym szczytem, ul. Bobrowa 6
 building-osm-way-440237488 a126910624de Biały domek pod niebieskim dachem za świerkami, ul. Waryńskiego
 building-osm-way-440237492 c8e1b49bcb3e Musztardowy dom z trójkątnymi oknami na poddaszu, ul. Bobrowa 14
@@ -5084,7 +5085,7 @@ building-osm-way-440237507 01eafb61f47c Miodowy dom z oszkloną werandą, ul. No
 building-osm-way-440237509 b83abd68af4c Dom w drugim rzędzie nad kanałem, ul. Bystra 13A
 building-osm-way-440237513 7e211651bc63 Biały domek pod zielonym dachem naczółkowym, ul. Straży Leśnej 3
 building-osm-way-440237515 8edf41dd1442 Fioletowoszary dom za srebrnym świerkiem, ul. Wrzosowa 15
-building-osm-way-440237517 3796ee1e64b9 Wiśniowy dom w głębi za tujami, ul. Waryńskiego 50a
+building-osm-way-440237517 8b4c3ddc27ba Wiśniowy dom w głębi za tujami, ul. Waryńskiego 50a
 building-osm-way-440237521 0015b6a65669 Rząd komórek z garażami i szklarnią z płyt, ul. Grzybowa
 building-osm-way-440237527 9ba074b7c750 Dom na tyłach posesji, ul. Bystra 24a
 building-osm-way-440237529 1da8c48a24d4 Kremowy dom z wysokim szczytem, ul. Derak 13
@@ -5108,7 +5109,7 @@ building-osm-way-440237575 8a1980cd8d46 Szary domek z kołami od wozu i kotwicą
 building-osm-way-440237578 b60d1d8b925e Niski kremowy dom pod szarą blachą, ul. Jasna
 building-osm-way-440237580 b43b9add9951 Domek w podwórku, ul. Kościuszki
 building-osm-way-440237584 710f5b26cd19 Różowy dom z żelaznymi rozetami, ul. Wrzosowa
-building-osm-way-440237585 bbf6446ee77f Ciemny drewniany dom z lukarną i oszkloną werandą, ul. Limanowskiego 37
+building-osm-way-440237585 2431ac72fca2 Ciemny drewniany dom z lukarną i oszkloną werandą, ul. Limanowskiego 37
 building-osm-way-440237587 db32d7503bff Oficyna za Rynkiem Zygmunta Augusta 1
 building-osm-way-440237591 918a7923c779 Żółty dom z balkonami przez całą ścianę, ul. Sarnia 13
 building-osm-way-440237599 370b98f3c506 Prawa połowa drewnianego domu pod blachą, ul. Bystra 17A
@@ -5148,7 +5149,7 @@ building-osm-way-440522097 37ba0166c7b0 Drewniany dom z naczółkiem i oszkloną
 building-osm-way-440522100 280a28cf1774 Sklepik w biało-brązowe pasy, ul. Waryńskiego 65
 building-osm-way-440522102 91431a1bbc9d Żółty dom z wykuszem pod szczytem, ul. Waryńskiego 67
 building-osm-way-440522106 6e1b8b671923 Dom z pasami brzoskwiniowego tynku i szczytem z bloczków, ul. Wiklinowa 21
-building-osm-way-440522110 f12327b05608 Beżowy dom z balkonem od podwórza, ul. Bystra 36
+building-osm-way-440522110 d965b009e288 Beżowy dom z balkonem od podwórza, ul. Bystra 36
 building-osm-way-440522114 b1122be13365 Pomarańczowy dom na śliwkowym cokole, ul. Myśliwska
 building-osm-way-440522116 80c63a8784f7 Dom na tyłach posesji, ul. Ustronie 6
 building-osm-way-442855231 350c7aeb4112 Garaż z tarasem na dachu, ul. Bystra
@@ -5201,7 +5202,7 @@ building-osm-way-629993330 e59b317e5eea Willa z wolim okiem w pomarańczowym dac
 building-osm-way-649275267 d6dcd1bec311 Niebieska hala z niską częścią frontową, ul. Białostocka
 building-osm-way-649275301 3041f1a24029 Hala namiotowa z niebieskimi ścianami, ul. Białostocka
 building-osm-way-694993485 3752d6bdf31e Restauracja z ażurową więźbą na dachu, ul. Wojska Polskiego 69B
-building-osm-way-70993213 3435c6a0136f Dworzec kolejowy Augustów, ul. Kolejowa 13
+building-osm-way-70993213 3ecfee4a2907 Dworzec kolejowy Augustów, ul. Kolejowa 13
 building-osm-way-737421702 7059389ab620 Hala handlowa, ul. Mazurska 21
 building-osm-way-737421705 f81b32dd310a Skład budowlany, ul. Włościańska 22
 building-osm-way-737421709 9a7e0f9dea62 Blok w szarej cegle z balkonami ze szkła i grafitu, ul. Rosiczkowa 2A
