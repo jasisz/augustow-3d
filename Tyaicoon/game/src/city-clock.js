@@ -112,6 +112,8 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
     }
     return function(instant,local,radiation){
       const light = lightAt(instant, latitude, longitude, radiation);
+      // The unmodified light for weather transitions between clock paints, even while paused.
+      daylight = {...light, hasRadiation: Boolean(radiation)};
       const {sun, state} = light, power = light.night;
       scene.background.setHex(light.background);
       scene.fog?.color.copy(scene.background);
@@ -253,6 +255,7 @@ export function startClock(data, scene, renderer, cascades, sky, lighting, model
           return {elevation: sun.elevation, sky: skyState(sun.elevation).sky};
         }};
     },
+    get daylight() { return daylight; },
     get paused() { return speed === 0; },
     seconds:()=> (instant-serviceOrigin)/1000,
     serviceDate:()=>shownDate,

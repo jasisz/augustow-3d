@@ -6,6 +6,7 @@ import {makeStreetSpace, createStreetMaterials, paintStreetTextures, streetInsta
 import {pauseFrame} from './turns.js';
 import {warmStart, watchStart} from './worker-start.js';
 import {clearedStreet, unlitWater} from './snow.js';
+import {wetPaving, wetStreet} from './wet-surface.js';
 import {streamedVegetation, vegetationResources} from './vegetation.js';
 import {terrainBankMaterial, landCoverMaterial, landCoverGrain, terrainParcels, parcelRaster} from './land-cover.js';
 import {paintPlaza} from './plaza-material.js';
@@ -131,7 +132,8 @@ function geographyMaterial(kind, color) {
     : new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide,
         map: kind === 'pier' ? streetTexture('timber') : null });
   if (kind === 'water') material.onBeforeCompile = unlitWater;
-  if (kind === 'road' || kind === 'bridge') material.onBeforeCompile = clearedStreet;
+  if (kind === 'road' || kind === 'bridge') material.onBeforeCompile = wetStreet;
+  if (kind === 'plaza' || kind === 'path') material.onBeforeCompile = wetPaving;
   return material;
 }
 

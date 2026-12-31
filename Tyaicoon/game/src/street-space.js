@@ -5,6 +5,7 @@ import {surface, streetTexture} from './terrain-palette.js';
 import {roadMaterial, unpaved} from './road-surface.js';
 import {boxesMeet, cutLine, cutPieces, planBox, roadRank, stencils, strongerRoad} from './road-junctions.js';
 import {entryIndexAt} from './feature-ranges.js';
+import {wetPaving, wetStreet} from './wet-surface.js';
 
 import overlays from '../../configs/terrain/overlays.json' with {type: 'json'};
 
@@ -129,7 +130,8 @@ export function createStreetMaterials() {
           map: kind.startsWith('face:') ? signTexture(kind.slice(5)) : texturedKinds.has(kind) ? streetTexture(kind) : null,
         }),
       );
-      if (cleared.has(kind)) materials.get(kind).onBeforeCompile = clearedStreet;
+      if (cleared.has(kind)) materials.get(kind).onBeforeCompile = paved.has(kind) ? wetStreet : clearedStreet;
+      else if (kind === 'platform') materials.get(kind).onBeforeCompile = wetPaving;
     }
     const layer = surfaceLayers[kind];
     if (layer && !materials.get(kind).polygonOffset) {
@@ -144,6 +146,8 @@ export function createStreetMaterials() {
 // A batch can include paths and carriageways with the same finish. Keep their shared surface clear.
 const cleared = new Set(['asphalt', 'stone', 'lightSetts', 'pavement', 'concrete', 'gravel', 'earth', 'sand', 'lawn', 'unpaved',
   'roadSetts', 'roadPavers', 'cobbles', 'timber', 'marking', 'transit', 'cycle', 'cyclePavers', 'wire', 'stopSign']);
+// Hard surfaces that shine in the rain.
+const paved = new Set(['stone', 'lightSetts', 'pavement', 'cyclePavers', 'asphalt', 'concrete', 'transit', 'cycle', 'roadSetts', 'roadPavers', 'cobbles']);
 // Street surfaces of different kinds overlap at the same height where mapped ways cross or run side by
 // side (a cycleway over a footway, a footway over an earth path, light setts over setts). Their depths then
 // differ only by rounding, so the visible surface flickered and depended on draw order. A depth-only offset

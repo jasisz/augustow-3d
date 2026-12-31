@@ -12,6 +12,7 @@
 
 import * as THREE from 'three';
 import {fieldLattice, lampDecks, lampFoot, lampMaterials, lampMeshes, lampParts, lampShapes, lightField, townPool} from './street-lighting.js';
+import {lampReflection} from './wet-surface.js';
 import {releaseAfterUpload, textureUploader} from './gpu-upload.js';
 import {lampCuller} from './lamp-culling.js';
 import {hideThinLamps, lampKindMaterial, lampKindMeshes} from './lamp-models.js';
@@ -398,6 +399,7 @@ function tileIrradianceMaterial(original, field, intensity) {
           }
           outgoingLight += diffuseColor.rgb * streetLight * streetPower * 1.15;
         }
+        ${lampReflection('streetRect', true)}
         #include <opaque_fragment>`,
       );
   };

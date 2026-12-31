@@ -82,6 +82,7 @@ import { deferCreatives } from './outdoor-advertising.js';
 import './style.css';
 import {citySettings} from './city-settings.js';
 import {followWeatherReports, reportSettings} from './weather-report.js';
+import {createRain} from './rainfall.js';
 import {fetchPatiently} from './named-fetch.js';
 
 mark('modules-ready');
@@ -1244,6 +1245,10 @@ async function loadViewer(data, baseUrl) {
   const wake = () => { covered = false; followWeather(); };
   followWeather();
   document.addEventListener('city-time-change', followWeather);
+  // Rain, snow, fog and storms follow the same report, or ?rain= for one kind of sky.
+  const rain = !surveyMode && (weatherReport || params.has('rain')) ? createRain({
+    scene, phone: profile.leanTiles, reducedMotion, preview: params.get('rain'),
+  }) : null;
   let fleetPreview, scheduled, displayBodies=[];
   // Aircraft and paint are optional. A scene without a timetable requests no flight modules.
   let flights=null,flightError=null,journey=null;
@@ -1285,6 +1290,7 @@ async function loadViewer(data, baseUrl) {
     operatingTraffic?.dispose?.();
     base?.stopWorker();
     nearGround?.stopWorkers();
+    rain?.dispose();
     releasePickBVH();
     streaming.builder.dispose();
     streaming.manager.dispose();
@@ -1495,6 +1501,7 @@ async function loadViewer(data, baseUrl) {
     if (beat) lastBeat = time;
     const scenery = beat && time - lastScenery >= frameInterval(time) - 4;
     if (scenery) lastScenery = time;
+    if (scenery && rain?.tick(time, camera, camera.position.distanceTo(controls.target))) render();
     if (scenery && aquatic.water?.tick(time, camera, 0)) render();
     if (scenery && aquatic.fountains?.tick(time, camera, 0)) render();
     const yard=fleetPreview?.tick(time);
@@ -1518,7 +1525,7 @@ async function loadViewer(data, baseUrl) {
     const movingView = cameraMoved && !perfFlags.shots && !yard;
     if (measureMotion) motion.frame(time, cameraMoved && !document.hidden && !introRun?.active());
     cameraMoved = false;
-    updateHaze();
+    updateHaze(rain?.fog);
     // Shadow-casting vehicles: the staged fleet display keeps cascade 0 live; scheduled transit re-renders
     // it on the frames a bus moved, appeared or left, and cascade 1 on a later frame while a moved bus is
     // in cascade 1's share (cascades.js setTransit). Buses dwelling at stops cost nothing.
@@ -1572,6 +1579,7 @@ async function loadViewer(data, baseUrl) {
       nearGround?.update(camera.position);
       massing?.frame(camera, controls.target);
       introRun?.frame();
+      if (rain) skyLight.updateClouds(clock?.daylight);
       sky?.update(scene.background, sunVector);
       model.updateVegetation(camera);
       model.updateThinStreet(camera, thinStreetPixels, renderer.domElement.height);
@@ -1801,9 +1809,9 @@ async function loadViewer(data, baseUrl) {
         stand: photo => window.__viewer.camera.stand(photo)}, frame: () => { drawGame(); return renderer.domElement; }, requestRender: () => render(), reducedMotion: reducedMotion || perfFlags.shots || perfFlags.bench});
     // The weather button and panel, only for a city with a weather report (experience.weather.report, docs/WEATHER.md).
     // With the season menu on (experience.seasons, hud/versions.js) the panel leaves the season to it.
-    if (weatherReport) {
+    if (weatherReport || rain?.choice) {
       const centre = sceneCentre(data);
-      installWeatherPanel({hud: element('hud'), seasons: data.experience?.seasons ? null : showDate,
+      installWeatherPanel({rain, hud: element('hud'), seasons: data.experience?.seasons ? null : showDate,
         pinned: () => !weatherFollowed || clock?.live === false, goLive: clock && (() => element('time-now').click()),
         isNight: now => centre ? sunDirection(now * 1000, centre.lat, centre.lon).geometricElevation < -0.833 : false,
         onLayout: () => queueMicrotask(() => hud.refresh())});
@@ -2909,7 +2917,7 @@ async function loadViewer(data, baseUrl) {
   loadStep('Warming up materials');
   await warmScene();
   loadStep('Ready');
-  updateHaze();
+  updateHaze(rain?.fog);
   streaming.frame(camera, controls.target, loadRadius());
   base?.frame(camera, camera.position.distanceTo(controls.target), {target: controls.target});
   nearGround?.update(camera.position);
