@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import {createDrawnMask} from '../src/base-layer.js';
+import {createDrawnMask, createTileMask} from '../src/base-layer.js';
 
 // Emulate the WebGL2 row stride and element offset independently of the CPU mask.
 function mockRenderer() {
@@ -91,4 +91,18 @@ test('a pending full upload or missing texture keeps the latest CPU mask', () =>
   assert.deepEqual([...mask.texture.image.data], [0, 0]);
   assert.equal(renderer.uploads.length, 0);
   assert.ok(mask.texture.version > renderer.props.__version);
+});
+
+test('the tile mask has one texel per tile and changes only with the set of drawn tiles', () => {
+  const mask = createTileMask(['-2,-1', '0,1', '-1,0']);
+  assert.deepEqual([mask.texture.image.width, mask.texture.image.height], [3, 3]);
+  assert.deepEqual(mask.origin.toArray(), [-2, -1]);
+  const version = mask.texture.version;
+  assert.equal(mask.update(new Set()), false);
+  assert.equal(mask.update(new Set(['-2,-1', '0,1', '7,7'])), true);
+  assert.deepEqual([...mask.texture.image.data], [255, 0, 0, 0, 0, 0, 0, 0, 255]);
+  assert.equal(mask.update(new Set(['0,1', '-2,-1'])), false);
+  assert.equal(mask.texture.version, version + 1);
+  assert.equal(mask.update(new Set(['-1,0'])), true);
+  assert.deepEqual([...mask.texture.image.data], [0, 0, 0, 0, 255, 0, 0, 0, 0]);
 });

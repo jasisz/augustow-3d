@@ -19,11 +19,14 @@ function decodeRing(flat) {
 // inventory; walls of a building whose outline contains one get that wash colour (0-255) in `wash`.
 // A record may name the colour of its roof (`#rrggbb`); walls keep the material's own colour. `colors` holds both, as
 // shares of the material's colour space (0-255, linear), and is left out when no record names one.
+// A record may also name the tile that draws the building in detail ([column, row]); `tiles` repeats it for every vertex,
+// so that the whole box can go at once when that tile is drawn (createTileMask in base-layer.js).
 export function buildBackdrop(records, terrain, heights, lit = null) {
   const positions = [], normals = [], indices = [], wash = lit?.length ? [] : null;
   const colors = records.some(record => record[2]) ? [] : null, wall = new Color(WALL).toArray(), tint = new Color();
+  const tiles = records.length && records.every(record => record[3]) ? [] : null;
   const paint = ([r, g, b]) => colors?.push(Math.round(r * 255), Math.round(g * 255), Math.round(b * 255));
-  for (const [height, packed, roofColour] of records) {
+  for (const [height, packed, roofColour, tile] of records) {
     const rings = packed.map(decodeRing);
     const [exterior, ...holes] = rings;
     const colour = wash ? litColour(exterior, lit) : null;
@@ -61,10 +64,12 @@ export function buildBackdrop(records, terrain, heights, lit = null) {
       }
       index += ring.length;
     }
+    if (tiles) while (tiles.length < positions.length / 3 * 2) tiles.push(tile[0], tile[1]);
   }
   const out = {positions: new Float32Array(positions), normals: new Int8Array(normals), indices: new Uint32Array(indices)};
   if (wash) out.wash = new Uint8Array(wash);
   if (colors) out.colors = new Uint8Array(colors);
+  if (tiles) out.tiles = new Int16Array(tiles);
   return out;
 }
 

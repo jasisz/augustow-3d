@@ -52,10 +52,11 @@ class StandInBase(unittest.TestCase):
             self.assertEqual([p.name for p in bundle.glob("base-*.json")], [entry["file"]])
             value = json.loads((bundle / entry["file"]).read_text())
             self.assertIn(entry["file"], runtime_files(dict(manifest, tiles=[])))
-        (height, _, colour), church = value["backdrop_buildings"]
+        (height, _, colour, tile), church = value["backdrop_buildings"]
         self.assertEqual((height, colour), (5.1, "#aa3322"))
         self.assertEqual(church[0], 16)
-        self.assertEqual(len(church), 2)
+        self.assertIsNone(church[2])
+        self.assertEqual((tile, church[3]), ([0, 1], [1, 1]))  # the tile that holds the middle of the house
         self.assertEqual(list(value["roads"]), ["local"])
         self.assertEqual(len(value["roads"]["local"]), 1)
         self.assertEqual([cls for cls, _ in value["green"]], ["forest"])

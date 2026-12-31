@@ -36,3 +36,13 @@ test('a record may name its roof colour; walls and other roofs keep the common o
   assert.deepEqual([...colors.slice(other * 3, other * 3 + 3)], wall);
   assert.notDeepEqual(wall, [255, 0, 0]);
 });
+
+test('every vertex of a box carries the tile of its building, and only when all records name one', () => {
+  const square = [[0, 0, 10, 0, 0, 10, -10, 0]];
+  const terrain = {columns: 2, rows: 2, step_m: 10}, flat = new Float32Array(4);
+  const {tiles, positions} = buildBackdrop([[9, square, null, [-3, 4]], [9, square, '#ff0000', [2, -1]]], terrain, flat);
+  assert.equal(tiles.length / 2, positions.length / 3);
+  const half = tiles.length / 2;
+  for (let i = 0; i < half; i += 2) assert.deepEqual([...tiles.slice(i, i + 2), ...tiles.slice(half + i, half + i + 2)], [-3, 4, 2, -1]);
+  assert.equal(buildBackdrop([[9, square, null, [0, 0]], [9, square]], terrain, flat).tiles, undefined);
+});

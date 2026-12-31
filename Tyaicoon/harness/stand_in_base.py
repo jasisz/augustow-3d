@@ -106,7 +106,7 @@ def build(scene, bundle):
                 out.append([cls, [r for r in rings if r]])
         return out
 
-    # Houses: outline, height and the colour of the roof.
+    # Houses: outline, height, the colour of the roof and the tile.
     boxes = []
     for f in features(scene["buildings"]):
         p = f["properties"]
@@ -118,7 +118,9 @@ def build(scene, bundle):
             continue
         height = min(p.get("height_m") or 5, max(TALLEST_M, 3.2 * (p.get("floors") or 1)))
         colour = (p.get("finish") or {}).get("roof_color")
-        boxes.append([round(height * (0.85 if height < 14 else 1), 1), [ring], *([colour] if colour else [])])
+        # The tile that has the house itself (scene_tiles.py natural_cell): the box goes when that tile is drawn.
+        centre = shape(f["geometry"]).centroid
+        boxes.append([round(height * (0.85 if height < 14 else 1), 1), [ring], colour, list(frame.cell(centre.x, centre.y))])
 
     roads, road_surfaces = B.pack_lines(lines, "road", x0, z0)
     ground = {}

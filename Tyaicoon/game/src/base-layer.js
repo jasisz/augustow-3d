@@ -178,6 +178,30 @@ export function createDrawnMask(renderer, tileGround, baseRect, width, height, c
   return {texture, update, get count() { return previous.size; }};
 }
 
+// One texel per tile, set while the tile is drawn. The metric mask above only covers texels that lie wholly inside a tile, which
+// leaves strips along the tile edges; ground may show there (it lies lower), a box standing in for a house may not.
+export function createTileMask(keys) {
+  const cells = [...keys].map(key => key.split(',').map(Number));
+  let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+  for (const [x, z] of cells) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+  const width = cells.length ? x1 - x0 + 1 : 1, height = cells.length ? z1 - z0 + 1 : 1;
+  const data = new Uint8Array(width * height);
+  const texture = new THREE.DataTexture(data, width, height, THREE.RedFormat);
+  texture.needsUpdate = true;
+  function update(drawn) {
+    const next = new Uint8Array(data.length);
+    for (const key of drawn) {
+      const [x, z] = key.split(',').map(Number);
+      if (x >= x0 && x <= x1 && z >= z0 && z <= z1) next[(z - z0) * width + x - x0] = 255;
+    }
+    if (next.every((value, i) => value === data[i])) return false;
+    data.set(next);
+    texture.needsUpdate = true;
+    return true;
+  }
+  return {texture, origin: new THREE.Vector2(cells.length ? x0 : 0, cells.length ? z0 : 0), update};
+}
+
 // releaseTextureData (phones): the ground overview and the detail window images drop their pixel copy once uploaded
 // (gpu-upload.js releaseAfterUpload), about 20 MB on `low`. They are written once; a lost WebGL context cannot
 // restore them, and the game then asks for a reload anyway. The coverage, mask and height textures are rewritten as
@@ -196,7 +220,7 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
   scene.add(group);
   let buildingsVisible = true, backdropMesh = null;
   let mesh = null, heights = null, terrain = null, rect = null, tileGround = new Map();
-  let drawnMask = null;
+  let drawnMask = null, tileMask = null;
   // Static coverage texture over the base rectangle (known from the manifest before the file arrives).
   const baseRect = entry.rect;
   // For clipBeyondDrawn: the drawn-ground mask and the base rectangle in world metres (x, z, width, depth).
@@ -487,7 +511,7 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
     map.magFilter = THREE.LinearFilter;
     map.needsUpdate = true;
     // Red hides base ground in the core. Green hides backdrop buildings inside the survey; with `stand_in` the base has
-    // a box for every building of the detailed tiles, so green hides them wherever a tile is drawn.
+    // a box for every building of the detailed tiles: each names its tile (createTileMask), else green hides them.
     drawnMask = createDrawnMask(renderer, tileGround, baseRect, ...maskSize, coreData,
       !backdrop?.positions.length ? null : entry.stand_in ? new Uint8Array(coverageData.length).fill(255) : coverageData);
     const mask = drawnMask.texture;
@@ -544,6 +568,10 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
       geometry.setIndex(new THREE.BufferAttribute(backdrop.indices, 1));
       if (backdrop.wash) geometry.setAttribute('nightWash', new THREE.BufferAttribute(backdrop.wash, 3, true));
       if (backdrop.colors) geometry.setAttribute('color', new THREE.BufferAttribute(backdrop.colors, 3, true));
+      if (backdrop.tiles) {
+        geometry.setAttribute('tile', new THREE.BufferAttribute(backdrop.tiles, 2));
+        tileMask = createTileMask(tileGround.keys());
+      }
       const material = new THREE.MeshLambertMaterial(backdrop.colors ? {vertexColors: true} : {color: WALL});
       material.onBeforeCompile = shader => {
         if (backdrop.wash) {
@@ -554,6 +582,17 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
             .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * vNightWash * windowNight * .8;');
         }
         toneAtNight(shader);
+        if (tileMask) {
+          // Every corner of a hidden box falls on one point, so nothing of it is drawn.
+          shader.uniforms.tileMask = {value: tileMask.texture};
+          shader.uniforms.tileOrigin = {value: tileMask.origin};
+          shader.vertexShader = 'attribute vec2 tile;\nuniform sampler2D tileMask;\nuniform vec2 tileOrigin;\n' + shader.vertexShader
+            .replace('#include <begin_vertex>', `#include <begin_vertex>
+              ivec2 tileTexel = ivec2(round(tile - tileOrigin));
+              if (all(greaterThanEqual(tileTexel, ivec2(0))) && all(lessThan(tileTexel, textureSize(tileMask, 0)))
+                && texelFetch(tileMask, tileTexel, 0).r > 0.5) transformed = vec3(0.0);`);
+          return;
+        }
         shader.uniforms.baseMask = {value: mask};
         shader.uniforms.baseExtent = extent;
         shader.vertexShader = 'uniform vec2 baseExtent;\nvarying vec2 baseUv;\n' + shader.vertexShader
@@ -562,7 +601,7 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
           .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
             if (texture2D(baseMask, baseUv).g > 0.5) discard;`);
       };
-      material.customProgramCacheKey = () => backdrop.wash ? 'base-building-backdrop-v1|night-wash' : 'base-building-backdrop-v1';
+      material.customProgramCacheKey = () => 'base-building-backdrop-v2' + (backdrop.wash ? '|night-wash' : '') + (tileMask ? '|tiles' : '');
       backdropMesh = new THREE.Mesh(geometry, material);
       backdropMesh.name = 'Base building backdrop';
       backdropMesh.position.set(x0 - cx, 0, z0 - cz);
@@ -614,7 +653,9 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
   // arriving after the opening view became playable, docs/MUNICIPAL.md R8) keeps the base drawn under it until
   // its fade ends, so the dithered pixels show the base, not the sky.
   function updateMask() {
-    return drawnMask.update(drawnLeaves(manager.loaded?.() ?? manager.records.values()));
+    const drawn = drawnLeaves(manager.loaded?.() ?? manager.records.values());
+    const boxes = tileMask?.update(drawn) ?? false;
+    return drawnMask.update(drawn) || boxes;
   }
 
   const projected = new THREE.Vector3();
