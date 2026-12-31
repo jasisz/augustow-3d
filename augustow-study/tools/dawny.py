@@ -38,6 +38,7 @@ import hospicjum  # noqa: E402
 import robotnicza  # noqa: E402
 import rysunki63  # noqa: E402
 import rysunki65  # noqa: E402
+import rysunki66  # noqa: E402
 import wojska_domy  # noqa: E402
 import wiek_gpr  # noqa: E402
 import powojenne  # noqa: E402
@@ -715,7 +716,7 @@ def main():
 
     models = json.loads((HERE / "architecture.json").read_text())
     rows = models if isinstance(models, list) else next(v for v in models.values() if isinstance(v, list))
-    rows[:] = rysunki65.old_view(rows)                                                           # what was drawn anew after today's pictures only
+    rows[:] = rysunki66.old_view(rysunki65.old_view(rows))                                                           # what was drawn anew after today's pictures only
     rows += koszary.added_rows({m["target"] for m in rows})                                    # barracks built up into flats later
     rows += wiek_gpr.added_rows({m["target"] for m in rows})
     rows[:] = [dict(m, params=dawne_fronty.older(m["params"], rozebrane_ulice.PANELS)) if m["target"][17:] not in OLD_FORMS and m["target"][17:] not in z_wiezy.BEFORE else m for m in rows]

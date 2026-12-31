@@ -6242,13 +6242,13 @@
   "name": "Dom, Rynek Zygmunta Augusta 5",
   "anchors": {
    "front": [
-    22.9796575,
-    53.8437969
+    22.9796574,
+    53.8437968
    ]
   },
   "params": {
    "front_at": "front",
-   "eave_m": 9.53,
+   "eave_m": 9.84,
    "plinth_m": 0.5,
    "colors": {
     "wall": "#bdbdb8",
@@ -6271,7 +6271,7 @@
    "storeys": [
     {
      "sill_m": 0.95,
-     "height_m": 2.08,
+     "height_m": 2.18,
      "width_m": 1.44,
      "bays_t_m": [
       0.97,
@@ -6279,14 +6279,14 @@
      ]
     },
     {
-     "sill_m": 4.38,
-     "height_m": 1.58,
+     "sill_m": 4.48,
+     "height_m": 1.68,
      "width_m": 1.15,
      "surround": false
     },
     {
-     "sill_m": 7.3,
-     "height_m": 1.58,
+     "sill_m": 7.51,
+     "height_m": 1.68,
      "width_m": 1.15,
      "surround": false
     }
@@ -6308,8 +6308,8 @@
     "balconies": [
      {
       "t_m": 2.9,
-      "width_m": 2.3220385136467168,
-      "level_m": 3.33,
+      "width_m": 2.322038693035496,
+      "level_m": 3.43,
       "depth_m": 0.9
      }
     ],
@@ -6317,8 +6317,8 @@
      {
       "t0_m": 1.45,
       "t1_m": 4.35,
-      "eave_m": 9.53,
-      "peak_m": 10.83,
+      "eave_m": 9.84,
+      "peak_m": 11.15,
       "kind": "gable"
      }
     ]
@@ -6329,7 +6329,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 11.76
+      "ridge_m": 11.8
      }
     ]
    },
@@ -6337,7 +6337,7 @@
     {
      "t_m": 2.03,
      "d_m": 7.14,
-     "top_m": 12.66,
+     "top_m": 12.7,
      "size_m": [
       0.7,
       0.6
@@ -6345,7 +6345,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 5.8 m to Rynek Zygmunta Augusta, depth 14.3 m, eave about 9.5 m, top 11.8 m, roof gable (parallel ridge). Seen and estimated: a modern grey three-storey house with a restaurant below, balconies and a gabled attic bay. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 5.8 m to Rynek Zygmunta Augusta, depth 14.3 m, eave about 9.8 m, top 11.8 m, roof gable (parallel ridge). Seen and estimated: a modern grey three-storey house with a restaurant below, balconies and a gabled attic bay. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -62517,13 +62517,13 @@
   "name": "Dom, ul. Wybickiego",
   "anchors": {
    "front": [
-    22.9955377,
-    53.8380082
+    22.9955243,
+    53.8380184
    ]
   },
   "params": {
    "front_at": "front",
-   "eave_m": 3.11,
+   "eave_m": 2.94,
    "plinth_m": 0.5,
    "colors": {
     "wall": "#d8d2c4",
@@ -62575,7 +62575,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 7.03
+      "ridge_m": 7.05
      }
     ]
    },
@@ -62583,7 +62583,7 @@
     {
      "t_m": 3.42,
      "d_m": 5.37,
-     "top_m": 7.93,
+     "top_m": 7.95,
      "size_m": [
       0.7,
       0.6
@@ -62591,7 +62591,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 9.8 m to Józefa Wybickiego, depth 10.7 m, eave about 3.1 m, top 7.0 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 9.8 m to Józefa Wybickiego, depth 10.7 m, eave about 2.9 m, top 7.1 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
@@ -67814,13 +67814,13 @@
   "name": "Dom, ul. Nadrzeczna",
   "anchors": {
    "front": [
-    22.9752618,
-    53.8512566
+    22.975258,
+    53.8512595
    ]
   },
   "params": {
    "front_at": "front",
-   "eave_m": 4.97,
+   "eave_m": 5.03,
    "plinth_m": 0.5,
    "colors": {
     "wall": "#d8d2c4",
@@ -67851,7 +67851,7 @@
      ]
     },
     {
-     "sill_m": 3.56,
+     "sill_m": 3.59,
      "height_m": 1.1,
      "width_m": 1.15,
      "surround": false
@@ -67878,7 +67878,7 @@
      {
       "kind": "gable",
       "ridge": "perpendicular",
-      "ridge_m": 5.77,
+      "ridge_m": 5.83,
       "rect_m": [
        2.53,
        9.77,
@@ -67895,7 +67895,7 @@
        2.08,
        7.23
       ],
-      "ridge_m": 5.57
+      "ridge_m": 5.63
      }
     ]
    },
@@ -67903,7 +67903,7 @@
     {
      "t_m": 3.42,
      "d_m": 6.39,
-     "top_m": 6.67,
+     "top_m": 6.73,
      "size_m": [
       0.7,
       0.6

@@ -246,7 +246,7 @@ def move(x, f, near):
         return [move(v, f, near) for v in x]
     if not isinstance(x, dict):
         return x
-    if "from_m" in x and (x.get("shape") in PLANTS or not near(x["rect_m"])):
+    if "from_m" in x and "rect_m" in x and (x.get("shape") in PLANTS or not near(x["rect_m"])):
         return x
     x = dict(x)
     if "sill_m" in x and "height_m" in x:
