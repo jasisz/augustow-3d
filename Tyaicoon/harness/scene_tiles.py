@@ -100,6 +100,7 @@ RENDER_ALLOWLIST = {
         "shore_join",
         "water_spans",
         "bridge_material",
+        "bridge_frame",
         "deck_sides_m",
         "deck_side",
         "structure",

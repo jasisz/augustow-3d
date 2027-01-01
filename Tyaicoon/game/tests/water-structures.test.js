@@ -136,6 +136,26 @@ test('timber replaces cobbles, metal rails and solid supports only on the tagged
   }
 });
 
+test('a strut frame stands in double rows from bank to bank and braces long bays', () => {
+  const props = {...bridge, ...road, bridge_material: 'wood', water_spans: [[.25, .75]], water_level_m: 106};
+  const frame = extra => {
+    const {tile, info} = fixture([line('deck', {...props, ...extra}, [-22, 0], [22, 0])]);
+    const out = computeTile(tile, info);
+    return [points(batch(out, 'pile')), points(out.decks[0].street.surfaces.find(s => s.kind === 'timber'))];
+  };
+  const [plain, before] = frame({}), [framed, after] = frame({bridge_frame: 'struts'});
+  assert.deepEqual(after, before, 'the roadway stays');
+  const stations = vertices => [...new Set(vertices.filter(([, y]) => y < -.9).map(([x]) => Math.round(x * 2) / 2))].sort((a, b) => a - b);
+  // Four bays of 11 m: three supports, each of two rows 1.1 m apart.
+  const feet = stations(framed);
+  assert.ok(feet.length && feet.every(x => [-11, 0, 11].some(s => Math.abs(Math.abs(x - s) - .55) < .3)), String(feet));
+  assert.notDeepEqual(stations(plain), feet);
+  // Struts leave the middle of the bays open and climb to the underside of the deck, here 8.18 m up.
+  const low = framed.filter(([, y]) => y < 7.9);
+  assert.ok(low.every(([x]) => [-11, 0, 11].some(s => Math.abs(x - s) < 4.2)));
+  assert.ok(framed.some(([x, y]) => close(y, 8.16) && Math.abs(x - 3.9) < .2));
+});
+
 test('a timber bridge without mapped water keeps its grade and replaces the outline parapet', () => {
   const props = {...bridge, ...road, bridge_material: 'wood'};
   const {tile, info} = fixture([

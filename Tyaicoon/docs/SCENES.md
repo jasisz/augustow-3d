@@ -148,7 +148,7 @@ An unambiguous road crossing carries `water_spans`, pairs of start and end fract
 
 The viewer checks the ground just inland of each bridge end and eases the approach road and vehicle heights onto the deck. Separate pedestrian ways tagged `surface=asphalt` use the light sidewalk paving on the deck unless a pedestrian finish is specified. The carriageway keeps its mapped finish. The original tags remain available for inspection.
 
-For timber road bridges, the builder sets `bridge_material: "wood"` from OSM `bridge:material=wood`, falling back to `material=wood` when the specific tag is absent. On a single-road water crossing, the road and its outline share this field. It selects transverse planks, timber posts with two rails and rows of piles below the deck. The original `surface` stays in the scene. The viewer estimates the number and spacing of piles from the deck width and span lengths and keeps the existing grade and approach joins.
+For timber road bridges, the builder sets `bridge_material: "wood"` from OSM `bridge:material=wood`, falling back to `material=wood` when the specific tag is absent. On a single-road water crossing, the road and its outline share this field. It selects transverse planks, timber posts with two rails and rows of piles below the deck. The original `surface` stays in the scene. The viewer estimates the number and spacing of piles from the deck width and span lengths and keeps the existing grade and approach joins. Where a photograph shows a strut frame, `bridge:structure=strut_frame` on the same way adds `bridge_frame: "struts"`: bays of up to 11 m from bank to bank on double rows of piles, with a waling and raking struts up to the deck. Without the tag nothing changes.
 
 ### Profiled rivers and short road seams
 

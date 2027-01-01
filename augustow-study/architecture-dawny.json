@@ -161717,19 +161717,19 @@
     "right"
    ],
    "colors": {
-    "wall": "#c4bfa6",
-    "side": "#c4bfa6",
-    "trim": "#c4bfa6",
-    "ground": "#a9a992",
-    "plinth": "#8e9a86",
-    "roof": "#804e3f",
-    "gable": "#c4bfa6",
-    "glass": "#5f6a6e",
-    "door": "#5b4334",
-    "frame": "#ece6d6",
-    "rail": "#3a3432",
-    "chimney": "#a8463a",
-    "stone": "#9a9a94"
+    "wall": "#d6d4cc",
+    "side": "#d6d4cc",
+    "trim": "#d6d4cc",
+    "ground": "#cecdc6",
+    "plinth": "#c9c8c1",
+    "roof": "#bdb4ad",
+    "gable": "#d6d4cc",
+    "glass": "#bbbab5",
+    "door": "#b3b0ab",
+    "frame": "#e5e2dd",
+    "rail": "#adaba5",
+    "chimney": "#c2b5af",
+    "stone": "#cbc9c3"
    },
    "cornice": {
     "height_m": 0.2,
@@ -161743,8 +161743,7 @@
      "bays_t_m": [
       2.2,
       8.7
-     ],
-     "bars": true
+     ]
     },
     {
      "sill_m": 3.904,
@@ -161755,8 +161754,7 @@
       3.6,
       5.2,
       8.7
-     ],
-     "bars": true
+     ]
     }
    ],
    "front": {
@@ -161771,17 +161769,13 @@
       "t_m": 4.5,
       "width_m": 0.95,
       "height_m": 2.156,
-      "steps": 4,
-      "color": "#5b4334",
-      "panels": true
+      "steps": 4
      },
      {
       "t_m": 6.1,
       "width_m": 0.95,
       "height_m": 2.156,
-      "steps": 4,
-      "color": "#5b4334",
-      "panels": true
+      "steps": 4
      }
     ],
     "balconies": [
@@ -161809,14 +161803,12 @@
      {
       "sill_m": 1.356,
       "height_m": 1.5,
-      "width_m": 1.5,
-      "bars": true
+      "width_m": 1.5
      },
      {
       "sill_m": 3.904,
       "height_m": 1.5,
-      "width_m": 0.9,
-      "bars": true
+      "width_m": 0.9
      }
     ],
     "seed": 7440
@@ -161838,10 +161830,9 @@
       "on_walls": true
      }
     ]
-   },
-   "blocks": []
+   }
   },
-  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 11.0 x 10.6 m, eave about 6.4 m, ridge 10.0 m parallel to the street. Read off the photograph(s) and estimated: pale green plaster over a green tiled ground floor, two doors on a stair landing, an upper balcony under three narrow windows, a red-brown sheet roof with a red brick chimney; the left side and back are estimates. The outline is the OpenStreetMap footprint. The eaves were set for each side on its own by the surface model of 2025 after a look at Street View (round 64): 6.3 m to the street, 7.3 m to the yard, the ridge 6.1 m into the plot. In the old view the windows are divided into casements, doors and gates are of wood and the paint is calmer than today's: guesses after the neighbours, where no old photograph is named.",
+  "evidence": "Measured from GUGiK NMPT 0.5 m minus NMT 1 m (2025-05-13): 11.0 x 10.6 m, eave about 6.4 m, ridge 10.0 m parallel to the street. Read off the photograph(s) and estimated: pale green plaster over a green tiled ground floor, two doors on a stair landing, an upper balcony under three narrow windows, a red-brown sheet roof with a red brick chimney; the left side and back are estimates. The outline is the OpenStreetMap footprint. The eaves were set for each side on its own by the surface model of 2025 after a look at Street View (round 64): 6.3 m to the street, 7.3 m to the yard, the ridge 6.1 m into the plot.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m, sheet N-34-82-B-d-4-4",
@@ -263943,22 +263934,6 @@
    {
     "line": [
      [
-      22.9720774,
-      53.8468445
-     ],
-     [
-      22.9718938,
-      53.8466734
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.14,
-    "color": "#9b9384",
-    "seed": 4749
-   },
-   {
-    "line": [
-     [
       22.9722327,
       53.8467977
      ],
@@ -356957,50 +356932,34 @@
    {
     "line": [
      [
-      23.0272106,
-      53.8534105
+      23.0272108,
+      53.8534104
      ],
      [
-      23.0272918,
-      53.8536133
+      23.0272661,
+      53.8535176
      ]
     ],
     "kind": "boards",
-    "height_m": 1.88,
-    "color": "#7d6a55",
+    "height_m": 1.81,
+    "color": "#dcd8cb",
     "seed": 4136
    },
    {
     "line": [
      [
-      23.0272371,
-      53.8535314
+      23.0272239,
+      53.853479
      ],
      [
-      23.0268905,
-      53.8535799
+      23.0269039,
+      53.8535237
      ]
     ],
     "kind": "pickets",
-    "height_m": 1.01,
-    "color": "#766d60",
+    "height_m": 1.2,
+    "color": "#9b9384",
     "seed": 4138
-   },
-   {
-    "line": [
-     [
-      23.0268241,
-      53.8535512
-     ],
-     [
-      23.0268865,
-      53.853707
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.18,
-    "color": "#6a6156",
-    "seed": 4139
    },
    {
     "line": [
@@ -357009,8 +356968,8 @@
       53.8534401
      ],
      [
-      23.0272633,
-      53.8534874
+      23.0272671,
+      53.8534763
      ]
     ],
     "kind": "pickets",
@@ -1164326,39 +1164285,6 @@
    {
     "line": [
      [
-      23.0003097,
-      53.8382381
-     ],
-     [
-      23.0005753,
-      53.8382034
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.06,
-    "color": "#766d60",
-    "seed": 2098
-   },
-   {
-    "line": [
-     [
-      23.0003459,
-      53.8381763
-     ],
-     [
-      23.0005113,
-      53.8381547
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#6e5a48",
-    "seed": 2099,
-    "width_m": 8.5
-   },
-   {
-    "line": [
-     [
       23.0001793,
       53.837951
      ],
@@ -1450937,22 +1450863,6 @@
    {
     "line": [
      [
-      22.9807762,
-      53.8443823
-     ],
-     [
-      22.9825426,
-      53.8457354
-     ]
-    ],
-    "kind": "poles",
-    "height_m": 7.2,
-    "color": "#5d5348",
-    "seed": 508
-   },
-   {
-    "line": [
-     [
       22.9812208,
       53.844818
      ],
@@ -1452089,6 +1451999,22 @@
     "height_m": 1.01,
     "color": "#766d60",
     "seed": 475
+   },
+   {
+    "line": [
+     [
+      22.9807762,
+      53.8443823
+     ],
+     [
+      22.9825426,
+      53.8457354
+     ]
+    ],
+    "kind": "poles",
+    "height_m": 7.2,
+    "color": "#5d5348",
+    "seed": 508
    }
   ]
  },
@@ -1498600,42 +1498526,6 @@
    }
   ],
   "fences": [
-   {
-    "line": [
-     [
-      22.971738,
-      53.8467249
-     ],
-     [
-      22.971829,
-      53.8466854
-     ],
-     [
-      22.9718742,
-      53.8466684
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.22,
-    "color": "#766d60",
-    "seed": 4750
-   },
-   {
-    "line": [
-     [
-      22.9718945,
-      53.8466608
-     ],
-     [
-      22.9719624,
-      53.8466354
-     ]
-    ],
-    "kind": "pickets",
-    "height_m": 1.22,
-    "color": "#766d60",
-    "seed": 4751
-   },
    {
     "line": [
      [
@@ -1825603,28 +1825493,12 @@
    {
     "line": [
      [
-      23.0272918,
-      53.8536133
+      23.0273069,
+      53.8536408
      ],
      [
-      23.027303,
-      53.8536414
-     ]
-    ],
-    "kind": "gate",
-    "height_m": 1.9,
-    "color": "#7d6a55",
-    "seed": 4135
-   },
-   {
-    "line": [
-     [
-      23.027303,
-      53.8536414
-     ],
-     [
-      23.0273058,
-      53.8536484
+      23.0273098,
+      53.8536478
      ],
      [
       23.0271921,
@@ -1825632,26 +1825506,9 @@
      ]
     ],
     "kind": "boards",
-    "height_m": 1.88,
-    "color": "#7d6a55",
-    "seed": 4137
-   },
-   {
-    "line": [
-     [
-      23.0272229,
-      53.853579
-     ],
-     [
-      23.0271017,
-      53.8535959
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#64513f",
-    "seed": 4140,
-    "width_m": 7.2
+    "height_m": 1.66,
+    "color": "#dcd8cb",
+    "seed": 4140
    },
    {
     "line": [
@@ -1877894,23 +1877751,6 @@
     "height_m": 1.27,
     "color": "#92897a",
     "seed": 4747
-   },
-   {
-    "line": [
-     [
-      22.9720248,
-      53.8468369
-     ],
-     [
-      22.9719138,
-      53.8467335
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#64513f",
-    "seed": 4752,
-    "width_m": 6.9
    }
   ]
  },
@@ -2214757,6 +2214597,1056 @@
    ]
   },
   "evidence": "Roof D244 on the aerial photographs of October 1944 (Wojska Polskiego, a yard; exposure 959): a hole in the old view until round 70. A small bright roof behind the longest outbuilding, on both exposures; a shed. Place and size are read; walls, windows, porch and roofing are a guess by type. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000002844",
+  "recipe": "estate_block",
+  "name": "Dawna stodoła lub szopa (nie istnieje)",
+  "anchors": {
+   "front": [
+    22.982452617226187,
+    53.838892507903275
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#5a5148",
+    "roof": "#6a6256",
+    "trim": "#5a5148",
+    "glass": "#46525a",
+    "sheet": "#6a6256",
+    "plinth": "#8c877c",
+    "base": "#5a5148",
+    "door": "#4a3a2c",
+    "frame": "#ece8dc",
+    "accent": "#5a5148",
+    "rail": "#2f2d2b",
+    "side": "#5a5148",
+    "gable": "#5a5148"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      8.48645980371086,
+      0,
+      6.7915388536030825
+     ],
+     "height_m": 2.4,
+     "plinth_m": 0.1,
+     "color": "#5a5148",
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      8.48645980371086,
+      0,
+      6.7915388536030825
+     ],
+     "kind": "gable",
+     "ridge": "parallel",
+     "eave_m": 2.4,
+     "ridge_m": 5.795769426801542,
+     "overhang_m": 0.35,
+     "color": "#6a6256",
+     "verge_m": 0.2,
+     "gable": "#5a5148",
+     "pattern": "timber_upright"
+    }
+   ],
+   "stacks": [],
+   "blocks": [
+    {
+     "rect_m": [
+      2.1702609312988006,
+      3.770260931298801,
+      -0.1,
+      0.02
+     ],
+     "from_m": 0.05,
+     "to_m": 2.05,
+     "color": "#4c443a",
+     "top": "#4c443a",
+     "pattern": "timber_upright"
+    },
+    {
+     "rect_m": [
+      2.1702609312988006,
+      3.770260931298801,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 0.5,
+     "to_m": 0.64,
+     "color": "#5a5148",
+     "top": "#5a5148"
+    },
+    {
+     "rect_m": [
+      2.1702609312988006,
+      3.770260931298801,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 1.45,
+     "to_m": 1.5899999999999999,
+     "color": "#5a5148",
+     "top": "#5a5148"
+    },
+    {
+     "rect_m": [
+      2.1102609312988005,
+      2.2302609312988007,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#6a6256",
+     "top": "#6a6256"
+    },
+    {
+     "rect_m": [
+      2.910260931298801,
+      3.030260931298801,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#6a6256",
+     "top": "#6a6256"
+    },
+    {
+     "rect_m": [
+      3.710260931298801,
+      3.830260931298801,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#6a6256",
+     "top": "#6a6256"
+    }
+   ]
+  },
+  "evidence": "Roof D245 on the aerial photographs of October 1944 (Hoża, a yard; exposure 959): a hole in the old view until round 71. A bright slope of 8 metres standing alone in the gardens, with a long shadow, on exposures 959 and 958; an outbuilding. Place and size are read; walls, windows, porch and roofing are a guess by type. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000002845",
+  "recipe": "estate_block",
+  "name": "Dawna stodoła lub szopa (nie istnieje)",
+  "anchors": {
+   "front": [
+    23.0004328613016,
+    53.837980602167875
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#625a4e",
+    "roof": "#5b554c",
+    "trim": "#625a4e",
+    "glass": "#46525a",
+    "sheet": "#5b554c",
+    "plinth": "#8c877c",
+    "base": "#625a4e",
+    "door": "#4a3a2c",
+    "frame": "#ece8dc",
+    "accent": "#625a4e",
+    "rail": "#2f2d2b",
+    "side": "#625a4e",
+    "gable": "#625a4e"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      7.051950084905615,
+      0,
+      6.024325688406874
+     ],
+     "height_m": 2.4,
+     "plinth_m": 0.1,
+     "color": "#625a4e",
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      7.051950084905615,
+      0,
+      6.024325688406874
+     ],
+     "kind": "gable",
+     "ridge": "parallel",
+     "eave_m": 2.4,
+     "ridge_m": 5.412162844203436,
+     "overhang_m": 0.35,
+     "color": "#5b554c",
+     "verge_m": 0.2,
+     "gable": "#625a4e",
+     "pattern": "timber_upright"
+    }
+   ],
+   "stacks": [],
+   "blocks": [
+    {
+     "rect_m": [
+      1.668182529716965,
+      3.268182529716965,
+      -0.1,
+      0.02
+     ],
+     "from_m": 0.05,
+     "to_m": 2.05,
+     "color": "#4c443a",
+     "top": "#4c443a",
+     "pattern": "timber_upright"
+    },
+    {
+     "rect_m": [
+      1.668182529716965,
+      3.268182529716965,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 0.5,
+     "to_m": 0.64,
+     "color": "#625a4e",
+     "top": "#625a4e"
+    },
+    {
+     "rect_m": [
+      1.668182529716965,
+      3.268182529716965,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 1.45,
+     "to_m": 1.5899999999999999,
+     "color": "#625a4e",
+     "top": "#625a4e"
+    },
+    {
+     "rect_m": [
+      1.608182529716965,
+      1.728182529716965,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#5b554c",
+     "top": "#5b554c"
+    },
+    {
+     "rect_m": [
+      2.408182529716965,
+      2.528182529716965,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#5b554c",
+     "top": "#5b554c"
+    },
+    {
+     "rect_m": [
+      3.208182529716965,
+      3.328182529716965,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#5b554c",
+     "top": "#5b554c"
+    }
+   ]
+  },
+  "evidence": "Roof D246 on the aerial photographs of October 1944 (Jaćwieska, a yard; exposure 639): a hole in the old view until round 71. A narrow lit slope with its shadow, on exposures 639 and 638; a shed. Place and size are read; walls, windows, porch and roofing are a guess by type. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ],
+  "fences": [
+   {
+    "line": [
+     [
+      23.0003097,
+      53.8382381
+     ],
+     [
+      23.0005753,
+      53.8382034
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.06,
+    "color": "#766d60",
+    "seed": 2098
+   },
+   {
+    "line": [
+     [
+      23.0003459,
+      53.8381763
+     ],
+     [
+      23.0005113,
+      53.8381547
+     ]
+    ],
+    "kind": "beds",
+    "height_m": 0.2,
+    "color": "#6e5a48",
+    "seed": 2099,
+    "width_m": 8.5
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000002846",
+  "recipe": "estate_block",
+  "name": "Dawna stodoła lub szopa (nie istnieje)",
+  "anchors": {
+   "front": [
+    22.971897933606133,
+    53.846590463313774
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#7b7161",
+    "roof": "#5b554c",
+    "trim": "#7b7161",
+    "glass": "#46525a",
+    "sheet": "#5b554c",
+    "plinth": "#8c877c",
+    "base": "#7b7161",
+    "door": "#4a3a2c",
+    "frame": "#ece8dc",
+    "accent": "#7b7161",
+    "rail": "#2f2d2b",
+    "side": "#7b7161",
+    "gable": "#7b7161"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      6.946221994724881,
+      0,
+      6.046693311223912
+     ],
+     "height_m": 2.4,
+     "plinth_m": 0.1,
+     "color": "#7b7161",
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      6.946221994724881,
+      0,
+      6.046693311223912
+     ],
+     "kind": "gable",
+     "ridge": "parallel",
+     "eave_m": 2.4,
+     "ridge_m": 5.423346655611956,
+     "overhang_m": 0.35,
+     "color": "#5b554c",
+     "verge_m": 0.2,
+     "gable": "#7b7161",
+     "pattern": "timber_upright"
+    }
+   ],
+   "stacks": [],
+   "blocks": [
+    {
+     "rect_m": [
+      2.67311099736244,
+      4.273110997362441,
+      -0.1,
+      0.02
+     ],
+     "from_m": 0.05,
+     "to_m": 2.05,
+     "color": "#4c443a",
+     "top": "#4c443a",
+     "pattern": "timber_upright"
+    },
+    {
+     "rect_m": [
+      2.67311099736244,
+      4.273110997362441,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 0.5,
+     "to_m": 0.64,
+     "color": "#7b7161",
+     "top": "#7b7161"
+    },
+    {
+     "rect_m": [
+      2.67311099736244,
+      4.273110997362441,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 1.45,
+     "to_m": 1.5899999999999999,
+     "color": "#7b7161",
+     "top": "#7b7161"
+    },
+    {
+     "rect_m": [
+      2.61311099736244,
+      2.73311099736244,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#5b554c",
+     "top": "#5b554c"
+    },
+    {
+     "rect_m": [
+      3.4131109973624403,
+      3.5331109973624404,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#5b554c",
+     "top": "#5b554c"
+    },
+    {
+     "rect_m": [
+      4.213110997362441,
+      4.33311099736244,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#5b554c",
+     "top": "#5b554c"
+    }
+   ]
+  },
+  "evidence": "Roof D247 on the aerial photographs of October 1944 (Mikołaja Kopernika, a yard; exposure 959): a hole in the old view until round 71. A lit slope with its shadow behind the longer roof of a neighbour, on exposures 959 and 958; a shed. Place and size are read; walls, windows, porch and roofing are a guess by type. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ],
+  "fences": [
+   {
+    "line": [
+     [
+      22.9720774,
+      53.8468445
+     ],
+     [
+      22.9719398,
+      53.8467163
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.14,
+    "color": "#9b9384",
+    "seed": 4749
+   },
+   {
+    "line": [
+     [
+      22.971738,
+      53.8467249
+     ],
+     [
+      22.971829,
+      53.8466854
+     ],
+     [
+      22.9718597,
+      53.8466739
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.22,
+    "color": "#766d60",
+    "seed": 4750
+   },
+   {
+    "line": [
+     [
+      22.971896,
+      53.8466602
+     ],
+     [
+      22.9719624,
+      53.8466354
+     ]
+    ],
+    "kind": "pickets",
+    "height_m": 1.22,
+    "color": "#766d60",
+    "seed": 4751
+   },
+   {
+    "line": [
+     [
+      22.9720248,
+      53.8468369
+     ],
+     [
+      22.9719138,
+      53.8467335
+     ]
+    ],
+    "kind": "beds",
+    "height_m": 0.2,
+    "color": "#64513f",
+    "seed": 4752,
+    "width_m": 6.9
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000002847",
+  "recipe": "estate_block",
+  "name": "Dawna stodoła lub szopa (nie istnieje)",
+  "anchors": {
+   "front": [
+    23.02886986037253,
+    53.854090361871634
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#6f675a",
+    "roof": "#4f4a43",
+    "trim": "#6f675a",
+    "glass": "#46525a",
+    "sheet": "#4f4a43",
+    "plinth": "#8c877c",
+    "base": "#6f675a",
+    "door": "#4a3a2c",
+    "frame": "#ece8dc",
+    "accent": "#6f675a",
+    "rail": "#2f2d2b",
+    "side": "#6f675a",
+    "gable": "#6f675a"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      9.00277734924082,
+      0,
+      6.914658342969665
+     ],
+     "height_m": 2.9,
+     "plinth_m": 0.1,
+     "color": "#6f675a",
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      9.00277734924082,
+      0,
+      6.914658342969665
+     ],
+     "kind": "gable",
+     "ridge": "parallel",
+     "eave_m": 2.9,
+     "ridge_m": 6.357329171484833,
+     "overhang_m": 0.35,
+     "color": "#4f4a43",
+     "verge_m": 0.2,
+     "gable": "#6f675a",
+     "pattern": "timber_upright"
+    }
+   ],
+   "stacks": [],
+   "blocks": [
+    {
+     "rect_m": [
+      3.1513886746204096,
+      5.851388674620409,
+      -0.1,
+      0.02
+     ],
+     "from_m": 0.05,
+     "to_m": 2.55,
+     "color": "#4c443a",
+     "top": "#4c443a",
+     "pattern": "timber_upright"
+    },
+    {
+     "rect_m": [
+      3.1513886746204096,
+      5.851388674620409,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 0.5,
+     "to_m": 0.64,
+     "color": "#6f675a",
+     "top": "#6f675a"
+    },
+    {
+     "rect_m": [
+      3.1513886746204096,
+      5.851388674620409,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 1.95,
+     "to_m": 2.09,
+     "color": "#6f675a",
+     "top": "#6f675a"
+    },
+    {
+     "rect_m": [
+      3.0913886746204096,
+      3.2113886746204097,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.65,
+     "color": "#4f4a43",
+     "top": "#4f4a43"
+    },
+    {
+     "rect_m": [
+      4.44138867462041,
+      4.561388674620409,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.65,
+     "color": "#4f4a43",
+     "top": "#4f4a43"
+    },
+    {
+     "rect_m": [
+      5.79138867462041,
+      5.911388674620409,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.65,
+     "color": "#4f4a43",
+     "top": "#4f4a43"
+    }
+   ]
+  },
+  "evidence": "Roof D248 on the aerial photographs of October 1944 (Klubowa, a yard; exposure 151): a hole in the old view until round 71. A lit slope of 9 metres with its shadow, on exposures 151 and 150; an outbuilding. Place and size are read; walls, windows, porch and roofing are a guess by type. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000002848",
+  "recipe": "estate_block",
+  "name": "Dawna stodoła lub szopa (nie istnieje)",
+  "anchors": {
+   "front": [
+    23.02722912728588,
+    53.85348296885216
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#625a4e",
+    "roof": "#4f4a43",
+    "trim": "#625a4e",
+    "glass": "#46525a",
+    "sheet": "#4f4a43",
+    "plinth": "#8c877c",
+    "base": "#625a4e",
+    "door": "#4a3a2c",
+    "frame": "#ece8dc",
+    "accent": "#625a4e",
+    "rail": "#2f2d2b",
+    "side": "#625a4e",
+    "gable": "#625a4e"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      5.632051136131413,
+      0,
+      6.029925372672548
+     ],
+     "height_m": 2.4,
+     "plinth_m": 0.1,
+     "color": "#625a4e",
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      5.632051136131413,
+      0,
+      6.029925372672548
+     ],
+     "kind": "gable",
+     "ridge": "parallel",
+     "eave_m": 2.4,
+     "ridge_m": 5.414962686336274,
+     "overhang_m": 0.35,
+     "color": "#4f4a43",
+     "verge_m": 0.2,
+     "gable": "#625a4e",
+     "pattern": "timber_upright"
+    }
+   ],
+   "stacks": [],
+   "blocks": [
+    {
+     "rect_m": [
+      1.1712178976459946,
+      2.771217897645995,
+      -0.1,
+      0.02
+     ],
+     "from_m": 0.05,
+     "to_m": 2.05,
+     "color": "#4c443a",
+     "top": "#4c443a",
+     "pattern": "timber_upright"
+    },
+    {
+     "rect_m": [
+      1.1712178976459946,
+      2.771217897645995,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 0.5,
+     "to_m": 0.64,
+     "color": "#625a4e",
+     "top": "#625a4e"
+    },
+    {
+     "rect_m": [
+      1.1712178976459946,
+      2.771217897645995,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 1.45,
+     "to_m": 1.5899999999999999,
+     "color": "#625a4e",
+     "top": "#625a4e"
+    },
+    {
+     "rect_m": [
+      1.1112178976459945,
+      1.2312178976459947,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#4f4a43",
+     "top": "#4f4a43"
+    },
+    {
+     "rect_m": [
+      1.9112178976459946,
+      2.0312178976459947,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#4f4a43",
+     "top": "#4f4a43"
+    },
+    {
+     "rect_m": [
+      2.711217897645995,
+      2.831217897645995,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#4f4a43",
+     "top": "#4f4a43"
+    }
+   ]
+  },
+  "evidence": "Roof D249 on the aerial photographs of October 1944 (Robotnicza, a yard; exposure 151): a hole in the old view until round 71. A small bright roof in a garden, on exposures 151 and 150; a shed. Place and size are read; walls, windows, porch and roofing are a guess by type. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ],
+  "fences": [
+   {
+    "line": [
+     [
+      23.0272661,
+      53.8535176
+     ],
+     [
+      23.0272803,
+      53.8535452
+     ]
+    ],
+    "kind": "gate",
+    "height_m": 1.9,
+    "color": "#dcd8cb",
+    "seed": 4135
+   },
+   {
+    "line": [
+     [
+      23.0272803,
+      53.8535452
+     ],
+     [
+      23.0272831,
+      53.8535506
+     ]
+    ],
+    "kind": "boards",
+    "height_m": 1.81,
+    "color": "#dcd8cb",
+    "seed": 4137
+   },
+   {
+    "line": [
+     [
+      23.0272957,
+      53.8536128
+     ],
+     [
+      23.0273069,
+      53.8536408
+     ]
+    ],
+    "kind": "gate",
+    "height_m": 1.9,
+    "color": "#dcd8cb",
+    "seed": 4139
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000002849",
+  "recipe": "estate_block",
+  "name": "Dawna stodoła lub szopa (nie istnieje)",
+  "anchors": {
+   "front": [
+    23.018647181765925,
+    53.85635217832012
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#5a5148",
+    "roof": "#5b554c",
+    "trim": "#5a5148",
+    "glass": "#46525a",
+    "sheet": "#5b554c",
+    "plinth": "#8c877c",
+    "base": "#5a5148",
+    "door": "#4a3a2c",
+    "frame": "#ece8dc",
+    "accent": "#5a5148",
+    "rail": "#2f2d2b",
+    "side": "#5a5148",
+    "gable": "#5a5148"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      5.99082632030024,
+      0,
+      6.03924664175935
+     ],
+     "height_m": 2.4,
+     "plinth_m": 0.1,
+     "color": "#5a5148",
+     "pattern": "timber_upright"
+    }
+   ],
+   "roofs": [
+    {
+     "rect_m": [
+      0,
+      5.99082632030024,
+      0,
+      6.03924664175935
+     ],
+     "kind": "gable",
+     "ridge": "parallel",
+     "eave_m": 2.4,
+     "ridge_m": 5.4196233208796745,
+     "overhang_m": 0.35,
+     "color": "#5b554c",
+     "verge_m": 0.2,
+     "gable": "#5a5148",
+     "pattern": "timber_upright"
+    }
+   ],
+   "stacks": [],
+   "blocks": [
+    {
+     "rect_m": [
+      1.296789212105084,
+      2.8967892121050838,
+      -0.1,
+      0.02
+     ],
+     "from_m": 0.05,
+     "to_m": 2.05,
+     "color": "#4c443a",
+     "top": "#4c443a",
+     "pattern": "timber_upright"
+    },
+    {
+     "rect_m": [
+      1.296789212105084,
+      2.8967892121050838,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 0.5,
+     "to_m": 0.64,
+     "color": "#5a5148",
+     "top": "#5a5148"
+    },
+    {
+     "rect_m": [
+      1.296789212105084,
+      2.8967892121050838,
+      -0.15,
+      -0.09
+     ],
+     "from_m": 1.45,
+     "to_m": 1.5899999999999999,
+     "color": "#5a5148",
+     "top": "#5a5148"
+    },
+    {
+     "rect_m": [
+      1.2367892121050839,
+      1.356789212105084,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#5b554c",
+     "top": "#5b554c"
+    },
+    {
+     "rect_m": [
+      2.036789212105084,
+      2.156789212105084,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#5b554c",
+     "top": "#5b554c"
+    },
+    {
+     "rect_m": [
+      2.8367892121050837,
+      2.956789212105084,
+      -0.13,
+      0.02
+     ],
+     "from_m": 0,
+     "to_m": 2.15,
+     "color": "#5b554c",
+     "top": "#5b554c"
+    }
+   ]
+  },
+  "evidence": "Roof D250 on the aerial photographs of October 1944 (Turystyczna, a yard; exposure 150): a hole in the old view until round 71. A small bright roof with its shadow at the edge of a clearing, on exposures 640, 151 and 150; a shed. Place and size are read; walls, windows, porch and roofing are a guess by type. No measurements survive: the plan, the heights and the colours are estimated.",
   "sources": [
    {
     "name": "Old photographs, Wikimedia Commons (visual reference only)",

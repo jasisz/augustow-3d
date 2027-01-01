@@ -52,6 +52,7 @@ import konopnickiej
 import lipowiec
 import tartaczna_dawniej
 import tartak_dawniej
+import mosty
 import od_mostu
 import cmentarz
 import cmentarze_zydowskie
@@ -702,9 +703,7 @@ def main():
             ET.SubElement(patch, "nd", ref=ref)
         ET.SubElement(patch, "tag", k="natural", v=cover)
         root.append(patch)
-    for way in root.iter("way"):                                                              # the Mostowa bridge was of timber before the war (photograph of 1934)
-        if way.get("id") == "41336330":
-            ET.SubElement(way, "tag", k="bridge:material", v="wood")
+    mosty.timber(root)
     for element in [e for e in root if e.tag in ("way", "relation")]:                          # no pier, marina or slipway of today anywhere in the old view
         t = {x.get("k"): x.get("v") for x in element.findall("tag")}
         if t.get("man_made") == "pier" or t.get("leisure") in ("marina", "slipway"):
@@ -799,6 +798,7 @@ def main():
     plans.append(Polygon(metres([plywalnia.lonlat(*p) for p in plywalnia.SAND])))
     plans += [Polygon(metres([kasyno.lonlat(*p) for p in yard])) for yard in (kasyno.YARD, spartak.YARD, sluza.YARD)]
     plans += [Polygon(metres([plan1944.lonlat(*p) for p in part.exterior.coords])) for part in plan1944.pieces(plan1944.treeless(), "Polygon")]
+    plans += [Polygon(metres([plan1944.lonlat(*p) for p in LineString(line).buffer(wide).exterior.coords])) for line, wide in ((mosty.BYSTRY, 5), (mosty.DECK, 11))]
     plans.append(Polygon(metres([plan1944.lonlat(*p) for p in [(67.7, 40.7), (90.1, 19.3), (77.3, 5.2), (54.5, 27.0)]])))     # tall trees of today before no. 12: the postcard shows its gable clear
     # Nothing grows between a photograph taken from the street and what it shows: a wedge of 45 m before each low viewpoint.
     def sight(project):
