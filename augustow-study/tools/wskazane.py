@@ -3,19 +3,84 @@
 Names of shops are left out on purpose."""
 from math import pi, sin
 
+from rajgrodzka import Pen
+
 YACHT_CLUB = "303728338"
 YACHT_CLUB_OLD = ("Before the war the walls stood in bare brick: a photograph of 1938 in the National Digital Archive, seen on fotopolska.eu, shows brick wings with smooth pale frames round the windows, while the tower, "
-                  "the round entrance and the stair drums are plastered. The shade of the brick is an estimate, the photograph is black and white. The rest is as today: ")
+                  "the round entrance and the stair drums are plastered. The shade of the brick is an estimate, the photograph is black and white. "
+                  "A negative of 1936 in the same archive, taken from the harbour, shows no shop wing by the western drum: there was a low terrace with three doors for boats or cars, steps at its end, "
+                  "and two long balconies with smooth parapets on the wall above; the aerial photographs of October 1944 show no such wing either. Place and size were worked out from the perspective, within about a metre; the door behind the balconies and the back of the terrace are guessed. "
+                  "The rest is as today: ")
+
+
+HARBOUR = 58.72                                                                                # the wall over the terrace, metres along the front
 
 
 def yacht_club(params):
     """The form of 1938: brick wings, pale plaster on the tower, the drums and the entrance."""
-    wall, brick, plaster = params["colors"]["wall"], "#b08d78", "#e9e3d3"
+    wall, brick, plaster = params["colors"]["wall"], "#c4a88c", "#e9e3d3"
     blocks = [dict(b, color=plaster) if b.get("color") == wall and b["from_m"] > -2 or b.get("color") == wall and b.get("shape") == "column" else dict(b, color=brick) if b.get("color") == wall else b
               for b in params["blocks"]]
+    blocks = [b for b in blocks if not (b["rect_m"][1] > 59.4 and b["rect_m"][0] > 58.9 and b["rect_m"][3] < 22.2)]
+    for k, b in enumerate(blocks):                                                              # the wall behind the wing that is gone: one plane, its windows with it
+        t0, t1, d0, d1 = b["rect_m"]
+        if 58.4 < t0 and t1 < 59.4 and 4.5 < d0 and d1 < 24.1:
+            move = HARBOUR - (59.16 - .023 * ((d0 + d1) / 2 - 4.3))
+            blocks[k] = dict(b, rect_m=[t0 + move, t1 + move, d0, d1])
+    blocks += harbour_side(brick, plaster)
+    params = dict(params, annexes=[dict(a, height_m=0, rect_m=[HARBOUR, *a["rect_m"][1:]]) if a["rect_m"][0] > 59 else dict(a, rect_m=[a["rect_m"][0], HARBOUR, *a["rect_m"][2:]]) if a["rect_m"][0] == 40 else a for a in params["annexes"]])
     grey, pale = params["colors"]["trim"], "#ddd6c6"
     blocks = [dict(b, color=pale) if b.get("color") == grey else b for b in blocks]
     return dict(params, walls="brick", colors=dict(params["colors"], wall=brick, trim="#ddd6c6"), blocks=blocks)
+
+
+def harbour_side(brick, smooth):
+    """The side to the harbour in 1936: a low terrace with three double doors standing open, and two long balconies above it."""
+    P = Pen()
+    low, top, dark, sash, glass, edge = -3.9, 1.72, "#3a332d", "#f4f1e7", "#434a4b", "#7a4a40"
+    plan = [(58.5, 2.2), (59.65, 1.2), (63.2, 12.6), (64.0, 22.9), (58.7, 22.9)]
+    P.solid("prism", plan, low, top, brick, "#8f887c", pattern="brick")
+    P.solid("prism", [(58.5, 1.95), (59.72, .95), (63.45, 12.6), (64.25, 23.1), (58.7, 23.1)], top, top + .2, edge, "#8f887c")
+    a, b = (59.65, 1.2), (63.2, 12.6)
+    ux, uy = .297, .955
+    for mid in (1.75, 5.55, 9.85):
+        P.on(a, b, mid - 1.1, mid + 1.1, low, .42, smooth, .05)
+        P.on(a, b, mid - .95, mid + .95, low, .3, dark, .07)
+        for s in (-1, 1):                                                                     # the leaves stand open
+            x, y = a[0] + ux * (mid + s * 1.0), a[1] + uy * (mid + s * 1.0)
+            along, out = (-.88, .47) if s < 0 else (.5, .87)
+            vx, vy = ux * along + uy * out, uy * along - ux * out
+            leaf = ((x, y), (x + vx, y + vy))
+            P.solid("prism", [(leaf[i][0] - vy * o, leaf[i][1] + vx * o) for i, o in ((0, -.03), (1, -.03), (1, .03), (0, .03))], -3.05, .3, "#ece7da")
+            for line in (leaf, leaf[::-1]):
+                for k in range(3):
+                    P.on(*line, .14 + .26 * k, .34 + .26 * k, -.4, .1, glass, .045)
+    ground = [(2.9, -2.86), (4, -2.68), (7, -2.38), (10, -2.08), (13, -1.79), (16, -1.48), (19, -1.19), (22.1, -.88)]      # the sandy yard where the shop wing stands today
+    for (d0, y0), (d1, y1) in zip(ground, ground[1:]):
+        P.box(60.5, 79.7, d0, d1, y0 - .6, y1, "#b3a186", shape="loft", axis="d", ends_m=[[60.5, 79.7, y0 - .6, y0], [60.5, 79.7, y1 - .6, y1]], caps=[True, True])
+    for k in range(14):                                                                       # the steps up from the quay at the far end, behind a smooth cheek
+        P.box(62.6, 63.9, 22.9 + .36 * k, 28.0, low if not k else -3.1 + .33 * k, -3.1 + .33 * (k + 1), "#a59f93")
+    P.box(63.9, 64.15, 22.9, 28.0, low, 2.45, smooth, shape="loft", axis="d", ends_m=[[63.9, 64.15, low, -2.2], [63.9, 64.15, low, 2.45]], caps=[True, True])
+    t = HARBOUR
+
+    def pane(d, wide, y0, y1, rows):
+        P.box(t - .1, t + .1, d - wide / 2, d + wide / 2, y0, y1, sash)
+        P.box(t - .1, t + .125, d - wide / 2 + .09, d + wide / 2 - .09, y0 + .09, y1 - .09, glass)
+        P.box(t - .1, t + .15, d - .03, d + .03, y0 + .09, y1 - .09, sash)
+        for k in range(1, rows):
+            y = y0 + (y1 - y0) * k / rows
+            P.box(t - .1, t + .15, d - wide / 2 + .09, d + wide / 2 - .09, y - .025, y + .025, sash)
+    pane(5.8, 1.5, 1.85, 3.35, 4)
+    for d in (8.65, 11.2, 13.6, 16.3, 19.1):
+        pane(d, .8, 2.45, 3.2, 1)
+    for y0, y1 in ((4.0, 4.85), (7.4, 8.25)):
+        P.box(58.7, 60.35, 7.0, 22.3, y0, y0 + .2, smooth)
+        P.box(60.2, 60.35, 7.0, 22.3, y0 + .2, y1, smooth)
+        for d in (7.0, 22.15):
+            P.box(58.7, 60.2, d, d + .15, y0 + .2, y1, smooth)
+        for y in (.1, .25):
+            P.box(60.26, 60.3, 7.0, 22.3, y1 + y - .02, y1 + y + .02, dark)
+    return P.blocks
 
 
 def tobacco_barn(ghost, colors):

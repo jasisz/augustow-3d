@@ -186,8 +186,53 @@ def timber(number, w, d):
     return drewniane.old(str(number), dict(front_at="front", bodies=[dict(rect_m=[0, w, 0, d], height_m=2.8)]))
 
 
+def by_the_church(ghost, number, key, plan, where):
+    """3 Maja, the last house before the basilica: bare boards, folded shutters and a big hipped roof of sheet, after a postcard of 1915."""
+    _, _, w, d, yard, mid = plan
+    face = (-yard[0], -yard[1])                                                               # the corners were read from the yard side; its front is to the street
+    board, sheet, dark, shutter = "#85745f", "#8b8a84", "#4a4037", "#a39a88"
+    e, top, m = 3.2, 8.2, d / 2
+    P = Pen()
+    P.solid("tent", [(-.45, -.45), (w + .45, -.45), (w + .45, d + .45), (-.45, d + .45)], e, top, sheet, sheet, ridge_m=[[4.1, m], [w - 4.1, m]])
+    for k in range(int((w - 1) / .8)):                                                        # standing seams on the slope to the street
+        t = .7 + .8 * k
+        up = min(1.0, (t + .45) / 4.55, (w + .45 - t) / 4.55)
+        P.solid("loft", [(t - .03, -.45), (t + .03, -.45), (t + .03, -.45 + up * (m + .45)), (t - .03, -.45 + up * (m + .45))], e, e + up * (top - e) + .06, "#6c6b66",
+                axis="d", ends_m=[[t - .03, t + .03, e - .02, e + .06], [t - .03, t + .03, e + up * (top - e) - .02, e + up * (top - e) + .06]], caps=[True, True])
+        del P.blocks[-1]["plan_m"]
+    P.box(-.5, w + .5, -.55, -.43, e - .12, e + .03, dark)                                     # the gutter
+    a, b = (0, 0), (w, 0)
+    for t, wide in ((1.8, 1.0), (7.6, 1.0)):
+        P.on(a, b, t - wide / 2 - .1, t + wide / 2 + .1, .25, 2.7, "#6b5d4c", .05)
+        P.on(a, b, t - wide / 2, t + wide / 2, .25, 2.6, "#5c4f41", .08, pattern="timber_upright")
+        P.box(t - .7, t + .7, -.8, 0, -.3, .25, "#a9a396")
+    for t in (3.5, 5.4, 9.7, 11.8, 13.9, 16.0, 18.1):                                         # the first two read off the card, closed by shutters with pale edges
+        P.window(a, b, t, 1.15, 1.05, 2.75, 2, 2, "#e4dfd2", "#4d575c", "#e4dfd2")
+        if t < 6:
+            for s in (-1, 1):
+                P.on(a, b, t + s * .29 - .27, t + s * .29 + .27, 1.07, 2.73, shutter, .12)
+                P.on(a, b, t + s * .29 - .17, t + s * .29 + .17, 1.2, 1.8, "#8e8573", .135)
+                P.on(a, b, t + s * .29 - .17, t + s * .29 + .17, 1.95, 2.6, "#8e8573", .135)
+    for line, n in ((((w, 0), (w, d)), 2), (((w, d), (0, d)), 5), (((0, d), (0, 0)), 2)):
+        long = math.dist(*line)
+        for k in range(n):
+            P.window(*line, long * (k + .5) / n, 1.0, 1.05, 2.6, 2, 2, "#e4dfd2", "#4d575c", "#d8d2c3")
+    t, front, back = 8.6, 1.1, 3.6                                                            # the dormer
+    P.box(t - .8, t + .8, front, back, e + 1.0, e + 2.75, board, pattern="timber_upright")
+    P.window((t - .8, front), (t + .8, front), .8, .8, e + 1.55, e + 2.55, 2, 2, "#e4dfd2", "#4d575c", "#d8d2c3")
+    P.solid("tent", [(t - 1.0, front - .25), (t + 1.0, front - .25), (t + 1.0, back + .5), (t - 1.0, back + .5)], e + 2.7, e + 3.4, sheet, sheet, ridge_m=[[t, front - .25], [t, back + .5]])
+    P.box(12.2, 12.9, m - .3, m + .3, top - .5, top + .9, "#8d5a48", "#5a4a42")
+    return ghost(number, "Drewniany dom przy kościele, dawna ulica Długa (nie istnieje)", lonlat(*mid), face, w, d,
+                 dict(colors=colors(board, sheet, plinth="#a39c8f"), bodies=[dict(rect_m=[0, w, 0, d], height_m=e, plinth_m=.3, color=board, pattern="timber")], roofs=[], stacks=[], blocks=P.blocks),
+                 f"Roof {key} of the survey of the aerial photographs of October 1944 ({where}): the place within a few metres and the length are read. A postcard of 1915 taken before the church (fotopolska.eu and "
+                 "jzi.org.pl, looked at, not copied) shows on this side of the street a low house of bare boards with a hipped roof of sheet, a dormer, two doors and two windows behind shutters. "
+                 "That it is the same house is likely, not sure: the perspective puts it some ten metres nearer to the church. The part further from the church, the back and the chimney are guessed.")
+
+
 def lost(ghost, number, key, plan, high, where, yard=False):
     (ax, ay), (bx, by), w, d, face, mid = plan
+    if key == "K02":
+        return by_the_church(ghost, number, key, plan, where)
     if (high or 5) < 6:
         shed = yard or w < 8 or w > 19
         return ghost(number, "Dawna stodoła lub szopa (nie istnieje)" if shed else "Dawny dom drewniany (nie istnieje)", lonlat(*mid), face, w, d, (barn if shed else timber)(number, w, d),

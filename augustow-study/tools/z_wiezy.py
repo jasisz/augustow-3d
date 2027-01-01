@@ -176,8 +176,8 @@ def special(key, w, d, e, r):
         P.box(3, w - 3, d * .3, d * .7, 12.6, 15.0, "#8d8a83", "#8d8a83")
         t = [1.8 + k * (w - 3.6) / 7 for k in range(8)]
         for y in (4.0, 7.4):
-            P.box(0, w, -.1, 0, y, y + .2, "#a5705a")
-        return dict(wall="#a4654c", roof="#8d8a83", pattern=None, front=t, sides=(4, 8, 12, 16, 20), door=w * .6, sill=1.2, high=1.8, wide=1.2,
+            P.box(0, w, -.1, 0, y, y + .2, "#b9ad95")
+        return dict(wall="#d8cfbb", roof="#8d8a83", pattern=None, front=t, sides=(4, 8, 12, 16, 20), door=w * .6, sill=1.2, high=1.8, wide=1.2,
                     more=[dict(side=s, kind="window", at_m=x, levels=[0], sill_m=y, height_m=1.7, width_m=1.2) for s, row in (("front", t), ("left", (4, 8, 12, 16, 20)), ("right", (4, 8, 12, 16, 20))) for x in row for y in (4.6, 7.9)],
                     blocks=[*P.blocks, dict(rect_m=[w * .42, w * .42 + 1.5, d + 1.5, d + 3], from_m=-.3, to_m=30, color="#8f5844", top="#4a3a33")])
     return {}
@@ -810,6 +810,6 @@ def houses(ghost, taken=(), kept=()):
         g = house(ghost, number, name, corner, f, w, d, e, max(r, e + .8), seen, **k)
         if key in dziury1944.TOWER:
             seen += f" Moved {math.hypot(*dziury1944.TOWER[key]):.0f} m onto the roof or the walls that the aerial photographs of October 1944 show there (round 54)."
-        g["entry"]["evidence"] = seen + " No measurements survive: the hidden sides and the colours are estimated."
+        g["entry"]["evidence"] = seen + (" Its walls are as pale on the postcard as the plastered houses, so they are taken to be plastered." if key == "M" else "") + " No measurements survive: the hidden sides and the colours are estimated."
         out.append(g)
     return out
