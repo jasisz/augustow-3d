@@ -114320,13 +114320,13 @@
   "name": "Dom, ul. Stanisława Staszica",
   "anchors": {
    "front": [
-    22.9710501,
-    53.8547232
+    22.9710474,
+    53.85472
    ]
   },
   "params": {
    "front_at": "front",
-   "eave_m": 6.64,
+   "eave_m": 7.77,
    "plinth_m": 0.5,
    "colors": {
     "wall": "#d8d2c4",
@@ -114349,7 +114349,7 @@
    "storeys": [
     {
      "sill_m": 1.45,
-     "height_m": 1.6,
+     "height_m": 1.75,
      "width_m": 1.15,
      "bays_t_m": [
       1.58,
@@ -114357,8 +114357,8 @@
      ]
     },
     {
-     "sill_m": 4.4,
-     "height_m": 1.6,
+     "sill_m": 4.96,
+     "height_m": 1.75,
      "width_m": 1.15,
      "surround": false
     }
@@ -114384,7 +114384,7 @@
      {
       "kind": "gable",
       "ridge": "parallel",
-      "ridge_m": 9.35
+      "ridge_m": 9.31
      }
     ]
    },
@@ -114392,7 +114392,7 @@
     {
      "t_m": 3.32,
      "d_m": 4.61,
-     "top_m": 10.25,
+     "top_m": 10.21,
      "size_m": [
       0.7,
       0.6
@@ -114400,7 +114400,7 @@
     }
    ]
   },
-  "evidence": "Measured from the GUGiK surface model: front 9.5 m to Stanisława Staszica, depth 9.2 m, eave about 6.6 m, top 9.3 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
+  "evidence": "Measured from the GUGiK surface model: front 9.5 m to Stanisława Staszica, depth 9.2 m, eave about 7.8 m, top 9.3 m, roof gable (parallel ridge). Seen and estimated: measured only; the front is written in tools/. Storey heights, evenly spaced bays, opening sizes, the sides and the back are schematic estimates. The outline is the OpenStreetMap footprint.",
   "sources": [
    {
     "name": "GUGiK NMPT 0.5 m and NMT 1 m (numerical surface and terrain models)",
