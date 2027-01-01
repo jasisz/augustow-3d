@@ -791,7 +791,7 @@ def main():
     (HERE / "city/terrain-dawny.json").write_text(json.dumps(ground))
     yards = [Polygon([plan1944.metres(*p) for p in ring]) for ring in (
         *(g["ring"] for g in ghosts), *([nodes[n.get("ref")] for n in w.findall("nd")] for w, _, _ in ways if w.get("id") in inside))]
-    (HERE / "city/cover-dawny.json").write_text(json.dumps(plan1944.cover(json.loads((HERE / area["surveyed_cover_file"]).read_text()), bbox, yards, plan1944.sides(root))))
+    (HERE / "city/cover-dawny.json").write_text(json.dumps(plan1944.cover(json.loads((HERE / "lawns.json").read_text()), bbox, yards, plan1944.sides(root))))
     # Today's trees that stand in or right beside a lost building go.
     plans = [Polygon(metres(g["ring"])).buffer(13) for g in ghosts if g["way"] != "9000000794"]     # the pines beside the harbour stay, its own ground is in CLEAR
     church = next(w for w in root.iter("way") if w.get("id") == garrison.WAY)      # stood on an open square on both photographs
@@ -906,7 +906,9 @@ def main():
                 # tiles as small binary files instead of JSON: far less to download and to parse on a phone
                 binary_tiles=area.get("binary_tiles", True),
                 # the light picture of the whole town under the tiles, seen from afar and while tiles load
-                stand_in_base=area.get("stand_in_base", True))
+                stand_in_base=area.get("stand_in_base", True),
+                # woods, lakes and roads beyond the border, as far as the map of 1929 shows them (okolica.py)
+                stand_in_surroundings="okolica-dawny.json")
     # Winters were longer then: snow from late November to the first days of April (the cold years before the 1950s), so the old
     # view keeps its snow longer than today's calendar
     area.setdefault("experience", {})["seasons"] = {"spring": "04-05", "summer": "06-10", "autumn": "09-10", "winter": "11-20"}

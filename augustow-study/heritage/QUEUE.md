@@ -1243,7 +1243,20 @@ Zmiany: w silniku `rail_track` (tory, perony, mosty kolejowe, przejazdy), `bridg
 - [x] Klonownica (178988705): grunt opadał już 8–11 m przed mostem, więc jezdnia schodziła pod grzbiet nasypu i wychodziły z niej jasne płaty. Przewięź (300748915): jasna płyta nad kanałem to był daleki grunt widoczny na styku kafli. Pod mostami w Klonownicy i na Studzienicznej (76416133) brakowało wody; obrysy wody są połączone. Wojciech (539324847): pomiar terenu wziął jezdnię za grunt, więc pod mostem stał wał, a woda przechodziła po nim; koryto jest teraz przekopane. Tak samo na Studzienicznej, a „Dziś” także na Mazurskiej (292761648) i na dwóch małych mostach (1482302436, 440522125).
 - [ ] Wygląd mostów kolejowych (stalowe belki, mostownice, poręcze) jest zgadnięty w obu widokach. Brak zdjęcia sprzed wojny.
 - [ ] Budynek 9000002498 przy torze 4 w „Dawniej”: na zdjęciu z 1944 roku stoi tuż przy torach; dokładność nałożenia zdjęcia to kilka metrów.
-- [ ] W „Dawniej” droga urywa się przed torami koło (3990, 450) i nie ma przejazdu koło (6632, −1024) (metry od bazyliki). Nie sprawdzono na zdjęciach, którędy szła.
-- [ ] Cienka jasna kreska w poprzek jezdni około 12 m za mostem w Klonownicy: pęknięcie między pasami drogi w silniku, było wcześniej, zostaje.
+- [x] (runda 73) W „Dawniej” droga urywa się przed torami koło (3990, 450) i nie ma przejazdu koło (6632, −1024) (metry od bazyliki).
+- [x] (runda 73) Cienka jasna kreska w poprzek jezdni około 12 m za mostem w Klonownicy: pęknięcie między pasami drogi w silniku.
 - [ ] Mostu kolejowego w Klonownicy i przy jeziorze Sajno nie ma na obejrzanych zdjęciach z 1944 roku.
-- [ ] Pusta beżowa równina za Przewięzią i Klonownicą: pas 1500 m poza granicą obszaru ma tylko wysokość gruntu z brzegu i żadnego pokrycia. Lasy, wody i drogi z OpenStreetMap w dalekiej warstwie kosztowałyby około 57 kB (22 kB po kompresji) dziś i 39 kB (16 kB) dawniej, bez drzew; w „Dawniej” zasięg lasu byłby domysłem.
+- [x] (runda 73) Pusta beżowa równina za Przewięzią i Klonownicą: pas 1500 m poza granicą obszaru ma tylko wysokość gruntu z brzegu i żadnego pokrycia. Lasy, wody i drogi z OpenStreetMap w dalekiej warstwie kosztowałyby około 57 kB (22 kB po kompresji) dziś i 39 kB (16 kB) dawniej, bez drzew; w „Dawniej” zasięg lasu byłby domysłem.
+
+## Runda 73: grunt (2027-01-01)
+
+Zmiany: tools/grunt.py i ground.json (pokrycie gruntu „Dziś”), tools/okolica.py, okolica.json i okolica-dawny.json (pas za granicą), tools/plan1944.py i heritage/plan-1944.json (dwa przejazdy), w silniku `stand_in_surroundings`, pokrycie `dry_soil` i domknięcie styków pasów jezdni. Źródła: otwarte dane GUGiK (ortofotomapa z maja 2025, arkusze w podczerwieni z maja 2024, NMT i NMPT), OpenStreetMap; tylko do oglądania mapy WIG 1:100 000 z 1929 i 1:25 000 z 1931 roku oraz zdjęcie lotnicze 150 z 1944 roku.
+
+- [x] „Dziś” miało 864 ha szarego gruntu bez pokrycia, teraz 294 ha. Przyczyny: lawns.json zna tylko trawę, więc zaorane pola, piach i cień pod drzewami zostawały puste; 51 ha leżało poza przejrzanym obszarem; na granicach kilometrów zostawały szare paski 4 m. Doszły jasna sucha gleba (nowe pokrycie `dry_soil` w silniku, 305 ha), piasek, łąka, trawnik i tłuczeń przy torach; ciemna ziemia została na 5 ha. Sucha trawa na poboczach torów i obwodnicy to łąka. lawns.json się nie zmienił, „Dawniej” dalej z niego korzysta.
+- [ ] To, co zostało szare, to głównie bruk, podwórza, place i pobocza. Zdjęcie nie odróżnia kostki, betonu i żwiru, więc nie mają osobnych materiałów.
+- [ ] Próba na 64 losowych miejscach: zgodnych 55 (52 przed poprawką reguł), pobocza i pola: 30 z 32. Najczęstszy błąd: trawa w cieniu domu lub drzewa została szara. Zarośnięte trzciną brzegi (np. 7100, −1480) też.
+- [ ] Ziemia i łąka są takie, jak w maju 2025. Pole zaorane wtedy jest u nas zaorane zawsze.
+- [x] Za granicą obu widoków są lasy, wody, główne drogi i kolej, bez drzew. W „Dawniej” tylko to, co pokazuje mapa z 1929 roku: bez obwodnicy i lasów na zachód od Netty.
+- [ ] Zgadnięte w „Dawniej” za granicą: dokładny brzeg lasu (dzisiejszy, sprawdzony tylko co do kształtu), polana pod Białobrzegami, łąka wszędzie tam, gdzie mapa nic nie mówi, bruk na szosach. Droga nad Nettą i droga na zachód są przerysowane z mapy na oko. W „Dziś” łąka na gruncie bez oznaczenia na mapie.
+- [x] „Dawniej”: droga przez tory koło (3930, 487) według zdjęcia 150 z 1944 roku i mapy z 1931; droga i przejazd koło (6632, −1024) według map z 1929 i 1931 roku.
+- [ ] Dokładne miejsce przejazdu koło (6632, −1024) jest dzisiejsze; zdjęcia z 1944 roku stamtąd nie ma.

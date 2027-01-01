@@ -7,6 +7,9 @@ above needs no detailed tile at all (game/src/device-profile.js withStandIn). As
 cut from, a scene of another year gets that year's roads and houses.
 
     "stand_in_base": true        in the area file
+
+The ground goes on for B.MARGIN_M beyond the survey, where the scene has no features. `"stand_in_surroundings": "FILE"`
+paints that strip from a file of its own (docs/BUILD.md): woods, water and main roads, without any trees or tiles.
 """
 import gzip
 import json
@@ -25,10 +28,11 @@ from .context import write_json
 COVER = {
     "woodland": ("green", "forest"), "scrub": ("green", "scrub"), "lawn": ("green", "park"), "meadow": ("green", "grass"),
     "parking": ("surfaces", "parking"), "paving": ("surfaces", "paving"), "hardstanding": ("surfaces", "paving"),
-    "sand": ("surfaces", "sand"), "earth": ("surfaces", "earth"), "setts": ("surfaces", "setts"),
+    "sand": ("surfaces", "sand"), "earth": ("surfaces", "earth"), "dry_soil": ("surfaces", "dry_soil"), "setts": ("surfaces", "setts"),
     "concrete": ("surfaces", "concrete"), "asphalt": ("surfaces", "asphalt"),
 }
 BARE = "#939892"  # ground of no known kind, as the detailed tiles draw it (terrain-palette.js)
+OVERLAP_M = 10  # the surroundings run on this far under the edge of the scene, so that no seam is seen between the two
 SMALLEST_M2 = 60  # a patch of lawn smaller than this is not seen from where this layer shows
 TALLEST_M = 16  # a church is as high as its towers in the register: as a plain box it would be a skyscraper
 
@@ -37,8 +41,29 @@ def features(section):
     return section["features"] if isinstance(section, dict) else section or []
 
 
-def build(scene, bundle):
-    """Write the base file of a version 1 `scene` into its tiled `bundle` and name it in the manifest."""
+def surroundings(document):
+    """([(layer, class, polygon)], [(road class or "rail", surface, line)]) in WGS84 of a `stand_in_surroundings` file."""
+    from shapely.geometry import LineString, Polygon
+
+    from .land_cover import _ring
+
+    areas, lines = [], []
+    for cover, *rings in document.get("areas", []):
+        if cover != "water" and cover not in COVER:
+            raise ValueError(f"Unknown cover in the surroundings: {cover}")
+        shell, *holes = (_ring(ring, document) for ring in rings)
+        areas.append((*(("water", "water") if cover == "water" else COVER[cover]), Polygon(shell, holes)))
+    for cls, surface, flat in document.get("lines", []):
+        if cls != "rail" and cls not in B.ROAD_WIDTH_M:
+            raise ValueError(f"Unknown road class in the surroundings: {cls}")
+        lines.append((cls, surface, LineString(_ring(flat, document))))
+    return areas, lines
+
+
+def build(scene, bundle, around=None):
+    """Write the base file of a version 1 `scene` into its tiled `bundle` and name it in the manifest.
+
+    `around`: the document of `stand_in_surroundings`, for the ground beyond the survey."""
     from .scene_tiles import Frame, layer_index
     from .street_atlas import store
 
@@ -100,6 +125,21 @@ def build(scene, bundle):
         elif p["kind"] == "water" and kind == "Polygon":
             area("water", "water", to_metres(f["geometry"]), B.SIMPLIFY_M["water"])
 
+    if around:
+        from shapely.geometry import box
+
+        beyond = box(x0, z0, x1, z1).difference(box(*lattice).buffer(-OVERLAP_M, join_style="mitre"))
+        plane = lambda geometry: transform(geometry, lambda x, y: frame.project(x, y), interleaved=False)
+        areas, ways = surroundings(around)
+        for layer, cls, polygon in areas:
+            area(layer, cls, plane(polygon).buffer(0).intersection(beyond), B.SIMPLIFY_M[layer])
+        for cls, surface, line in ways:
+            line = plane(line).simplify(B.SIMPLIFY_M["road"]).intersection(beyond)
+            for part in getattr(line, "geoms", [line]):
+                if part.geom_type == "LineString" and part.length > 0:
+                    lines[("rail", "rail") if cls == "rail" else ("road", cls)].append((part, surface if cls != "rail" else None))
+                    counts["around"] += 1
+
     def packed(layer):
         out = []
         for cls, polygon in B.ordered_polygons(polygons, layer):
@@ -143,10 +183,14 @@ def build(scene, bundle):
                         estimated="road widths by class; houses as plain boxes, the roof in the colour of the scene"),
         sources=manifest["sources"],
     )
+    if around:
+        value["surroundings"] = True
     stored = store(bundle, "base", value)
     data = (bundle / stored["file"]).read_bytes()
     manifest["base"] = dict(version=B.VERSION, file=stored["file"], sha256=stored["sha256"], bytes=len(data),
                             gzip_bytes=len(gzip.compress(data, 9)), rect=[x0, z0, x1, z1], stand_in=True)
+    if around:
+        manifest["base"]["surroundings"] = dict(source_url=around["source_url"], license=around["license"])
     manifest["layers"] = layer_index(manifest)
     write_json(bundle / "scene.json", manifest)
     for path in bundle.glob("base-*.json"):

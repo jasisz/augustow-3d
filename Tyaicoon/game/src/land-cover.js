@@ -29,6 +29,7 @@ const materials = {
   unknown: [surface.unknown, 7], parking: [surface.parking, 0], asphalt: [surface.asphalt, 0],
   concrete: [surface.concrete, 0], hardstanding: [surface.hardstanding, 0], rubber: [surface.rubber, 0],
   earth: [surface.earth, 1], sand: [surface.sand, 1], gravel: [surface.gravel, 1],
+  dry_soil: [surface.drySoil, 1],  // ploughland and other open ground, paler than the trodden earth of a path
   lawn: [surface.lawn, 2], meadow: [surface.meadow, 3], woodland: [surface.woodland, 3],
   scrub: [surface.scrub, 3], turf: [surface.turf, 2],
   paving: [surface.paving, 4], setts: [surface.setts, 5],
@@ -249,7 +250,7 @@ export const GROUND_DEBUG_COLORS = {
   5: '#ffff00',  // base layer mesh, local window
   6: '#808000',  // base layer mesh, overview
   10: '#ff0000', // mapped parcel: asphalt, concrete, parking, hardstanding, rubber
-  11: '#ff8000', // mapped parcel: earth, sand, gravel
+  11: '#ff8000', // mapped parcel: earth, dry soil, sand, gravel
   12: '#00ff00', // mapped parcel: lawn, turf
   13: '#008000', // mapped parcel: meadow, woodland, scrub
   14: '#0000ff', // mapped parcel: paving

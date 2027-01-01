@@ -19,7 +19,7 @@ import {GROUND_BASE_COLOR_HOOK, GROUND_DEBUG, GROUND_DEBUG_OUTPUT, groundDebugSh
 import {footprintShape} from './footprint-shape.js';
 import {ordinaryBuilding} from './building-fabric.js';
 import {baseFabricMaterials} from './fabric-materials.js';
-import {basePalette, localPalette, sampleBaseHeight} from './base-paint.js';
+import {basePalette, localPalette, sampleBaseHeight, surroundedPalette} from './base-paint.js';
 import {WALL} from './backdrop-buildings.js';
 import {releaseAfterUpload, textureUploader, uploadSliced} from './gpu-upload.js';
 import {trimTerrainRows} from './city-ranges.js';
@@ -38,7 +38,8 @@ const GROUND_STRIP_BYTES = 2 << 20;   // one texSubImage2D strip of the ground m
 // Match their swatches before grain and night tint, fading out at filtered edges.
 function paintedSurfaces({road, casing, water, surfaces}) {
   const distance = hex => `distance(rgb, vec3(${new THREE.Color(hex).toArray().map(v => v.toFixed(6))}))`;
-  // Tagged roads use the mapped surface here. Grass shares its swatch with parks.
+  // Tagged roads use the mapped surface here. Grass shares its swatch with parks. No road is paved with dry soil: its
+  // swatch stays off this list, so snow lies on far fields as it does on near ones.
   const streets = [casing, road.major, road.primary, road.secondary, road.tertiary, road.local, road.service,
     surfaces.asphalt, surfaces.concrete, surfaces.roadSetts, surfaces.cobbles, surfaces.roadPavers,
     surfaces.gravel, surfaces.earth, surfaces.sand];
@@ -311,8 +312,8 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
     uniform vec4 localGroundRect;
     uniform float localGroundActive;
     #define SNOW_BASE
-    vec2 overviewSurfaces(vec3 rgb) { return ${paintedSurfaces(basePalette)}; }
-    vec2 localSurfaces(vec3 rgb) { return ${paintedSurfaces(localPalette)}; }
+    vec2 overviewSurfaces(vec3 rgb) { return ${paintedSurfaces(surroundedPalette(basePalette, entry.surroundings))}; }
+    vec2 localSurfaces(vec3 rgb) { return ${paintedSurfaces(surroundedPalette(localPalette, entry.surroundings))}; }
     vec3 overviewPaint, localPaint;
     float localWeight, paintWeight = 0.0;
     vec2 paintedSurfaces() {
@@ -477,7 +478,7 @@ export function createBaseLayer({manifest, baseUrl, frame, manager, renderer, sc
               console.warn('Using mapped land cover for the ground overview.', error);
             }
           }
-          paintBase(image.getContext('2d'), {...data.meta, ...data.vectors}, maxSize, undefined, data.meta.rect, overview);
+          paintBase(image.getContext('2d'), {...data.meta, ...data.vectors}, maxSize, surroundedPalette(basePalette, data.meta.surroundings), data.meta.rect, overview);
           overview[0]?.image.close?.();
           map = new THREE.CanvasTexture(image);
         }

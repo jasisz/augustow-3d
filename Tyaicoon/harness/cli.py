@@ -268,7 +268,8 @@ def _build_locked(args, config, directory):
             if config.get("stand_in_base"):
                 from .stand_in_base import build as build_base
 
-                manifest = build_base(primary, bundle)
+                around = config.get("stand_in_surroundings")
+                manifest = build_base(primary, bundle, around and json.loads((Path(config["_directory"]) / around).read_text()))
             if config.get("facts") or config.get("stories_file"):
                 from .district_facts import compile_facts
 

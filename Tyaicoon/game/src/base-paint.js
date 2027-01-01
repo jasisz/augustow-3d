@@ -1,17 +1,17 @@
 // Paint the L0 base texture (game/README.md) on a 2D canvas context: a ground tint, land use, green
 // areas, water, rivers, roads by class and rails. Pure drawing over the decoded file; used by base-worker.js and
 // as a main-thread fallback. Colours repeat the surface swatches of terrain-palette.js (woodland, scrub, lawn,
-// meadow) so the base reads as the same world as the tiles; that module pulls in three.js, which the worker does
+// meadow, dry soil) so the base reads as the same world as the tiles; that module pulls in three.js, which the worker does
 // not need. Water is darker than the flat swatch, close to the lit river surface of hydrography.js.
 import {roadColours, roadMaterial} from './road-surface.js';
 
-const surface = {woodland: '#566d54', scrub: '#6b805c', lawn: roadColours.lawn, meadow: '#8c996c', water: '#4f6e72'};
+const surface = {woodland: '#566d54', scrub: '#6b805c', lawn: roadColours.lawn, meadow: '#8c996c', drySoil: '#b5a98e', water: '#4f6e72'};
 
 export const basePalette = {
   ground: '#a7a796',
   landuse: {farm: '#b4b28c', residential: '#aaa59d', industrial: '#9e9c99', commercial: '#aea69d'},
   green: {forest: surface.woodland, scrub: surface.scrub, park: surface.lawn, grass: surface.meadow, cemetery: '#6f8467'},
-  surfaces: {...roadColours, parking: '#686d70', paving: '#abb0af',
+  surfaces: {...roadColours, dry_soil: surface.drySoil, parking: '#686d70', paving: '#abb0af',
     setts: '#77777a', turf: '#628771',
     rubber: '#996c62', pitch: '#789369'},
   water: surface.water,
@@ -27,6 +27,10 @@ export const localPalette = {...basePalette, water: '#4b584e',
     service: '#878985', track: '#a1967f', path: '#b5ada0'},
   casing: '#989992',
 };
+
+// A base with painted surroundings (docs/BUILD.md `stand_in_surroundings`) shows bare water beyond the scene's own, and lakes
+// go from one to the other: there both maps take the colour that the scene's water has from afar, sky and all.
+export const surroundedPalette = (palette, surroundings) => surroundings ? {...palette, water: '#54655f'} : palette;
 
 // Draw order: minor classes first, so major roads stay on top.
 const ROAD_ORDER = ['path', 'track', 'service', 'local', 'tertiary', 'secondary', 'primary', 'major'];

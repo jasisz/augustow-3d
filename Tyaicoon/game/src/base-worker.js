@@ -1,18 +1,18 @@
 // Build the base texture and backdrop in a worker; keep it alive for local imagery windows.
 import {buildBackdrop} from './backdrop-buildings.js';
-import {basePalette, decodeHeights, localPalette, paintBase} from './base-paint.js';
+import {basePalette, decodeHeights, localPalette, paintBase, surroundedPalette} from './base-paint.js';
 import {indexBaseVectors} from './base-window.js';
 import {imageryWindow, readGroundImage} from './ground-imagery.js';
 import {fetchPatiently} from './named-fetch.js';
 
-let queryWindow, cameraImagery;
+let queryWindow, cameraImagery, windowPalette = localPalette;
 self.onmessage = async ({data: {url, size, view, lit, releaseTextureData, overviewFile}}) => {
   if (view) {
     try {
       const canvas = new OffscreenCanvas(size, size);
       const ctx = canvas.getContext('2d', {willReadFrequently: true});
       const imagery = cameraImagery ? await cameraImagery(view) : [];
-      paintBase(ctx, queryWindow(view), size, localPalette, view, imagery);
+      paintBase(ctx, queryWindow(view), size, windowPalette, view, imagery);
       const pixels = ctx.getImageData(0, 0, size, size).data;
       canvas.width = 0; // the transferred pixels own a separate buffer
       self.postMessage({view, size, pixels, images: imagery.map(entry => entry.file)}, [pixels.buffer]);
@@ -46,11 +46,12 @@ self.onmessage = async ({data: {url, size, view, lit, releaseTextureData, overvi
         }
         cameraImagery = imageryWindow(base.ground_imagery, url, releaseTextureData ? 8000 : 0);
       }
-      paintBase(context, base, size, basePalette, base.rect, overview);
+      paintBase(context, base, size, surroundedPalette(basePalette, base.surroundings), base.rect, overview);
       pixels = context.getImageData(0, 0, size, size).data;
       canvas.width = 0;
       for (const tile of overview) tile.image.close?.();
       queryWindow = indexBaseVectors(base);
+      windowPalette = surroundedPalette(localPalette, base.surroundings);
     }
     const {terrain, water, rivers, green, landuse, estimated_surfaces, surfaces, roads, road_surfaces, rails, backdrop_buildings, ...rest} = base;
     // ?night=2: lit buildings beyond the detailed tiles ([lon, lat, r, g, b]) in base-rectangle metres.

@@ -832,7 +832,7 @@ export default {
   'Bicycle access': 'Wjazd dla rowerów',
   'One-way traffic': 'Ruch jednokierunkowy',
   'lake': 'jezioro', 'river': 'rzeka', 'stream': 'strumień', 'canal': 'kanał', 'drain': 'rów', 'ditch': 'rów', 'pond': 'staw', 'basin': 'zbiornik', 'reservoir': 'zbiornik', 'lock': 'śluza',
-  'Woodland': 'Las', 'Park': 'Park', 'Farmland': 'Pole', 'Grassland': 'Łąka', 'Meadow': 'Łąka', 'Cemetery': 'Cmentarz', 'Wetland': 'Mokradło', 'Beach': 'Plaża', 'Scrub': 'Zarośla', 'Garden': 'Ogród',
+  'Woodland': 'Las', 'Park': 'Park', 'Farmland': 'Pole', 'Grassland': 'Łąka', 'Dry soil': 'Sucha ziemia', 'Meadow': 'Łąka', 'Cemetery': 'Cmentarz', 'Wetland': 'Mokradło', 'Beach': 'Plaża', 'Scrub': 'Zarośla', 'Garden': 'Ogród',
   'yes': 'tak',
   'no': 'nie',
   'Sidewalk': 'Chodnik',
