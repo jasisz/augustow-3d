@@ -53,6 +53,7 @@ import lipowiec
 import tartaczna_dawniej
 import tartak_dawniej
 import mosty
+import tory
 import od_mostu
 import cmentarz
 import cmentarze_zydowskie
@@ -704,6 +705,7 @@ def main():
         ET.SubElement(patch, "tag", k="natural", v=cover)
         root.append(patch)
     mosty.timber(root)
+    tory.before(root)
     for element in [e for e in root if e.tag in ("way", "relation")]:                          # no pier, marina or slipway of today anywhere in the old view
         t = {x.get("k"): x.get("v") for x in element.findall("tag")}
         if t.get("man_made") == "pier" or t.get("leisure") in ("marina", "slipway"):
@@ -881,7 +883,10 @@ def main():
         model["params"].pop("floodlights", None)                                                 # the lamps around the basilica are of our time
     print("slabs of stepped roofs turned into slopes:", stopnie.apply(models))
     print("roofs ended at the outline of the walls:", po_obrysie.apply(models))
+    print("fences that crossed a track:", tory.cut_fences(root, models))
     (HERE / "architecture-dawny.json").write_text(json.dumps(models, ensure_ascii=False, indent=1))
+    bed = tory.open_ground(root)
+    trees["trees"] = [t for t in trees["trees"] if not bed.contains(Point(*plan1944.metres(*t[:2])))]                                   # nor on the railway
     (HERE / "city/trees-dawny.json").write_text(json.dumps(trees))
     for node in list(root.iter("node")):
         if tags(node).get("natural") == "tree" and near(*nodes[node.get("id")]):
@@ -895,7 +900,7 @@ def main():
     area["gone_ways"].append(dict(way="1314692349", evidence="The cemetery of the ghetto at ul. Waryńskiego dates from 1941-1942 (Virtual Shtetl, POLIN), its stones were laid there in 2014-2016. Some guides put the town's first Jewish cemetery on this ground; no source knows of stones on it in 1939."))
     area.update(id="augustow-dawny", title="Domy Augustowa · dawniej", bbox=bbox, terrain_file="city/terrain-dawny.json", surveyed_cover_file="city/cover-dawny.json", surveyed_trees_file="city/trees-dawny.json", osm_file="city/dawny.osm", traffic=False,
                 water_checks=[], architecture_file="architecture-dawny.json", intro_file="intro-dawny.json", building_overrides=overrides,
-                grave_field={"style": "old"},
+                grave_field={"style": "old"}, rail_track={"sleepers": "wood"},
                 # tiles without buildings (forest, fields, lakes) are joined into packs: far fewer files to publish
                 tile_packs=area.get("tile_packs") or {"block": 4},
                 # tiles as small binary files instead of JSON: far less to download and to parse on a phone

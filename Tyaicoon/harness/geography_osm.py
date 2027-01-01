@@ -10,7 +10,9 @@ from shapely import affinity, make_valid
 from shapely.geometry import LineString, Point, Polygon, box, mapping
 from shapely.ops import linemerge, polygonize, unary_union
 
+from . import rail_track
 from .hydrography import CHANNELS, area_water, attributes, clip_channel
+from .footprint_geometry import projection
 from .street_names import check_rule, street_name
 from .street_space import StreetIndex, street_properties
 from .traffic_controls import osm_controls
@@ -128,6 +130,7 @@ def _document(path, include_points=False, chosen=()):
                 or "traffic_sign:backward" in tags
                 or tags.get("crossing") == "traffic_signals"
                 or tags.get("crossing:signals") == "yes"
+                or tags.get("railway") in {"buffer_stop", "level_crossing", "signal"}
             ):
                 points[node.get("id")] = (node, tags)
         return nodes, ways, relations, points
@@ -203,6 +206,8 @@ def build_vectors(context):
     street_rule = check_rule(context.config.get("street_names"))
     stop_ref = (context.config.get("transit") or {}).get("platform_ref_tag")
     index = StreetIndex(context.bbox)
+    track_settings = rail_track.settings(context.config)
+    track_metres = projection(context.bbox)[0] if track_settings else None
     crossings = {i: {} for i, (_, t) in points.items() if t.get("highway") == "crossing"}
     for osm_id, way in ways.items():
         tags = _tags(way)
@@ -574,7 +579,31 @@ def build_vectors(context):
                         else attributes(tags)
                     ),
                 )
-        if context.config.get("station_rail") and tags.get("railway") == "rail":
+        if track_settings and tags.get("railway") == "rail" and tags.get("tunnel") in {None, "no"}:
+            span = tags.get("bridge") not in {None, "no"}
+            gauge = tags.get("gauge", "")
+            refs = [ref.get("ref") for ref in way.findall("nd")]
+            stops = [points.get(ref, (None, {}))[1].get("railway") == "buffer_stop" for ref in (refs[0], refs[-1])]
+            cuts = [
+                list(part.coords)
+                for clipped in _geometry_parts(LineString(_coordinates(way, nodes)).intersection(bounds), {"LineString"})
+                for part in map(LineString, [clipped.coords] if span else rail_track.pieces(list(clipped.coords), track_metres))
+            ]
+            for number, part in enumerate(cuts):
+                ends = [stops[0] and number == 0, stops[1] and number == len(cuts) - 1]
+                append(
+                    "way",
+                    way,
+                    "rail",
+                    LineString(part),
+                    {"LineString"},
+                    id_kind=f"track-{number}",
+                    gauge_mm=int(gauge) if gauge.isdigit() else 1435,
+                    gauge_source="OSM gauge tag" if gauge.isdigit() else "Estimated",
+                    service=tags.get("service"),
+                    track=dict(**track_settings, **({"bridge": True} if span else {}), **({"stops": ends} if any(ends) else {})),
+                )
+        elif context.config.get("station_rail") and tags.get("railway") == "rail":
             coordinates = _coordinates(way, nodes)
             if len(coordinates) >= 2:
                 gauge = tags.get("gauge", "")
@@ -595,7 +624,10 @@ def build_vectors(context):
                     len(coordinates) >= 4 and coordinates[0] == coordinates[-1] and tags.get("area") != "no"
                 )
                 geometry = Polygon(coordinates) if closed else LineString(coordinates)
-                append("way", way, "platform", geometry, {geometry.geom_type}, surface=tags.get("surface"))
+                beside_rail = {"track": {}} if track_settings and closed and tags.get("railway") == "platform" else {}
+                append(
+                    "way", way, "platform", geometry, {geometry.geom_type}, surface=tags.get("surface"), **beside_rail
+                )
                 if deck := context.config.get("platform_decks", {}).get(osm_id):
                     if closed or not 0 < deck["width_m"] <= 12 or tags.get("railway") != "platform":
                         raise ValueError(f"Expected a mapped railway platform line and width for {osm_id}.")
@@ -789,6 +821,12 @@ def build_vectors(context):
                     structure="centerline",
                 )
     for osm_id, (node, tags) in sorted(points.items()):
+        if track_settings and tags.get("railway") in {"level_crossing", "signal"}:
+            post = rail_track.signal_post(tags) if tags["railway"] == "signal" else (
+                dict(post="barrier") if tags.get("crossing:barrier") in {"full", "half", "double_half", "yes"} else None
+            )
+            if post:
+                append("node", node, "rail", Point(nodes[osm_id]), {"Point"}, id_kind="lineside", track=post)
         if bounds.covers(Point(nodes[osm_id])):
             features.extend(osm_controls(int(osm_id), nodes[osm_id], tags))
         if tags.get("natural") == "tree":

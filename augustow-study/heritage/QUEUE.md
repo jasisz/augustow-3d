@@ -1232,3 +1232,18 @@ Zmiany: tools/mosty.py (nowe), tools/dawny.py, plan1944.py, heritage/plan-1944.j
 - [ ] Wieża ciśnień przy kolei (289951617): żadne źródło nie podaje daty; zostaje.
 - [ ] Jasne plamy nie do rozstrzygnięcia, w metrach od bazyliki na wschód i północ: 1175, −274; 1191, 177; 421, −224; 899, −524; 973, 139; 3060, 1570; 3660, 1375 (stosy drewna albo baraki).
 - [ ] Nowomiejska, Nadrzeczna i Borki dalej niż około 500 m od rynku: tylko jedno zdjęcie z 1944 roku, więc szop tam nie dodano. Na Zarzeczu sprawdzony odcinek od 620 do 840 m na północ; nowych dachów nie widać.
+
+## Runda 72: kolej w obu widokach i grunt pod mostami (2027-01-01)
+
+Zmiany: w silniku `rail_track` (tory, perony, mosty kolejowe, przejazdy), `bridge_banks` (grunt pod dojazdem do mostu) i maska dalekiego gruntu na brzegach kafli; tools/tory.py (nowe), tools/dawny.py, area.json, district.osm. Źródła: OpenStreetMap, najnowsza ortofotomapa GUGiK, mapa 1:25 000 WIG z 1931 roku i zdjęcia lotnicze z października 1944 roku (klatki 150, 151 i 640). Tylko oglądane, bez kopiowania.
+
+- [x] „Dziś”: linia i stacja mają podsypkę, podkłady betonowe i szyny; perony 1, 2 i Port, przejazdy w poziomie jezdni, dwa mosty kolejowe, kozły i semafory tam, gdzie są na mapie. Bez sieci trakcyjnej: linia nie jest zelektryfikowana.
+- [x] Nie narysowane, bo na ortofotomapie szyn nie ma: tor 6 (302446653) i zachodni koniec toru 11 (9900000002; w trawie widać jeszcze ciemny przedmiot, może kozioł oporowy, szyny mogą leżeć zarośnięte). Tory 8 (302446655) i bocznica 339904285 są na mapie jako nieczynne, więc też ich nie ma, chociaż po torze 8 widać resztki.
+- [x] „Dawniej”: ten sam przebieg linii; tory 1, 2, 3, 4, 5, 11 (w całości), plac załadunku z torem 8, podkłady drewniane. Bez peronu 2, peronu Port, semaforów i rogatek. Stan z 1944 roku; ile torów leżało w 1939, nie wiadomo.
+- [x] Klonownica (178988705): grunt opadał już 8–11 m przed mostem, więc jezdnia schodziła pod grzbiet nasypu i wychodziły z niej jasne płaty. Przewięź (300748915): jasna płyta nad kanałem to był daleki grunt widoczny na styku kafli. Pod mostami w Klonownicy i na Studzienicznej (76416133) brakowało wody; obrysy wody są połączone. Wojciech (539324847): pomiar terenu wziął jezdnię za grunt, więc pod mostem stał wał, a woda przechodziła po nim; koryto jest teraz przekopane. Tak samo na Studzienicznej, a „Dziś” także na Mazurskiej (292761648) i na dwóch małych mostach (1482302436, 440522125).
+- [ ] Wygląd mostów kolejowych (stalowe belki, mostownice, poręcze) jest zgadnięty w obu widokach. Brak zdjęcia sprzed wojny.
+- [ ] Budynek 9000002498 przy torze 4 w „Dawniej”: na zdjęciu z 1944 roku stoi tuż przy torach; dokładność nałożenia zdjęcia to kilka metrów.
+- [ ] W „Dawniej” droga urywa się przed torami koło (3990, 450) i nie ma przejazdu koło (6632, −1024) (metry od bazyliki). Nie sprawdzono na zdjęciach, którędy szła.
+- [ ] Cienka jasna kreska w poprzek jezdni około 12 m za mostem w Klonownicy: pęknięcie między pasami drogi w silniku, było wcześniej, zostaje.
+- [ ] Mostu kolejowego w Klonownicy i przy jeziorze Sajno nie ma na obejrzanych zdjęciach z 1944 roku.
+- [ ] Pusta beżowa równina za Przewięzią i Klonownicą: pas 1500 m poza granicą obszaru ma tylko wysokość gruntu z brzegu i żadnego pokrycia. Lasy, wody i drogi z OpenStreetMap w dalekiej warstwie kosztowałyby około 57 kB (22 kB po kompresji) dziś i 39 kB (16 kB) dawniej, bez drzew; w „Dawniej” zasięg lasu byłby domysłem.

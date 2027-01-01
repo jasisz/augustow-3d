@@ -11790,6 +11790,10 @@
    "evidence": "The short path through the gate of the Soviet war cemetery is modelled with the cemetery (tools/cmentarz_radziecki.py)."
   },
   {
+   "way": "302446653",
+   "evidence": "Siding 6 of the railway station: no rails on the newest GUGiK orthophoto, bushes and a pile of dismantled track on its course; nothing there on the aerial photograph of October 1944 either."
+  },
+  {
    "way": "1314900512",
    "evidence": "The Soviet war cemetery opened in 1949, after this view."
   },
@@ -11798,6 +11802,10 @@
    "evidence": "The cemetery of the ghetto at ul. Waryńskiego dates from 1941-1942 (Virtual Shtetl, POLIN), its stones were laid there in 2014-2016. Some guides put the town's first Jewish cemetery on this ground; no source knows of stones on it in 1939."
   }
  ],
+ "rail_track": {
+  "sleepers": "wood"
+ },
+ "bridge_banks": true,
  "geometry": {
   "strip_tolerance_m": 0.005,
   "landmark_tiers": true

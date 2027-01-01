@@ -14,6 +14,7 @@ import {batchMesh, featureOutlineGeometries} from './building-fabric.js';
 import {pointInParcel} from './parcel-rings.js';
 import {parseTile} from './tile-file.js';
 import {windowBytes} from './terrain-blocks.js';
+import {trackTexture} from './rail-track.js';
 import {streetTexture} from './terrain-palette.js';
 import {waterSurface} from './shoreline.js';
 import {entryIndexAt} from './feature-ranges.js';
@@ -130,7 +131,8 @@ function geographyMaterial(kind, color) {
   const material = kind === 'water'
     ? new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, toneMapped: false })
     : new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide,
-        map: kind === 'pier' ? streetTexture('timber') : null });
+        map: kind === 'pier' ? streetTexture('timber') : kind === 'trackWood' || kind === 'trackConcrete' ? trackTexture(kind)
+          : kind === 'platformPaving' ? streetTexture('pavement') : null });
   if (kind === 'water') material.onBeforeCompile = unlitWater;
   if (kind === 'road' || kind === 'bridge') material.onBeforeCompile = wetStreet;
   if (kind === 'plaza' || kind === 'path') material.onBeforeCompile = wetPaving;

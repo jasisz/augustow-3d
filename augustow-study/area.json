@@ -159314,8 +159314,16 @@
   {
    "way": "692246098",
    "evidence": "An alley of the parish cemetery: laid as ground at its place on the orthophoto (tools/cmentarz_parafialny.py)."
+  },
+  {
+   "way": "302446653",
+   "evidence": "Siding 6 of the railway station: no rails on the newest GUGiK orthophoto, bushes and a pile of dismantled track on its course; nothing there on the aerial photograph of October 1944 either."
   }
  ],
+ "rail_track": {
+  "sleepers": "concrete"
+ },
+ "bridge_banks": true,
  "geometry": {
   "strip_tolerance_m": 0.005,
   "landmark_tiers": true

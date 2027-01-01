@@ -101,6 +101,14 @@ def surfaces(context, slots, args):
         grid, report = correct(slots["terrain"], features + slots["buildings"]["features"], enabled=True)
         slots["terrain"] = grid
         slots["_geo_metrics"]["terrainCrossings"] = report
+    if context.config.get("bridge_banks"):
+        from .bridge_banks import fill
+
+        slots["terrain"], slots["_geo_metrics"]["bridgeBanks"] = fill(slots["terrain"], features)
+    if context.config.get("rail_track"):
+        from .rail_track import lay
+
+        slots["terrain"], slots["_geo_metrics"]["railTrack"] = lay(slots["terrain"], features)
     if context.config.get("graded_sports_surfaces"):
         from .sports_terrain import grade_sports_surfaces
 

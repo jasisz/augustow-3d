@@ -140,6 +140,7 @@ RENDER_ALLOWLIST = {
         "maxspeed:forward",
         "maxspeed:backward",
         "gauge_mm",
+        "track",
         "sport",
         "pavingFinish.slab_m",
         "pavingFinish.bands",

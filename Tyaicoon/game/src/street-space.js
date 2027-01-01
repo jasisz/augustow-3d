@@ -908,6 +908,7 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       stats.wireSpan = (stats.wireSpan ?? 0) + 1;
       continue;
     }
+    if (p.kind === 'platform' && p.track) continue; // a railway platform has edges (rail-track.js)
     if (f.geometry.type === 'Polygon' && p.kind === 'platform') {
       const rings = f.geometry.coordinates.map((r) =>
         r

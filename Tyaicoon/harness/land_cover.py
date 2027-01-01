@@ -12,6 +12,7 @@ from shapely.geometry import Polygon, box, mapping, shape
 
 from .buildings import _as_polygon, projection
 from .geography_osm import OSM_API, _area_from_relation, _coordinates, _document, _tags, area_document
+from .rail_track import bed_cover
 
 SURFACES = {
     "asphalt": "asphalt",
@@ -179,6 +180,7 @@ def _occupied(buildings, geography, window, metres, walls=None):
             or p.get("deck_outline_id")
             or p.get("roof_access")
             or p.get("architecture_target")
+            or (kind == "rail" and p.get("track"))  # its bed lies on the cover
         ):
             continue
         geom = transform(shape(feature["geometry"]), metres, interleaved=False)
@@ -337,6 +339,11 @@ def build_land_cover(context, buildings, geography):
             if clipped is not None:
                 provider_names[feature_id] = "Surveyed cover"
                 candidates.append((3, projected.area, feature_id, properties, clipped))
+    if bed := bed_cover(geography, metres):
+        clipped = _as_polygon(bed.intersection(window))
+        if clipped is not None:
+            properties = dict(cover="gravel", materialStatus="Estimated", geometryStatus="Derived", sourceTag="railway=rail")
+            candidates.append((2.5, bed.area, "rail-track-bed-cover", properties, clipped))
     candidates.sort(key=lambda c: c[:3])
     masks = _occupied(buildings, geography, window, metres, _measured_walls(context))
     features, areas, source_areas = [], Counter(), Counter()

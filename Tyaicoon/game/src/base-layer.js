@@ -114,6 +114,26 @@ function maskBounds([x0, z0, x1, z1], [x, z], width, height) {
   ];
 }
 
+// Texels that no tile covers alone but neighbours cover together: [texel index, x, y, keys]. Left visible they show a
+// 20 m patch of coarse base ground on a tile edge, which hangs over anything cut deep and narrow, like a canal.
+function seamTexels(tileGround, [x, z], width, height) {
+  const seams = new Map();
+  for (const [key, [x0, z0, x1, z1]] of tileGround) {
+    for (let row = Math.max(0, Math.floor((z0 - z) / MASK_STEP)); row < Math.min(height, Math.ceil((z1 - z) / MASK_STEP)); row++) {
+      for (let column = Math.max(0, Math.floor((x0 - x) / MASK_STEP)); column < Math.min(width, Math.ceil((x1 - x) / MASK_STEP)); column++) {
+        const tx = x + column * MASK_STEP, tz = z + row * MASK_STEP, i = row * width + column;
+        const part = (Math.min(x1, tx + MASK_STEP) - Math.max(x0, tx)) * (Math.min(z1, tz + MASK_STEP) - Math.max(z0, tz));
+        const seam = seams.get(i) ?? [i, column, row, [], 0, false];
+        seam[3].push(key);
+        seam[4] += part;
+        seam[5] ||= part > MASK_STEP ** 2 - .01;
+        seams.set(i, seam);
+      }
+    }
+  }
+  return [...seams.values()].filter(([, , , , covered, whole]) => !whole && covered > MASK_STEP ** 2 - .01);
+}
+
 // Three r180's texture update ranges assume RGBA. Use the same WebGL2 upload path as
 // gpu-upload.js for R/RG, keeping the complete CPU image for the first draw and context recovery.
 function uploadMaskRect(renderer, mask, x, y, width, height, stride) {
@@ -144,6 +164,7 @@ export function createDrawnMask(renderer, tileGround, baseRect, width, height, c
   const texture = new THREE.DataTexture(data, width, height, coverage ? THREE.RGFormat : THREE.RedFormat);
   const bounds = new Map();
   for (const [key, ground] of tileGround) bounds.set(key, maskBounds(ground, baseRect, width, height));
+  const seams = seamTexels(tileGround, baseRect, width, height);
   texture.needsUpdate = true;
   let previous = new Set();
   function update(keys) {
@@ -158,7 +179,15 @@ export function createDrawnMask(renderer, tileGround, baseRect, width, height, c
     }
     for (const key of previous) if (!keys.has(key)) include(key);
     for (const key of keys) if (!previous.has(key)) include(key);
+    const before = previous;
     previous = keys;
+    for (const [, x, y, around] of seams) {
+      if (around.every(key => keys.has(key)) === around.every(key => before.has(key))) continue;
+      left = Math.min(left, x);
+      top = Math.min(top, y);
+      right = Math.max(right, x + 1);
+      bottom = Math.max(bottom, y + 1);
+    }
     if (left >= right || top >= bottom) return false;
     for (let y = top; y < bottom; y++) data.fill(0, (y * width + left) * stride, (y * width + right) * stride);
     for (const key of keys) {
@@ -171,6 +200,11 @@ export function createDrawnMask(renderer, tileGround, baseRect, width, height, c
         data[i * stride] = core[i];
         if (coverage) data[i * stride + 1] = coverage[i];
       }
+    }
+    for (const [i, x, y, around] of seams) {
+      if (x < left || x >= right || y < top || y >= bottom || !around.every(key => keys.has(key))) continue;
+      data[i * stride] = core[i];
+      if (coverage) data[i * stride + 1] = coverage[i];
     }
     uploadMaskRect(renderer, texture, left, top, right - left, bottom - top, stride);
     return true;

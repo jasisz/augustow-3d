@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { modeledRoof, subdivideTriangle } from './roofs.js';
 import { approachBlend, computeStreetSpace, streetOffset } from './street-space.js';
 import { addPier, addRoadBridge, bridgeSection, waterBridge } from './water-structures.js';
+import { addRailPlatform, addTrack, TEXTURED_TRACK_KINDS, TRACK_KINDS, trackKinds } from './rail-track.js';
 import { adDimensions } from './outdoor-advertising.js';
 import { computeVegetation, packVegetation } from './vegetation.js';
 import { surface } from './terrain-palette.js';
@@ -680,6 +681,9 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     bridge: { color: surface.bridge, width: 6, offset: streetOffset },
     tunnel: { color: '#141719', width: 1, offset: 0 },
   };
+  // Laid tracks and their platforms (rail-track.js): materials only where a tile holds one.
+  for (const kind of trackKinds(geography)) landStyles[kind] = {color: TRACK_KINDS[kind]};
+  if (geography.some(f => f.properties.track?.post === 'barrier')) landStyles.trackRed = {color: '#a8382c'};
   // Created eagerly before the ground, as geometryFor always did (see tile-build.js geographyMaterial).
   for (const [kind, {color}] of Object.entries(landStyles)) out.param('geo:' + kind, {color});
   for (const kind of Object.keys(landStyles)) use('geo:' + kind);
@@ -1079,6 +1083,8 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
     const waterOffset = features.some(f => f.properties.kind === 'water' && !f.properties.hydroSurface)
       ? landStyles.water.offset : .22;
     const pierOptions = {project, elevation, datum, dropBelow, waterOffset, uv: []};
+    const trackUvs = Object.fromEntries(TEXTURED_TRACK_KINDS.map(kind => [kind, []]));
+    const trackOptions = {project, elevation, datum, dropBelow};
     const spans = Object.fromEntries(Object.keys(positionsByKind).map(kind => [kind,{ends:[],refs:[]}]));
     function finishFeature(feature) {
       if (!feature) return;
@@ -1104,6 +1110,10 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
         continue;
       }
       if (feature.properties.indoor || feature.properties.location === 'underground' || tunnel) continue;
+      if (feature.properties.track) {
+        (kind === 'platform' ? addRailPlatform : addTrack)(feature, positionsByKind, trackUvs, trackOptions);
+        continue;
+      }
       if (kind === 'pier' && !architecture.has(feature.id)) {
         addPier(feature, positionsByKind, pierOptions);
         continue;
@@ -1373,7 +1383,8 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
       if (!output.length) continue;
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.Float32BufferAttribute(output, 3));
-      if (kind === 'pier') geometry.setAttribute('uv', new THREE.Float32BufferAttribute(pierOptions.uv, 2));
+      const uv = kind === 'pier' ? pierOptions.uv : trackUvs[kind];
+      if (uv) geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
       surfaceMesh(geometry, kind, undefined, {span:spans[kind]});
     }
   }
