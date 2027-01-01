@@ -80,10 +80,12 @@ def curved(ghost):
                                                                      line_m=[list(line[0]), list(line[1])], outline_m=[[round(x, 3), round(y, 3)] for x, y in outline], reach_m=[back, out])
         end([(0, e - .05), (d, e - .05), (d / 2, peak + .2)], wall, .05, -.3)
         end([(-.1, e - .3), (d + .1, e - .3), (d + .1, e), (-.1, e)], trim, .12)
-        for m in (d / 2 - 1.7, d / 2 + 1.7):                                                   # two round-headed windows, a small one above them
-            ring = lambda r, low: [(m - r, low), (m + r, low), *((m + r * math.cos(math.pi * k / 8), low + .9 + r * .8 * math.sin(math.pi * k / 8)) for k in range(9))]  # noqa: E731, B023
-            end(ring(.75, 10.5), trim, .09)
-            end(ring(.58, 10.6), GLASS, .12)
+        # round-headed windows with a small one above them: towards the basilica two wide ones between two narrow ones (the far one of these is taken to match), at the other end three alike
+        for m, half in ((1.7, .58), (-1.7, .58), (3.35, .26), (-3.35, .26)) if line is near else ((0, .4), (1.65, .4), (-1.65, .4)):
+            m, tall = m + d / 2, .9 if half > .3 else .6
+            ring = lambda r, low, up: [(m - r, low), (m + r, low), *((m + r * math.cos(math.pi * k / 8), low + up + r * .8 * math.sin(math.pi * k / 8)) for k in range(9))]  # noqa: E731, B023
+            end(ring(half + (.17 if half > .3 else .1), 10.5, tall + .1), trim, .09)
+            end(ring(half, 10.6, tall), GLASS, .12)
         end([(d / 2 - .45, 13.1), (d / 2 + .45, 13.1), (d / 2 + .4, 13.5), (d / 2, 13.75), (d / 2 - .4, 13.5)], GLASS, .1)
     P.solid("tent", [(.02, -.5), (w - .02, -.5), (w - .02, d + .4), (.02, d + .4)], e, peak, dark, dark, ridge_m=[[.02, d / 2], [w - .02, d / 2]])
     for t, a in ((w - 1.3, 2.2), (w - 1.3, 4.4), (1.3, 3.2)):
@@ -102,7 +104,7 @@ def curved(ghost):
     return ghost(289, "Dawny sąd, ul. Długa, w miejscu kina Iskra (nie istnieje)", at(335.3 - w / 2, -11.4 - d / 2), ACROSS, w, d,
                  dict(colors=colors(wall, dark, plinth="#a59a86"), bodies=[dict(rect_m=[0, w, 0, d], height_m=e, plinth_m=.5, color=wall)], roofs=[], stacks=[], blocks=P.blocks),
                  f"Seen, not copied, on {CARD}: two floors, five windows, an iron balcony, arched gateways and a curved gable with a tablet, behind a garden fence with masonry posts. "
-                 "It stood where the Iskra cinema was built later. The card cuts off its near end; two gables show on other postcards of 1907-1915 (fotopolska.eu and jzi.org.pl, looked at, not copied); two cards of 1915 give the steep roof between masonry gables, its attic windows and the chimneys by the north-western end, the other end is taken to be the same. "
+                 "It stood where the Iskra cinema was built later. The card cuts off its near end; two gables show on other postcards of 1907-1915 (fotopolska.eu and jzi.org.pl, looked at, not copied); two cards of 1915 give the steep roof between masonry gables, its attic windows and the chimneys by the north-western end, two more (looked at for round 70) give the narrow window beside the wide ones in that gable and three equal round-headed windows in the other. "
                  "That it was the court is local knowledge, told to this project." + FITTED)
 
 
@@ -144,7 +146,7 @@ def attic_house(ghost):
 
 
 def hipped(ghost):
-    """The house of two floors under a hipped roof, its broad side turned to the camera."""
+    """The house of two floors, its roof hipped towards the camera of 1914 and ending in a blind gable at the other side."""
     w, d, e, wall, trim, dark = 8.8, 10.8, 6.7, "#cdbd9c", "#f1ead9", "#574e47"
     P, a, b = Pen(), (0, 0), (8.8, 0)
     left, right = ((0, d), (0, 0)), ((w, 0), (w, d))
@@ -154,18 +156,23 @@ def hipped(ghost):
         P.on(p, q, 0, long, 3.35, 3.5, trim, .09)
         P.on(p, q, 0, long, 4.2, 4.28, trim, .07)
         P.on(p, q, 0, long, e - .35, e, trim, .18)
-    for p, q, places in ((a, b, (1.5, 3.3, 5.3, 7.2)), (*left, (d - 8.0, d - 4.9, d - 2.1)), (*right, (2.6, 8.0))):
+    for p, q, places in ((a, b, (1.5, 3.3, 5.3, 7.2)), (*left, (d - 8.0, d - 4.9, d - 2.1))):
         for s in places:
             P.window(p, q, s, .95, 4.45, 6.0, 2, 2, "#f1ead9", GLASS, trim)
             P.window(p, q, s, .95, 1.3, 2.9, 2, 2, "#f1ead9", GLASS, trim)
     P.blocks += balcony(4.3, 2.2, 3.45, 1.0)
     P.on(a, b, 3.8, 4.8, 3.5, 5.9, "#6a5140", .1)
-    P.solid("tent", [(-.45, -.45), (w + .45, -.45), (w + .45, d + .45), (-.45, d + .45)], e, 9.5, dark, dark, ridge_m=[[w / 2, 4.6], [w / 2, 6.2]])
-    P.box(3.0, 3.9, 5.0, 5.7, 8.4, 10.4, "#7a5a4c", "#5a4a42")
+    top, m = e + 3.5, d / 2                                                                    # the north-western end is a blind gable with two small diamonds
+    P.solid("tent", [(-.45, -.45), (w + .12, -.45), (w + .12, d + .45), (-.45, d + .45)], e, top, dark, dark, ridge_m=[[3.6, m], [w + .12, m]])
+    P.box(w - .1, w + .14, 0, d, e, top - .1, wall, shape="panel", line_m=[[w, 0], [w, d]], outline_m=[[0, e], [d, e], [m, top - .12]], reach_m=[-.1, .14])
+    for s, high in ((m, e + 2.3), (m - 2.6, e + .5)):
+        P.box(w, w + .2, s - .3, s + .3, high - .32, high + .32, "#3f3833", shape="panel", line_m=[[w, 0], [w, d]], outline_m=[[s - .28, high], [s, high - .3], [s + .28, high], [s, high + .3]], reach_m=[0, .2])
+    P.box(3.0, 3.9, 5.0, 5.7, 8.4, top + 1.3, "#7a5a4c", "#5a4a42")
     P.box(-18.5, 0, -.06, .06, -.3, 1.6, "#6e6052", pattern="timber_upright")                # the paling before the garden between the two houses
-    return ghost(291, "Piętrowy dom pod czterospadowym dachem, ul. Długa, w miejscu 3 Maja 34 (nie istnieje)", at(277 - w / 2, -7.9 - d / 2), ACROSS, w, d,
+    return ghost(291, "Piętrowy dom ze ślepym szczytem, ul. Długa, w miejscu 3 Maja 34 (nie istnieje)", at(277 - w / 2, -7.9 - d / 2), ACROSS, w, d,
                  dict(colors=colors(wall, dark, plinth="#a99c86"), bodies=[dict(rect_m=[0, w, 0, d], height_m=e, plinth_m=.4, color=wall)], roofs=[], stacks=[], blocks=P.blocks),
-                 f"Seen, not copied, on {CARD}: two floors with pale corner strips and window frames, a hipped roof with one stout chimney, an iron balcony to the street and a dark paling before the garden. It stood about where 3 Maja 32 and 34 are now." + FITTED)
+                 f"Seen, not copied, on {CARD}: two floors with pale corner strips and window frames, a hipped roof with one stout chimney, an iron balcony to the street and a dark paling before the garden. It stood about where 3 Maja 32 and 34 are now. "
+                 "A card of 1915 looking the other way (jzi.org.pl, looked at, not copied) shows its other end, a blind gable with two small diamonds and the same chimney; the roof is therefore drawn hipped at one end only, and the camera fitted to that card puts the gable within two metres of its place." + FITTED)
 
 
 STREET = "a photograph from between the wars along 3 Maja from the side of the basilica"
@@ -215,6 +222,19 @@ def number18(today):
     p["blocks"] = [*today.get("blocks", []), dict(rect_m=[-.06, 0, 5.65, 6.35], from_m=5.05, to_m=5.75, color="#3f3833", top="#3f3833", shape="panel", line_m=[[0, deep], [0, 0]],
                                                   outline_m=[[deep - 6.3, 5.4], [deep - 6.0, 5.08], [deep - 5.7, 5.4], [deep - 6.0, 5.72]], reach_m=[0, .06])]
     return p
+
+
+def number31(today):
+    """3 Maja 31 as a card of 1915 shows it: its end wall to the north-west blind but for a small diamond."""
+    wall, deep = today["colors"]["side"], 14.4
+    p = dict(today, facades=dict(today.get("facades") or {}, left=dict(color=wall, openings=[])))
+    p["blocks"] = [*today.get("blocks", []), dict(rect_m=[-.06, 0, 5.85, 6.55], from_m=4.85, to_m=5.55, color="#3f3833", top="#3f3833", shape="panel", line_m=[[0, deep], [0, 0]],
+                                                  outline_m=[[deep - 6.5, 5.2], [deep - 6.2, 4.88], [deep - 5.9, 5.2], [deep - 6.2, 5.52]], reach_m=[0, .06])]
+    return p
+
+
+NUMBER31 = ("In the old view its end wall to the north-west is blind but for a small diamond, as on a card of 1915 (jzi.org.pl, looked at, not copied; the place was found by a camera fitted to this house and the old court). "
+            "That it was still so in 1939 is a guess. ")
 
 
 NUMBER18 = ("In the old view it is white and its side wall to the south-east is blind but for a small diamond, as on a card of 1915 (jzi.org.pl, looked at, not copied); the windows that this wall has today came later. "
