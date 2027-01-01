@@ -150,6 +150,25 @@ The viewer checks the ground just inland of each bridge end and eases the approa
 
 For timber road bridges, the builder sets `bridge_material: "wood"` from OSM `bridge:material=wood`, falling back to `material=wood` when the specific tag is absent. On a single-road water crossing, the road and its outline share this field. It selects transverse planks, timber posts with two rails and rows of piles below the deck. The original `surface` stays in the scene. The viewer estimates the number and spacing of piles from the deck width and span lengths and keeps the existing grade and approach joins. Where a photograph shows a strut frame, `bridge:structure=strut_frame` on the same way adds `bridge_frame: "struts"`: bays of up to 11 m from bank to bank on double rows of piles, with a waling and raking struts up to the deck. Without the tag nothing changes.
 
+With `"bridge_banks": true` in the area file, the terrain samples under a road that joins a bridge over water are raised to a 3 % climb to the crest behind the bridge end when the survey dips there by more than 60 cm within 18 m (`harness/bridge_banks.py`). A terrain survey measures the bank below a deck, so where the real opening is longer than the mapped bridge the deck starts too low and the crest comes through the carriageway. Where a mapped channel (a water LineString) passes under a road bridge but the survey measured the road there, the bed is cut through under the deck between its lowest points within 20 m on either side. Everything else stays as measured.
+
+### Railway tracks
+
+`"rail_track": {"sleepers": "wood"}` or `"concrete"` in the area file draws every `railway=rail` way with its bed, sleepers and rails. Disused, abandoned and razed tracks have other tags and are not drawn. Without the block nothing changes. `harness/rail_track.py` cuts each way into features of at most 110 m (kind `rail`), so a tile owns its own stretch, and writes what the viewer needs into `properties.track`:
+
+| Field | Meaning |
+| --- | --- |
+| `sleepers` | `wood` or `concrete` |
+| `top` | height of the rail head at each vertex, in the terrain datum |
+| `abutments_m` | only on a span (`bridge=*`): length of the abutment beyond each end |
+| `stops` | [start, end]: a mapped `railway=buffer_stop` stands there |
+| `rank` | beds that run into each other at a turnout lie a centimetre apart |
+| `post`, `low`, `facing` | on a Point: a light signal (`railway=signal` with a `:form=light` tag) or a barrier of a level crossing |
+
+The height is a function of position alone: the mean of the ground along all tracks within 12 m, a straight grade between the abutments of a span, and the height of the carriageway or path inside a level crossing. Terrain samples within 4.5 m of a track are lowered to its bed. Trees within 2.6 m of a track are left out, and the ground beside and between the tracks gets a gravel cover. A mapped `railway=platform` area gets a level top, at least 25 cm above the rails beside it, and side walls. A `man_made=bridge` outline that carries a track and no road is replaced by the span. The appearance of spans, signals, barriers and buffer stops is estimated.
+
+The bed is one strip with its sleepers in the texture, about six triangles for each stretch between two vertices, and only the rails are solid. Parent tiles keep a plain strip. Overhead wires are not drawn.
+
 ### Profiled rivers and short road seams
 
 A surface can supply `properties.level.profile` as ordered WGS 84 [longitude, latitude, absolute elevation in metres] points in the terrain datum. The nearest centreline segment sets the cross-section, with linear interpolation along it. Use a single reach per polygon and keep successive bends separated. Check both ends against adjacent water and sample the actual deck edges above the rendered mesh. Existing planes and terrain-relative surfaces still work.

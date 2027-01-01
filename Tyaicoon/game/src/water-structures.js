@@ -4,12 +4,12 @@ import * as THREE from 'three';
 import {streetProfile, streetOffset, widthOf} from './street-space.js';
 import {subdivideTriangle} from './roofs.js';
 
-const quad = (out, a, b, c, d) => out.push(...a, ...b, ...c, ...b, ...d, ...c);
+export const quad = (out, a, b, c, d) => out.push(...a, ...b, ...c, ...b, ...d, ...c);
 const up = ([x, y, z], h) => [x, y + h, z];
 const move = ([x, z, nx, nz], offset) => [x + nx * offset, z + nz * offset];
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
-function alignment(coords, project) {
+export function alignment(coords, project) {
   const raw = project ? coords.map(project) : coords;
   const pts = raw.filter((v, i) => !i || dist(v, raw[i - 1]) > .001);
   return pts.length > 1 ? streetProfile(pts) : null;
@@ -26,7 +26,7 @@ function stations(line, spacing) {
 }
 
 // A solid horizontal or sloping rectangular beam. The two endpoints are on its top centre.
-function beam(out, a, b, width, depth) {
+export function beam(out, a, b, width, depth) {
   const dx = b[0] - a[0], dz = b[2] - a[2], length = Math.hypot(dx, dz);
   if (length < .001) return;
   const scale = width / (2 * length);
@@ -37,11 +37,11 @@ function beam(out, a, b, width, depth) {
   for (const [p, q] of [[al, bl], [bl, br], [br, ar], [ar, al]]) quad(out, p, q, up(p, -depth), up(q, -depth));
 }
 
-function post(out, [x, y, z], base, width) {
+export function post(out, [x, y, z], base, width) {
   beam(out, [x - width / 2, y, z], [x + width / 2, y, z], width, y - base);
 }
 
-function railing(out, edge, height, timber = false) {
+export function railing(out, edge, height, timber = false) {
   for (const [i, p] of edge.entries()) {
     post(out, up(p, height - .04), p[1] - .04, timber ? .14 : .09);
     if (!i) continue;

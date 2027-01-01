@@ -183489,6 +183489,11 @@
   <node id="14488233573" version="1" timestamp="2026-12-13T23:14:59Z" lat="53.8563858" lon="23.0056838"/>
   <node id="14488233574" version="1" timestamp="2026-12-13T23:14:59Z" lat="53.8564687" lon="23.0051007"/>
   <node id="14488233575" version="1" timestamp="2026-12-13T23:14:59Z" lat="53.8564483" lon="23.0048214"/>
+  <node id="9900000010" version="1" timestamp="2027-01-01T00:00:00Z" lat="53.8584178" lon="23.0937439"/>
+  <node id="9900000011" version="1" timestamp="2027-01-01T00:00:00Z" lat="53.8584396" lon="23.0938412"/>
+  <node id="9900000012" version="1" timestamp="2027-01-01T00:00:00Z" lat="53.8583976" lon="23.0938682"/>
+  <node id="9900000013" version="1" timestamp="2027-01-01T00:00:00Z" lat="53.8583761" lon="23.0937725"/>
+  <node id="9900000001" version="1" timestamp="2026-07-17T13:41:24Z" lat="53.8551396" lon="23.0195192"/>
   <way id="5004321" version="32" timestamp="2024-05-03T13:41:28Z">
     <nd ref="1893324235"/>
     <nd ref="3691106355"/>
@@ -206478,7 +206483,6 @@
     <tag k="landuse" v="residential"/>
   </way>
   <way id="230205237" version="11" timestamp="2023-03-24T09:01:00Z">
-    <nd ref="2387341776"/>
     <nd ref="2387341780"/>
     <nd ref="4377454879"/>
     <nd ref="2387341777"/>
@@ -206490,6 +206494,10 @@
     <nd ref="2387341779"/>
     <nd ref="5371372370"/>
     <nd ref="5371372369"/>
+    <nd ref="9900000010"/>
+    <nd ref="9900000011"/>
+    <nd ref="9900000012"/>
+    <nd ref="9900000013"/>
     <nd ref="2387341772"/>
     <nd ref="5371372371"/>
     <nd ref="2387341770"/>
@@ -206549,6 +206557,7 @@
     <nd ref="2517186848"/>
     <nd ref="5371372569"/>
     <nd ref="2387341776"/>
+    <nd ref="2387341780"/>
     <tag k="name" v="Staw Studzieniczański"/>
     <tag k="natural" v="water"/>
     <tag k="water" v="lake"/>
@@ -292102,6 +292111,8 @@
   </way>
   <way id="439615330" version="2" timestamp="2021-08-19T13:01:46Z">
     <nd ref="4372893692"/>
+    <nd ref="4838738717"/>
+    <nd ref="4838738716"/>
     <nd ref="4372893691"/>
     <nd ref="4372893694"/>
     <nd ref="4372893695"/>
@@ -433113,14 +433124,23 @@
     <nd ref="2266956086"/>
     <nd ref="3471106579"/>
     <nd ref="14022340894"/>
-    <nd ref="13866439177"/>
-    <nd ref="2266956299"/>
+    <nd ref="9900000001"/>
     <tag k="electrified" v="no"/>
     <tag k="gauge" v="1435"/>
     <tag k="operator" v="PKP Polskie Linie Kolejowe"/>
     <tag k="operator:short" v="PKP PLK"/>
     <tag k="railway" v="rail"/>
     <tag k="railway:track_class" v="C3"/>
+    <tag k="railway:track_ref" v="11"/>
+    <tag k="service" v="yard"/>
+  </way>
+  <way id="9900000002" version="1" timestamp="2026-07-17T13:41:24Z">
+    <nd ref="9900000001"/>
+    <nd ref="13866439177"/>
+    <nd ref="2266956299"/>
+    <tag k="gauge" v="1435"/>
+    <tag k="note" v="western end of siding 11: grass on the newest GUGiK orthophoto, in place on the aerial photographs of 1944"/>
+    <tag k="railway" v="razed"/>
     <tag k="railway:track_ref" v="11"/>
     <tag k="service" v="yard"/>
   </way>

@@ -78,6 +78,16 @@ for (const stride of [1, 2]) test(`drawn mask matches full rebuilds through pans
   check([], true);
 });
 
+test('a texel on the edge between tiles is hidden once all of them are drawn', () => {
+  const renderer = mockRenderer(), ground = new Map([['a', [0, 0, 50, 20]], ['b', [50, 0, 90, 20]]]);
+  const mask = createDrawnMask(renderer, ground, [0, 0, 100, 20], 5, 1, new Uint8Array(5).fill(255));
+  renderer.draw(mask.texture);
+  const shown = keys => { mask.update(new Set(keys)); assert.deepEqual(renderer.props.__webglTexture, mask.texture.image.data); return [...mask.texture.image.data]; };
+  assert.deepEqual(shown(['a']), [255, 255, 0, 0, 0]);
+  assert.deepEqual(shown(['a', 'b']), [255, 255, 255, 255, 0], 'half of the last texel has no tile');
+  assert.deepEqual(shown(['b']), [0, 0, 0, 255, 0]);
+});
+
 test('a pending full upload or missing texture keeps the latest CPU mask', () => {
   const renderer = mockRenderer();
   const mask = createDrawnMask(renderer, new Map([['a', [0, 0, 20, 20]]]), [0, 0, 40, 20], 2, 1, Uint8Array.of(255, 255));

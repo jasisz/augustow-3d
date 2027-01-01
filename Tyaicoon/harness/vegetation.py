@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Map individual trees and record the evidence for their dimensions."""
 
+from .rail_track import clear_of_tracks
 from .tree_inventory import (
     _finish,
     _osm_observation,
@@ -49,7 +50,7 @@ def review_trees(config, mapped, geography, buildings, land_cover, survey=None):
             land_cover, mapped, project, unproject, config.get("sparse_woodlands", ()),
             config.get("woodland_stride", 1), source_url=config["source"]["url"], planted=planted, woods=woods))
     candidates = mapped + generated
-    clear = clear_obstacles(candidates, buildings, geography)
+    clear = clear_of_tracks(clear_obstacles(candidates, buildings, geography), geography, project)
     rendered, withheld = street_clearance(clear, geography, review, project)
     counts = dict(surveyed=len(surveyed)) if survey else {}
     return rendered, dict(**counts, syntheticCandidates=len(generated), insideBuildingOrWater=len(candidates)-len(clear),

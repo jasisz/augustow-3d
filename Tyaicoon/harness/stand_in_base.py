@@ -95,6 +95,8 @@ def build(scene, bundle):
             if line.length > 0:
                 lines[("road", cls)].append((line, p.get("surface") if cls != "path" else None))
                 counts["road"] += 1
+        elif p["kind"] == "rail" and kind == "LineString" and p.get("track") and not p.get("service"):
+            lines[("rail", "rail")].append((to_metres(f["geometry"]).simplify(B.SIMPLIFY_M["rail"]), None))
         elif p["kind"] == "water" and kind == "Polygon":
             area("water", "water", to_metres(f["geometry"]), B.SIMPLIFY_M["water"])
 
@@ -123,6 +125,7 @@ def build(scene, bundle):
         boxes.append([round(height * (0.85 if height < 14 else 1), 1), [ring], colour, list(frame.cell(centre.x, centre.y))])
 
     roads, road_surfaces = B.pack_lines(lines, "road", x0, z0)
+    rails, _ = B.pack_lines(lines, "rail", x0, z0)
     ground = {}
     for entry in manifest["tiles"]:
         square = frame.square(entry["column"], entry["row"])
@@ -134,7 +137,7 @@ def build(scene, bundle):
         terrain=dict(step_m=step, columns=len(xs), rows=len(zs), datum_m=datum, unit="decimetre above datum",
                      heights=B.delta_rows(relative)),
         water=packed("water"), rivers={}, green=packed("green"), surfaces=packed("surfaces"), estimated_surfaces=[],
-        landuse=[], ground=BARE, roads=roads, road_surfaces=road_surfaces, rails={}, road_width_m=B.ROAD_WIDTH_M,
+        landuse=[], ground=BARE, roads=roads, road_surfaces=road_surfaces, rails=rails, road_width_m=B.ROAD_WIDTH_M,
         river_width_m=B.RIVER_WIDTH_M, districts=[], tile_ground=ground, backdrop_buildings=boxes,
         attributes=dict(observed="everything as in the detailed tiles of this scene",
                         estimated="road widths by class; houses as plain boxes, the roof in the colour of the scene"),
