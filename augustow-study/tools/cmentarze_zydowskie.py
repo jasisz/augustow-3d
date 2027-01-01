@@ -138,6 +138,7 @@ def write_overlays():
     import cmentarz
     import cmentarz_parafialny
     import cmentarz_studzieniczna
+    import pomosty
     ring = [[round(v, 7) for v in cmentarz.lonlat(x, y)] for x, y in [*cmentarz.JEWISH, cmentarz.JEWISH[0]]]
     own = dict(kind="memorial", status="Estimated", attribution="Domy Augustowa, own reading")
     features = [dict(type="Feature", id=OUTLINE_ID, properties=dict(own, name="Nowy cmentarz żydowski", structure="cemetery", religion="jewish",
@@ -150,7 +151,8 @@ def write_overlays():
     sources = [dict(name="Domy Augustowa: the bounds of the new Jewish cemetery, read off the aerial photograph of 26 October 1944 (frame 640), and the place of its monument, from the positions of photographs on Wikimedia Commons",
                     url="https://commons.wikimedia.org/wiki/Category:New_Jewish_Cemetery_in_Augustów", license="Own estimate; the pictures were consulted as reference", date="2026-12-22", status="Estimated"),
                dict(name="GUGiK orthophotos of 2019 and 2025: the alleys of the cemeteries in Studzieniczna and in Augustów", url="https://mapy.geoportal.gov.pl/", license="Open data; consulted as reference", date="2026-12-22", status="Derived")]
-    features += cmentarz_studzieniczna.paths() + cmentarz_parafialny.paths()
+    features += cmentarz_studzieniczna.paths() + cmentarz_parafialny.paths() + pomosty.jetties()
+    sources.append(pomosty.SOURCE)
     line = lambda rows: ",\n".join("  " + json.dumps(row, ensure_ascii=False) for row in rows)  # noqa: E731
     OVERLAYS.write_text('{\n "features": [\n' + line(features) + '\n ],\n "sources": [\n' + line(sources) + "\n ]\n}\n")
 

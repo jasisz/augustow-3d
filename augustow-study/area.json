@@ -159162,6 +159162,7 @@
  "terrain_file": "terrain.json",
  "surveyed_trees_file": "trees.json",
  "surveyed_cover_file": "ground.json",
+ "reed_beds_file": "reeds.json",
  "gone_ways": [
   {
    "way": "1192609980",

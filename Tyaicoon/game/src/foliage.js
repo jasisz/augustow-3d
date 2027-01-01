@@ -21,10 +21,14 @@ export let foliage = {season: 'summer', bare: 0};
 // The same degrees for shaders that paint leaves of their own (leafage.js), by reference.
 export const leafSeason = {turned: 1, tint: 0, bare: 0, fresh: 0};
 
+// Reeds are straw from the autumn to the new growth of late spring: 1 dry, 0 green. By reference, as above.
+export const reedSeason = {dry: 0};
+
 export function setFoliage({snow, ...next}) {
   if (Object.keys(next).every(key => next[key] === foliage[key])) return;
   foliage = next;
   grass.tint = next.tint ?? -(next.fresh ?? 0) * (1 - next.bare);
+  reedSeason.dry = next.season === 'winter' ? 1 : next.tint ?? next.fresh ?? 0;
   Object.assign(leafSeason, {turned: next.turned ?? 1, tint: next.tint ?? 0, bare: next.bare ?? 0, fresh: next.fresh ?? 0});
 }
 

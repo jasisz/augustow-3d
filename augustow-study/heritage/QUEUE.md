@@ -1260,3 +1260,21 @@ Zmiany: tools/grunt.py i ground.json (pokrycie gruntu „Dziś”), tools/okolic
 - [ ] Zgadnięte w „Dawniej” za granicą: dokładny brzeg lasu (dzisiejszy, sprawdzony tylko co do kształtu), polana pod Białobrzegami, łąka wszędzie tam, gdzie mapa nic nie mówi, bruk na szosach. Droga nad Nettą i droga na zachód są przerysowane z mapy na oko. W „Dziś” łąka na gruncie bez oznaczenia na mapie.
 - [x] „Dawniej”: droga przez tory koło (3930, 487) według zdjęcia 150 z 1944 roku i mapy z 1931; droga i przejazd koło (6632, −1024) według map z 1929 i 1931 roku.
 - [ ] Dokładne miejsce przejazdu koło (6632, −1024) jest dzisiejsze; zdjęcia z 1944 roku stamtąd nie ma.
+
+## Runda 74: brzegi (2027-01-01)
+
+Zmiany: tools/trzcina.py i reeds.json (trzcina „Dziś”), tools/trzcina_dawna.py i reeds-dawny.json (trzcina „Dawniej”), tools/pomosty.py, overlays.json i district.osm (pomosty, trzy „plaże”), w silniku `reed_beds_file` i kępy trzciny (docs/WATER.md, „Reed beds”). Źródła: ortofotomapa GUGiK z maja 2025, arkusze w podczerwieni z maja 2024, NMPT, OpenStreetMap; „Dawniej” zdjęcia lotnicze 959, 638, 150 i 151 z 26 października 1944.
+
+- [x] Brzegów jest 105,3 km, trzcina stoi przy 42,5 km, a płaty mają razem 96,6 ha. Aż 84,8 ha leży w wodzie z mapy, bo mapa prowadzi wodę do stałego brzegu: u nas była tam goła woda. Najwięcej trzciny jest przy jeziorach Sajno, Sajenek i Necko.
+- [x] Trzcina jest zielona latem, słomkowa od jesieni do wiosny, zimą stoi w śniegu. Kępy stoją tylko do 95 m od kamery i tylko na komputerze; telefon ma sam grunt.
+- [ ] Obrys trzciny jest uproszczony do 3 m, a płaty mniejsze niż 200 m² i oczka wody mniejsze niż 300 m² są pominięte. Przesmyki węższe niż około 8 m (np. 3907, −1318) bywają zamknięte. Dokładniejszy obrys podnosił liczbę trójkątów w widokach jezior nawet o 9%; teraz jest to do 4,4% na komputerze i do 6,9% na telefonie (pomost nad Białym).
+- [ ] Stan trzciny jest z maja 2025. Zieleń letnia i wysokość kęp (1,35–2,3 m) są zgadnięte; słomkowy kolor porównany ze zdjęciem liczbami.
+- [x] Pomosty: 136 dopisanych ze zdjęcia (środek i szerokość), 20 z mapy wyjętych, bo na zdjęciu ich nie ma albo leżą gdzie indziej (lista w tools/pomosty.py).
+- [ ] Z wyjętych bez następcy zostały: 385059169, 225030533, 225030538 (widać same słupy), 245272779, 490490735, 896776063, 490536891 i trzy przy kąpielisku nad Sajnem (1149513027–29). Część może być rozbierana na zimę i w maju jeszcze niezłożona.
+- [ ] Nieczytelne na zdjęciu: pomost na północno-wschodnim brzegu Białego (widać tylko łódź), łączniki między dwoma dużymi pomostami kąpielowymi na Necku, pomosty pod koronami drzew. Pominięte: pomosty krótsze niż 4 m, odnogi między jachtami, łodzie, hangary.
+- [x] Trzy „plaże” i „piaski” z mapy to trawa albo las: 244402804 (4106, −1253), 896707860 (7348, −485), 827723512 (2934, 1635).
+- [ ] Plaże 1268343850, 692247222, 688693791 i 491782096 mają na zdjęciu mniej piasku albo piasek obok obrysu z mapy; zostały, jak są.
+- [x] „Dawniej”: trzcina przy ujściu Netty do Necka, u wylotu Kanału Bystrego do Sajna, przy północnym brzegu Sajna i przy dwóch cyplach Białego, tam gdzie pokazują ją zdjęcia z 1944 roku. Dzisiejszych pomostów tam nie ma.
+- [ ] „Dawniej”: Necko poza ujściem Netty, Rospuda, Studzieniczne i brzeg przy szosie sejneńskiej nie mają zdjęć z 1944 roku, więc nie mają trzciny. Na Sajnie klatka 638 leży kilkadziesiąt metrów obok mapy, więc kształt płatów jest dzisiejszy, a zdjęcie potwierdza tylko, że tam były.
+- [ ] „Dawniej”: wyspa w ujściu Netty była w 1944 roku mniejsza i okrągła, w wodzie od południa i północy; na zachodzie woda sięgała wtedy pasa trzciny. Brzegi są u nas dzisiejsze, więc trzcina stoi tam miejscami w głębi łąki. Do poprawienia w heritage/plan-1944.json.
+- [ ] Trawa w cieniu domów i drzew (Runda 73) nadal jest miejscami szara.

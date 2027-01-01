@@ -203809,11 +203809,6 @@
     <nd ref="2266985506"/>
     <tag k="landuse" v="forest"/>
   </way>
-  <way id="225030533" version="3" timestamp="2026-12-10T20:57:07Z">
-    <nd ref="2338589632"/>
-    <nd ref="2338589677"/>
-    <tag k="man_made" v="pier"/>
-  </way>
   <way id="225030534" version="4" timestamp="2022-10-09T06:34:03Z">
     <nd ref="3084970076"/>
     <nd ref="3084970062"/>
@@ -203870,12 +203865,6 @@
     <nd ref="3084970046"/>
     <nd ref="9019826916"/>
     <nd ref="3084970072"/>
-  </way>
-  <way id="225030538" version="3" timestamp="2026-12-10T20:57:07Z">
-    <nd ref="2338589660"/>
-    <nd ref="2338589677"/>
-    <nd ref="2338589684"/>
-    <tag k="man_made" v="pier"/>
   </way>
   <way id="225037028" version="7" timestamp="2022-05-25T08:19:24Z">
     <nd ref="1983375140"/>
@@ -217403,7 +217392,7 @@
     <nd ref="2517259639"/>
     <nd ref="2517259645"/>
     <tag k="access" v="permissive"/>
-    <tag k="natural" v="beach"/>
+    <tag k="landuse" v="meadow"/>
   </way>
   <way id="244403330" version="4" timestamp="2021-11-04T20:17:48Z">
     <nd ref="2517262866"/>
@@ -224839,12 +224828,6 @@
     <nd ref="2524996882"/>
     <nd ref="2524996881"/>
     <tag k="building" v="yes"/>
-  </way>
-  <way id="245272779" version="3" timestamp="2026-12-10T20:57:07Z">
-    <nd ref="2524996903"/>
-    <nd ref="2524996904"/>
-    <tag k="abandoned:man_made" v="pier"/>
-    <tag k="man_made" v="pier"/>
   </way>
   <way id="245274324" version="7" timestamp="2025-10-22T13:45:00Z">
     <nd ref="4372084118"/>
@@ -269959,14 +269942,6 @@
     <tag k="start_date" v="2000"/>
     <tag k="surface" v="wood"/>
   </way>
-  <way id="385059136" version="3" timestamp="2021-08-13T11:01:22Z">
-    <nd ref="3884147005"/>
-    <nd ref="3884147007"/>
-    <nd ref="3884147006"/>
-    <tag k="man_made" v="pier"/>
-    <tag k="mooring" v="yes"/>
-    <tag k="surface" v="wood"/>
-  </way>
   <way id="385059139" version="4" timestamp="2021-08-13T11:01:22Z">
     <nd ref="9004120851"/>
     <nd ref="3884147023"/>
@@ -269987,14 +269962,6 @@
     <nd ref="3884154716"/>
     <nd ref="3884154717"/>
     <nd ref="3884154715"/>
-    <tag k="man_made" v="pier"/>
-  </way>
-  <way id="385059169" version="2" timestamp="2016-08-16T09:51:35Z">
-    <nd ref="3884154779"/>
-    <nd ref="4352389203"/>
-    <nd ref="3884154781"/>
-    <nd ref="3884154778"/>
-    <nd ref="3884154780"/>
     <tag k="man_made" v="pier"/>
   </way>
   <way id="385059186" version="2" timestamp="2021-08-14T19:23:53Z">
@@ -325536,17 +325503,6 @@
     <nd ref="4826711815"/>
     <tag k="natural" v="wetland"/>
   </way>
-  <way id="490487184" version="3" timestamp="2017-11-10T00:24:47Z">
-    <nd ref="2410994070"/>
-    <nd ref="4826720659"/>
-    <tag k="man_made" v="pier"/>
-  </way>
-  <way id="490487185" version="1" timestamp="2017-04-30T10:03:05Z">
-    <nd ref="4826720660"/>
-    <nd ref="4826720659"/>
-    <nd ref="4826720661"/>
-    <tag k="man_made" v="pier"/>
-  </way>
   <way id="490487599" version="2" timestamp="2017-11-10T00:24:47Z">
     <nd ref="2410994111"/>
     <nd ref="2387255414"/>
@@ -325614,16 +325570,6 @@
     <tag k="name" v="O.W. Leśnik III"/>
     <tag k="website" v="http://lesnik3.pl/index.php/lesnik-3-j-biale/"/>
   </way>
-  <way id="490490735" version="1" timestamp="2017-04-30T10:34:24Z">
-    <nd ref="4826748397"/>
-    <nd ref="4826748398"/>
-    <tag k="man_made" v="pier"/>
-  </way>
-  <way id="490490736" version="1" timestamp="2017-04-30T10:34:24Z">
-    <nd ref="4826748399"/>
-    <nd ref="4826748400"/>
-    <tag k="man_made" v="pier"/>
-  </way>
   <way id="490536889" version="2" timestamp="2019-08-08T11:55:18Z">
     <nd ref="4524847041"/>
     <nd ref="6694652344"/>
@@ -325644,14 +325590,6 @@
   <way id="490536890" version="1" timestamp="2017-04-30T16:14:09Z">
     <nd ref="4827224220"/>
     <nd ref="4827225121"/>
-    <tag k="man_made" v="pier"/>
-  </way>
-  <way id="490536891" version="1" timestamp="2017-04-30T16:14:09Z">
-    <nd ref="4827225122"/>
-    <nd ref="4827225123"/>
-    <nd ref="4827225124"/>
-    <nd ref="4827225125"/>
-    <nd ref="4827225126"/>
     <tag k="man_made" v="pier"/>
   </way>
   <way id="490536892" version="1" timestamp="2017-04-30T16:14:09Z">
@@ -365865,7 +365803,6 @@
     <nd ref="1994547435"/>
     <nd ref="7727332117"/>
     <nd ref="7727332114"/>
-    <tag k="natural" v="beach"/>
   </way>
   <way id="827723513" version="2" timestamp="2023-06-02T08:13:55Z">
     <nd ref="6696728041"/>
@@ -366697,7 +366634,7 @@
     <nd ref="8335378840"/>
     <nd ref="8335378839"/>
     <nd ref="8335378861"/>
-    <tag k="natural" v="sand"/>
+    <tag k="landuse" v="meadow"/>
   </way>
   <way id="896707861" version="1" timestamp="2021-01-18T18:31:52Z">
     <nd ref="8335378865"/>
@@ -367653,11 +367590,6 @@
     <nd ref="8335772765"/>
     <tag k="man_made" v="pier"/>
   </way>
-  <way id="896758225" version="1" timestamp="2021-01-18T20:47:10Z">
-    <nd ref="8335772769"/>
-    <nd ref="8335772768"/>
-    <tag k="man_made" v="pier"/>
-  </way>
   <way id="896758226" version="1" timestamp="2021-01-18T20:47:10Z">
     <nd ref="8335772773"/>
     <nd ref="8335772772"/>
@@ -368398,11 +368330,6 @@
     <nd ref="8335898257"/>
     <tag k="man_made" v="pier"/>
   </way>
-  <way id="896774562" version="1" timestamp="2021-01-18T21:48:07Z">
-    <nd ref="8335898261"/>
-    <nd ref="8335898260"/>
-    <tag k="man_made" v="pier"/>
-  </way>
   <way id="896774563" version="1" timestamp="2021-01-18T21:48:07Z">
     <nd ref="8335898263"/>
     <nd ref="8335898262"/>
@@ -368417,11 +368344,6 @@
     <nd ref="8335898267"/>
     <nd ref="8335898266"/>
     <nd ref="8335898265"/>
-    <tag k="man_made" v="pier"/>
-  </way>
-  <way id="896776063" version="1" timestamp="2021-01-18T21:52:01Z">
-    <nd ref="8335917535"/>
-    <nd ref="8335917534"/>
     <tag k="man_made" v="pier"/>
   </way>
   <way id="896776064" version="1" timestamp="2021-01-18T21:52:01Z">
@@ -371950,11 +371872,6 @@
     <nd ref="8337575705"/>
     <nd ref="8337575704"/>
     <nd ref="8337575703"/>
-    <tag k="man_made" v="pier"/>
-  </way>
-  <way id="896971881" version="1" timestamp="2021-01-19T10:16:51Z">
-    <nd ref="8337575708"/>
-    <nd ref="8337575707"/>
     <tag k="man_made" v="pier"/>
   </way>
   <way id="896971882" version="1" timestamp="2021-01-19T10:16:51Z">
@@ -429972,28 +429889,6 @@
     <tag k="name" v="Obrońców Westerplatte"/>
     <tag k="surface" v="paving_stones"/>
   </way>
-  <way id="1149513027" version="1" timestamp="2023-02-25T21:10:49Z">
-    <nd ref="2517259639"/>
-    <nd ref="10693746562"/>
-    <nd ref="10693746559"/>
-    <nd ref="10693746558"/>
-    <tag k="floating" v="no"/>
-    <tag k="foot" v="yes"/>
-    <tag k="lit" v="no"/>
-    <tag k="man_made" v="pier"/>
-  </way>
-  <way id="1149513028" version="1" timestamp="2023-02-25T21:10:49Z">
-    <nd ref="10693746559"/>
-    <nd ref="10693746560"/>
-    <nd ref="10693746561"/>
-    <tag k="man_made" v="pier"/>
-  </way>
-  <way id="1149513029" version="1" timestamp="2023-02-25T21:10:49Z">
-    <nd ref="10693746562"/>
-    <nd ref="10693746563"/>
-    <nd ref="10693746564"/>
-    <tag k="man_made" v="pier"/>
-  </way>
   <way id="1152635184" version="7" timestamp="2026-09-28T11:33:05Z">
     <nd ref="1196525233"/>
     <nd ref="1196525211"/>
@@ -435890,11 +435785,6 @@
     <nd ref="11059899840"/>
     <tag k="man_made" v="pier"/>
   </way>
-  <way id="1191273960" version="1" timestamp="2023-07-21T17:10:28Z">
-    <nd ref="11059899844"/>
-    <nd ref="11059899843"/>
-    <tag k="man_made" v="pier"/>
-  </way>
   <way id="1191273961" version="1" timestamp="2023-07-21T17:10:28Z">
     <nd ref="11059899847"/>
     <nd ref="11059899846"/>
@@ -436641,20 +436531,9 @@
     <nd ref="11062917337"/>
     <tag k="highway" v="path"/>
   </way>
-  <way id="1191552943" version="1" timestamp="2023-07-23T09:03:13Z">
-    <nd ref="11062917340"/>
-    <nd ref="11062917343"/>
-    <nd ref="11062917339"/>
-    <tag k="man_made" v="pier"/>
-  </way>
   <way id="1191552944" version="1" timestamp="2023-07-23T09:03:13Z">
     <nd ref="11062917342"/>
     <nd ref="11062917341"/>
-    <tag k="man_made" v="pier"/>
-  </way>
-  <way id="1191552945" version="1" timestamp="2023-07-23T09:03:13Z">
-    <nd ref="11062917344"/>
-    <nd ref="11062917343"/>
     <tag k="man_made" v="pier"/>
   </way>
   <way id="1191552946" version="1" timestamp="2023-07-23T09:03:13Z">
