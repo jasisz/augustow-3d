@@ -88,8 +88,8 @@ def school(ghost):
 
     def win(side, at, low, high, wide=1.35, **more):
         st.append(dict(side=side, kind="window", at_m=at, levels=[0], sill_m=low, height_m=high, width_m=wide, **more))
-    for y, h in zip((2.6, 6.3, 11.2), (1.6, 2.2, 3.4)):                                        # the staircase in the blind end
-        win("front", 9.7, y, h, 1.3)
+    for y, h in zip((2.6, 7.0, 11.4), (1.6, 2.2, 3.3)):                                        # the staircase in the blind end
+        win("front", 10.6, y, h, 1.3)
     for s in sills:
         for d in (1.5, 3.4, 6.0, 7.9, 10.6, 12.5):
             win("right", d, s, 2.2)
@@ -119,8 +119,19 @@ def school(ghost):
     for a, b, d in ((0, 20, 0), (14, 20.3, 32.6)):
         P.box(a, b, d - .12, d, 4.15, 4.35, "#e2ddd0")
     P.box(14, 20.3, 32.54, 32.6, 0, 4.15, shade)
-    for t, d, y in ((6.5, 7.0, 18.6), (12.5, 7.4, 18.6), (7.0, 24.0, 18.8), (9.0, 38.5, 18.8), (37.6, 37.0, 10.2), (41.4, 37.4, 10.2)):
-        P.box(t - .55, t + .55, d - .4, d + .4, y - 1.8, y + .9, "#e4dfd2", "#8c877c")
+    for t, d, top, tint in ((7.6, 7.1, 20.9, "#e4dfd2"), (7.05, 34.0, 20.3, "#8f8578"), (38.0, 36.0, 12.1, "#d9d3c5"), (41.0, 36.4, 12.1, "#d9d3c5")):      # the negative shows two on the school, two on the pavilion
+        P.box(t - .5, t + .5, d - .45, d + .45, top - 3, top - .35, tint)
+        P.box(t - .58, t + .58, d - .53, d + .53, top - .35, top, "#4a443c")
+    for a, b, y in ((0, 20, 8.35), (0, 20, 7.7)):                                              # the double string course
+        P.box(a, b, -.06, .02, y, y + .14, "#e2ddd0")
+    for t, d, face in ((11.3, 1.9, "front"), (12.6, 17.6, "right"), (12.6, 25.2, "right"), (19.0, 38.6, "right"), (27.5, 34.6, "front"), (39.4, 30.0, "front")):      # small triangular vents in the sheet
+        h = 16.0 + (3.5 * d / 7.15 if d < 5 else 3.5 * (14.1 - t) / 7.05 if t < 14 else 3.5 * (20.3 - t) / 5.9 if t < 20 else (d - 32.6) * 3.6 / 5.9 - 10.8 if t < 30 else (d - 27.8) * 2.9 / 5.55 - 8)
+        if face == "front":
+            P.box(t - .4, t + .4, d - .05, d + 1.1, h - .1, h + .62, "#8d9091", shape="tent", plan_m=[[t - .4, d], [t + .4, d], [t + .4, d + 1.1], [t - .4, d + 1.1]], ridge_m=[[t, d], [t, d + 1.1]])
+            P.solid("panel", [(0, d), (1, d)], 0, 1, "#33302c", line_m=[[0, d], [W, d]], reach_m=[0, .03], outline_m=[[t - .3, h + .02], [t + .3, h + .02], [t, h + .52]])
+        else:
+            P.box(t - 1.1, t, d - .4, d + .4, h - .1, h + .62, "#8d9091", shape="tent", plan_m=[[t - 1.1, d - .4], [t, d - .4], [t, d + .4], [t - 1.1, d + .4]], ridge_m=[[t, d], [t - 1.1, d]])
+            P.solid("panel", [(t, 0), (t, 1)], 0, 1, "#33302c", line_m=[[t, 0], [t, D]], reach_m=[0, .03], outline_m=[[d - .3, h + .02], [d + .3, h + .02], [d, h + .52]])
     body = lambda r, h, **m: dict(rect_m=r, height_m=h, plinth_m=.5, color=white, **m)  # noqa: E731
     roof = lambda r, e, top, along: dict(rect_m=r, kind="hip", ridge=along, eave_m=e, ridge_m=top, overhang_m=.45, color=TIN)  # noqa: E731
     return ghost(161, "Szkoła Powszechna im. J. Piłsudskiego (1928–1931), dziś Urząd Miejski, ul. Młyńska 35", centre((364.8, -40.5), f, W, D), f, W, D, dict(
@@ -129,7 +140,7 @@ def school(ghost):
         roofs=[roof([0, 20, 0, 14.3], E0, 19.4, "parallel"), roof([0, 14.1, 4, 41], E0, 19.4, "perpendicular"), roof([0, 20.3, 32.6, D], E0, 19.4, "parallel"),
                roof([17, 37, 32.6, D], 5.2, 8.8, "parallel"), roof([34, W, 27.8, D], 8.0, 10.9, "perpendicular")], stacks=st, blocks=P.blocks),
         "The primary school in its first shape: four white floors under hipped roofs of bright sheet, classrooms to the north-east, a blind end with the staircase windows, and to the north a low hall with tall windows and a two-storey pavilion. "
-        "Today's town hall has four floors there as well. The south wing follows today's measured plan and eaves (15.9 m). " + NOTE)
+        "Today's town hall has four floors there as well. The two chimneys, the vents in the roof, the stair windows and the double string course were read off the negative again (round 70); the aerial photographs of October 1944 show the same plan. The south wing follows today's measured plan and eaves (15.9 m). " + NOTE)
 
 
 def steamer(ghost):

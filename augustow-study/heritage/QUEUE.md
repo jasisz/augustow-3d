@@ -1191,7 +1191,27 @@ Zmiany: tools/zarzad_wodny.py (nowe), tools/dawny.py, dluga.py, rozebrane.py, ws
 - [x] Zgodne: pierzeja rynku z wieży, stróżówka i kościół na rynku, ratusz, 3 Maja 25, brzeg Netty z wieżyczki Zarządu Wodnego i tratwy.
 - [ ] Jednostka NAC 3/131/0/-/3/12: 19 z 24 skanów nieobejrzanych (w tym szkoła, skan 21, oraz miasto od jeziora, 2, 3, 8–10), bo strona archiwum wymaga sprawdzenia przeglądarki.
 - [ ] Pocztówka z wieży sprzed 1915 roku: za północno-wschodnią pierzeją rynku widać kilkanaście ciemnych szop; w modelu jest łąka. Na zdjęciach z 1944 roku podwórza są w większości puste. Zostawione.
-- [ ] Zdjęcia z 1915 roku bez ustalonego miejsca (jzi.org.pl): ulice na kartach 18, 24, 29, 32, 34, miasto zza rzeki 21, koszary 3 i 35; most na kanale na karcie 8 nieporównany.
-- [ ] Przystań Yacht Clubu w 1936 roku miała drewniane pomosty w dwóch stopniach i łodzie; w modelu goły brzeg.
+- [x] (runda 70, patrz niżej) Zdjęcia z 1915 roku bez ustalonego miejsca (jzi.org.pl): ulice na kartach 18, 24, 29, 32, 34, miasto zza rzeki 21, koszary 3 i 35; most na kanale na karcie 8 nieporównany.
+- [x] (runda 70) Przystań Yacht Clubu w 1936 roku miała drewniane pomosty w dwóch stopniach i łodzie; w modelu goły brzeg.
 - [ ] Wyspa przy ujściu kanału koło Zarządu Wodnego: na zdjęciu z lat 1935–1936 otwarta woda, na lotniczym z 1944 zarośnięta łacha. Zostawiona jak w 1944.
 - [ ] Obejrzane na zdjęciach z 1944 roku, nie da się rozstrzygnąć: Wojska Polskiego, odcinek 484 m (22.968224, 53.835234), z niskimi murami spalonego gospodarstwa około 860 m na zachód i 815 m na południe od bazyliki; Wojska Polskiego, odcinek 31 m przy Żabiej; Nowomiejska, odcinek 63 m.
+
+## Runda 70: co nie pasowało do „Dawniej”, przystań, karty z 1915 roku i szopy w podwórzach (2027-01-01)
+
+Zmiany: tools/przystan.py (nowe), tools/dawny.py, dluga.py, nadnetta.py, heritage/roofs-1944-dziury.json, sprawdzone-dziury1944.json, sprawdzone-dawniej.json. Zdjęcia tylko oglądane, bez kopiowania. Widok „Dziś” bez zmian.
+
+- [x] Wielki biały gmach za Nettą to Szkoła Powszechna im. J. Piłsudskiego, Młyńska 35 (9000000161, dziś Urząd Miejski), z lat 1928–1931: zostaje. Według negatywu z lat 1935–1936 doszły kominy, daszki wywietrzników, okna klatki schodowej i podwójny gzyms na froncie. Zdjęcie lotnicze z 1944 roku pokazuje ten sam plan.
+- [x] Przejrzane wszystkie modele „Dawniej” wyższe niż 11 m albo większe niż 400 m² (136). Zdjęte z dawnego widoku: 3 Maja 41 (244949359; w 1944 roku przez jego plan biegnie ścieżka, domu nie ma), oraz trzy bryły poza zdjęciami z 1944 roku, ocenione po planie i dachu: 384184420 (sześciokąt koło Studzienicznej), 897141397 (pawilon w lesie), 1104997369 (długi dom z płaskim dachem w sosnach).
+- [x] Przystań Oficerskiego Yacht Clubu (9000000794), negatyw z 1936 roku: drewniane nabrzeża w dwóch stopniach, pomosty i łodzie. Kształt basenu zgadza się ze zdjęciami z 1944 roku. Domysł: łodzie i pomosty, których kadr nie obejmuje.
+- [x] Karta 24 z 1915 roku to Długa na wysokości 3 Maja 24–26 w stronę sądu. Dom przy 3 Maja 34 (9000000291) ma od północnego zachodu ślepy szczyt z dwoma rombami i dach czterospadowy tylko z drugiej strony. 3 Maja 31 (244949319) ma ten bok bez okien, z rombem. Domysł: że tak było jeszcze w 1939 roku.
+- [x] Karty 24 i 32: w szczytach dawnego sądu (9000000289) od bazyliki dwa szerokie okna między dwoma wąskimi, z drugiej strony trzy jednakowe. Domysł: drugie wąskie okno, schowane na karcie.
+- [x] Karty 3 i 35, koszary: to kasyno oficerskie (9000000294); zgodne. Karta 21, miasto zza rzeki: zdjęcie z drugiego brzegu Netty, kierunek około 234–239°; bazylika i cerkiew na rynku zgodne. W 1915 roku brzeg był gęściej zabudowany i bez drzew; zostaje stan z 1944 roku.
+- [x] Karta 7: wysadzony w 1915 roku most na śluzie (9000000702); widać mury śluzy i resztki pomostu, sam most nie do porównania.
+- [x] Trzynaście szop w podwórzach ze zdjęć z 1944 roku (9000002831–9000002843): przy Kilińskiego, za Długą, przy Hożej, Młyńskiej, za rynkiem, przy Wojska Polskiego, Rajgrodzkiej i Nowomiejskiej. Miejsce i długość odczytane, wygląd zgadnięty.
+- [ ] Karta 8, drewniany most nad kanałem na wysokich kozłach, między nasypami: pasuje do kilku miejsc (Obrońców Westerplatte, Klonownica), nierozstrzygnięte. W „Dawniej” stoją tam dzisiejsze mosty z betonu, na moście w Klonownicy z zielenią na chodnikach.
+- [ ] Karty 18, 29 i 34 z 1915 roku: miejsca nie da się ustalić, nie ma na nich żadnej wieży ani domu znanego z innych zdjęć.
+- [ ] Karta 32: na miejscu 3 Maja 40 (245150838) albo tuż za nim stał w 1915 roku długi niski dom z wysokim dachem; w modelu dom z dachem z 1944 roku. Zostawione.
+- [ ] W „Dawniej”, choć zdjęcia z 1944 roku nie pokazują tam wyraźnego dachu: Wojska Polskiego 29 i 29A (245867440, 245867436), Kościelna 2 (244877277), Żeglarska 16 (247156419, biały). Wieża ciśnień przy kolei (289951617) bez ustalonej daty.
+- [ ] Jasne plamy w podwórzach, nie do rozstrzygnięcia (dach czy piasek), w metrach od bazyliki na wschód i północ: −100, 185; −85, 48; −112, 36; 250, −160; 397, −115; −258, 340.
+- [ ] Podwórza dalej niż około 500 m od rynku i na Zarzeczu nieobejrzane pod kątem szop.
+- [ ] Jednostka NAC 3/131/0/-/3/12: nadal 19 z 24 skanów nieobejrzanych, strona archiwum wymaga sprawdzenia przeglądarki.
