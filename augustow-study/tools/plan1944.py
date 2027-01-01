@@ -11,8 +11,8 @@ from itertools import count
 from pathlib import Path
 
 from shapely import STRtree, contains_xy
-from shapely.geometry import LineString, Polygon, box
-from shapely.ops import polygonize, unary_union
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import linemerge, polygonize, unary_union
 
 from z_wiezy import KX, KY, O, SQUARE
 
@@ -117,7 +117,7 @@ def streets(root, water):
     """Today's streets cut down to those of 1944, the old lines laid where they ran elsewhere; a road over the water of that time becomes a bridge."""
     square = Polygon(SQUARE).buffer(5)
     ways = lines(root)
-    lost, left = [], []
+    lost, left, highways = [], [], []
     for key, (way, line) in ways.items():
         tag = tags(way)
         if "highway" not in tag or len(line) < 2:
@@ -125,11 +125,13 @@ def streets(root, water):
         shape = LineString(line)
         if shape.intersection(square).length > .5 * shape.length:                               # the market has rules of its own (z_wiezy.pave)
             left.append(shape)
+            highways.append(shape)
         elif key in PLAN["streets_part"]:
             lost.append((shape, tag))
             for a, b in PLAN["streets_part"][key]:
                 if b > a:
                     left.append(LineString(line[a:b + 1]))
+                    highways.append(left[-1])
                     refs = [n.get("ref") for n in way.findall("nd")][a:b + 1]
                     part = ET.SubElement(root, "way", id=str(next(number)), **STAMP)
                     for ref in refs:
@@ -142,9 +144,12 @@ def streets(root, water):
             root.remove(way)
         else:
             left.append(shape)
+            if tag["highway"] in ROADS:
+                highways.append(shape)
     known = [(s, t) for s, t in lost if t.get("highway") in ROADS]
     index = STRtree([s for s, _ in known])
     kept = unary_union([s.buffer(7) for s in left])                                             # a line beside a street that stays is the same street
+    roads = unary_union([s.buffer(7) for s in highways])                                        # a path only crosses: the line runs on through it
     for width, note, line in PLAN["streets_new"]:
         shape = LineString(line)
         if shape.intersection(square).length > .5 * shape.length:
@@ -157,7 +162,9 @@ def streets(root, water):
         kind = tag.get("highway") if tag.get("highway") in ROADS[:7] else "unclassified" if width >= 6 else "residential" if width >= 4.5 else "track"
         if width >= 7 and kind in ROADS[4:]:                                                     # the through roads were as broad as this, and paved
             kind = "secondary"
-        for part in pieces(shape.difference(kept), "LineString"):
+        gone = shape.intersection(kept)
+        crossed = [p for p in pieces(gone, "LineString") if p.length < 20 and not any(p.distance(Point(shape.coords[i])) < .1 for i in (0, -1)) and not p.intersects(roads)]
+        for part in pieces(linemerge([*pieces(shape.difference(kept), "LineString"), *crossed]) if crossed else shape.difference(kept), "LineString"):
             if part.length > 15:
                 add(root, joined(list(part.coords), shape), dict(highway=kind, width=width, lanes=1, surface="ground", **({"name": tag["name"]} if "name" in tag else {})))
     for key, (way, line) in lines(root).items():                                                # no road runs through the water

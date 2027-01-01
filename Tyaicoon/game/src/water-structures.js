@@ -201,7 +201,8 @@ export function bridgeSection(road, project, members = [], widths) {
     const sidewalk = Boolean(walk || mapped || (tag == null && outer - half >= 1.2));
     sides[side] = {outer, walk, sidewalk};
   }
-  return {road, sides, line, timber: road.properties.bridge_material === 'wood'};
+  return {road, sides, line, timber: road.properties.bridge_material === 'wood',
+    struts: road.properties.bridge_frame === 'struts'};
 }
 
 export function waterBridge(leader, members, project, elevation, datum, withClearance, crossers = []) {
@@ -244,10 +245,10 @@ export function waterBridge(leader, members, project, elevation, datum, withClea
   const dx = x1 - x0, dz = z1 - z0, length2 = dx * dx + dz * dz || 1;
   const grade = (x, z) => THREE.MathUtils.lerp(...ends, THREE.MathUtils.clamp(((x - x0) * dx + (z - z0) * dz) / length2, 0, 1));
   const height = withClearance(road.geometry.coordinates.map(project), grade);
-  return {...section, height, water, spans: p.water_spans};
+  return {...section, height, water, spans: p.water_spans, elevation};
 }
 
-export function addRoadBridge({line, height, sides, spans = [[0, 1]], water, timber, elevation}, batches, dropBelow) {
+export function addRoadBridge({line, height, sides, spans = [[0, 1]], water, timber, struts, elevation}, batches, dropBelow) {
   const slab = timber ? batches.pile : batches.bridge;
   const bottom = timber ? -.24 : -.72;
   const detail = dropBelow < .5;
@@ -296,6 +297,35 @@ export function addRoadBridge({line, height, sides, spans = [[0, 1]], water, tim
       const [u, v] = move(face, sign < 0 ? hi : lo);
       if (high[1] > water + .72) beam(slab, high, [u, water + .22, v], .12, .17);
     }
+  }
+  // A strut frame carries long bays from bank to bank: double rows of piles, a waling round them, and raking
+  // struts up to the deck on both sides of every support. Dry supports stand on the bank.
+  function strutBent(s, reach) {
+    const inset = Math.min(.38, (right - left) * .15), columns = [left + inset, (left + right) / 2, right - inset];
+    const ground = row => Math.max(water ?? -Infinity, elevation(row[0], row[1]));
+    const rows = [s - .55, s + .55].map(d => line.at(d));
+    for (const row of rows) {
+      beam(slab, point(row, left, bottom + .04), point(row, right, bottom + .04), .34, .32);
+      for (const v of columns) {
+        const head = point(row, v, bottom - .24);
+        post(slab, head, Math.min(head[1], water ?? Infinity, elevation(head[0], head[2])) - 1, .28);
+      }
+    }
+    const middle = line.at(s), high = point(middle, 0, bottom)[1], clear = high - ground(middle);
+    if (!detail || clear < 1.8) return;
+    const drop = Math.min(clear - .6, reach * .85);
+    for (const row of rows) beam(slab, point(row, left, bottom - drop + .1), point(row, right, bottom - drop + .1), .2, .26);
+    for (const v of columns) {
+      beam(slab, point(line.at(s - .75), v, bottom - drop), point(line.at(s + .75), v, bottom - drop), .2, .26);
+      for (const sign of [-1, 1]) {
+        beam(slab, point(line.at(s + sign * .5), v, bottom - drop), point(line.at(s + sign * (.5 + reach)), v, bottom - .02), .2, .3);
+      }
+    }
+  }
+  if (timber && struts) {
+    const bays = Math.max(2, Math.ceil(line.end / 11));
+    for (let i = 1; i < bays; i++) strutBent(line.end * i / bays, Math.min(3.4, line.end / bays * .36));
+    return;
   }
   // Bank walls and in-water bents follow each wet interval independently, leaving islands clear.
   for (const [a, b] of spans) {

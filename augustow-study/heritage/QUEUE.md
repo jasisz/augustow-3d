@@ -1208,10 +1208,27 @@ Zmiany: tools/przystan.py (nowe), tools/dawny.py, dluga.py, nadnetta.py, heritag
 - [x] Karty 3 i 35, koszary: to kasyno oficerskie (9000000294); zgodne. Karta 21, miasto zza rzeki: zdjęcie z drugiego brzegu Netty, kierunek około 234–239°; bazylika i cerkiew na rynku zgodne. W 1915 roku brzeg był gęściej zabudowany i bez drzew; zostaje stan z 1944 roku.
 - [x] Karta 7: wysadzony w 1915 roku most na śluzie (9000000702); widać mury śluzy i resztki pomostu, sam most nie do porównania.
 - [x] Trzynaście szop w podwórzach ze zdjęć z 1944 roku (9000002831–9000002843): przy Kilińskiego, za Długą, przy Hożej, Młyńskiej, za rynkiem, przy Wojska Polskiego, Rajgrodzkiej i Nowomiejskiej. Miejsce i długość odczytane, wygląd zgadnięty.
-- [ ] Karta 8, drewniany most nad kanałem na wysokich kozłach, między nasypami: pasuje do kilku miejsc (Obrońców Westerplatte, Klonownica), nierozstrzygnięte. W „Dawniej” stoją tam dzisiejsze mosty z betonu, na moście w Klonownicy z zielenią na chodnikach.
+- [x] (runda 71) Karta 8, drewniany most nad kanałem na wysokich kozłach, między nasypami: pasuje do kilku miejsc (Obrońców Westerplatte, Klonownica), nierozstrzygnięte. W „Dawniej” stoją tam dzisiejsze mosty z betonu, na moście w Klonownicy z zielenią na chodnikach.
 - [ ] Karty 18, 29 i 34 z 1915 roku: miejsca nie da się ustalić, nie ma na nich żadnej wieży ani domu znanego z innych zdjęć.
 - [ ] Karta 32: na miejscu 3 Maja 40 (245150838) albo tuż za nim stał w 1915 roku długi niski dom z wysokim dachem; w modelu dom z dachem z 1944 roku. Zostawione.
-- [ ] W „Dawniej”, choć zdjęcia z 1944 roku nie pokazują tam wyraźnego dachu: Wojska Polskiego 29 i 29A (245867440, 245867436), Kościelna 2 (244877277), Żeglarska 16 (247156419, biały). Wieża ciśnień przy kolei (289951617) bez ustalonej daty.
+- [x] (runda 71, patrz niżej) W „Dawniej”, choć zdjęcia z 1944 roku nie pokazują tam wyraźnego dachu: Wojska Polskiego 29 i 29A (245867440, 245867436), Kościelna 2 (244877277), Żeglarska 16 (247156419, biały). Wieża ciśnień przy kolei (289951617) bez ustalonej daty.
 - [ ] Jasne plamy w podwórzach, nie do rozstrzygnięcia (dach czy piasek), w metrach od bazyliki na wschód i północ: −100, 185; −85, 48; −112, 36; 250, −160; 397, −115; −258, 340.
-- [ ] Podwórza dalej niż około 500 m od rynku i na Zarzeczu nieobejrzane pod kątem szop.
+- [x] (runda 71) Podwórza dalej niż około 500 m od rynku i na Zarzeczu nieobejrzane pod kątem szop.
 - [ ] Jednostka NAC 3/131/0/-/3/12: nadal 19 z 24 skanów nieobejrzanych, strona archiwum wymaga sprawdzenia przeglądarki.
+
+## Runda 71: mosty „Dawniej”, cztery domy i szopy w dalszych podwórzach (2027-01-01)
+
+Zmiany: tools/mosty.py (nowe), tools/dawny.py, plan1944.py, heritage/plan-1944.json, roofs-1944-dziury.json, sprawdzone-dziury1944.json, sprawdzone-dach1944.json; w silniku rama z zastrzałami (`bridge:structure=strut_frame`). Zdjęcia i mapy tylko oglądane, bez kopiowania. Widok „Dziś” bez zmian.
+
+- [x] Jedenaście mostów dawnego widoku jest z drewna; przedtem dziesięć było dzisiejszych, z betonu. Przeprawy potwierdzają mapy WIG z 1929 i 1931 roku albo zdjęcia lotnicze z 1944 roku. Wygląd znany tylko przy Mostowej (41336330), na śluzie (51763092) i na karcie 8; u pozostałych zwykły most na palach to domysł.
+- [x] Karta 8 z 1915 roku: prawdopodobnie Obrońców Westerplatte nad Kanałem Augustowskim (51763097). Z wysokości ludzi na karcie most ma około 49 m i 6,5 m nad wodą; nasypy stoją 48 m od siebie i 6,4 m nad kanałem, sosny i płaski brzeg po tych samych stronach. Most ma podwójne kozły i zastrzały jak na karcie. Że tak wyglądał jeszcze w 1939 roku, to domysł.
+- [x] Most nad Kanałem Bystrym stał 12–15 m za daleko na południowy wschód, a droga od zachodu miała przerwę około 230 m. Droga i most leżą teraz według zdjęć z 1944 roku (most cały, około 40 na 5 m). Przy okazji zamknięta przerwa w drodze gruntowej koło 530–670, 770–920 m od bazyliki.
+- [x] Usunięte z dawnego widoku: zieleń i chodniki na moście w Klonownicy, betonowe płyty dzisiejszych mostów kolejowych i kładka przy stacji (1519562641).
+- [x] Wojska Polskiego 29 (245867440): w 1944 roku goły grunt, mapa rewitalizacji podaje 1945–1970; w dawnym widoku jest teraz biały.
+- [x] Sześć szop w dalszych podwórzach, każda na dwóch zdjęciach z 1944 roku (D245–D250): Hoża, Jaćwieska, Kopernika, Klubowa, Robotnicza, Turystyczna. Miejsce i długość odczytane, wygląd zgadnięty.
+- [ ] Mosty kolejowe w Klonownicy i przy jeziorze Sajno istniały przed wojną, ale dawny widok nie rysuje torów, więc ich nie ma.
+- [ ] Nie ma zdjęcia przedwojennych mostów na 29 Listopada, w Przewięzi, Klonownicy, Studzienicznej, Wojciechu i nad Kanałem Bystrym.
+- [ ] Wojska Polskiego 29A (245867436) i Kościelna 2 (244877277): w 1944 roku ciemna plama, dach albo cień; zostają. Żeglarska 16 (247156419): dach podobnej wielkości stał około 10 m na zachód; zostaje biała.
+- [ ] Wieża ciśnień przy kolei (289951617): żadne źródło nie podaje daty; zostaje.
+- [ ] Jasne plamy nie do rozstrzygnięcia, w metrach od bazyliki na wschód i północ: 1175, −274; 1191, 177; 421, −224; 899, −524; 973, 139; 3060, 1570; 3660, 1375 (stosy drewna albo baraki).
+- [ ] Nowomiejska, Nadrzeczna i Borki dalej niż około 500 m od rynku: tylko jedno zdjęcie z 1944 roku, więc szop tam nie dodano. Na Zarzeczu sprawdzony odcinek od 620 do 840 m na północ; nowych dachów nie widać.

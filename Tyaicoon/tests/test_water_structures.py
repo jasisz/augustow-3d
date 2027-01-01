@@ -52,7 +52,7 @@ def crossing(folder, timber=False):
     way(24, [(200, 30), (300, 30)], man_made="pier")
     way(25, [(2, 45), (2, 45)], man_made="pier")
     if timber:
-        way(30, [(-52, 60), (52, 60)], bridge="yes", material="wood", **road)
+        way(30, [(-52, 60), (52, 60)], bridge="yes", material="wood", **{"bridge:structure": "strut_frame"}, **road)
         way(31, [(52, 60), (90, 60)], material="wood", **road)
         steel = {"bridge:material": "steel", "material": "wood"}
         way(32, [(-52, -60), (52, -60)], bridge="yes", **steel, **road)
@@ -81,6 +81,9 @@ class WaterStructures(CityCommands):
         }
         for key in (11, 12, 30, 34, 35):
             self.assertEqual(packed[features[key]["id"]]["bridge_material"], "wood")
+        self.assertEqual(packed[features[30]["id"]]["bridge_frame"], "struts")
+        for key in (11, 12, 32, 34, 35):
+            self.assertNotIn("bridge_frame", packed[features[key]["id"]])
         self.assertIn("water_spans", packed[features[30]["id"]])
         self.assertEqual(features[12]["properties"]["surface"], "sett")
         for key in (13, 15, 31, 32, 33):

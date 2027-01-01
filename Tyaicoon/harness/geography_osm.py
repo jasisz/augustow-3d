@@ -77,7 +77,8 @@ def _cemetery(tags):
 
 def _bridge_material(tags):
     if tags.get("bridge:material", tags.get("material")) == "wood":
-        return {"bridge_material": "wood"}
+        frame = {"bridge_frame": "struts"} if tags.get("bridge:structure") == "strut_frame" else {}
+        return {"bridge_material": "wood", **frame}
     return {}
 
 
