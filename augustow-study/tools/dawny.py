@@ -62,6 +62,7 @@ import studzieniczna  # noqa: E402
 import swierkowa
 import z_profilu
 import z_wiezy
+import zarzad_wodny
 import rozebrane_ulice
 import willa
 import wskazane
@@ -114,7 +115,7 @@ NEW_KINDS = {"garage", "garages", "supermarket", "construction", "hangar", "kind
 
 
 # Standing houses with an older form known: way -> (form, name in the old view or None, evidence).
-OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE | dawne_fronty.BEFORE | wiek_gpr.BEFORE | powojenne.BEFORE | dach1944.BEFORE
+OLD_FORMS = {way: (form, rozebrane_ulice.NAMES.get(way), known) for way, (form, known) in rozebrane_ulice.BEFORE.items()} | wskazane.BEFORE | willa.BEFORE | z_profilu.BEFORE | lipowiec.BEFORE | chreptowicza.BEFORE | konopnickiej.BEFORE | swierkowa.BEFORE | koszary.BEFORE | tartaczna_dawniej.BEFORE | cmentarz.BEFORE | wojska_domy.BEFORE | dawne_fronty.BEFORE | wiek_gpr.BEFORE | powojenne.BEFORE | dach1944.BEFORE | zarzad_wodny.BEFORE
 
 
 def surely_later(way, t, plan, record, name):
@@ -606,7 +607,7 @@ def main():
     still = [
         (w.get("id"), Polygon([nodes[n.get("ref")] for n in w.iter("nd")])) for w, t, plan in ways
         if w.get("id") not in z_wiezy.REPLACED | dziury1944.OPEN and (w.get("id") in old or w.get("id") in built and dates.stood(built[w.get("id")], YEAR))]
-    ghosts += [z_wiezy.market1(ghost), *z_wiezy.row6(ghost), *z_wiezy.stalls(ghost), *dluga.houses(ghost), plywalnia.pool(ghost), *kasyno.houses(ghost), *spartak.houses(ghost), *hospicjum.houses(ghost), *mlyn.houses(ghost), *sluza.houses(ghost)]
+    ghosts += [z_wiezy.market1(ghost), *z_wiezy.row6(ghost), *z_wiezy.stalls(ghost), *dluga.houses(ghost), plywalnia.pool(ghost), *kasyno.houses(ghost), *spartak.houses(ghost), *hospicjum.houses(ghost), *mlyn.houses(ghost), *sluza.houses(ghost), *zarzad_wodny.houses(ghost)]
     ghosts = dziury1944.settled(ghosts, KX, KY)
     ghosts += z_wiezy.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
     ghosts += z_lotu.houses(ghost, taken=[(g["entry"]["name"], Polygon(g["ring"])) for g in ghosts], kept=still)
@@ -742,6 +743,8 @@ def main():
             robotnicza.before(m)
         elif way == "245162697":
             m.update(params=dluga.halicki(m["params"]), evidence=dluga.HALICKI + m["evidence"])
+        elif way == "245162693":
+            m.update(params=dluga.number18(m["params"]), evidence=dluga.NUMBER18 + m["evidence"])
         elif way == "245162694":
             m.update(name="Dom Turka, ul. 3 Maja 16", params=rozebrane.turek(m["params"]), evidence=rozebrane.TUREK + m["evidence"])
         elif way == str(bialy_domek.WAY):
@@ -788,7 +791,7 @@ def main():
     plans = [Polygon(metres(g["ring"])).buffer(13) for g in ghosts]
     church = next(w for w in root.iter("way") if w.get("id") == garrison.WAY)      # stood on an open square on both photographs
     plans.append(Polygon(metres([nodes[n.get("ref")] for n in church.iter("nd")])).buffer(42))
-    plans += [Polygon(metres([nadnetta.lonlat(*p) for p in c])) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR)]
+    plans += [Polygon(metres([nadnetta.lonlat(*p) for p in c])) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR, *zarzad_wodny.CLEAR)]
     plans.append(Polygon(metres([plywalnia.lonlat(*p) for p in plywalnia.SAND])))
     plans += [Polygon(metres([kasyno.lonlat(*p) for p in yard])) for yard in (kasyno.YARD, spartak.YARD, sluza.YARD)]
     plans += [Polygon(metres([plan1944.lonlat(*p) for p in part.exterior.coords])) for part in plan1944.pieces(plan1944.treeless(), "Polygon")]
@@ -816,7 +819,7 @@ def main():
     # Fences, gates, poles and orchards between the houses.
     there = lambda ring: Polygon([plan1944.metres(*p) for p in ring]).buffer(0)  # noqa: E731
     stands = {w.get("id"): there([nodes[n.get("ref")] for n in w.findall("nd")]) for w, _, _ in ways if w.get("id") in inside} | {g["way"]: there(g["ring"]) for g in ghosts}
-    kept_free = unary_union([Polygon(plan1944.SQUARE).buffer(6), Polygon(plywalnia.SAND), Polygon(kasyno.YARD), Polygon(kasyno.PARADE), Polygon(spartak.YARD), Polygon(sluza.YARD), *(Polygon(c) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR))])
+    kept_free = unary_union([Polygon(plan1944.SQUARE).buffer(6), Polygon(plywalnia.SAND), Polygon(kasyno.YARD), Polygon(kasyno.PARADE), Polygon(spartak.YARD), Polygon(sluza.YARD), *(Polygon(c) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR, *zarzad_wodny.CLEAR))])
     kept_free = unary_union([kept_free, *hallowed(root, nodes)])
     kept_free = unary_union([kept_free, *sight(plan1944.metres)])                              # nobody grows cabbages on a grave
     fences, orchard = ploty.lay(root, list(stands.values()), water, kept_free, plan1944.treeless(), [plan1944.metres(*t[:2]) for t in trees["trees"]])

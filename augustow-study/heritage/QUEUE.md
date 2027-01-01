@@ -292,7 +292,7 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 ## Old panoramas (found on 2026-12-19, looked at, never copied)
 - [x] The bank of the Netta about 1935 (tools/nadnetta.py): a postcard and a negative of Henryk Poddebski, National Digital Archive 3/131/0/-/3/12, both from the turret of the Water Board by the lock.
 - [x] The river church moved some 65 m west after the two views; close views are scans 17-20 of the same unit.
-- [ ] Same unit, 24 scans of 1935-1936: 1, 14, 15, 16 the Water Board with its turret and the steamer "Emilia Plater"; 11 the timber yards, rafts and a bridge to the north-east; 2, 3, 8-10 the town from the lake; 21 a school; 24 the Officers' Yacht Club.
+- [ ] (runda 69: 5 z 24 otwartych, reszta za sprawdzaniem przeglądarki, patrz niżej) Same unit, 24 scans of 1935-1936: 1, 14, 15, 16 the Water Board with its turret and the steamer "Emilia Plater"; 11 the timber yards, rafts and a bridge to the north-east; 2, 3, 8-10 the town from the lake; 21 a school; 24 the Officers' Yacht Club.
 - [x] 3 Maja 37: „Dziś” gmach (217424465), „Dawniej” biały dom z tarasami z około 1935 (tools/dawny.py).
 - [ ] 41 photographs of 1915 by Alfred Kuehlewindt on jzi.org.pl: the market, its church, the streets, the canal bridge, the town from across the river.
 - [ ] The market from the basilica tower before 1915: the whole south-east row, the steam mill with its chimney, the lodge with stepped gables.
@@ -336,7 +336,7 @@ Młodości 8C, 12, 23; Wilcza 25, 27 (może 21); Sosnowa 9, 14, 16, 20 (może 6,
 - [x] The red timber house Słowackiego 8 is of after the war: a field with shell holes on the aerial photograph of 1944.
 - [x] Trace of a foundation: the plot of the Great Synagogue is empty and fenced to this day; the ground model shows it 10–25 cm higher than the land around, the orthophotograph a pale strip along the street. The place of the evangelical church lies under a low modern building, nothing to be seen.
 - [x] Słowackiego, Konarskiego i 29 Listopada: widoczne domy zrobione i porównane ze zdjęciami (heritage/sprawdzone-fronty.json); Słowackiego 9B, 9C, 17c, 39, 45, 64, 65, 68 i 70 nadal niewidoczne (niewidziane.json albo ogólne bryły).
-- [ ] 29 Listopada 7 stood in 1944: what was it, and how did it look?
+- [ ] 29 Listopada 7 stood in 1944: what was it, and how did it look? Runda 69: na zdjęciach lotniczych długi dom ok. 41 m z dachem dwuspadowym, jak dziś; przeznaczenie nadal nieznane.
 - [x] The Paszkowski collection in the Podlaska Digital Library: two panoramas from the tower already used; the rest of "Augustów i okolice" is lakes and woods of the sixties.
 - [x] Borki by the river: Nad Nettą 3–22 (tools/ulica_nad_netta.py), Żeglarska 1–25 (tools/zeglarska.py), Wioślarska 1–18A (tools/wioslarska.py).
 - [ ] Wioślarska 2: a hut of dark logs, older than its street, outside the aerial photographs of 1944 - how old? Still standing after 2013?
@@ -400,7 +400,7 @@ Dwadziescia budynkow: Westerplatte 1, 3, 5, 7, 7a, 7b, 9, 11, 13, 15 i Sucharski
 ## Podrzucone 20 grudnia 2026 (odhaczać po kolei)
 
 - [x] 3 Maja od Rynku w „Dawniej”: na miejscu nr 4 i 6 stoją białe „dawne domy” z dachów z 1944.
-- [ ] Dziury przy głównych ulicach w „Dawniej”: Rynek i ulice przy nim porównane ze zdjęciami z 1944 w rundzie 54. Zostają dalsze odcinki Wojska Polskiego, Mostowej i Nowomiejskiej (NOT LOOKED AT w heritage/sprawdzone-dziury1944.json).
+- [x] (zrobione w rundzie 69) Dziury przy głównych ulicach w „Dawniej”: Rynek i ulice przy nim porównane ze zdjęciami z 1944 w rundzie 54. Zostają dalsze odcinki Wojska Polskiego, Mostowej i Nowomiejskiej (NOT LOOKED AT w heritage/sprawdzone-dziury1944.json).
 - [x] Łazienna 8 i mykwa: jest (jak wyżej).
 - [x] Szkolna 3, 4A, 5, 6 i 8 zrobione; Szkolna 5 stoi też w „Dawniej”.
 - [x] Skośne płoty w „Dawniej”: reguła z rund 45 i 46, domy z ogrodami obejrzane w rundzie 50.
@@ -1174,3 +1174,24 @@ Zmiany: tools/rysunki68.py (nowe), tools/townhouses.py, heritage/skrzydla.json, 
 - [ ] Mostowa 2B i 2C (245166238, 245166235): w pomiarze jedna połać od 6,5 m przy ulicy do 8 m w głębi; w modelu płaski dach na 7,5 m, różnica do metra.
 - [ ] Płaskie dachy bocznych ulic, zwykle mała różnica (średnio 0,5–0,8 m), nieruszane (14): Jeziorna 11 (440039859), Bystra 21 (440236749), Czereśniowa 12 (439610544), Lasanek 18 (978800734), Wypusty 49 (440049548), Wrzosowej i Śliwkowej (439609692), Modrzewiowa 1 (440039737), Skrajna 1 (440236338), Kalmusowa (978800803), Prosta 2 (440050088), Bobrowa 5 (440236410), Wypusty 19 (440050227), Wspólna 4 (440050198), Jabłoniowa (439610025).
 - [ ] Boczne ulice z rundy 65 (132) nadal nieobejrzane, bo nie było przeglądarki; lista w rundzie 65.
+
+## Runda 69: „Dawniej” obok dawnych zdjęć (2027-01-01)
+
+Zmiany: tools/zarzad_wodny.py (nowe), tools/dawny.py, dluga.py, rozebrane.py, wskazane.py, z_lotu.py, z_wiezy.py, heritage/roofs-1944-dziury.json, sprawdzone-dziury1944.json. Zdjęcia tylko oglądane, bez kopiowania. Widok „Dziś” bez zmian.
+
+- [x] Zarząd Wodny, 29 Listopada 5 (247400029), negatyw z lat 1935–1936: od wody przybudówka z desek z lukarną i wyższy komin. Na placu nowe: ceglany hangar na łodzie (9000000795), warsztat z muru pruskiego (9000000796), szopa 49 m (9000000797, zamiast 9000000333 i 9000002697) i parowiec „Emilja Plater” przy brzegu (9000000798). Zdjęte: 9000000331 (nie ma jej na negatywie, stanęła później), 9000000332 i 9000002696 zastąpione hangarem i warsztatem. Brzeg bez dzisiejszych drzew.
+- [x] Oficerski Yacht Club (303728338), negatyw z 1936 roku: zamiast dzisiejszego skrzydła sklepowego niski taras z trzema bramami, schody i dwa długie balkony; cegła jaśniejsza. Domysł: odcień cegły, plac przy tarasie, drzwi na balkony. Grunt podnosi się dziś wyżej niż na zdjęciu, więc trzecia brama jest częściowo zasypana.
+- [x] Dawny sąd przy Długiej (9000000289), dwie pocztówki z 1915 roku: stromy dach między murowanymi szczytami z półkolistymi oknami, trzy kominy; drugi szczyt zgadnięty.
+- [x] Biały dom z facjatą przy Długiej (9000000290): drzwi z lewej, trzy okna pod facjatą, pojedyncze okno z okiennicą z prawej.
+- [x] 3 Maja 16 (245162694): boczny szczyt z ciemnej cegły ze schodkami i okrągłym oknem, bez dzisiejszego tynku. Domysł: cegła także na ścianie od podwórza.
+- [x] 3 Maja 18 (245162693): biały, boczna ściana bez okien, z małym rombem. Domysł: że tak było jeszcze w 1939 roku.
+- [x] Drewniany dom przy kościele (9000000722), pocztówka z 1915 roku: niski, z desek, z dużym dachem z blachy, zamiast białego piętrowego. Domysł: że to ten sam dom, co dach na zdjęciu z 1944 roku; pocztówka stawia go około 10 m bliżej kościoła.
+- [x] Młyn parowy (9000000283): ściany jasne jak na pocztówce z wieży, a nie ceglane.
+- [x] Nowomiejska, odcinek 82 m (22.977311, 53.847659): dwa dachy z 1944 roku dodane (9000002829, 9000002830), wygląd zgadnięty.
+- [x] Zgodne: pierzeja rynku z wieży, stróżówka i kościół na rynku, ratusz, 3 Maja 25, brzeg Netty z wieżyczki Zarządu Wodnego i tratwy.
+- [ ] Jednostka NAC 3/131/0/-/3/12: 19 z 24 skanów nieobejrzanych (w tym szkoła, skan 21, oraz miasto od jeziora, 2, 3, 8–10), bo strona archiwum wymaga sprawdzenia przeglądarki.
+- [ ] Pocztówka z wieży sprzed 1915 roku: za północno-wschodnią pierzeją rynku widać kilkanaście ciemnych szop; w modelu jest łąka. Na zdjęciach z 1944 roku podwórza są w większości puste. Zostawione.
+- [ ] Zdjęcia z 1915 roku bez ustalonego miejsca (jzi.org.pl): ulice na kartach 18, 24, 29, 32, 34, miasto zza rzeki 21, koszary 3 i 35; most na kanale na karcie 8 nieporównany.
+- [ ] Przystań Yacht Clubu w 1936 roku miała drewniane pomosty w dwóch stopniach i łodzie; w modelu goły brzeg.
+- [ ] Wyspa przy ujściu kanału koło Zarządu Wodnego: na zdjęciu z lat 1935–1936 otwarta woda, na lotniczym z 1944 zarośnięta łacha. Zostawiona jak w 1944.
+- [ ] Obejrzane na zdjęciach z 1944 roku, nie da się rozstrzygnąć: Wojska Polskiego, odcinek 484 m (22.968224, 53.835234), z niskimi murami spalonego gospodarstwa około 860 m na zachód i 815 m na południe od bazyliki; Wojska Polskiego, odcinek 31 m przy Żabiej; Nowomiejska, odcinek 63 m.

@@ -2,6 +2,8 @@
 
 Street View is looked at, never copied. A house seen there keeps the plan of its old map outline; heights come from the perspective.
 """
+import math
+
 from widok import O, KX, KY, house
 
 LOGS, GREY = "#77604d", "#8b8073"
@@ -290,6 +292,15 @@ def turek(today):
         p["blocks"].append(dict(shape="panel", rect_m=[w, w + reach, min(xs), max(xs)], line_m=[[w, 0], [w, d]], outline_m=[list(q) for q in outline], reach_m=[0, reach], from_m=min(ys), to_m=max(ys), color=color, top=color))
     gable([(0, .9), (d, .9), (d, 9.25), (d / 2, 12.3), (0, 9.25)], brick, .05)
     p["blocks"][-1]["pattern"] = "brick"
+    # The other gable, over the low neighbour: dark bare brick with pale steps along the verge, a round window above two square ones (a card of 1915).
+    p["colors"].update(side=brick, gable=brick)
+    left.update(color=brick, openings=[])
+    for side in (1, -1):
+        for k in range(9):
+            m, y = d / 2 + side * (.76 + .58 * k), 11.78 - .315 * k
+            for a, b, low in ((m - .29, m + .29, y - .1), (m + side * .29 - .05, m + side * .29 + .05, y - .385)):
+                if all(math.hypot(max(a - t, t - b, 0), max(low - h, h - y - .03, 0)) > .45 for t, h in ((3.0, 10.1), (6.2, 11.55), (9.4, 10.1))):      # broken off at the round windows
+                    p["blocks"].append(dict(rect_m=[-.06, 0, a, b], from_m=low, to_m=y + .03, color=pale, top=pale))
     for a, b in ((0, d / 2), (d, d / 2)):
         for low in (.18, .5):
             gable([(a, 9.2 - low), (b, 12.3 - low), (b, 12.12 - low), (a, 9.02 - low)], pale, .09)
@@ -298,4 +309,4 @@ def turek(today):
 
 
 TUREK = ("The house before the museum: the same walls and front as the conservators uncovered in 2023-2025 (yellow brick with red dentils, probably its look before the war; from at least 2012 to 2019 Street View shows it under brown render, "
-         "without the balcony and with a door at the left end). The bare brick gable towards the basilica follows a photograph from between the wars, seen and not copied. The zinc-clad end of the wing, the fins, the new pavilion and the memorial wall are left out; the windows at the wing's end are estimates. ")
+         "without the balcony and with a door at the left end). The bare brick gable towards the basilica follows a photograph from between the wars, the dark brick gable on the other side, with its steps and the round window, a card of 1915 (jzi.org.pl); both seen and not copied. That the yard side below it was bare brick as well is a guess. The zinc-clad end of the wing, the fins, the new pavilion and the memorial wall are left out; the windows at the wing's end are estimates. ")

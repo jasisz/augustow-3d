@@ -74,9 +74,20 @@ def curved(ghost):
         P.box(t - .14, t + .14, -1.14, -.9, 5.6, 6.75, trim)
     for t in (8.6, 12.2):
         P.box(t - .12, t + .12, -.85, 0, 5.0, 5.5, trim)
-    P.solid("tent", [(-.4, -.5), (w + .4, -.5), (w + .4, d + .4), (-.4, d + .4)], e, 13.2, dark, dark, ridge_m=[[5.2, 5.5], [w - 5.2, 5.5]])
-    for t in (8.2, 14.0):
-        P.box(t - .45, t + .45, 6.2, 6.9, 12.2, 14.1, "#8d5a48", "#5a4a42")
+    peak, near = 14.9, ((w, 0), (w, d))                                                      # a steep roof along the street between masonry gables (two cards of 1915)
+    for line in (near, ((0, d), (0, 0))):
+        end = lambda outline, color, out, back=0.0, line=line: P.box(min(line[0][0], line[0][0]), max(line[0][0], line[0][0]) + .01, 0, d, min(y for _, y in outline), max(y for _, y in outline), color, shape="panel",  # noqa: E731
+                                                                     line_m=[list(line[0]), list(line[1])], outline_m=[[round(x, 3), round(y, 3)] for x, y in outline], reach_m=[back, out])
+        end([(0, e - .05), (d, e - .05), (d / 2, peak + .2)], wall, .05, -.3)
+        end([(-.1, e - .3), (d + .1, e - .3), (d + .1, e), (-.1, e)], trim, .12)
+        for m in (d / 2 - 1.7, d / 2 + 1.7):                                                   # two round-headed windows, a small one above them
+            ring = lambda r, low: [(m - r, low), (m + r, low), *((m + r * math.cos(math.pi * k / 8), low + .9 + r * .8 * math.sin(math.pi * k / 8)) for k in range(9))]  # noqa: E731, B023
+            end(ring(.75, 10.5), trim, .09)
+            end(ring(.58, 10.6), GLASS, .12)
+        end([(d / 2 - .45, 13.1), (d / 2 + .45, 13.1), (d / 2 + .4, 13.5), (d / 2, 13.75), (d / 2 - .4, 13.5)], GLASS, .1)
+    P.solid("tent", [(.02, -.5), (w - .02, -.5), (w - .02, d + .4), (.02, d + .4)], e, peak, dark, dark, ridge_m=[[.02, d / 2], [w - .02, d / 2]])
+    for t, a in ((w - 1.3, 2.2), (w - 1.3, 4.4), (1.3, 3.2)):
+        P.box(t - .45, t + .45, a - .35, a + .35, e + 1.0, e + 5.0 * (a + .35) / (d / 2) + 1.1, "#cbb58f", "#5a4a42")
     # the front garden: iron bars between masonry posts on a low wall
     f = -3.6
     P.box(0, w, f - .15, f + .15, -.3, .45, "#b9ad98")
@@ -91,7 +102,7 @@ def curved(ghost):
     return ghost(289, "Dawny sąd, ul. Długa, w miejscu kina Iskra (nie istnieje)", at(335.3 - w / 2, -11.4 - d / 2), ACROSS, w, d,
                  dict(colors=colors(wall, dark, plinth="#a59a86"), bodies=[dict(rect_m=[0, w, 0, d], height_m=e, plinth_m=.5, color=wall)], roofs=[], stacks=[], blocks=P.blocks),
                  f"Seen, not copied, on {CARD}: two floors, five windows, an iron balcony, arched gateways and a curved gable with a tablet, behind a garden fence with masonry posts. "
-                 "It stood where the Iskra cinema was built later. The card cuts off its near end; two gables show on other postcards of 1907-1915 (fotopolska.eu and jzi.org.pl, looked at, not copied). "
+                 "It stood where the Iskra cinema was built later. The card cuts off its near end; two gables show on other postcards of 1907-1915 (fotopolska.eu and jzi.org.pl, looked at, not copied); two cards of 1915 give the steep roof between masonry gables, its attic windows and the chimneys by the north-western end, the other end is taken to be the same. "
                  "That it was the court is local knowledge, told to this project." + FITTED)
 
 
@@ -99,7 +110,7 @@ def attic_house(ghost):
     """The low white house with a pediment and a balcony."""
     w, d, e, wall, trim, dark = 12.7, 11.0, 4.6, "#f2ecdf", "#fbf7ec", "#5d534b"
     P, a, b, left = Pen(), (0, 0), (12.7, 0), ((0, 11.0), (0, 0))
-    t0, t1, top, peak = 3.6, 9.2, 6.15, 8.2
+    t0, t1, top, peak = 2.3, 7.9, 6.15, 8.2
     P.box(t0, t1, -.06, 5.5, e - .1, top, wall)
     mid = (t0 + t1) / 2
     P.solid("tent", [(t0 - .35, -.4), (t1 + .35, -.4), (t1 + .35, 5.6), (t0 - .35, 5.6)], top, peak, dark, dark, ridge_m=[[mid, -.4], [mid, 5.6]])
@@ -108,17 +119,18 @@ def attic_house(ghost):
     P.on(a, b, t0 - .2, t1 + .2, top - .16, top + .04, trim, .46)
     for t in (t0 + .15, t1 - .15):
         P.on(a, b, t - .15, t + .15, .4, top - .1, trim, .1)
-    for t in (4.9, 6.4, 7.9):
-        P.window(a, b, t, .85, 1.05, 2.95, 2, 2, "#efe8d8", GLASS, trim)
-        P.window(a, b, t, .8, 3.8 if t == 6.4 else 4.55, 5.75, 2, 2, "#efe8d8", GLASS, trim)
-    P.window(a, b, 1.5, .9, 1.05, 2.95, 2, 2, "#efe8d8", GLASS, trim)
-    P.on(a, b, 10.3, 11.4, .35, 2.7, "#6a5140", .08)
-    P.blocks += steps(10.85, .35, .8)
+    for t in (3.6, 5.1, 6.6):
+        P.window(a, b, t + .4, .85, 1.05, 2.95, 2, 2, "#efe8d8", GLASS, trim)
+        P.window(a, b, t, .8, 3.8 if t == 5.1 else 4.55, 5.75, 2, 2, "#efe8d8", GLASS, trim)
+    P.window(a, b, 10.3, .9, 1.05, 2.95, 2, 2, "#efe8d8", GLASS, trim)
+    P.on(a, b, 9.0, 9.75, 1.0, 3.0, "#d9cfba", .08)                                            # its open shutter
+    P.on(a, b, 1.1, 2.1, .35, 2.7, "#6a5140", .08)
+    P.blocks += steps(1.6, .35, .8)
     P.on(a, b, 0, w, 3.35, 3.5, trim, .1)
-    for t in (.8, 2.0, 3.0, 9.9, 11.1, 12.1):
+    for t in (.8, 1.7, 8.9, 9.9, 11.1, 12.1):
         P.on(a, b, t - .22, t + .22, 3.8, 4.2, "#d8d0c0", .03)
     P.on(a, b, 0, w, e - .2, e, trim, .2)
-    P.blocks += balcony(6.4, 2.1, 3.75, .9)
+    P.blocks += balcony(5.1, 2.3, 3.75, .9)
     P.on(*left, 0, d, e - .25, e + .12, wall, .12)
     for s, high in ((3.0, 5.3),):                                                             # the small diamond in the blind gable wall
         long = d - s
@@ -128,7 +140,7 @@ def attic_house(ghost):
                  dict(colors=colors(wall, dark, plinth="#c4baa8"), bodies=[dict(rect_m=[0, w, 0, d], height_m=e, plinth_m=.4, color=wall)],
                       roofs=[dict(rect_m=[0, w, 0, d], kind="gable", ridge="parallel", eave_m=e, ridge_m=7.9, overhang_m=.35, verge_m=.08, color=dark, gable=wall)], stacks=[], blocks=P.blocks),
                  f"Seen, not copied, on {CARD}: one floor under a steep dark roof, a blind gable wall with a diamond, three windows below and above under a pediment, a balcony. "
-                 "It stood about where 3 Maja 36 is now, at the corner of today's Hoża. Its front beyond the pediment is hidden and assumed." + FITTED)
+                 "It stood about where 3 Maja 36 is now, at the corner of today's Hoża. Another card of 1915, looking the other way from a place that fits this model within two metres, gives the order of the front: a door, three windows under the attic, one more window with a shutter." + FITTED)
 
 
 def hipped(ghost):
@@ -192,3 +204,18 @@ def low_house(ghost):
 
 def houses(ghost):
     return [curved(ghost), attic_house(ghost), hipped(ghost), low_house(ghost)]
+
+
+def number18(today):
+    """3 Maja 18 as a card of 1915 shows it: white, its side wall to the south-east blind but for a small diamond."""
+    wall, roof = "#ece6d8", "#57514a"
+    p = dict(today, colors=dict(today["colors"], wall=wall, side=wall, gable=wall, trim="#dcd4c2", roof=roof), chimneys=today["chimneys"])
+    p["facades"] = dict(today["facades"], left=dict(color=wall, openings=[]), right=dict(today["facades"]["right"], color=wall))
+    deep = 10.9
+    p["blocks"] = [*today.get("blocks", []), dict(rect_m=[-.06, 0, 5.65, 6.35], from_m=5.05, to_m=5.75, color="#3f3833", top="#3f3833", shape="panel", line_m=[[0, deep], [0, 0]],
+                                                  outline_m=[[deep - 6.3, 5.4], [deep - 6.0, 5.08], [deep - 5.7, 5.4], [deep - 6.0, 5.72]], reach_m=[0, .06])]
+    return p
+
+
+NUMBER18 = ("In the old view it is white and its side wall to the south-east is blind but for a small diamond, as on a card of 1915 (jzi.org.pl, looked at, not copied); the windows that this wall has today came later. "
+            "No picture of between the wars was found, so that it still looked so in 1939 is a guess. ")
