@@ -91,13 +91,16 @@ def shores(root):
     return now, now.difference(old), old.difference(now)
 
 
-def joined(points, whole):
-    """The ends that were cut off at another street run on into it."""
+def joined(points, whole, ends=()):
+    """The ends that were cut off at another street run on into it, and as far as its own end (`ends`) where the line was drawn to begin there."""
     for end, inner in ((0, 1), (-1, -2)):
         (x, y), (u, v) = points[end][:2], points[inner][:2]
         if min(math.dist((x, y), whole.coords[0]), math.dist((x, y), whole.coords[-1])) > .5:
             long = math.dist((x, y), (u, v))
             points[end] = (x + (x - u) / long * 5, y + (y - v) / long * 5)
+            for tip in (whole.coords[0], whole.coords[-1]):
+                if math.dist((x, y), tip) < 8 and any(math.dist(tip, e) < .2 for e in ends):
+                    points[end] = tip
     return points
 
 
@@ -149,6 +152,7 @@ def streets(root, water):
     known = [(s, t) for s, t in lost if t.get("highway") in ROADS]
     index = STRtree([s for s, _ in known])
     kept = unary_union([s.buffer(7) for s in left])                                             # a line beside a street that stays is the same street
+    ends = [s.coords[i] for s in highways for i in (0, -1)]
     roads = unary_union([s.buffer(7) for s in highways])                                        # a path only crosses: the line runs on through it
     for width, note, line in PLAN["streets_new"]:
         shape = LineString(line)
@@ -166,7 +170,7 @@ def streets(root, water):
         crossed = [p for p in pieces(gone, "LineString") if p.length < 20 and not any(p.distance(Point(shape.coords[i])) < .1 for i in (0, -1)) and not p.intersects(roads)]
         for part in pieces(linemerge([*pieces(shape.difference(kept), "LineString"), *crossed]) if crossed else shape.difference(kept), "LineString"):
             if part.length > 15:
-                add(root, joined(list(part.coords), shape), dict(highway=kind, width=width, lanes=1, surface="ground", **({"name": tag["name"]} if "name" in tag else {})))
+                add(root, joined(list(part.coords), shape, ends), dict(highway=kind, width=width, lanes=1, surface="ground", **({"name": tag["name"]} if "name" in tag else {})))
     for key, (way, line) in lines(root).items():                                                # no road runs through the water
         tag = tags(way)
         if tag.get("highway") not in (*ROADS, "footway", "path") or "bridge" in tag or tag.get("area") == "yes" or len(line) < 2 or not water.buffer(-1).intersects(LineString(line)):
@@ -183,6 +187,9 @@ def streets(root, water):
 THROUGH = {"Rajgrodzka", "Nowomiejska", "Nadrzeczna", "Wojska Polskiego", "Sajenek", "Studzieniczna", "Wojciech", "Przewięź", "Tartaczna", "29 Listopada", "Turystyczna", "Zarzecze"}
 
 
+ON_THE_MAP = {"39032543", "623116493"}                               # the road over the railway north of the bridge by Lake Sajno: on the maps of 1929 (1:100,000) and 1931 (1:25,000); that it crossed just there is a guess
+
+
 def suburbs(root, houses, project):
     """Where no photograph of 1944 reaches, a street without a single house of that time left along it was laid out later, and goes; so do its paths and drives.
     `houses`: the middles of the buildings that stay, in the metres of `project`."""
@@ -191,6 +198,8 @@ def suburbs(root, houses, project):
     for way in list(root.iter("way")):
         tag = tags(way)
         kind = tag.get("highway")
+        if way.get("id") in ON_THE_MAP:
+            continue
         if kind not in ("residential", "living_street", "service", "unclassified", "footway", "path", "cycleway", "pedestrian", "steps") or tag.get("name") in THROUGH:
             continue
         points = [nodes[n.get("ref")] for n in way.findall("nd")]

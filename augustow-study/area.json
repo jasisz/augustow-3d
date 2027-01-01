@@ -159161,7 +159161,7 @@
  },
  "terrain_file": "terrain.json",
  "surveyed_trees_file": "trees.json",
- "surveyed_cover_file": "lawns.json",
+ "surveyed_cover_file": "ground.json",
  "gone_ways": [
   {
    "way": "1192609980",
@@ -159324,6 +159324,7 @@
   "sleepers": "concrete"
  },
  "bridge_banks": true,
+ "stand_in_surroundings": "okolica.json",
  "geometry": {
   "strip_tolerance_m": 0.005,
   "landmark_tiers": true

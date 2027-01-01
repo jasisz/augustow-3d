@@ -46,11 +46,12 @@ COVERS = {
     "scrub": "scrub",
     "heath": "scrub",
     "bare_soil": "earth",
+    "dry_soil": "dry_soil",
     "sand": "sand",
     "shingle": "gravel",
 }
 
-SURVEYED = {"lawn", "meadow", "woodland", "scrub", "earth", "sand", "gravel"}
+SURVEYED = {"lawn", "meadow", "woodland", "scrub", "earth", "dry_soil", "sand", "gravel"}
 
 
 def _classification(tags, *, farmland=False):

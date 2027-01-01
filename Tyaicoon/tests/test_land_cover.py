@@ -47,6 +47,7 @@ class LandCoverTests(unittest.TestCase):
             "areas": [
                 ["meadow", ring(5.2705, 53.6805, 5.2745, 53.6845), ring(5.2711, 53.6811, 5.2715, 53.6815)],
                 ["lawn", ring(5.272, 53.682, 5.273, 53.683)],
+                ["dry_soil", ring(5.2708, 53.6838, 5.2712, 53.6842)],
             ],
         }
         nodes, ways = {}, {}
@@ -72,6 +73,7 @@ class LandCoverTests(unittest.TestCase):
 
         self.assertEqual(at(5.2707, 53.6807), ["aerial meadow"])
         self.assertEqual(at(5.2725, 53.6825), ["aerial lawn"])
+        self.assertEqual(at(5.271, 53.684), ["aerial dry_soil"])
         self.assertEqual(at(5.2713, 53.6813), ["2 meadow"])
         self.assertEqual(at(5.2737, 53.6837), ["1 gravel"])
         from harness.land_cover import surveyed_cover

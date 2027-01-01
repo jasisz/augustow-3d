@@ -188,3 +188,30 @@ test('a bank path meets both corners of an oblique deck pavement at deck height'
   assert.ok(contains(10, 4.16 + streetOffset, -1));
   assert.ok(contains(11, 4.16 + streetOffset, 3));
 });
+
+test('a strip laid in lanes over a bank keeps its cross edges closed towards the flat part', () => {
+  // A bank along the road whose crown sinks away after 40 m: the first part is laid in lanes, the rest is flat.
+  const elevation = (x, z) => 2 * Math.max(0, 1 - Math.abs(z) / 4) * Math.max(0, 1 - Math.max(0, x - 20) / 20);
+  const bank = road('bank', [[0, 0], [70, 0]], {width: 7, lanes: 1});
+  for (const surface of ['asphalt', 'wood']) {
+    const feature = {...bank, properties: {...bank.properties, surface, ...(surface === 'wood' ? {bridge_material: 'wood'} : {})}};
+    const mesh = buildStreetSpace([feature], project, elevation).getObjectByName(surface === 'wood' ? 'timber' : 'asphalt');
+    const {position: {array: pos}, uv: {array: uv}} = mesh.geometry.toNonIndexed().attributes;
+    assert.equal(uv.length / 2, pos.length / 3);
+    const edges = new Map();
+    for (let i = 0; i < pos.length; i += 9) {
+      const corner = k => [0, 1, 2].map(j => pos[i + 3 * k + j].toFixed(3)).join();
+      for (const [a, b] of [[0, 1], [1, 2], [2, 0]]) {
+        const name = [corner(a), corner(b)].sort().join('|');
+        edges.set(name, (edges.get(name) ?? 0) + 1);
+      }
+    }
+    // Every edge used once lies on the rim of the strip, none across it.
+    const open = [...edges].filter(([, count]) => count === 1).map(([name]) => name.split('|').map(p => p.split(',').map(Number)));
+    for (const [[x0, , z0], [x1, , z1]] of open) {
+      const end = x0 === x1 && (x0 === 0 || x0 === 70), side = z0 === z1 && Math.abs(z0) === 3.5;
+      assert.ok(end || side, `open edge ${x0},${z0} to ${x1},${z1}`);
+    }
+    assert.ok(pos.length / 9 > 2 * 20, 'part of the strip is laid in lanes');
+  }
+});

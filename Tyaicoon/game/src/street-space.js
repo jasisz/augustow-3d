@@ -483,6 +483,18 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
       edges = distances.map(d => edge(d));
       keep = thinKeep(edges, locked, tolerance);
     }
+    // On the crown of a bank the ground between the two edges can stand above the flat strip: there it is laid in
+    // narrower lanes across.
+    let lanesOf = null;
+    if (right - left > 2.5) {
+      const rows = (edges ??= distances.map(d => edge(d)));
+      lanesOf = distances.map((d, i) => {
+        if (!i) return 1;
+        const corners = [...rows[i - 1], ...rows[i]];
+        const middle = edge((distances[i - 1] + d) / 2, [(left + right) / 2])[0][1];
+        return middle - corners.reduce((sum, [, y]) => sum + y, 0) / 4 > 0.12 ? Math.ceil((right - left) / 1.5) : 1;
+      });
+    }
     const quads = [];
     let a = edges ? edges[0] : edge(start),
       previous = start;
@@ -504,22 +516,26 @@ export function computeStreetSpace(features, project, elevation, roadDecks = new
         v = right / 1.5,
         s = previous / 1.5,
         t = distance / 1.5;
-      // On the crown of a bank the ground between the two edges can stand above the flat strip: there it is laid in
-      // narrower lanes across.
-      const middle = right - left > 2.5 ? edge((previous + distance) / 2, [(left + right) / 2])[0][1] : -Infinity;
       const box = cuts && planBox([...a, ...b]), reached = cuts?.some(cut => boxesMeet(box, cut.box));
-      const lanes = middle - (a[0][1] + a[1][1] + b[0][1] + b[1][1]) / 4 > 0.12 ? Math.ceil((right - left) / 1.5) : 1;
-      if (lanes > 1) {
-        const offsets = Array.from({length: lanes + 1}, (_, k) => lerp(left, right, k / lanes));
-        const near = edge(previous, offsets), far = edge(distance, offsets);
-        for (let k = 0; k < lanes; k++) {
-          if (reached) {
-            quads.push([near[k], near[k + 1], far[k + 1], far[k]]);
-            continue;
-          }
-          const p = offsets[k] / 1.5, q = offsets[k + 1] / 1.5;
-          face(kind, f, [near[k], near[k + 1], far[k], near[k + 1], far[k + 1], far[k]],
-            textured ? [p, s, q, s, p, t, q, s, q, t, p, t] : null);
+      const lanes = lanesOf?.[i] ?? 1;
+      // Cross edges shared with a divided neighbour are divided as well, or a crack opens between chord and ground.
+      const split = count => Array.from({length: count + 1}, (_, k) => lerp(left, right, k / count));
+      const nearLanes = Math.max(lanes, lanesOf?.[i - 1] ?? 1), farLanes = Math.max(lanes, lanesOf?.[i + 1] ?? 1);
+      if (nearLanes > 1 || farLanes > 1) {
+        const across = [split(nearLanes), split(farLanes)];
+        const points = [edge(previous, across[0]), edge(distance, across[1])];
+        const triangles = (corners) => {
+          const at = corners.map(([row, k]) => points[row][k]);
+          if (reached) quads.push(at);
+          else face(kind, f, at, textured ? corners.flatMap(([row, k]) => [across[row][k] / 1.5, row ? t : s]) : null);
+        };
+        if (nearLanes === farLanes) for (let k = 0; k < nearLanes; k++) {
+          if (reached) quads.push([points[0][k], points[0][k + 1], points[1][k + 1], points[1][k]]);
+          else triangles([[0, k], [0, k + 1], [1, k], [0, k + 1], [1, k + 1], [1, k]]);
+        } else {
+          // One cross edge is finer: a fan from the opposite side closes the strip without a loose point.
+          for (let k = 0; k < nearLanes; k++) triangles([[0, k], [0, k + 1], [1, 0]]);
+          for (let k = 0; k < farLanes; k++) triangles([[0, nearLanes], [1, k + 1], [1, k]]);
         }
       } else if (reached) quads.push([a[0], a[1], b[1], b[0]]);
       else face(

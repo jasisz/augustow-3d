@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {decodeHeights, paintBase, basePalette, localPalette} from '../src/base-paint.js';
+import {decodeHeights, paintBase, basePalette, localPalette, surroundedPalette} from '../src/base-paint.js';
 import {selectionName} from '../src/selection-label.js';
 import {coverageChannels} from '../src/base-layer.js';
 
@@ -173,4 +173,26 @@ test('local water uses the lit river tone while the overview keeps its map tint'
     paintBase(ctx, base, 100, palette);
     assert.ok(ctx.calls.some(c => c.name === 'fillStyle' && c.value === expected));
   }
+});
+
+test('a base with painted surroundings takes one water colour for both maps and changes nothing else', () => {
+  assert.equal(surroundedPalette(basePalette, undefined), basePalette);
+  const [overview, local] = [basePalette, localPalette].map(palette => surroundedPalette(palette, true));
+  assert.equal(overview.water, local.water);
+  assert.deepEqual({...overview, water: basePalette.water}, basePalette);
+  assert.deepEqual({...local, water: localPalette.water}, localPalette);
+});
+
+test('dry soil has one tone near and far, apart from sand, earth and gravel, and is no street to the snow', async () => {
+  const [{rasterParcels}, {surface}, {readFile}] = await Promise.all([import('../src/land-cover.js'), import('../src/terrain-palette.js'), import('node:fs/promises')]);
+  assert.equal(typeof rasterParcels, 'function');
+  for (const palette of [basePalette, localPalette]) assert.equal(palette.surfaces.dry_soil, surface.drySoil);
+  const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  for (const other of ['sand', 'earth', 'gravel', 'meadow']) {
+    const [a, b] = [rgb(surface.drySoil), rgb(surface[other])];
+    assert.ok(Math.hypot(...a.map((v, i) => v - b[i])) > 14, other);
+  }
+  const source = await readFile(new URL('../src/base-layer.js', import.meta.url), 'utf8');
+  const list = source.slice(source.indexOf('const streets = ['), source.indexOf('const nearest'));
+  assert.ok(list.includes('surfaces.sand') && !list.includes('dry_soil'));
 });

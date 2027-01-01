@@ -9,7 +9,7 @@ export const surface = {
   plazaBorder: '#8f9191', graniteInlay: '#b3948b', lightSetts: '#a5a4a3',
   kerb: '#a2a4a2', platform: '#a5a8a6', transit: '#5d595a', marking: '#e5e5dd',
   cycle: '#985e53', cyclePavers: '#a57166', water: '#688b8c',
-  rubber: '#996c62', meadow: '#8c996c', woodland: '#566d54', scrub: '#6b805c',
+  rubber: '#996c62', drySoil: '#b5a98e', meadow: '#8c996c', woodland: '#566d54', scrub: '#6b805c',
   turf: '#628771', rail: '#807d78', railHead: '#575e61', bridge: '#b7bab8',
   timber: '#b88d61', markingYellow: '#d9b443', markingDark: '#2a2c2f',
 };

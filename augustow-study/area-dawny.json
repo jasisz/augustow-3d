@@ -11806,6 +11806,7 @@
   "sleepers": "wood"
  },
  "bridge_banks": true,
+ "stand_in_surroundings": "okolica-dawny.json",
  "geometry": {
   "strip_tolerance_m": 0.005,
   "landmark_tiers": true
