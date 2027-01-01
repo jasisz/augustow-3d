@@ -10,7 +10,7 @@ const surface = {woodland: '#566d54', scrub: '#6b805c', lawn: roadColours.lawn, 
 export const basePalette = {
   ground: '#a7a796',
   landuse: {farm: '#b4b28c', residential: '#aaa59d', industrial: '#9e9c99', commercial: '#aea69d'},
-  green: {forest: surface.woodland, scrub: surface.scrub, park: surface.lawn, grass: surface.meadow, cemetery: '#6f8467'},
+  green: {forest: surface.woodland, scrub: surface.scrub, park: surface.lawn, grass: surface.meadow, cemetery: '#6f8467', reed: '#7d8a5e'},
   surfaces: {...roadColours, dry_soil: surface.drySoil, parking: '#686d70', paving: '#abb0af',
     setts: '#77777a', turf: '#628771',
     rubber: '#996c62', pitch: '#789369'},

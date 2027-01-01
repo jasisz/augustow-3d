@@ -14,6 +14,9 @@ export const surface = {
   timber: '#b88d61', markingYellow: '#d9b443', markingDark: '#2a2c2f',
 };
 
+// Reeds (reeds.js) and the bed under them: in full growth, and as the straw of last year.
+export const reedColours = {green: '#788759', straw: '#a39c82'};
+
 // A 1.5 m tile. The counts distinguish small granite setts from walking slabs.
 // A neutral grain modulates albedo; the surface swatch supplies the main colour.
 const courses = {stone: [8, 10], lightSetts: [8, 10], pavement: [3, 5], cyclePavers: [3, 5], platform: [3, 5]};

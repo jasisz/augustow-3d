@@ -118,7 +118,7 @@ def surfaces(context, slots, args):
     transit_sweep(context, slots, args)
 
 
-@stage("water", version=2, reads=("terrain", "geography"), writes=("geography", "hydrography"))
+@stage("water", version=2, reads=("terrain", "geography"), writes=("geography", "hydrography", "terrain", "_reed_beds"))
 def water_stage(context, slots, args):
     from .hydrography import check_water, surface_levels, water_layer
     from .water_structures import attach_water_structures
@@ -133,15 +133,20 @@ def water_stage(context, slots, args):
             if f["properties"]["kind"] == "water":
                 f["properties"]["hydroSurface"] = True
         slots["hydrography"] = water
+        if path := context.config.get("reed_beds_file"):
+            from .reed_beds import load, plant
+
+            slots["terrain"], *slots["_reed_beds"] = plant(
+                load(context, path), context.bbox, features, water, slots["terrain"])
 
 
-@stage("land-cover", version=4, reads=("geography", "buildings"), writes=("land_cover", "_cover_metrics"))
+@stage("land-cover", version=4, reads=("geography", "buildings", "_reed_beds"), writes=("land_cover", "_cover_metrics"))
 def land_cover(context, slots, args):
     from .geography_layers import add_parcels
     from .land_cover import build_land_cover
 
     slots["land_cover"], slots["_cover_metrics"] = build_land_cover(
-        context, slots["buildings"], slots["geography"]
+        context, slots["buildings"], slots["geography"], slots.get("_reed_beds")
     )
     add_parcels(context, slots["land_cover"])
 

@@ -54,6 +54,12 @@ Use `{"role": "channel", "type": "stream"}` for a stream axis. Use `river` for a
 
 For an already built river district, run `./city water ID-tiles --expect-surface river --expect-channel river`. Both expectations apply. A buried section, a channel line alone or a fountain cannot satisfy the surface check. Inspect `open_parts` separately from total roles and directed parts. Counts are fragments, so one river may have several entries. For a dry area record the search and its limits. Do not invent a river to pass a check.
 
+### Reed beds
+
+A map draws the water up to the solid bank, while a lake looks open only as far as its reeds. Set `"reed_beds_file": "FILE"` in the area JSON to draw surveyed beds. The file has the format of [`surveyed_cover_file`](BUILD.md), with the cover `reed` only. The [build](../harness/reed_beds.py) ends the open water at the beds, lifts the ground under them just above the water, and gives it the land cover `reed` in preference to a mapped wood or meadow. Water cut off by a bed and smaller than 20 m² joins the bed; a pond that is overgrown altogether stays water. Piers keep the bank of the map. The build report counts the beds and the area taken from the water.
+
+The cover is green in summer and straw from autumn to late spring. Within 95 m of the camera the viewer also stands low tufts on it ([reeds.js](../game/src/reeds.js)): one shared card of two triangles, one draw call for each tile, straw in winter with the snow on the ground between them. Phones and distant levels have the ground alone. Without the field a district builds exactly as before. Every point of a bed's edge is drawn in the water, its bank and the ground, so keep the outline coarse (about 3 m). Draw only beds that a dated aerial picture shows. Near-infrared helps: open water reflects none, dry reeds a little.
+
 ## 4. Add a seasonal passenger route when supported
 
 Set `"water_service_file": "water-service.json"` in the district profile. Start from the [worked example](../examples/harbor/water-service.json). The file is resolved beside the area JSON and re-read on each build. Remove the field if there is no verified service or deliberate fictional scenario.

@@ -51,7 +51,7 @@ COVERS = {
     "shingle": "gravel",
 }
 
-SURVEYED = {"lawn", "meadow", "woodland", "scrub", "earth", "dry_soil", "sand", "gravel"}
+SURVEYED = {"reed", "lawn", "meadow", "woodland", "scrub", "earth", "dry_soil", "sand", "gravel"}
 
 
 def _classification(tags, *, farmland=False):
@@ -273,8 +273,8 @@ def surveyed_cover(document):
             ), polygon
 
 
-def build_land_cover(context, buildings, geography):
-    """Return disjoint WGS84 surfaces and an exclusive metric area budget."""
+def build_land_cover(context, buildings, geography, reeds=None):
+    """Return disjoint WGS84 surfaces and an exclusive metric area budget. `reeds`: (beds, report) of reed_beds.py."""
     bounds = box(*context.bbox)
     metres, wgs84 = projection(context.bbox)
     window = transform(bounds, metres, interleaved=False)
@@ -345,6 +345,14 @@ def build_land_cover(context, buildings, geography):
         if clipped is not None:
             properties = dict(cover="gravel", materialStatus="Estimated", geometryStatus="Derived", sourceTag="railway=rail")
             candidates.append((2.5, bed.area, "rail-track-bed-cover", properties, clipped))
+    for bed in reeds[0] if reeds else ():
+        feature_id, properties = bed["id"], bed["properties"]
+        projected = transform(shape(bed["geometry"]), metres, interleaved=False)
+        clipped = _as_polygon(projected.intersection(window))
+        if clipped is not None:
+            # Woods and meadows of the map often run on to the open water, over the reeds.
+            provider_names[feature_id] = "Reed beds"
+            candidates.append((1.5, projected.area, feature_id, properties, clipped))
     candidates.sort(key=lambda c: c[:3])
     masks = _occupied(buildings, geography, window, metres, _measured_walls(context))
     features, areas, source_areas = [], Counter(), Counter()
@@ -384,6 +392,8 @@ def build_land_cover(context, buildings, geography):
         areaCrs=defaults.METRIC_CRS or "Local equirectangular metres",
         method=f"Disjoint mapped surfaces and estimated green land uses clipped to the scene. Footprints, existing surface polygons and buffered street centre lines occupy a separate area. Street widths and green land-use surfaces include estimates. {defaults.COVER_METHOD} take precedence over estimated green land uses; smaller parcels take precedence within each evidence level. Unclassified ground uses the city backdrop when available and a neutral material elsewhere.",
     )
+    if reeds:
+        metrics["reedBeds"] = reeds[1]
     if missing := getattr(context, "missing_cover_relations", []):
         metrics["missingRelationIds"] = sorted(missing)
     return dict(type="FeatureCollection", features=features), metrics

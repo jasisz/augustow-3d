@@ -163,7 +163,7 @@ def taken(scene):
     solid = [to2180(g) for g in _occupied(scene["buildings"], scene["geography"], window, metres)]
     # The estimated green of a park or a cemetery yields to a survey (land_cover.py), so it is not taken.
     covers = [shapely.transform(shapely.geometry.shape(f["geometry"]), forth.transform, interleaved=False) for f in scene["land_cover"]["features"]
-              if f["id"].startswith("osm-") and f["properties"]["materialStatus"] == "Observed" or f["properties"]["cover"] == "parking"]
+              if f["id"].startswith("osm-") and f["properties"]["materialStatus"] == "Observed" or f["properties"]["cover"] in ("parking", "reed")]
     degrees_to = lambda f: shapely.transform(shapely.geometry.shape(f["geometry"]), forth.transform, interleaved=False)  # noqa: E731
     houses = [degrees_to(f) for f in scene["buildings"]["features"]]
     rails = [degrees_to(f).buffer(BALLAST_M) for f in scene["geography"]["features"] if f["properties"]["kind"] == "rail"]

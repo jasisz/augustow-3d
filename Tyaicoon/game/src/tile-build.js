@@ -6,6 +6,7 @@ import {makeStreetSpace, createStreetMaterials, paintStreetTextures, streetInsta
 import {pauseFrame} from './turns.js';
 import {warmStart, watchStart} from './worker-start.js';
 import {clearedStreet, unlitWater} from './snow.js';
+import {reedGeometry, reedMaterial, reedMesh} from './reeds.js';
 import {wetPaving, wetStreet} from './wet-surface.js';
 import {streamedVegetation, vegetationResources} from './vegetation.js';
 import {terrainBankMaterial, landCoverMaterial, landCoverGrain, terrainParcels, parcelRaster} from './land-cover.js';
@@ -166,6 +167,7 @@ export function createSharedResources(manifest = {}, options = {}) {
       case 'geo': return geographyMaterial(name, params?.color);
       case 'status': return new THREE.MeshStandardMaterial({ color: statuses[name].color, roughness: 0.92 });
       case 'heightVertex': return new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 });
+      case 'reeds': return reedMaterial();
       case 'court': return courtMaterial(name === 'undefined' ? undefined : name);
       case 'landmark': return landmarkMaterials(null);
       case 'landmarkFinish': return landmarkMaterials([name])[0];
@@ -202,6 +204,10 @@ export function createSharedResources(manifest = {}, options = {}) {
     streetGeometry(kind) {
       if (!geometries.has(kind)) geometries.set(kind, streetInstanceGeometry(kind));
       return geometries.get(kind);
+    },
+    reedCard() {
+      if (!geometries.has('reeds')) geometries.set('reeds', reedGeometry());
+      return geometries.get('reeds');
     },
     vegetation() {
       return vegetation ??= vegetationResources();
@@ -525,6 +531,10 @@ function* makeTileSteps(computed, tile, shared, {info = tile.v1 ? tileInfo(tile.
       // Tiered batches draw a prefix of their index far away (tiles.js updateLandmarkDetail).
       if (item.tierEnds) tieredLandmarks.push(mesh);
       lists[item.list]?.push(mesh);
+    } else if (item.type === 'reeds') {
+      const {lod, geometry: made} = reedMesh(item.places, shared.reedCard(), material(item.material));
+      own.geometries.push(made);
+      group.add(lod);
     } else if (item.type === 'street') {
       const street = unpackStreet(computed.street, resolve);
       for (const surface of street.surfaces) {

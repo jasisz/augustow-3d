@@ -9,6 +9,7 @@ import { adDimensions } from './outdoor-advertising.js';
 import { computeVegetation, packVegetation } from './vegetation.js';
 import { surface } from './terrain-palette.js';
 import { cutShorelines, shoreFloors } from './shoreline.js';
+import { scatterReeds } from './reeds.js';
 import { plazaLayout } from './plaza-material.js';
 import { ordinaryBuilding, appendOrdinaryBuilding, createBuildingBatches } from './building-fabric.js';
 import { weldEntries } from './geometry-optimize.js';
@@ -1717,6 +1718,13 @@ export function computeTile(tile, info = {}, {decksOnly = false} = {}) {
   const entries = addBuildings((tile.buildings ?? []).filter(f => !shelterBuildings.has(f.id)));
   const landmarkTable = flushLandmarks();
   out.flush();
+  // Reeds stand on the cover of that name (reeds.js): on a leaf of a town, not on a phone.
+  const beds = decksOnly || info.level || info.lean || frame.v1 || !frame.ground ? [] : (tile.land_cover ?? []).filter(f => f.properties.cover === 'reed');
+  if (beds.length) {
+    const {x0, z0, x1, z1} = frame.ground;
+    const places = scatterReeds(beds, {project, offset: frame.offset, elevation, square: [x0, z0, x1, z1]});
+    if (places.length) out.items.push({type: 'reeds', material: use('reeds'), places});
+  }
   const finished = finishTile(out, {indexed, sparseTrees: info.lean || !!info.level,
     frame, hasTerrain, landCover, plazas, entries, landmarks: landmarkTable, fabric: fabric.table(), street, trees, decks, adPaving,
     counts: {buildings: tile.buildings?.length ?? 0, geography: tile.geography?.length ?? 0,

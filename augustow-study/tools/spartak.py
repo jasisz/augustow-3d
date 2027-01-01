@@ -1,12 +1,20 @@
 """Spartak: the hostel and boathouse of the Wilno school board (Kuratorium Okręgu Szkolnego Wileńskiego) on the Netta, behind the bridge on Mostowa. Gone.
 
-History: P. Kopiczko and A. Krzaczek, "Architektura wypoczynkowa lat 30. XX wieku w Augustowie", pp. 176-177, after "Nasz Głos" 1934 no. 6-7: designed by the engineer E. Rozwadowski after
-the marina in Pińsk, built by the Wilno state school of building crafts under the architect A. Siła-Nowicki, opened at the beginning of July 1933, burnt down in 1999. A caption in the local
-group named the Warsaw school board; the county of Augustów belonged to the Wilno school district from 1932.
+History: L. Koffler, "Budujemy sosnowe domy. Week-endowcy", "Nasz Głos" 1934 no. 6-7, pp. 20-21, and after it P. Kopiczko and A. Krzaczek, "Architektura wypoczynkowa lat 30. XX wieku w
+Augustowie", pp. 176-177: designed by the engineer E. Rozwadowski after the marina in Pińsk, built in the spring of 1933 by the Wilno state school of building crafts, consecrated on
+2 July 1933, burnt down in 1999. The builder is "arch. E. Siła-Słowicki" in the article of 1934. Kopiczko and Krzaczek print "E. Siła-Nowicki" where they quote it and "A. Siła-Nowicki"
+in their own text. Which is right is not settled. A caption in the local group named the Warsaw school board; the county of Augustów belonged to the Wilno school district from 1932.
+
+Built by the middle of 1934, by the same article: a basin and a canal joining it to the Netta, a landing stage for boats, a fence, a service building with the dining room and the
+caretaker's flat; the boards were varnished and the ground levelled. Only planned then: a kayak house by the basin, a roof over part of it, trees over the whole plot, concrete pavements and a
+tennis court. A perspective of the whole plot as designed was printed in "Słowo" (Wilno) on 3 March 1935, p. 8. Neither is copied.
 
 Looks: a view over the water by Henryk Poddębski of about 1935 (National Digital Archive), a card of the second half of the 1930s and two photographs of 1962 and 1968, all looked at in
 a local group for old photographs and not copied. Place: local knowledge told there ("between Mostowa and Zarzecze", "beside the bridge") and the aerial photographs of October 1944, where
 the dark flat roof, the pale steps before it and the straight path to the quay can be read.
+
+The grounds (PATHS, TREES, SERVICE, the fence; the basin and the canal are in heritage/plan-1944.json, "basins") are traced from the photograph of 30 October 1944, good to several metres.
+Left out, because the photograph does not show them: the hedges, the two pairs of poplars at the quay, the trees along Mostowa, the tennis court and the roofs at the basin.
 """
 from dluga import colors
 from kasyno import lonlat
@@ -16,6 +24,16 @@ W, D, FLOOR = 24.0, 17.0, 1.0
 FACING = (-.906, -.423)                                                        # to the river
 MIDDLE = (305.0, 625.0)                                                        # metres from the basilica
 YARD = [(246, 664), (300, 668), (326, 640), (322, 606), (292, 576), (272, 596)]            # open ground on the aerial photographs
+PLOT = [(226, 658), (262, 694), (302, 724), (313, 712), (360, 658), (344, 634), (322, 598), (300, 578), (284, 570), (266, 597)]            # the whole plot: none of today's trees
+SERVICE, SERVICE_WAY = (346.2, 651.4), "9000000699"                                                         # the second dark roof, beside the gate from the street
+PATHS = [(2.2, [(360.8, 655.2), (356.1, 648.8), (342.1, 640.7), (319.0, 631.5)]),                                  # pale lines on the photograph: from the gate to the boathouse,
+         (2.6, [(292.5, 622.0), (285.5, 609.6), (266.9, 599.7), (262.5, 597.2)]),                                   # from its steps to the quay,
+         (1.8, [(285.0, 609.0), (296.5, 581.6), (282.0, 573.7)]), (1.6, [(296.5, 581.6), (310.8, 582.5)]),          # round the garden by the bridge,
+         (1.8, [(249.1, 636.5), (259.0, 621.1), (268.8, 602.2), (282.0, 573.7)]),                                   # along the quay,
+         (1.8, [(254.2, 668.0), (252.6, 661.8), (249.1, 636.5)]),                                                   # to the canal,
+         (2.2, [(307.5, 715.2), (313.0, 709.0), (338.8, 671.6), (347.0, 662.3)])]                                   # inside the edge of the street
+TREES = [*((x, y, 5.5, 3.2) for x, y in ((319.4, 708.4), (325.6, 699.6), (331.7, 691.4), (337.7, 683.2), (344.0, 675.5), (350.1, 667.8), (356.5, 660.1))),        # a row of round pale crowns
+         *((x, y, 3.2, 2.4) for x, y in ((315.2, 648.6), (322.3, 648.8), (319.6, 657.1), (331.7, 652.1), (324.3, 616.9), (329.7, 618.0), (312.1, 604.6)))]        # low ones round the boathouse
 BOARD, EAVE, WHITE, TAR, DARK, DECK = "#9aa08a", "#6f7361", "#e9e6da", "#55534e", "#39362f", "#a49a86"
 
 
@@ -81,11 +99,11 @@ def boathouse(ghost):
         roofs=[], stacks=[], blocks=P.blocks),
         "Seen, not copied, on a view by Henryk Poddebski of about 1935 (National Digital Archive), on a card of the late 1930s and on photographs of 1962 and 1968: boarded walls, flat roofs with thin "
         "eaves under boarded parapets, an upper floor with a band of windows, a porch with a fringe of slats and broad steps. The place, the width and the depth come from the aerial photographs of "
-        "October 1944; the owner and the year from Kopiczko and Krzaczek, Architektura wypoczynkowa lat 30. XX wieku w Augustowie, pp. 176-177; the name Spartak and the spot are local knowledge. The green paint is remembered, not certain; the sides and the rear are estimates.")
+        "October 1944; the owner and the year from Kopiczko and Krzaczek, Architektura wypoczynkowa lat 30. XX wieku w Augustowie, pp. 176-177; the name Spartak and the spot are local knowledge. The green paint is remembered, not certain: the article in Nasz Glos of 1934 says only that the boards were varnished, so bare pine may have been the first colour; the sides and the rear are estimates.")
     line = lambda *points: [[round(v, 7) for v in lonlat(*p)] for p in points]  # noqa: E731
-    house["entry"]["fences"] = [                                                         # the long pale fence along the quay, open where the path comes through
-        dict(line=line((251, 662), (259.5, 644), (268.5, 624.8), (271.5, 618.3)), kind="pickets", height_m=1.5, color="#dedacd", seed=1),
-        dict(line=line((273.4, 614.3), (280, 600), (288, 583)), kind="pickets", height_m=1.5, color="#dedacd", seed=2)]
+    house["entry"]["fences"] = [                                                         # the long pale fence of the view of about 1935, on the line read along the quay in 1944, open where the path comes through
+        dict(line=line((237.2, 653.5), (247.1, 635.4), (257.0, 620.0), (264.9, 604.6)), kind="pickets", height_m=1.5, color="#dedacd", seed=1),
+        dict(line=line((268.0, 598.6), (274.0, 586.5), (281.1, 570.6)), kind="pickets", height_m=1.5, color="#dedacd", seed=2)]
     return house
 
 
@@ -99,11 +117,25 @@ def pavilion(ghost):
     for k in range(26):
         P.box(4.65 + .165 * k, 4.72 + .165 * k, .03, .08, .1, .75, WHITE)
     P.window((0, 0), (4.5, 0), 2.2, 1.3, 1.0, 2.2, 2, 2, WHITE, "#5b6468", WHITE)
-    return ghost(701, "Altana przy Spartaku (nie istnieje)", lonlat(266, 668), FACING, w, d, dict(
+    return ghost(701, "Altana przy Spartaku (nie istnieje)", lonlat(271, 648), FACING, w, d, dict(
         colors=colors(BOARD, TAR, trim=WHITE), bodies=[dict(rect_m=[0, 4.5, 0, d], height_m=2.75, color=BOARD, pattern="timber"), dict(rect_m=[4.5, w, 2.4, d], height_m=2.75, color=BOARD, pattern="timber")],
         base_m=.1, roofs=[], stacks=[], blocks=P.blocks),
         "Seen, not copied, on the view by Henryk Poddebski of about 1935 to the left of the boathouse; its place beside the quay is an estimate and it no longer shows in 1944.")
 
 
+def service(ghost):
+    """The service building by the street gate: white, for only its roof is known."""
+    w, d, P, white = 13.0, 9.0, Pen(), "#eceae4"
+    P.box(-.5, w + .5, -.5, d + .5, 3.3, 3.46, "#d3d0c8", TAR)
+    P.on((0, 0), (w, 0), 2.0, 3.1, .3, 2.4, "#d3d0c8", .05, pattern="timber_upright")
+    for t in (5.2, 7.7, 10.2):
+        P.window((0, 0), (w, 0), t, 1.5, 1.2, 2.5, 3, 2, WHITE, "#8a9296", WHITE)
+    return ghost(699, "Budynek gospodarczy schroniska Spartak (nie istnieje)", lonlat(*SERVICE), (.423, -.906), w, d, dict(
+        colors=colors(white, TAR, trim=WHITE, plinth="#d9d6cf"), bodies=[dict(rect_m=[0, w, 0, d], height_m=3.7, plinth_m=.3, color=white)], roofs=[], stacks=[], blocks=P.blocks),
+        "A dark roof of about 13 x 9 m beside the street gate on the aerial photograph of 30 October 1944. A service building with the dining room and the caretaker's flat stood by the middle of "
+        "1934 (Nasz Glos 1934 no. 6-7, p. 21); that it is this roof is our reading. The low box with a flat roof follows the perspective printed in Slowo on 3 March 1935, which is a design. "
+        "The walls are unknown and stay white; the door and the windows are invented.")
+
+
 def houses(ghost):
-    return [boathouse(ghost), pavilion(ghost)]
+    return [boathouse(ghost), pavilion(ghost), service(ghost)]

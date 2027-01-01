@@ -89,6 +89,7 @@ def draw(scene):
         "woodland": "#a2bf83",
         "gravel": "#e7d2af",
         "dry_soil": "#e0d0ac",
+        "reed": "#c9c48c",
         "water": "#69babe",
     }
     for feature in scene.get("land_cover", {}).get("features", []):

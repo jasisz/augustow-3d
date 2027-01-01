@@ -26,7 +26,7 @@ from . import base_layer as B
 from .context import write_json
 
 COVER = {
-    "woodland": ("green", "forest"), "scrub": ("green", "scrub"), "lawn": ("green", "park"), "meadow": ("green", "grass"),
+    "woodland": ("green", "forest"), "scrub": ("green", "scrub"), "lawn": ("green", "park"), "meadow": ("green", "grass"), "reed": ("green", "reed"),
     "parking": ("surfaces", "parking"), "paving": ("surfaces", "paving"), "hardstanding": ("surfaces", "paving"),
     "sand": ("surfaces", "sand"), "earth": ("surfaces", "earth"), "dry_soil": ("surfaces", "dry_soil"), "setts": ("surfaces", "setts"),
     "concrete": ("surfaces", "concrete"), "asphalt": ("surfaces", "asphalt"),

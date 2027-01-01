@@ -264,6 +264,8 @@ def attach(fences, models, lonlat):
     """Give every fence to the nearest modelled building; `models`: [(entry, plan in metres)]. What would run along a wall of that house goes, as in _once."""
     index, lost = STRtree([p for _, p in models]), 0
     for number, (line, kind, height, colour, *wide) in enumerate(fences):
+        if line.is_empty:
+            continue
         i = index.nearest(line)
         if kind in ("boards", "pickets") and line.intersection(near := _walls(*models[i]).buffer(.32)).length > .6:
             line = max(pieces(line.difference(near), "LineString"), key=lambda part: part.length, default=None)

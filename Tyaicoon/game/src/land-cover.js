@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import {surface} from './terrain-palette.js';
+import {reedColours, surface} from './terrain-palette.js';
+import {reedSeason} from './foliage.js';
 import {toneAtNight} from './building-light.js';
 import {bankMaterial} from './shoreline.js';
 import overlays from '../../configs/terrain/overlays.json' with {type: 'json'};
@@ -32,6 +33,7 @@ const materials = {
   dry_soil: [surface.drySoil, 1],  // ploughland and other open ground, paler than the trodden earth of a path
   lawn: [surface.lawn, 2], meadow: [surface.meadow, 3], woodland: [surface.woodland, 3],
   scrub: [surface.scrub, 3], turf: [surface.turf, 2],
+  reed: [reedColours.green, 6],  // turns to straw with the season in the shader
   paving: [surface.paving, 4], setts: [surface.setts, 5],
   // Airfield markings (harness/airfield.py): flat paint on runways and taxiways, no surface detail.
   marking: [surface.marking, 0], marking_yellow: [surface.markingYellow, 0], marking_dark: [surface.markingDark, 0],
@@ -253,6 +255,7 @@ export const GROUND_DEBUG_COLORS = {
   11: '#ff8000', // mapped parcel: earth, dry soil, sand, gravel
   12: '#00ff00', // mapped parcel: lawn, turf
   13: '#008000', // mapped parcel: meadow, woodland, scrub
+  16: '#808080', // mapped parcel: reed bed
   14: '#0000ff', // mapped parcel: paving
   15: '#000080', // mapped parcel: setts
   20: '#ff80c0', // near-ground class detail (default; ?ground=1 off), weight over one half
@@ -345,6 +348,8 @@ function makeLandCoverMaterial(cover, bbox, width, depth, {raster = null, grain 
         }`);
     }
     shader.uniforms.groundGrain = {value: detail};
+    shader.uniforms.reedSeason = {value: reedSeason};
+    shader.uniforms.reedStraw = {value: new THREE.Color(reedColours.straw)};
     shader.uniforms.groundRasterSize = {value: rasterSize};
     if (photo) {
       shader.uniforms.localPhoto = {value: photo.texture};
@@ -352,7 +357,7 @@ function makeLandCoverMaterial(cover, bbox, width, depth, {raster = null, grain 
     }
     shader.vertexShader = 'varying vec2 groundMetres;\nvarying vec3 groundWorldNormal;\n' + shader.vertexShader
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n groundMetres = (modelMatrix * vec4(position, 1.0)).xz;\n groundWorldNormal = normalize(mat3(modelMatrix) * normal);');
-    shader.fragmentShader = `${GROUND_DEBUG ? groundDebugShader() : ''}uniform sampler2D groundGrain;\nuniform vec2 groundRasterSize;\n${photo ? 'uniform sampler2D localPhoto;\nuniform vec4 localPhotoRect;\n' : ''}varying vec2 groundMetres;\nvarying vec3 groundWorldNormal;\n${GROUND_BASE_COLOR_HOOK}\n` + shader.fragmentShader
+    shader.fragmentShader = `${GROUND_DEBUG ? groundDebugShader() : ''}uniform sampler2D groundGrain;\nuniform vec2 groundRasterSize;\nstruct ReedSeason { float dry; };\nuniform ReedSeason reedSeason;\nuniform vec3 reedStraw;\n${photo ? 'uniform sampler2D localPhoto;\nuniform vec4 localPhotoRect;\n' : ''}varying vec2 groundMetres;\nvarying vec3 groundWorldNormal;\n${GROUND_BASE_COLOR_HOOK}\n` + shader.fragmentShader
       .replace('#include <map_fragment>', `
         #include <map_fragment>
         #define SNOW_GROUND
@@ -396,6 +401,10 @@ function makeLandCoverMaterial(cover, bbox, width, depth, {raster = null, grain 
         if (surfaceId == 1.0) tone = grain.g * 0.31 + grain.r * 0.07 + groundVariation * 0.11;
         if (surfaceId == 2.0) tone = grain.b * 0.42 + grain.r * 0.09 + groundVariation * 0.15;
         if (surfaceId == 3.0) tone = grain.b * 0.53 + grain.r * 0.14 + groundVariation * 0.33;
+        if (surfaceId == 6.0) {
+          diffuseColor.rgb = mix(diffuseColor.rgb, reedStraw, reedSeason.dry);
+          tone = grain.b * 0.5 + grain.r * 0.2 + groundVariation * 0.25 - 0.06;
+        }
         if (surfaceId == 7.0) tone = grain.b * 0.18 + groundVariation * 0.10;
         if (surfaceId == 2.0 || surfaceId == 3.0) {
           // Two differently scaled, offset samples break up the grass at roughly
