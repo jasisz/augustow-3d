@@ -791,14 +791,14 @@ def main():
     (HERE / "city/terrain-dawny.json").write_text(json.dumps(ground))
     yards = [Polygon([plan1944.metres(*p) for p in ring]) for ring in (
         *(g["ring"] for g in ghosts), *([nodes[n.get("ref")] for n in w.findall("nd")] for w, _, _ in ways if w.get("id") in inside))]
-    (HERE / "city/cover-dawny.json").write_text(json.dumps(plan1944.cover(json.loads((HERE / "lawns.json").read_text()), bbox, yards, plan1944.sides(root))))
+    (HERE / "city/cover-dawny.json").write_text(json.dumps(plan1944.cover(json.loads((HERE / "lawns.json").read_text()), bbox, yards, plan1944.sides(root), spartak.PATHS)))
     # Today's trees that stand in or right beside a lost building go.
     plans = [Polygon(metres(g["ring"])).buffer(13) for g in ghosts if g["way"] != "9000000794"]     # the pines beside the harbour stay, its own ground is in CLEAR
     church = next(w for w in root.iter("way") if w.get("id") == garrison.WAY)      # stood on an open square on both photographs
     plans.append(Polygon(metres([nodes[n.get("ref")] for n in church.iter("nd")])).buffer(42))
     plans += [Polygon(metres([nadnetta.lonlat(*p) for p in c])) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR, *zarzad_wodny.CLEAR, *przystan.CLEAR)]
     plans.append(Polygon(metres([plywalnia.lonlat(*p) for p in plywalnia.SAND])))
-    plans += [Polygon(metres([kasyno.lonlat(*p) for p in yard])) for yard in (kasyno.YARD, spartak.YARD, sluza.YARD)]
+    plans += [Polygon(metres([kasyno.lonlat(*p) for p in yard])) for yard in (kasyno.YARD, spartak.PLOT, sluza.YARD)]
     plans += [Polygon(metres([plan1944.lonlat(*p) for p in part.exterior.coords])) for part in plan1944.pieces(plan1944.treeless(), "Polygon")]
     plans += [Polygon(metres([plan1944.lonlat(*p) for p in LineString(line).buffer(wide).exterior.coords])) for line, wide in ((mosty.BYSTRY, 5), (mosty.DECK, 11))]
     plans.append(Polygon(metres([plan1944.lonlat(*p) for p in [(67.7, 40.7), (90.1, 19.3), (77.3, 5.2), (54.5, 27.0)]])))     # tall trees of today before no. 12: the postcard shows its gable clear
@@ -821,14 +821,18 @@ def main():
     bare = STRtree(plans)
     near = lambda lon, lat: len(bare.query(Point(*metres([(lon, lat)])[0]), predicate="intersects")) > 0  # noqa: E731
     trees = json.loads((HERE / area["surveyed_trees_file"]).read_text())
-    trees["trees"] = [t for t in trees["trees"] if bbox[0] < t[0] < bbox[2] and bbox[1] < t[1] < bbox[3] and not near(*t[:2])] + rozebrane.POPLARS
+    trees["trees"] = [t for t in trees["trees"] if bbox[0] < t[0] < bbox[2] and bbox[1] < t[1] < bbox[3] and not near(*t[:2])] + rozebrane.POPLARS + [[*(round(v, 6) for v in spartak.lonlat(x, y)), high, crown, "broadleaf"] for x, y, high, crown in spartak.TREES]
     # Fences, gates, poles and orchards between the houses.
     there = lambda ring: Polygon([plan1944.metres(*p) for p in ring]).buffer(0)  # noqa: E731
     stands = {w.get("id"): there([nodes[n.get("ref")] for n in w.findall("nd")]) for w, _, _ in ways if w.get("id") in inside} | {g["way"]: there(g["ring"]) for g in ghosts}
     kept_free = unary_union([Polygon(plan1944.SQUARE).buffer(6), Polygon(plywalnia.SAND), Polygon(kasyno.YARD), Polygon(kasyno.PARADE), Polygon(spartak.YARD), Polygon(sluza.YARD), *(Polygon(c) for c in (*nadnetta.CLEAR, *z_wiezy.CLEAR, *zarzad_wodny.CLEAR, *przystan.CLEAR))])
     kept_free = unary_union([kept_free, *hallowed(root, nodes)])
     kept_free = unary_union([kept_free, *sight(plan1944.metres)])                              # nobody grows cabbages on a grave
-    fences, orchard = ploty.lay(root, list(stands.values()), water, kept_free, plan1944.treeless(), [plan1944.metres(*t[:2]) for t in trees["trees"]])
+    fences, orchard = ploty.lay(root, [p for way, p in stands.items() if way != spartak.SERVICE_WAY], water.difference(plan1944.BASIN), kept_free, plan1944.treeless(), [plan1944.metres(*t[:2]) for t in trees["trees"]])
+    # No fences, beds or fruit trees on the plot of Spartak and in its basin; the others keep their numbers.
+    plot = Polygon(spartak.PLOT).buffer(1).union(plan1944.BASIN.buffer(2))
+    fences = [(max(plan1944.pieces(f[0].difference(plot), "LineString") if f[1] != "beds" else [], key=lambda part: part.length, default=LineString()), *f[1:]) if f[0].intersects(plot) else f for f in fences]
+    orchard = [o for o in orchard if not plot.contains(Point(o[0], o[1]))]
     # The standing houses: gardens without what is of our time, then casements, wooden doors and calmer paint for what the pictures of today gave.
     outline = {w.get("id"): Polygon([((x - na_miejscu.LON) * na_miejscu.KX, (y - na_miejscu.LAT) * na_miejscu.KY) for x, y in (nodes[n.get("ref")] for n in w.findall("nd"))]).buffer(0) for w, _, _ in ways if w.get("id") in inside & old}
     gardens = dawne_podworka.Yards(list(stands.values()), ploty.carriageways(root), unary_union([kept_free, water.buffer(2)]), [(*plan1944.metres(*t[:2]), t[4]) for t in trees["trees"]], fences, plan1944.metres, plan1944.lonlat)

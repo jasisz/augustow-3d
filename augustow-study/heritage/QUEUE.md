@@ -1278,3 +1278,15 @@ Zmiany: tools/trzcina.py i reeds.json (trzcina „Dziś”), tools/trzcina_dawna
 - [ ] „Dawniej”: Necko poza ujściem Netty, Rospuda, Studzieniczne i brzeg przy szosie sejneńskiej nie mają zdjęć z 1944 roku, więc nie mają trzciny. Na Sajnie klatka 638 leży kilkadziesiąt metrów obok mapy, więc kształt płatów jest dzisiejszy, a zdjęcie potwierdza tylko, że tam były.
 - [ ] „Dawniej”: wyspa w ujściu Netty była w 1944 roku mniejsza i okrągła, w wodzie od południa i północy; na zachodzie woda sięgała wtedy pasa trzciny. Brzegi są u nas dzisiejsze, więc trzcina stoi tam miejscami w głębi łąki. Do poprawienia w heritage/plan-1944.json.
 - [ ] Trawa w cieniu domów i drzew (Runda 73) nadal jest miejscami szara.
+
+### Teren Spartaka w „Dawniej” (tools/spartak.py, heritage/plan-1944.json)
+
+Źródła: „Nasz Głos” 1934 nr 6-7, s. 20-21; perspektywa terenu w „Słowie” z 3 marca 1935, s. 8 (projekt); zdjęcie lotnicze z 30 października 1944, przesunięte o około 10 m, żeby zgadzał się brzeg i basen z OpenStreetMap.
+
+- [x] Basen i kanał do Netty są wodą: artykuł z 1934 mówi, że je wykonano, a zdjęcie i obrys basenu z mapy (way 247409691) się zgadzają. Ścieżki, drugi dach przy bramie, rząd drzew od ulicy i płot nad rzeką są ze zdjęcia.
+- [x] Dwa place z bruku (przy skrzyżowaniu i przy moście) były powtórzonymi ulicami w planie z 1944 roku; wyjęte.
+- [ ] Północno-wschodnia połowa basenu jest na zdjęciu jasna: muł, niska woda, zarośnięcie albo przykrycie. U nas jest wodą.
+- [ ] Budynek przy bramie uznajemy za gospodarczy; ściany są nieznane, więc białe, a okna i drzwi zgadnięte. Zęby przy kanale mogą być pomostami albo umocnieniem brzegu; niezrobione.
+- [ ] Z samego rysunku, bez śladu na zdjęciu, więc pominięte: żywopłoty, dwie pary topoli nad rzeką, drzewa wzdłuż Mostowej, kort, daszki przy basenie. Przebieg płotu wokół działki nieznany.
+- [ ] Budowniczy: „E. Siła-Słowicki” w 1934, „E.” i „A. Siła-Nowicki” w opracowaniu. Nierozstrzygnięte. Pierwszy kolor mógł być naturalną sosną pod pokostem.
+- [ ] „Stodoła” 9000002239 (300, 728) stoi na zdjęciu na szarym czworokącie między ścieżkami, który może nie być dachem. Do sprawdzenia; zostawiona.

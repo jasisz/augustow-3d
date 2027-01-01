@@ -72,7 +72,7 @@ def shores(root):
     outer, *holes = PLAN["water"]
     then = Polygon(outer, holes).buffer(0).intersection(REACH)
     canal = before["198268628"].difference(REACH)
-    river = unary_union([then, unary_union([before["217432127"], before["r3314863"]]).difference(REACH)]).difference(canal).buffer(.05).buffer(-.05)
+    river = unary_union([then, BASIN, unary_union([before["217432127"], before["r3314863"]]).difference(REACH)]).difference(canal).buffer(.05).buffer(-.05)
     for e in list(root):
         if e.tag == "relation" and "r" + e.get("id") in RIVER or e.tag == "way" and (e.get("id") in RIVER or e.get("id") in BASINS):
             root.remove(e)
@@ -239,8 +239,8 @@ def sides(root):
     return unary_union([r.intersection(TOWN).buffer(8.5) for r in roads if r.intersects(TOWN)])
 
 
-def cover(document, bbox, houses, strip):
-    """Today's lawns, the woods and sands of 1944, trodden yards round the houses and gardens everywhere else."""
+def cover(document, bbox, houses, strip, paths=()):
+    """Trodden sandy `paths` [(width, line)], today's lawns, the woods and sands of 1944, trodden yards round the houses and gardens everywhere else."""
     west, south = document["origin"]
     step = document["step"]
     def ring(points):  # noqa: E306
@@ -270,6 +270,8 @@ def cover(document, bbox, houses, strip):
                     extra.append([kind, *flat([part.exterior.coords[:-1], *(r.coords[:-1] for r in part.interiors if Polygon(r).area > 60)])])
     for kind, outer, *holes in PLAN["cover"]:
         lay(kind, Polygon(outer, holes).buffer(0))
+    if paths:
+        lay("sand", unary_union([LineString(line).buffer(width / 2, cap_style="flat", join_style="mitre") for width, line in paths]))
     lay("earth", unary_union([h.buffer(24, quad_segs=2) for h in houses if TOWN.contains(h.centroid)]).buffer(-20, quad_segs=2).simplify(.6))
     lay("earth", strip)
     lay("earth", unary_union([h.buffer(12, quad_segs=2) for h in houses]).buffer(-9, quad_segs=2).simplify(.6))     # yards between houses that stand close, a narrow strip round one that stands alone
@@ -278,3 +280,4 @@ def cover(document, bbox, houses, strip):
 
 
 GONE = set(PLAN["streets_gone"])
+BASIN = unary_union([Polygon(b) for b in PLAN["basins"]])              # harbour basins that the photographs show, joined to the river

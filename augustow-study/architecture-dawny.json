@@ -1314617,7 +1314617,7 @@
     }
    ]
   },
-  "evidence": "Seen, not copied, on a view by Henryk Poddebski of about 1935 (National Digital Archive), on a card of the late 1930s and on photographs of 1962 and 1968: boarded walls, flat roofs with thin eaves under boarded parapets, an upper floor with a band of windows, a porch with a fringe of slats and broad steps. The place, the width and the depth come from the aerial photographs of October 1944; the owner and the year from Kopiczko and Krzaczek, Architektura wypoczynkowa lat 30. XX wieku w Augustowie, pp. 176-177; the name Spartak and the spot are local knowledge. The green paint is remembered, not certain; the sides and the rear are estimates. No measurements survive: the plan, the heights and the colours are estimated.",
+  "evidence": "Seen, not copied, on a view by Henryk Poddebski of about 1935 (National Digital Archive), on a card of the late 1930s and on photographs of 1962 and 1968: boarded walls, flat roofs with thin eaves under boarded parapets, an upper floor with a band of windows, a porch with a fringe of slats and broad steps. The place, the width and the depth come from the aerial photographs of October 1944; the owner and the year from Kopiczko and Krzaczek, Architektura wypoczynkowa lat 30. XX wieku w Augustowie, pp. 176-177; the name Spartak and the spot are local knowledge. The green paint is remembered, not certain: the article in Nasz Glos of 1934 says only that the boards were varnished, so bare pine may have been the first colour; the sides and the rear are estimates. No measurements survive: the plan, the heights and the colours are estimated.",
   "sources": [
    {
     "name": "Old photographs, Wikimedia Commons (visual reference only)",
@@ -1314631,20 +1314631,20 @@
    {
     "line": [
      [
-      22.9851867,
-      53.8488629
+      22.9849765,
+      53.8487864
      ],
      [
-      22.9853162,
-      53.8487009
+      22.9851273,
+      53.8486235
      ],
      [
-      22.9854532,
-      53.8485281
+      22.9852781,
+      53.848485
      ],
      [
-      22.9854989,
-      53.8484697
+      22.9853984,
+      53.8483464
      ]
     ],
     "kind": "pickets",
@@ -1314655,16 +1314655,16 @@
    {
     "line": [
      [
-      22.9855279,
-      53.8484337
+      22.9854456,
+      53.8482924
      ],
      [
-      22.9856284,
-      53.848305
+      22.985537,
+      53.8481835
      ],
      [
-      22.9857502,
-      53.848152
+      22.9856451,
+      53.8480404
      ]
     ],
     "kind": "pickets",
@@ -1314680,8 +1314680,8 @@
   "name": "Altana przy Spartaku (nie istnieje)",
   "anchors": {
    "front": [
-    22.985263430593353,
-    53.848875000827846
+    22.985339580456284,
+    53.84869503466148
    ]
   },
   "params": {
@@ -1315331,6 +1315331,851 @@
    ]
   },
   "evidence": "Seen, not copied, on the view by Henryk Poddebski of about 1935 to the left of the boathouse; its place beside the quay is an estimate and it no longer shows in 1944. No measurements survive: the plan, the heights and the colours are estimated.",
+  "sources": [
+   {
+    "name": "Old photographs, Wikimedia Commons (visual reference only)",
+    "url": "https://commons.wikimedia.org/wiki/Category:Augustów",
+    "license": "See the file pages",
+    "date": "2026-12-18",
+    "status": "Estimated"
+   }
+  ]
+ },
+ {
+  "target": "building-osm-way-9000000699",
+  "recipe": "estate_block",
+  "name": "Budynek gospodarczy schroniska Spartak (nie istnieje)",
+  "anchors": {
+   "front": [
+    22.9867171238774,
+    53.84866559219667
+   ]
+  },
+  "params": {
+   "front_at": "front",
+   "base_m": -0.4,
+   "colors": {
+    "wall": "#eceae4",
+    "roof": "#55534e",
+    "trim": "#e9e6da",
+    "glass": "#46525a",
+    "sheet": "#55534e",
+    "plinth": "#d9d6cf",
+    "base": "#eceae4",
+    "door": "#4a3a2c",
+    "frame": "#ece8dc",
+    "accent": "#eceae4",
+    "rail": "#2f2d2b",
+    "side": "#eceae4",
+    "gable": "#eceae4"
+   },
+   "bodies": [
+    {
+     "rect_m": [
+      0,
+      13.0,
+      0,
+      9.0
+     ],
+     "height_m": 3.7,
+     "plinth_m": 0.3,
+     "color": "#eceae4"
+    }
+   ],
+   "roofs": [],
+   "stacks": [],
+   "blocks": [
+    {
+     "rect_m": [
+      -0.5,
+      13.5,
+      -0.5,
+      9.5
+     ],
+     "from_m": 3.3,
+     "to_m": 3.46,
+     "color": "#d3d0c8",
+     "top": "#55534e"
+    },
+    {
+     "rect_m": [
+      2.0,
+      3.1,
+      -0.05,
+      0.0
+     ],
+     "from_m": 0.3,
+     "to_m": 2.4,
+     "color": "#d3d0c8",
+     "top": "#d3d0c8",
+     "shape": "prism",
+     "plan_m": [
+      [
+       2.0,
+       0.0
+      ],
+      [
+       3.1,
+       0.0
+      ],
+      [
+       3.1,
+       -0.05
+      ],
+      [
+       2.0,
+       -0.05
+      ]
+     ],
+     "pattern": "timber_upright"
+    },
+    {
+     "rect_m": [
+      4.3100000000000005,
+      6.09,
+      -0.05,
+      0.0
+     ],
+     "from_m": 1.06,
+     "to_m": 2.64,
+     "color": "#e9e6da",
+     "top": "#e9e6da",
+     "shape": "prism",
+     "plan_m": [
+      [
+       4.31,
+       0.0
+      ],
+      [
+       6.09,
+       0.0
+      ],
+      [
+       6.09,
+       -0.05
+      ],
+      [
+       4.31,
+       -0.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      4.45,
+      5.95,
+      -0.07,
+      0.0
+     ],
+     "from_m": 1.2,
+     "to_m": 2.5,
+     "color": "#e9e6da",
+     "top": "#e9e6da",
+     "shape": "prism",
+     "plan_m": [
+      [
+       4.45,
+       0.0
+      ],
+      [
+       5.95,
+       0.0
+      ],
+      [
+       5.95,
+       -0.07
+      ],
+      [
+       4.45,
+       -0.07
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      4.5,
+      4.9,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.25,
+     "to_m": 1.81,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       4.5,
+       0.0
+      ],
+      [
+       4.9,
+       0.0
+      ],
+      [
+       4.9,
+       -0.09
+      ],
+      [
+       4.5,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      4.5,
+      4.9,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.9000000000000001,
+     "to_m": 2.46,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       4.5,
+       0.0
+      ],
+      [
+       4.9,
+       0.0
+      ],
+      [
+       4.9,
+       -0.09
+      ],
+      [
+       4.5,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      5.0,
+      5.4,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.25,
+     "to_m": 1.81,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       5.0,
+       0.0
+      ],
+      [
+       5.4,
+       0.0
+      ],
+      [
+       5.4,
+       -0.09
+      ],
+      [
+       5.0,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      5.0,
+      5.4,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.9000000000000001,
+     "to_m": 2.46,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       5.0,
+       0.0
+      ],
+      [
+       5.4,
+       0.0
+      ],
+      [
+       5.4,
+       -0.09
+      ],
+      [
+       5.0,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      5.5,
+      5.9,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.25,
+     "to_m": 1.81,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       5.5,
+       0.0
+      ],
+      [
+       5.9,
+       0.0
+      ],
+      [
+       5.9,
+       -0.09
+      ],
+      [
+       5.5,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      5.5,
+      5.9,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.9000000000000001,
+     "to_m": 2.46,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       5.5,
+       0.0
+      ],
+      [
+       5.9,
+       0.0
+      ],
+      [
+       5.9,
+       -0.09
+      ],
+      [
+       5.5,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      6.8100000000000005,
+      8.59,
+      -0.05,
+      0.0
+     ],
+     "from_m": 1.06,
+     "to_m": 2.64,
+     "color": "#e9e6da",
+     "top": "#e9e6da",
+     "shape": "prism",
+     "plan_m": [
+      [
+       6.81,
+       0.0
+      ],
+      [
+       8.59,
+       0.0
+      ],
+      [
+       8.59,
+       -0.05
+      ],
+      [
+       6.81,
+       -0.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      6.95,
+      8.45,
+      -0.07,
+      0.0
+     ],
+     "from_m": 1.2,
+     "to_m": 2.5,
+     "color": "#e9e6da",
+     "top": "#e9e6da",
+     "shape": "prism",
+     "plan_m": [
+      [
+       6.95,
+       0.0
+      ],
+      [
+       8.45,
+       0.0
+      ],
+      [
+       8.45,
+       -0.07
+      ],
+      [
+       6.95,
+       -0.07
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.0,
+      7.4,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.25,
+     "to_m": 1.81,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.0,
+       0.0
+      ],
+      [
+       7.4,
+       0.0
+      ],
+      [
+       7.4,
+       -0.09
+      ],
+      [
+       7.0,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.0,
+      7.4,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.9000000000000001,
+     "to_m": 2.46,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.0,
+       0.0
+      ],
+      [
+       7.4,
+       0.0
+      ],
+      [
+       7.4,
+       -0.09
+      ],
+      [
+       7.0,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.5,
+      7.9,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.25,
+     "to_m": 1.81,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.5,
+       0.0
+      ],
+      [
+       7.9,
+       0.0
+      ],
+      [
+       7.9,
+       -0.09
+      ],
+      [
+       7.5,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      7.5,
+      7.9,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.9000000000000001,
+     "to_m": 2.46,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       7.5,
+       0.0
+      ],
+      [
+       7.9,
+       0.0
+      ],
+      [
+       7.9,
+       -0.09
+      ],
+      [
+       7.5,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      8.0,
+      8.399999999999999,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.25,
+     "to_m": 1.81,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       8.0,
+       0.0
+      ],
+      [
+       8.4,
+       0.0
+      ],
+      [
+       8.4,
+       -0.09
+      ],
+      [
+       8.0,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      8.0,
+      8.399999999999999,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.9000000000000001,
+     "to_m": 2.46,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       8.0,
+       0.0
+      ],
+      [
+       8.4,
+       0.0
+      ],
+      [
+       8.4,
+       -0.09
+      ],
+      [
+       8.0,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      9.309999999999999,
+      11.09,
+      -0.05,
+      0.0
+     ],
+     "from_m": 1.06,
+     "to_m": 2.64,
+     "color": "#e9e6da",
+     "top": "#e9e6da",
+     "shape": "prism",
+     "plan_m": [
+      [
+       9.31,
+       0.0
+      ],
+      [
+       11.09,
+       0.0
+      ],
+      [
+       11.09,
+       -0.05
+      ],
+      [
+       9.31,
+       -0.05
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      9.45,
+      10.95,
+      -0.07,
+      0.0
+     ],
+     "from_m": 1.2,
+     "to_m": 2.5,
+     "color": "#e9e6da",
+     "top": "#e9e6da",
+     "shape": "prism",
+     "plan_m": [
+      [
+       9.45,
+       0.0
+      ],
+      [
+       10.95,
+       0.0
+      ],
+      [
+       10.95,
+       -0.07
+      ],
+      [
+       9.45,
+       -0.07
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      9.5,
+      9.899999999999999,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.25,
+     "to_m": 1.81,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       9.5,
+       0.0
+      ],
+      [
+       9.9,
+       0.0
+      ],
+      [
+       9.9,
+       -0.09
+      ],
+      [
+       9.5,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      9.5,
+      9.899999999999999,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.9000000000000001,
+     "to_m": 2.46,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       9.5,
+       0.0
+      ],
+      [
+       9.9,
+       0.0
+      ],
+      [
+       9.9,
+       -0.09
+      ],
+      [
+       9.5,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.399999999999999,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.25,
+     "to_m": 1.81,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       0.0
+      ],
+      [
+       10.4,
+       0.0
+      ],
+      [
+       10.4,
+       -0.09
+      ],
+      [
+       10.0,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.0,
+      10.399999999999999,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.9000000000000001,
+     "to_m": 2.46,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.0,
+       0.0
+      ],
+      [
+       10.4,
+       0.0
+      ],
+      [
+       10.4,
+       -0.09
+      ],
+      [
+       10.0,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.5,
+      10.899999999999999,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.25,
+     "to_m": 1.81,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.5,
+       0.0
+      ],
+      [
+       10.9,
+       0.0
+      ],
+      [
+       10.9,
+       -0.09
+      ],
+      [
+       10.5,
+       -0.09
+      ]
+     ]
+    },
+    {
+     "rect_m": [
+      10.5,
+      10.899999999999999,
+      -0.09,
+      0.0
+     ],
+     "from_m": 1.9000000000000001,
+     "to_m": 2.46,
+     "color": "#8a9296",
+     "top": "#8a9296",
+     "shape": "prism",
+     "plan_m": [
+      [
+       10.5,
+       0.0
+      ],
+      [
+       10.9,
+       0.0
+      ],
+      [
+       10.9,
+       -0.09
+      ],
+      [
+       10.5,
+       -0.09
+      ]
+     ]
+    }
+   ]
+  },
+  "evidence": "A dark roof of about 13 x 9 m beside the street gate on the aerial photograph of 30 October 1944. A service building with the dining room and the caretaker's flat stood by the middle of 1934 (Nasz Glos 1934 no. 6-7, p. 21); that it is this roof is our reading. The low box with a flat roof follows the perspective printed in Slowo on 3 March 1935, which is a design. The walls are unknown and stay white; the door and the windows are invented. No measurements survive: the plan, the heights and the colours are estimated.",
   "sources": [
    {
     "name": "Old photographs, Wikimedia Commons (visual reference only)",
@@ -1803735,31 +1804580,14 @@
       53.849333
      ],
      [
-      22.9857604,
-      53.8491981
+      22.9856443,
+      53.8492911
      ]
     ],
     "kind": "pickets",
     "height_m": 1.24,
     "color": "#766d60",
     "seed": 1246
-   },
-   {
-    "line": [
-     [
-      22.9856963,
-      53.849351
-     ],
-     [
-      22.9858267,
-      53.8492465
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#775f4a",
-    "seed": 1247,
-    "width_m": 7.6
    },
    {
     "line": [
@@ -1803848,31 +1804676,14 @@
       53.8492566
      ],
      [
-      22.986041,
-      53.8491349
+      22.986264,
+      53.8492353
      ]
     ],
     "kind": "pickets",
     "height_m": 1.05,
     "color": "#9b9384",
     "seed": 5088
-   },
-   {
-    "line": [
-     [
-      22.9862186,
-      53.8492791
-     ],
-     [
-      22.9860604,
-      53.8492079
-     ]
-    ],
-    "kind": "beds",
-    "height_m": 0.2,
-    "color": "#6e5a48",
-    "seed": 5089,
-    "width_m": 7.5
    },
    {
     "line": [
