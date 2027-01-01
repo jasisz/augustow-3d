@@ -4651,6 +4651,9 @@ print("houses drawn by hand, round 65:", rysunki65.apply(E, globals(), lambda _m
 import rysunki66  # noqa: E402
 
 print("roofs of several ridges and whole houses lifted, round 66:", rysunki66.apply(E, globals(), lambda _m: rysunki66.plan_of(_m, _near, na_miejscu.Frame)))
+import rysunki67  # noqa: E402
+
+print("roofs of several ridges, pieces set right and houses moved, round 67:", rysunki67.apply(E, globals(), lambda _m: rysunki66.plan_of(_m, _near, na_miejscu.Frame)))
 print("cornices put under their roof:", len(bryly.cornices(E)))
 print("cornices put under a roof without a rectangle of its own:", len(rysunki63.cornices(E, _near, na_miejscu.Frame)))
 print("cornices of walls that run outside their roof:", pomiar62.cornices(E))
